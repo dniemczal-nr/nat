@@ -1,0 +1,16 @@
+2018-10-17 10:08:27.571 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 10:08:39.916 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 10:08:42.199 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 10:08:42.246 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 10:08:43.108 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 10:08:43.131 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 10:08:48.367 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 10:08:48.405 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 10:09:24.219 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 10:09:33.065 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 10:09:34.969 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 10:09:35.026 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 10:09:35.444 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 10:09:35.498 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 10:09:41.797 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 10:09:41.825 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
