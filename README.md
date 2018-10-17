@@ -1,6 +1,6 @@
-# Frameworkium-BDD [![Build Status][status-svg]][status]
+# BEAST - BAE Systems [![Build Status][status-svg]][status]
 
-This is a Cucumber implementation of [Frameworkium][frameworkium],
+This is BAE End-to-end Automation System Test a Cucumber implementation of [Frameworkium][frameworkium],
 it utilises [frameworkium-core][core] with an added BDD layer,
 provided by the Cucumber-JVM framework, to give you a BDD Automation solution.
 
