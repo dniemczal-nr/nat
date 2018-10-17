@@ -8,9 +8,16 @@ import cucumber.api.PendingException;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.awaitility.Awaitility;
+import org.openqa.selenium.support.ui.Sleeper;
 
+import java.sql.Time;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
+
+import static com.google.common.truth.Truth.assertThat;
+import static org.awaitility.Awaitility.await;
 
 public class NetRevealStepDefs {
 
@@ -64,23 +71,38 @@ public class NetRevealStepDefs {
 //        }
 //    }
 
-    @Given("^I am on the NetReveal LoginPage$")
-    public void iAmOnTheNetRevealLoginPage () {
+    @Given("^I open NetReveal Environment$")
+    public void iOpenNetRevealEnvironment() {
         String environment = System.getProperty("env");
         NetRevealLoginPage.open(environment);
     }
 
+    @Given("^I am on the NetReveal LoginPage")
+    public void iAmOnTheNetRevealLoginPage () throws InterruptedException {
+        NetRevealLoginPage netRevealLoginPage = new NetRevealLoginPage().get();
+        assertThat(netRevealLoginPage.getHeader())
+                .contains("Login to NetReveal");
+
+    }
+
     @When("^I log into NetReveal application by login: \"(.*)\" and password: \"(.*)\"$")
-    public void iLogIntoNetRevealApplicationByLoginAndPassword(String login, String password) throws Throwable {
+    public void iLogIntoNetRevealApplicationByLoginAndPassword(String login, String password) {
         new NetRevealLoginPage().get().loginToNetReveal(login, password);
     }
 
-    @Then("^I click on Main Menu$")
-    public void iCanClickOnMainMenu() throws Throwable {
+    @When("^I click on Main Menu$")
+    public void iCanClickOnMainMenu() {
         new NetRevealHomePage().get().clickOnMainMenu();
     }
 
+    @When("^I click on Logout")
+    public void iCanClickOnLogout () {
+        new NetRevealMainMenuPage().get().clickOnLogout();
+    }
 
-
-
+    @When("^I wait \"(.*)\" seconds")
+    public void iWaitSeconds (int time) throws InterruptedException {
+        time = time * 1000;
+        Thread.sleep(time);
+    }
 }

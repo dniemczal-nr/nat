@@ -1,1 +1,0 @@
-{"uuid":"d341b251-6edc-4b05-b097-75eb36d1faa1","name":"com.frameworkium.core.ui.tests.BaseUITest.tearDownDriver","description":"","start":1539763781831,"stop":1539763783515,"children":["edf1038d-61d0-42a6-a05c-30caec1ef27b"],"afters":[{"name":"tearDownDriver","status":"passed","stage":"finished","description":"","start":1539763781832,"stop":1539763783515}]}

@@ -14,3 +14,1180 @@
 2018-10-17 10:09:35.498 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
 2018-10-17 10:09:41.797 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
 2018-10-17 10:09:41.825 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 11:28:11.287 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 11:28:25.433 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 11:28:27.972 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:28:28.028 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:28:28.386 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 11:28:28.451 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 11:28:35.802 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 11:28:35.823 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 11:28:36.220 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:28:36.715 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:28:36.789 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 11:29:12.701 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 11:29:23.083 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 11:29:24.953 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:29:24.989 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:29:25.190 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 11:29:25.209 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 11:29:29.394 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 11:29:29.411 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 11:29:29.454 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 11:29:29.454 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - org.openqa.selenium.ElementNotInteractableException: Element <a id="cbp.logout" class="menuCursorWait"> could not be scrolled into view
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14732, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: cb284b75-5764-44d7-8928-1af835b18ba9
+cucumber.runtime.CucumberException: org.openqa.selenium.ElementNotInteractableException: Element <a id="cbp.logout" class="menuCursorWait"> could not be scrolled into view
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14732, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: cb284b75-5764-44d7-8928-1af835b18ba9
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: org.openqa.selenium.ElementNotInteractableException: Element <a id="cbp.logout" class="menuCursorWait"> could not be scrolled into view
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14732, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: cb284b75-5764-44d7-8928-1af835b18ba9
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:1.8.0_181]
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423) ~[?:1.8.0_181]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:548) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:276) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:51) ~[selenium-support-3.14.0.jar:?]
+	at ru.yandex.qatools.htmlelements.loader.decorator.proxyhandlers.WebElementNamedProxyHandler.invoke(WebElementNamedProxyHandler.java:44) ~[htmlelements-java-1.19.jar:?]
+	at com.sun.proxy.$Proxy53.click(Unknown Source) ~[?:?]
+	at com.netreveal.pages.NetRevealMainMenuPage.clickOnLogout(NetRevealMainMenuPage.java:29) ~[test-classes/:?]
+	at com.netreveal.glue.NetRevealStepDefs.iCanClickOnLogout(NetRevealStepDefs.java:85) ~[test-classes/:?]
+	at ?.And I click on Logout(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:8) ~[?:?]
+2018-10-17 11:29:29.602 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539768569469_Netreveal01IT_feature.png
+2018-10-17 11:57:37.820 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 11:57:47.344 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 11:57:50.188 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:57:50.343 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:57:55.614 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 11:57:55.614 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - org.openqa.selenium.NoSuchElementException: Timed out after 5 seconds. Unable to locate the element
+cucumber.runtime.CucumberException: org.openqa.selenium.NoSuchElementException: Timed out after 5 seconds. Unable to locate the element
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: org.openqa.selenium.NoSuchElementException: Timed out after 5 seconds. Unable to locate the element
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator.findElement(AjaxElementLocator.java:123) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38) ~[selenium-support-3.14.0.jar:?]
+	at ru.yandex.qatools.htmlelements.loader.decorator.proxyhandlers.WebElementNamedProxyHandler.invoke(WebElementNamedProxyHandler.java:44) ~[htmlelements-java-1.19.jar:?]
+	at com.sun.proxy.$Proxy53.getText(Unknown Source) ~[?:?]
+	at com.netreveal.pages.NetRevealLoginPage.getHeader(NetRevealLoginPage.java:26) ~[test-classes/:?]
+	at com.netreveal.glue.NetRevealStepDefs.iAmOnTheNetRevealLoginPage(NetRevealStepDefs.java:78) ~[test-classes/:?]
+	at ?.Given I am on the NetReveal LoginPage(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:8) ~[?:?]
+Caused by: org.openqa.selenium.NoSuchElementException: Unable to locate element: #body > h1
+For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14380, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: e5be8314-93a5-41e6-ae5d-8547961d933a
+*** Element info: {Using=css selector, value=#body > h1}
+	at sun.reflect.GeneratedConstructorAccessor20.newInstance(Unknown Source) ~[?:?]
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:1.8.0_181]
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423) ~[?:1.8.0_181]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:548) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:322) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementByCssSelector(RemoteWebDriver.java:416) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.By$ByCssSelector.findElement(By.java:431) ~[selenium-api-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:314) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:69) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator.access$001(AjaxElementLocator.java:39) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator$SlowLoadingElement.isLoaded(AjaxElementLocator.java:194) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.ui.SlowLoadableComponent.get(SlowLoadableComponent.java:78) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator.findElement(AjaxElementLocator.java:119) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38) ~[selenium-support-3.14.0.jar:?]
+	at ru.yandex.qatools.htmlelements.loader.decorator.proxyhandlers.WebElementNamedProxyHandler.invoke(WebElementNamedProxyHandler.java:44) ~[htmlelements-java-1.19.jar:?]
+	at com.sun.proxy.$Proxy53.getText(Unknown Source) ~[?:?]
+	at com.netreveal.pages.NetRevealLoginPage.getHeader(NetRevealLoginPage.java:26) ~[test-classes/:?]
+	at com.netreveal.glue.NetRevealStepDefs.iAmOnTheNetRevealLoginPage(NetRevealStepDefs.java:78) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at cucumber.runtime.Utils$1.call(Utils.java:40) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Timeout.timeout(Timeout.java:16) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Utils.invoke(Utils.java:34) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.java.JavaStepDefinition.execute(JavaStepDefinition.java:38) ~[cucumber-java-1.2.5.jar:?]
+	at cucumber.runtime.StepDefinitionMatch.runStep(StepDefinitionMatch.java:37) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Runtime.runStep(Runtime.java:300) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runStep(StepContainer.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runSteps(StepContainer.java:39) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberScenario.run(CucumberScenario.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberFeature.run(CucumberFeature.java:165) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:63) ~[cucumber-testng-1.2.5.jar:?]
+	... 14 more
+2018-10-17 11:57:55.781 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539770275632_Netreveal01IT_feature.png
+2018-10-17 11:59:14.900 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 11:59:25.043 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 11:59:27.213 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:59:27.340 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 11:59:32.490 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 11:59:32.491 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - org.openqa.selenium.NoSuchElementException: Timed out after 5 seconds. Unable to locate the element
+cucumber.runtime.CucumberException: org.openqa.selenium.NoSuchElementException: Timed out after 5 seconds. Unable to locate the element
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: org.openqa.selenium.NoSuchElementException: Timed out after 5 seconds. Unable to locate the element
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator.findElement(AjaxElementLocator.java:123) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38) ~[selenium-support-3.14.0.jar:?]
+	at ru.yandex.qatools.htmlelements.loader.decorator.proxyhandlers.WebElementNamedProxyHandler.invoke(WebElementNamedProxyHandler.java:44) ~[htmlelements-java-1.19.jar:?]
+	at com.sun.proxy.$Proxy53.getText(Unknown Source) ~[?:?]
+	at com.netreveal.pages.NetRevealLoginPage.getHeader(NetRevealLoginPage.java:26) ~[test-classes/:?]
+	at com.netreveal.glue.NetRevealStepDefs.iAmOnTheNetRevealLoginPage(NetRevealStepDefs.java:78) ~[test-classes/:?]
+	at ?.Given I am on the NetReveal LoginPage(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:8) ~[?:?]
+Caused by: org.openqa.selenium.NoSuchElementException: Unable to locate element: #h1
+For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 2816, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 8fca1447-87e9-4a2d-9ca5-ded9dc75c9c4
+*** Element info: {Using=css selector, value=#h1}
+	at sun.reflect.GeneratedConstructorAccessor20.newInstance(Unknown Source) ~[?:?]
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:1.8.0_181]
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423) ~[?:1.8.0_181]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:548) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:322) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementByCssSelector(RemoteWebDriver.java:416) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.By$ByCssSelector.findElement(By.java:431) ~[selenium-api-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:314) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:69) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator.access$001(AjaxElementLocator.java:39) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator$SlowLoadingElement.isLoaded(AjaxElementLocator.java:194) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.ui.SlowLoadableComponent.get(SlowLoadableComponent.java:78) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator.findElement(AjaxElementLocator.java:119) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38) ~[selenium-support-3.14.0.jar:?]
+	at ru.yandex.qatools.htmlelements.loader.decorator.proxyhandlers.WebElementNamedProxyHandler.invoke(WebElementNamedProxyHandler.java:44) ~[htmlelements-java-1.19.jar:?]
+	at com.sun.proxy.$Proxy53.getText(Unknown Source) ~[?:?]
+	at com.netreveal.pages.NetRevealLoginPage.getHeader(NetRevealLoginPage.java:26) ~[test-classes/:?]
+	at com.netreveal.glue.NetRevealStepDefs.iAmOnTheNetRevealLoginPage(NetRevealStepDefs.java:78) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at cucumber.runtime.Utils$1.call(Utils.java:40) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Timeout.timeout(Timeout.java:16) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Utils.invoke(Utils.java:34) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.java.JavaStepDefinition.execute(JavaStepDefinition.java:38) ~[cucumber-java-1.2.5.jar:?]
+	at cucumber.runtime.StepDefinitionMatch.runStep(StepDefinitionMatch.java:37) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Runtime.runStep(Runtime.java:300) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runStep(StepContainer.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runSteps(StepContainer.java:39) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberScenario.run(CucumberScenario.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberFeature.run(CucumberFeature.java:165) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:63) ~[cucumber-testng-1.2.5.jar:?]
+	... 14 more
+2018-10-17 11:59:32.671 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539770372509_Netreveal01IT_feature.png
+2018-10-17 12:00:42.706 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 12:00:51.544 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 12:00:53.069 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:00:53.109 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:00:53.547 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539770453396_Netreveal01IT_feature.png
+2018-10-17 12:00:53.547 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 12:00:53.548 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - expected to contain: Login To NetReveal
+but was            : Login to NetReveal
+cucumber.runtime.CucumberException: expected to contain: Login To NetReveal
+but was            : Login to NetReveal
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: com.google.common.truth.AssertionErrorWithFacts: expected to contain: Login To NetReveal
+but was            : Login to NetReveal
+	at com.netreveal.glue.NetRevealStepDefs.iAmOnTheNetRevealLoginPage(NetRevealStepDefs.java:79) ~[test-classes/:?]
+	at ?.Given I am on the NetReveal LoginPage(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:8) ~[?:?]
+2018-10-17 12:01:58.453 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 12:02:08.577 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 12:02:11.137 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:02:11.265 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:02:11.841 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 12:02:11.841 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - expected to contain: Login To NetReveal
+but was            : Login to NetReveal
+cucumber.runtime.CucumberException: expected to contain: Login To NetReveal
+but was            : Login to NetReveal
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: com.google.common.truth.AssertionErrorWithFacts: expected to contain: Login To NetReveal
+but was            : Login to NetReveal
+	at com.netreveal.glue.NetRevealStepDefs.iAmOnTheNetRevealLoginPage(NetRevealStepDefs.java:79) ~[test-classes/:?]
+	at ?.Given I am on the NetReveal LoginPage(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:8) ~[?:?]
+2018-10-17 12:02:12.007 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539770531855_Netreveal01IT_feature.png
+2018-10-17 12:06:25.945 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 12:06:35.657 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 12:06:37.480 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:06:37.553 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:06:37.853 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 12:06:37.854 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - expected to contain: Login To NetReveal
+but was            : Login to NetReveal
+cucumber.runtime.CucumberException: expected to contain: Login To NetReveal
+but was            : Login to NetReveal
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: com.google.common.truth.AssertionErrorWithFacts: expected to contain: Login To NetReveal
+but was            : Login to NetReveal
+	at com.netreveal.glue.NetRevealStepDefs.iAmOnTheNetRevealLoginPage(NetRevealStepDefs.java:79) ~[test-classes/:?]
+	at ?.Given I am on the NetReveal LoginPage(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:8) ~[?:?]
+2018-10-17 12:06:38.096 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539770797868_Netreveal01IT_feature.png
+2018-10-17 12:08:15.251 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 12:08:26.030 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 12:08:27.968 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:08:28.000 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:08:28.148 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:08:28.397 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 12:08:28.420 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 12:08:34.666 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 12:08:34.691 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 12:08:35.204 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:08:35.236 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 12:08:35.295 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:17:43.887 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 13:17:53.542 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:17:55.525 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:17:55.583 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:17:58.747 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:17:59.020 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:17:59.059 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:18:05.961 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 13:18:06.000 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 13:18:06.590 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:18:06.618 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:18:09.676 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:34:46.368 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 13:34:55.645 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:34:58.202 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:34:58.240 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:35:01.425 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:35:01.668 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:35:01.698 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:35:08.083 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 13:35:08.109 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 13:35:08.575 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:35:08.599 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:35:11.659 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:51:48.660 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 13:51:58.954 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:52:00.986 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:01.042 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:01.231 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:01.562 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:52:01.613 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:52:06.859 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 13:52:06.968 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 13:52:07.405 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:07.456 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:07.527 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:52:39.416 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 13:52:48.654 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:52:50.652 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:50.695 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:50.934 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:51.161 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:52:51.189 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:52:55.985 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 13:52:56.041 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 13:52:56.436 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:56.464 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:52:56.516 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:54:34.399 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 13:54:43.884 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:54:46.267 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:54:46.466 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:54:46.779 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 13:54:46.997 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:54:47.030 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 13:54:54.272 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 13:54:54.586 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539777294341_Netreveal01IT_feature.png
+2018-10-17 13:54:54.587 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 13:54:54.588 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - java.lang.NullPointerException
+cucumber.runtime.CucumberException: java.lang.NullPointerException
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: java.lang.NullPointerException
+	at com.netreveal.glue.NetRevealStepDefs.iWaitSeconds(NetRevealStepDefs.java:103) ~[test-classes/:?]
+	at ?.And I wait "10" seconds(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:11) ~[?:?]
+2018-10-17 14:45:44.390 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 14:45:54.574 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:45:57.013 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:45:57.055 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:45:57.436 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:45:57.952 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:45:58.070 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:46:04.150 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 14:46:04.214 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:46:04.214 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - java.lang.NullPointerException
+cucumber.runtime.CucumberException: java.lang.NullPointerException
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: java.lang.NullPointerException
+	at com.netreveal.glue.NetRevealStepDefs.iWaitSeconds(NetRevealStepDefs.java:103) ~[test-classes/:?]
+	at ?.And I wait "10" seconds(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:11) ~[?:?]
+2018-10-17 14:46:04.418 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539780364227_Netreveal01IT_feature.png
+2018-10-17 14:46:59.239 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 14:47:08.969 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:47:11.366 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:47:11.400 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:47:11.769 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:47:12.172 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:47:12.206 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:47:16.700 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 14:47:16.757 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 14:47:17.284 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:47:17.337 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:47:17.554 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:52:40.158 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 14:52:49.732 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:52:51.796 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:52:51.822 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:52:52.043 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:52:52.308 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:52:52.337 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:52:59.468 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 14:52:59.497 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:52:59.497 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - cucumber.runtime.CucumberException: There are undefined steps
+cucumber.runtime.CucumberException: cucumber.runtime.CucumberException: There are undefined steps
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: cucumber.runtime.CucumberException: There are undefined steps
+	at cucumber.api.testng.FeatureResultListener.collectError(FeatureResultListener.java:60) ~[cucumber-testng-1.2.5.jar:?]
+	at cucumber.api.testng.FeatureResultListener.result(FeatureResultListener.java:45) ~[cucumber-testng-1.2.5.jar:?]
+	at cucumber.runtime.Runtime.runStep(Runtime.java:282) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runStep(StepContainer.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runSteps(StepContainer.java:39) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberScenario.run(CucumberScenario.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberFeature.run(CucumberFeature.java:165) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:63) ~[cucumber-testng-1.2.5.jar:?]
+	... 14 more
+2018-10-17 14:52:59.670 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539780779509_Netreveal01IT_feature.png
+2018-10-17 14:56:02.741 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 14:56:12.818 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:56:14.867 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:56:14.954 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:56:15.400 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:56:15.959 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:56:16.026 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:56:20.502 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 14:56:20.530 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:56:20.531 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - cucumber.runtime.CucumberException: There are undefined steps
+cucumber.runtime.CucumberException: cucumber.runtime.CucumberException: There are undefined steps
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: cucumber.runtime.CucumberException: There are undefined steps
+	at cucumber.api.testng.FeatureResultListener.collectError(FeatureResultListener.java:60) ~[cucumber-testng-1.2.5.jar:?]
+	at cucumber.api.testng.FeatureResultListener.result(FeatureResultListener.java:45) ~[cucumber-testng-1.2.5.jar:?]
+	at cucumber.runtime.Runtime.runStep(Runtime.java:282) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runStep(StepContainer.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runSteps(StepContainer.java:39) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberScenario.run(CucumberScenario.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberFeature.run(CucumberFeature.java:165) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:63) ~[cucumber-testng-1.2.5.jar:?]
+	... 14 more
+2018-10-17 14:56:20.758 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539780980543_Netreveal01IT_feature.png
+2018-10-17 14:57:47.214 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 14:57:57.204 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:58:00.108 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:58:00.197 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:58:01.345 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:58:02.127 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:58:02.179 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:58:06.566 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 14:58:06.598 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:58:06.598 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - cucumber.runtime.CucumberException: There are undefined steps
+cucumber.runtime.CucumberException: cucumber.runtime.CucumberException: There are undefined steps
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: cucumber.runtime.CucumberException: There are undefined steps
+	at cucumber.api.testng.FeatureResultListener.collectError(FeatureResultListener.java:60) ~[cucumber-testng-1.2.5.jar:?]
+	at cucumber.api.testng.FeatureResultListener.result(FeatureResultListener.java:45) ~[cucumber-testng-1.2.5.jar:?]
+	at cucumber.runtime.Runtime.runStep(Runtime.java:282) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runStep(StepContainer.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runSteps(StepContainer.java:39) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberScenario.run(CucumberScenario.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberFeature.run(CucumberFeature.java:165) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:63) ~[cucumber-testng-1.2.5.jar:?]
+	... 14 more
+2018-10-17 14:58:06.814 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539781086611_Netreveal01IT_feature.png
+2018-10-17 14:59:15.534 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 14:59:25.170 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:59:27.280 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:59:27.326 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:59:27.528 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 14:59:28.898 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:59:28.958 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 14:59:33.892 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 14:59:34.049 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539781173920_Netreveal01IT_feature.png
+2018-10-17 14:59:34.050 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 14:59:34.050 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - cucumber.runtime.CucumberException: There are undefined steps
+cucumber.runtime.CucumberException: cucumber.runtime.CucumberException: There are undefined steps
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: cucumber.runtime.CucumberException: There are undefined steps
+	at cucumber.api.testng.FeatureResultListener.collectError(FeatureResultListener.java:60) ~[cucumber-testng-1.2.5.jar:?]
+	at cucumber.api.testng.FeatureResultListener.result(FeatureResultListener.java:45) ~[cucumber-testng-1.2.5.jar:?]
+	at cucumber.runtime.Runtime.runStep(Runtime.java:282) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runStep(StepContainer.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runSteps(StepContainer.java:39) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberScenario.run(CucumberScenario.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberFeature.run(CucumberFeature.java:165) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:63) ~[cucumber-testng-1.2.5.jar:?]
+	... 14 more
+2018-10-17 15:00:25.705 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Bikes01IT.Bikes01IT_feature
+2018-10-17 15:00:34.020 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Bikes01IT.Bikes01IT_feature
+2018-10-17 15:00:34.065 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Bikes02IT.Bikes02IT_feature
+2018-10-17 15:00:34.939 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Bikes02IT.Bikes02IT_feature
+2018-10-17 15:00:35.026 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:00:43.133 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Map03IT.Map03IT_feature
+2018-10-17 15:00:49.415 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Map03IT.Map03IT_feature
+2018-10-17 15:00:49.415 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - org.openqa.selenium.WebDriverException: TypeError: this.curBrowser.contentBrowser is null
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14108, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 3004da8a-3ca8-44c4-a1c3-b0db8995bba2
+cucumber.runtime.CucumberException: org.openqa.selenium.WebDriverException: TypeError: this.curBrowser.contentBrowser is null
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14108, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 3004da8a-3ca8-44c4-a1c3-b0db8995bba2
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Map03IT.Map03IT_feature(Map03IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: org.openqa.selenium.WebDriverException: TypeError: this.curBrowser.contentBrowser is null
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14108, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 3004da8a-3ca8-44c4-a1c3-b0db8995bba2
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:1.8.0_181]
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423) ~[?:1.8.0_181]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:548) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.get(RemoteWebDriver.java:276) ~[selenium-remote-driver-3.14.0.jar:?]
+	at com.frameworkium.core.ui.pages.BasePage.get(BasePage.java:72) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.google.pages.MapPage.open_aroundBody0(MapPage.java:20) ~[test-classes/:?]
+	at com.google.pages.MapPage$AjcClosure1.run(MapPage.java:1) ~[test-classes/:?]
+	at org.aspectj.runtime.reflect.JoinPointImpl.proceed(JoinPointImpl.java:149) ~[aspectjrt-1.9.1.jar:?]
+	at io.qameta.allure.aspects.StepsAspects.step(StepsAspects.java:51) ~[allure-java-commons-2.7.0.jar:?]
+	at com.google.pages.MapPage.open(MapPage.java:20) ~[test-classes/:?]
+	at com.google.glue.MapStepDefs.i_am_on_the_Google_Maps_page_aroundBody0(MapStepDefs.java:17) ~[test-classes/:?]
+	at com.google.glue.MapStepDefs$AjcClosure1.run(MapStepDefs.java:1) ~[test-classes/:?]
+	at org.aspectj.runtime.reflect.JoinPointImpl.proceed(JoinPointImpl.java:149) ~[aspectjrt-1.9.1.jar:?]
+	at io.qameta.allure.aspects.StepsAspects.step(StepsAspects.java:51) ~[allure-java-commons-2.7.0.jar:?]
+	at com.google.glue.MapStepDefs.i_am_on_the_Google_Maps_page(MapStepDefs.java:17) ~[test-classes/:?]
+	at ?.Given I am on the google maps page(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/Map.feature:9) ~[?:?]
+2018-10-17 15:00:49.703 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.ui.listeners.ScreenshotListener - Unable to take screenshot.
+org.openqa.selenium.NoSuchWindowException: Browsing context has been discarded
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14108, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 3004da8a-3ca8-44c4-a1c3-b0db8995bba2
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:1.8.0_181]
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423) ~[?:1.8.0_181]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:548) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:605) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.getScreenshotAs(RemoteWebDriver.java:294) ~[selenium-remote-driver-3.14.0.jar:?]
+	at com.frameworkium.core.ui.listeners.ScreenshotListener.writeScreenshotToFile(ScreenshotListener.java:75) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.listeners.ScreenshotListener.takeScreenshotAndSaveLocally(ScreenshotListener.java:56) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.listeners.ScreenshotListener.takeScreenshotAndSaveLocally(ScreenshotListener.java:40) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.listeners.ScreenshotListener.onTestFailure(ScreenshotListener.java:28) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at org.testng.internal.TestListenerHelper.runTestListeners(TestListenerHelper.java:67) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.runTestListeners(Invoker.java:1389) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:636) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+2018-10-17 15:00:49.751 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539781249438_Map03IT_feature.png
+2018-10-17 15:00:52.751 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:00:59.022 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal04IT.Netreveal04IT_feature
+2018-10-17 15:00:59.078 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal04IT.Netreveal04IT_feature
+2018-10-17 15:00:59.095 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - java.lang.NullPointerException: null value in entry: url=null
+cucumber.runtime.CucumberException: java.lang.NullPointerException: null value in entry: url=null
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal04IT.Netreveal04IT_feature(Netreveal04IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: java.lang.NullPointerException: null value in entry: url=null
+	at com.google.common.collect.CollectPreconditions.checkEntryNotNull(CollectPreconditions.java:32) ~[guava-26.0-jre.jar:?]
+	at com.google.common.collect.SingletonImmutableBiMap.<init>(SingletonImmutableBiMap.java:42) ~[guava-26.0-jre.jar:?]
+	at com.google.common.collect.ImmutableBiMap.of(ImmutableBiMap.java:72) ~[guava-26.0-jre.jar:?]
+	at com.google.common.collect.ImmutableMap.of(ImmutableMap.java:124) ~[guava-26.0-jre.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.get(RemoteWebDriver.java:276) ~[selenium-remote-driver-3.14.0.jar:?]
+	at com.frameworkium.core.ui.pages.BasePage.get(BasePage.java:72) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.netreveal.pages.NetRevealLoginPage.open(NetRevealLoginPage.java:22) ~[test-classes/:?]
+	at com.netreveal.glue.NetRevealStepDefs.iOpenNetRevealEnvironment(NetRevealStepDefs.java:75) ~[test-classes/:?]
+	at ?.Given I open NetReveal Environment(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:5) ~[?:?]
+2018-10-17 15:00:59.199 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539781259105_Netreveal04IT_feature.png
+2018-10-17 15:01:11.294 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:01:22.006 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Seleniumhq05IT.Seleniumhq05IT_feature
+2018-10-17 15:01:22.071 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Seleniumhq05IT.Seleniumhq05IT_feature
+2018-10-17 15:01:22.078 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - java.lang.NoClassDefFoundError: org/seleniumhq/pages/SeleniumHomePage
+cucumber.runtime.CucumberException: java.lang.NoClassDefFoundError: org/seleniumhq/pages/SeleniumHomePage
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Seleniumhq05IT.Seleniumhq05IT_feature(Seleniumhq05IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: java.lang.NoClassDefFoundError: org/seleniumhq/pages/SeleniumHomePage
+	at org.seleniumhq.glue.SeleniumHQStepDefs.open_aroundBody0(SeleniumHQStepDefs.java:15) ~[test-classes/:?]
+	at org.seleniumhq.glue.SeleniumHQStepDefs$AjcClosure1.run(SeleniumHQStepDefs.java:1) ~[test-classes/:?]
+	at org.aspectj.runtime.reflect.JoinPointImpl.proceed(JoinPointImpl.java:149) ~[aspectjrt-1.9.1.jar:?]
+	at io.qameta.allure.aspects.StepsAspects.step(StepsAspects.java:51) ~[allure-java-commons-2.7.0.jar:?]
+	at org.seleniumhq.glue.SeleniumHQStepDefs.open(SeleniumHQStepDefs.java:15) ~[test-classes/:?]
+	at ?.Given I am on the SeleniumHQ home page(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/SeleniumHQ.feature:9) ~[?:?]
+Caused by: java.lang.ClassNotFoundException: org.seleniumhq.pages.SeleniumHomePage
+	at java.net.URLClassLoader.findClass(URLClassLoader.java:381) ~[?:1.8.0_181]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:424) ~[?:1.8.0_181]
+	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:349) ~[?:1.8.0_181]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:357) ~[?:1.8.0_181]
+	at org.seleniumhq.glue.SeleniumHQStepDefs.open_aroundBody0(SeleniumHQStepDefs.java:15) ~[test-classes/:?]
+	at org.seleniumhq.glue.SeleniumHQStepDefs$AjcClosure1.run(SeleniumHQStepDefs.java:1) ~[test-classes/:?]
+	at org.aspectj.runtime.reflect.JoinPointImpl.proceed(JoinPointImpl.java:149) ~[aspectjrt-1.9.1.jar:?]
+	at io.qameta.allure.aspects.StepsAspects.step(StepsAspects.java:51) ~[allure-java-commons-2.7.0.jar:?]
+	at org.seleniumhq.glue.SeleniumHQStepDefs.open(SeleniumHQStepDefs.java:15) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at cucumber.runtime.Utils$1.call(Utils.java:40) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Timeout.timeout(Timeout.java:16) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Utils.invoke(Utils.java:34) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.java.JavaStepDefinition.execute(JavaStepDefinition.java:38) ~[cucumber-java-1.2.5.jar:?]
+	at cucumber.runtime.StepDefinitionMatch.runStep(StepDefinitionMatch.java:37) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Runtime.runStep(Runtime.java:300) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runStep(StepContainer.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runSteps(StepContainer.java:39) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberScenario.runBackground(CucumberScenario.java:59) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberScenario.run(CucumberScenario.java:42) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberFeature.run(CucumberFeature.java:165) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:63) ~[cucumber-testng-1.2.5.jar:?]
+	... 14 more
+2018-10-17 15:01:22.171 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539781282107_Seleniumhq05IT_feature.png
+2018-10-17 15:02:05.323 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Bikes01IT.Bikes01IT_feature
+2018-10-17 15:02:13.717 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Bikes01IT.Bikes01IT_feature
+2018-10-17 15:02:13.731 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Bikes02IT.Bikes02IT_feature
+2018-10-17 15:02:14.217 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Bikes02IT.Bikes02IT_feature
+2018-10-17 15:02:14.341 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:02:23.543 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Map03IT.Map03IT_feature
+2018-10-17 15:02:29.607 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapPage' successfully loaded
+2018-10-17 15:02:29.808 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapPage' successfully loaded
+2018-10-17 15:02:37.157 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapInfoPane' successfully loaded
+2018-10-17 15:02:37.604 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapInfoPane' successfully loaded
+2018-10-17 15:02:37.789 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Map03IT.Map03IT_feature
+2018-10-17 15:02:41.302 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:02:48.583 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal04IT.Netreveal04IT_feature
+2018-10-17 15:02:48.805 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539781368639_Netreveal04IT_feature.png
+2018-10-17 15:02:48.806 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal04IT.Netreveal04IT_feature
+2018-10-17 15:02:48.807 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - java.lang.NullPointerException: null value in entry: url=null
+cucumber.runtime.CucumberException: java.lang.NullPointerException: null value in entry: url=null
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal04IT.Netreveal04IT_feature(Netreveal04IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: java.lang.NullPointerException: null value in entry: url=null
+	at com.google.common.collect.CollectPreconditions.checkEntryNotNull(CollectPreconditions.java:32) ~[guava-26.0-jre.jar:?]
+	at com.google.common.collect.SingletonImmutableBiMap.<init>(SingletonImmutableBiMap.java:42) ~[guava-26.0-jre.jar:?]
+	at com.google.common.collect.ImmutableBiMap.of(ImmutableBiMap.java:72) ~[guava-26.0-jre.jar:?]
+	at com.google.common.collect.ImmutableMap.of(ImmutableMap.java:124) ~[guava-26.0-jre.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.get(RemoteWebDriver.java:276) ~[selenium-remote-driver-3.14.0.jar:?]
+	at com.frameworkium.core.ui.pages.BasePage.get(BasePage.java:72) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.netreveal.pages.NetRevealLoginPage.open(NetRevealLoginPage.java:22) ~[test-classes/:?]
+	at com.netreveal.glue.NetRevealStepDefs.iOpenNetRevealEnvironment(NetRevealStepDefs.java:75) ~[test-classes/:?]
+	at ?.Given I open NetReveal Environment(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:5) ~[?:?]
+2018-10-17 15:02:50.967 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:02:58.259 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Seleniumhq05IT.Seleniumhq05IT_feature
+2018-10-17 15:03:00.810 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.ui.listeners.ScreenshotListener - Unable to take screenshot.
+org.openqa.selenium.WebDriverException: Failed to decode response from marionette
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14864, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 01a2732a-1771-4d7c-8565-ba7da005966f
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:1.8.0_181]
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423) ~[?:1.8.0_181]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:548) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:605) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.getScreenshotAs(RemoteWebDriver.java:294) ~[selenium-remote-driver-3.14.0.jar:?]
+	at com.frameworkium.core.ui.listeners.ScreenshotListener.writeScreenshotToFile(ScreenshotListener.java:75) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.listeners.ScreenshotListener.takeScreenshotAndSaveLocally(ScreenshotListener.java:56) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.listeners.ScreenshotListener.takeScreenshotAndSaveLocally(ScreenshotListener.java:40) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.listeners.ScreenshotListener.onTestFailure(ScreenshotListener.java:28) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at org.testng.internal.TestListenerHelper.runTestListeners(TestListenerHelper.java:67) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.runTestListeners(Invoker.java:1389) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:636) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+2018-10-17 15:03:00.818 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539781379257_Seleniumhq05IT_feature.png
+2018-10-17 15:03:00.819 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Seleniumhq05IT.Seleniumhq05IT_feature
+2018-10-17 15:03:00.819 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - org.openqa.selenium.NoSuchWindowException: Browsing context has been discarded
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14864, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 01a2732a-1771-4d7c-8565-ba7da005966f
+cucumber.runtime.CucumberException: org.openqa.selenium.NoSuchWindowException: Browsing context has been discarded
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14864, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 01a2732a-1771-4d7c-8565-ba7da005966f
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Seleniumhq05IT.Seleniumhq05IT_feature(Seleniumhq05IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: org.openqa.selenium.NoSuchWindowException: Browsing context has been discarded
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14864, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 01a2732a-1771-4d7c-8565-ba7da005966f
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:1.8.0_181]
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423) ~[?:1.8.0_181]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:548) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.executeScript(RemoteWebDriver.java:485) ~[selenium-remote-driver-3.14.0.jar:?]
+	at com.frameworkium.core.ui.ExtraExpectedConditions.lambda$javascriptExpectedCondition$4(ExtraExpectedConditions.java:135) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.ExtraExpectedConditions$1.apply(ExtraExpectedConditions.java:145) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.ExtraExpectedConditions$1.apply(ExtraExpectedConditions.java:142) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:260) ~[selenium-support-3.14.0.jar:?]
+	at com.frameworkium.core.ui.js.JavascriptWait.waitForDocumentReady(JavascriptWait.java:44) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.js.JavascriptWait.waitForJavascriptEventsOnLoad(JavascriptWait.java:32) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.pages.BasePage.get(BasePage.java:122) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.pages.BasePage.get(BasePage.java:73) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.pages.PageFactory.newInstance(PageFactory.java:26) ~[frameworkium-core-3.0.0-BETA1.jar:?]
+	at org.seleniumhq.pages.SeleniumHomePage.open(SeleniumHomePage.java:14) ~[test-classes/:?]
+	at org.seleniumhq.glue.SeleniumHQStepDefs.open_aroundBody0(SeleniumHQStepDefs.java:15) ~[test-classes/:?]
+	at org.seleniumhq.glue.SeleniumHQStepDefs$AjcClosure1.run(SeleniumHQStepDefs.java:1) ~[test-classes/:?]
+	at org.aspectj.runtime.reflect.JoinPointImpl.proceed(JoinPointImpl.java:149) ~[aspectjrt-1.9.1.jar:?]
+	at io.qameta.allure.aspects.StepsAspects.step(StepsAspects.java:51) ~[allure-java-commons-2.7.0.jar:?]
+	at org.seleniumhq.glue.SeleniumHQStepDefs.open(SeleniumHQStepDefs.java:15) ~[test-classes/:?]
+	at ?.Given I am on the SeleniumHQ home page(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/SeleniumHQ.feature:9) ~[?:?]
+2018-10-17 15:03:00.884 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.ui.driver.lifecycle.SingleUseDriverLifecycle - Failed to quit browser.
+2018-10-17 15:03:00.885 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.lifecycle.SingleUseDriverLifecycle - Failed to quit browser
+org.openqa.selenium.SessionNotCreatedException: Tried to run command without establishing a connection
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14864, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 01a2732a-1771-4d7c-8565-ba7da005966f
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:1.8.0_181]
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423) ~[?:1.8.0_181]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:548) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:605) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.quit(RemoteWebDriver.java:448) ~[selenium-remote-driver-3.14.0.jar:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.openqa.selenium.support.events.EventFiringWebDriver.lambda$new$1(EventFiringWebDriver.java:105) ~[selenium-support-3.14.0.jar:?]
+	at com.sun.proxy.$Proxy54.quit(Unknown Source) ~[?:?]
+	at org.openqa.selenium.support.events.EventFiringWebDriver.quit(EventFiringWebDriver.java:211) ~[selenium-support-3.14.0.jar:?]
+	at com.frameworkium.core.ui.driver.lifecycle.SingleUseDriverLifecycle.tearDownDriver(SingleUseDriverLifecycle.java:45) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at com.frameworkium.core.ui.tests.BaseUITest.tearDownDriver(BaseUITest.java:101) [frameworkium-core-3.0.0-BETA1.jar:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) [testng-6.14.3.jar:?]
+	at org.testng.internal.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:59) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeConfigurationMethod(Invoker.java:458) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeConfigurations(Invoker.java:222) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:646) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+2018-10-17 15:04:54.149 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Bikes01IT.Bikes01IT_feature
+2018-10-17 15:05:01.765 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Bikes01IT.Bikes01IT_feature
+2018-10-17 15:05:01.797 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Bikes02IT.Bikes02IT_feature
+2018-10-17 15:05:07.380 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Bikes02IT.Bikes02IT_feature
+2018-10-17 15:05:07.506 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:05:20.466 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Map03IT.Map03IT_feature
+2018-10-17 15:05:28.389 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapPage' successfully loaded
+2018-10-17 15:05:28.601 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapPage' successfully loaded
+2018-10-17 15:05:35.797 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapInfoPane' successfully loaded
+2018-10-17 15:05:36.051 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapInfoPane' successfully loaded
+2018-10-17 15:05:36.148 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Map03IT.Map03IT_feature
+2018-10-17 15:06:20.188 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Bikes01IT.Bikes01IT_feature
+2018-10-17 15:06:29.143 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Bikes01IT.Bikes01IT_feature
+2018-10-17 15:06:29.199 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Bikes02IT.Bikes02IT_feature
+2018-10-17 15:06:29.771 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Bikes02IT.Bikes02IT_feature
+2018-10-17 15:06:29.890 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:06:38.631 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Map03IT.Map03IT_feature
+2018-10-17 15:06:44.893 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapPage' successfully loaded
+2018-10-17 15:06:45.139 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapPage' successfully loaded
+2018-10-17 15:07:00.203 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapInfoPane' successfully loaded
+2018-10-17 15:07:00.687 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.google.pages.MapInfoPane' successfully loaded
+2018-10-17 15:07:00.850 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Map03IT.Map03IT_feature
+2018-10-17 15:07:44.325 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:07:54.540 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:07:56.800 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:07:56.833 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:07:56.950 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:07:57.137 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:07:57.190 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:08:02.725 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.ui.listeners.ScreenshotListener - Written screenshot to D:\Users\damian.niemczal\repo\beast\target\screenshots\1539781682577_Netreveal01IT_feature.png
+2018-10-17 15:08:02.731 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - FAIL  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:08:02.731 [TestNG-test=Surefire test-1] ERROR com.frameworkium.core.common.listeners.TestListener - org.openqa.selenium.NoSuchElementException: Timed out after 5 seconds. Unable to locate the element
+cucumber.runtime.CucumberException: org.openqa.selenium.NoSuchElementException: Timed out after 5 seconds. Unable to locate the element
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:69) ~[cucumber-testng-1.2.5.jar:?]
+	at Netreveal01IT.Netreveal01IT_feature(Netreveal01IT.java:24) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:124) ~[testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:583) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:719) [testng-6.14.3.jar:?]
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:989) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:125) [testng-6.14.3.jar:?]
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:109) [testng-6.14.3.jar:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_181]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_181]
+	at java.lang.Thread.run(Thread.java:748) [?:1.8.0_181]
+Caused by: org.openqa.selenium.NoSuchElementException: Timed out after 5 seconds. Unable to locate the element
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator.findElement(AjaxElementLocator.java:123) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38) ~[selenium-support-3.14.0.jar:?]
+	at ru.yandex.qatools.htmlelements.loader.decorator.proxyhandlers.WebElementNamedProxyHandler.invoke(WebElementNamedProxyHandler.java:44) ~[htmlelements-java-1.19.jar:?]
+	at com.sun.proxy.$Proxy53.click(Unknown Source) ~[?:?]
+	at com.netreveal.pages.NetRevealHomePage.clickOnMainMenu(NetRevealHomePage.java:14) ~[test-classes/:?]
+	at com.netreveal.glue.NetRevealStepDefs.iCanClickOnMainMenu(NetRevealStepDefs.java:93) ~[test-classes/:?]
+	at ?.And I click on Main Menu(D:/Users/damian.niemczal/repo/beast/src/test/resources/features/NetReveal.feature:10) ~[?:?]
+Caused by: org.openqa.selenium.NoSuchElementException: Unable to locate element: #dd\-trigger
+For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html
+Build info: version: '3.14.0', revision: 'aacccce0', time: '2018-08-02T20:19:58.91Z'
+System info: host: 'ISVGD0LT0001249', ip: '192.168.198.1', os.name: 'Windows 7', os.arch: 'amd64', os.version: '6.1', java.version: '1.8.0_181'
+Driver info: org.openqa.selenium.firefox.FirefoxDriver
+Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 62.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:headless: false, moz:processID: 14688, moz:profile: D:\Users\damian.niemczal\Ap..., moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: XP, platformName: XP, platformVersion: 6.1, rotatable: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}}
+Session ID: 880da8d3-a803-4958-9988-41d9f5c26472
+*** Element info: {Using=id, value=dd-trigger}
+	at sun.reflect.GeneratedConstructorAccessor20.newInstance(Unknown Source) ~[?:?]
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:1.8.0_181]
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:423) ~[?:1.8.0_181]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:548) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:322) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.findElementById(RemoteWebDriver.java:368) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.By$ById.findElement(By.java:188) ~[selenium-api-3.14.0.jar:?]
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:314) ~[selenium-remote-driver-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:69) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator.access$001(AjaxElementLocator.java:39) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator$SlowLoadingElement.isLoaded(AjaxElementLocator.java:194) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.ui.SlowLoadableComponent.get(SlowLoadableComponent.java:78) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.AjaxElementLocator.findElement(AjaxElementLocator.java:119) ~[selenium-support-3.14.0.jar:?]
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38) ~[selenium-support-3.14.0.jar:?]
+	at ru.yandex.qatools.htmlelements.loader.decorator.proxyhandlers.WebElementNamedProxyHandler.invoke(WebElementNamedProxyHandler.java:44) ~[htmlelements-java-1.19.jar:?]
+	at com.sun.proxy.$Proxy53.click(Unknown Source) ~[?:?]
+	at com.netreveal.pages.NetRevealHomePage.clickOnMainMenu(NetRevealHomePage.java:14) ~[test-classes/:?]
+	at com.netreveal.glue.NetRevealStepDefs.iCanClickOnMainMenu(NetRevealStepDefs.java:93) ~[test-classes/:?]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_181]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_181]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_181]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_181]
+	at cucumber.runtime.Utils$1.call(Utils.java:40) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Timeout.timeout(Timeout.java:16) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Utils.invoke(Utils.java:34) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.java.JavaStepDefinition.execute(JavaStepDefinition.java:38) ~[cucumber-java-1.2.5.jar:?]
+	at cucumber.runtime.StepDefinitionMatch.runStep(StepDefinitionMatch.java:37) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.Runtime.runStep(Runtime.java:300) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runStep(StepContainer.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.StepContainer.runSteps(StepContainer.java:39) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberScenario.run(CucumberScenario.java:44) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.runtime.model.CucumberFeature.run(CucumberFeature.java:165) ~[cucumber-core-1.2.5.jar:?]
+	at cucumber.api.testng.TestNGCucumberRunner.runCucumber(TestNGCucumberRunner.java:63) ~[cucumber-testng-1.2.5.jar:?]
+	... 14 more
+2018-10-17 15:09:45.628 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:09:54.850 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:09:56.521 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:09:56.604 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:09:56.804 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:09:57.166 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:09:57.214 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:10:02.566 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:10:02.702 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:10:03.280 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:10:03.303 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:10:03.349 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:14:41.413 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:14:49.955 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:14:51.862 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:14:51.907 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:14:52.043 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:14:52.245 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:14:52.265 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:14:58.142 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:14:58.192 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:14:58.765 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:14:58.821 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:14:58.922 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:16:57.767 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:17:07.886 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:17:09.766 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:17:09.893 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:17:10.069 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:17:10.321 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:17:10.367 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:17:14.950 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:17:15.003 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:17:15.490 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:17:15.537 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:17:15.631 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:20:28.514 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:20:38.146 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:20:40.536 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:20:40.576 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:20:40.762 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:20:40.988 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:20:41.015 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:20:47.068 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:20:47.118 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:20:47.598 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:20:47.635 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:20:47.704 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:24:42.688 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:24:52.773 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:24:55.085 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:24:55.221 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:24:55.471 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:24:55.931 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:24:55.984 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:25:01.953 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:25:02.006 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:25:02.394 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:25:02.420 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:25:02.489 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:27:32.599 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:27:41.999 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:27:43.592 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:27:43.667 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:27:43.974 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:27:44.267 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:27:44.290 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:27:48.655 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:27:48.824 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:27:49.336 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:27:49.396 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:27:49.491 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:28:35.027 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:28:44.175 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:28:46.343 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:28:46.375 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:28:46.611 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:28:46.960 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:28:47.076 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:28:51.974 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:28:52.043 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:28:52.444 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:28:52.466 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:28:52.502 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:31:05.525 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:31:15.617 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:31:18.109 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:31:18.316 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:31:18.668 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:31:18.888 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:31:18.916 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:31:23.119 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:31:23.193 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:31:23.617 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:31:23.645 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:31:23.685 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:36:53.700 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.ui.driver.AbstractDriver - Browser Capabilities: Capabilities {acceptInsecureCerts: true, browserName: firefox}
+2018-10-17 15:37:03.680 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - START Netreveal01IT.Netreveal01IT_feature
+2018-10-17 15:37:05.393 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:37:05.418 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:37:05.556 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:37:05.792 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:37:05.838 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealHomePage' successfully loaded
+2018-10-17 15:37:10.117 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:37:20.163 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealMainMenuPage' successfully loaded
+2018-10-17 15:37:20.552 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:37:20.581 [TestNG-test=Surefire test-1] DEBUG com.frameworkium.core.common.reporting.allure.AllureLogger - Logged to allure: Page 'com.netreveal.pages.NetRevealLoginPage' successfully loaded
+2018-10-17 15:37:20.636 [TestNG-test=Surefire test-1] INFO  com.frameworkium.core.common.listeners.TestListener - PASS  Netreveal01IT.Netreveal01IT_feature

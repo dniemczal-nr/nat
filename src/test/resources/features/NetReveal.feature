@@ -1,7 +1,13 @@
 
+@NetReveal
 Feature: Test
-  @NetReveal
-  Scenario: A test for NetReveal Login
-    Given I am on the NetReveal LoginPage
-    When I log into NetReveal application by login: "admin" and password: "password"
-    Then I click on Main Menu
+    Background:
+      Given I open NetReveal Environment
+
+    Scenario: A test for NetReveal Login and Logout
+      Given I am on the NetReveal LoginPage
+      When I log into NetReveal application by login: "admin" and password: "password"
+      And I click on Main Menu
+      And I wait "5" seconds
+      And I click on Logout
+      Then I am on the NetReveal LoginPage

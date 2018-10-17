@@ -15,8 +15,15 @@ public class NetRevealLoginPage extends BasePage<NetRevealLoginPage> {
     @FindBy(id = "loginButton")
     private WebElement loginButton;
 
+    @FindBy(xpath = "/html/body/h1")
+    private WebElement header;
+
     public static NetRevealLoginPage open(String website) {
         return new NetRevealLoginPage().get(website);
+    }
+
+    public String getHeader() {
+        return header.getText();
     }
 
     public NetRevealHomePage loginToNetReveal(String login, String password) {
