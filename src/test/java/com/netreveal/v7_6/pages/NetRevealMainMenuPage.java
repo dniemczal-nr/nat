@@ -1,4 +1,4 @@
-package com.netreveal.pages;
+package com.netreveal.v7_6.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import cucumber.api.java.en.Then;

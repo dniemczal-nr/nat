@@ -12,7 +12,7 @@ import org.testng.annotations.*;
         monochrome = true,
         tags = {"~@ignore"},
         // NB: change these to match your glue packages.
-        glue = {"com.google.glue", "com.tfl.glue", "org.seleniumhq.glue", "com.netreveal.glue"})
+        glue = {"com.google.glue", "com.tfl.glue", "org.seleniumhq.glue", "com.netreveal.v7_6.glue"})
 public class DebuggingRunner extends BaseUITest {
     private TestNGCucumberRunner testNGCucumberRunner;
 

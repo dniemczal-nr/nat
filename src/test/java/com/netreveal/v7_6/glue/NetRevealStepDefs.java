@@ -1,6 +1,6 @@
-package com.netreveal.glue;
+package com.netreveal.v7_6.glue;
 
-import com.netreveal.pages.*;
+import com.netreveal.v7_6.pages.*;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.When;
 
