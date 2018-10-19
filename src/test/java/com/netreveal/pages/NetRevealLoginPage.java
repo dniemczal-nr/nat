@@ -29,7 +29,7 @@ public class NetRevealLoginPage extends BasePage<NetRevealLoginPage> {
     public NetRevealHomePage loginToNetReveal(String login, String password) {
         usernameField.sendKeys(login);
         passwordField.sendKeys(password);
-        loginButton.submit();
+        loginButton.click();
         return new NetRevealHomePage().get();
     }
 }
