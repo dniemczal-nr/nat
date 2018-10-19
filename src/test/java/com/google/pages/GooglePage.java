@@ -1,11 +1,9 @@
 package com.google.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import io.qameta.allure.Step;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
 
 public class GooglePage extends BasePage<GooglePage> {
 
