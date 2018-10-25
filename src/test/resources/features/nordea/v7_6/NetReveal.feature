@@ -1,4 +1,4 @@
-#mvn clean test -Dtags="@NetReveal" -Denv="http://iedc1nkmdevv0531:9090/netreveal/login.do"
+#mvn clean test -Dtags="@7.6" -Denv="http://iedc1nkmdevv0531:9090/netreveal/login.do"
 
 @NetReveal @7.6
 Feature: Test

@@ -19,14 +19,22 @@ public class NetRevealLoginPage extends BasePage<NetRevealLoginPage> {
     @FindBy(id = "screenId")
     private WebElement loginButton;
 
+    @FindBy(xpath = "/html/body/h1")
+    private WebElement header;
+
     public static NetRevealLoginPage open(String website) {
         return new NetRevealLoginPage().get(website);
     }
 
-    public NetRevealHomePage loginToNetReveal(String login, String password) {
+    public String getHeader() {
+        return getTitle();
+    }
+
+    public NetRevealHomePage loginToNetReveal(String login, String password) throws InterruptedException {
         usernameField.sendKeys(login);
         passwordField.sendKeys(password);
         loginButton.click();
+        Thread.sleep(15000);
         return new NetRevealHomePage().get();
     }
 }
