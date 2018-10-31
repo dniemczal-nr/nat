@@ -1,7 +1,7 @@
 #mvn clean test -Dtags="@7.6" -Denv="http://iedc1nkmdevv0531:9090/netreveal/login.do" -DNRversion="7.6"
 
 @NetReveal @7.6
-Feature: Test
+Feature: NetReveal sanity tests
     Background:
       Given I open NetReveal Environment
 
