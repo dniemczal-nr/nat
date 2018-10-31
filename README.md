@@ -1,84 +1,113 @@
 # BEAST - BAE Systems [![Build Status][status-svg]][status]
 
-This is BAE End-to-end Automation System Test a Cucumber implementation of [Frameworkium][frameworkium],
-it utilises [frameworkium-core][core] with an added BDD layer,
-provided by the Cucumber-JVM framework, to give you a BDD Automation solution.
+## Introduction
 
-This currently uses a Beta version of Frameworkium v3, so please report bugs here
-and we will fix them as soon as we can.
+BAE End-to-end Automation System Test
+This is Pre-Alpha version of BEAST. Please report bugs here and we will fix them as soon as possible.
+
+The project unifies previously created BAE Systems AI Technologies for Test Automation.
+
+It is created on the basis of Cucumber implementation of [Frameworkium v3][frameworkium] beta version,
+it utilises [frameworkium-core][core] with an added BDD layer, provided by the Cucumber-JVM framework, to give you a BDD Automation solution.
+It uses the extra level of abstraction to unify the test steps in the feature file for different versions of the NetReveal Application.
+
+## Requirements
+
+Latest versions of:
+- IntelliJ IDEA
+- Maven
+- Git
+- JDK
 
 ## Getting Started
 
-1. Clone this project `git clone https://github.com/Frameworkium/frameworkium-bdd.git`
-2. Create your own package for your project under `src/test/java`
-3. Add your package to a new `<package>` tag of the `<configuration>` 
+1. Be sure that you have GIT Client GEP Bitbucket Certificate: [Bitbucket - best practise](https://engineering/confluence/display/GEP/Bitbucket+-+best+practise)
+1.1. Download the GEP certificate from [HERE](https://engineering/confluence/download/attachments/438179422/csu.local.pem?version=1&modificationDate=1469602326000&api=v2)
+1.2. Open downloaded certificate in notepad and copy it's content
+1.3. Edit the default git certificate: ca-bundle.crt with notepad and paste the GEP certificate at the end of the file (the default git certificate usually is placed inside: C:\Program Files (x86)\Git\usr\ssl\certs)
+2. Clone this project using GIT
+2.1. Open Git Bash
+2.1.1. Configure Git for the first time `git config --global user.name "LastName, FirstName (Country City)"
+                                        git config --global user.email "firstname.lastname@baesystems.com"`
+2.2. Select location to which you want to clone the repository `cd folder-path`
+2.3. Clone this project `git clone https://yourfirstname.yourlastname@engineering/bitbucket/scm/testautoai/beast.git`
+3. Create your own package for your project under `src/test/java/com.netreveal`
+4. Add your package to a new `<package>` tag of the `<configuration>`
 section of the `cucumber-jvm-parallel-plugin` plugin in the `pom.xml`
 ```
    <glue>
      <package>com.your.package</package>
    </glue>
 ```
-4. Create a `glue` package within your project package where you will put all your step definition classes 
-5. Create a `pages` package within your project package where you will put your page object classes
-6. Create feature files in `src/test/resources/features`
-7. Run tests using `mvn clean verify`
+5. Create a `glue` package within your project package where you will put all your step definition classes
+6. Create a `pages` package within your project package where you will put your page object classes
+7. Create feature files in `src/test/resources/features.environment/version`
+8. Run tests using mvn commands
+
 
 ## Project Layout
 
-Frameworkium-BDD uses conventional Cucumber-JVM layout as shown below. the main 
-package and features package path is already configured within the `pom.xml` so 
-that TestNG knows where all the necessary components are when tests are run.
+BEAST uses conventional Cucumber-JVM layout as shown below.
+The NetReveal package and features package path is already configured within the `pom.xml`.
 
 The layout looks something like this
 
 ```
 .
-├── src/
-|    ├── test/
-|        ├── java/
-|        |   └── com.your.package/
-|        |       ├── glue/
-|        |       |   └──AStepClass.java  
-|        |       └── pages/
-|        |           └──PageObjectClass.java
-|        └── resources/
-|            ├── features/
-|            |	└── Feature_file.feature
-└── pom.xml
++-- src/
+|    +-- test/
+|        +-- java/
+|        |   +-- com.netreveal.common/
+|        |       +-- glue/
+|        |       |   +--NetRevealStepDefs.java
+|        |       +-- pages/
+|        |           +--AbstractPageObjectClass.java
+|        |   +-- com.netreveal.version/
+|        |       +-- glue/
+|        |       |   +--NetRevealStepDefs.java
+|        |       +-- pages/
+|        |           +--PageObjectClass.java
+|        +-- resources/
+|            +-- features.environment.version/
+|            |	+-- Feature_file.feature
++-- pom.xml
 ```
 
-An overview of some of the important packages 
+An overview of some of the important packages
 
-| Package/file  | Description | 
-| ------------- | ------------- | 
-| glue  | Contain your 'step definition' classes (e.g AStepClass.java) which join together the page object layer with the feature file | 
-| pages  | Contain page object classes  | 
+| Package/file  | Description |
+| ------------- | ------------- |
+| common | Abstract level of tests, unify the test steps in the feature file for different versions of the NetReveal Application |
+| glue  | Contain your 'step definition' classes (e.g NetRevealStepDefs.java) which join together the page object layer with the feature file |
+| pages  | Contain page object classes  |
 | features  | Contain your 'feature files' which hold all your test scenario's  |
 
 ## Running Tests
 
-### Command Line Options 
+### Command Line Options
 
-See the main [Frameworkium docs](https://frameworkium.github.io/#_pages/Command-Line-Options.md)
-for the full list of command line options.
-The only addition we have made is adding a `tags` parameter to select the
-cucumber tests you to run (this replaces the `tests` and `groups` TestNG parameters used in Frameworkium).
+Required to:
+- add a `env` parameter to provide the environment address for testing
+- add a `NRversion` parameter to select the appropriate version of the environment for testing
+
+Adding a `tags` parameter allows you to select the cucumber tests you to run e.g. @NetReveal.
+To see full list of command line options check [Frameworkium docs](https://frameworkium.github.io/#_pages/Command-Line-Options.md)
 
 #### Examples
 
-Run all tests with the @ui tag
+Run all tests with the @NetReveal tag
 ```
-mvn clean verify -Dtags=@ui
-```
-
-Run all test that DO NOT have the tag @wip
-```
-mvn clean verify -Dtags=~@wip
+mvn clean verify -Dtags=@NetReveal
 ```
 
-Run all test that have the tag @p1 OR @smoke
+Run all test that DO NOT have the tag @present
 ```
-mvn clean verify -Dtags=@p1,@smoke
+mvn clean verify -Dtags=~@present
+```
+
+Run all test that have the tag @user OR @app
+```
+mvn clean verify -Dtags=@user,@app
 ```
 
 Comprehensive docs on cucumber tagging can be found on the official
@@ -86,15 +115,7 @@ Comprehensive docs on cucumber tagging can be found on the official
 
 If no tag property is set all tests will be executed.
 
-### API tests
-
-Tag your API Scenarios with the `@api` tag so the correct `BaseAPITest` is
-configured, otherwise a browser window will be opened for each test, slowing it down!
-This also means you could have UI and API scenario's in the same feature file if you wished.
-
-You can also use one tag at the feature level to create an API runner for all tests in the feature file.
-
-### Parallel Execution 
+### Parallel Execution
 
 Parallel execution is available out the box in the same way as shown in the
 [Frameworkium docs](https://frameworkium.github.io/#_pages/Command-Line-Options.md).
@@ -103,24 +124,14 @@ It can also can be configured to use Selenium Grid (*[docs](https://frameworkium
 
 We achieve parallel execution by running multiple 'Runner' classes in parallel
 with different runner classes executing different tests.
-We use the [cucumber-jvm-parallel-plugin](https://github.com/temyers/cucumber-jvm-parallel-plugin), 
+We use the [cucumber-jvm-parallel-plugin](https://github.com/temyers/cucumber-jvm-parallel-plugin),
 it auto-generates a runner class in the target directory at runtime for each
-scenario which will then in turn be run in parallel if you are using selenium grid. 
+scenario which will then in turn be run in parallel if you are using selenium grid.
 
 ## Reporting
 
-The Allure reporting used in frameworkium is also used with this framework
-generated by running `mvn allure:report`.
-See the [main Frameworkium docs](https://frameworkium.github.io/#_pages/Allure-Reporting.md) for more info. 
-
-### Zephyr Integration 
-
-You can also report test results back to zephyr although a different tag is
-required from Frameworkium in the format `@TestCaseId(TEST-1)`.
-See the main Frameworkium *[docs](https://frameworkium.github.io/#_pages/ZephyrJiraLogging.md)* for more info 
-
-
-[status-svg]: https://travis-ci.org/Frameworkium/frameworkium-bdd.svg?branch=master
-[status]: https://travis-ci.org/Frameworkium/frameworkium-bdd
-[frameworkium]: https://github.com/Frameworkium/frameworkium
-[core]: https://github.com/Frameworkium/frameworkium-core
+BEAST has the implementation of two reporting methods. After the test is completed you can choose and use any of them.
+Cucumber Reproting used in BEAST is generated automatically after finishing the tests.
+See the [Maven Repository docs](https://mvnrepository.com/artifact/net.masterthought/cucumber-reporting) for more info.
+The Allure reporting used in BEAST is generated by running `mvn allure:report`.
+See the [main Frameworkium docs](https://frameworkium.github.io/#_pages/Allure-Reporting.md) for more info.
