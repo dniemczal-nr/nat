@@ -1,25 +1,21 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-
   <groupId>com.baesystems</groupId>
-  <artifactId>BEAST</artifactId>
-  <version>1.0-Version-0</version>
-
-  <!--<issueManagement>-->
-  <!--<system>github issues</system>-->
-  <!--<url>https://github.com/Frameworkium/frameworkium-bdd/issues</url>-->
-  <!--</issueManagement>-->
-  <!--<ciManagement>-->
-  <!--<url>https://travis-ci.org/Frameworkium/frameworkium-bdd</url>-->
-  <!--</ciManagement>-->
-
+  <artifactId>beast</artifactId>
+  <version>1.0-Version</version>
+  <name>BEAST</name>
+  <description>BAE End-to-end Automation System Tests</description>
+  <scm>
+    <connection>ssh://git@10.37.0.35:7999/testautoai/bae-sbe.git</connection>
+    <developerConnection>ssh://git@10.37.0.35:7999/testautoai/beast.git</developerConnection>
+    <tag>HEAD</tag>
+    <url>https://engineering/bitbucket/scm/testautoai/beast.git</url>
+  </scm>
   <properties>
     <!-- Versions need to match those in Frameworkium-core -->
     <aspectj.version>1.9.1</aspectj.version>
     <allure.version>2.7.0</allure.version>
-
     <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
     <threads>1</threads>
     <tags>~@ignore</tags>
@@ -27,23 +23,8 @@
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-
+    <info-cukes.version>1.2.5</info-cukes.version>
   </properties>
-
-  <name>BEAST</name>
-  <description>BAE End-to-end Automation System Tests</description>
-
-  <repositories>
-    <repository>
-      <id>jitpack.io</id>
-      <url>https://jitpack.io</url>
-    </repository>
-  </repositories>
-
-  <prerequisites>
-    <maven>3.1.1</maven>
-  </prerequisites>
-
   <dependencies>
     <dependency>
       <groupId>com.github.frameworkium</groupId>
@@ -60,20 +41,50 @@
     <dependency>
       <groupId>info.cukes</groupId>
       <artifactId>cucumber-java</artifactId>
-      <version>1.2.5</version>
+      <version>${info-cukes.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>info.cukes</groupId>
+      <artifactId>cucumber-core</artifactId>
+      <version>${info-cukes.version}</version>
     </dependency>
     <dependency>
       <groupId>info.cukes</groupId>
       <artifactId>cucumber-testng</artifactId>
-      <version>1.2.5</version>
+      <version>${info-cukes.version}</version>
     </dependency>
     <dependency>
       <groupId>io.qameta.allure</groupId>
       <artifactId>allure-cucumber-jvm</artifactId>
       <version>${allure.version}</version>
     </dependency>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-support</artifactId>
+      <version>3.14.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-api</artifactId>
+      <version>3.14.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.google.truth</groupId>
+      <artifactId>truth</artifactId>
+      <version>0.42</version>
+    </dependency>
+    <dependency>
+      <groupId>org.testng</groupId>
+      <artifactId>testng</artifactId>
+      <version>6.14.3</version>
+    </dependency>
   </dependencies>
-
+  <repositories>
+    <repository>
+      <id>jitpack.io</id>
+      <url>https://jitpack.io</url>
+    </repository>
+  </repositories>
   <build>
     <plugins>
       <!-- Checks for Checkstyle violations as part of the build -->
@@ -81,17 +92,13 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-checkstyle-plugin</artifactId>
         <version>3.0.0</version>
-        <dependencies>
-          <dependency>
-            <groupId>com.puppycrawl.tools</groupId>
-            <artifactId>checkstyle</artifactId>
-            <version>8.12</version>
-          </dependency>
-        </dependencies>
         <executions>
           <execution>
             <id>validate</id>
             <phase>validate</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
             <configuration>
               <configLocation>clean_code_rules/style.xml</configLocation>
               <encoding>UTF-8</encoding>
@@ -99,11 +106,101 @@
               <failsOnError>true</failsOnError>
               <includeTestSourceDirectory>true</includeTestSourceDirectory>
             </configuration>
+          </execution>
+        </executions>
+        <dependencies>
+          <dependency>
+            <groupId>com.puppycrawl.tools</groupId>
+            <artifactId>checkstyle</artifactId>
+            <version>8.12</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+      <!--SPOTBUG - plugin for code analyze-->
+      <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+        <version>3.1.3</version>
+        <executions>
+          <execution>
             <goals>
               <goal>check</goal>
             </goals>
           </execution>
         </executions>
+        <configuration>
+          <effort>Max</effort>
+          <threshold>Low</threshold>
+          <xmlOutput>true</xmlOutput>
+        </configuration>
+      </plugin>
+      <!--This plugin checks that maven pom file is sorted properly-->
+      <!--If not (build fail) use command: mvn com.github.ekryd.sortpom:sortpom-maven-plugin:sort -->
+      <plugin>
+        <groupId>com.github.ekryd.sortpom</groupId>
+        <artifactId>sortpom-maven-plugin</artifactId>
+        <version>2.8.0</version>
+        <executions>
+          <execution>
+            <id>sortpom</id>
+            <goals>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <keepBlankLines>true</keepBlankLines>
+          <verifyFail>Stop</verifyFail>
+        </configuration>
+      </plugin>
+        <!--Maven PMD plugin - check for duplicated code-->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-pmd-plugin</artifactId>
+        <version>3.8</version>
+        <executions>
+          <execution>
+            <id>pmd-pmd</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <excludeFromFailureFile>
+                src/main/resources/exclude-pmd.properties
+              </excludeFromFailureFile>
+            </configuration>
+          </execution>
+          <execution>
+            <id>pmd-cpd</id>
+            <goals>
+              <goal>cpd-check</goal>
+            </goals>
+            <configuration>
+              <excludeFromFailureFile>
+                src/main/resources/exclude-cpd.properties
+              </excludeFromFailureFile>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!--Maven dependency plugin - pom dependencies validator-->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>analyze</id>
+            <goals>
+              <goal>analyze-only</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <outputXML>true</outputXML>
+          <failOnWarning>true</failOnWarning>
+          <ignoreNonCompile>true</ignoreNonCompile>
+          <usedDependencies>io.qameta.allure:allure-cucumber-jvm</usedDependencies>
+        </configuration>
       </plugin>
 
       <!-- To compile all the lovely Java -->
@@ -152,6 +249,17 @@
                 <plugin>
                   <name>io.qameta.allure.cucumberjvm.AllureCucumberJvm</name>
                 </plugin>
+                <plugin>
+                  <name>json</name>
+                  <!--Optional file extension. For build in cucumber plugins a sensible default is provided. -->
+                  <extension>json</extension>
+                  <!--Optional output directory. Overrides cucumberOutputDirectory. Usefull when different
+                      plugins create files with the same extension-->
+                  <outputDirectory>target/json/report</outputDirectory>
+                </plugin>
+                <plugin>
+                  <name>pretty</name>
+                </plugin>
               </plugins>
               <tags>
                 <tag>${tags}</tag>
@@ -159,30 +267,63 @@
               <namingScheme>feature-title</namingScheme>
               <parallelScheme>SCENARIO</parallelScheme>
               <!-- Frameworkium custom template -->
-              <customVmTemplate>
-                src/test/resources/frameworkium-cucumber-runner.vm
-              </customVmTemplate>
+              <customVmTemplate>src/test/resources/frameworkium-cucumber-runner.vm</customVmTemplate>
             </configuration>
           </execution>
         </executions>
       </plugin>
 
+      <!--Generates htm report from json file-->
+      <plugin>
+        <groupId>net.masterthought</groupId>
+        <artifactId>maven-cucumber-reporting</artifactId>
+        <version>3.20.0</version>
+        <executions>
+          <execution>
+            <id>execution</id>
+            <phase>test</phase>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+            <configuration>
+              <projectName>BEAST</projectName>
+              <outputDirectory>${project.build.directory}/masterthought/cucumber-reports</outputDirectory>
+              <inputDirectory>${project.build.directory}/json/report</inputDirectory>
+              <jsonFiles>
+                <param>**/*.json</param>
+              </jsonFiles>
+              <checkBuildResult>true</checkBuildResult>
+            </configuration>
+
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>2.22.0</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>test</goal>
+            </goals>
+          </execution>
+        </executions>
+        <dependencies>
+          <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>${aspectj.version}</version>
+          </dependency>
+        </dependencies>
         <configuration>
           <parallel>classes</parallel>
           <threadCount>${threads}</threadCount>
           <systemPropertyVariables>
             <!-- For Frameworkium screenshots on test failure -->
-            <screenshotDirectory>
-              ${project.build.directory}/screenshots
-            </screenshotDirectory>
+            <screenshotDirectory>${project.build.directory}/screenshots</screenshotDirectory>
             <!-- Required for writing the allure results -->
-            <allure.results.directory>
-              ${project.build.directory}/allure-results
-            </allure.results.directory>
+            <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
           </systemPropertyVariables>
           <includes>
             <include>**/*IT.java</include>
@@ -192,22 +333,7 @@
           </argLine>
           <failIfNoTests>true</failIfNoTests>
         </configuration>
-        <dependencies>
-          <dependency>
-            <groupId>org.aspectj</groupId>
-            <artifactId>aspectjweaver</artifactId>
-            <version>${aspectj.version}</version>
-          </dependency>
-        </dependencies>
-        <executions>
-          <execution>
-            <goals>
-              <goal>test</goal>
-            </goals>
-          </execution>
-        </executions>
       </plugin>
-
       <!-- Allure2 -->
       <plugin>
         <groupId>io.qameta.allure</groupId>
@@ -220,5 +346,4 @@
       </plugin>
     </plugins>
   </build>
-
 </project>
