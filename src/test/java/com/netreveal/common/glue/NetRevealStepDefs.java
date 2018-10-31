@@ -1,8 +1,7 @@
 package com.netreveal.common.glue;
 
+import com.netreveal.common.factory.NetRevealVersionFactory;
 import com.netreveal.common.pages.*;
-import com.netreveal.v6_1.pages.NetRevealLoginPageV6_1;
-import com.netreveal.v7_6.pages.NetRevealLoginPageV7_6;
 import cucumber.api.java.en.*;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -19,12 +18,8 @@ public class NetRevealStepDefs {
     public void iOpenNetRevealEnvironment() {
         String environment = System.getProperty("env");
         String netRevealVersion = System.getProperty("NRversion");
-        if (netRevealVersion.equals("6.1")) {
-            netRevealLoginPage = new NetRevealLoginPageV6_1().get().open(environment);
-        } else {
-            netRevealLoginPage = new NetRevealLoginPageV7_6().open(environment);
-        }
-
+        netRevealLoginPage = NetRevealVersionFactory.getLoginPage(netRevealVersion);
+        netRevealLoginPage.get().open(environment);
     }
 
     @Then("^I am on the NetReveal LoginPage$")

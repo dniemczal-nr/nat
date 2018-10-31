@@ -1,7 +1,7 @@
 #mvn clean test -Dtags="@6.1" -Denv="http://vml-0649:7001/norkom/login.do" -DNRversion="6.1"
 
 @NetReveal @6.1
-Feature: Test
+Feature: NetReveal sanity tests for version 6.1
     Background:
       Given I open NetReveal Environment
 
