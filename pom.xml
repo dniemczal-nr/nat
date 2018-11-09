@@ -18,7 +18,6 @@
     <allure.version>2.7.0</allure.version>
     <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
     <threads>1</threads>
-    <tags>~@ignore</tags>
     <customArgLine/>
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -262,7 +261,6 @@
                 </plugin>
               </plugins>
               <tags>
-                <tag>${tags}</tag>
               </tags>
               <namingScheme>feature-title</namingScheme>
               <parallelScheme>SCENARIO</parallelScheme>

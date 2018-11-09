@@ -77,4 +77,3 @@ Feature: NetReveal sanity tests for version 7.6
       | user  | password   |
       | admin | password   |
       | user1 | myPassword |
-
