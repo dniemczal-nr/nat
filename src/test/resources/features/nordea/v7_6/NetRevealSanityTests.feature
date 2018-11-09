@@ -11,7 +11,7 @@ Feature: NetReveal sanity tests for version 7.6
       And I am logging out
       Then I am on the NetReveal LoginPage
 
-    ~@ignore
+  @ignore
   Scenario: A test for NetReveal User Creation with WLM Read-Only Role
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
