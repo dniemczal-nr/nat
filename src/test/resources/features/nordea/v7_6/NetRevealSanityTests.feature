@@ -29,6 +29,7 @@ Feature: NetReveal sanity tests for version 7.6
     Then I am choosing Users
     And I am clicking on "wlm_read-only" User from list
 
+  @ignore
   Scenario: A test for NetReveal User Creation with WLM Real Time investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
@@ -46,6 +47,7 @@ Feature: NetReveal sanity tests for version 7.6
     Then I am choosing Users
     And I am clicking on "wlm_real-time-investigator" User from list
 
+  @ignore
   Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
