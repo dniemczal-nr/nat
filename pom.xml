@@ -153,36 +153,7 @@
           <verifyFail>Stop</verifyFail>
         </configuration>
       </plugin>
-        <!--Maven PMD plugin - check for duplicated code-->
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-pmd-plugin</artifactId>
-        <version>3.8</version>
-        <executions>
-          <execution>
-            <id>pmd-pmd</id>
-            <goals>
-              <goal>check</goal>
-            </goals>
-            <configuration>
-              <excludeFromFailureFile>
-                src/main/resources/exclude-pmd.properties
-              </excludeFromFailureFile>
-            </configuration>
-          </execution>
-          <execution>
-            <id>pmd-cpd</id>
-            <goals>
-              <goal>cpd-check</goal>
-            </goals>
-            <configuration>
-              <excludeFromFailureFile>
-                src/main/resources/exclude-cpd.properties
-              </excludeFromFailureFile>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
+
       <!--Maven dependency plugin - pom dependencies validator-->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
