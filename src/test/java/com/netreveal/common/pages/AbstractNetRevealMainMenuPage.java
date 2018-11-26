@@ -17,4 +17,5 @@ public abstract class AbstractNetRevealMainMenuPage extends BasePage<AbstractNet
 
     public abstract AbstractNetRevealLoginPage clickOnLogout();
 
+    public abstract AbstractNetRevealUserCreatePage goToUserCreateSection();
 }

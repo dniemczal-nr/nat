@@ -7,7 +7,7 @@ import org.openqa.selenium.support.FindBy;
 
 public class NetRevealHomePageV7_6 extends AbstractNetRevealHomePage {
 
-    @FindBy(id = "dd-trigger")
+    @FindBy(css = "body > div.userHomePage > div.dd-menutrigger")
     private WebElement mainMenuButton;
 
     @Override

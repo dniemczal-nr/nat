@@ -29,6 +29,4 @@ public class NetRevealLoginPageV7_6 extends AbstractNetRevealLoginPage {
         loginButton.click();
         return new NetRevealHomePageV7_6().get();
     }
-
-
 }

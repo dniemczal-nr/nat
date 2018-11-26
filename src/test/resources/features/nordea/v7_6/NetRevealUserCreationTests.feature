@@ -1,0 +1,59 @@
+#mvn clean test -Dtags="@UserCreation_7.6" -Denv="http://iedc1nkmdevv0511:9090/netreveal/login.do" -DNRversion="7.6"
+#
+
+@UserCreation_7.6
+Feature: NetReveal user creation for version 7.6
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario: A test for NetReveal User Creation with WLM Read-Only Role
+    When I log into NetReveal application by login: "admin" and password: "password"
+    And I am on Main Menu
+    And I am choosing User Create
+    And on the page User Create I filling fields with value:
+      | field            | value         |
+      | Login            | wlm_read-only |
+      | Password         | Password1     |
+      | Confirm Password | Password1     |
+      | First Name       | wlm           |
+      | Last Name        | read-only     |
+    And I am saving User Create
+    And I am going to User Create Role Tab
+    And I am creating User Create Role with Role: "WLM Read-Only", Domain: "WLM", Organization Unit: "Group"
+    Then I am going to Users Section
+    And I am clicking on User Login from list
+
+  Scenario: A test for NetReveal User Creation with WLM Real Time investigator
+    When I log into NetReveal application by login: "admin" and password: "password"
+    And I am on Main Menu
+    And I am choosing User Create
+    And on the page User Create I filling fields with value:
+      | field            | value                      |
+      | Login            | wlm_real-time-investigator |
+      | Password         | Password1                  |
+      | Confirm Password | Password1                  |
+      | First Name       | wlm                        |
+      | Last Name        | real-time-investigator     |
+    And I am saving User Create
+
+    And I am going to User Create Role Tab
+    And I am creating User Create Role with Role: "WLM Real Time Investigator", Domain: "WLM", Organization Unit: "Group"
+    Then I am going to Users Section
+    And I am clicking on User Login from list
+
+  Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
+    When I log into NetReveal application by login: "admin" and password: "password"
+    And I am on Main Menu
+    And I am choosing User Create
+    And on the page User Create I filling fields with value:
+      | field            | value                             |
+      | Login            | wlm_real-time-senior-investigator |
+      | Password         | Password1                         |
+      | Confirm Password | Password1                         |
+      | First Name       | wlm                               |
+      | Last Name        | real-time-senior-investigator     |
+    And I am saving User Create
+    And I am going to User Create Role Tab
+    And I am creating User Create Role with Role: "WLM Real Time Senior Investigator", Domain: "WLM", Organization Unit: "Group"
+    Then I am going to Users Section
+    And I am clicking on User Login from list

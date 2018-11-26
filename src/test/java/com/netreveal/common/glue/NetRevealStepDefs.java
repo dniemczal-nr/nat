@@ -2,7 +2,12 @@ package com.netreveal.common.glue;
 
 import com.netreveal.common.factory.NetRevealVersionFactory;
 import com.netreveal.common.pages.*;
+import com.netreveal.common.support.SimpleSupport;
+import cucumber.api.DataTable;
 import cucumber.api.java.en.*;
+
+import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -13,6 +18,14 @@ public class NetRevealStepDefs {
     private AbstractNetRevealHomePage netRevealHomePage;
 
     private AbstractNetRevealMainMenuPage netRevealMainMenuPage;
+
+    private AbstractNetRevealUserCreatePage netRevealUserCreatePage;
+
+    private AbstractNetRevealUserDetailPage netRevealUserDetailPage;
+
+    private AbstractNetRevealUserPage netRevealUserPage;
+
+    private SimpleSupport simpleSupport;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -43,4 +56,42 @@ public class NetRevealStepDefs {
         netRevealLoginPage = netRevealMainMenuPage.clickOnLogout();
     }
 
+    @When("^I am choosing User Create$")
+    public void iAmChoosingUserCreate() {
+        netRevealUserCreatePage = netRevealMainMenuPage.goToUserCreateSection();
+    }
+
+    @When("^on the page User Create I filling fields with value:$")
+    public void onThePageUserCreateIFillingFieldsWithValue(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setNetRevealUser(list);
+        netRevealUserCreatePage.fillUserCreateFields(simpleSupport.getNetRevealUser());
+    }
+
+    @When("^I am saving User Create$")
+    public void iAmSavingUserCreate() {
+        netRevealUserDetailPage = netRevealUserCreatePage.saveUserCreated();
+    }
+
+    @When("^I am going to User Create Role Tab$")
+    public void iAmGoingToUserCreateRoleTab() {
+        netRevealUserDetailPage = netRevealUserDetailPage.goToRolesTab();
+    }
+
+    @When("^I am creating User Create Role with Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
+    public void iAmCreatingUserCreateRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
+        netRevealUserDetailPage = netRevealUserDetailPage.grantRoles(role, domain, unit);
+    }
+
+    @Then("^I am going to Users Section$")
+    public void iAmChoosingUsers() {
+        netRevealUserPage = netRevealUserDetailPage.goToUsers();
+    }
+
+    @Then("^I am clicking on User Login from list")
+    public void iAmClickingOnUserFromList()  {
+        netRevealUserDetailPage = netRevealUserPage.findUser(simpleSupport.getNetRevealUser().getLogin());
+
+    }
 }

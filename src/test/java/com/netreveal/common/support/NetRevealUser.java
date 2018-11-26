@@ -1,0 +1,55 @@
+package com.netreveal.common.support;
+
+public class NetRevealUser {
+
+    private String login;
+    private String password;
+    private String confirmPassword;
+    private String firstName;
+    private String lastName;
+
+    public String getLogin() {
+        return login;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    /**
+     *comment
+     **/
+    public void setValues(String field, String value) {
+        switch (field) {
+            case "Login":
+                login = value;
+                break;
+            case "Password":
+                password = value;
+                break;
+            case "Confirm Password":
+                confirmPassword = value;
+                break;
+            case "First Name":
+                firstName = value;
+                break;
+            case "Last Name":
+                lastName = value;
+                break;
+            default:
+                break;
+        }
+    }
+}
