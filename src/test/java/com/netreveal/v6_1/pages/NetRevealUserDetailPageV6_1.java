@@ -5,6 +5,7 @@ import com.netreveal.common.pages.AbstractNetRevealUserPage;
 
 public class NetRevealUserDetailPageV6_1 extends AbstractNetRevealUserDetailPage {
 
+    @Override
     public AbstractNetRevealUserPage goToUsers() {
         super.clickOnUsersLabel();
         return new NetRevealUserPageV6_1().get();

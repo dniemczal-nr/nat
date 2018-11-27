@@ -1,10 +1,12 @@
 package com.netreveal.common.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractNetRevealUserDetailPage> {
 
@@ -32,20 +34,24 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     @FindBy(linkText = "Users")
     private WebElement usersLabel;
 
+    private WebElement waitForElementVisibility(By locator) {
+        return new WebDriverWait(driver, 20)
+                .until(ExpectedConditions.presenceOfElementLocated(locator));
+    }
+
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
     }
 
     protected void clickOnUsersLabel() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(usersLabel).click().pause(5000).perform();
+        usersLabel = waitForElementVisibility(By.linkText("Users"));
         usersLabel.click();
     }
 
     public void goToRolesTab() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(rolesTab).click().pause(5000).perform();
+        rolesTab = waitForElementVisibility(By.cssSelector("#base_UserDetailRolestab"));
+        rolesTab.click();
     }
 
     public void grantRole(String role, String domain, String organization) {

@@ -19,13 +19,13 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     private WebElement administrationAuthentication;
 
     @FindBy(id = "home.administration:home.administration.authentication:base_usercreate.caption")
-    private  WebElement administrationAuthenticationUserCreate;
+    private WebElement administrationAuthenticationUserCreate;
 
     public AbstractNetRevealLoginPage clickOnLogout() {
         logout.click();
         return new NetRevealLoginPageV7_6().get();
     }
-    
+
     public void clickActionForElement(WebElement element) {
         Actions action = new Actions(driver);
         action.moveToElement(element).pause(3000).perform();

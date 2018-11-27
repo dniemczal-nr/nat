@@ -90,7 +90,7 @@ public class NetRevealStepDefs {
     }
 
     @Then("^I am clicking on User Login from list")
-    public void iAmClickingOnUserFromList()  {
+    public void iAmClickingOnUserFromList() {
         netRevealUserDetailPage = netRevealUserPage.findUser(simpleSupport.getNetRevealUser().getLogin());
     }
 }
