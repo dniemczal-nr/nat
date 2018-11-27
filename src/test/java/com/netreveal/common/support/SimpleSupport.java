@@ -17,10 +17,8 @@ public class SimpleSupport {
         for (int i = 0; i < list.size(); i++) {
             String field = list.get(i).get("field");
             String value = list.get(i).get("value");
-            StringBuilder stringBuilder = new StringBuilder(value);
             if (field.equals("Login")) {
-                stringBuilder.append(String.format("%1$tY%1$tm%1$td%1$tH%1$tM%1$tS", new Date()));
-                netRevealUser.setValues(field, stringBuilder.toString());
+                netRevealUser.setValues(field, value + new Date().getTime());
             } else {
                 netRevealUser.setValues(field, value);
             }

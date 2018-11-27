@@ -5,18 +5,8 @@ import com.netreveal.common.pages.AbstractNetRevealUserPage;
 
 public class NetRevealUserDetailPageV6_1 extends AbstractNetRevealUserDetailPage {
 
-    public AbstractNetRevealUserDetailPage goToRolesTab() {
-        super.clickRolesTab();
-        return new NetRevealUserDetailPageV6_1().get();
-    }
-
-    public AbstractNetRevealUserDetailPage grantRoles(String role, String domain, String organization) {
-        super.grantNewRole(role, domain, organization);
-        return new NetRevealUserDetailPageV6_1().get();
-    }
-
     public AbstractNetRevealUserPage goToUsers() {
-        super.goBackToUser();
+        super.clickOnUsersLabel();
         return new NetRevealUserPageV6_1().get();
     }
 }

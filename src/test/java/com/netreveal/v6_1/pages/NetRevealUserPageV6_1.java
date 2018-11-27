@@ -5,6 +5,7 @@ import com.netreveal.common.pages.AbstractNetRevealUserPage;
 
 public class NetRevealUserPageV6_1 extends AbstractNetRevealUserPage {
 
+    @Override
     public AbstractNetRevealUserDetailPage findUser(String login) {
         return new NetRevealUserDetailPageV6_1().get();
     }

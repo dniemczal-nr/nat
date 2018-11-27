@@ -28,9 +28,6 @@ public class NetRevealUser {
         return lastName;
     }
 
-    /**
-     *comment
-     **/
     public void setValues(String field, String value) {
         switch (field) {
             case "Login":

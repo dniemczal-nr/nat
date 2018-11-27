@@ -22,7 +22,7 @@ public abstract class AbstractNetRevealUserPage extends BasePage<AbstractNetReve
     protected void searchUserByLogin(String login) {
         searchUsersLoginTextbox.sendKeys(login);
         Actions actions = new Actions(driver);
-        actions.moveToElement(searchUsersLoginTextbox).pause(5000).perform();
+        actions.moveToElement(searchUsersLoginTextbox).pause(8000).perform();
         existedUserByLogin.click();
     }
 

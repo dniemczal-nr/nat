@@ -56,8 +56,8 @@ public class NetRevealStepDefs {
         netRevealLoginPage = netRevealMainMenuPage.clickOnLogout();
     }
 
-    @When("^I am choosing User Create$")
-    public void iAmChoosingUserCreate() {
+    @When("^I am choosing User Create Section$")
+    public void iAmChoosingUserCreateSection() {
         netRevealUserCreatePage = netRevealMainMenuPage.goToUserCreateSection();
     }
 
@@ -66,22 +66,22 @@ public class NetRevealStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setNetRevealUser(list);
-        netRevealUserCreatePage.fillUserCreateFields(simpleSupport.getNetRevealUser());
+        netRevealUserCreatePage.fillUserFields(simpleSupport.getNetRevealUser());
     }
 
     @When("^I am saving User Create$")
     public void iAmSavingUserCreate() {
-        netRevealUserDetailPage = netRevealUserCreatePage.saveUserCreated();
+        netRevealUserDetailPage = netRevealUserCreatePage.saveCreatedUser();
     }
 
     @When("^I am going to User Create Role Tab$")
     public void iAmGoingToUserCreateRoleTab() {
-        netRevealUserDetailPage = netRevealUserDetailPage.goToRolesTab();
+        netRevealUserDetailPage.goToRolesTab();
     }
 
-    @When("^I am creating User Create Role with Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
+    @When("^I am creating user role with values - Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
     public void iAmCreatingUserCreateRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
-        netRevealUserDetailPage = netRevealUserDetailPage.grantRoles(role, domain, unit);
+        netRevealUserDetailPage.grantRole(role, domain, unit);
     }
 
     @Then("^I am going to Users Section$")
@@ -92,6 +92,5 @@ public class NetRevealStepDefs {
     @Then("^I am clicking on User Login from list")
     public void iAmClickingOnUserFromList()  {
         netRevealUserDetailPage = netRevealUserPage.findUser(simpleSupport.getNetRevealUser().getLogin());
-
     }
 }

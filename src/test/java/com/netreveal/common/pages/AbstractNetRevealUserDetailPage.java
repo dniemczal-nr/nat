@@ -32,33 +32,29 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     @FindBy(linkText = "Users")
     private WebElement usersLabel;
 
-    protected void clickRolesTab() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(rolesTab).click().pause(5000).perform();
-    }
-
-    protected void goBackToUser() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(usersLabel).click().pause(5000).perform();
-        usersLabel.click();
-    }
-
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
     }
 
-    protected void grantNewRole(String role, String domain, String organization) {
+    protected void clickOnUsersLabel() {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(usersLabel).click().pause(5000).perform();
+        usersLabel.click();
+    }
+
+    public void goToRolesTab() {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(rolesTab).click().pause(5000).perform();
+    }
+
+    public void grantRole(String role, String domain, String organization) {
         addNewRoleButton.click();
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
         grantButton.click();
     }
-
-    public abstract AbstractNetRevealUserDetailPage goToRolesTab();
-
-    public abstract AbstractNetRevealUserDetailPage grantRoles(String role, String domain, String organization);
 
     public abstract AbstractNetRevealUserPage goToUsers();
 }

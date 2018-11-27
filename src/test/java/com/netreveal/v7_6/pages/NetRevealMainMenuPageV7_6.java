@@ -25,12 +25,13 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
         logout.click();
         return new NetRevealLoginPageV7_6().get();
     }
-
+    
     public void clickActionForElement(WebElement element) {
         Actions action = new Actions(driver);
         action.moveToElement(element).pause(3000).perform();
     }
 
+    @Override
     public AbstractNetRevealUserCreatePage goToUserCreateSection() {
         clickActionForElement(administration);
         clickActionForElement(administrationAuthentication);
