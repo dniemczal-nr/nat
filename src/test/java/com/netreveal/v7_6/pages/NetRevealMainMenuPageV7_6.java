@@ -28,7 +28,7 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
 
     public void clickActionForElement(WebElement element) {
         Actions action = new Actions(driver);
-        action.moveToElement(element).pause(3000).perform();
+        action.moveToElement(element).pause(1000).perform();
     }
 
     @Override

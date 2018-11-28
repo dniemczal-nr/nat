@@ -34,8 +34,11 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     @FindBy(linkText = "Users")
     private WebElement usersLabel;
 
-    private WebElement waitForElementVisibility(By locator) {
-        return new WebDriverWait(driver, 20)
+    @FindBy(css = "#base_UserDetailRoles_interactiveListTable_wrapper")
+    private WebElement interactiveListTable;
+
+    private void waitForElementVisibility(By locator) {
+        new WebDriverWait(driver, 20)
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
@@ -45,21 +48,24 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     }
 
     protected void clickOnUsersLabel() {
-        usersLabel = waitForElementVisibility(By.linkText("Users"));
         usersLabel.click();
     }
 
     public void goToRolesTab() {
-        rolesTab = waitForElementVisibility(By.cssSelector("#base_UserDetailRolestab"));
         rolesTab.click();
     }
 
+    /**
+     *In method: wait needed to load the screen before and after the action
+     **/
     public void grantRole(String role, String domain, String organization) {
+        waitForElementVisibility(By.cssSelector("#base_UserDetailRoles_interactiveListTable_wrapper"));
         addNewRoleButton.click();
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
         grantButton.click();
+        waitForElementVisibility(By.cssSelector("#base_UserDetailRoles_interactiveListTable_wrapper"));
     }
 
     public abstract AbstractNetRevealUserPage goToUsers();

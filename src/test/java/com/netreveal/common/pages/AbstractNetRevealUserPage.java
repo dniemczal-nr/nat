@@ -9,28 +9,34 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class AbstractNetRevealUserPage extends BasePage<AbstractNetRevealUserPage> {
 
-    @FindBy(id = "base_userSearchResults_interactiveListTable")
+    @FindBy(css = "#base_userSearchResults_interactiveListTable")
     private WebElement interactiveListTable;
 
     @FindBy(css = "#base_userSearchResults_interactiveListTable_base_Users_Login_RO_filterCell_0")
     private WebElement searchUsersLoginTextbox;
 
-    private WebElement waitForElementVisibility(By locator) {
-        return new WebDriverWait(driver, 20)
-                .until(ExpectedConditions.presenceOfElementLocated(locator));
-    }
+    @FindBy(css = "#base_userSearchResults_interactiveListTable_processing")
+    private WebElement interactiveListTableProcessing;
 
     @FindBy(css = "#base_userSearchResults_interactiveListTable > tbody > tr:nth-child(1) > td.LOGIN.sorting_1 > a")
     private WebElement existedUserByLogin;
 
-    @FindBy(id = "base_userSearchResults_interactiveListTable_processing")
-    private WebElement processingLabel;
+    private WebElement waitForElementVisibility(By locator) {
+        return new WebDriverWait(driver, 30)
+                .until(ExpectedConditions.presenceOfElementLocated(locator));
+    }
+
+    private void waitForElementInvisibility(WebElement element) {
+        new WebDriverWait(driver, 25).until(ExpectedConditions.invisibilityOf(element));
+    }
 
     protected void searchUserByLogin(String login) {
         searchUsersLoginTextbox = waitForElementVisibility(By
                 .cssSelector("#base_userSearchResults_interactiveListTable_base_Users_Login_RO_filterCell_0"));
         searchUsersLoginTextbox.sendKeys(login);
-        existedUserByLogin.click();
+        waitForElementInvisibility(interactiveListTableProcessing);
+        waitForElementVisibility(By.cssSelector("#base_userSearchResults_interactiveListTable > "
+                + "tbody > tr:nth-child(1) > td.LOGIN.sorting_1 > a"));
     }
 
     public abstract AbstractNetRevealUserDetailPage findUser(String login);
