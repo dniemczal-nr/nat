@@ -4,10 +4,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
-//**********************************************************************************************************
-//Author: Onur Baskirt
-//Description: PropertyManager class reads global configurations and use them during test execution.
-//**********************************************************************************************************
 public class PropertyManager {
 
     private static PropertyManager instance;
@@ -16,8 +12,6 @@ public class PropertyManager {
     private String urlV76;
     private String urlDefault;
 
-
-    //Create a Singleton instance. We need only one instance of Property Manager.
     public static PropertyManager getInstance() {
         if (instance == null) {
             synchronized (lock) {
@@ -28,24 +22,19 @@ public class PropertyManager {
         return instance;
     }
 
-    //Get all configuration data and assign to related fields.
     private void loadData() {
-        //Declare a properties object
         Properties prop = new Properties();
         String propertyFilePath = "src/test/resources/config/environment.properties";
 
-        //Read configuration.properties file
         try {
             prop.load(new FileInputStream(propertyFilePath));
         } catch (IOException e) {
-            System.out.println("Configuration properties file cannot be found");
+            System.out.println("Environment properties file cannot be found");
         }
 
-        //Get properties from configuration.properties
         urlV61 = prop.getProperty("urlV6.1");
         urlV76 = prop.getProperty("urlV7.6");
         urlDefault = prop.getProperty("urlDefault");
-
     }
 
     public String getUrlV76() {
