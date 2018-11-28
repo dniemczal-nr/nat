@@ -55,9 +55,6 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
         rolesTab.click();
     }
 
-    /**
-     *In method: wait needed to load the screen before and after the action
-     **/
     public void grantRole(String role, String domain, String organization) {
         waitForElementVisibility(By.cssSelector("#base_UserDetailRoles_interactiveListTable_wrapper"));
         addNewRoleButton.click();

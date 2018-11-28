@@ -25,9 +25,6 @@ public abstract class AbstractNetRevealUserCreatePage extends BasePage<AbstractN
     @FindBy(id = "save")
     private WebElement saveButton;
 
-    /**
-     *Method of checking which element is to be filled with content
-     **/
     public void fillUserFields(NetRevealUser netRevealUser) {
         if (!netRevealUser.getLogin().isEmpty()) {
             loginField.sendKeys(netRevealUser.getLogin());
