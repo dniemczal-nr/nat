@@ -10,6 +10,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractNetRevealUserDetailPage> {
 
+    private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";
+
     @FindBy(css = "#base_UserDetailRolestab")
     private WebElement rolesTab;
 
@@ -56,13 +58,13 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     }
 
     public void grantRole(String role, String domain, String organization) {
-        waitForElementVisibility(By.cssSelector("#base_UserDetailRoles_interactiveListTable_wrapper"));
+        waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
         addNewRoleButton.click();
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
         grantButton.click();
-        waitForElementVisibility(By.cssSelector("#base_UserDetailRoles_interactiveListTable_wrapper"));
+        waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }
 
     public abstract AbstractNetRevealUserPage goToUsers();
