@@ -3,6 +3,7 @@ package com.netreveal.v7_6.pages;
 import com.netreveal.common.pages.AbstractNetRevealHomePage;
 import com.netreveal.common.pages.AbstractNetRevealMainMenuPage;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class NetRevealHomePageV7_6 extends AbstractNetRevealHomePage {
@@ -17,7 +18,8 @@ public class NetRevealHomePageV7_6 extends AbstractNetRevealHomePage {
 
     @Override
     public AbstractNetRevealMainMenuPage goToMainMenuSection() {
-        mainMenuButton.click();
+        Actions action = new Actions(driver);
+        action.moveToElement(mainMenuButton).click().pause(2000).perform();
         return new NetRevealMainMenuPageV7_6().get();
     }
 }

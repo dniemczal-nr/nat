@@ -15,7 +15,7 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     @FindBy(css = "#base_UserDetailRolestab")
     private WebElement rolesTab;
 
-    @FindBy(id = "base_UserDetailRolesbase_UserGrantRole10_spanicon")
+    @FindBy(css = "#base_UserDetailRolesbase_UserGrantRole10_spanicon")
     private WebElement addNewRoleButton;
 
     @FindBy(css = "#base_UserGrantNewRole__ROLE_ID")

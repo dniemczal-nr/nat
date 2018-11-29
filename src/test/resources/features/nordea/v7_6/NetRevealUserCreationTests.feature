@@ -1,4 +1,4 @@
-#mvn clean test -Dtags="@UserCreation_7.6" -Denv="http://iedc1nkmdevv0511:9090/netreveal/login.do" -DNRversion="7.6"
+#mvn clean test -Dtags="@UserCreation_7.6" -DNRversion="7.6"
 
 @NetReveal_7.6
 @UserCreation_7.6
