@@ -72,8 +72,8 @@ public class NetRevealStepDefs {
         netRevealUserCreatePage = netRevealMainMenuPage.goToUserCreateSection();
     }
 
-    @When("^on the page User Create I filling fields with value:$")
-    public void onThePageUserCreateIFillingFieldsWithValue(DataTable dataTable) {
+    @When("^on the page User Create I filling fields with value and random id added to login:$")
+    public void onThePageUserCreateIFillingFieldsWithValueAndRandomIdAddedToLogin(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setNetRevealUser(list);
@@ -96,7 +96,7 @@ public class NetRevealStepDefs {
     }
 
     @Then("^I am going to Users Section$")
-    public void iAmChoosingUsers() {
+    public void iAmGoingToUserSection() {
         netRevealUserPage = netRevealUserDetailPage.goToUsers();
     }
 
