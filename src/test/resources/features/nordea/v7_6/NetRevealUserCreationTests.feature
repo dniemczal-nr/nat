@@ -11,7 +11,7 @@ Feature: NetReveal user creation for version 7.6
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
     And I am choosing User Create Section
-    And on the page User Create I filling fields with value:
+    And on the page User Create I filling fields with value and random id added to login:
       | field            | value         |
       | Login            | wlm_read-only |
       | Password         | Password1     |
@@ -28,7 +28,7 @@ Feature: NetReveal user creation for version 7.6
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
     And I am choosing User Create Section
-    And on the page User Create I filling fields with value:
+    And on the page User Create I filling fields with value and random id added to login:
       | field            | value                      |
       | Login            | wlm_real-time-investigator |
       | Password         | Password1                  |
@@ -46,7 +46,7 @@ Feature: NetReveal user creation for version 7.6
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
     And I am choosing User Create Section
-    And on the page User Create I filling fields with value:
+    And on the page User Create I filling fields with value and random id added to login:
       | field            | value                             |
       | Login            | wlm_real-time-senior-investigator |
       | Password         | Password1                         |

@@ -27,7 +27,7 @@ public abstract class AbstractNetRevealUserPage extends BasePage<AbstractNetReve
     }
 
     private void waitForElementInvisibility(WebElement element) {
-        new WebDriverWait(driver, 25).until(ExpectedConditions.invisibilityOf(element));
+        new WebDriverWait(driver, 30).until(ExpectedConditions.invisibilityOf(element));
     }
 
     protected void searchUserByLogin(String login) {
