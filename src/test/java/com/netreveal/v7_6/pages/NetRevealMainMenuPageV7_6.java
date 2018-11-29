@@ -18,7 +18,8 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     @FindBy(id = "home.administration:home.administration.authentication")
     private WebElement administrationAuthentication;
 
-    @FindBy(id = "home.administration:home.administration.authentication:base_usercreate.caption")
+    @FindBy(css = "#home\\2e administration\\3a home\\2e administration\\"
+            + "2e authentication\\3a base_usercreate\\2e caption")
     private WebElement administrationAuthenticationUserCreate;
 
     public AbstractNetRevealLoginPage clickOnLogout() {
