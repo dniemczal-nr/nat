@@ -212,7 +212,7 @@
       <property name="allowMissingParamTags" value="true"/>
       <property name="allowMissingThrowsTags" value="true"/>
       <property name="allowMissingReturnTag" value="true"/>
-      <property name="minLineCount" value="5"/>
+      <property name="minLineCount" value="20"/>
       <property name="allowedAnnotations"
                 value="Override, Test, Before, After, Given, When, Then"/>
       <property name="allowThrowsTagsForSubclasses" value="true"/>

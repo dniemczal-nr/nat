@@ -10,10 +10,12 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractNetRevealUserDetailPage> {
 
+    private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";
+
     @FindBy(css = "#base_UserDetailRolestab")
     private WebElement rolesTab;
 
-    @FindBy(id = "base_UserDetailRolesbase_UserGrantRole10_spanicon")
+    @FindBy(css = "#base_UserDetailRolesbase_UserGrantRole10_spanicon")
     private WebElement addNewRoleButton;
 
     @FindBy(css = "#base_UserGrantNewRole__ROLE_ID")
@@ -34,8 +36,11 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     @FindBy(linkText = "Users")
     private WebElement usersLabel;
 
-    private WebElement waitForElementVisibility(By locator) {
-        return new WebDriverWait(driver, 20)
+    @FindBy(css = "#base_UserDetailRoles_interactiveListTable_wrapper")
+    private WebElement interactiveListTable;
+
+    private void waitForElementVisibility(By locator) {
+        new WebDriverWait(driver, 20)
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
@@ -45,21 +50,21 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     }
 
     protected void clickOnUsersLabel() {
-        usersLabel = waitForElementVisibility(By.linkText("Users"));
         usersLabel.click();
     }
 
     public void goToRolesTab() {
-        rolesTab = waitForElementVisibility(By.cssSelector("#base_UserDetailRolestab"));
         rolesTab.click();
     }
 
     public void grantRole(String role, String domain, String organization) {
+        waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
         addNewRoleButton.click();
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
         grantButton.click();
+        waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }
 
     public abstract AbstractNetRevealUserPage goToUsers();
