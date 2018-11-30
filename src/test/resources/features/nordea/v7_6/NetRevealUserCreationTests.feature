@@ -1,6 +1,7 @@
 #mvn clean test -Dtags="@UserCreation_7.6" -DNRversion="7.6"
 
 @NetReveal_7.6
+@NetRevealNonSanity_7.6
 @UserCreation_7.6
 Feature: NetReveal user creation for version 7.6
 
