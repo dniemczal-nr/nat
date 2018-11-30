@@ -1,9 +1,9 @@
 package com.netreveal.common.glue;
 
+import com.netreveal.NetRevealVersion;
 import com.netreveal.common.factory.NetRevealVersionFactory;
 import com.netreveal.common.pages.*;
 import com.netreveal.common.support.SimpleSupport;
-import com.utilities.PropertyManager;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.*;
 
@@ -30,19 +30,9 @@ public class NetRevealStepDefs {
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        String environment;
         String netRevealVersion = System.getProperty("NRversion");
-        switch (netRevealVersion) {
-            case "6.1":
-                environment = PropertyManager.getInstance().getUrlV61();
-                break;
-            case "7.6":
-                environment = PropertyManager.getInstance().getUrlV76();
-                break;
-            default:
-                environment = PropertyManager.getInstance().getUrlDefault();
-        }
-        netRevealLoginPage = NetRevealVersionFactory.getLoginPage(netRevealVersion);
+        String environment = NetRevealVersionFactory.setEnvironment(NetRevealVersion.fromString(netRevealVersion));
+        netRevealLoginPage = NetRevealVersionFactory.getLoginPage(NetRevealVersion.fromString(netRevealVersion));
         netRevealLoginPage.get().open(environment);
     }
 

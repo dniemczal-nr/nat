@@ -6,11 +6,9 @@ import java.util.Properties;
 
 public class PropertyManager {
 
-    private static PropertyManager instance;
+    public static final Properties properties = new Properties();
     private static final Object lock = new Object();
-    private String urlV61;
-    private String urlV76;
-    private String urlDefault;
+    private static PropertyManager instance;
 
     public static PropertyManager getInstance() {
         if (instance == null) {
@@ -23,30 +21,12 @@ public class PropertyManager {
     }
 
     private void loadData() {
-        Properties prop = new Properties();
         String propertyFilePath = "src/test/resources/config/environment.properties";
-
         try {
-            prop.load(new FileInputStream(propertyFilePath));
+            properties.load(new FileInputStream(propertyFilePath));
         } catch (IOException e) {
             System.out.println("Environment properties file cannot be found");
         }
-
-        urlV61 = prop.getProperty("urlV6.1");
-        urlV76 = prop.getProperty("urlV7.6");
-        urlDefault = prop.getProperty("urlDefault");
-    }
-
-    public String getUrlV76() {
-        return urlV76;
-    }
-
-    public String getUrlV61() {
-        return urlV61;
-    }
-
-    public String getUrlDefault() {
-        return urlDefault;
     }
 
 }
