@@ -303,6 +303,7 @@
             -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
           </argLine>
           <failIfNoTests>true</failIfNoTests>
+          <testFailureIgnore>true</testFailureIgnore>
         </configuration>
       </plugin>
       <!-- Allure2 -->
