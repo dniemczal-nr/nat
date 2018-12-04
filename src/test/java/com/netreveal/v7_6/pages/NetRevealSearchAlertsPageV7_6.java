@@ -8,5 +8,4 @@ public class NetRevealSearchAlertsPageV7_6 extends AbstractNetRevealSearchAlerts
     public AbstractNetRevealSearchAlertsPage getNetRevealSearchAlertsPage() {
         return new NetRevealSearchAlertsPageV7_6().get();
     }
-
 }

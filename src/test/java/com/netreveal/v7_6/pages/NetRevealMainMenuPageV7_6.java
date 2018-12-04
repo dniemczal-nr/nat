@@ -18,8 +18,7 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     @FindBy(id = "home.administration:home.administration.authentication")
     private WebElement administrationAuthentication;
 
-    @FindBy(css = "#home\\2e administration\\3a home\\2e administration\\"
-            + "2e authentication\\3a base_usercreate\\2e caption")
+    @FindBy(id = "home.administration:home.administration.authentication:base_usercreate.caption")
     private WebElement administrationAuthenticationUserCreate;
 
     public AbstractNetRevealLoginPage clickOnLogout() {
@@ -36,7 +35,7 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     public AbstractNetRevealUserCreatePage goToUserCreateSection() {
         moveToElementAction(administration).pause(3000).perform();
         moveToElementAction(administrationAuthentication).pause(3000).perform();
-        moveToElementAction(administrationAuthenticationUserCreate).click().perform();
+        administrationAuthenticationUserCreate.click();
         return new NetRevealUserCreatePageV7_6().get();
     }
 }

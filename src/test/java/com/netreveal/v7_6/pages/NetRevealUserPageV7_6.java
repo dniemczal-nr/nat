@@ -10,5 +10,4 @@ public class NetRevealUserPageV7_6 extends AbstractNetRevealUserPage {
         super.searchUserByLogin(login);
         return new NetRevealUserDetailPageV7_6().get();
     }
-
 }
