@@ -97,18 +97,18 @@ public class NetRevealStepDefs {
         netRevealUserDetailPage = netRevealUserPage.findUser(simpleSupport.getNetRevealUser().getLogin());
     }
 
-    @And("^I am going to WLM Investigator -> Search -> Real-Time Transaction Alerts$")
+    @When("^I am going to WLM Investigator -> Search -> Real-Time Transaction Alerts$")
     public void iAmGoingToWLMInvestigatorSearchRealTimeTransactionAlerts() {
         netRevealRealTimeTransactionAlerts = netRevealMainMenuPage.goToRealTimeTransactionAlerts();
     }
 
-    @And("^I am providing and submitting a search criteria to find alerts created after specified date into fields:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaToFindAlertsCreatedAfterSpecifiedDateIntoField(
+    @When("^I am providing and submitting a search criteria:$")
+    public void iAmProvidingAndSubmittingASearchCriteria(
             DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
-        simpleSupport.setNewRealTimeAlerts(list);
-        netRevealRealTimeTransactionAlerts.fillNewRealTimeAlerts(simpleSupport.getNewRealTimeAlerts());
+        simpleSupport.setRealTimeAlertsNew(list);
+        netRevealRealTimeTransactionAlerts.fillNewRealTimeAlerts(simpleSupport.getRealTimeAlertsNew());
     }
 
     @Then("^I have a list of alerts displayed$")

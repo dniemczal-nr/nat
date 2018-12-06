@@ -20,18 +20,18 @@ public class SimpleSupport {
         }
     }
 
-    private NewRealTimeAlerts newRealTimeAlerts;
+    private RealTimeAlertsNew realTimeAlertsNew;
 
-    public NewRealTimeAlerts getNewRealTimeAlerts() {
-        return newRealTimeAlerts;
+    public RealTimeAlertsNew getRealTimeAlertsNew() {
+        return realTimeAlertsNew;
     }
 
-    public void setNewRealTimeAlerts(List<Map<String, String>> list) {
-        newRealTimeAlerts = new NewRealTimeAlerts();
+    public void setRealTimeAlertsNew(List<Map<String, String>> list) {
+        realTimeAlertsNew = new RealTimeAlertsNew();
         for (int i = 0; i < list.size(); i++) {
             String field = list.get(i).get("field");
             String value = list.get(i).get("value");
-            newRealTimeAlerts.setValues(field, value);
+            realTimeAlertsNew.setValues(field, value);
         }
     }
 }

@@ -1,6 +1,6 @@
 package com.netreveal.common.support;
 
-public class NewRealTimeAlerts {
+public class RealTimeAlertsNew {
     private String alertDateFrom;
     private String status;
 

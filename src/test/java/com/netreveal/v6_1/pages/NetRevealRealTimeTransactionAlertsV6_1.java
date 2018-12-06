@@ -1,7 +1,7 @@
 package com.netreveal.v6_1.pages;
 
 import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlerts;
-import com.netreveal.common.support.NewRealTimeAlerts;
+import com.netreveal.common.support.RealTimeAlertsNew;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -28,18 +28,18 @@ public class NetRevealRealTimeTransactionAlertsV6_1 extends AbstractNetRevealRea
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
-    private void fillSearchFields(NewRealTimeAlerts newRealTimeAlerts) {
-        if (!newRealTimeAlerts.getAlertDateFrom().isEmpty()) {
-            alertDateFrom.sendKeys(newRealTimeAlerts.getAlertDateFrom());
+    private void fillSearchFields(RealTimeAlertsNew realTimeAlertsNew) {
+        if (!realTimeAlertsNew.getAlertDateFrom().isEmpty()) {
+            alertDateFrom.sendKeys(realTimeAlertsNew.getAlertDateFrom());
         }
-        if (!newRealTimeAlerts.getStatus().isEmpty()) {
+        if (!realTimeAlertsNew.getStatus().isEmpty()) {
             Select dropDown = new Select(status);
-            dropDown.selectByVisibleText(newRealTimeAlerts.getStatus());
+            dropDown.selectByVisibleText(realTimeAlertsNew.getStatus());
         }
     }
 
-    public void fillNewRealTimeAlerts(NewRealTimeAlerts newRealTimeAlerts) {
-        fillSearchFields(newRealTimeAlerts);
+    public void fillNewRealTimeAlerts(RealTimeAlertsNew realTimeAlertsNew) {
+        fillSearchFields(realTimeAlertsNew);
         submit.click();
 
     }
