@@ -26,6 +26,8 @@ public class NetRevealStepDefs {
 
     private AbstractNetRevealUserPage netRevealUserPage;
 
+    private AbstractNetRevealRealTimeTransactionAlerts netRevealRealTimeTransactionAlerts;
+
     private SimpleSupport simpleSupport;
 
     @Given("^I open NetReveal Environment$")
@@ -90,8 +92,27 @@ public class NetRevealStepDefs {
         netRevealUserPage = netRevealUserDetailPage.goToUsers();
     }
 
-    @Then("^I am clicking on User Login from list")
+    @Then("^I am clicking on User Login from list$")
     public void iAmClickingOnUserFromList() {
         netRevealUserDetailPage = netRevealUserPage.findUser(simpleSupport.getNetRevealUser().getLogin());
+    }
+
+    @And("^I am going to WLM Investigator -> Search -> Real-Time Transaction Alerts$")
+    public void iAmGoingToWLMInvestigatorSearchRealTimeTransactionAlerts() {
+        netRevealRealTimeTransactionAlerts = netRevealMainMenuPage.goToRealTimeTransactionAlerts();
+    }
+
+    @And("^I am providing and submitting a search criteria to find alerts created after specified date into fields:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaToFindAlertsCreatedAfterSpecifiedDateIntoField(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setNewRealTimeAlerts(list);
+        netRevealRealTimeTransactionAlerts.fillNewRealTimeAlerts(simpleSupport.getNewRealTimeAlerts());
+    }
+
+    @Then("^I have a list of alerts displayed$")
+    public void iHaveAListOfAlertsDisplayed() {
+        netRevealRealTimeTransactionAlerts.searchNewRealTimeAlerts();
     }
 }

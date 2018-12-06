@@ -1,5 +1,7 @@
 package com.netreveal.common.support;
 
+import java.util.Date;
+
 public class NetRevealUser {
 
     private String login;
@@ -31,7 +33,7 @@ public class NetRevealUser {
     public void setValues(String field, String value) {
         switch (field) {
             case "Login":
-                login = value;
+                login = value + new Date().getTime();
                 break;
             case "Password":
                 password = value;
