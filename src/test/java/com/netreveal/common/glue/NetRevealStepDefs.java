@@ -28,6 +28,8 @@ public class NetRevealStepDefs {
 
     private AbstractNetRevealRealTimeTransactionAlerts netRevealRealTimeTransactionAlerts;
 
+    private AbstractNetRevealRealTimeAlertDetails netRevealRealTimeAlertDetails;
+
     private SimpleSupport simpleSupport;
 
     @Given("^I open NetReveal Environment$")
@@ -114,5 +116,21 @@ public class NetRevealStepDefs {
     @Then("^I have a list of alerts displayed on Real-Time Transaction Alerts$")
     public void iHaveAListOfAlertsDisplayedOnRealTimeTransactionAlerts() {
         netRevealRealTimeTransactionAlerts.searchRealTimeTransactionAlerts();
+    }
+
+    @Given("^I have a Real Time WLM Alert in Status New$")
+    public void iHaveARealTimeWLMAlertInStatusNew() {
+        netRevealRealTimeTransactionAlerts.selectRealTimeTransactionAlertFromList();
+    }
+
+    @When("^I am clicking on alert's ID$")
+    public void iAmClickingOnAlertSID() {
+        netRevealRealTimeAlertDetails = netRevealRealTimeTransactionAlerts.goToRealTimeAlertDetails();
+    }
+
+    @And("^I am on Real Time Alert Details screen$")
+    public void iAmOnRealTimeAlertDetailsScreen() {
+        assertThat(netRevealRealTimeAlertDetails.getRealTimeAlertDetailsHeader())
+                .contains("Real Time Alert Details");
     }
 }

@@ -3,7 +3,7 @@
 @NetReveal_6.1
 @Workflows
 Feature: changing the WLM Alert's status from New to Assigned
-  Scenario: The list of alerts in status New is displayed
+  Background: The list of alerts in status New is displayed
     Given I open NetReveal Environment
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
@@ -13,11 +13,11 @@ Feature: changing the WLM Alert's status from New to Assigned
       | Alert Date (From) | 28/01/2018 |
       | Status            | New        |
     Then I have a list of alerts displayed on Real-Time Transaction Alerts
-#
-#  Scenario: changing the WLM Alert's status from New to Assigned with minimum steps
-#    Given I have a Real Time WLM Alert in Status New
-#    When I am clicking on alert's ID
-#    And I am on Real Time Alert Details screen
+
+  Scenario: changing the WLM Alert's status from New to Assigned with minimum steps
+    Given I have a Real Time WLM Alert in Status New
+    When I am clicking on alert's ID
+    And I am on Real Time Alert Details screen
 #    And I am selecting the 'Assign' from 'Select Workflow Action' dropdown
 #    And I am clicking on "Perform" button
 #    And I am on Assign screen
