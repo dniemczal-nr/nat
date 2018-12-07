@@ -37,7 +37,6 @@ Feature: NetReveal user creation for version 7.6
       | First Name       | wlm                        |
       | Last Name        | real-time-investigator     |
     And I am saving User Create
-
     And I am going to User Create Role Tab
     And I am creating user role with values - Role: "WLM Real Time Investigator", Domain: "WLM", Organization Unit: "Group"
     Then I am going to Users Section

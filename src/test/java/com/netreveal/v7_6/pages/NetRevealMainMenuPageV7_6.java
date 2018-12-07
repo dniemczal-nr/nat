@@ -22,21 +22,22 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     @FindBy(id = "home.administration:home.administration.authentication:base_usercreate.caption")
     private WebElement administrationAuthenticationUserCreate;
 
+    @FindBy(id = "home.administration:home.administration.authentication:base_userlist.caption")
+    private WebElement administrationAuthenticationUserList;
+
     public AbstractNetRevealLoginPage clickOnLogout() {
         logout.click();
         return new NetRevealLoginPageV7_6().get();
     }
 
-    public Actions moveToElementAction(WebElement element) {
-        Actions action = new Actions(driver);
-        return action.moveToElement(element);
-    }
-
     @Override
     public AbstractNetRevealUserCreatePage goToUserCreateSection() {
-        moveToElementAction(administration).pause(3000).perform();
-        moveToElementAction(administrationAuthentication).pause(3000).perform();
-        administrationAuthenticationUserCreate.click();
+        Actions menuActions = new Actions(driver);
+        menuActions
+                .moveToElement(administration).pause(1000)
+                .moveToElement(administrationAuthentication).pause(1000)
+                .moveToElement(administrationAuthenticationUserList).pause(500)
+                .moveToElement(administrationAuthenticationUserCreate).click().perform();
         return new NetRevealUserCreatePageV7_6().get();
     }
 
