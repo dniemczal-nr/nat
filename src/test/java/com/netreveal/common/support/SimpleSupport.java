@@ -1,6 +1,5 @@
 package com.netreveal.common.support;
 
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -17,11 +16,22 @@ public class SimpleSupport {
         for (int i = 0; i < list.size(); i++) {
             String field = list.get(i).get("field");
             String value = list.get(i).get("value");
-            if (field.equals("Login")) {
-                netRevealUser.setValues(field, value + new Date().getTime());
-            } else {
-                netRevealUser.setValues(field, value);
-            }
+            netRevealUser.setValues(field, value);
+        }
+    }
+
+    private RealTimeTransactionAlerts realTimeTransactionAlerts;
+
+    public RealTimeTransactionAlerts getRealTimeTransactionAlerts() {
+        return realTimeTransactionAlerts;
+    }
+
+    public void setRealTimeTransactionAlerts(List<Map<String, String>> list) {
+        realTimeTransactionAlerts = new RealTimeTransactionAlerts();
+        for (int i = 0; i < list.size(); i++) {
+            String field = list.get(i).get("field");
+            String value = list.get(i).get("value");
+            realTimeTransactionAlerts.setValues(field, value);
         }
     }
 }

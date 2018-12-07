@@ -2,6 +2,7 @@ package com.netreveal.v7_6.pages;
 
 import com.netreveal.common.pages.AbstractNetRevealLoginPage;
 import com.netreveal.common.pages.AbstractNetRevealMainMenuPage;
+import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlerts;
 import com.netreveal.common.pages.AbstractNetRevealUserCreatePage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -37,5 +38,10 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
         moveToElementAction(administrationAuthentication).pause(3000).perform();
         administrationAuthenticationUserCreate.click();
         return new NetRevealUserCreatePageV7_6().get();
+    }
+
+    @Override
+    public AbstractNetRevealRealTimeTransactionAlerts goToRealTimeTransactionAlerts() {
+        return new NetRevealRealTimeTransactionAlertsV7_6().get();
     }
 }

@@ -13,7 +13,7 @@ public class NetRevealHomePageV6_1 extends AbstractNetRevealHomePage {
     private WebElement homepage;
 
     private WebElement waitForElementVisibility() {
-        return new WebDriverWait(driver, 20)
+        return new WebDriverWait(driver, 60)
                 .until(ExpectedConditions.presenceOfElementLocated(By.id("home.page")));
     }
 
