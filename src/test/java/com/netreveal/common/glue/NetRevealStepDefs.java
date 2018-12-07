@@ -108,11 +108,11 @@ public class NetRevealStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setRealTimeTransactionAlerts(list);
-        netRevealRealTimeTransactionAlerts.fillNewRealTimeAlerts(simpleSupport.getRealTimeTransactionAlerts());
+        netRevealRealTimeTransactionAlerts.fillRealTimeTransactionAlerts(simpleSupport.getRealTimeTransactionAlerts());
     }
 
-    @Then("^I have a list of alerts displayed$")
-    public void iHaveAListOfAlertsDisplayed() {
-        netRevealRealTimeTransactionAlerts.searchNewRealTimeAlerts();
+    @Then("^I have a list of alerts displayed on Real-Time Transaction Alerts$")
+    public void iHaveAListOfAlertsDisplayedOnRealTimeTransactionAlerts() {
+        netRevealRealTimeTransactionAlerts.searchRealTimeTransactionAlerts();
     }
 }

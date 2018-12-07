@@ -6,8 +6,8 @@ import com.netreveal.common.support.RealTimeTransactionAlerts;
 public abstract class AbstractNetRevealRealTimeTransactionAlerts
         extends BasePage<AbstractNetRevealRealTimeTransactionAlerts> {
 
-    public abstract void fillNewRealTimeAlerts(RealTimeTransactionAlerts realTimeTransactionAlerts);
+    public abstract void fillRealTimeTransactionAlerts(RealTimeTransactionAlerts realTimeTransactionAlerts);
 
-    public abstract void searchNewRealTimeAlerts();
+    public abstract void searchRealTimeTransactionAlerts();
 
 }

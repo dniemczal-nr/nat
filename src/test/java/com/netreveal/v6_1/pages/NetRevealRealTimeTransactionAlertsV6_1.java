@@ -42,12 +42,12 @@ public class NetRevealRealTimeTransactionAlertsV6_1 extends AbstractNetRevealRea
         }
     }
 
-    public void fillNewRealTimeAlerts(RealTimeTransactionAlerts realTimeTransactionAlerts) {
+    public void fillRealTimeTransactionAlerts(RealTimeTransactionAlerts realTimeTransactionAlerts) {
         fillSearchFields(realTimeTransactionAlerts);
         submit.click();
     }
 
-    public void searchNewRealTimeAlerts() {
+    public void searchRealTimeTransactionAlerts() {
         waitForElementVisibility(By.id("NORD_SearchRealTimeAlertOutput_sort0"));
     }
 }

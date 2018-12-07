@@ -12,7 +12,7 @@ Feature: changing the WLM Alert's status from New to Assigned
       | field             | value      |
       | Alert Date (From) | 28/01/2018 |
       | Status            | New        |
-    Then I have a list of alerts displayed
+    Then I have a list of alerts displayed on Real-Time Transaction Alerts
 #
 #  Scenario: changing the WLM Alert's status from New to Assigned with minimum steps
 #    Given I have a Real Time WLM Alert in Status New

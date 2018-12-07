@@ -5,7 +5,7 @@ import com.netreveal.common.support.RealTimeTransactionAlerts;
 
 public class NetRevealRealTimeTransactionAlertsV7_6 extends AbstractNetRevealRealTimeTransactionAlerts {
 
-    public void fillNewRealTimeAlerts(RealTimeTransactionAlerts realTimeTransactionAlerts){}
+    public void fillRealTimeTransactionAlerts(RealTimeTransactionAlerts realTimeTransactionAlerts){}
 
-    public void searchNewRealTimeAlerts() {}
+    public void searchRealTimeTransactionAlerts() {}
 }
