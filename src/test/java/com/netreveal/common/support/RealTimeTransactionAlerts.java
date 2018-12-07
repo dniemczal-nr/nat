@@ -1,9 +1,5 @@
 package com.netreveal.common.support;
 
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.Select;
-import org.testng.mustache.Value;
-
 public class RealTimeTransactionAlerts {
     private String alertDateFrom;
     private String status;

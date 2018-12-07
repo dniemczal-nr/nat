@@ -28,7 +28,7 @@ public class NetRevealRealTimeTransactionAlertsV6_1 extends AbstractNetRevealRea
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
-    private void dropDownSelectByVisibleText(WebElement element, String visibleText){
+    private void dropDownSelectByVisibleText(WebElement element, String visibleText) {
         Select dropDown = new Select(element);
         dropDown.selectByVisibleText(visibleText);
     }
