@@ -1,12 +1,12 @@
 package com.netreveal.common.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.common.support.RealTimeAlertsNew;
+import com.netreveal.common.support.RealTimeTransactionAlerts;
 
 public abstract class AbstractNetRevealRealTimeTransactionAlerts
         extends BasePage<AbstractNetRevealRealTimeTransactionAlerts> {
 
-    public abstract void fillNewRealTimeAlerts(RealTimeAlertsNew realTimeAlertsNew);
+    public abstract void fillNewRealTimeAlerts(RealTimeTransactionAlerts realTimeTransactionAlerts);
 
     public abstract void searchNewRealTimeAlerts();
 

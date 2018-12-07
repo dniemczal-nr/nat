@@ -1,15 +1,14 @@
-#mvn clean test -Dtags="@Workflows"  -DNRversion="6.1"
+#mvn clean test -Dtags="@Workflows" -DNRversion="6.1"
 
 @NetReveal_6.1
 @Workflows
 Feature: changing the WLM Alert's status from New to Assigned
-
   Scenario: The list of alerts in status New is displayed
     Given I open NetReveal Environment
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
     And I am going to WLM Investigator -> Search -> Real-Time Transaction Alerts
-    And I am providing and submitting a search criteria:
+    And I am providing and submitting a search criteria on Real-Time Transaction Alerts:
       | field             | value      |
       | Alert Date (From) | 28/01/2018 |
       | Status            | New        |

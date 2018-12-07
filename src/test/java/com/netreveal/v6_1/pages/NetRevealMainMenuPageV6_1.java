@@ -13,21 +13,23 @@ public class NetRevealMainMenuPageV6_1 extends AbstractNetRevealMainMenuPage {
     @FindBy(id = "home.page:cbp.logout")
     private WebElement logout;
 
-    @FindBy(xpath = "//*[@id=\"eim.cm.com.screen.casemanagement\"]")
+    @FindBy(id = "eim.cm.com.screen.casemanagement")
     private WebElement wlmInvestigation;
 
-    @FindBy(xpath = "//*[@id=\"eim.cm.com.screen.casemanagement:eim.se.cat.screen.search.main\"]")
+    @FindBy(id = "eim.cm.com.screen.casemanagement:eim.se.cat.screen.search.main")
     private WebElement search;
 
     @FindBy(css = "#eim\\2e cm\\2e com\\2e screen\\2e casemanagement\\3a eim\\2e se\\2e cat\\2e screen\\2e search\\"
             + "2e main\\3a eim\\2e se\\2e wlm\\2e screen\\2e search\\2e wlmrealtimealerts")
     private WebElement realTimeTransactionAlerts;
 
+    @Override
     public AbstractNetRevealLoginPage clickOnLogout() {
         logout.click();
         return new NetRevealLoginPageV6_1().get();
     }
 
+    @Override
     public AbstractNetRevealUserCreatePage goToUserCreateSection() {
         return new NetRevealUserCreatePageV6_1().get();
     }

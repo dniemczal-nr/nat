@@ -1,7 +1,7 @@
 package com.netreveal.v6_1.pages;
 
 import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlerts;
-import com.netreveal.common.support.RealTimeAlertsNew;
+import com.netreveal.common.support.RealTimeTransactionAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -14,7 +14,7 @@ public class NetRevealRealTimeTransactionAlertsV6_1 extends AbstractNetRevealRea
     @FindBy(id = "NORD_SearchRealTimeAlertsInputSimple__WLM_alertDateEditable_1__FROM")
     private WebElement alertDateFrom;
 
-    @FindBy(xpath = "//*[@id=\"NORD_SearchRealTimeAlertsInputSimple__STATUS_ID\"]")
+    @FindBy(id = "NORD_SearchRealTimeAlertsInputSimple__STATUS_ID")
     private WebElement status;
 
     @FindBy(id = "Submit_spanicon")
@@ -28,20 +28,23 @@ public class NetRevealRealTimeTransactionAlertsV6_1 extends AbstractNetRevealRea
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
-    private void fillSearchFields(RealTimeAlertsNew realTimeAlertsNew) {
-        if (!realTimeAlertsNew.getAlertDateFrom().isEmpty()) {
-            alertDateFrom.sendKeys(realTimeAlertsNew.getAlertDateFrom());
+    private void dropDownSelectByVisibleText(WebElement element, String visibleText){
+        Select dropDown = new Select(element);
+        dropDown.selectByVisibleText(visibleText);
+    }
+
+    private void fillSearchFields(RealTimeTransactionAlerts realTimeTransactionAlerts) {
+        if (!realTimeTransactionAlerts.getAlertDateFrom().isEmpty()) {
+            alertDateFrom.sendKeys(realTimeTransactionAlerts.getAlertDateFrom());
         }
-        if (!realTimeAlertsNew.getStatus().isEmpty()) {
-            Select dropDown = new Select(status);
-            dropDown.selectByVisibleText(realTimeAlertsNew.getStatus());
+        if (!realTimeTransactionAlerts.getStatus().isEmpty()) {
+            dropDownSelectByVisibleText(status, realTimeTransactionAlerts.getStatus());
         }
     }
 
-    public void fillNewRealTimeAlerts(RealTimeAlertsNew realTimeAlertsNew) {
-        fillSearchFields(realTimeAlertsNew);
+    public void fillNewRealTimeAlerts(RealTimeTransactionAlerts realTimeTransactionAlerts) {
+        fillSearchFields(realTimeTransactionAlerts);
         submit.click();
-
     }
 
     public void searchNewRealTimeAlerts() {

@@ -102,13 +102,13 @@ public class NetRevealStepDefs {
         netRevealRealTimeTransactionAlerts = netRevealMainMenuPage.goToRealTimeTransactionAlerts();
     }
 
-    @When("^I am providing and submitting a search criteria:$")
-    public void iAmProvidingAndSubmittingASearchCriteria(
+    @When("^I am providing and submitting a search criteria on Real-Time Transaction Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnRealTimeTransactionAlerts(
             DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
-        simpleSupport.setRealTimeAlertsNew(list);
-        netRevealRealTimeTransactionAlerts.fillNewRealTimeAlerts(simpleSupport.getRealTimeAlertsNew());
+        simpleSupport.setRealTimeTransactionAlerts(list);
+        netRevealRealTimeTransactionAlerts.fillNewRealTimeAlerts(simpleSupport.getRealTimeTransactionAlerts());
     }
 
     @Then("^I have a list of alerts displayed$")
