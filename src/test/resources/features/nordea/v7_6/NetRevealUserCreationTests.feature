@@ -22,7 +22,8 @@ Feature: NetReveal user creation for version 7.6
     And I am saving User Create
     And I am going to User Create Role Tab
     And I am creating user role with values - Role: "WLM Read-Only", Domain: "WLM", Organization Unit: "Group"
-    Then I am going to Users Section
+    Then I am on Main Menu
+    And I am choosing Users Section
     And I am clicking on User Login from list
 
   Scenario: A test for NetReveal User Creation with WLM Real Time investigator
@@ -39,7 +40,8 @@ Feature: NetReveal user creation for version 7.6
     And I am saving User Create
     And I am going to User Create Role Tab
     And I am creating user role with values - Role: "WLM Real Time Investigator", Domain: "WLM", Organization Unit: "Group"
-    Then I am going to Users Section
+    Then I am on Main Menu
+    And I am choosing Users Section
     And I am clicking on User Login from list
 
   Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
@@ -56,5 +58,6 @@ Feature: NetReveal user creation for version 7.6
     And I am saving User Create
     And I am going to User Create Role Tab
     And I am creating user role with values - Role: "WLM Real Time Senior Investigator", Domain: "WLM", Organization Unit: "Group"
-    Then I am going to Users Section
+    Then I am on Main Menu
+    And I am choosing Users Section
     And I am clicking on User Login from list

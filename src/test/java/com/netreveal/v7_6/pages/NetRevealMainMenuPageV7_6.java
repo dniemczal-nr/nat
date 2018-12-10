@@ -1,9 +1,6 @@
 package com.netreveal.v7_6.pages;
 
-import com.netreveal.common.pages.AbstractNetRevealLoginPage;
-import com.netreveal.common.pages.AbstractNetRevealMainMenuPage;
-import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlerts;
-import com.netreveal.common.pages.AbstractNetRevealUserCreatePage;
+import com.netreveal.common.pages.*;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -34,11 +31,21 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     public AbstractNetRevealUserCreatePage goToUserCreateSection() {
         Actions menuActions = new Actions(driver);
         menuActions
-                .moveToElement(administration).pause(1000)
-                .moveToElement(administrationAuthentication).pause(1000)
+                .moveToElement(administration).pause(500)
+                .moveToElement(administrationAuthentication).pause(500)
                 .moveToElement(administrationAuthenticationUserList).pause(500)
                 .moveToElement(administrationAuthenticationUserCreate).click().perform();
         return new NetRevealUserCreatePageV7_6().get();
+    }
+
+    @Override
+    public AbstractNetRevealUserPage goToUserSection() {
+        Actions menuActions = new Actions(driver);
+        menuActions
+                .moveToElement(administration).pause(500)
+                .moveToElement(administrationAuthentication).pause(500)
+                .moveToElement(administrationAuthenticationUserList).click().perform();
+        return new NetRevealUserPageV7_6().get();
     }
 
     @Override

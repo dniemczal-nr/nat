@@ -8,7 +8,7 @@ import org.openqa.selenium.support.FindBy;
 
 public class NetRevealHomePageV7_6 extends AbstractNetRevealHomePage {
 
-    @FindBy(css = "body > div.userHomePage > div.dd-menutrigger")
+    @FindBy(css = "#dd-trigger")
     private WebElement mainMenuButton;
 
     @Override
@@ -19,7 +19,7 @@ public class NetRevealHomePageV7_6 extends AbstractNetRevealHomePage {
     @Override
     public AbstractNetRevealMainMenuPage goToMainMenuSection() {
         Actions action = new Actions(driver);
-        action.moveToElement(mainMenuButton).click().pause(2000).perform();
+        action.moveToElement(mainMenuButton).click().pause(500).perform();
         return new NetRevealMainMenuPageV7_6().get();
     }
 }
