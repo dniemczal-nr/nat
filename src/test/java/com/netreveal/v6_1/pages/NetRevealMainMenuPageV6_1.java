@@ -1,9 +1,6 @@
 package com.netreveal.v6_1.pages;
 
-import com.netreveal.common.pages.AbstractNetRevealLoginPage;
-import com.netreveal.common.pages.AbstractNetRevealMainMenuPage;
-import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlerts;
-import com.netreveal.common.pages.AbstractNetRevealUserCreatePage;
+import com.netreveal.common.pages.*;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -41,5 +38,10 @@ public class NetRevealMainMenuPageV6_1 extends AbstractNetRevealMainMenuPage {
         actions.moveToElement(search).pause(2000).perform();
         realTimeTransactionAlerts.click();
         return new NetRevealRealTimeTransactionAlertsV6_1().get();
+    }
+
+    @Override
+    public AbstractNetRevealUserPage goToUserSection() {
+        return new NetRevealUserPageV6_1().get();
     }
 }

@@ -33,7 +33,7 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     @FindBy(css = "#back")
     private WebElement backToUsersLabel;
 
-    @FindBy(linkText = "Users")
+    @FindBy(id = "39017_spanicon")
     private WebElement usersLabel;
 
     @FindBy(css = "#base_UserDetailRoles_interactiveListTable_wrapper")
