@@ -30,15 +30,6 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     @FindBy(css = "#save")
     private WebElement grantButton;
 
-    @FindBy(css = "#back")
-    private WebElement backToUsersLabel;
-
-    @FindBy(id = "39017_spanicon")
-    private WebElement usersLabel;
-
-    @FindBy(css = "#base_UserDetailRoles_interactiveListTable_wrapper")
-    private WebElement interactiveListTable;
-
     private void waitForElementVisibility(By locator) {
         new WebDriverWait(driver, 20)
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
@@ -47,10 +38,6 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
-    }
-
-    protected void clickOnUsersLabel() {
-        usersLabel.click();
     }
 
     public void goToRolesTab() {
@@ -66,6 +53,4 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
         grantButton.click();
         waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }
-
-    public abstract AbstractNetRevealUserPage goToUsers();
 }

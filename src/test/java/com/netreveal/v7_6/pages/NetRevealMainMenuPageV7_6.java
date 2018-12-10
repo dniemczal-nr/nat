@@ -38,7 +38,6 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
         return new NetRevealUserCreatePageV7_6().get();
     }
 
-
     @Override
     public AbstractNetRevealUserPage goToUserSection() {
         Actions menuActions = new Actions(driver);
