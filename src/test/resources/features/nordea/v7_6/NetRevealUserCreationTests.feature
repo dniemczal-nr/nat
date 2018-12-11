@@ -25,6 +25,8 @@ Feature: NetReveal user creation for version 7.6
     Then I am on Main Menu
     And I am choosing Users Section
     And I am clicking on User Login from list
+    And I am on Main Menu
+    And I am logging out
 
   Scenario: A test for NetReveal User Creation with WLM Real Time investigator
     When I log into NetReveal application by login: "admin" and password: "password"
@@ -43,6 +45,8 @@ Feature: NetReveal user creation for version 7.6
     Then I am on Main Menu
     And I am choosing Users Section
     And I am clicking on User Login from list
+    And I am on Main Menu
+    And I am logging out
 
   Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
     When I log into NetReveal application by login: "admin" and password: "password"
@@ -61,3 +65,5 @@ Feature: NetReveal user creation for version 7.6
     Then I am on Main Menu
     And I am choosing Users Section
     And I am clicking on User Login from list
+    And I am on Main Menu
+    And I am logging out
