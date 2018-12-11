@@ -31,9 +31,9 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     public AbstractNetRevealUserCreatePage goToUserCreateSection() {
         Actions menuActions = new Actions(driver);
         menuActions
-                .moveToElement(administration).pause(500)
-                .moveToElement(administrationAuthentication).pause(500)
-                .moveToElement(administrationAuthenticationUserList).pause(500)
+                .moveToElement(administration).pause(2000)
+                .moveToElement(administrationAuthentication).pause(2000)
+                .moveToElement(administrationAuthenticationUserList).pause(1000)
                 .moveToElement(administrationAuthenticationUserCreate).click().perform();
         return new NetRevealUserCreatePageV7_6().get();
     }
@@ -42,8 +42,8 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     public AbstractNetRevealUserPage goToUserSection() {
         Actions menuActions = new Actions(driver);
         menuActions
-                .moveToElement(administration).pause(500)
-                .moveToElement(administrationAuthentication).pause(500)
+                .moveToElement(administration).pause(2000)
+                .moveToElement(administrationAuthentication).pause(2000)
                 .moveToElement(administrationAuthenticationUserList).click().perform();
         return new NetRevealUserPageV7_6().get();
     }
