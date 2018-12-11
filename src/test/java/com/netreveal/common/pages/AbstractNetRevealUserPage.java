@@ -22,12 +22,12 @@ public abstract class AbstractNetRevealUserPage extends BasePage<AbstractNetReve
     private WebElement existedUserByLogin;
 
     private WebElement waitForElementVisibility(By locator) {
-        return new WebDriverWait(driver, 30)
+        return new WebDriverWait(driver, 60)
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
     private void waitForElementInvisibility(WebElement element) {
-        new WebDriverWait(driver, 30).until(ExpectedConditions.invisibilityOf(element));
+        new WebDriverWait(driver, 60).until(ExpectedConditions.invisibilityOf(element));
     }
 
     protected void searchUserByLogin(String login) {
