@@ -5,7 +5,10 @@ import com.netreveal.common.factory.NetRevealVersionFactory;
 import com.netreveal.common.pages.*;
 import com.netreveal.common.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.*;
+import cucumber.api.java.en.And;
+import cucumber.api.java.en.Given;
+import cucumber.api.java.en.Then;
+import cucumber.api.java.en.When;
 
 import java.util.List;
 import java.util.Map;
@@ -27,6 +30,8 @@ public class NetRevealStepDefs {
     private AbstractNetRevealUserPage netRevealUserPage;
 
     private AbstractNetRevealRealTimeTransactionAlerts netRevealRealTimeTransactionAlerts;
+
+    private AbstractNetRevealSendTestMessagePage netRevealSendTestMessagePage;
 
     private SimpleSupport simpleSupport;
 
@@ -114,5 +119,26 @@ public class NetRevealStepDefs {
     @Then("^I have a list of alerts displayed on Real-Time Transaction Alerts$")
     public void iHaveAListOfAlertsDisplayedOnRealTimeTransactionAlerts() {
         netRevealRealTimeTransactionAlerts.searchRealTimeTransactionAlerts();
+    }
+
+    @And("^I am choosing Send Test Message Section$")
+    public void iAmChoosingSendTestMessageSection() {
+        netRevealSendTestMessagePage = netRevealMainMenuPage.goToSendTestMessageSection();
+    }
+
+    @And("^on the page Send Real-Time Message I am filling Message Text field with message$")
+    public void onThePageSendRealTimeMessageIAmFillingMessageTextFieldWithMessage() {
+        netRevealSendTestMessagePage.fillMessageField();
+    }
+
+    @And("^I am clicking Send on Send Real-Time Message page$")
+    public void iAmClickingSendOnSendRealTimeMessagePage() {
+        netRevealSendTestMessagePage.clickOnSend();
+    }
+
+    @Then("^I am checking success message on Send Real-Time Message page$")
+    public void iAmCheckingSuccessMessageOnSendRealTimeMessagePage() {
+        assertThat(netRevealSendTestMessagePage.getSuccessMessage())
+                .contains("Action completed successfully");
     }
 }

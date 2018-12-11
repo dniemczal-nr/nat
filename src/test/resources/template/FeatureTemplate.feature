@@ -15,7 +15,7 @@
 #if you need more tags associated to whole feature file you may define it also
 #  @MyTag
 
-#  if your feature is not ready yes (from some reason) you should use tag
+#  if your feature (from some reason) is not yet ready,  you should use tag
 #  ~@ignore
 
 #  Tags are a great way to organize your features and scenarios
@@ -41,13 +41,13 @@ Feature: NetReveal sanity tests for version 7.6
   As a Nordea project I would like to check login/logout functionality
   so that I can start my work with those framework
 
-  #Here is background definition - it is place when you can put all steps that should be run with all scenarios
+  #Here is background definition - it is a place where you can put all steps, that should be run with all scenarios
   #thanks to background you don't have to specify this steps in each scenario separately
   Background:
     Given I open NetReveal Environment
 
  #Scenario - set of defined steps that describe one, separated Test case.
- #You can also use tag here - for example TC-ID, group of functionality, priority
+ #You can also use tags here - for example TC-ID, group of functionality, priority
  # @TC-1234 @login, @SanityTest, @High
 
   #At the beginning - you should describe what is scenario scope/definition
@@ -57,8 +57,8 @@ Feature: NetReveal sanity tests for version 7.6
     And I am logging out
     Then I am on the NetReveal LoginPage
 
- #Scenario with steps with multiline arguments - sometimes you have to define steps with many params
- # it is easier to create it with multiline arguments than write those params in one line
+ #Scenario with steps with multiline arguments - sometimes you have to define steps with many parameters
+ # it is easier to create it with multiline arguments than to write those parameters in one line
   Scenario: An example scenario with steps with multi line arguments/params
     Given the following people exist:
       | name  | surname  | email           | phone |

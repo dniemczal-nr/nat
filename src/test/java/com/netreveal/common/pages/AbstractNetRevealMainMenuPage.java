@@ -23,4 +23,6 @@ public abstract class AbstractNetRevealMainMenuPage extends BasePage<AbstractNet
 
     public abstract AbstractNetRevealUserPage goToUserSection();
 
+    public abstract AbstractNetRevealSendTestMessagePage goToSendTestMessageSection();
+
 }

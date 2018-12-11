@@ -44,4 +44,9 @@ public class NetRevealMainMenuPageV6_1 extends AbstractNetRevealMainMenuPage {
     public AbstractNetRevealUserPage goToUserSection() {
         return new NetRevealUserPageV6_1().get();
     }
+
+    @Override
+    public AbstractNetRevealSendTestMessagePage goToSendTestMessageSection() {
+        return new NetRevealSendTestMessagePageV6_1().get();
+    }
 }

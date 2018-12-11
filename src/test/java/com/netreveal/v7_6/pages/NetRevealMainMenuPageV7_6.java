@@ -22,6 +22,12 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     @FindBy(id = "home.administration:home.administration.authentication:base_userlist.caption")
     private WebElement administrationAuthenticationUserList;
 
+    @FindBy(id = "home.services")
+    private WebElement serviceManager;
+
+    @FindBy(id = "home.services:send_test_message")
+    private WebElement sendTestMessage;
+
     public AbstractNetRevealLoginPage clickOnLogout() {
         logout.click();
         return new NetRevealLoginPageV7_6().get();
@@ -46,6 +52,15 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
                 .moveToElement(administrationAuthentication).pause(500)
                 .moveToElement(administrationAuthenticationUserList).click().perform();
         return new NetRevealUserPageV7_6().get();
+    }
+
+    @Override
+    public AbstractNetRevealSendTestMessagePage goToSendTestMessageSection() {
+        Actions menuActions = new Actions(driver);
+        menuActions
+                .moveToElement(serviceManager).pause(500)
+                .moveToElement(sendTestMessage).click().perform();
+        return new NetRevealSendTestMessagePageV7_6().get();
     }
 
     @Override
