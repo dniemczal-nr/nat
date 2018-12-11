@@ -89,9 +89,9 @@ public class NetRevealStepDefs {
         netRevealUserDetailPage.grantRole(role, domain, unit);
     }
 
-    @Then("^I am going to Users Section$")
-    public void iAmGoingToUserSection() {
-        netRevealUserPage = netRevealUserDetailPage.goToUsers();
+    @Then("^I am choosing Users Section$")
+    public void iAmChoosingUserSection() {
+        netRevealUserPage = netRevealMainMenuPage.goToUserSection();
     }
 
     @Then("^I am clicking on User Login from list$")

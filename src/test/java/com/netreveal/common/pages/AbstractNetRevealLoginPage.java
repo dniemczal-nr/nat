@@ -6,10 +6,10 @@ import org.openqa.selenium.support.FindBy;
 
 public abstract class AbstractNetRevealLoginPage extends BasePage<AbstractNetRevealLoginPage> {
 
-    @FindBy(id = "username")
+    @FindBy(css = "#username")
     private WebElement usernameField;
 
-    @FindBy(id = "password")
+    @FindBy(css = "#password")
     private WebElement passwordField;
 
     protected void fillUsernameAndPassword(String username, String password) {
