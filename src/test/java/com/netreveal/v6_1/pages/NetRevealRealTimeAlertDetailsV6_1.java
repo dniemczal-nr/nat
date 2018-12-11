@@ -20,7 +20,7 @@ public class NetRevealRealTimeAlertDetailsV6_1 extends AbstractNetRevealRealTime
                 && !alertLocked.getText().isEmpty()
                 && alertLocked.getText().contains("has been locked by user")) {
             System.out.println("The selected alert is locked.");
-
+            return null;
         } else {
             Actions actions = new Actions(driver);
             actions.moveToElement(realTimeAlertDetailsHeader).pause(1000).perform();
