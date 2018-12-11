@@ -19,7 +19,7 @@ public class NetRevealHomePageV7_6 extends AbstractNetRevealHomePage {
     @Override
     public AbstractNetRevealMainMenuPage goToMainMenuSection() {
         Actions action = new Actions(driver);
-        action.moveToElement(mainMenuButton).pause(1000).click().pause(1000).perform();
+        action.moveToElement(mainMenuButton).click().pause(1000).perform();
         return new NetRevealMainMenuPageV7_6().get();
     }
 }
