@@ -62,6 +62,7 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
         Actions menuActions = new Actions(driver);
         menuActions
                 .moveToElement(serviceManager).pause(2000)
+                .moveToElement(serviceConfig).pause(2000)
                 .moveToElement(sendTestMessage).click().perform();
         return new NetRevealSendTestMessagePageV7_6().get();
     }
