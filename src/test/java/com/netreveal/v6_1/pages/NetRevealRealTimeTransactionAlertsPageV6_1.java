@@ -1,6 +1,6 @@
 package com.netreveal.v6_1.pages;
 
-import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlerts;
+import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlertsPage;
 import com.netreveal.common.support.RealTimeTransactionAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -9,7 +9,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class NetRevealRealTimeTransactionAlertsV6_1 extends AbstractNetRevealRealTimeTransactionAlerts {
+public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevealRealTimeTransactionAlertsPage {
 
     @FindBy(id = "NORD_SearchRealTimeAlertsInputSimple__WLM_alertDateEditable_1__FROM")
     private WebElement alertDateFrom;

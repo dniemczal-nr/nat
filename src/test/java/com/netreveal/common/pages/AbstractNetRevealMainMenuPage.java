@@ -19,7 +19,7 @@ public abstract class AbstractNetRevealMainMenuPage extends BasePage<AbstractNet
 
     public abstract AbstractNetRevealUserCreatePage goToUserCreateSection();
 
-    public abstract AbstractNetRevealRealTimeTransactionAlerts goToRealTimeTransactionAlerts();
+    public abstract AbstractNetRevealRealTimeTransactionAlertsPage goToRealTimeTransactionAlerts();
 
     public abstract AbstractNetRevealUserPage goToUserSection();
 

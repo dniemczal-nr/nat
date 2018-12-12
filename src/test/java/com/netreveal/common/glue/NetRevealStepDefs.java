@@ -5,10 +5,7 @@ import com.netreveal.common.factory.NetRevealVersionFactory;
 import com.netreveal.common.pages.*;
 import com.netreveal.common.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import cucumber.api.java.en.*;
 
 import java.util.List;
 import java.util.Map;
@@ -29,7 +26,7 @@ public class NetRevealStepDefs {
 
     private AbstractNetRevealUserPage netRevealUserPage;
 
-    private AbstractNetRevealRealTimeTransactionAlerts netRevealRealTimeTransactionAlerts;
+    private AbstractNetRevealRealTimeTransactionAlertsPage netRevealRealTimeTransactionAlertsPage;
 
     private AbstractNetRevealSendTestMessagePage netRevealSendTestMessagePage;
 
@@ -104,7 +101,7 @@ public class NetRevealStepDefs {
 
     @When("^I am going to WLM Investigator -> Search -> Real-Time Transaction Alerts$")
     public void iAmGoingToWLMInvestigatorSearchRealTimeTransactionAlerts() {
-        netRevealRealTimeTransactionAlerts = netRevealMainMenuPage.goToRealTimeTransactionAlerts();
+        netRevealRealTimeTransactionAlertsPage = netRevealMainMenuPage.goToRealTimeTransactionAlerts();
     }
 
     @When("^I am providing and submitting a search criteria on Real-Time Transaction Alerts:$")
@@ -113,25 +110,26 @@ public class NetRevealStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setRealTimeTransactionAlerts(list);
-        netRevealRealTimeTransactionAlerts.fillRealTimeTransactionAlerts(simpleSupport.getRealTimeTransactionAlerts());
+        netRevealRealTimeTransactionAlertsPage.fillRealTimeTransactionAlerts(simpleSupport
+                .getRealTimeTransactionAlerts());
     }
 
     @Then("^I have a list of alerts displayed on Real-Time Transaction Alerts$")
     public void iHaveAListOfAlertsDisplayedOnRealTimeTransactionAlerts() {
-        netRevealRealTimeTransactionAlerts.searchRealTimeTransactionAlerts();
+        netRevealRealTimeTransactionAlertsPage.searchRealTimeTransactionAlerts();
     }
 
-    @And("^I am choosing Send Test Message Section$")
+    @When("^I am choosing Send Test Message Section$")
     public void iAmChoosingSendTestMessageSection() {
         netRevealSendTestMessagePage = netRevealMainMenuPage.goToSendTestMessageSection();
     }
 
-    @And("^on the page Send Real-Time Message I am filling Message Text field with message$")
+    @When("^on the page Send Real-Time Message I am filling Message Text field with message$")
     public void onThePageSendRealTimeMessageIAmFillingMessageTextFieldWithMessage() {
         netRevealSendTestMessagePage.fillMessageField();
     }
 
-    @And("^I am clicking Send on Send Real-Time Message page$")
+    @When("^I am clicking Send on Send Real-Time Message page$")
     public void iAmClickingSendOnSendRealTimeMessagePage() {
         netRevealSendTestMessagePage.clickOnSend();
     }

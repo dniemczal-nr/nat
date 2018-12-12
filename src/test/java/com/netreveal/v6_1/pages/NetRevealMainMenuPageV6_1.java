@@ -32,12 +32,12 @@ public class NetRevealMainMenuPageV6_1 extends AbstractNetRevealMainMenuPage {
     }
 
     @Override
-    public AbstractNetRevealRealTimeTransactionAlerts goToRealTimeTransactionAlerts() {
+    public AbstractNetRevealRealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
         Actions actions = new Actions(driver);
         actions.moveToElement(wlmInvestigation).pause(2000).perform();
         actions.moveToElement(search).pause(2000).perform();
         realTimeTransactionAlerts.click();
-        return new NetRevealRealTimeTransactionAlertsV6_1().get();
+        return new NetRevealRealTimeTransactionAlertsPageV6_1().get();
     }
 
     @Override

@@ -25,6 +25,9 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     @FindBy(id = "home.services")
     private WebElement serviceManager;
 
+    @FindBy(id = "home.services:services.configuration")
+    private WebElement serviceConfig;
+
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
@@ -58,13 +61,13 @@ public class NetRevealMainMenuPageV7_6 extends AbstractNetRevealMainMenuPage {
     public AbstractNetRevealSendTestMessagePage goToSendTestMessageSection() {
         Actions menuActions = new Actions(driver);
         menuActions
-                .moveToElement(serviceManager).pause(500)
+                .moveToElement(serviceManager).pause(2000)
                 .moveToElement(sendTestMessage).click().perform();
         return new NetRevealSendTestMessagePageV7_6().get();
     }
 
     @Override
-    public AbstractNetRevealRealTimeTransactionAlerts goToRealTimeTransactionAlerts() {
-        return new NetRevealRealTimeTransactionAlertsV7_6().get();
+    public AbstractNetRevealRealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
+        return new NetRevealRealTimeTransactionAlertsPageV7_6().get();
     }
 }
