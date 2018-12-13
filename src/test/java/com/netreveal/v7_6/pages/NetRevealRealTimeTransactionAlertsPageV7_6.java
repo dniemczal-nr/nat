@@ -10,7 +10,11 @@ public class NetRevealRealTimeTransactionAlertsPageV7_6 extends AbstractNetRevea
 
     public void searchRealTimeTransactionAlerts() {}
 
-    public void selectRealTimeTransactionAlertFromList() {
-
+    @Override
+    public AbstractNetRevealRealTimeAlertDetails selectRealTimeTransactionAlertFromList() {
+        return null;
     }
+
+    @Override
+    public void findUnlockedAlert() {}
 }

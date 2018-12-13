@@ -10,8 +10,8 @@ public abstract class AbstractNetRevealRealTimeTransactionAlertsPage
 
     public abstract void searchRealTimeTransactionAlerts();
 
-    public abstract void selectRealTimeTransactionAlertFromList();
+    public abstract AbstractNetRevealRealTimeAlertDetails selectRealTimeTransactionAlertFromList();
 
-    public abstract AbstractNetRevealRealTimeAlertDetails goToRealTimeAlertDetails();
+    public abstract void findUnlockedAlert();
 
 }

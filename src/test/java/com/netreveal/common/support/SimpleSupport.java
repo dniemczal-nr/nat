@@ -34,4 +34,34 @@ public class SimpleSupport {
             realTimeTransactionAlerts.setValues(field, value);
         }
     }
+
+    private RealTimeAlertDetails realTimeAlertDetails;
+
+    public RealTimeAlertDetails getRealTimeAlertDetails() {
+        return realTimeAlertDetails;
+    }
+
+    public void setRealTimeAlertDetails(List<Map<String, String>> list) {
+        realTimeAlertDetails = new RealTimeAlertDetails();
+        for (int i = 0; i < list.size(); i++) {
+            String field = list.get(i).get("field");
+            String value = list.get(i).get("value");
+            realTimeAlertDetails.setValues(field, value);
+        }
+    }
+
+    private AssignTo assignTo;
+
+    public AssignTo getAssignTo() {
+        return assignTo;
+    }
+
+    public void setAssignTo(List<Map<String, String>> list) {
+        assignTo = new AssignTo();
+        for (int i = 0; i < list.size(); i++) {
+            String field = list.get(i).get("field");
+            String value = list.get(i).get("value");
+            assignTo.setValues(field, value);
+        }
+    }
 }
