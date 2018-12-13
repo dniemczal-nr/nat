@@ -1,10 +1,23 @@
 package com.netreveal.common.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.utilities.PropertyManager;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.tmatesoft.svn.core.SVNDirEntry;
+import org.tmatesoft.svn.core.SVNException;
+import org.tmatesoft.svn.core.SVNProperties;
+import org.tmatesoft.svn.core.SVNURL;
+import org.tmatesoft.svn.core.auth.ISVNAuthenticationManager;
+import org.tmatesoft.svn.core.internal.io.dav.DAVRepositoryFactory;
+import org.tmatesoft.svn.core.io.SVNRepository;
+import org.tmatesoft.svn.core.io.SVNRepositoryFactory;
+import org.tmatesoft.svn.core.wc.SVNWCUtil;
 
 import java.io.*;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 
 public abstract class AbstractNetRevealSendTestMessagePage extends BasePage<AbstractNetRevealSendTestMessagePage> {
 
@@ -51,17 +64,34 @@ public abstract class AbstractNetRevealSendTestMessagePage extends BasePage<Abst
         return successMessage.getText();
     }
 
-    public void checkSuccessMessageForAllFilesInDirectory(String directory) {
-        File dir = new File(directory);
-        File[] directoryListing = dir.listFiles();
-
-        if (directoryListing != null) {
-            for (File child : directoryListing) {
-                String fileContent = readFileContent(child);
-                fillMessageField(fileContent);
-                clickOnSend();
-                assert (getSuccessMessage().contains("Action completed successfully"));
+    /**
+     * Checks success messages for all files in svn message directory
+     */
+    public void checkSuccessMessageForAllFilesInSvnMessageDirectory() {
+        DAVRepositoryFactory.setup();
+        String username = PropertyManager.getInstance().properties.getProperty("svnUsername");
+        String password = PropertyManager.getInstance().properties.getProperty("svnPassword");
+        String directory = PropertyManager.getInstance().properties.getProperty("svnMessageDirectory");
+        try {
+            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username, password);
+            repository.setAuthenticationManager(authManager);
+            Map fileProperties = new HashMap();
+            Collection entries = repository.getDir("", -1, null, (Collection) null);
+            for (Object entry : entries) {
+                SVNDirEntry file = (SVNDirEntry) entry;
+                if (file.getName().endsWith(".xml")) {
+                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                    repository.getFile(file.getName(), -1, SVNProperties.wrap(fileProperties), baos);
+                    fillMessageField(baos.toString());
+                    clickOnSend();
+                    assert (getSuccessMessage().contains("Action completed successfully"));
+                    baos.close();
+                }
             }
+            repository.closeSession();
+        } catch (SVNException | IOException e) {
+            e.printStackTrace();
         }
     }
 }
