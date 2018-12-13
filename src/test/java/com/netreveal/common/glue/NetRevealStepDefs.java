@@ -26,7 +26,9 @@ public class NetRevealStepDefs {
 
     private AbstractNetRevealUserPage netRevealUserPage;
 
-    private AbstractNetRevealRealTimeTransactionAlerts netRevealRealTimeTransactionAlerts;
+    private AbstractNetRevealRealTimeTransactionAlertsPage netRevealRealTimeTransactionAlertsPage;
+
+    private AbstractNetRevealSendTestMessagePage netRevealSendTestMessagePage;
 
     private AbstractNetRevealRealTimeAlertDetails netRevealRealTimeAlertDetails;
 
@@ -101,7 +103,7 @@ public class NetRevealStepDefs {
 
     @When("^I am going to WLM Investigator -> Search -> Real-Time Transaction Alerts$")
     public void iAmGoingToWLMInvestigatorSearchRealTimeTransactionAlerts() {
-        netRevealRealTimeTransactionAlerts = netRevealMainMenuPage.goToRealTimeTransactionAlerts();
+        netRevealRealTimeTransactionAlertsPage = netRevealMainMenuPage.goToRealTimeTransactionAlerts();
     }
 
     @When("^I am providing and submitting a search criteria on Real-Time Transaction Alerts:$")
@@ -110,12 +112,39 @@ public class NetRevealStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setRealTimeTransactionAlerts(list);
-        netRevealRealTimeTransactionAlerts.fillRealTimeTransactionAlerts(simpleSupport.getRealTimeTransactionAlerts());
+        netRevealRealTimeTransactionAlertsPage.fillRealTimeTransactionAlerts(simpleSupport
+                .getRealTimeTransactionAlerts());
     }
 
     @Then("^I have a list of alerts displayed on Real-Time Transaction Alerts$")
     public void iHaveAListOfAlertsDisplayedOnRealTimeTransactionAlerts() {
-        netRevealRealTimeTransactionAlerts.searchRealTimeTransactionAlerts();
+        netRevealRealTimeTransactionAlertsPage.searchRealTimeTransactionAlerts();
+    }
+
+    @When("^I am choosing Send Test Message Section$")
+    public void iAmChoosingSendTestMessageSection() {
+        netRevealSendTestMessagePage = netRevealMainMenuPage.goToSendTestMessageSection();
+    }
+
+    @When("^on the page Send Real-Time Message I am filling Message Text field with message$")
+    public void onThePageSendRealTimeMessageIAmFillingMessageTextFieldWithMessage() {
+        netRevealSendTestMessagePage.fillMessageFieldHardcoded();
+    }
+
+    @When("^I am clicking Send on Send Real-Time Message page$")
+    public void iAmClickingSendOnSendRealTimeMessagePage() {
+        netRevealSendTestMessagePage.clickOnSend();
+    }
+
+    @Then("^I am checking success message on Send Real-Time Message page$")
+    public void iAmCheckingSuccessMessageOnSendRealTimeMessagePage() {
+        assertThat(netRevealSendTestMessagePage.getSuccessMessage())
+                .contains("Action completed successfully");
+    }
+
+    @Then("^I am checking success message for all files in directory \"([^\"]*)\"$")
+    public void iAmCheckingSuccessMessageForAllFilesInDirectory(String directory) {
+        netRevealSendTestMessagePage.checkSuccessMessageForAllFilesInDirectory(directory);
     }
 
     @Given("^I have a Real Time WLM Alert in Status New$")

@@ -6,7 +6,7 @@ import java.util.Properties;
 
 public class PropertyManager {
 
-    public static final Properties properties = new Properties();
+    public final Properties properties = new Properties();
     private static final Object lock = new Object();
     private static PropertyManager instance;
 

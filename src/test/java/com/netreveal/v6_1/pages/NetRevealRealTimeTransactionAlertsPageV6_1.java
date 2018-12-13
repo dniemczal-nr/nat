@@ -1,17 +1,16 @@
 package com.netreveal.v6_1.pages;
 
 import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetails;
-import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlerts;
+import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlertsPage;
 import com.netreveal.common.support.RealTimeTransactionAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class NetRevealRealTimeTransactionAlertsV6_1 extends AbstractNetRevealRealTimeTransactionAlerts {
+public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevealRealTimeTransactionAlertsPage {
 
     @FindBy(id = "NORD_SearchRealTimeAlertsInputSimple__WLM_alertDateEditable_1__FROM")
     private WebElement alertDateFrom;
@@ -25,11 +24,8 @@ public class NetRevealRealTimeTransactionAlertsV6_1 extends AbstractNetRevealRea
     @FindBy(id = "NORD_SearchRealTimeAlertOutput_sort0")
     private WebElement alertId;
 
-    @FindBy(css = "#NORD_SearchRealTimeAlertOutputrow0 > td:nth-child(3) > a")
-    private  WebElement alertIdLink;
-
     private WebElement waitForElementVisibility(By locator) {
-        return new WebDriverWait(driver, 100)
+        return new WebDriverWait(driver, 70)
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
@@ -54,18 +50,5 @@ public class NetRevealRealTimeTransactionAlertsV6_1 extends AbstractNetRevealRea
 
     public void searchRealTimeTransactionAlerts() {
         waitForElementVisibility(By.id("NORD_SearchRealTimeAlertOutput_sort0"));
-    }
-
-    @Override
-    public void selectRealTimeTransactionAlertFromList() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(alertIdLink).pause(2000).perform();
-        alertIdLink.isSelected();
-    }
-
-    @Override
-    public AbstractNetRevealRealTimeAlertDetails goToRealTimeAlertDetails() {
-        alertIdLink.click();
-        return new NetRevealRealTimeAlertDetailsV6_1().get();
     }
 }
