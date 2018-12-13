@@ -126,7 +126,7 @@ public class NetRevealStepDefs {
 
     @When("^on the page Send Real-Time Message I am filling Message Text field with message$")
     public void onThePageSendRealTimeMessageIAmFillingMessageTextFieldWithMessage() {
-        netRevealSendTestMessagePage.fillMessageField();
+        netRevealSendTestMessagePage.fillMessageFieldHardcoded();
     }
 
     @When("^I am clicking Send on Send Real-Time Message page$")
@@ -138,5 +138,10 @@ public class NetRevealStepDefs {
     public void iAmCheckingSuccessMessageOnSendRealTimeMessagePage() {
         assertThat(netRevealSendTestMessagePage.getSuccessMessage())
                 .contains("Action completed successfully");
+    }
+
+    @Then("^I am checking success message for all files in directory \"([^\"]*)\"$")
+    public void iAmCheckingSuccessMessageForAllFilesInDirectory(String directory) {
+        netRevealSendTestMessagePage.checkSuccessMessageForAllFilesInDirectory(directory);
     }
 }
