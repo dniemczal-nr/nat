@@ -10,7 +10,7 @@ public class NetRevealSendTestMessagePageV7_6 extends AbstractNetRevealSendTestM
     private WebElement messageTextField;
 
     @Override
-    public void fillMessageField() {
+    public void fillMessageFieldHardcoded() {
         String hardcodedMessage =
                 "  <?xml version=\"1.0\" encoding=\"UTF-8\" ?> \n"
                         + "- <Message>\n"

@@ -10,7 +10,7 @@ public class NetRevealSendTestMessagePageV6_1 extends AbstractNetRevealSendTestM
     private WebElement messageTextField;
 
     @Override
-    public void fillMessageField() {
+    public void fillMessageFieldHardcoded() {
         String hardcodedMessage = "Test_6.1";
         messageTextField.sendKeys(hardcodedMessage);
     }
