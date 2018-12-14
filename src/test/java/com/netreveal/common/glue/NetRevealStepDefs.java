@@ -144,11 +144,6 @@ public class NetRevealStepDefs {
                 .contains("Action completed successfully");
     }
 
-    @Then("^I am checking success message for all files in directory \"([^\"]*)\"$")
-    public void iAmCheckingSuccessMessageForAllFilesInDirectory(String directory) {
-        netRevealSendTestMessagePage.checkSuccessMessageForAllFilesInDirectory(directory);
-    }
-
     @Given("^I am selecting a Real Time WLM Alert in Status New by clicking on Alert ID$")
     public void iAmSelectingARealTimeWLMAlertInStatusNewByClickingOnAlertId() {
         netRevealRealTimeAlertDetails = netRevealRealTimeTransactionAlertsPage
