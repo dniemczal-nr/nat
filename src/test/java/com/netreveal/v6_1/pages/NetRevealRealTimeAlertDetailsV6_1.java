@@ -1,10 +1,9 @@
 package com.netreveal.v6_1.pages;
 
-import com.netreveal.common.pages.AbstractNetRevealAssignAlert;
+import com.netreveal.common.pages.AbstractNetRevealAssignAlertPage;
 import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetails;
 import com.netreveal.common.support.RealTimeAlertDetails;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -33,8 +32,6 @@ public class NetRevealRealTimeAlertDetailsV6_1 extends AbstractNetRevealRealTime
 
     @Override
     public String getRealTimeAlertDetailsHeader() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(realTimeAlertDetailsHeader).pause(1000).perform();
         return realTimeAlertDetailsHeader.getText();
     }
 
@@ -51,22 +48,18 @@ public class NetRevealRealTimeAlertDetailsV6_1 extends AbstractNetRevealRealTime
     }
 
     @Override
-    public AbstractNetRevealAssignAlert goToNetRevealAssignAlert() {
+    public AbstractNetRevealAssignAlertPage goToNetRevealAssignAlert() {
         perform.click();
-        return new NetRevealAssignAlertV6_1().get();
+        return new NetRevealAssignAlertPageV6_1().get();
     }
 
     @Override
     public String verifyStatus() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(status).pause(1000).perform();
         return status.getText();
     }
 
     @Override
     public String verifyAssignedUser() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(assignedTo).pause(1000).perform();
         return assignedTo.getText();
     }
 }

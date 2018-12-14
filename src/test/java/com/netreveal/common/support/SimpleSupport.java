@@ -1,5 +1,7 @@
 package com.netreveal.common.support;
 
+import com.netreveal.v6_1.pages.NetRevealAssignAlertPageV6_1;
+
 import java.util.List;
 import java.util.Map;
 
@@ -13,9 +15,9 @@ public class SimpleSupport {
 
     public void setNetRevealUser(List<Map<String, String>> list) {
         netRevealUser = new NetRevealUser();
-        for (int i = 0; i < list.size(); i++) {
-            String field = list.get(i).get("field");
-            String value = list.get(i).get("value");
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
             netRevealUser.setValues(field, value);
         }
     }
@@ -28,9 +30,9 @@ public class SimpleSupport {
 
     public void setRealTimeTransactionAlerts(List<Map<String, String>> list) {
         realTimeTransactionAlerts = new RealTimeTransactionAlerts();
-        for (int i = 0; i < list.size(); i++) {
-            String field = list.get(i).get("field");
-            String value = list.get(i).get("value");
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
             realTimeTransactionAlerts.setValues(field, value);
         }
     }
@@ -43,9 +45,9 @@ public class SimpleSupport {
 
     public void setRealTimeAlertDetails(List<Map<String, String>> list) {
         realTimeAlertDetails = new RealTimeAlertDetails();
-        for (int i = 0; i < list.size(); i++) {
-            String field = list.get(i).get("field");
-            String value = list.get(i).get("value");
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
             realTimeAlertDetails.setValues(field, value);
         }
     }
@@ -58,9 +60,9 @@ public class SimpleSupport {
 
     public void setAssignTo(List<Map<String, String>> list) {
         assignTo = new AssignTo();
-        for (int i = 0; i < list.size(); i++) {
-            String field = list.get(i).get("field");
-            String value = list.get(i).get("value");
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
             assignTo.setValues(field, value);
         }
     }

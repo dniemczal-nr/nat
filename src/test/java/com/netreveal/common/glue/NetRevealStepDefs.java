@@ -32,7 +32,7 @@ public class NetRevealStepDefs {
 
     private AbstractNetRevealRealTimeAlertDetails netRevealRealTimeAlertDetails;
 
-    private AbstractNetRevealAssignAlert netRevealAssignAlert;
+    private AbstractNetRevealAssignAlertPage netRevealAssignAlert;
 
     private SimpleSupport simpleSupport;
 
@@ -156,7 +156,7 @@ public class NetRevealStepDefs {
                 .contains("Real Time Alert Details");
     }
 
-    @And("^I am selecting the workflow action:$")
+    @When("^I am selecting the workflow action:$")
     public void iAmSelectingTheWorkflowAction(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
@@ -164,18 +164,18 @@ public class NetRevealStepDefs {
         netRevealRealTimeAlertDetails.selectWorkflowAction(simpleSupport.getRealTimeAlertDetails());
     }
 
-    @And("^I am clicking on Perform button$")
+    @When("^I am clicking on Perform button$")
     public void iAmClickingOnPerformButton() {
         netRevealAssignAlert = netRevealRealTimeAlertDetails.goToNetRevealAssignAlert();
     }
 
-    @And("^I am on Assign screen$")
+    @When("^I am on Assign screen$")
     public void iAmOnAssignScreen() {
         assertThat(netRevealAssignAlert.goToAssignToTab())
                 .contains("Assign to");
     }
 
-    @And("^I am selecting a user:$")
+    @When("^I am selecting a user:$")
     public void iAmSelectingAUser(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
@@ -183,7 +183,7 @@ public class NetRevealStepDefs {
         netRevealAssignAlert.selectAssignee(simpleSupport.getAssignTo());
     }
 
-    @And("^I am clicking on Save button$")
+    @When("^I am clicking on Save button$")
     public void iAmClickingOnSaveButton() {
         netRevealRealTimeAlertDetails = netRevealAssignAlert.assignAlertToUser();
     }
@@ -194,13 +194,13 @@ public class NetRevealStepDefs {
                 .contains("Real Time Alert Details");
     }
 
-    @And("^The alert's status is changed to Assigned$")
+    @Then("^The alert's status is changed to Assigned$")
     public void theAlertSStatusIsChangedToAssigned() {
         assertThat(netRevealRealTimeAlertDetails.verifyStatus())
                 .contains("Assigned");
     }
 
-    @And("^The selected user \"(.*)\" is displayed in Assigned to: field$")
+    @Then("^The selected user \"(.*)\" is displayed in Assigned to: field$")
     public void theSelectedUserIsDisplayedInAssignedToField(String user) {
         assertThat(netRevealRealTimeAlertDetails.verifyAssignedUser())
                 .contains(user);

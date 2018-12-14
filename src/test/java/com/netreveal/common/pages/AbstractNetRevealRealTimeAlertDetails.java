@@ -9,7 +9,7 @@ public abstract class AbstractNetRevealRealTimeAlertDetails extends BasePage<Abs
 
     public abstract void selectWorkflowAction(RealTimeAlertDetails realTimeAlertDetails);
 
-    public abstract AbstractNetRevealAssignAlert goToNetRevealAssignAlert();
+    public abstract AbstractNetRevealAssignAlertPage goToNetRevealAssignAlert();
 
     public abstract String verifyStatus();
 

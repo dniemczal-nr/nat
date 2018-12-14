@@ -12,6 +12,4 @@ public abstract class AbstractNetRevealRealTimeTransactionAlertsPage
 
     public abstract AbstractNetRevealRealTimeAlertDetails selectRealTimeTransactionAlertFromList();
 
-    public abstract void findUnlockedAlert();
-
 }

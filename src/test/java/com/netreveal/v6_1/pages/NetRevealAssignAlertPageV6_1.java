@@ -1,18 +1,16 @@
 package com.netreveal.v6_1.pages;
 
-import com.netreveal.common.pages.AbstractNetRevealAssignAlert;
+import com.netreveal.common.pages.AbstractNetRevealAssignAlertPage;
 import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetails;
 import com.netreveal.common.support.AssignTo;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class NetRevealAssignAlertV6_1 extends AbstractNetRevealAssignAlert {
-
+public class NetRevealAssignAlertPageV6_1 extends AbstractNetRevealAssignAlertPage {
 
     @FindBy(id = "WLM_AssignTotab")
     private WebElement assignToTab;
@@ -23,7 +21,6 @@ public class NetRevealAssignAlertV6_1 extends AbstractNetRevealAssignAlert {
     @FindBy(id = "Save_spanicon")
     private WebElement save;
 
-
     private WebElement waitForElementVisibility(By locator) {
         return new WebDriverWait(driver, 100)
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
@@ -31,8 +28,6 @@ public class NetRevealAssignAlertV6_1 extends AbstractNetRevealAssignAlert {
 
     public String goToAssignToTab() {
         waitForElementVisibility(By.id("WLM_AssignTotab"));
-        Actions actions = new Actions(driver);
-        actions.moveToElement(assignToTab).pause(1000).perform();
         return assignToTab.getText();
     }
 

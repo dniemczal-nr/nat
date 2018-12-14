@@ -1,6 +1,6 @@
 package com.netreveal.v7_6.pages;
 
-import com.netreveal.common.pages.AbstractNetRevealAssignAlert;
+import com.netreveal.common.pages.AbstractNetRevealAssignAlertPage;
 import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetails;
 import com.netreveal.common.support.RealTimeAlertDetails;
 
@@ -17,8 +17,8 @@ public class NetRevealRealTimeAlertDetailsV7_6 extends AbstractNetRevealRealTime
     }
 
     @Override
-    public AbstractNetRevealAssignAlert goToNetRevealAssignAlert() {
-        return null;
+    public AbstractNetRevealAssignAlertPage goToNetRevealAssignAlert() {
+        return new NetRevealAssignAlertPageV7_6().get();
     }
 
     @Override

@@ -16,6 +16,5 @@ public class AssignTo {
             default:
                 break;
         }
-
     }
 }

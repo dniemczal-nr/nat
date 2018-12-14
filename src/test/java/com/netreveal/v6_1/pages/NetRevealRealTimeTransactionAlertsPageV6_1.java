@@ -54,7 +54,7 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
         waitForElementVisibility(By.id("NORD_SearchRealTimeAlertOutput_sort0"));
     }
 
-    public boolean isElementPresent(By by) {
+    private boolean isElementPresent(By by) {
         try {
             driver.findElement(by);
             return true;
@@ -63,21 +63,18 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
         }
     }
 
-    @Override
-    public void findUnlockedAlert() {
-        WebElement tableElement = driver.findElement(By.xpath("/html/body/table/tbody/tr[2]/td/div/div/div/div"
-                + "/div[2]/form/table"));
-        List<WebElement> trCollection = tableElement.findElements(By.xpath("/html/body/table/tbody/tr[2]/td"
-                + "/div/div/div/div/div[2]/form/table/tbody/tr"));
+    private void findUnlockedAlert() {
+        String tableXPath = "//form[@name='NORD_SearchRealTimeAlertOutputForm']/table[@class='data medium']";
+        WebElement tableElement = driver.findElement(By.xpath(tableXPath));
+        List<WebElement> trCollection = tableElement.findElements(By.xpath(tableXPath + "//tr"));
+        int rowNum = 0;
 
-        int rowNum;
-        rowNum = 0;
         for (WebElement trElement : trCollection) {
-            if (isElementPresent(By.xpath("//*[@id=\"NORD_SearchRealTimeAlertOutputrow"
+            if (isElementPresent(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
                     + rowNum + "\"]/td[1]/img"))) {
                 rowNum++;
             } else {
-                WebElement alertIdLink = driver.findElement(By.xpath("//*[@id=\"NORD_SearchRealTimeAlertOutputrow"
+                WebElement alertIdLink = driver.findElement(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
                         + rowNum + "\"]/td[3]/a"));
                 alertIdLink.click();
                 break;
