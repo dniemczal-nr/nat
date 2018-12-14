@@ -86,7 +86,8 @@ public abstract class AbstractNetRevealSendTestMessagePage extends BasePage<Abst
         String directory = PropertyManager.getInstance().properties.getProperty("svnMessageDirectory");
         try {
             SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
-            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username, password);
+            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
+                    password.toCharArray());
             repository.setAuthenticationManager(authManager);
             Map fileProperties = new HashMap();
             Collection entries = repository.getDir("", -1, null, (Collection) null);
