@@ -64,9 +64,21 @@ public abstract class AbstractNetRevealSendTestMessagePage extends BasePage<Abst
         return successMessage.getText();
     }
 
-    /**
-     * Checks success messages for all files in svn message directory
-     */
+    private void iterateOverFilesInSvn(Collection entries, Map fileProperties, SVNRepository repository)
+            throws IOException, SVNException {
+        for (Object entry : entries) {
+            SVNDirEntry file = (SVNDirEntry) entry;
+            if (file.getName().endsWith(".xml")) {
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                repository.getFile(file.getName(), -1, SVNProperties.wrap(fileProperties), baos);
+                fillMessageField(baos.toString());
+                clickOnSend();
+                assert (getSuccessMessage().contains("Action completed successfully"));
+                baos.close();
+            }
+        }
+    }
+
     public void checkSuccessMessageForAllFilesInSvnMessageDirectory() {
         DAVRepositoryFactory.setup();
         String username = PropertyManager.getInstance().properties.getProperty("svnUsername");
@@ -78,17 +90,7 @@ public abstract class AbstractNetRevealSendTestMessagePage extends BasePage<Abst
             repository.setAuthenticationManager(authManager);
             Map fileProperties = new HashMap();
             Collection entries = repository.getDir("", -1, null, (Collection) null);
-            for (Object entry : entries) {
-                SVNDirEntry file = (SVNDirEntry) entry;
-                if (file.getName().endsWith(".xml")) {
-                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                    repository.getFile(file.getName(), -1, SVNProperties.wrap(fileProperties), baos);
-                    fillMessageField(baos.toString());
-                    clickOnSend();
-                    assert (getSuccessMessage().contains("Action completed successfully"));
-                    baos.close();
-                }
-            }
+            iterateOverFilesInSvn(entries, fileProperties, repository);
             repository.closeSession();
         } catch (SVNException | IOException e) {
             e.printStackTrace();
