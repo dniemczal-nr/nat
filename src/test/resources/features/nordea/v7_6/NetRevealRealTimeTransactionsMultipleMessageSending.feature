@@ -14,4 +14,4 @@ Feature: NetReveal real time transactions multi message sending tests for versio
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
     When I am choosing Send Test Message Section
-    Then I am checking success message for all files in directory "X:\\YYY\\ZZZ"
+    Then I am checking success message for all files in svn message directory

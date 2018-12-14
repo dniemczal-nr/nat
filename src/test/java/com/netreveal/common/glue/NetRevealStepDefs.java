@@ -140,8 +140,8 @@ public class NetRevealStepDefs {
                 .contains("Action completed successfully");
     }
 
-    @Then("^I am checking success message for all files in directory \"([^\"]*)\"$")
-    public void iAmCheckingSuccessMessageForAllFilesInDirectory(String directory) {
-        netRevealSendTestMessagePage.checkSuccessMessageForAllFilesInDirectory(directory);
+    @Then("^I am checking success message for all files in svn message directory")
+    public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
+        netRevealSendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
     }
 }
