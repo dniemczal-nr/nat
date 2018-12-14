@@ -5,7 +5,6 @@ import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlertsPage
 import com.netreveal.common.support.RealTimeTransactionAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -72,25 +71,16 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
                 + "/div/div/div/div/div[2]/form/table/tbody/tr"));
 
         int rowNum;
-        int colNum;
         rowNum = 0;
         for (WebElement trElement : trCollection) {
-            List<WebElement> tdCollection = trElement.findElements(By.xpath("td"));
-            colNum = 1;
-            for (WebElement tdElement : tdCollection) {
-                if (isElementPresent(By.cssSelector("#NORD_SearchRealTimeAlertOutputrow" + rowNum + " > td:nth-child(1)"
-                        + " > img"))) {
-                    rowNum++;
-                    System.out.println("if????");
-                } else {
-                    colNum++;
-                    colNum++;
-                    WebElement alertIdLink = driver.findElement(By.xpath("//*[@id=\"NORD_SearchRealTimeAlertOutputrow"
-                            + rowNum + "\"]/td[3]/a"));
-                    alertIdLink.click();
-                    System.out.println("else????");
-                    break;
-                }
+            if (isElementPresent(By.xpath("//*[@id=\"NORD_SearchRealTimeAlertOutputrow"
+                    + rowNum + "\"]/td[1]/img"))) {
+                rowNum++;
+            } else {
+                WebElement alertIdLink = driver.findElement(By.xpath("//*[@id=\"NORD_SearchRealTimeAlertOutputrow"
+                        + rowNum + "\"]/td[3]/a"));
+                alertIdLink.click();
+                break;
             }
         }
     }
