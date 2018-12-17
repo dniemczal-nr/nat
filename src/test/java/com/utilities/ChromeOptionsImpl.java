@@ -12,7 +12,6 @@ public class ChromeOptionsImpl extends ChromeImpl {
         ChromeOptions chromeOptions = super.getCapabilities();
         chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("disable-infobars");
-        chromeOptions.addArguments("disable-extensions");
         return chromeOptions;
     }
 
