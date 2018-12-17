@@ -1,7 +1,7 @@
-#mvn clean test -Dtags="@Workflows" -DNRversion="6.1"
+#mvn clean verify -Dtags="@Workflows_6.1" -DNRversion="6.1"
 
 @NetReveal_6.1
-@Workflows
+@Workflows_6.1
 Feature: changing the WLM Alert's status from New to Assigned
 
   Background: The list of alerts in status New is displayed

@@ -1,9 +1,13 @@
 package com.netreveal.v6_1.pages;
 
 import com.netreveal.common.pages.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class NetRevealMainMenuPageV6_1 extends AbstractNetRevealMainMenuPage {
 
@@ -12,6 +16,9 @@ public class NetRevealMainMenuPageV6_1 extends AbstractNetRevealMainMenuPage {
 
     @FindBy(id = "eim.cm.com.screen.casemanagement")
     private WebElement wlmInvestigation;
+
+    @FindBy(id = "eim.cm.com.screen.casemanagement:eim.cm.wlm.screen.wlm")
+    private WebElement alerts;
 
     @FindBy(id = "eim.cm.com.screen.casemanagement:eim.se.cat.screen.search.main")
     private WebElement search;
@@ -26,6 +33,11 @@ public class NetRevealMainMenuPageV6_1 extends AbstractNetRevealMainMenuPage {
         return new NetRevealLoginPageV6_1().get();
     }
 
+    private WebElement waitForElementVisibility() {
+        return new WebDriverWait(driver, 60)
+                .until(ExpectedConditions.presenceOfElementLocated(By.id("eim.cm.com.screen.casemanagement")));
+    }
+
     @Override
     public AbstractNetRevealUserCreatePage goToUserCreateSection() {
         return new NetRevealUserCreatePageV6_1().get();
@@ -33,9 +45,12 @@ public class NetRevealMainMenuPageV6_1 extends AbstractNetRevealMainMenuPage {
 
     @Override
     public AbstractNetRevealRealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
+        wlmInvestigation = waitForElementVisibility();
+        wlmInvestigation.sendKeys(Keys.TAB);
+
         Actions actions = new Actions(driver);
         actions
-                .moveToElement(wlmInvestigation).pause(2000)
+                .moveToElement(alerts).pause(2000)
                 .moveToElement(search).pause(2000).perform();
         realTimeTransactionAlerts.click();
         return new NetRevealRealTimeTransactionAlertsPageV6_1().get();

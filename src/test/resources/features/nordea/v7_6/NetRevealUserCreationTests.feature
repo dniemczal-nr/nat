@@ -1,4 +1,4 @@
-#mvn clean test -Dtags="@UserCreation_7.6" -DNRversion="7.6"
+#mvn clean verify -Dtags="@UserCreation_7.6" -DNRversion="7.6"
 
 @NetReveal_7.6
 @NetRevealNonSanity_7.6

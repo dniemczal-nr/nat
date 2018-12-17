@@ -205,6 +205,10 @@ public class NetRevealStepDefs {
     public void theSelectedUserIsDisplayedInAssignedToField(String user) throws IOException {
         assertThat(netRevealRealTimeAlertDetails.verifyAssignedUser())
                 .contains(user);
-        netRevealRealTimeAlertDetails.captureScreen();
+    }
+
+    @Then("^I am checking success message for all files in svn message directory")
+    public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
+        netRevealSendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
     }
 }

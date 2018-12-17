@@ -8,6 +8,7 @@ import org.openqa.selenium.TakesScreenshot;
 import static com.frameworkium.core.ui.tests.BaseUITest.getWebDriver;
 
 public class Hooks {
+
     @After(order = 1)
     public void embedScreenshot(Scenario scenario) {
         if (scenario.isFailed()) {
