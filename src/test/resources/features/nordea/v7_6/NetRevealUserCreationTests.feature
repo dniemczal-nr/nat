@@ -24,7 +24,7 @@ Feature: NetReveal user creation for version 7.6
     And I am creating user role with values - Role: "WLM Read-Only", Domain: "WLM", Organization Unit: "Group"
     Then I am on Main Menu
     And I am choosing Users Section
-    And I am searching created User Login from listk
+    And I am searching created User Login from list
     And I am on Main Menu
     And I am logging out
 
