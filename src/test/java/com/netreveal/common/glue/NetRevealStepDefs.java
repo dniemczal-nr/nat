@@ -94,8 +94,8 @@ public class NetRevealStepDefs {
         netRevealUserPage = netRevealMainMenuPage.goToUserSection();
     }
 
-    @Then("^I am clicking on User Login from list$")
-    public void iAmClickingOnUserFromList() {
+    @Then("^I am searching created User Login from list$")
+    public void iAmSearchingCreatedUserLoginFromList() {
         netRevealUserDetailPage = netRevealUserPage.findUser(simpleSupport.getNetRevealUser().getLogin());
     }
 
