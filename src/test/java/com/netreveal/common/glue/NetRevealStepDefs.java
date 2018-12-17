@@ -7,6 +7,7 @@ import com.netreveal.common.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.*;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -30,7 +31,7 @@ public class NetRevealStepDefs {
 
     private AbstractNetRevealSendTestMessagePage netRevealSendTestMessagePage;
 
-    private AbstractNetRevealRealTimeAlertDetails netRevealRealTimeAlertDetails;
+    private AbstractNetRevealRealTimeAlertDetailsPage netRevealRealTimeAlertDetails;
 
     private AbstractNetRevealAssignAlertPage netRevealAssignAlert;
 
@@ -201,8 +202,9 @@ public class NetRevealStepDefs {
     }
 
     @Then("^The selected user \"(.*)\" is displayed in Assigned to: field$")
-    public void theSelectedUserIsDisplayedInAssignedToField(String user) {
+    public void theSelectedUserIsDisplayedInAssignedToField(String user) throws IOException {
         assertThat(netRevealRealTimeAlertDetails.verifyAssignedUser())
                 .contains(user);
+        netRevealRealTimeAlertDetails.captureScreen();
     }
 }

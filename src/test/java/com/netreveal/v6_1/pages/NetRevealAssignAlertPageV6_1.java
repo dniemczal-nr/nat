@@ -1,7 +1,7 @@
 package com.netreveal.v6_1.pages;
 
 import com.netreveal.common.pages.AbstractNetRevealAssignAlertPage;
-import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetails;
+import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetailsPage;
 import com.netreveal.common.support.AssignTo;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -44,8 +44,8 @@ public class NetRevealAssignAlertPageV6_1 extends AbstractNetRevealAssignAlertPa
     }
 
     @Override
-    public AbstractNetRevealRealTimeAlertDetails assignAlertToUser() {
+    public AbstractNetRevealRealTimeAlertDetailsPage assignAlertToUser() {
         save.click();
-        return new NetRevealRealTimeAlertDetailsV6_1().get();
+        return new NetRevealRealTimeAlertDetailsPageV6_1().get();
     }
 }

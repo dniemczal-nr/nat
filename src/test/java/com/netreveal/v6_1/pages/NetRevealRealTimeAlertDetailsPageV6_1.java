@@ -1,19 +1,16 @@
 package com.netreveal.v6_1.pages;
 
 import com.netreveal.common.pages.AbstractNetRevealAssignAlertPage;
-import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetails;
+import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetailsPage;
 import com.netreveal.common.support.RealTimeAlertDetails;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-public class NetRevealRealTimeAlertDetailsV6_1 extends AbstractNetRevealRealTimeAlertDetails {
+public class NetRevealRealTimeAlertDetailsPageV6_1 extends AbstractNetRevealRealTimeAlertDetailsPage {
 
     @FindBy(id = "NORD_WLMRTAlertDetails_1tab")
     private WebElement realTimeAlertDetailsHeader;
-
-    @FindBy(css = "body > div.warning")
-    private WebElement alertLocked;
 
     @FindBy(css = "#sectionContent-section3796 > form > div:nth-child(9) > div > span.pairRight > select")
     private WebElement selectWorkflowAction;

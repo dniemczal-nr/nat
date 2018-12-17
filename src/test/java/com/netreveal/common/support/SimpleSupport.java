@@ -1,7 +1,5 @@
 package com.netreveal.common.support;
 
-import com.netreveal.v6_1.pages.NetRevealAssignAlertPageV6_1;
-
 import java.util.List;
 import java.util.Map;
 

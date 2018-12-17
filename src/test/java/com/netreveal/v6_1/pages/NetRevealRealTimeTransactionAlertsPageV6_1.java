@@ -1,6 +1,6 @@
 package com.netreveal.v6_1.pages;
 
-import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetails;
+import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetailsPage;
 import com.netreveal.common.pages.AbstractNetRevealRealTimeTransactionAlertsPage;
 import com.netreveal.common.support.RealTimeTransactionAlerts;
 import org.openqa.selenium.By;
@@ -82,8 +82,8 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
         }
     }
 
-    public AbstractNetRevealRealTimeAlertDetails selectRealTimeTransactionAlertFromList() {
+    public AbstractNetRevealRealTimeAlertDetailsPage selectRealTimeTransactionAlertFromList() {
         findUnlockedAlert();
-        return new NetRevealRealTimeAlertDetailsV6_1().get();
+        return new NetRevealRealTimeAlertDetailsPageV6_1().get();
     }
 }

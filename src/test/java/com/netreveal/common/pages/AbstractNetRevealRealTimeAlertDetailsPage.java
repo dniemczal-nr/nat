@@ -3,7 +3,7 @@ package com.netreveal.common.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.common.support.RealTimeAlertDetails;
 
-public abstract class AbstractNetRevealRealTimeAlertDetails extends BasePage<AbstractNetRevealRealTimeAlertDetails> {
+public abstract class AbstractNetRevealRealTimeAlertDetailsPage extends BasePage<AbstractNetRevealRealTimeAlertDetailsPage> {
 
     public abstract String getRealTimeAlertDetailsHeader();
 
@@ -14,5 +14,4 @@ public abstract class AbstractNetRevealRealTimeAlertDetails extends BasePage<Abs
     public abstract String verifyStatus();
 
     public abstract String verifyAssignedUser();
-
 }

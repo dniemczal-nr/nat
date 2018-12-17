@@ -1,10 +1,10 @@
 package com.netreveal.v7_6.pages;
 
 import com.netreveal.common.pages.AbstractNetRevealAssignAlertPage;
-import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetails;
+import com.netreveal.common.pages.AbstractNetRevealRealTimeAlertDetailsPage;
 import com.netreveal.common.support.RealTimeAlertDetails;
 
-public class NetRevealRealTimeAlertDetailsV7_6 extends AbstractNetRevealRealTimeAlertDetails {
+public class NetRevealRealTimeAlertDetailsPageV7_6 extends AbstractNetRevealRealTimeAlertDetailsPage {
 
     @Override
     public String getRealTimeAlertDetailsHeader() {
@@ -30,5 +30,4 @@ public class NetRevealRealTimeAlertDetailsV7_6 extends AbstractNetRevealRealTime
     public String verifyAssignedUser() {
         return null;
     }
-
 }
