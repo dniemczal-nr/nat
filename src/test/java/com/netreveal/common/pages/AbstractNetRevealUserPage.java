@@ -33,6 +33,7 @@ public abstract class AbstractNetRevealUserPage extends BasePage<AbstractNetReve
     protected void searchUserByLogin(String login) {
         searchUsersLoginTextbox = waitForElementVisibility(By
                 .cssSelector("#base_userSearchResults_interactiveListTable_base_Users_Login_RO_filterCell_0"));
+        searchUsersLoginTextbox.clear();
         searchUsersLoginTextbox.sendKeys(login);
         waitForElementInvisibility(interactiveListTableProcessing);
         waitForElementVisibility(By.cssSelector("#base_userSearchResults_interactiveListTable > "
