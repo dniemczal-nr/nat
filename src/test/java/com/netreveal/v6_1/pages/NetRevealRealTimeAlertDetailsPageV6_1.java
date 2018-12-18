@@ -26,7 +26,6 @@ public class NetRevealRealTimeAlertDetailsPageV6_1 extends AbstractNetRevealReal
             + " > span.pairRight.null")
     private WebElement assignedTo;
 
-
     @Override
     public String getRealTimeAlertDetailsHeader() {
         return realTimeAlertDetailsHeader.getText();
