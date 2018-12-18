@@ -1,5 +1,7 @@
 package com.netreveal.common.support;
 
+import org.openqa.selenium.WebElement;
+
 import java.util.Date;
 
 public class NetRevealUser {
@@ -49,6 +51,14 @@ public class NetRevealUser {
                 break;
             default:
                 break;
+        }
+    }
+
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            field.click();
+            field.sendKeys(text);
         }
     }
 }
