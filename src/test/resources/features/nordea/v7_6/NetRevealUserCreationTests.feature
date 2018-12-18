@@ -1,6 +1,5 @@
 #mvn clean verify -Dtags="@UserCreation_7.6" -DNRversion="7.6"
 
-@NetReveal_7.6
 @NetRevealNonSanity_7.6
 @UserCreation_7.6
 Feature: NetReveal user creation for version 7.6
@@ -8,6 +7,7 @@ Feature: NetReveal user creation for version 7.6
   Background:
     Given I open NetReveal Environment
 
+  @NetReveal_7.6
   Scenario: A test for NetReveal User Creation with WLM Read-Only Role
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
@@ -24,10 +24,11 @@ Feature: NetReveal user creation for version 7.6
     And I am creating user role with values - Role: "WLM Read-Only", Domain: "WLM", Organization Unit: "Group"
     Then I am on Main Menu
     And I am choosing Users Section
-    And I am clicking on User Login from list
+    And I am searching created User Login from list
     And I am on Main Menu
     And I am logging out
 
+  @NetReveal_7.6
   Scenario: A test for NetReveal User Creation with WLM Real Time investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
@@ -44,10 +45,11 @@ Feature: NetReveal user creation for version 7.6
     And I am creating user role with values - Role: "WLM Real Time Investigator", Domain: "WLM", Organization Unit: "Group"
     Then I am on Main Menu
     And I am choosing Users Section
-    And I am clicking on User Login from list
+    And I am searching created User Login from list
     And I am on Main Menu
     And I am logging out
 
+  @NetReveal_7.6
   Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
@@ -64,6 +66,6 @@ Feature: NetReveal user creation for version 7.6
     And I am creating user role with values - Role: "WLM Real Time Senior Investigator", Domain: "WLM", Organization Unit: "Group"
     Then I am on Main Menu
     And I am choosing Users Section
-    And I am clicking on User Login from list
+    And I am searching created User Login from list
     And I am on Main Menu
     And I am logging out

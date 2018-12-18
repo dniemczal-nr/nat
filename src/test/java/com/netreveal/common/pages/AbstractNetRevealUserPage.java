@@ -22,18 +22,17 @@ public abstract class AbstractNetRevealUserPage extends BasePage<AbstractNetReve
     private WebElement existedUserByLogin;
 
     private WebElement waitForElementVisibility(By locator) {
-        return new WebDriverWait(driver, 90)
+        return new WebDriverWait(driver, 120)
                 .until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
     private void waitForElementInvisibility(WebElement element) {
-        new WebDriverWait(driver, 90).until(ExpectedConditions.invisibilityOf(element));
+        new WebDriverWait(driver, 120).until(ExpectedConditions.invisibilityOf(element));
     }
 
     protected void searchUserByLogin(String login) {
         searchUsersLoginTextbox = waitForElementVisibility(By
                 .cssSelector("#base_userSearchResults_interactiveListTable_base_Users_Login_RO_filterCell_0"));
-        searchUsersLoginTextbox.clear();
         searchUsersLoginTextbox.sendKeys(login);
         waitForElementInvisibility(interactiveListTableProcessing);
         waitForElementVisibility(By.cssSelector("#base_userSearchResults_interactiveListTable > "

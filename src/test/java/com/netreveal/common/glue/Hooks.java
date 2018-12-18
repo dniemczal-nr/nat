@@ -9,7 +9,7 @@ import static com.frameworkium.core.ui.tests.BaseUITest.getWebDriver;
 
 public class Hooks {
 
-    @After(order = 1)
+    @After
     public void embedScreenshot(Scenario scenario) {
         if (scenario.isFailed()) {
             try {
@@ -20,10 +20,5 @@ public class Hooks {
                 e.printStackTrace();
             }
         }
-    }
-
-    @After(order = 0)
-    public void exitDriver() {
-        getWebDriver().quit();
     }
 }

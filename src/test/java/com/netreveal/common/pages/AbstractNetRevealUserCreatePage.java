@@ -26,26 +26,11 @@ public abstract class AbstractNetRevealUserCreatePage extends BasePage<AbstractN
     private WebElement saveButton;
 
     public void fillUserFields(NetRevealUser netRevealUser) {
-        if (!netRevealUser.getLogin().isEmpty()) {
-            loginField.clear();
-            loginField.sendKeys(netRevealUser.getLogin());
-        }
-        if (!netRevealUser.getPassword().isEmpty()) {
-            passwordField.clear();
-            passwordField.sendKeys(netRevealUser.getPassword());
-        }
-        if (!netRevealUser.getConfirmPassword().isEmpty()) {
-            confirmPasswordField.clear();
-            confirmPasswordField.sendKeys(netRevealUser.getConfirmPassword());
-        }
-        if (!netRevealUser.getFirstName().isEmpty()) {
-            firstNameField.clear();
-            firstNameField.sendKeys(netRevealUser.getFirstName());
-        }
-        if (!netRevealUser.getLastName().isEmpty()) {
-            lastNameField.clear();
-            lastNameField.sendKeys(netRevealUser.getLastName());
-        }
+        netRevealUser.fillTextField(loginField, netRevealUser.getLogin());
+        netRevealUser.fillTextField(passwordField, netRevealUser.getPassword());
+        netRevealUser.fillTextField(confirmPasswordField, netRevealUser.getConfirmPassword());
+        netRevealUser.fillTextField(firstNameField, netRevealUser.getFirstName());
+        netRevealUser.fillTextField(lastNameField, netRevealUser.getLastName());
     }
 
     protected void clickSaveButton() {
