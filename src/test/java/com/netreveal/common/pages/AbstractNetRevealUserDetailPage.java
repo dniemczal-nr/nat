@@ -32,7 +32,17 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
 
     private void waitForElementVisibility(By locator) {
         new WebDriverWait(driver, 20)
-                .until(ExpectedConditions.presenceOfElementLocated(locator));
+                .until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    private void waitForElementVisibility(WebElement locator) {
+        new WebDriverWait(driver, 20)
+                .until(ExpectedConditions.visibilityOf(locator));
+    }
+
+    private void waitForElementToBeClickable(WebElement locator) {
+        new WebDriverWait(driver, 20)
+                .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
@@ -46,7 +56,9 @@ public abstract class AbstractNetRevealUserDetailPage extends BasePage<AbstractN
 
     public void grantRole(String role, String domain, String organization) {
         waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
+        waitForElementToBeClickable(addNewRoleButton);
         addNewRoleButton.click();
+        waitForElementVisibility(roleDropdown);
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
