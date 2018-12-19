@@ -14,6 +14,9 @@ import java.util.List;
 
 public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevealRealTimeTransactionAlertsPage {
 
+    public static final String TABLE_X_PATH = "//form[@name='NORD_SearchRealTimeAlertOutputForm']/table[@class"
+            + "='data medium']";
+
     @FindBy(id = "NORD_SearchRealTimeAlertsInputSimple__WLM_alertDateEditable_1__FROM")
     private WebElement alertDateFrom;
 
@@ -25,6 +28,12 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
 
     @FindBy(id = "NORD_SearchRealTimeAlertOutput_sort0")
     private WebElement alertId;
+
+    @FindBy(xpath = "//form[@name=\"gotoPageForm4904\"]//a/img[@title=\"Go To Next Page\"]")
+    private WebElement nextPage;
+
+    @FindBy(xpath = TABLE_X_PATH)
+    private WebElement table;
 
     private WebElement waitForElementVisibility(By locator) {
         return new WebDriverWait(driver, 100)
@@ -64,23 +73,18 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
     }
 
     private void findUnlockedAlert() {
-        String tableXPath = "//form[@name='NORD_SearchRealTimeAlertOutputForm']/table[@class='data medium']";
-        WebElement tableElement = driver.findElement(By.xpath(tableXPath));
-        List<WebElement> trCollection = tableElement.findElements(By.xpath(tableXPath + "//tr"));
+        List<WebElement> tableRowsList = table.findElements(By.xpath(TABLE_X_PATH + "//tr"));
         int rowNum = 0;
-        boolean result = false;
+        boolean rowWithLockeAlertFound = true;
 
-        while (!result) {
-            for (WebElement trElement : trCollection) {
-                if (!isElementPresent(By.xpath(tableXPath + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
+        while (rowWithLockeAlertFound) {
+            for (WebElement tableRow : tableRowsList) {
+                if (!isElementPresent(By.xpath(TABLE_X_PATH + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
                         + rowNum + "\"]"))) {
-                    WebElement nextPage = driver.findElement(By.xpath("//form[@name=\"gotoPageForm4904\"]//"
-                            + "a/img[@title=\"Go To Next Page\"]"));
                     nextPage.click();
-                    waitForElementVisibility(By.xpath((tableXPath + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow0\""
+                    waitForElementVisibility(By.xpath((TABLE_X_PATH + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow0\""
                             + "]")));
                     rowNum = 0;
-                    continue;
                 } else {
                     if (isElementPresent(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
                             + rowNum + "\"]/td[1]/img"))) {
@@ -89,7 +93,7 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
                         WebElement alertIdLink = driver.findElement(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlert"
                                 + "Outputrow" + rowNum + "\"]/td[3]/a"));
                         alertIdLink.click();
-                        result = true;
+                        rowWithLockeAlertFound = false;
                         break;
                     }
                 }
