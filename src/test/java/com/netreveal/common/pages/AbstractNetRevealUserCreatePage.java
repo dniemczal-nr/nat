@@ -4,6 +4,8 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.common.support.NetRevealUser;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class AbstractNetRevealUserCreatePage extends BasePage<AbstractNetRevealUserCreatePage> {
 
@@ -25,7 +27,13 @@ public abstract class AbstractNetRevealUserCreatePage extends BasePage<AbstractN
     @FindBy(id = "save")
     private WebElement saveButton;
 
+    private void waitForElementVisibility(WebElement locator) {
+        new WebDriverWait(driver, 20)
+                .until(ExpectedConditions.visibilityOf(locator));
+    }
+
     public void fillUserFields(NetRevealUser netRevealUser) {
+        waitForElementVisibility(loginField);
         netRevealUser.fillTextField(loginField, netRevealUser.getLogin());
         netRevealUser.fillTextField(passwordField, netRevealUser.getPassword());
         netRevealUser.fillTextField(confirmPasswordField, netRevealUser.getConfirmPassword());
