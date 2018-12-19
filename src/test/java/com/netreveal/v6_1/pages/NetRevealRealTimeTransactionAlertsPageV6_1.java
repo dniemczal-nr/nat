@@ -68,16 +68,34 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
         WebElement tableElement = driver.findElement(By.xpath(tableXPath));
         List<WebElement> trCollection = tableElement.findElements(By.xpath(tableXPath + "//tr"));
         int rowNum = 0;
+        boolean result = false;
 
-        for (WebElement trElement : trCollection) {
-            if (isElementPresent(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
-                    + rowNum + "\"]/td[1]/img"))) {
-                rowNum++;
-            } else {
-                WebElement alertIdLink = driver.findElement(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
-                        + rowNum + "\"]/td[3]/a"));
-                alertIdLink.click();
-                break;
+        while (!result) {
+            for (WebElement trElement : trCollection) {
+                if (!isElementPresent(By.xpath(tableXPath + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
+                        + rowNum + "\"]"))) {
+                    WebElement nextPage = driver.findElement(By.xpath("//form[@name=\"gotoPageForm4904\"]//"
+                            + "a/img[@title=\"Go To Next Page\"]"));
+                    nextPage.click();
+                    waitForElementVisibility(By.xpath((tableXPath + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow0\""
+                            + "]")));
+                    rowNum = 0;
+                    System.out.println("nie ma wiersza, więc idziemy do 2 strony");
+                    continue;
+                } else {
+                    if (isElementPresent(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
+                            + rowNum + "\"]/td[1]/img"))) {
+                        rowNum++;
+                        System.out.println("jest kłódka i wiersz, więc przechodzimy do kolejnego wiersza");
+                    } else {
+                        WebElement alertIdLink = driver.findElement(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlert"
+                                + "Outputrow" + rowNum + "\"]/td[3]/a"));
+                        alertIdLink.click();
+                        result = true;
+                        System.out.println("klikamy w alert id w wierszu bez kłódki");
+                        break;
+                    }
+                }
             }
         }
     }

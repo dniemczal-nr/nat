@@ -7,7 +7,6 @@ import com.netreveal.common.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.*;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -31,9 +30,9 @@ public class NetRevealStepDefs {
 
     private AbstractNetRevealSendTestMessagePage netRevealSendTestMessagePage;
 
-    private AbstractNetRevealRealTimeAlertDetailsPage netRevealRealTimeAlertDetails;
+    private AbstractNetRevealRealTimeAlertDetailsPage netRevealRealTimeAlertDetailsPage;
 
-    private AbstractNetRevealAssignAlertPage netRevealAssignAlert;
+    private AbstractNetRevealAssignAlertPage netRevealAssignAlertPage;
 
     private SimpleSupport simpleSupport;
 
@@ -147,13 +146,13 @@ public class NetRevealStepDefs {
 
     @Given("^I am selecting a Real Time WLM Alert in Status New by clicking on Alert ID$")
     public void iAmSelectingARealTimeWLMAlertInStatusNewByClickingOnAlertId() {
-        netRevealRealTimeAlertDetails = netRevealRealTimeTransactionAlertsPage
+        netRevealRealTimeAlertDetailsPage = netRevealRealTimeTransactionAlertsPage
                 .selectRealTimeTransactionAlertFromList();
     }
 
     @When("^I am on Real Time Alert Details screen$")
     public void iAmOnRealTimeAlertDetailsScreen() {
-        assertThat(netRevealRealTimeAlertDetails.getRealTimeAlertDetailsHeader())
+        assertThat(netRevealRealTimeAlertDetailsPage.getRealTimeAlertDetailsHeader())
                 .contains("Real Time Alert Details");
     }
 
@@ -162,17 +161,17 @@ public class NetRevealStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setRealTimeAlertDetails(list);
-        netRevealRealTimeAlertDetails.selectWorkflowAction(simpleSupport.getRealTimeAlertDetails());
+        netRevealRealTimeAlertDetailsPage.selectWorkflowAction(simpleSupport.getRealTimeAlertDetails());
     }
 
     @When("^I am clicking on Perform button$")
     public void iAmClickingOnPerformButton() {
-        netRevealAssignAlert = netRevealRealTimeAlertDetails.goToNetRevealAssignAlert();
+        netRevealAssignAlertPage = netRevealRealTimeAlertDetailsPage.goToNetRevealAssignAlert();
     }
 
     @When("^I am on Assign screen$")
     public void iAmOnAssignScreen() {
-        assertThat(netRevealAssignAlert.goToAssignToTab())
+        assertThat(netRevealAssignAlertPage.goToAssignToTab())
                 .contains("Assign to");
     }
 
@@ -181,29 +180,29 @@ public class NetRevealStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAssignTo(list);
-        netRevealAssignAlert.selectAssignee(simpleSupport.getAssignTo());
+        netRevealAssignAlertPage.selectAssignee(simpleSupport.getAssignTo());
     }
 
     @When("^I am clicking on Save button$")
     public void iAmClickingOnSaveButton() {
-        netRevealRealTimeAlertDetails = netRevealAssignAlert.assignAlertToUser();
+        netRevealRealTimeAlertDetailsPage = netRevealAssignAlertPage.assignAlertToUser();
     }
 
     @Then("^I am back on Real Time Alert Details screen$")
     public void iAmBackOnRealTimeAlertDetailsScreen() {
-        assertThat(netRevealRealTimeAlertDetails.getRealTimeAlertDetailsHeader())
+        assertThat(netRevealRealTimeAlertDetailsPage.getRealTimeAlertDetailsHeader())
                 .contains("Real Time Alert Details");
     }
 
     @Then("^The alert's status is changed to Assigned$")
     public void theAlertSStatusIsChangedToAssigned() {
-        assertThat(netRevealRealTimeAlertDetails.verifyStatus())
+        assertThat(netRevealRealTimeAlertDetailsPage.verifyStatus())
                 .contains("Assigned");
     }
 
     @Then("^The selected user \"(.*)\" is displayed in Assigned to: field$")
-    public void theSelectedUserIsDisplayedInAssignedToField(String user) throws IOException {
-        assertThat(netRevealRealTimeAlertDetails.verifyAssignedUser())
+    public void theSelectedUserIsDisplayedInAssignedToField(String user) {
+        assertThat(netRevealRealTimeAlertDetailsPage.verifyAssignedUser())
                 .contains(user);
     }
 
