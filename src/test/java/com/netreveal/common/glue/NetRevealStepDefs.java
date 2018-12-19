@@ -30,6 +30,10 @@ public class NetRevealStepDefs {
 
     private AbstractNetRevealSendTestMessagePage netRevealSendTestMessagePage;
 
+    private AbstractNetRevealRealTimeAlertDetailsPage netRevealRealTimeAlertDetailsPage;
+
+    private AbstractNetRevealAssignAlertPage netRevealAssignAlertPage;
+
     private SimpleSupport simpleSupport;
 
     @Given("^I open NetReveal Environment$")
@@ -138,6 +142,68 @@ public class NetRevealStepDefs {
     public void iAmCheckingSuccessMessageOnSendRealTimeMessagePage() {
         assertThat(netRevealSendTestMessagePage.getSuccessMessage())
                 .contains("Action completed successfully");
+    }
+
+    @Given("^I am selecting a Real Time WLM Alert in Status New by clicking on Alert ID$")
+    public void iAmSelectingARealTimeWLMAlertInStatusNewByClickingOnAlertId() {
+        netRevealRealTimeAlertDetailsPage = netRevealRealTimeTransactionAlertsPage
+                .selectRealTimeTransactionAlertFromList();
+    }
+
+    @When("^I am on Real Time Alert Details screen$")
+    public void iAmOnRealTimeAlertDetailsScreen() {
+        assertThat(netRevealRealTimeAlertDetailsPage.getRealTimeAlertDetailsHeader())
+                .contains("Real Time Alert Details");
+    }
+
+    @When("^I am selecting the workflow action:$")
+    public void iAmSelectingTheWorkflowAction(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setRealTimeAlertDetails(list);
+        netRevealRealTimeAlertDetailsPage.selectWorkflowAction(simpleSupport.getRealTimeAlertDetails());
+    }
+
+    @When("^I am clicking on Perform button$")
+    public void iAmClickingOnPerformButton() {
+        netRevealAssignAlertPage = netRevealRealTimeAlertDetailsPage.goToNetRevealAssignAlert();
+    }
+
+    @When("^I am on Assign screen$")
+    public void iAmOnAssignScreen() {
+        assertThat(netRevealAssignAlertPage.goToAssignToTab())
+                .contains("Assign to");
+    }
+
+    @When("^I am selecting a user:$")
+    public void iAmSelectingAUser(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAssignTo(list);
+        netRevealAssignAlertPage.selectAssignee(simpleSupport.getAssignTo());
+    }
+
+    @When("^I am clicking on Save button$")
+    public void iAmClickingOnSaveButton() {
+        netRevealRealTimeAlertDetailsPage = netRevealAssignAlertPage.assignAlertToUser();
+    }
+
+    @Then("^I am back on Real Time Alert Details screen$")
+    public void iAmBackOnRealTimeAlertDetailsScreen() {
+        assertThat(netRevealRealTimeAlertDetailsPage.getRealTimeAlertDetailsHeader())
+                .contains("Real Time Alert Details");
+    }
+
+    @Then("^The alert's status is changed to Assigned$")
+    public void theAlertSStatusIsChangedToAssigned() {
+        assertThat(netRevealRealTimeAlertDetailsPage.verifyStatus())
+                .contains("Assigned");
+    }
+
+    @Then("^The selected user \"(.*)\" is displayed in Assigned to: field$")
+    public void theSelectedUserIsDisplayedInAssignedToField(String user) {
+        assertThat(netRevealRealTimeAlertDetailsPage.verifyAssignedUser())
+                .contains(user);
     }
 
     @Then("^I am checking success message for all files in svn message directory")
