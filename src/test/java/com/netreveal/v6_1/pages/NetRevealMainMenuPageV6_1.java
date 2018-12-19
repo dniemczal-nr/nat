@@ -47,7 +47,6 @@ public class NetRevealMainMenuPageV6_1 extends AbstractNetRevealMainMenuPage {
     public AbstractNetRevealRealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
         wlmInvestigation = waitForElementVisibility();
         wlmInvestigation.sendKeys(Keys.TAB);
-
         Actions actions = new Actions(driver);
         actions
                 .moveToElement(alerts).pause(2000)
