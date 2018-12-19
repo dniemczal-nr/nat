@@ -75,9 +75,9 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
     private void findUnlockedAlert() {
         List<WebElement> tableRowsList = table.findElements(By.xpath(TABLE_X_PATH + "//tr"));
         int rowNum = 0;
-        boolean rowWithLockeAlertFound = true;
+        boolean rowWithLockedAlertFound = true;
 
-        while (rowWithLockeAlertFound) {
+        while (rowWithLockedAlertFound) {
             for (WebElement tableRow : tableRowsList) {
                 if (!isElementPresent(By.xpath(TABLE_X_PATH + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
                         + rowNum + "\"]"))) {
@@ -93,7 +93,7 @@ public class NetRevealRealTimeTransactionAlertsPageV6_1 extends AbstractNetRevea
                         WebElement alertIdLink = driver.findElement(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlert"
                                 + "Outputrow" + rowNum + "\"]/td[3]/a"));
                         alertIdLink.click();
-                        rowWithLockeAlertFound = false;
+                        rowWithLockedAlertFound = false;
                         break;
                     }
                 }
