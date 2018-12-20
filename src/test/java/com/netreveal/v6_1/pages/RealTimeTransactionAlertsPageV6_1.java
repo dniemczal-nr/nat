@@ -54,7 +54,7 @@ public class RealTimeTransactionAlertsPageV6_1 extends AbstractRealTimeTransacti
     }
 
     public void searchRealTimeTransactionAlerts() {
-        waits.waitForElementVisibility(By.id("NORD_SearchRealTimeAlertOutput_sort0"));
+        waits.waitForElementVisibility(alertId);
     }
 
     private boolean isElementPresent(By by) {
@@ -77,7 +77,7 @@ public class RealTimeTransactionAlertsPageV6_1 extends AbstractRealTimeTransacti
                         + rowNum + "\"]"))) {
                     nextPage.click();
                     waits.waitForElementVisibility(By.xpath((TABLE_X_PATH
-                            + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow0\"" + "]")));
+                            + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow0\"]")));
                     rowNum = 0;
                 } else {
                     if (isElementPresent(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
