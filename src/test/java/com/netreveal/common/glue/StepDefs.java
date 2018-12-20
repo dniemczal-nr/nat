@@ -5,6 +5,7 @@ import com.netreveal.common.factory.VersionFactory;
 import com.netreveal.common.pages.*;
 import com.netreveal.common.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -36,6 +37,8 @@ public class StepDefs {
     private AbstractRealTimeAlertDetailsPage realTimeAlertDetailsPage;
 
     private AbstractAssignAlertPage assignAlertPage;
+
+    private AbstractEmailReportsPage emailReportsPage;
 
     private SimpleSupport simpleSupport;
 
@@ -149,8 +152,8 @@ public class StepDefs {
                 .contains("Action completed successfully");
     }
 
-    @Given("^I am selecting a Real Time WLM Alert in Status New by clicking on Alert ID$")
-    public void iAmSelectingARealTimeWLMAlertInStatusNewByClickingOnAlertId() {
+    @Given("^I am selecting a Real Time WLM Alert by clicking on Alert ID$")
+    public void iAmSelectingARealTimeWLMAlertByClickingOnAlertId() {
         realTimeAlertDetailsPage = realTimeTransactionAlertsPage
                 .selectRealTimeTransactionAlertFromList();
     }
@@ -171,7 +174,7 @@ public class StepDefs {
 
     @When("^I am clicking on Perform button$")
     public void iAmClickingOnPerformButton() {
-        assignAlertPage = realTimeAlertDetailsPage.goToAssignAlert();
+        realTimeAlertDetailsPage.performWorkflowAction();
     }
 
     @When("^I am on Assign screen$")
@@ -214,5 +217,16 @@ public class StepDefs {
     @Then("^I am checking success message for all files in svn message directory")
     public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
+    }
+
+    @And("^I am providing an Audit Comment$")
+    public void iAmProvidingAnAuditComment() {
+        realTimeAlertDetailsPage.populateAuditComment();
+    }
+
+    @And("^I am on Email Reports screen$")
+    public void iAmOnEmailReportsScreen() {
+        assertThat(emailReportsPage.getEmailReportsHeader())
+                .contains("E-mail Reports");
     }
 }

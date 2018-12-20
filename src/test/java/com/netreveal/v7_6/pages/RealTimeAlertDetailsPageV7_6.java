@@ -1,6 +1,7 @@
 package com.netreveal.v7_6.pages;
 
 import com.netreveal.common.pages.AbstractAssignAlertPage;
+import com.netreveal.common.pages.AbstractEmailReportsPage;
 import com.netreveal.common.pages.AbstractRealTimeAlertDetailsPage;
 import com.netreveal.common.support.RealTimeAlertDetails;
 
@@ -22,6 +23,16 @@ public class RealTimeAlertDetailsPageV7_6 extends AbstractRealTimeAlertDetailsPa
     }
 
     @Override
+    public AbstractEmailReportsPage goToEmailReports() {
+        return null;
+    }
+
+    @Override
+    public void performWorkflowAction() {
+
+    }
+
+    @Override
     public String verifyStatus() {
         return null;
     }
@@ -29,5 +40,10 @@ public class RealTimeAlertDetailsPageV7_6 extends AbstractRealTimeAlertDetailsPa
     @Override
     public String verifyAssignedUser() {
         return null;
+    }
+
+    @Override
+    public void populateAuditComment() {
+
     }
 }
