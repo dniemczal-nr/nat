@@ -5,9 +5,7 @@ import com.netreveal.common.pages.AbstractRealTimeAlertDetailsPage;
 import com.netreveal.common.support.RealTimeAlertDetails;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class RealTimeAlertDetailsPageV6_1 extends AbstractRealTimeAlertDetailsPage {
 
@@ -28,14 +26,10 @@ public class RealTimeAlertDetailsPageV6_1 extends AbstractRealTimeAlertDetailsPa
             + " > span.pairRight.null")
     private WebElement assignedTo;
 
-    private void waitForElementVisibility(WebElement element) {
-        new WebDriverWait(driver, 120)
-                .until(ExpectedConditions.visibilityOf(element));
-    }
 
     @Override
     public String getRealTimeAlertDetailsHeader() {
-        waitForElementVisibility(realTimeAlertDetailsHeader);
+        waits.waitForElementVisibility(realTimeAlertDetailsHeader);
         return realTimeAlertDetailsHeader.getText();
     }
 

@@ -1,6 +1,7 @@
 package com.netreveal.common.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.common.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -24,5 +25,7 @@ public abstract class AbstractMainMenuPage extends BasePage<AbstractMainMenuPage
     public abstract AbstractUserPage goToUserSection();
 
     public abstract AbstractSendTestMessagePage goToSendTestMessageSection();
+
+    protected Waits waits = new Waits();
 
 }

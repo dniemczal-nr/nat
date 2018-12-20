@@ -1,12 +1,11 @@
 package com.netreveal.common.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.common.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class AbstractUserDetailPage extends BasePage<AbstractUserDetailPage> {
 
@@ -30,20 +29,7 @@ public abstract class AbstractUserDetailPage extends BasePage<AbstractUserDetail
     @FindBy(css = "#save")
     private WebElement grantButton;
 
-    private void waitForElementVisibility(By locator) {
-        new WebDriverWait(driver, 20)
-                .until(ExpectedConditions.visibilityOfElementLocated(locator));
-    }
-
-    private void waitForElementVisibility(WebElement locator) {
-        new WebDriverWait(driver, 20)
-                .until(ExpectedConditions.visibilityOf(locator));
-    }
-
-    private void waitForElementToBeClickable(WebElement locator) {
-        new WebDriverWait(driver, 20)
-                .until(ExpectedConditions.elementToBeClickable(locator));
-    }
+    private Waits waits = new Waits();
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
@@ -55,14 +41,14 @@ public abstract class AbstractUserDetailPage extends BasePage<AbstractUserDetail
     }
 
     public void grantRole(String role, String domain, String organization) {
-        waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
-        waitForElementToBeClickable(addNewRoleButton);
+        waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
+        waits.waitForElementToBeClickable(addNewRoleButton);
         addNewRoleButton.click();
-        waitForElementVisibility(roleDropdown);
+        waits.waitForElementVisibility(roleDropdown);
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
         grantButton.click();
-        waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
+        waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }
 }

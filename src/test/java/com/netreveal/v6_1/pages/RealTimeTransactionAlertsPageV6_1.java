@@ -6,9 +6,7 @@ import com.netreveal.common.support.RealTimeTransactionAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.List;
 
@@ -35,10 +33,6 @@ public class RealTimeTransactionAlertsPageV6_1 extends AbstractRealTimeTransacti
     @FindBy(xpath = TABLE_X_PATH)
     private WebElement table;
 
-    private void waitForElementVisibility(By locator) {
-        new WebDriverWait(driver, 100)
-                .until(ExpectedConditions.presenceOfElementLocated(locator));
-    }
 
     private void dropDownSelectByVisibleText(WebElement element, String visibleText) {
         Select dropDown = new Select(element);
@@ -60,7 +54,7 @@ public class RealTimeTransactionAlertsPageV6_1 extends AbstractRealTimeTransacti
     }
 
     public void searchRealTimeTransactionAlerts() {
-        waitForElementVisibility(By.id("NORD_SearchRealTimeAlertOutput_sort0"));
+        waits.waitForElementVisibility(By.id("NORD_SearchRealTimeAlertOutput_sort0"));
     }
 
     private boolean isElementPresent(By by) {
@@ -82,8 +76,8 @@ public class RealTimeTransactionAlertsPageV6_1 extends AbstractRealTimeTransacti
                 if (!isElementPresent(By.xpath(TABLE_X_PATH + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
                         + rowNum + "\"]"))) {
                     nextPage.click();
-                    waitForElementVisibility(By.xpath((TABLE_X_PATH + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow0\""
-                            + "]")));
+                    waits.waitForElementVisibility(By.xpath((TABLE_X_PATH
+                            + "//tr[@id=\"NORD_SearchRealTimeAlertOutputrow0\"" + "]")));
                     rowNum = 0;
                 } else {
                     if (isElementPresent(By.xpath("//tr[@id=\"NORD_SearchRealTimeAlertOutputrow"
