@@ -8,7 +8,7 @@ public class AssignTo {
         return assignTo;
     }
 
-    public void setValues(String field, String value) {
+    void setValues(String field, String value) {
         switch (field) {
             case "Assigned to:":
                 assignTo = value;

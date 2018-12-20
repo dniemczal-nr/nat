@@ -8,7 +8,7 @@ public class RealTimeAlertDetails {
         return selectWorkflowAction;
     }
 
-    public void setValues(String field, String value) {
+    void setValues(String field, String value) {
         switch (field) {
             case "Select Workflow Action":
                 selectWorkflowAction = value;

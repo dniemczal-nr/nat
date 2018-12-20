@@ -5,18 +5,18 @@ import java.util.Map;
 
 public class SimpleSupport {
 
-    private NetRevealUser netRevealUser;
+    private User user;
 
-    public NetRevealUser getNetRevealUser() {
-        return netRevealUser;
+    public User getUser() {
+        return user;
     }
 
-    public void setNetRevealUser(List<Map<String, String>> list) {
-        netRevealUser = new NetRevealUser();
+    public void setUser(List<Map<String, String>> list) {
+        user = new User();
         for (Map<String, String> aList : list) {
             String field = aList.get("field");
             String value = aList.get("value");
-            netRevealUser.setValues(field, value);
+            user.setValues(field, value);
         }
     }
 
