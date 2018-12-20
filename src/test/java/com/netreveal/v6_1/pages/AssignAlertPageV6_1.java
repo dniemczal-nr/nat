@@ -3,7 +3,6 @@ package com.netreveal.v6_1.pages;
 import com.netreveal.common.pages.AbstractAssignAlertPage;
 import com.netreveal.common.pages.AbstractRealTimeAlertDetailsPage;
 import com.netreveal.common.support.AssignTo;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -20,7 +19,7 @@ public class AssignAlertPageV6_1 extends AbstractAssignAlertPage {
     private WebElement save;
 
     public String goToAssignToTab() {
-        waits.waitForElementVisibility(By.id("WLM_AssignTotab"));
+        waits.waitForElementVisibility(assignToTab);
         return assignToTab.getText();
     }
 
