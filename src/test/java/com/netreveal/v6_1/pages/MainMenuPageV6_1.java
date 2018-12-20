@@ -5,8 +5,6 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class MainMenuPageV6_1 extends AbstractMainMenuPage {
 
@@ -32,11 +30,6 @@ public class MainMenuPageV6_1 extends AbstractMainMenuPage {
         return new LoginPageV6_1().get();
     }
 
-    private void waitForElementVisibility(WebElement locator) {
-        new WebDriverWait(driver, 20)
-                .until(ExpectedConditions.visibilityOf(locator));
-    }
-
     @Override
     public AbstractUserCreatePage goToUserCreateSection() {
         return new UserCreatePageV6_1().get();
@@ -44,7 +37,7 @@ public class MainMenuPageV6_1 extends AbstractMainMenuPage {
 
     @Override
     public AbstractRealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
-        waitForElementVisibility(wlmInvestigation);
+        waits.waitForElementVisibility(wlmInvestigation);
         wlmInvestigation.sendKeys(Keys.TAB);
         Actions actions = new Actions(driver);
         actions

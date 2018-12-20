@@ -1,6 +1,7 @@
 package com.netreveal.common.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.common.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -22,5 +23,7 @@ public abstract class AbstractLoginPage extends BasePage<AbstractLoginPage> {
     public abstract String getLoginFormTitle();
 
     public abstract AbstractLoginPage open(String website);
+
+    protected Waits waits = new Waits();
 
 }

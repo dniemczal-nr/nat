@@ -2,6 +2,7 @@ package com.netreveal.common.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.common.support.RealTimeAlertDetails;
+import com.netreveal.common.support.Waits;
 
 public abstract class AbstractRealTimeAlertDetailsPage extends
         BasePage<AbstractRealTimeAlertDetailsPage> {
@@ -15,4 +16,6 @@ public abstract class AbstractRealTimeAlertDetailsPage extends
     public abstract String verifyStatus();
 
     public abstract String verifyAssignedUser();
+
+    protected Waits waits = new Waits();
 }

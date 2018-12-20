@@ -1,10 +1,9 @@
 package com.netreveal.common.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.common.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class AbstractUserPage extends BasePage<AbstractUserPage> {
 
@@ -20,21 +19,14 @@ public abstract class AbstractUserPage extends BasePage<AbstractUserPage> {
     @FindBy(css = "#base_userSearchResults_interactiveListTable > tbody > tr:nth-child(1) > td.LOGIN.sorting_1 > a")
     private WebElement existedUserByLogin;
 
-    private void waitForElementVisibility(WebElement element) {
-        new WebDriverWait(driver, 120)
-                .until(ExpectedConditions.visibilityOf(element));
-    }
-
-    private void waitForElementInvisibility(WebElement element) {
-        new WebDriverWait(driver, 120).until(ExpectedConditions.invisibilityOf(element));
-    }
+    private Waits waits = new Waits();
 
     protected void searchUserByLogin(String login) {
-        waitForElementVisibility(searchUsersLoginTextbox);
+        waits.waitForElementVisibility(searchUsersLoginTextbox);
         searchUsersLoginTextbox.click();
         searchUsersLoginTextbox.sendKeys(login);
-        waitForElementInvisibility(interactiveListTableProcessing);
-        waitForElementVisibility(existedUserByLogin);
+        waits.waitForElementInvisibility(interactiveListTableProcessing);
+        waits.waitForElementVisibility(existedUserByLogin);
     }
 
     public abstract AbstractUserDetailPage findUser(String login);

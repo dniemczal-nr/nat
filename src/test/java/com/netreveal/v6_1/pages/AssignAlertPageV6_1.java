@@ -6,9 +6,7 @@ import com.netreveal.common.support.AssignTo;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class AssignAlertPageV6_1 extends AbstractAssignAlertPage {
 
@@ -21,13 +19,8 @@ public class AssignAlertPageV6_1 extends AbstractAssignAlertPage {
     @FindBy(id = "Save_spanicon")
     private WebElement save;
 
-    private void waitForElementVisibility(By locator) {
-        new WebDriverWait(driver, 100)
-                .until(ExpectedConditions.presenceOfElementLocated(locator));
-    }
-
     public String goToAssignToTab() {
-        waitForElementVisibility(By.id("WLM_AssignTotab"));
+        waits.waitForElementVisibility(By.id("WLM_AssignTotab"));
         return assignToTab.getText();
     }
 
