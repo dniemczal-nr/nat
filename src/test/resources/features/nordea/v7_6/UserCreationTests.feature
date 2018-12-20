@@ -1,0 +1,71 @@
+#mvn clean verify -Dtags="@UserCreation_7.6" -DNRversion="7.6"
+
+@NetRevealNonSanity_7.6
+@UserCreation_7.6
+Feature: NetReveal user creation for version 7.6
+
+  Background:
+    Given I open NetReveal Environment
+
+  @NetReveal_7.6
+  Scenario: A test for NetReveal User Creation with WLM Read-Only Role
+    When I log into NetReveal application by login: "admin" and password: "password"
+    And I am on Main Menu
+    And I am choosing User Create Section
+    And on the page User Create I filling fields with value and random id added to login:
+      | field            | value         |
+      | Login            | wlm_read-only |
+      | Password         | Password1     |
+      | Confirm Password | Password1     |
+      | First Name       | wlm           |
+      | Last Name        | read-only     |
+    And I am saving User Create
+    And I am going to User Create Role Tab
+    And I am creating user role with values - Role: "WLM Read-Only", Domain: "WLM", Organization Unit: "Group"
+    Then I am on Main Menu
+    And I am choosing Users Section
+    And I am searching created User Login from list
+    And I am on Main Menu
+    And I am logging out
+
+  @NetReveal_7.6
+  Scenario: A test for NetReveal User Creation with WLM Real Time investigator
+    When I log into NetReveal application by login: "admin" and password: "password"
+    And I am on Main Menu
+    And I am choosing User Create Section
+    And on the page User Create I filling fields with value and random id added to login:
+      | field            | value                      |
+      | Login            | wlm_real-time-investigator |
+      | Password         | Password1                  |
+      | Confirm Password | Password1                  |
+      | First Name       | wlm                        |
+      | Last Name        | real-time-investigator     |
+    And I am saving User Create
+    And I am going to User Create Role Tab
+    And I am creating user role with values - Role: "WLM Real Time Investigator", Domain: "WLM", Organization Unit: "Group"
+    Then I am on Main Menu
+    And I am choosing Users Section
+    And I am searching created User Login from list
+    And I am on Main Menu
+    And I am logging out
+
+  @NetReveal_7.6
+  Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
+    When I log into NetReveal application by login: "admin" and password: "password"
+    And I am on Main Menu
+    And I am choosing User Create Section
+    And on the page User Create I filling fields with value and random id added to login:
+      | field            | value                             |
+      | Login            | wlm_real-time-senior-investigator |
+      | Password         | Password1                         |
+      | Confirm Password | Password1                         |
+      | First Name       | wlm                               |
+      | Last Name        | real-time-senior-investigator     |
+    And I am saving User Create
+    And I am going to User Create Role Tab
+    And I am creating user role with values - Role: "WLM Real Time Senior Investigator", Domain: "WLM", Organization Unit: "Group"
+    Then I am on Main Menu
+    And I am choosing Users Section
+    And I am searching created User Login from list
+    And I am on Main Menu
+    And I am logging out

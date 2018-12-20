@@ -24,4 +24,4 @@ jiraPassword:
 maximise:
 resolution:
 proxy:
-maxRetryCount: 0
+maxRetryCount: 2

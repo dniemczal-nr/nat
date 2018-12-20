@@ -13,7 +13,7 @@ public class RealTimeTransactionAlerts {
         return status;
     }
 
-    public void setValues(String field, String value) {
+    void setValues(String field, String value) {
         switch (field) {
             case "Alert Date (From)":
                 alertDateFrom = value;
