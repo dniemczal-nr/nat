@@ -8,4 +8,8 @@ public abstract class AbstractEmailReportsPage extends BasePage<AbstractEmailRep
     public abstract String getEmailReportsHeader();
 
     protected Waits waits = new Waits();
+
+    public abstract void populateReportTemplateName();
+
+    public abstract AbstractEmailBodyPage goToEmailBodyPage();
 }

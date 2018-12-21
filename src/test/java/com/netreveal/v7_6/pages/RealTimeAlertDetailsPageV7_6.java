@@ -24,12 +24,7 @@ public class RealTimeAlertDetailsPageV7_6 extends AbstractRealTimeAlertDetailsPa
 
     @Override
     public AbstractEmailReportsPage goToEmailReports() {
-        return null;
-    }
-
-    @Override
-    public void performWorkflowAction() {
-
+        return new EmailReportsPageV7_6().get();
     }
 
     @Override
@@ -45,5 +40,10 @@ public class RealTimeAlertDetailsPageV7_6 extends AbstractRealTimeAlertDetailsPa
     @Override
     public void populateAuditComment() {
 
+    }
+
+    @Override
+    public String verifySelectWorkflowAction() {
+        return null;
     }
 }

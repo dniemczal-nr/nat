@@ -61,16 +61,6 @@ public class RealTimeAlertDetailsPageV6_1 extends AbstractRealTimeAlertDetailsPa
         return new EmailReportsPageV6_1().get();
     }
 
-    public void performWorkflowAction() {
-        if (selectWorkflowAction.getText().equals("Assign")) {
-            goToAssignAlert();
-            System.out.println("I am on Assign Page");
-        } else {
-            goToEmailReports();
-            System.out.println("I am on Email Reports page");
-        }
-    }
-
     @Override
     public String verifyStatus() {
         return status.getText();
@@ -84,5 +74,10 @@ public class RealTimeAlertDetailsPageV6_1 extends AbstractRealTimeAlertDetailsPa
     @Override
     public void populateAuditComment() {
         auditComment.sendKeys("Test");
+    }
+
+    @Override
+    public String verifySelectWorkflowAction() {
+        return selectWorkflowAction.getText();
     }
 }

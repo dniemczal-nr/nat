@@ -5,7 +5,6 @@ import com.netreveal.common.factory.VersionFactory;
 import com.netreveal.common.pages.*;
 import com.netreveal.common.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -39,6 +38,12 @@ public class StepDefs {
     private AbstractAssignAlertPage assignAlertPage;
 
     private AbstractEmailReportsPage emailReportsPage;
+
+    private AbstractEmailBodyPage emailBodyPage;
+
+    private AbstractEmailAddressPage emailAddressPage;
+
+    private AbstractShowMatchInformationPage showMatchInformationPage;
 
     private SimpleSupport simpleSupport;
 
@@ -174,7 +179,11 @@ public class StepDefs {
 
     @When("^I am clicking on Perform button$")
     public void iAmClickingOnPerformButton() {
-        realTimeAlertDetailsPage.performWorkflowAction();
+        if (realTimeAlertDetailsPage.verifySelectWorkflowAction().contains("Assign")) {
+            assignAlertPage = realTimeAlertDetailsPage.goToAssignAlert();
+        } else {
+            emailReportsPage = realTimeAlertDetailsPage.goToEmailReports();
+        }
     }
 
     @When("^I am on Assign screen$")
@@ -219,14 +228,59 @@ public class StepDefs {
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
     }
 
-    @And("^I am providing an Audit Comment$")
+    @When("^I am providing an Audit Comment$")
     public void iAmProvidingAnAuditComment() {
         realTimeAlertDetailsPage.populateAuditComment();
     }
 
-    @And("^I am on Email Reports screen$")
+    @When("^I am on Email Reports screen$")
     public void iAmOnEmailReportsScreen() {
         assertThat(emailReportsPage.getEmailReportsHeader())
                 .contains("E-mail Reports");
+    }
+
+    @When("^I am selecting Report Template Name$")
+    public void iAmSelectingReportTemplateName() {
+        emailReportsPage.populateReportTemplateName();
+    }
+
+    @When("^I am clicking on Next button$")
+    public void iAmClickingOnNextButton() {
+        if (emailReportsPage.getEmailReportsHeader().contains("E-mail Reports")) {
+            emailBodyPage = emailReportsPage.goToEmailBodyPage();
+        } else if (emailBodyPage.getEmailBodyHeader().contains("Email Body")) {
+            emailAddressPage = emailBodyPage.goToEmailAddressPage();
+        } else {
+            showMatchInformationPage = emailAddressPage.goToShowMatchInformationPage();
+        }
+    }
+
+    @When("^I am on Email Body screen$")
+    public void iAmOnEmailBodyScreen() {
+        assertThat(emailBodyPage.getEmailBodyHeader())
+                .contains("Email Body");
+    }
+
+    @When("^I am on Email Address screen$")
+    public void iAmOnEmailAddressScreen() {
+        assertThat(emailAddressPage.getEmailAddressHeader())
+                .contains("Email Address");
+    }
+
+    @When("^I am on Show Match Information screen$")
+    public void iAmOnShowMatchInformationScreen() {
+        assertThat(showMatchInformationPage.getShowMatchInformationHeader())
+                .contains("Show Match Information");
+    }
+
+    @When("^I am clicking on Send button$")
+    public void iAmClickingOnSendButton() {
+        realTimeAlertDetailsPage = showMatchInformationPage.goToRealTimeAlertDetailsPage();
+    }
+
+    @Then("^The alert's status is changed to Pending$")
+    public void theAlertSStatusIsChangedToPending() {
+        assertThat(realTimeAlertDetailsPage.verifyStatus())
+                .contains("Pending");
     }
 }

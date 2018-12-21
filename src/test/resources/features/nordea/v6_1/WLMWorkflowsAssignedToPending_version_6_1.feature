@@ -25,13 +25,13 @@ Feature: changing the WLM Alert's status from Assigned to Pending
     And I am providing an Audit Comment
     And I am clicking on Perform button
     And I am on Email Reports screen
-#    And I am selecting Report Template Name
-#    And I am clicking on Next button
-#    And I am on Email Body screen
-#    And I am clicking on Next button
-#    And I am on on Email Address screen
-#    And I am clicking on Next button
-#    And I am on Show Match Information screen
-#    And I am clicking on Send button
-#    Then I am back on Real Time Alert Details screen
-#    And The alert's status is changed to Pending
+    And I am selecting Report Template Name
+    And I am clicking on Next button
+    And I am on Email Body screen
+    And I am clicking on Next button
+    And I am on Email Address screen
+    And I am clicking on Next button
+    And I am on Show Match Information screen
+    And I am clicking on Send button
+    Then I am back on Real Time Alert Details screen
+    And The alert's status is changed to Pending
