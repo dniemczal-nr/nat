@@ -177,7 +177,7 @@ public class Utils extends BasePage<Utils> {
      * :23B:1234
      * :32A:111112QQQ4432412412412,
      * :50K:Maciej Mizgajski
-     * :59:REVOLUTIONARY ORGANIZATION 17 NOVEMBER
+     * :59:REVOLUTIONARY ORGANIZATION 18 NOVEMBER
      * :71A:AAA
      * -}]]>
      * </Data>
