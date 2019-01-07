@@ -1,11 +1,18 @@
-package com.netreveal.v7_6.pages;
+package com.netreveal.common.pages;
 
-import com.netreveal.common.pages.*;
+import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.common.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
-public class MainMenuPageV7_6 extends AbstractMainMenuPage {
+public class MainMenuPage extends BasePage<MainMenuPage> {
+
+    @FindBy(id = "menu-item.group_work.path:menu-item.all_alerts.path")
+    private WebElement groupWorkAllAlerts;
+
+    @FindBy(id = "menu-item.group_work.path")
+    private WebElement groupWorkMenu;
 
     @FindBy(id = "cbp.logout")
     private WebElement logout;
@@ -31,44 +38,42 @@ public class MainMenuPageV7_6 extends AbstractMainMenuPage {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
-    public AbstractLoginPage clickOnLogout() {
+    protected Waits waits = new Waits();
+
+    public LoginPage clickOnLogout() {
         logout.click();
-        return new LoginPageV7_6().get();
+        return new LoginPage().get();
     }
 
-    @Override
-    public AbstractUserCreatePage goToUserCreateSection() {
+    public UserCreatePage goToUserCreateSection() {
         Actions menuActions = new Actions(driver);
         menuActions
                 .moveToElement(administration).pause(2000)
                 .moveToElement(administrationAuthentication).pause(2000)
                 .moveToElement(administrationAuthenticationUserList).pause(1000)
                 .moveToElement(administrationAuthenticationUserCreate).click().perform();
-        return new UserCreatePageV7_6().get();
+        return new UserCreatePage().get();
     }
 
-    @Override
-    public AbstractUserPage goToUserSection() {
+    public UserPage goToUserSection() {
         Actions menuActions = new Actions(driver);
         menuActions
                 .moveToElement(administration).pause(2000)
                 .moveToElement(administrationAuthentication).pause(2000)
                 .moveToElement(administrationAuthenticationUserList).click().perform();
-        return new UserPageV7_6().get();
+        return new UserPage().get();
     }
 
-    @Override
-    public AbstractSendTestMessagePage goToSendTestMessageSection() {
+    public SendTestMessagePage goToSendTestMessageSection() {
         Actions menuActions = new Actions(driver);
         menuActions
                 .moveToElement(serviceManager).pause(2000)
                 .moveToElement(serviceConfig).pause(2000)
                 .moveToElement(sendTestMessage).click().perform();
-        return new SendTestMessagePageV7_6().get();
+        return new SendTestMessagePage().get();
     }
 
-    @Override
-    public AbstractRealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
-        return new RealTimeTransactionAlertsPageV7_6().get();
+    public RealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
+        return new RealTimeTransactionAlertsPage().get();
     }
 }

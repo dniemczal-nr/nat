@@ -7,8 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-public abstract class AbstractUserDetailPage extends BasePage<AbstractUserDetailPage> {
-
+public class UserDetailPage extends BasePage<UserDetailPage> {
     private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";
 
     @FindBy(css = "#base_UserDetailRolestab")

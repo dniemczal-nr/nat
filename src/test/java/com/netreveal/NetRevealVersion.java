@@ -1,8 +1,7 @@
 package com.netreveal;
 
 public enum NetRevealVersion {
-    VERSION_7_6("7.6"),
-    VERSION_6_1("6.1");
+    VERSION_7_6("7.6");
 
     private String versionNumber;
 

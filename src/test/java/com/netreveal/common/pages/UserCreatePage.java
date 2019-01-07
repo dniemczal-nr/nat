@@ -6,7 +6,7 @@ import com.netreveal.common.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public abstract class AbstractUserCreatePage extends BasePage<AbstractUserCreatePage> {
+public class UserCreatePage extends BasePage<UserCreatePage> {
 
     @FindBy(id = "base_UserCreateSection__base_Users_Login")
     private WebElement loginField;
@@ -28,6 +28,11 @@ public abstract class AbstractUserCreatePage extends BasePage<AbstractUserCreate
 
     private Waits waits = new Waits();
 
+    public UserDetailPage saveCreatedUser() {
+        clickSaveButton();
+        return new UserDetailPage().get();
+    }
+
     public void fillUserFields(User user) {
         waits.waitForElementVisibility(loginField);
         user.fillTextField(loginField, user.getLogin());
@@ -37,9 +42,8 @@ public abstract class AbstractUserCreatePage extends BasePage<AbstractUserCreate
         user.fillTextField(lastNameField, user.getLastName());
     }
 
-    protected void clickSaveButton() {
+    private void clickSaveButton() {
         saveButton.click();
     }
 
-    public abstract AbstractUserDetailPage saveCreatedUser();
 }

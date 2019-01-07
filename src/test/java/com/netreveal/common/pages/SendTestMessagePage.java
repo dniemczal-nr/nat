@@ -19,7 +19,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-public abstract class AbstractSendTestMessagePage extends BasePage<AbstractSendTestMessagePage> {
+public class SendTestMessagePage extends BasePage<SendTestMessagePage> {
 
     @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
     private WebElement messageTextField;
@@ -29,6 +29,11 @@ public abstract class AbstractSendTestMessagePage extends BasePage<AbstractSendT
 
     @FindBy(css = ".success")
     private WebElement successMessage;
+
+    public void fillMessageFieldHardcoded() {
+        String hardcodedMessage = "test";
+        messageTextField.sendKeys(hardcodedMessage);
+    }
 
     private void fillMessageField(String message) {
         messageTextField.clear();
@@ -51,10 +56,6 @@ public abstract class AbstractSendTestMessagePage extends BasePage<AbstractSendT
         return fileContent.toString();
     }
 
-    public void fillMessageFieldHardcoded() {
-        String hardcodedMessage = "Test";
-        messageTextField.sendKeys(hardcodedMessage);
-    }
 
     public void clickOnSend() {
         send.click();

@@ -1,6 +1,5 @@
 package com.netreveal.common.glue;
 
-import com.netreveal.NetRevealVersion;
 import com.netreveal.common.factory.VersionFactory;
 import com.netreveal.common.pages.*;
 import com.netreveal.common.support.SimpleSupport;
@@ -11,41 +10,37 @@ import cucumber.api.java.en.When;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class StepDefs {
 
-    private AbstractLoginPage loginPage;
+    private LoginPage loginPage;
 
-    private AbstractHomePage homePage;
+    private HomePage homePage;
 
-    private AbstractMainMenuPage mainMenuPage;
+    private MainMenuPage mainMenuPage;
 
-    private AbstractUserCreatePage userCreatePage;
+    private UserCreatePage userCreatePage;
 
-    private AbstractUserDetailPage userDetailPage;
+    private UserDetailPage userDetailPage;
 
-    private AbstractUserPage userPage;
+    private UserPage userPage;
 
-    private AbstractRealTimeTransactionAlertsPage realTimeTransactionAlertsPage;
+    private RealTimeTransactionAlertsPage realTimeTransactionAlertsPage;
 
-    private AbstractSendTestMessagePage sendTestMessagePage;
+    private SendTestMessagePage sendTestMessagePage;
 
-    private AbstractRealTimeAlertDetailsPage realTimeAlertDetailsPage;
+    private RealTimeAlertDetailsPage realTimeAlertDetailsPage;
 
-    private AbstractAssignAlertPage assignAlertPage;
+    private AssignAlertPage assignAlertPage;
 
     private SimpleSupport simpleSupport;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        String Version = System.getProperty("NRversion");
-        String environment = VersionFactory.setEnvironment(Objects.requireNonNull(
-                NetRevealVersion.fromString(Version)));
-        loginPage = VersionFactory.getLoginPage(Objects.requireNonNull(
-                NetRevealVersion.fromString(Version)));
+        String environment = VersionFactory.setEnvironment();
+        loginPage = VersionFactory.getLoginPage();
         loginPage.get().open(environment);
     }
 

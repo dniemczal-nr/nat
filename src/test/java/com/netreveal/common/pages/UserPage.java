@@ -5,7 +5,7 @@ import com.netreveal.common.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public abstract class AbstractUserPage extends BasePage<AbstractUserPage> {
+public class UserPage extends BasePage<UserPage> {
 
     @FindBy(css = "#base_userSearchResults_interactiveListTable")
     private WebElement interactiveListTable;
@@ -21,7 +21,7 @@ public abstract class AbstractUserPage extends BasePage<AbstractUserPage> {
 
     private Waits waits = new Waits();
 
-    protected void searchUserByLogin(String login) {
+    private void searchUserByLogin(String login) {
         waits.waitForElementVisibility(searchUsersLoginTextbox);
         searchUsersLoginTextbox.click();
         searchUsersLoginTextbox.sendKeys(login);
@@ -29,5 +29,8 @@ public abstract class AbstractUserPage extends BasePage<AbstractUserPage> {
         waits.waitForElementVisibility(existedUserByLogin);
     }
 
-    public abstract AbstractUserDetailPage findUser(String login);
+    public UserDetailPage findUser(String login) {
+        searchUserByLogin(login);
+        return new UserDetailPage().get();
+    }
 }
