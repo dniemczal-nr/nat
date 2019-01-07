@@ -11,7 +11,7 @@ public class EmailBodyPageV6_1 extends AbstractEmailBodyPage {
     private WebElement emailBodyHeader;
 
     @FindBy(id = "Next")
-    private WebElement next;
+    private WebElement nextButton;
 
     @Override
     public String getEmailBodyHeader() {
@@ -21,7 +21,8 @@ public class EmailBodyPageV6_1 extends AbstractEmailBodyPage {
 
     @Override
     public AbstractEmailAddressPage goToEmailAddressPage() {
-        next.click();
+        waits.waitForElementToBeClickable(nextButton);
+        nextButton.click();
         return new EmailAddressPageV6_1().get();
     }
 }

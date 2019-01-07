@@ -3,7 +3,7 @@
 @NetReveal_6.1
 @Workflows_6.1
 @Pending_6.1
-Feature: changing the WLM Alert's status from Assigned to Pending
+Feature: Changing the WLM Alert's status from Assigned to Pending
 
   Background: The list of alerts in status Assigned is displayed
     Given I open NetReveal Environment
@@ -16,7 +16,7 @@ Feature: changing the WLM Alert's status from Assigned to Pending
       | Status            | Assigned   |
     Then I have a list of alerts displayed on Real-Time Transaction Alerts
 
-  Scenario: changing the WLM Alert's status from Assigned to Pending with minimum steps
+  Scenario: Changing the WLM Alert's status from Assigned to Pending with minimum steps
     Given I am selecting a Real Time WLM Alert by clicking on Alert ID
     When I am on Real Time Alert Details screen
     And I am selecting the workflow action:

@@ -15,7 +15,7 @@ public class EmailReportsPageV6_1 extends AbstractEmailReportsPage {
     private WebElement reportTemplateName;
 
     @FindBy(id = "Next")
-    private WebElement next;
+    private WebElement nextButton;
 
     @Override
     public String getEmailReportsHeader() {
@@ -23,7 +23,7 @@ public class EmailReportsPageV6_1 extends AbstractEmailReportsPage {
         return emailReportsHeader.getText();
     }
 
-    private void dropDownSelectByVisibleText(WebElement element, String index) {
+    private void dropDownSelectByIndex(WebElement element, String index) {
         Select dropDown = new Select(element);
         dropDown.selectByValue(index);
     }
@@ -32,13 +32,14 @@ public class EmailReportsPageV6_1 extends AbstractEmailReportsPage {
     public void populateReportTemplateName() {
         reportTemplateName.getText();
         if (reportTemplateName != null) {
-            dropDownSelectByVisibleText(reportTemplateName, "0");
+            dropDownSelectByIndex(reportTemplateName, "0");
         }
     }
 
     @Override
     public AbstractEmailBodyPage goToEmailBodyPage() {
-        next.click();
+        waits.waitForElementToBeClickable(nextButton);
+        nextButton.click();
         return new  EmailBodyPageV6_1().get();
     }
 }

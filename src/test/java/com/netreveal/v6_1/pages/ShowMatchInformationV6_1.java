@@ -21,6 +21,7 @@ public class ShowMatchInformationV6_1 extends AbstractShowMatchInformationPage {
 
     @Override
     public AbstractRealTimeAlertDetailsPage goToRealTimeAlertDetailsPage() {
+        waits.waitForElementToBeClickable(send);
         send.click();
         return new RealTimeAlertDetailsPageV6_1().get();
     }

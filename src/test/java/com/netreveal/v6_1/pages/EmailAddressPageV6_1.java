@@ -11,7 +11,7 @@ public class EmailAddressPageV6_1 extends AbstractEmailAddressPage {
     private WebElement emailAddressHeader;
 
     @FindBy(id = "Next")
-    private WebElement next;
+    private WebElement nextButton;
 
     @Override
     public String getEmailAddressHeader() {
@@ -21,7 +21,8 @@ public class EmailAddressPageV6_1 extends AbstractEmailAddressPage {
 
     @Override
     public AbstractShowMatchInformationPage goToShowMatchInformationPage() {
-        next.click();
+        waits.waitForElementToBeClickable(nextButton);
+        nextButton.click();
         return new ShowMatchInformationV6_1().get();
     }
 }
