@@ -16,7 +16,7 @@ Feature: changing the WLM Alert's status from New to Assigned
     Then I have a list of alerts displayed on Real-Time Transaction Alerts
 
   Scenario: changing the WLM Alert's status from New to Assigned with minimum steps
-    Given I am selecting a Real Time WLM Alert in Status New by clicking on Alert ID
+    Given I am selecting a Real Time WLM Alert by clicking on Alert ID
     When I am on Real Time Alert Details screen
     And I am selecting the workflow action:
       | field                  | value  |

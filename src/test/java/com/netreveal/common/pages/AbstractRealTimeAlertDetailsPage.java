@@ -13,9 +13,15 @@ public abstract class AbstractRealTimeAlertDetailsPage extends
 
     public abstract AbstractAssignAlertPage goToAssignAlert();
 
+    public abstract AbstractEmailReportsPage goToEmailReports();
+
     public abstract String verifyStatus();
 
     public abstract String verifyAssignedUser();
 
     protected Waits waits = new Waits();
+
+    public abstract void populateAuditComment();
+
+    public abstract String verifySelectWorkflowAction();
 }

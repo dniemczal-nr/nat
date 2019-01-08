@@ -1,6 +1,7 @@
 package com.netreveal.v6_1.pages;
 
 import com.netreveal.common.pages.AbstractAssignAlertPage;
+import com.netreveal.common.pages.AbstractEmailReportsPage;
 import com.netreveal.common.pages.AbstractRealTimeAlertDetailsPage;
 import com.netreveal.common.support.RealTimeAlertDetails;
 import org.openqa.selenium.WebElement;
@@ -25,6 +26,9 @@ public class RealTimeAlertDetailsPageV6_1 extends AbstractRealTimeAlertDetailsPa
     @FindBy(css = "#sectionContent-section3561 > table > tbody > tr:nth-child(5) > td:nth-child(2)"
             + " > span.pairRight.null")
     private WebElement assignedTo;
+
+    @FindBy(id = "WLM_WLMRTWorflowAction__workflowAuditComment")
+    private WebElement auditComment;
 
 
     @Override
@@ -52,6 +56,12 @@ public class RealTimeAlertDetailsPageV6_1 extends AbstractRealTimeAlertDetailsPa
     }
 
     @Override
+    public AbstractEmailReportsPage goToEmailReports() {
+        perform.click();
+        return new EmailReportsPageV6_1().get();
+    }
+
+    @Override
     public String verifyStatus() {
         return status.getText();
     }
@@ -59,5 +69,15 @@ public class RealTimeAlertDetailsPageV6_1 extends AbstractRealTimeAlertDetailsPa
     @Override
     public String verifyAssignedUser() {
         return assignedTo.getText();
+    }
+
+    @Override
+    public void populateAuditComment() {
+        auditComment.sendKeys("Test");
+    }
+
+    @Override
+    public String verifySelectWorkflowAction() {
+        return selectWorkflowAction.getText();
     }
 }

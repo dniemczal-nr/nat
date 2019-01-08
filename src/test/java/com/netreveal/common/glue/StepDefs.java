@@ -37,6 +37,14 @@ public class StepDefs {
 
     private AbstractAssignAlertPage assignAlertPage;
 
+    private AbstractEmailReportsPage emailReportsPage;
+
+    private AbstractEmailBodyPage emailBodyPage;
+
+    private AbstractEmailAddressPage emailAddressPage;
+
+    private AbstractShowMatchInformationPage showMatchInformationPage;
+
     private SimpleSupport simpleSupport;
 
     @Given("^I open NetReveal Environment$")
@@ -149,8 +157,8 @@ public class StepDefs {
                 .contains("Action completed successfully");
     }
 
-    @Given("^I am selecting a Real Time WLM Alert in Status New by clicking on Alert ID$")
-    public void iAmSelectingARealTimeWLMAlertInStatusNewByClickingOnAlertId() {
+    @Given("^I am selecting a Real Time WLM Alert by clicking on Alert ID$")
+    public void iAmSelectingARealTimeWLMAlertByClickingOnAlertId() {
         realTimeAlertDetailsPage = realTimeTransactionAlertsPage
                 .selectRealTimeTransactionAlertFromList();
     }
@@ -171,7 +179,11 @@ public class StepDefs {
 
     @When("^I am clicking on Perform button$")
     public void iAmClickingOnPerformButton() {
-        assignAlertPage = realTimeAlertDetailsPage.goToAssignAlert();
+        if (realTimeAlertDetailsPage.verifySelectWorkflowAction().contains("Assign")) {
+            assignAlertPage = realTimeAlertDetailsPage.goToAssignAlert();
+        } else {
+            emailReportsPage = realTimeAlertDetailsPage.goToEmailReports();
+        }
     }
 
     @When("^I am on Assign screen$")
@@ -214,5 +226,61 @@ public class StepDefs {
     @Then("^I am checking success message for all files in svn message directory")
     public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
+    }
+
+    @When("^I am providing an Audit Comment$")
+    public void iAmProvidingAnAuditComment() {
+        realTimeAlertDetailsPage.populateAuditComment();
+    }
+
+    @When("^I am on Email Reports screen$")
+    public void iAmOnEmailReportsScreen() {
+        assertThat(emailReportsPage.getEmailReportsHeader())
+                .contains("E-mail Reports");
+    }
+
+    @When("^I am selecting Report Template Name$")
+    public void iAmSelectingReportTemplateName() {
+        emailReportsPage.populateReportTemplateName();
+    }
+
+    @When("^I am clicking on Next button$")
+    public void iAmClickingOnNextButton() {
+        if (emailReportsPage.getEmailReportsHeader().contains("E-mail Reports")) {
+            emailBodyPage = emailReportsPage.goToEmailBodyPage();
+        } else if (emailBodyPage.getEmailBodyHeader().contains("Email Body")) {
+            emailAddressPage = emailBodyPage.goToEmailAddressPage();
+        } else {
+            showMatchInformationPage = emailAddressPage.goToShowMatchInformationPage();
+        }
+    }
+
+    @When("^I am on Email Body screen$")
+    public void iAmOnEmailBodyScreen() {
+        assertThat(emailBodyPage.getEmailBodyHeader())
+                .contains("Email Body");
+    }
+
+    @When("^I am on Email Address screen$")
+    public void iAmOnEmailAddressScreen() {
+        assertThat(emailAddressPage.getEmailAddressHeader())
+                .contains("Email Address");
+    }
+
+    @When("^I am on Show Match Information screen$")
+    public void iAmOnShowMatchInformationScreen() {
+        assertThat(showMatchInformationPage.getShowMatchInformationHeader())
+                .contains("Show Match Information");
+    }
+
+    @When("^I am clicking on Send button$")
+    public void iAmClickingOnSendButton() {
+        realTimeAlertDetailsPage = showMatchInformationPage.goToRealTimeAlertDetailsPage();
+    }
+
+    @Then("^The alert's status is changed to Pending$")
+    public void theAlertSStatusIsChangedToPending() {
+        assertThat(realTimeAlertDetailsPage.verifyStatus())
+                .contains("Pending");
     }
 }
