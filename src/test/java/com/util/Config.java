@@ -32,7 +32,7 @@ public class Config {
             } catch (MalformedURLException e) {
                 e.printStackTrace();
             }
-            return ResourceBundle.getBundle(fileName, Locale.getDefault(), Objects.requireNonNull(loader));
+            return ResourceBundle.getBundle(fileName, Locale.getDefault(), loader);
         }
     }
 
