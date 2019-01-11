@@ -1,4 +1,4 @@
-package com.utilities;
+package com.util;
 
 import com.frameworkium.core.ui.driver.drivers.ChromeImpl;
 import org.openqa.selenium.Capabilities;

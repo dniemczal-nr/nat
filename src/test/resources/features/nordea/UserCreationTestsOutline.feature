@@ -1,14 +1,16 @@
-#mvn clean verify -Dtags="@UserCreationOutline_7.6" -DNRversion="7.6"
+#mvn clean verify -Dtags="@UserCreationOutline"
+#mvn clean test -Dtags="@P1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealNonSanity_7.6
-@UserCreation_7.6
-@UserCreationOutline_7.6
-Feature: NetReveal user creation for version 7.6
+@NetRevealNonSanity
+@UserCreation
+@UserCreationOutline
+@P2
+Feature: NetReveal user creation
 
   Background:
     Given I open NetReveal Environment
 
-  @NetReveal_7.6
+  @NetReveal
   Scenario Outline: A test for NetReveal User Creation with <Role> Role
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu

@@ -1,13 +1,14 @@
-#mvn clean verify -Dtags="@UserCreation_7.6" -DNRversion="7.6"
+#mvn clean verify -Dtags="@UserCreation"
 
-@NetRevealNonSanity_7.6
-@UserCreation_7.6
-Feature: NetReveal user creation for version 7.6
+@NetRevealNonSanity
+@UserCreation
+@P2
+Feature: NetReveal user creation
 
   Background:
     Given I open NetReveal Environment
 
-  @NetReveal_7.6
+  @NetReveal
   Scenario: A test for NetReveal User Creation with WLM Read-Only Role
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
@@ -28,7 +29,7 @@ Feature: NetReveal user creation for version 7.6
     And I am on Main Menu
     And I am logging out
 
-  @NetReveal_7.6
+  @NetReveal
   Scenario: A test for NetReveal User Creation with WLM Real Time investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
@@ -49,7 +50,7 @@ Feature: NetReveal user creation for version 7.6
     And I am on Main Menu
     And I am logging out
 
-  @NetReveal_7.6
+  @NetReveal
   Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu

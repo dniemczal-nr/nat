@@ -1,11 +1,12 @@
-#mvn clean verify -Dtags="@MultiMessageSending_7.6" -DNRversion="7.6"
+#mvn clean verify -Dtags="@MultiMessageSending"
 
-@NetReveal_7.6
-@NetRevealNonSanity_7.6
-@RealTimeTransactions_7.6
-@MessageSending_7.6
-@MultiMessageSending_7.6
-Feature: NetReveal real time transactions multi message sending tests for version 7.6
+@NetReveal
+@NetRevealNonSanity
+@RealTimeTransactions
+@MessageSending
+@MultiMessageSending
+@P2
+Feature: NetReveal real time transactions multi message sending tests
 
   Background:
     Given I open NetReveal Environment
