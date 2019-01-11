@@ -39,7 +39,7 @@ public class StepDefs {
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        loginPage = loginPage.initLoginPage();
+        loginPage = LoginPage.initLoginPage();
         loginPage = loginPage.get().open(getLoginURL());
     }
 

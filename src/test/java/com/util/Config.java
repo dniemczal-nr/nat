@@ -5,6 +5,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
@@ -31,7 +32,7 @@ public class Config {
             } catch (MalformedURLException e) {
                 e.printStackTrace();
             }
-            return ResourceBundle.getBundle(fileName, Locale.getDefault(), loader);
+            return ResourceBundle.getBundle(fileName, Locale.getDefault(), Objects.requireNonNull(loader));
         }
     }
 
@@ -56,8 +57,7 @@ public class Config {
     }
 
     public static String getLoginURL() {
-        String url = appsLoginURL;
-        String loginURL = "http://" + appHostName + ":" + getAppPort() + url;
+        String loginURL = "http://" + appHostName + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
