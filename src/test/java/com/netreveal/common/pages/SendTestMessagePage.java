@@ -1,7 +1,6 @@
 package com.netreveal.common.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.utilities.PropertyManager;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.tmatesoft.svn.core.SVNDirEntry;
@@ -18,6 +17,8 @@ import java.io.*;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+
+import static com.util.Config.*;
 
 public class SendTestMessagePage extends BasePage<SendTestMessagePage> {
 
@@ -82,9 +83,9 @@ public class SendTestMessagePage extends BasePage<SendTestMessagePage> {
 
     public void checkSuccessMessageForAllFilesInSvnMessageDirectory() {
         DAVRepositoryFactory.setup();
-        String username = PropertyManager.getInstance().properties.getProperty("svnUsername");
-        String password = PropertyManager.getInstance().properties.getProperty("svnPassword");
-        String directory = PropertyManager.getInstance().properties.getProperty("svnMessageDirectory");
+        String username = getSvnUsername();
+        String password = getSvnPassword();
+        String directory = getSvnMessageDirectory();
         try {
             SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
             ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,

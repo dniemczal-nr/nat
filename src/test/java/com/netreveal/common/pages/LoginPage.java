@@ -26,6 +26,10 @@ public class LoginPage extends BasePage<LoginPage> {
         passwordField.sendKeys(password);
     }
 
+    public static LoginPage initLoginPage() {
+        return new LoginPage();
+    }
+
     public LoginPage open(String website) {
         return new LoginPage().get(website);
     }

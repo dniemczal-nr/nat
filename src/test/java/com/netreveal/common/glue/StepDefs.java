@@ -1,6 +1,5 @@
 package com.netreveal.common.glue;
 
-import com.netreveal.common.factory.VersionFactory;
 import com.netreveal.common.pages.*;
 import com.netreveal.common.support.SimpleSupport;
 import cucumber.api.DataTable;
@@ -12,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.util.Config.*;
 
 public class StepDefs {
 
@@ -39,9 +39,8 @@ public class StepDefs {
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        String environment = VersionFactory.setEnvironment();
-        loginPage = VersionFactory.getLoginPage();
-        loginPage.get().open(environment);
+        loginPage = loginPage.initLoginPage();
+        loginPage = loginPage.get().open(getLoginURL());
     }
 
     @Then("^I am on the NetReveal LoginPage$")
