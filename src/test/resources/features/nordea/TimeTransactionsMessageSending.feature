@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@RealTimeTransactions"
+#mvn clean verify -Dtags="@RealTimeTransactions" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
