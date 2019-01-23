@@ -1,7 +1,7 @@
-package com.netreveal.common.glue;
+package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.common.support.Utils;
+import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.*;
 import org.openqa.selenium.By;

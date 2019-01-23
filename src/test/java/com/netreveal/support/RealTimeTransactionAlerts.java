@@ -1,4 +1,4 @@
-package com.netreveal.common.support;
+package com.netreveal.support;
 
 public class RealTimeTransactionAlerts {
     private String alertDateFrom;

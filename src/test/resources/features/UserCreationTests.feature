@@ -1,5 +1,6 @@
 #mvn clean verify -Dtags="@UserCreation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@ignore
 @NetRevealNonSanity
 @UserCreation
 @P2
@@ -8,7 +9,6 @@ Feature: NetReveal user creation
   Background:
     Given I open NetReveal Environment
 
-  @NetReveal
   Scenario: A test for NetReveal User Creation with WLM Read-Only Role
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
@@ -29,7 +29,6 @@ Feature: NetReveal user creation
     And I am on Main Menu
     And I am logging out
 
-  @NetReveal
   Scenario: A test for NetReveal User Creation with WLM Real Time investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
@@ -50,7 +49,6 @@ Feature: NetReveal user creation
     And I am on Main Menu
     And I am logging out
 
-  @NetReveal
   Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
