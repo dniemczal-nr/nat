@@ -1,11 +1,12 @@
-#mvn clean verify -Dtags="@RealTimeTransactions"
+#mvn clean verify -Dtags="@MultiMessageSending" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @RealTimeTransactions
 @MessageSending
+@MultiMessageSending
 @P2
-Feature: NetReveal real time transactions message sending tests
+Feature: NetReveal real time transactions multi message sending tests
 
   Background:
     Given I open NetReveal Environment
@@ -14,6 +15,4 @@ Feature: NetReveal real time transactions message sending tests
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
     When I am choosing Send Test Message Section
-    When on the page Send Real-Time Message I am filling Message Text field with message
-    When I am clicking Send on Send Real-Time Message page
-    Then I am checking success message on Send Real-Time Message page
+    Then I am checking success message for all files in svn message directory

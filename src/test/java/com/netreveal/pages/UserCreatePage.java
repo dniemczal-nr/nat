@@ -1,8 +1,8 @@
-package com.netreveal.common.pages;
+package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.common.support.User;
-import com.netreveal.common.support.Waits;
+import com.netreveal.support.User;
+import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 

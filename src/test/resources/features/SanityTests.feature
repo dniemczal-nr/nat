@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@NetRevealSanity"
+#mvn clean verify -Dtags="@NetRevealSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealSanity

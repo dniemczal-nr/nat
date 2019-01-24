@@ -231,12 +231,9 @@
                         <configuration>
                             <!-- IMPORTANT: Change this to be your glue Java package(s) -->
                             <glue>
-                                <package>com.google.glue</package>
                                 <package>com.tfl.glue</package>
                                 <package>org.seleniumhq.glue</package>
-                                <package>com.netreveal.v7_6.glue</package>
-                                <package>com.netreveal.v6_1.glue</package>
-                                <package>com.netreveal.common.glue</package>
+                                <package>com.netreveal.glue</package>
                             </glue>
                             <featuresDirectory>src/test/resources/features/</featuresDirectory>
                             <!-- cucumber options -->

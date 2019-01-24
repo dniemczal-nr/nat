@@ -1,4 +1,4 @@
-package com.netreveal.common.support;
+package com.netreveal.support;
 
 import org.openqa.selenium.WebElement;
 

@@ -1,4 +1,4 @@
-package com.netreveal.common.support;
+package com.netreveal.support;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import org.openqa.selenium.By;

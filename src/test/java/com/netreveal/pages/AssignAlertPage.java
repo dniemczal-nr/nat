@@ -1,8 +1,8 @@
-package com.netreveal.common.pages;
+package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.common.support.AssignTo;
-import com.netreveal.common.support.Waits;
+import com.netreveal.support.AssignTo;
+import com.netreveal.support.Waits;
 
 
 public class AssignAlertPage extends BasePage<AssignAlertPage> {

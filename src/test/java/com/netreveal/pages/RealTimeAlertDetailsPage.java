@@ -1,8 +1,8 @@
-package com.netreveal.common.pages;
+package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.common.support.RealTimeAlertDetails;
-import com.netreveal.common.support.Waits;
+import com.netreveal.support.RealTimeAlertDetails;
+import com.netreveal.support.Waits;
 
 public class RealTimeAlertDetailsPage extends BasePage<RealTimeAlertDetailsPage> {
 

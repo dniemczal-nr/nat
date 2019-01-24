@@ -2,8 +2,8 @@
 #mvn clean test -Dtags="@P1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealNonSanity
-@UserCreation
 @UserCreationOutline
+@UserCreation
 @P2
 Feature: NetReveal user creation
 

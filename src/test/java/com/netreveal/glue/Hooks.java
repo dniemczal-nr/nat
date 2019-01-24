@@ -1,4 +1,4 @@
-package com.netreveal.common.glue;
+package com.netreveal.glue;
 
 import cucumber.api.Scenario;
 import cucumber.api.java.After;
