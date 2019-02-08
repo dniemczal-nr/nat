@@ -3,6 +3,7 @@ package com.netreveal.common.glue;
 import com.netreveal.common.pages.*;
 import com.netreveal.common.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -208,5 +209,11 @@ public class StepDefs {
     @Then("^I am checking success message for all files in svn message directory")
     public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
+    }
+
+    @Then("^I assert that the following the menu items are in the system$")
+    public void iAssertThatTheFollowingTheMenuItemsAreInTheSystem()  {
+        // Write code here that turns the phrase above into concrete actions
+        throw new PendingException();
     }
 }
