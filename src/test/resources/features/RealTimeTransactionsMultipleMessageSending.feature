@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@MultiMessageSending"
+#mvn clean verify -Dtags="@MultiMessageSending" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity

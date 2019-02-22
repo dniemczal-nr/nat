@@ -1,7 +1,7 @@
-package com.netreveal.common.glue;
+package com.netreveal.glue;
 
-import com.netreveal.common.pages.*;
-import com.netreveal.common.support.SimpleSupport;
+import com.netreveal.pages.*;
+import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.PendingException;
 import cucumber.api.java.en.Given;

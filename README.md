@@ -1,4 +1,4 @@
-# BEAST - BAE Systems [![Build Status][status-svg]][status]
+# BEAST - BAE Systems
 
 ## Introduction
 

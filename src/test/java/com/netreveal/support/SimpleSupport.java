@@ -1,4 +1,4 @@
-package com.netreveal.common.support;
+package com.netreveal.support;
 
 import java.util.List;
 import java.util.Map;
