@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.WatchlistManager;
+package com.netreveal.pages.WatchlistManager;
 
-public class SingleLookupPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class SingleLookupPage extends CommonNetRevealPage {
 }

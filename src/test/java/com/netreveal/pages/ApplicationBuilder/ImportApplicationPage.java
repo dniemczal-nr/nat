@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ApplicationBuilder;
+package com.netreveal.pages.ApplicationBuilder;
 
-public class ImportApplicationPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ImportApplicationPage extends CommonNetRevealPage {
 }

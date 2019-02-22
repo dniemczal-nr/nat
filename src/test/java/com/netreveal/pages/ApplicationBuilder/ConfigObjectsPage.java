@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ApplicationBuilder;
+package com.netreveal.pages.ApplicationBuilder;
 
-public class ConfigObjectsPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ConfigObjectsPage extends CommonNetRevealPage {
 }

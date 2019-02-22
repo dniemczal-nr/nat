@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.Optimization;
+package com.netreveal.pages.Optimization;
 
-public class ParameterOptimizationPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ParameterOptimizationPage extends CommonNetRevealPage {
 }

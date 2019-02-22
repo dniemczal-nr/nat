@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ScenarioManagerCDD;
+package com.netreveal.pages.ScenarioManagerCDD;
 
-public class ImportRiskModelPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ImportRiskModelPage extends CommonNetRevealPage {
 }

@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.Help;
+package com.netreveal.pages.Help;
 
-public class WatchlistManagerUserGuidePage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class WatchlistManagerUserGuidePage extends CommonNetRevealPage {
 }

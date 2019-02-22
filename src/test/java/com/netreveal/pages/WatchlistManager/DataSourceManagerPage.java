@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.WatchlistManager;
+package com.netreveal.pages.WatchlistManager;
 
-public class DataSourceManagerPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class DataSourceManagerPage extends CommonNetRevealPage {
 }

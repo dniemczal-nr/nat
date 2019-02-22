@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.GroupWork;
+package com.netreveal.pages.GroupWork;
 
-public class FinCENSAR2012Page {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class FinCENSAR2012Page extends CommonNetRevealPage {
 }

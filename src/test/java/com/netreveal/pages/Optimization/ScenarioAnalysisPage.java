@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.Optimization;
+package com.netreveal.pages.Optimization;
 
-public class ScenarioAnalysisPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ScenarioAnalysisPage extends CommonNetRevealPage {
 }

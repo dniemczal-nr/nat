@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.Help;
+package com.netreveal.pages.Help;
 
-public class ServicesManagerUserGuidePage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ServicesManagerUserGuidePage extends CommonNetRevealPage {
 }

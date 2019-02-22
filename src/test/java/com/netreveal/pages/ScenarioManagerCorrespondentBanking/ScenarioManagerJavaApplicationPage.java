@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ScenarioManagerCorrespondentBanking;
+package com.netreveal.pages.ScenarioManagerCorrespondentBanking;
 
-public class ScenarioManagerJavaApplicationPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ScenarioManagerJavaApplicationPage extends CommonNetRevealPage {
 }

@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ApplicationBuilder;
+package com.netreveal.pages.ApplicationBuilder;
 
-public class DependencyGraphPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class DependencyGraphPage extends CommonNetRevealPage {
 }

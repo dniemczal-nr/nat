@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.GroupWork;
+package com.netreveal.pages.GroupWork;
 
-public class AllScreeningBatchesPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class AllScreeningBatchesPage extends CommonNetRevealPage {
 }

@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ScenarioManagerCorrespondentBanking;
+package com.netreveal.pages.ScenarioManagerCorrespondentBanking;
 
-public class RefreshPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class RefreshPage extends CommonNetRevealPage {
 }

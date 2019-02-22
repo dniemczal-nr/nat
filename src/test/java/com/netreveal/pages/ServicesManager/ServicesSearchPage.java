@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ServicesManager;
+package com.netreveal.pages.ServicesManager;
 
-public class ServicesSearchPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ServicesSearchPage extends CommonNetRevealPage {
 }

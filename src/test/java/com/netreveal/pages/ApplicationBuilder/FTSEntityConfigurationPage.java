@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ApplicationBuilder;
+package com.netreveal.pages.ApplicationBuilder;
 
-public class FTSEntityConfigurationPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class FTSEntityConfigurationPage extends CommonNetRevealPage {
 }

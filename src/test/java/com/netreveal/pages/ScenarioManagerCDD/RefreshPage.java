@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ScenarioManagerCDD;
+package com.netreveal.pages.ScenarioManagerCDD;
 
-public class RefreshPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class RefreshPage extends CommonNetRevealPage {
 }

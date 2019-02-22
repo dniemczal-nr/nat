@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.WatchlistManager;
+package com.netreveal.pages.WatchlistManager;
 
-public class MatchExclusionRulesPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class MatchExclusionRulesPage extends CommonNetRevealPage {
 }

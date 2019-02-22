@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ScenarioManagerAMLSuspiciousActivity;
+package com.netreveal.pages.ScenarioManagerAMLSuspiciousActivity;
 
-public class RefreshPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class RefreshPage extends CommonNetRevealPage {
 }

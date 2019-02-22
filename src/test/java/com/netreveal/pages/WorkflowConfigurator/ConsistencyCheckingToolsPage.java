@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.WorkflowConfigurator;
+package com.netreveal.pages.WorkflowConfigurator;
 
-public class ConsistencyCheckingToolsPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ConsistencyCheckingToolsPage extends CommonNetRevealPage {
 }

@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.CommandAndControl;
+package com.netreveal.pages.CommandAndControl;
 
-public class ImportConfigurationPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ImportConfigurationPage extends CommonNetRevealPage{
 }

@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.WorkflowConfigurator;
+package com.netreveal.pages.WorkflowConfigurator;
 
-public class MergeWorkflowsPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class MergeWorkflowsPage extends CommonNetRevealPage {
 }

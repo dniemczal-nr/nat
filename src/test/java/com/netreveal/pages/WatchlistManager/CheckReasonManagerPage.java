@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.WatchlistManager;
+package com.netreveal.pages.WatchlistManager;
 
-public class CheckReasonManagerPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class CheckReasonManagerPage extends CommonNetRevealPage {
 }

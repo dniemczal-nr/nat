@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.Administration;
+package com.netreveal.pages.Administration;
 
-public class LoginNoticesPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class LoginNoticesPage extends CommonNetRevealPage {
 }

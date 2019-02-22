@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.Dashboards;
+package com.netreveal.pages.Dashboards;
 
-public class TransactionFilteringMISPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class TransactionFilteringMISPage extends CommonNetRevealPage {
 }

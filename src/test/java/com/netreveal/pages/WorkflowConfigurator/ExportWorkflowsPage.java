@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.WorkflowConfigurator;
+package com.netreveal.pages.WorkflowConfigurator;
 
-public class ExportWorkflowsPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ExportWorkflowsPage extends CommonNetRevealPage {
 }

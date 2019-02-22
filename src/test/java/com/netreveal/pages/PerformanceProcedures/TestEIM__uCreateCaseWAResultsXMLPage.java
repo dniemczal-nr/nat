@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.PerformanceProcedures;
+package com.netreveal.pages.PerformanceProcedures;
 
-public class TestEIM__uCreateCaseWAResultsXMLPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class TestEIM__uCreateCaseWAResultsXMLPage extends CommonNetRevealPage {
 }

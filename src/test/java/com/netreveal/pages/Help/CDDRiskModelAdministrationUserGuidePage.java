@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.Help;
+package com.netreveal.pages.Help;
 
-public class CDDRiskModelAdministrationUserGuidePage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class CDDRiskModelAdministrationUserGuidePage extends CommonNetRevealPage {
 }

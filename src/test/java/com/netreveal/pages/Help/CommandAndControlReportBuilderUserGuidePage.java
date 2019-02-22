@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.Help;
+package com.netreveal.pages.Help;
 
-public class CommandAndControlReportBuilderUserGuidePage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class CommandAndControlReportBuilderUserGuidePage extends CommonNetRevealPage {
 }

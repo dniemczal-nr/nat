@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.MyWork;
+package com.netreveal.pages.MyWork;
 
-public class MyWorkHomePage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class MyWorkHomePage extends CommonNetRevealPage {
 }

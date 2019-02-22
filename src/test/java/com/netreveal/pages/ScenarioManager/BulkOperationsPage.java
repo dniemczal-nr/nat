@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ScenarioManager;
+package com.netreveal.pages.ScenarioManager;
 
-public class BulkOperationsPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class BulkOperationsPage extends CommonNetRevealPage {
 }

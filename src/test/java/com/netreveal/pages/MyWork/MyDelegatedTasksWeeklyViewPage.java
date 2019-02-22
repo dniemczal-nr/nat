@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.MyWork;
+package com.netreveal.pages.MyWork;
 
-public class MyDelegatedTasksWeeklyViewPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class MyDelegatedTasksWeeklyViewPage extends CommonNetRevealPage {
 }

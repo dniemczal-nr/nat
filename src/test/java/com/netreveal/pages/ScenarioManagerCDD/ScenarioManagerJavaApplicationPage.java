@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.ScenarioManagerCDD;
+package com.netreveal.pages.ScenarioManagerCDD;
 
-public class ScenarioManagerJavaApplicationPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class ScenarioManagerJavaApplicationPage extends CommonNetRevealPage {
 }

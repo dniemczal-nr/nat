@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.BackOffice;
+package com.netreveal.pages.BackOffice;
 
-public class AccountsPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class AccountsPage extends CommonNetRevealPage {
 }

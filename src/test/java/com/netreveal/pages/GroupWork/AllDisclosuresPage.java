@@ -1,4 +1,6 @@
-package com.netreveal.common.pages.GroupWork;
+package com.netreveal.pages.GroupWork;
 
-public class AllDisclosuresPage {
+import com.netreveal.pages.CommonNetRevealPage;
+
+public class AllDisclosuresPage extends CommonNetRevealPage {
 }
