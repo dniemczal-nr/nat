@@ -83,6 +83,5 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
                 .moveToElement(groupWorkMenu).pause(2000)
                 .moveToElement(groupWorkAllAlerts).click().perform();
         return new AllAlertsPage().get();
-
     }
 }

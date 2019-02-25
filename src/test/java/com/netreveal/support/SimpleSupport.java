@@ -65,9 +65,9 @@ public class SimpleSupport {
         }
     }
 
-    public static String getXpathForListOfElementInElement(String webElement) {
-        return  ".//table//div[@id='" + webElement + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
-                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + webElement
+    public static String getXpathForListOfElementInElement(String webElementId) {
+        return  ".//table//div[@id='" + webElementId + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + webElementId
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
     }
 }
