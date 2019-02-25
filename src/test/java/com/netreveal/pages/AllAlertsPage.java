@@ -12,10 +12,10 @@ import java.util.List;
 public class AllAlertsPage extends BasePage<AllAlertsPage> {
     protected Waits waits = new Waits();
 
-    @FindBy(xpath = "//*[@id=\"main-content\"]")
+    @FindBy(id = "main-content")
     private WebElement header;
 
-    @FindBy(css = "body > div.footer")
+    @FindBy(id = "screenId")
     private WebElement footer;
 
     @FindBy(id = "Search")
