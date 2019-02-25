@@ -64,4 +64,10 @@ public class SimpleSupport {
             assignTo.setValues(field, value);
         }
     }
+
+    public static String getXpathForListOfElementInElement(String webElementId) {
+        return  ".//table//div[@id='" + webElementId + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + webElementId
+                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
+    }
 }
