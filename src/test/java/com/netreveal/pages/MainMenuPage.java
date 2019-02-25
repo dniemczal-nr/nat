@@ -76,4 +76,13 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public RealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
         return new RealTimeTransactionAlertsPage().get();
     }
+
+    public AllAlertsPage goToAllAlerts() {
+        Actions menuActions = new Actions(driver);
+        menuActions
+                .moveToElement(groupWorkMenu).pause(2000)
+                .moveToElement(groupWorkAllAlerts).click().perform();
+        return new AllAlertsPage().get();
+
+    }
 }
