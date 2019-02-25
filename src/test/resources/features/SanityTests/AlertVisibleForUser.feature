@@ -3,7 +3,6 @@
 @NetReveal
 @NetRevealSanity
 @P1
-@Ale
 Feature: NetReveal sanity tests - alert visible for user
 
   Background:

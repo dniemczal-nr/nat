@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -34,6 +35,8 @@ public class StepDefs {
     private RealTimeAlertDetailsPage realTimeAlertDetailsPage;
 
     private AssignAlertPage assignAlertPage;
+
+    private AllAlertsPage allAlertsPage;
 
     private SimpleSupport simpleSupport;
 
@@ -208,5 +211,20 @@ public class StepDefs {
     @Then("^I am checking success message for all files in svn message directory")
     public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
+    }
+
+    @When("^I am searching default alerts$")
+    public void iAmSearchingDefaultAlerts()   {
+        allAlertsPage.clickSearch();
+    }
+
+    @Then("^I see at least: \"([^\"]*)\" rows in all alerts section$")
+    public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
+        assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
+    }
+
+    @And("^I am choosing Group Work -> All Alerts$")
+    public void iAmChoosingGroupWorkAllAlerts() {
+        allAlertsPage = mainMenuPage.goToAllAlerts();
     }
 }
