@@ -3,7 +3,6 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -218,13 +217,26 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @Then("^I see at least: \"([^\"]*)\" rows in all alerts section$")
+
+
+    @Then("^I see at least: \"([^\"]*)\" rows in All Alerts section$")
     public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    @And("^I am choosing Group Work -> All Alerts$")
+    @When("^I am choosing Group Work -> All Alerts$")
     public void iAmChoosingGroupWorkAllAlerts() {
         allAlertsPage = mainMenuPage.goToAllAlerts();
+    }
+
+
+    @When("^I am providing and submitting a search criteria on All Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage.fillAllAlertsFields(simpleSupport
+                .getAllAlerts());
+        allAlertsPage.clickSearch();
     }
 }

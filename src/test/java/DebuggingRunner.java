@@ -7,7 +7,7 @@ import org.testng.annotations.*;
 @Test
 @CucumberOptions(
         strict = true,
-        features = {"src/test/resources/features/"},
+        features = {"src/test/resources/features/SanityTests"},
         plugin = {"com.frameworkium.bdd.CucumberZephyrListener"},
         monochrome = true,
         tags = {"~@ignore"},
