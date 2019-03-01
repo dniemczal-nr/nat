@@ -66,6 +66,4 @@ public class AllAlertsPage extends BasePage<AllAlertsPage> {
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
     }
-
-
 }

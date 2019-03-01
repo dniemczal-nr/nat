@@ -217,8 +217,6 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
-
-
     @Then("^I see at least: \"([^\"]*)\" rows in All Alerts section$")
     public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
@@ -228,7 +226,6 @@ public class StepDefs {
     public void iAmChoosingGroupWorkAllAlerts() {
         allAlertsPage = mainMenuPage.goToAllAlerts();
     }
-
 
     @When("^I am providing and submitting a search criteria on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
