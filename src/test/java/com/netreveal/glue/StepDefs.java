@@ -3,6 +3,8 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -38,6 +40,8 @@ public class StepDefs {
     private AllAlertsPage allAlertsPage;
 
     private SimpleSupport simpleSupport;
+
+    private CreateAlertPage createAlertPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -235,5 +239,10 @@ public class StepDefs {
         allAlertsPage.fillAllAlertsFields(simpleSupport
                 .getAllAlerts());
         allAlertsPage.clickSearch();
+    }
+
+    @When("^I am choosing My Work -> My Alerts -> Create Alert$")
+    public void iAmChoosingMyWorkMyAlertsCreateAlert()  {
+        createAlertPage = mainMenuPage.goToCreateAlert();
     }
 }
