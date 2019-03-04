@@ -64,4 +64,25 @@ public class SimpleSupport {
             assignTo.setValues(field, value);
         }
     }
+
+    public static String getXpathForListOfElementInElement(String webElementId) {
+        return  ".//table//div[@id='" + webElementId + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + webElementId
+                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
+    }
+
+    private AllAlerts allAlerts;
+
+    public AllAlerts getAllAlerts() {
+        return allAlerts;
+    }
+
+    public void setAllAlerts(List<Map<String, String>> list) {
+        allAlerts = new AllAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            allAlerts.setValues(field, value);
+        }
+    }
 }

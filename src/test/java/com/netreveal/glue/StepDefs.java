@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.util.Config.getLoginURL;
+import static com.util.Config.*;
 
 public class StepDefs {
 
@@ -37,6 +37,8 @@ public class StepDefs {
     private RealTimeAlertDetailsPage realTimeAlertDetailsPage;
 
     private AssignAlertPage assignAlertPage;
+
+    private AllAlertsPage allAlertsPage;
 
     private SimpleSupport simpleSupport;
 
@@ -213,6 +215,31 @@ public class StepDefs {
     @Then("^I am checking success message for all files in svn message directory")
     public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
+    }
+
+    @When("^I am searching default alerts$")
+    public void iAmSearchingDefaultAlerts()   {
+        allAlertsPage.clickSearch();
+    }
+
+    @Then("^I see at least: \"([^\"]*)\" rows in All Alerts section$")
+    public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
+        assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
+    }
+
+    @When("^I am choosing Group Work -> All Alerts$")
+    public void iAmChoosingGroupWorkAllAlerts() {
+        allAlertsPage = mainMenuPage.goToAllAlerts();
+    }
+
+    @When("^I am providing and submitting a search criteria on All Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage.fillAllAlertsFields(simpleSupport
+                .getAllAlerts());
+        allAlertsPage.clickSearch();
     }
 
     @Then("^I assert that the following the menu item: \"(.*)\" is in the system$")
