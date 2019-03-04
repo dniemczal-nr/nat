@@ -1,6 +1,7 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -40,6 +41,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     protected Waits waits = new Waits();
 
+    private Utils utils = new Utils();
+
     public LoginPage clickOnLogout() {
         logout.click();
         return new LoginPage().get();
@@ -75,5 +78,10 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     public RealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
         return new RealTimeTransactionAlertsPage().get();
+    }
+
+    public CommonNetRevealPage goToPage(String pageName) {
+        utils.callScreen(pageName);
+        return new CommonNetRevealPage().get();
     }
 }

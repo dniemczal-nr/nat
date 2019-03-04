@@ -2,17 +2,19 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.openqa.selenium.By;
 
 import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.util.Config.*;
+import static com.util.Config.getLoginURL;
 
 public class StepDefs {
 
@@ -37,6 +39,8 @@ public class StepDefs {
     private AssignAlertPage assignAlertPage;
 
     private SimpleSupport simpleSupport;
+
+    private CommonNetRevealPage commonNetRevealPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -211,9 +215,21 @@ public class StepDefs {
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
     }
 
-    @Then("^I assert that the following the menu items are in the system$")
-    public void iAssertThatTheFollowingTheMenuItemsAreInTheSystem()  {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+    @Then("^I assert that the following the menu item: \"(.*)\" is in the system$")
+    public void iAssertThatTheFollowingTheMenuItemIsInTheSystem(String pageName) {
+        commonNetRevealPage = mainMenuPage.goToPage(pageName);
+    }
+
+    @And("^I assert that the title of the page contains: \"([^\"]*)\"$")
+    public void iAssertThatTheTitleOfThePageContains(String title) {
+        Utils utils = new Utils();
+        if (!title.equals("")) {
+            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+        } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
+                || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
+            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+        } else {
+            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
+        }
     }
 }

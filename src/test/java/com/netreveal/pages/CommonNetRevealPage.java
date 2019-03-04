@@ -1,4 +1,45 @@
 package com.netreveal.pages;
 
-public class CommonNetRevealPage {
+import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.Utils;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class CommonNetRevealPage extends BasePage<CommonNetRevealPage> {
+    private static final String sHeaderId = "main-content";
+    private static final String sAlternativeHeaderId = "content";
+
+    @FindBy(id = sHeaderId)
+    private WebElement header;
+
+    @FindBy(id = sAlternativeHeaderId)
+    private WebElement alternativeHeader;
+
+    @FindBy(id = "screenId")
+    private WebElement footer;
+
+    private Utils utils = new Utils();
+
+    public String getsHeaderId() {
+        return sHeaderId;
+    }
+
+    public String getsAlternativeHeaderId() {
+        return sAlternativeHeaderId;
+    }
+
+    public WebElement getHeader() {
+        if (utils.isElementPresent(By.id(sHeaderId))) {
+            return header;
+        } else if (utils.isElementPresent(By.id(sAlternativeHeaderId))) {
+            return alternativeHeader;
+        } else {
+            return null;
+        }
+    }
+
+    public WebElement getFooter() {
+        return footer;
+    }
 }
