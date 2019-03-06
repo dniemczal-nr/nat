@@ -1,9 +1,11 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -43,6 +45,10 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
 
     private CommonNetRevealPage commonNetRevealPage;
+
+    private com.netreveal.pages.menuItems.GroupWork.AllAlertsPage allAlertsPageObject;
+
+    private CustomersPage customersPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -258,5 +264,50 @@ public class StepDefs {
         } else {
             assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
         }
+    }
+
+    @And("^I verify that the customer: \"([^\"]*)\" and account: \"([^\"]*)\" exists$")
+    public void iVerifyThatTheCustomerAndAccountExists(String customer, String account) {
+        allAlertsPageObject = (com.netreveal.pages.menuItems.GroupWork.AllAlertsPage)
+                com.netreveal.pages.menuItems.GroupWork.AllAlertsPage.initAllAlertsPage().get();
+        System.out.println(allAlertsPageObject.getHeader().getText());
+        // created between::
+        // main cust name ""
+        // klik main cust [0]
+        // klik account list
+        // assert
+        throw new PendingException();
+    }
+
+    @When("^I search for \"([^\"]*)\" using free text search$")
+    public void iSearchForUsingFreeTextSearch(String arg0) throws Throwable {
+        // Write code here that turns the phrase above into concrete actions
+        throw new PendingException();
+    }
+
+    @Then("^I should see \"([^\"]*)\" as \"([^\"]*)\" on search results$")
+    public void iShouldSeeAsOnSearchResults(String arg0, String arg1) throws Throwable {
+        // Write code here that turns the phrase above into concrete actions
+        throw new PendingException();
+    }
+
+    @And("^I should be able to open and close the show more section of the free text search$")
+    public void iShouldBeAbleToOpenAndCloseTheShowMoreSectionOfTheFreeTextSearch() throws Throwable {
+        // Write code here that turns the phrase above into concrete actions
+        throw new PendingException();
+    }
+
+    @And("^I verify that the customer: \"([^\"]*)\" exists$")
+    public void iVerifyThatTheCustomerExists(String arg0) throws Throwable {
+        customersPage = (CustomersPage)CustomersPage.initCustomersPage().get();
+        System.out.println(customersPage.getHeader().getText());
+        // Write code here that turns the phrase above into concrete actions
+        throw new PendingException();
+    }
+
+    @And("^I verify that the account: \"([^\"]*)\" exists$")
+    public void iVerifyThatTheAccountExists(String arg0) throws Throwable {
+        // Write code here that turns the phrase above into concrete actions
+        throw new PendingException();
     }
 }
