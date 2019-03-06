@@ -2,10 +2,13 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.openqa.selenium.By;
 
 import java.util.List;
 import java.util.Map;
@@ -38,6 +41,8 @@ public class StepDefs {
     private AllAlertsPage allAlertsPage;
 
     private SimpleSupport simpleSupport;
+
+    private CommonNetRevealPage commonNetRevealPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -235,5 +240,23 @@ public class StepDefs {
         allAlertsPage.fillAllAlertsFields(simpleSupport
                 .getAllAlerts());
         allAlertsPage.clickSearch();
+    }
+
+    @Then("^I assert that the following the menu item: \"(.*)\" is in the system$")
+    public void iAssertThatTheFollowingTheMenuItemIsInTheSystem(String pageName) {
+        commonNetRevealPage = mainMenuPage.goToPage(pageName);
+    }
+
+    @And("^I assert that the title of the page contains: \"([^\"]*)\"$")
+    public void iAssertThatTheTitleOfThePageContains(String title) {
+        Utils utils = new Utils();
+        if (!title.equals("")) {
+            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+        } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
+                || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
+            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+        } else {
+            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
+        }
     }
 }
