@@ -9,10 +9,9 @@ Feature: NetReveal Free Text Search Verification
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal application by login: "admin" and password: "password"
-    And I am on Main Menu
-    # Back Office Account and Back Office subjects customers
-    And I verify that the customer: "AMERY MEDLOCK" exists
+    Then I verify that the customer: "AMERY MEDLOCK" exists
     And I verify that the account: "PEMBROKE DIEHL-6-19920522" exists
+
   Scenario Outline:
     When I search for "<name>" using free text search
     Then I should see "<name>" as "<type>" on search results
@@ -20,4 +19,4 @@ Feature: NetReveal Free Text Search Verification
     Examples:
       | name                      | type     |
       | AMERY MEDLOCK             | Customer |
-#      | PEMBROKE DIEHL-6-19920522 | Account  |
+      | PEMBROKE DIEHL-6-19920522 | Account  |

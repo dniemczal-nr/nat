@@ -19,6 +19,7 @@ public class HomePage extends BasePage<HomePage> {
     }
 
     public MainMenuPage goToMainMenuSection() {
+        waits.waitForElementToBeClickable(mainMenuButton);
         Actions action = new Actions(driver);
         action.moveToElement(mainMenuButton).click().pause(1000).perform();
         return new MainMenuPage().get();

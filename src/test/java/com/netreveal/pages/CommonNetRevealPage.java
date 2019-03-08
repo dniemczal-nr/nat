@@ -2,6 +2,7 @@ package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
+import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -19,7 +20,19 @@ public class CommonNetRevealPage extends BasePage<CommonNetRevealPage> {
     @FindBy(id = "screenId")
     private WebElement footer;
 
+    @FindBy(xpath = "//button[@title=\"Search\"]")
+    private WebElement ftsSearchButton;
+
+    @FindBy(name = "FTS_SEARCH_TEXT")
+    private WebElement ftsSearchTextBox;
+
     private Utils utils = new Utils();
+
+    public Waits waits = new Waits();
+
+    public static CommonNetRevealPage initCommonNetRevealPage() {
+        return new CommonNetRevealPage().get();
+    }
 
     public String getsHeaderId() {
         return sHeaderId;
@@ -41,5 +54,21 @@ public class CommonNetRevealPage extends BasePage<CommonNetRevealPage> {
 
     public WebElement getFooter() {
         return footer;
+    }
+
+    private WebElement getFtsSearchButton() {
+        return ftsSearchButton;
+    }
+
+    private WebElement getFtsSearchTextBox() {
+        waits.waitForElementToBeClickable(ftsSearchTextBox);
+        return ftsSearchTextBox;
+    }
+
+    public void searchUsingFreeTextSearch(String name) {
+        getFtsSearchButton().click();
+        getFtsSearchTextBox().clear();
+        getFtsSearchTextBox().sendKeys(name);
+        getFtsSearchButton().click();
     }
 }
