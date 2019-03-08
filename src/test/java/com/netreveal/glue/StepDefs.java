@@ -255,7 +255,7 @@ public class StepDefs {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
-    @And("^I assert that the title of the page contains: \"([^\"]*)\"$")
+    @And("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
         Utils utils = new Utils();
         if (!title.equals("")) {
@@ -268,13 +268,13 @@ public class StepDefs {
         }
     }
 
-    @When("^I search for \"([^\"]*)\" using free text search$")
+    @When("^I search for \"(.*)\" using free text search$")
     public void iSearchForUsingFreeTextSearch(String name) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         commonNetRevealPage.searchUsingFreeTextSearch(name);
     }
 
-    @Then("^I should see \"([^\"]*)\" as \"([^\"]*)\" on search results$")
+    @Then("^I should see \"(.*)\" as \"(.*)\" on search results$")
     public void iShouldSeeAsOnSearchResults(String name, String type) {
         freeTextSearchPage = (FreeTextSearchPage)FreeTextSearchPage.initFreeTextSearchPage().get();
         assertThat(freeTextSearchPage.findRowMachingNameAndTypeInSearchResults(name, type) >= 0);
@@ -285,14 +285,14 @@ public class StepDefs {
         freeTextSearchPage.openAndCloseTheShowMoreSectionOfTheFreeTextSearch();
     }
 
-    @And("^I verify that the customer: \"([^\"]*)\" exists$")
+    @And("^I verify that the customer: \"(.*)\" exists$")
     public void iVerifyThatTheCustomerExists(String customerName) {
         iAmOnMainMenu();
         customersPage = (CustomersPage)CustomersPage.initCustomersPage().get();
         assertThat(customersPage.verifyCustomerExists(customerName));
     }
 
-    @And("^I verify that the account: \"([^\"]*)\" exists$")
+    @And("^I verify that the account: \"(.*)\" exists$")
     public void iVerifyThatTheAccountExists(String accountName) {
         iAmOnMainMenu();
         accountsPage = (AccountsPage)AccountsPage.initAccountsPage().get();
