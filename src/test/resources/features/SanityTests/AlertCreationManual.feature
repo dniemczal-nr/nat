@@ -12,7 +12,7 @@ Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be crea
 
   Scenario:
     When I am choosing My Work -> My Alerts -> Create Alert
-    Then I see multiple Organization Unit on Create Alert 1:
+    Then I see multiple Organization Unit on Create Alert:
       | Asia Pacific  |
       | Europe        |
       | Group         |

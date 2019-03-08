@@ -245,4 +245,20 @@ public class StepDefs {
     public void iAmChoosingMyWorkMyAlertsCreateAlert()  {
         createAlertPage = mainMenuPage.goToCreateAlert();
     }
+
+    @Then("^I see multiple Organization Unit on Create Alert:$")
+    public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable)  {
+        List organizationUnitOptionList = dataTable.asList(String.class);
+
+    }
+
+    @When("^I am providing and submitting a search criteria on Create Alert:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable)  {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+    }
+
+    @Then("^I see successfully created Manual Alert with alert ID, status and description$")
+    public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
+    }
 }
