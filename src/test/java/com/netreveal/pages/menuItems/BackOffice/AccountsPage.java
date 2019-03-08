@@ -19,7 +19,7 @@ public class AccountsPage extends CommonNetRevealPage {
     public static AccountsPage initAccountsPage() {
         MainMenuPage mainMenuPage = new MainMenuPage();
         mainMenuPage.goToPage("Back Office->Accounts");
-        return new AccountsPage();
+        return (AccountsPage)new AccountsPage().get();
     }
 
     public boolean verifyCustomerExists(String accountName) {

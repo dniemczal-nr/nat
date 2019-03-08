@@ -276,7 +276,7 @@ public class StepDefs {
 
     @Then("^I should see \"(.*)\" as \"(.*)\" on search results$")
     public void iShouldSeeAsOnSearchResults(String name, String type) {
-        freeTextSearchPage = (FreeTextSearchPage)FreeTextSearchPage.initFreeTextSearchPage().get();
+        freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
         assertThat(freeTextSearchPage.findRowMachingNameAndTypeInSearchResults(name, type) >= 0);
     }
 
@@ -288,14 +288,14 @@ public class StepDefs {
     @And("^I verify that the customer: \"(.*)\" exists$")
     public void iVerifyThatTheCustomerExists(String customerName) {
         iAmOnMainMenu();
-        customersPage = (CustomersPage)CustomersPage.initCustomersPage().get();
+        customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.verifyCustomerExists(customerName));
     }
 
     @And("^I verify that the account: \"(.*)\" exists$")
     public void iVerifyThatTheAccountExists(String accountName) {
         iAmOnMainMenu();
-        accountsPage = (AccountsPage)AccountsPage.initAccountsPage().get();
+        accountsPage = AccountsPage.initAccountsPage();
         assertThat(accountsPage.verifyCustomerExists(accountName));
     }
 }

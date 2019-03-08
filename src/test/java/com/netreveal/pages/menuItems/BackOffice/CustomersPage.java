@@ -19,7 +19,7 @@ public class CustomersPage extends CommonNetRevealPage {
     public static CustomersPage initCustomersPage() {
         MainMenuPage mainMenuPage = new MainMenuPage();
         mainMenuPage.goToPage("Back Office->Subjects->Customers");
-        return new CustomersPage();
+        return (CustomersPage)new CustomersPage().get();
     }
 
     public boolean verifyCustomerExists(String customerName) {
