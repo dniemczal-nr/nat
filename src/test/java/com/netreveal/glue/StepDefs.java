@@ -1,6 +1,8 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
+import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
@@ -43,6 +45,12 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
 
     private CommonNetRevealPage commonNetRevealPage;
+
+    private CustomersPage customersPage;
+
+    private AccountsPage accountsPage;
+
+    private FreeTextSearchPage freeTextSearchPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -247,7 +255,7 @@ public class StepDefs {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
-    @And("^I assert that the title of the page contains: \"([^\"]*)\"$")
+    @And("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
         Utils utils = new Utils();
         if (!title.equals("")) {
@@ -258,5 +266,36 @@ public class StepDefs {
         } else {
             assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
         }
+    }
+
+    @When("^I search for \"(.*)\" using free text search$")
+    public void iSearchForUsingFreeTextSearch(String name) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.searchUsingFreeTextSearch(name);
+    }
+
+    @Then("^I should see \"(.*)\" as \"(.*)\" on search results$")
+    public void iShouldSeeAsOnSearchResults(String name, String type) {
+        freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
+        assertThat(freeTextSearchPage.findRowMachingNameAndTypeInSearchResults(name, type) >= 0);
+    }
+
+    @And("^I should be able to open and close the show more section of the free text search$")
+    public void iShouldBeAbleToOpenAndCloseTheShowMoreSectionOfTheFreeTextSearch() {
+        freeTextSearchPage.openAndCloseTheShowMoreSectionOfTheFreeTextSearch();
+    }
+
+    @And("^I verify that the customer: \"(.*)\" exists$")
+    public void iVerifyThatTheCustomerExists(String customerName) {
+        iAmOnMainMenu();
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.verifyCustomerExists(customerName));
+    }
+
+    @And("^I verify that the account: \"(.*)\" exists$")
+    public void iVerifyThatTheAccountExists(String accountName) {
+        iAmOnMainMenu();
+        accountsPage = AccountsPage.initAccountsPage();
+        assertThat(accountsPage.verifyCustomerExists(accountName));
     }
 }
