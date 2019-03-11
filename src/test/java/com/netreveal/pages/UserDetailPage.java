@@ -1,13 +1,16 @@
 package com.netreveal.pages;
 
-import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-public class UserDetailPage extends BasePage<UserDetailPage> {
+public class UserDetailPage extends CommonNetRevealPage {
+    public static UserDetailPage initUserDetailPage() {
+        return (UserDetailPage)new UserDetailPage().get();
+    }
+
     private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";
 
     @FindBy(css = "#base_UserDetailRolestab")

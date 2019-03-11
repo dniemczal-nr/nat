@@ -1,8 +1,12 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.Administration.CreateUserPage;
+import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
+import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
@@ -26,19 +30,13 @@ public class StepDefs {
 
     private MainMenuPage mainMenuPage;
 
-    private UserCreatePage userCreatePage;
+    private CreateUserPage createUserPage;
 
     private UserDetailPage userDetailPage;
 
     private UserPage userPage;
 
-    private RealTimeTransactionAlertsPage realTimeTransactionAlertsPage;
-
     private SendTestMessagePage sendTestMessagePage;
-
-    private RealTimeAlertDetailsPage realTimeAlertDetailsPage;
-
-    private AssignAlertPage assignAlertPage;
 
     private AllAlertsPage allAlertsPage;
 
@@ -81,7 +79,7 @@ public class StepDefs {
 
     @When("^I am choosing User Create Section$")
     public void iAmChoosingUserCreateSection() {
-        userCreatePage = mainMenuPage.goToUserCreateSection();
+        createUserPage = mainMenuPage.goToUserCreateSection();
     }
 
     @When("^on the page User Create I filling fields with value and random id added to login:$")
@@ -89,12 +87,12 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setUser(list);
-        userCreatePage.fillUserFields(simpleSupport.getUser());
+        createUserPage.fillUserFields(simpleSupport.getUser());
     }
 
     @When("^I am saving User Create$")
     public void iAmSavingUserCreate() {
-        userDetailPage = userCreatePage.saveCreatedUser();
+        userDetailPage = createUserPage.saveCreatedUser();
     }
 
     @When("^I am going to User Create Role Tab$")
@@ -117,26 +115,6 @@ public class StepDefs {
         userDetailPage = userPage.findUser(simpleSupport.getUser().getLogin());
     }
 
-    @When("^I am going to WLM Investigator -> Search -> Real-Time Transaction Alerts$")
-    public void iAmGoingToWLMInvestigatorSearchRealTimeTransactionAlerts() {
-        realTimeTransactionAlertsPage = mainMenuPage.goToRealTimeTransactionAlerts();
-    }
-
-    @When("^I am providing and submitting a search criteria on Real-Time Transaction Alerts:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnRealTimeTransactionAlerts(
-            DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setRealTimeTransactionAlerts(list);
-        realTimeTransactionAlertsPage.fillRealTimeTransactionAlerts(simpleSupport
-                .getRealTimeTransactionAlerts());
-    }
-
-    @Then("^I have a list of alerts displayed on Real-Time Transaction Alerts$")
-    public void iHaveAListOfAlertsDisplayedOnRealTimeTransactionAlerts() {
-        realTimeTransactionAlertsPage.searchRealTimeTransactionAlerts();
-    }
-
     @When("^I am choosing Send Test Message Section$")
     public void iAmChoosingSendTestMessageSection() {
         sendTestMessagePage = mainMenuPage.goToSendTestMessageSection();
@@ -144,11 +122,13 @@ public class StepDefs {
 
     @When("^on the page Send Real-Time Message I am filling Message Text field with message$")
     public void onThePageSendRealTimeMessageIAmFillingMessageTextFieldWithMessage() {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.fillMessageFieldHardcoded();
     }
 
     @When("^I am clicking Send on Send Real-Time Message page$")
     public void iAmClickingSendOnSendRealTimeMessagePage() {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.clickOnSend();
     }
 
@@ -158,68 +138,6 @@ public class StepDefs {
                 .contains("Action completed successfully");
     }
 
-    @Given("^I am selecting a Real Time WLM Alert in Status New by clicking on Alert ID$")
-    public void iAmSelectingARealTimeWLMAlertInStatusNewByClickingOnAlertId() {
-        realTimeAlertDetailsPage = realTimeTransactionAlertsPage
-                .selectRealTimeTransactionAlertFromList();
-    }
-
-    @When("^I am on Real Time Alert Details screen$")
-    public void iAmOnRealTimeAlertDetailsScreen() {
-        assertThat(realTimeAlertDetailsPage.getRealTimeAlertDetailsHeader())
-                .contains("Real Time Alert Details");
-    }
-
-    @When("^I am selecting the workflow action:$")
-    public void iAmSelectingTheWorkflowAction(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setRealTimeAlertDetails(list);
-        realTimeAlertDetailsPage.selectWorkflowAction(simpleSupport.getRealTimeAlertDetails());
-    }
-
-    @When("^I am clicking on Perform button$")
-    public void iAmClickingOnPerformButton() {
-        assignAlertPage = realTimeAlertDetailsPage.goToAssignAlert();
-    }
-
-    @When("^I am on Assign screen$")
-    public void iAmOnAssignScreen() {
-        assertThat(assignAlertPage.goToAssignToTab())
-                .contains("Assign to");
-    }
-
-    @When("^I am selecting a user:$")
-    public void iAmSelectingAUser(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setAssignTo(list);
-        assignAlertPage.selectAssignee(simpleSupport.getAssignTo());
-    }
-
-    @When("^I am clicking on Save button$")
-    public void iAmClickingOnSaveButton() {
-        realTimeAlertDetailsPage = assignAlertPage.assignAlertToUser();
-    }
-
-    @Then("^I am back on Real Time Alert Details screen$")
-    public void iAmBackOnRealTimeAlertDetailsScreen() {
-        assertThat(realTimeAlertDetailsPage.getRealTimeAlertDetailsHeader())
-                .contains("Real Time Alert Details");
-    }
-
-    @Then("^The alert's status is changed to Assigned$")
-    public void theAlertSStatusIsChangedToAssigned() {
-        assertThat(realTimeAlertDetailsPage.verifyStatus())
-                .contains("Assigned");
-    }
-
-    @Then("^The selected user \"(.*)\" is displayed in Assigned to: field$")
-    public void theSelectedUserIsDisplayedInAssignedToField(String user) {
-        assertThat(realTimeAlertDetailsPage.verifyAssignedUser())
-                .contains(user);
-    }
-
     @Then("^I am checking success message for all files in svn message directory")
     public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
@@ -227,10 +145,11 @@ public class StepDefs {
 
     @When("^I am searching default alerts$")
     public void iAmSearchingDefaultAlerts()   {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSearch();
     }
 
-    @Then("^I see at least: \"([^\"]*)\" rows in All Alerts section$")
+    @Then("^I see at least: \"(.*)\" rows in All Alerts section$")
     public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
@@ -245,6 +164,7 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAllAlertsFields(simpleSupport
                 .getAllAlerts());
         allAlertsPage.clickSearch();

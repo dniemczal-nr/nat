@@ -41,6 +41,6 @@ public class LoginPage extends BasePage<LoginPage> {
     public HomePage loginToNetReveal(String username, String password) {
         fillUsernameAndPassword(username, password);
         loginButton.click();
-        return new HomePage().get();
+        return (HomePage) new HomePage().get();
     }
 }
