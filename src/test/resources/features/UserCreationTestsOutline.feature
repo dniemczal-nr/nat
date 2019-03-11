@@ -1,5 +1,4 @@
-#mvn clean verify -Dtags="@UserCreationOutline"
-#mvn clean test -Dtags="@P1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@UserCreationOutline" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealNonSanity
 @UserCreationOutline

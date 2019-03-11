@@ -1,5 +1,6 @@
-#mvn clean verify -Dtags="@NetRevealSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@Alerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Alerts
 @NetReveal
 @NetRevealSanity
 @P1
@@ -13,5 +14,5 @@ Feature: NetReveal sanity tests - alert visible for user
     And I am on Main Menu
     And I am choosing Group Work -> All Alerts
     And I am searching default alerts
-    Then I see at least: "1" rows in all alerts section
+    Then I see at least: "1" rows in All Alerts section
 

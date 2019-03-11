@@ -1,6 +1,10 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.menuItems.Administration.CreateUserPage;
+import com.netreveal.pages.menuItems.Administration.UserPage;
+import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
@@ -48,14 +52,14 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return new LoginPage().get();
     }
 
-    public UserCreatePage goToUserCreateSection() {
+    public CreateUserPage goToUserCreateSection() {
         Actions menuActions = new Actions(driver);
         menuActions
                 .moveToElement(administration).pause(2000)
                 .moveToElement(administrationAuthentication).pause(2000)
                 .moveToElement(administrationAuthenticationUserList).pause(1000)
                 .moveToElement(administrationAuthenticationUserCreate).click().perform();
-        return new UserCreatePage().get();
+        return (CreateUserPage) new CreateUserPage().get();
     }
 
     public UserPage goToUserSection() {
@@ -64,7 +68,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
                 .moveToElement(administration).pause(2000)
                 .moveToElement(administrationAuthentication).pause(2000)
                 .moveToElement(administrationAuthenticationUserList).click().perform();
-        return new UserPage().get();
+        return (UserPage) new UserPage().get();
     }
 
     public SendTestMessagePage goToSendTestMessageSection() {
@@ -73,11 +77,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
                 .moveToElement(serviceManager).pause(2000)
                 .moveToElement(serviceConfig).pause(2000)
                 .moveToElement(sendTestMessage).click().perform();
-        return new SendTestMessagePage().get();
-    }
-
-    public RealTimeTransactionAlertsPage goToRealTimeTransactionAlerts() {
-        return new RealTimeTransactionAlertsPage().get();
+        return (SendTestMessagePage) new SendTestMessagePage().get();
     }
 
     public AllAlertsPage goToAllAlerts() {
@@ -85,7 +85,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         menuActions
                 .moveToElement(groupWorkMenu).pause(2000)
                 .moveToElement(groupWorkAllAlerts).click().perform();
-        return new AllAlertsPage().get();
+        return (AllAlertsPage) new AllAlertsPage().get();
     }
 
     public CommonNetRevealPage goToPage(String pageName) {
