@@ -6,11 +6,11 @@ import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -49,6 +49,10 @@ public class StepDefs {
     private AccountsPage accountsPage;
 
     private FreeTextSearchPage freeTextSearchPage;
+
+    private CreateAlertPage createAlertPage;
+
+    private AlertDetailsManualPage alertDetailsManualPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -170,12 +174,12 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @Then("^I assert that the following the menu item: \"(.*)\" is in the system$")
-    public void iAssertThatTheFollowingTheMenuItemIsInTheSystem(String pageName) {
+    @When("^I open menu item: \"(.*)\"$")
+    public void iOpenMenuItem(String pageName) {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
-    @And("^I assert that the title of the page contains: \"(.*)\"$")
+    @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
         Utils utils = new Utils();
         if (!title.equals("")) {
@@ -200,22 +204,46 @@ public class StepDefs {
         assertThat(freeTextSearchPage.findRowMachingNameAndTypeInSearchResults(name, type) >= 0);
     }
 
-    @And("^I should be able to open and close the show more section of the free text search$")
+    @Then("^I should be able to open and close the show more section of the free text search$")
     public void iShouldBeAbleToOpenAndCloseTheShowMoreSectionOfTheFreeTextSearch() {
         freeTextSearchPage.openAndCloseTheShowMoreSectionOfTheFreeTextSearch();
     }
 
-    @And("^I verify that the customer: \"(.*)\" exists$")
+    @Then("^I verify that the customer: \"(.*)\" exists$")
     public void iVerifyThatTheCustomerExists(String customerName) {
         iAmOnMainMenu();
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.verifyCustomerExists(customerName));
     }
 
-    @And("^I verify that the account: \"(.*)\" exists$")
+    @Then("^I verify that the account: \"(.*)\" exists$")
     public void iVerifyThatTheAccountExists(String accountName) {
         iAmOnMainMenu();
         accountsPage = AccountsPage.initAccountsPage();
         assertThat(accountsPage.verifyCustomerExists(accountName));
+    }
+
+    @Then("^I see multiple Organization Unit on Create Alert:$")
+    public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable)  {
+        List<String> organizationUnitOptionList = dataTable.asList(String.class);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        for (String orgUnitOption : organizationUnitOptionList) {
+            createAlertPage.chooseElementFromOrgUnit(orgUnitOption);
+        }
+    }
+
+    @When("^I am providing and submitting a search criteria on Create Alert:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable)  {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateAlert(list);
+        createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
+        createAlertPage.fillCreateAlertWorkflowFields(simpleSupport.getCreateAlert());
+    }
+
+    @Then("^I see successfully created Manual Alert with alert ID, status and description$")
+    public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
     }
 }

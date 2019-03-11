@@ -12,8 +12,8 @@ Feature: NetReveal Menu Items test
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
-    Then I assert that the following the menu item: "<page>" is in the system
-    And I assert that the title of the page contains: "<title>"
+    And I open menu item: "<page>"
+    Then I assert that the title of the page contains: "<title>"
     Examples:
       | page                                                                          | title                                             |
       | My Work->My Alerts->My Active Alerts                                          | EIM: My Alerts                                    |
@@ -136,8 +136,6 @@ Feature: NetReveal Menu Items test
       | Application Builder->FTS Entity Configuration                                 | FTS Entity Configuration                          |
       | Application Builder->Procedures                                               | Procedures List                                   |
       | Application Builder->Application Triggers                                     | Application Triggers                              |
-      | Application Builder->Dependency Graph (for Oracle only)                       | Dependency Graph (for Oracle only)                |
-      | Application Builder->DB Objects Search (for Oracle only)                      | Search for DB Objects Usage                       |
 
       | Workflow Configurator->Workflows                                              | Workflow Configurator                             |
       | Workflow Configurator->Import Workflows                                       | Workflow Import/Export                            |
@@ -214,7 +212,6 @@ Feature: NetReveal Menu Items test
       | Services Manager->Operations->Monitoring Configuration                        | Operations Monitoring Details                     |
       | Services Manager->Operations->Monitoring                                      |                                                   |
       | Services Manager->Acquisition Progress                                        | Acquisition Progress                              |
-      | Services Manager->Services Search (for Oracle only)                           | Search Services                                   |
       | Services Manager->Acquisition Results                                         | Check Alerts after acquisition                    |
 
       | Command And Control->Configuration                                            | Command And Control                               |
