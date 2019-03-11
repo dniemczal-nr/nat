@@ -316,7 +316,9 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
-        createAlertPage.fillCreateAlertFields(simpleSupport.getCreateAlert());
+        createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.fillCreateAlertSecondFields(simpleSupport.getCreateAlert());
         createAlertPage.saveCreateAlertWorkflow();
     }
 

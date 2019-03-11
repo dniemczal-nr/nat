@@ -57,12 +57,14 @@ public class CreateAlertPage extends BasePage<CreateAlertPage> {
         selectElementByVisibleText(orgUnit, value);
     }
 
-    public void fillCreateAlertFields(CreateAlert createAlert) {
+    public void fillCreateAlertFirstFields(CreateAlert createAlert) {
         description.sendKeys(createAlert.getDescription());
         selectElementByVisibleText(domainType, createAlert.getDomainType());
         selectElementByVisibleText(orgUnit, createAlert.getOrgUnit());
         continueButton.click();
-        initCreateAlertPage();
+    }
+
+    public void fillCreateAlertSecondFields(CreateAlert createAlert) {
         waits.waitForElementVisibility(alertCategory);
         selectElementByVisibleText(alertCategory, createAlert.getAlertCategory());
         score.sendKeys(createAlert.getScore());
