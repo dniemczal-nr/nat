@@ -5,10 +5,10 @@ import org.openqa.selenium.support.FindBy;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage {
 
-    @FindBy(xpath = "//*[contains(@class, 'success')]")
+    @FindBy(xpath = "//div[contains(@class, 'success')]")
     private WebElement successLabel;
 
-    @FindBy(xpath = "//*[contains(@class, 'pairRight fieldspan_AML__AlertIdentifier_RO_v32')]")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AlertIdentifier_RO_v32')]")
     private WebElement alertId;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
