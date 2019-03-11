@@ -1,11 +1,15 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.CreateAlert;
+import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 public class CreateAlertPage extends BasePage<CreateAlertPage> {
+
+    public Waits waits = new Waits();
 
     @FindBy(id = "EIM_ChangeAlertType__EIM_DescriptionCreateAlert")
     private WebElement description;
@@ -40,9 +44,35 @@ public class CreateAlertPage extends BasePage<CreateAlertPage> {
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
+    public static CreateAlertPage initCreateAlertPage() {
+        return (CreateAlertPage)new CreateAlertPage().get();
+    }
+
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
     }
 
+    public void chooseElementFromOrgUnit(String value) {
+        selectElementByVisibleText(orgUnit, value);
+    }
+
+    public void fillCreateAlertFields(CreateAlert createAlert) {
+        description.sendKeys(createAlert.getDescription());
+        selectElementByVisibleText(domainType, createAlert.getDomainType());
+        selectElementByVisibleText(orgUnit, createAlert.getOrgUnit());
+        continueButton.click();
+        initCreateAlertPage();
+        waits.waitForElementVisibility(alertCategory);
+        selectElementByVisibleText(alertCategory, createAlert.getAlertCategory());
+        score.sendKeys(createAlert.getScore());
+        selectElementByVisibleText(alertReason, createAlert.getAlertReason());
+        reportedBy.sendKeys(createAlert.getReportedBy());
+        selectElementByVisibleText(subAlertCategory, createAlert.getSubAlertCategory());
+        dueDate.sendKeys(createAlert.getDueDate());
+    }
+
+    public void saveCreateAlertWorkflow() {
+        saveButton.click();
+    }
 }

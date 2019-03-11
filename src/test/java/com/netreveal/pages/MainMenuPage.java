@@ -1,6 +1,7 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -12,7 +13,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     private WebElement groupWorkAllAlerts;
 
     @FindBy(id = "menu-item.group_work.path")
-    private WebElement groupWork;
+    private WebElement groupWorkMenu;
 
     @FindBy(id = "cbp.logout")
     private WebElement logout;
@@ -38,16 +39,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
-    @FindBy(id = "menu-item.my_work.path")
-    private WebElement myWork;
-
-    @FindBy(id = "menu-item.my_work.path:menu-item.my_alerts.path")
-    private WebElement myWorkMyAlerts;
-
-    @FindBy(id = "menu-item.my_work.path:menu-item.my_alerts.path:menu-item.create_alert.path")
-    private WebElement myWorkMyAlertsCreateAlert;
-
     protected Waits waits = new Waits();
+
+    private Utils utils = new Utils();
 
     public LoginPage clickOnLogout() {
         logout.click();
@@ -89,17 +83,13 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public AllAlertsPage goToAllAlerts() {
         Actions menuActions = new Actions(driver);
         menuActions
-                .moveToElement(groupWork).pause(2000)
+                .moveToElement(groupWorkMenu).pause(2000)
                 .moveToElement(groupWorkAllAlerts).click().perform();
         return new AllAlertsPage().get();
     }
 
-    public CreateAlertPage goToCreateAlert() {
-        Actions menuActions = new Actions(driver);
-        menuActions
-                .moveToElement(myWork).pause(2000)
-                .moveToElement(myWorkMyAlerts).pause(2000)
-                .moveToElement(myWorkMyAlertsCreateAlert).click().perform();
-        return new CreateAlertPage().get();
+    public CommonNetRevealPage goToPage(String pageName) {
+        utils.callScreen(pageName);
+        return new CommonNetRevealPage().get();
     }
 }

@@ -1,8 +1,9 @@
-#mvn clean verify -Dtags="@NetRevealSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealSanity
 @P1
+@AML
 Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be created
 
   Background:
@@ -11,7 +12,7 @@ Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be crea
     And I am on Main Menu
 
   Scenario:
-    When I am choosing My Work -> My Alerts -> Create Alert
+    When I open menu item: "My Work->My Alerts->Create Alert"
     Then I see multiple Organization Unit on Create Alert:
       | Asia Pacific  |
       | Europe        |
@@ -24,8 +25,6 @@ Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be crea
       | Description       | [AUTOTEST] Testing        |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Shared                    |
-    And I am providing and submitting a search criteria on Create Alert:
-      | field             | value                     |
-      | Score             | 1                         |
       | Alert Reason      | Money Laundering          |
+      | Score             | 1                         |
     Then I see successfully created Manual Alert with alert ID, status and description

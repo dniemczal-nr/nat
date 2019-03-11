@@ -85,4 +85,19 @@ public class SimpleSupport {
             allAlerts.setValues(field, value);
         }
     }
+
+    private CreateAlert createAlert;
+
+    public CreateAlert getCreateAlert() {
+        return createAlert;
+    }
+
+    public void setCreateAlert(List<Map<String, String>> list) {
+        createAlert = new CreateAlert();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            createAlert.setValues(field, value);
+        }
+    }
 }

@@ -15,7 +15,10 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.io.StringWriter;
 import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
@@ -32,6 +35,8 @@ import javax.xml.xpath.XPathFactory;
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
+
+    private Waits waits = new Waits();
 
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
 
@@ -120,21 +125,29 @@ public class Utils extends BasePage<Utils> {
         sleep(2000);
     }
 
-    private void clickActionForElement(WebElement element) {
+    private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
         Actions action = new Actions(driver);
-        action.moveToElement(element).pause(3000).perform();
+        action.moveToElement(element).perform();
+        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
     public void callScreen(String menuOption) {
-        List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("\\-\\>")));
-
+        List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
-            waitForElementVisibility(By.linkText(menuPath.get(i)));
-            WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-            if (i == menuPath.size() - 1) {  // last menu option must be clicked
-                menuElement.click();
+            if (i == 0) {
+                waitForElementVisibility(By.linkText(menuPath.get(i)));
+                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
+                clickActionForElement(menuElement, menuPath.get(i + 1));
             } else {
-                clickActionForElement(menuElement);
+                By submenuItem = (By.xpath("//a[contains(text(),\"" + menuPath.get(i - 1)
+                        + "\")]/following::li//a[contains(text(),\"" + menuPath.get(i) + "\")]"));
+                waits.waitForElementToBeClickable(submenuItem);
+                WebElement menuElement = driver.findElement(submenuItem);
+                if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                    menuElement.click();
+                } else {
+                    clickActionForElement(menuElement, menuPath.get(i + 1));
+                }
             }
         }
     }
@@ -323,5 +336,14 @@ public class Utils extends BasePage<Utils> {
         config.setProperty(propertyName, propertyValue);
         config.save();
 
+    }
+
+    public boolean isElementPresent(By by) {
+
+        boolean isPresent = true;
+        if (driver.findElements(by).isEmpty()) {
+            isPresent = false;
+        }
+        return isPresent;
     }
 }

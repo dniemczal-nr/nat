@@ -1,13 +1,15 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
+import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.openqa.selenium.By;
 
 import java.util.List;
 import java.util.Map;
@@ -41,7 +43,17 @@ public class StepDefs {
 
     private SimpleSupport simpleSupport;
 
+    private CommonNetRevealPage commonNetRevealPage;
+
+    private CustomersPage customersPage;
+
+    private AccountsPage accountsPage;
+
+    private FreeTextSearchPage freeTextSearchPage;
+
     private CreateAlertPage createAlertPage;
+
+    private AlertDetailsManualPage alertDetailsManualPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -241,24 +253,76 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @When("^I am choosing My Work -> My Alerts -> Create Alert$")
-    public void iAmChoosingMyWorkMyAlertsCreateAlert()  {
-        createAlertPage = mainMenuPage.goToCreateAlert();
+    @When("^I open menu item: \"(.*)\"$")
+    public void iOpenMenuItem(String pageName) {
+        commonNetRevealPage = mainMenuPage.goToPage(pageName);
+    }
+
+    @Then("^I assert that the title of the page contains: \"(.*)\"$")
+    public void iAssertThatTheTitleOfThePageContains(String title) {
+        Utils utils = new Utils();
+        if (!title.equals("")) {
+            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+        } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
+                || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
+            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+        } else {
+            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
+        }
+    }
+
+    @When("^I search for \"(.*)\" using free text search$")
+    public void iSearchForUsingFreeTextSearch(String name) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.searchUsingFreeTextSearch(name);
+    }
+
+    @Then("^I should see \"(.*)\" as \"(.*)\" on search results$")
+    public void iShouldSeeAsOnSearchResults(String name, String type) {
+        freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
+        assertThat(freeTextSearchPage.findRowMachingNameAndTypeInSearchResults(name, type) >= 0);
+    }
+
+    @Then("^I should be able to open and close the show more section of the free text search$")
+    public void iShouldBeAbleToOpenAndCloseTheShowMoreSectionOfTheFreeTextSearch() {
+        freeTextSearchPage.openAndCloseTheShowMoreSectionOfTheFreeTextSearch();
+    }
+
+    @Then("^I verify that the customer: \"(.*)\" exists$")
+    public void iVerifyThatTheCustomerExists(String customerName) {
+        iAmOnMainMenu();
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.verifyCustomerExists(customerName));
+    }
+
+    @Then("^I verify that the account: \"(.*)\" exists$")
+    public void iVerifyThatTheAccountExists(String accountName) {
+        iAmOnMainMenu();
+        accountsPage = AccountsPage.initAccountsPage();
+        assertThat(accountsPage.verifyCustomerExists(accountName));
     }
 
     @Then("^I see multiple Organization Unit on Create Alert:$")
     public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable)  {
-        List organizationUnitOptionList = dataTable.asList(String.class);
-
+        List<String> organizationUnitOptionList = dataTable.asList(String.class);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        for (String orgUnitOption : organizationUnitOptionList) {
+            createAlertPage.chooseElementFromOrgUnit(orgUnitOption);
+        }
     }
 
     @When("^I am providing and submitting a search criteria on Create Alert:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable)  {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateAlert(list);
+        createAlertPage.fillCreateAlertFields(simpleSupport.getCreateAlert());
+        createAlertPage.saveCreateAlertWorkflow();
     }
 
     @Then("^I see successfully created Manual Alert with alert ID, status and description$")
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
     }
 }
