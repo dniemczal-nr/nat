@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -237,9 +238,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
-        createAlertPage = CreateAlertPage.initCreateAlertPage();
-        createAlertPage.fillCreateAlertSecondFields(simpleSupport.getCreateAlert());
-        createAlertPage.saveCreateAlertWorkflow();
+        createAlertPage.fillCreateAlertWorkflowFields(simpleSupport.getCreateAlert());
     }
 
     @Then("^I see successfully created Manual Alert with alert ID, status and description$")

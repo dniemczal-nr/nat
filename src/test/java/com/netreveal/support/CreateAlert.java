@@ -2,15 +2,15 @@ package com.netreveal.support;
 
 public class CreateAlert {
 
-    private String description;
-    private String domainType;
-    private String orgUnit;
-    private String alertCategory;
-    private String score;
-    private String alertReason;
-    private String reportedBy;
-    private String subAlertCategory;
-    private String dueDate;
+    private String description = "";
+    private String domainType = "";
+    private String orgUnit = "";
+    private String alertCategory = "";
+    private String score = "";
+    private String alertReason = "";
+    private String reportedBy = "";
+    private String subAlertCategory = "";
+    private String dueDate = "";
 
     public String getDescription() {
         return description;

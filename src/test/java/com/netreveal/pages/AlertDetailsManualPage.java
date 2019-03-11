@@ -1,32 +1,23 @@
 package com.netreveal.pages;
 
-import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class AlertDetailsManualPage extends BasePage<AlertDetailsManualPage> {
+public class AlertDetailsManualPage extends CommonNetRevealPage {
 
-    public Waits waits = new Waits();
-
-    @FindBy(className = "success")
+    @FindBy(xpath = "//*[contains(@class, 'success')]")
     private WebElement successLabel;
 
-    @FindBy(className = "pairRight fieldspan_AML__AlertIdentifier_RO_v32 ")
+    @FindBy(xpath = "//*[contains(@class, 'pairRight fieldspan_AML__AlertIdentifier_RO_v32')]")
     private WebElement alertId;
 
+    private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return (AlertDetailsManualPage)new AlertDetailsManualPage().get();
     }
 
     public boolean verifyAlertCreatedSuccessfully() {
-        try {
-            waits.waitForElementVisibility(successLabel);
-            waits.waitForElementVisibility(alertId);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        return alertId.getText().startsWith("A") && successLabel.getText().matches(succesLabelCorrect);
     }
 }
