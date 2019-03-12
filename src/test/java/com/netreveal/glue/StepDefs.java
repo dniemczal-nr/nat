@@ -24,35 +24,21 @@ import static com.util.Config.*;
 
 public class StepDefs {
 
-    private LoginPage loginPage;
-
-    private HomePage homePage;
-
-    private MainMenuPage mainMenuPage;
-
-    private CreateUserPage createUserPage;
-
-    private UserDetailPage userDetailPage;
-
-    private UserPage userPage;
-
-    private SendTestMessagePage sendTestMessagePage;
-
-    private AllAlertsPage allAlertsPage;
-
-    private SimpleSupport simpleSupport;
-
-    private CommonNetRevealPage commonNetRevealPage;
-
-    private CustomersPage customersPage;
-
     private AccountsPage accountsPage;
-
-    private FreeTextSearchPage freeTextSearchPage;
-
-    private CreateAlertPage createAlertPage;
-
     private AlertDetailsManualPage alertDetailsManualPage;
+    private AllAlertsPage allAlertsPage;
+    private CommonNetRevealPage commonNetRevealPage;
+    private CreateAlertPage createAlertPage;
+    private CreateUserPage createUserPage;
+    private CustomersPage customersPage;
+    private FreeTextSearchPage freeTextSearchPage;
+    private HomePage homePage;
+    private LoginPage loginPage;
+    private MainMenuPage mainMenuPage;
+    private SendTestMessagePage sendTestMessagePage;
+    private SimpleSupport simpleSupport;
+    private UserDetailPage userDetailPage;
+    private UserPage userPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -81,16 +67,12 @@ public class StepDefs {
         loginPage = mainMenuPage.clickOnLogout();
     }
 
-    @When("^I am choosing User Create Section$")
-    public void iAmChoosingUserCreateSection() {
-        createUserPage = mainMenuPage.goToUserCreateSection();
-    }
-
-    @When("^on the page User Create I filling fields with value and random id added to login:$")
+    @When("^On the page User Create I filling fields with value and random id added to login:$")
     public void onThePageUserCreateIFillingFieldsWithValueAndRandomIdAddedToLogin(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setUser(list);
+        createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(simpleSupport.getUser());
     }
 
@@ -109,19 +91,10 @@ public class StepDefs {
         userDetailPage.grantRole(role, domain, unit);
     }
 
-    @Then("^I am choosing Users Section$")
-    public void iAmChoosingUserSection() {
-        userPage = mainMenuPage.goToUserSection();
-    }
-
     @Then("^I am searching created User Login from list$")
     public void iAmSearchingCreatedUserLoginFromList() {
+        userPage = UserPage.initUserPage();
         userDetailPage = userPage.findUser(simpleSupport.getUser().getLogin());
-    }
-
-    @When("^I am choosing Send Test Message Section$")
-    public void iAmChoosingSendTestMessageSection() {
-        sendTestMessagePage = mainMenuPage.goToSendTestMessageSection();
     }
 
     @When("^on the page Send Real-Time Message I am filling Message Text field with message$")
@@ -144,6 +117,7 @@ public class StepDefs {
 
     @Then("^I am checking success message for all files in svn message directory")
     public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
     }
 
@@ -156,11 +130,6 @@ public class StepDefs {
     @Then("^I see at least: \"(.*)\" rows in All Alerts section$")
     public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
-    }
-
-    @When("^I am choosing Group Work -> All Alerts$")
-    public void iAmChoosingGroupWorkAllAlerts() {
-        allAlertsPage = mainMenuPage.goToAllAlerts();
     }
 
     @When("^I am providing and submitting a search criteria on All Alerts:$")

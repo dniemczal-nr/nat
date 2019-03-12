@@ -39,6 +39,7 @@ public class UserDetailPage extends CommonNetRevealPage {
     }
 
     public void goToRolesTab() {
+        waits.waitForElementToBeClickable(rolesTab);
         rolesTab.click();
     }
 
@@ -50,6 +51,7 @@ public class UserDetailPage extends CommonNetRevealPage {
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
+        waits.waitForElementToBeClickable(grantButton);
         grantButton.click();
         waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }

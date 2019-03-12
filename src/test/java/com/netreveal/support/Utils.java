@@ -9,8 +9,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -41,7 +39,6 @@ public class Utils extends BasePage<Utils> {
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
 
     public Utils() {
-
     }
 
     public String getVariable(String variable) {
@@ -85,41 +82,8 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public WebElement waitForElementVisibility(By locator) throws java.util.NoSuchElementException {
-        try {
-            String temp = getVariable("TIME_OUT");
-            int timeOut = 120;
-            if (temp != null) {
-                timeOut = Integer.parseInt(temp);
-            }
-            return new WebDriverWait(driver, timeOut).until(ExpectedConditions.presenceOfElementLocated(locator));
-        } catch (Exception e) {
-            if (e instanceof java.util.NoSuchElementException) {
-                // not found
-                throw new java.util.NoSuchElementException("[BEAST can't locate the element: " + locator.toString()
-                        + "]/n " + e.getMessage());
-            } else {
-                throw e;
-            }
-        }
-    }
-
-    public WebElement waitForElementVisibility(By locator, Integer timeOut) {
-        try {
-            return new WebDriverWait(driver, timeOut).until(ExpectedConditions.presenceOfElementLocated(locator));
-        } catch (Exception e) {
-            if (e instanceof java.util.NoSuchElementException) {
-                // not found
-                throw new java.util.NoSuchElementException("[BEAST can't locate the element: " + locator.toString()
-                        + "]/n " + e.getMessage());
-            } else {
-                throw e;
-            }
-        }
-    }
-
     public void goToMainMenuSection() throws InterruptedException {
-        waitForElementVisibility(By.xpath(".//button[@id='dd-trigger']"));
+        waits.waitForElementVisibility(By.xpath(".//button[@id='dd-trigger']"));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(".//button[@id='dd-trigger']")));
         sleep(2000);
@@ -135,7 +99,7 @@ public class Utils extends BasePage<Utils> {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waitForElementVisibility(By.linkText(menuPath.get(i)));
+                waits.waitForElementVisibility(By.linkText(menuPath.get(i)));
                 WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
                 clickActionForElement(menuElement, menuPath.get(i + 1));
             } else {
@@ -339,7 +303,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     public boolean isElementPresent(By by) {
-
         boolean isPresent = true;
         if (driver.findElements(by).isEmpty()) {
             isPresent = false;

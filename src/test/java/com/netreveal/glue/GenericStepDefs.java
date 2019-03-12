@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
+import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.*;
 import org.openqa.selenium.By;
@@ -23,6 +24,8 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
+    private Waits waits = new Waits();
+
     private Utils utils;
 
     public GenericStepDefs() {
@@ -30,7 +33,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Given("^I open environment$")
-    public void iOpenEnvironment() throws Throwable {
+    public void iOpenEnvironment() {
         String environment = System.getProperty("env");
         driver.get(environment);
     }
@@ -42,7 +45,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id("loginButton")).click();
     }
 
-    @And("^I select menu option: \"([^\"]*)\" to call screen")
+    @And("^I select menu option: \"(.*)\" to call screen")
     public void iSelectMenuOptionToCallPage(String menuItem) throws Throwable {
         utils.goToMainMenuSection();
         utils.callScreen(menuItem);
@@ -50,49 +53,49 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I am on login page$")
     public void iAmOnLoginPage() {
-        String xpath = "/html/body/h1";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        String xpath = "//body[@class='loginPage']/h1";
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains("Login");
     }
 
-    @And("^I see page with title: \"([^\"]*)\"$")
-    public void iSeePageWithTitle(String title) throws Throwable {
+    @And("^I see page with title: \"(.*)\"$")
+    public void iSeePageWithTitle(String title) {
         String xpath = ".//h1[contains(text(),'" + title + "')]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(title);
     }
 
-    @And("^I enter value: \"([^\"]*)\" to text filed: \"([^\"]*)\"$")
+    @And("^I enter value: \"(.*)\" to text filed: \"(.*)\"$")
     public void iEnterValueToTextFiled(String value, String fieldName) throws Throwable {
-        String xpath = ".//input[@type='text' or @type='password'][@name='" + fieldName + "'] | .//textarea[@name='"
+        String xpath = "//input[@type!='hidden'][@name='" + fieldName + "'] | .//textarea[@name='"
                 + fieldName + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).clear();
         driver.findElement(By.xpath(xpath)).sendKeys(utils.getOrConvertValue(value));
     }
 
-    @And("^I click element by id: \"([^\"]*)\"$")
-    public void iClickElementById(String elementId) throws Throwable {
-        utils.waitForElementVisibility(By.id(elementId));
+    @And("^I click element by id: \"(.*)\"$")
+    public void iClickElementById(String elementId) {
+        waits.waitForElementVisibility(By.id(elementId));
         driver.findElement(By.id(elementId)).click();
     }
 
-    @And("^I click on link with text: \"([^\"]*)\"$")
+    @And("^I click on link with text: \"(.*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
-        utils.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
+        waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
         driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
     }
 
-    @And("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
+    @And("^I select value: \"(.*)\" from dropdown list with name: \"(.*)\"$")
     public void iSelectValueFromDropdownListWithName(String value, String listName) throws Throwable {
-        utils.waitForElementVisibility(By.name(listName));
+        waits.waitForElementVisibility(By.name(listName));
         Select ddList = new Select(driver.findElement(By.cssSelector("select[name='" + listName + "']")));
         ddList.selectByVisibleText(utils.getOrConvertValue(value));
     }
 
-    @And("^I select values: \"([^\"]*)\" from multi-choice list with name: \"([^\"]*)\"$")
+    @And("^I select values: \"(.*)\" from multi-choice list with name: \"(.*)\"$")
     public void iSelectValuesFromListWithName(String values, String listName) throws Throwable {
-        utils.waitForElementVisibility(By.name(listName));
+        waits.waitForElementVisibility(By.name(listName));
         List<String> valueList = new ArrayList<String>(Arrays.asList(values.split("\\|")));
         Select List = new Select(driver.findElement(By.cssSelector("select[name='" + listName + "']")));
         for (String singleValue : valueList) {
@@ -100,75 +103,75 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I hove over element with title: \"([^\"]*)\"$")
-    public void iHoveOverElementById(String title) throws Throwable {
+    @And("^I hover over element with title: \"(.*)\"$")
+    public void iHoverOverElementById(String title) throws Throwable {
         String css = "a[title='" + title + "']>img[alt='" + utils.getOrConvertValue(title) + "']";
-        utils.waitForElementVisibility(By.cssSelector(css));
+        waits.waitForElementVisibility(By.cssSelector(css));
         WebElement element = driver.findElement(By.cssSelector(css));
         Actions action = new Actions(driver);
         action.moveToElement(element).pause(3000).perform();
     }
 
-    @And("^I click button with label: \"([^\"]*)\"$")
-    public void iClickButtonWithLable(String label) throws Throwable {
+    @And("^I click button with label: \"(.*)\"$")
+    public void iClickButtonWithLabel(String label) {
         String xpath = ".//span[text()='" + label + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
 
-    @And("^I click section with label: \"([^\"]*)\"$")
-    public void iClickSectionWithLabel(String label) throws Throwable {
+    @And("^I click section with label: \"(.*)\"$")
+    public void iClickSectionWithLabel(String label) {
         String xpath = ".//span[@class='SectionDivider '][text()='" + label + "']/../a";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         //click only if the section is closed
         if (driver.findElement(By.xpath(xpath + "/img")).getAttribute("src").contains("plus.gif")) {
             driver.findElement(By.xpath(xpath)).click();
         }
     }
 
-    @And("^I click element with label: \"([^\"]*)\"$")
-    public void iClickElementWithLabel(String label) throws Throwable {
+    @And("^I click element with label: \"(.*)\"$")
+    public void iClickElementWithLabel(String label) {
         String xpath = ".//a/span[text()='" + label + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         Actions action = new Actions(driver);
         action.moveToElement(driver.findElement(By.xpath(xpath))).click().perform();
     }
 
-    @And("^I see at least: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
-    public void iSeeAtLeastRowsInSection(String rowNumber, String sectionName) throws Throwable {
+    @And("^I see at least: \"(.*)\" rows in section: \"(.*)\"$")
+    public void iSeeAtLeastRowsInSection(String rowNumber, String sectionName) {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    @And("^I click on link in row: \"([^\"]*)\" in field \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    @And("^I click on link in row: \"(.*)\" in field \"(.*)\" in section: \"(.*)\"$")
     public void iClickOnLinkInRowInFieldInSection(String rowNumber, String field, String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
-        // there are two types of lists with different header so need to handle both with xpath
+        // there are (AT LEAST) two types of lists with different header so need to handle both with xpath
         String xpathRows = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-        utils.waitForElementVisibility(By.xpath(xpathRows));
+        waits.waitForElementVisibility(By.xpath(xpathRows));
         assertThat(driver.findElements(By.xpath(xpathRows)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpathRows)).get(finalRowNumber - 1);
         row.findElement(By.cssSelector("td[class*='" + field + "']>a")).click();
     }
 
-    @And("^I click radio button with label: \"([^\"]*)\"$")
-    public void iClickRadioButtonWithLabel(String label) throws Throwable {
+    @And("^I click radio button with label: \"(.*)\"$")
+    public void iClickRadioButtonWithLabel(String label) {
         // sometimes it doesn't work due to the bad html format,if so use the step with field and value
         String xpath = ".//input[@type='radio']/following-sibling::label[text()='" + label + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
 
-    @And("^I click icon button with hint: \"([^\"]*)\"$")
-    public void iClickIconButtonWithHint(String hint) throws Throwable {
+    @And("^I click icon button with hint: \"(.*)\"$")
+    public void iClickIconButtonWithHint(String hint) {
         try {
             //first search by title
-            utils.waitForElementVisibility(By.cssSelector("a[class^='iconbutton'][title='" + hint + "'"));
+            waits.waitForElementVisibility(By.cssSelector("a[class^='iconbutton'][title='" + hint + "'"));
             driver.findElement(By.cssSelector("a[class^='iconbutton'][title='" + hint + "'")).click();
         } catch (TimeoutException e) {
             // if doesn't exist I try by alt
@@ -176,41 +179,41 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I click on tab with label: \"([^\"]*)\"$")
-    public void iClickOnTabWithLabel(String label) throws Throwable {
+    @And("^I click on tab with label: \"(.*)\"$")
+    public void iClickOnTabWithLabel(String label) {
         String xpath = ".//ul[@class='tabs multipleTabs']/li//a[text()='" + label + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
 
     }
 
-    @And("^I click on select all rows check box in section: \"([^\"]*)\"$")
-    public void iClickOnSelectAllRowsCheckBoxInSection(String sectionName) throws Throwable {
+    @And("^I click on select all rows check box in section: \"(.*)\"$")
+    public void iClickOnSelectAllRowsCheckBoxInSection(String sectionName) {
         String xpath = ".//table//div[@id='" + sectionName + "']//input[@class='checkAll']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
 
-    @And("^I click on select check box in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    @And("^I click on select check box in row: \"(.*)\" in section: \"(.*)\"$")
     public void iClickOnSelectRowCheckBoXInRowInSection(String rowNumber, String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         row.findElement(By.xpath(".//input[@type='checkbox']")).click();
     }
 
-    @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
+    @And("^I see value: \"(.*)\" in field: \"(.*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = ".//input[@name='" + fieldName + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getAttribute(value)).contains(utils.getOrConvertValue(value));
     }
 
-    @And("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    @And("^I store value in field: \"(.*)\" in row: \"(.*)\" in section: \"(.*)\"$")
     public void iStoreValueInFieldInRowInSection(String variableName, String rowNumber,
                                                  String sectionName) throws Throwable {
         // there are two types of tables
@@ -218,7 +221,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String value = row.findElement(By.cssSelector("td[class*='" + variableName + "']")).getText();
@@ -229,31 +232,32 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @And("^I click button to move from left to right$")
-    public void iClickButtonToMoveFromLeftToRigth() throws Throwable {
-        utils.waitForElementVisibility(By.cssSelector("input[alt='Move option to the right select list']"));
+    public void iClickButtonToMoveFromLeftToRigth() {
+        waits.waitForElementVisibility(By.cssSelector("input[alt='Move option to the right select list']"));
         driver.findElement(By.cssSelector("input[alt='Move option to the right select list']")).click();
     }
 
-    @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    @And("^I see value: \"(.*)\" in field: \"(.*)\" in row: \"(.*)\" in section: \"(.*)\"$")
     public void iSeeValueInFieldInRowInSection(String expectedValue, String fieldName,
                                                String rowNumber, String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String value = row.findElement(By.cssSelector("td[class*='" + fieldName + "']")).getText();
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
-    @And("^I wait here for: \"([^\"]*)\" seconds$")
+    @And("^I wait here for: \"(.*)\" seconds$")
+    // Why would you ever do that?!
     public void iWaitHereForSeconds(String time) throws Throwable {
         Thread.sleep(1000 * Integer.parseInt(time));
     }
 
-    @And("^I see value: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    @And("^I see value: \"(.*)\" in cell: \"(.*)\" in row: \"(.*)\" in section: \"(.*)\"$")
     public void iSeeValueInCellInRowInSection(String expectedValue, String cellNumber,
                                               String rowNumber, String sectionName) throws Throwable {
         // there are two types of tables, need to handle both in xpath
@@ -261,7 +265,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String value = row.findElement(By.xpath(".//td[position()=" + Integer.parseInt(cellNumber) + "]")).getText();
@@ -272,23 +276,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I click radio button with value : \"([^\"]*)\" on field name: \"([^\"]*)\"$")
-    public void iClickRadioButtonWithValueOnFieldName(String value, String fieldName) throws Throwable {
+    @And("^I click radio button with value : \"(.*)\" on field name: \"(.*)\"$")
+    public void iClickRadioButtonWithValueOnFieldName(String value, String fieldName) {
         // it always works but need html inspection
         String xpath = ".//input[@type='radio'][@value='" + value + "'][@name='" + fieldName + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
 
     }
 
-    @And("^I search value: \"([^\"]*)\" in field \"([^\"]*)\" in in section \"([^\"]*)\" "
+    @And("^I search value: \"(.*)\" in field \"(.*)\" in in section \"(.*)\" "
             + "and store row number in ROW_NUMBER$")
     public void iSearchValueInFieldInInSectionAndStoreRowNumber(String value, String fieldName,
                                                                 String sectionName) throws Throwable {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         List<WebElement> rowList = driver.findElements(By.xpath(xpath));
         int rowNumber = -1;
         for (int i = 0; i < rowList.size(); ++i) {
@@ -305,8 +309,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I generate random value in variable: \"([^\"]*)\" with prefix: \"([^\"]*)\"$")
-    public void iGenerateRandomValueInVariableWithPrefix(String variableName, String prefix) throws Throwable {
+    @And("^I generate random value in variable: \"(.*)\" with prefix: \"(.*)\"$")
+    public void iGenerateRandomValueInVariableWithPrefix(String variableName, String prefix) {
         int random = (int) (Math.random() * 100000 + 1);
         utils.putVariable(variableName, prefix + Integer.toString(random));
     }
@@ -316,7 +320,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<Map<String, String>> valueList = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> valueRow : valueList) {
             if (valueRow.get("FIELD") != null && valueRow.get("VALUE") != null) {
-                utils.waitForElementVisibility(By.name(valueRow.get("FIELD")));
+                waits.waitForElementVisibility(By.name(valueRow.get("FIELD")));
                 driver.findElement(By.name(valueRow.get("FIELD"))).clear();
                 driver.findElement(By.name(valueRow.get("FIELD")))
                         .sendKeys(utils.getOrConvertValue(valueRow.get("VALUE")));
@@ -326,19 +330,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I select file: \"([^\"]*)\" clicking on button with name: \"([^\"]*)\"$")
+    @And("^I select file: \"(.*)\" clicking on button with name: \"(.*)\"$")
     public void iSelectFileClickingOnButtonWithName(String fileName, String buttonName) throws Throwable {
-        utils.waitForElementVisibility(By.xpath(".//input[@type='file'][@name='" + buttonName + "']"));
+        waits.waitForElementVisibility(By.xpath(".//input[@type='file'][@name='" + buttonName + "']"));
         String atFilesDir = utils.getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
         String canonicalFileName = new File(atFilesDir + "/" + fileName).getCanonicalPath();
         WebElement fileElement = driver.findElement(By.xpath(".//input[@type='file'][@name='" + buttonName + "']"));
         fileElement.sendKeys(canonicalFileName);
     }
 
-    @And("^I sort by column: \"([^\"]*)\" in \"(Asc|Desc|asc|desc|ASC|DESC)\" order$")
+    @And("^I sort by column: \"(.*)\" in \"(Asc|Desc|asc|desc|ASC|DESC)\" order$")
     public void iSortByColumnInOrder(String columnLabel, String order) {
         String columnLabelXpath = ".//div[@class='DataTables_sort_wrapper'][text()='";
-        utils.waitForElementVisibility(By.xpath(".//div[@class='DataTables_sort_wrapper'][text()='"
+        waits.waitForElementVisibility(By.xpath(".//div[@class='DataTables_sort_wrapper'][text()='"
                 + columnLabel + "']"));
         String currentSortOrder = driver.findElement(By.xpath(columnLabelXpath + columnLabel
                 + "']/..")).getAttribute("aria-sort");
@@ -357,9 +361,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I select value: \"([^\"]*)\" from multi-choice dropdown list with name: \"([^\"]*)\"$")
+    @And("^I select value: \"(.*)\" from multi-choice dropdown list with name: \"(.*)\"$")
     public void iSelectValueFromMultiChoiceDropdownListWithName(String value, String listName) throws Throwable {
-        utils.waitForElementVisibility(By.xpath(".//select[@name='" + listName
+        waits.waitForElementVisibility(By.xpath(".//select[@name='" + listName
                 + "']/following-sibling::div//input[@type='text']"));
         // need to drop down list first
         driver.findElement(By.xpath(".//select[@name='" + listName
@@ -368,22 +372,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + utils.getOrConvertValue(value) + "']")).click();
     }
 
-    @And("^I set variable: \"([^\"]*)\" with value: \"([^\"]*)\"$")
-    public void iSetVariableWithValue(String variable, String value) throws Throwable {
+    @And("^I set variable: \"(.*)\" with value: \"(.*)\"$")
+    public void iSetVariableWithValue(String variable, String value) {
         utils.putVariable(variable, value);
     }
 
-    @And("^I read message with Id: \"([^\"]*)\" from file: \"([^\"]*)\"$")
+    @And("^I read message with Id: \"(.*)\" from file: \"(.*)\"$")
     public void iReadMessageWithIdFromFile(String messageId, String fileName) throws Throwable {
         utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageId, "id"));
     }
 
-    @And("^I read message with number: \"([^\"]*)\" from file: \"([^\"]*)\"$")
+    @And("^I read message with number: \"(.*)\" from file: \"(.*)\"$")
     public void iReadMessageWithNumberFromFile(String messageNumber, String fileName) throws Throwable {
         utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageNumber, "number"));
     }
 
-    @And("^I read msg from queue: \"([^\"]*)\" with Id: \"([^\"]*)\" containing text: \"([^\"]*)\"$")
+    @And("^I read msg from queue: \"(.*)\" with Id: \"(.*)\" containing text: \"(.*)\"$")
     public void iReadMsgfromQueueWithIdContainingText(String queueName, String messageId,
                                                       String textToSearch) throws Throwable {
         String msgText = utils.getMsgFromQueue(queueName);
@@ -392,27 +396,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(msgText.toLowerCase()).containsMatch(utils.getOrConvertValue(textToSearch).toLowerCase());
     }
 
-    @When("^I clear all msgs from queue: \"([^\"]*)\"$")
+    @When("^I clear all msgs from queue: \"(.*)\"$")
     public void iClearAllMsgsFromQueue(String queueName) throws Throwable {
         utils.clearAllMsgFromQueue(queueName);
     }
 
-    @And("^I read message with number: \"([^\"]*)\" from file: \"([^\"]*)\" and send it to queue: \"([^\"]*)\"$")
+    @And("^I read message with number: \"(.*)\" from file: \"(.*)\" and send it to queue: \"(.*)\"$")
     public void iReadMessageWithNumberFromFileAndSendItToQueue(String messageNumber, String fileName,
                                                                String queueName) throws Throwable {
         utils.putMsgToQueue(queueName, utils.findMessage(fileName, messageNumber, "number"));
     }
 
-    @And("^I read message with Id: \"([^\"]*)\" from file: \"([^\"]*)\" and send it to queue: \"([^\"]*)\"$")
+    @And("^I read message with Id: \"(.*)\" from file: \"(.*)\" and send it to queue: \"(.*)\"$")
     public void iReadMessageWithIdFromFileAndSendItToQueue(String messageId, String fileName,
                                                            String queueName) throws Throwable {
         utils.putMsgToQueue(queueName, utils.findMessage(fileName, messageId, "id"));
     }
 
-    @And("^I store value in field: \"([^\"]*)\"$")
-    public void iStoreValueInField(String variableName) throws Throwable {
+    @And("^I store value in field: \"(.*)\"$")
+    public void iStoreValueInField(String variableName) {
         String xpath = ".//input[@type='hidden'][@name='" + variableName + "']";
-        utils.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementVisibility(By.xpath(xpath));
         String value = driver.findElement(By.xpath(xpath)).getAttribute("value");
         utils.putVariable(variableName, value);
     }

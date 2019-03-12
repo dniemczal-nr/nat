@@ -13,8 +13,8 @@ Feature: NetReveal user creation
   Scenario Outline: A test for NetReveal User Creation with <Role> Role
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
-    And I am choosing User Create Section
-    And on the page User Create I filling fields with value and random id added to login:
+    And I open menu item: "Administration->Authentication->Create User"
+    And On the page User Create I filling fields with value and random id added to login:
       | field            | value              |
       | Login            | <Login>            |
       | Password         | <Password>         |
@@ -25,7 +25,7 @@ Feature: NetReveal user creation
     And I am going to User Create Role Tab
     And I am creating user role with values - Role: "<Role>", Domain: "<Domain>", Organization Unit: "<Org_Unit>"
     Then I am on Main Menu
-    And I am choosing Users Section
+    And I open menu item: "Administration->Authentication->Users"
     And I am searching created User Login from list
     And I am on Main Menu
     And I am logging out
