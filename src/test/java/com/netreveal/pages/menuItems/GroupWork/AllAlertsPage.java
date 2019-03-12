@@ -3,7 +3,6 @@ package com.netreveal.pages.menuItems.GroupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
 import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -16,8 +15,6 @@ public class AllAlertsPage extends CommonNetRevealPage {
     public static AllAlertsPage initAllAlertsPage() {
         return (AllAlertsPage) new AllAlertsPage().get();
     }
-
-    protected Waits waits = new Waits();
 
     @FindBy(id = "main-content")
     private WebElement header;

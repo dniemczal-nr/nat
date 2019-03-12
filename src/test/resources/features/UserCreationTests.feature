@@ -12,8 +12,8 @@ Feature: NetReveal user creation
   Scenario: A test for NetReveal User Creation with WLM Read-Only Role
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
-    And I am choosing User Create Section
-    And on the page User Create I filling fields with value and random id added to login:
+    And I open menu item: "Administration->Authentication->Create User"
+    And On the page User Create I filling fields with value and random id added to login:
       | field            | value         |
       | Login            | wlm_read-only |
       | Password         | Password1     |
@@ -24,7 +24,7 @@ Feature: NetReveal user creation
     And I am going to User Create Role Tab
     And I am creating user role with values - Role: "WLM Read-Only", Domain: "WLM", Organization Unit: "Group"
     Then I am on Main Menu
-    And I am choosing Users Section
+    And I open menu item: "Administration->Authentication->Users"
     And I am searching created User Login from list
     And I am on Main Menu
     And I am logging out
@@ -32,8 +32,8 @@ Feature: NetReveal user creation
   Scenario: A test for NetReveal User Creation with WLM Real Time investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
-    And I am choosing User Create Section
-    And on the page User Create I filling fields with value and random id added to login:
+    And I open menu item: "Administration->Authentication->Create User"
+    And On the page User Create I filling fields with value and random id added to login:
       | field            | value                      |
       | Login            | wlm_real-time-investigator |
       | Password         | Password1                  |
@@ -44,7 +44,7 @@ Feature: NetReveal user creation
     And I am going to User Create Role Tab
     And I am creating user role with values - Role: "WLM Real Time Investigator", Domain: "WLM", Organization Unit: "Group"
     Then I am on Main Menu
-    And I am choosing Users Section
+    And I open menu item: "Administration->Authentication->Users"
     And I am searching created User Login from list
     And I am on Main Menu
     And I am logging out
@@ -52,8 +52,8 @@ Feature: NetReveal user creation
   Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
-    And I am choosing User Create Section
-    And on the page User Create I filling fields with value and random id added to login:
+    And I open menu item: "Administration->Authentication->Create User"
+    And On the page User Create I filling fields with value and random id added to login:
       | field            | value                             |
       | Login            | wlm_real-time-senior-investigator |
       | Password         | Password1                         |
@@ -64,7 +64,7 @@ Feature: NetReveal user creation
     And I am going to User Create Role Tab
     And I am creating user role with values - Role: "WLM Real Time Senior Investigator", Domain: "WLM", Organization Unit: "Group"
     Then I am on Main Menu
-    And I am choosing Users Section
+    And I open menu item: "Administration->Authentication->Users"
     And I am searching created User Login from list
     And I am on Main Menu
     And I am logging out

@@ -9,7 +9,7 @@ import org.openqa.selenium.support.FindBy;
 
 public class CreateUserPage extends CommonNetRevealPage {
 
-    public static CreateUserPage initAccountsPage() {
+    public static CreateUserPage initCreateUserPage() {
         return (CreateUserPage) new CreateUserPage().get();
     }
 
@@ -50,5 +50,4 @@ public class CreateUserPage extends CommonNetRevealPage {
     private void clickSaveButton() {
         saveButton.click();
     }
-
 }

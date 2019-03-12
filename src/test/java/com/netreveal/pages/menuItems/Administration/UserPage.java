@@ -8,6 +8,9 @@ import org.openqa.selenium.support.FindBy;
 
 public class UserPage extends CommonNetRevealPage {
 
+    public static UserPage initUserPage() {
+        return (UserPage) new UserPage().get();
+    }
 
     @FindBy(css = "#base_userSearchResults_interactiveListTable")
     private WebElement interactiveListTable;
@@ -24,7 +27,7 @@ public class UserPage extends CommonNetRevealPage {
     private Waits waits = new Waits();
 
     private void searchUserByLogin(String login) {
-        waits.waitForElementVisibility(searchUsersLoginTextbox);
+        waits.waitForElementToBeClickable(searchUsersLoginTextbox);
         searchUsersLoginTextbox.click();
         searchUsersLoginTextbox.sendKeys(login);
         waits.waitForElementInvisibility(interactiveListTableProcessing);

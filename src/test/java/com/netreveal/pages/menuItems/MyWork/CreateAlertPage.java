@@ -55,9 +55,11 @@ public class CreateAlertPage extends CommonNetRevealPage {
     }
 
     public void fillCreateAlertFirstFields(CreateAlert createAlert) {
+        waits.waitForElementVisibility(description);
         description.sendKeys(createAlert.getDescription());
         selectElementByVisibleText(domainType, createAlert.getDomainType());
         selectElementByVisibleText(orgUnit, createAlert.getOrgUnit());
+        waits.waitForElementToBeClickable(continueButton);
         continueButton.click();
     }
 
@@ -69,6 +71,7 @@ public class CreateAlertPage extends CommonNetRevealPage {
         reportedBy.sendKeys(createAlert.getReportedBy());
         selectElementByVisibleText(subAlertCategory, createAlert.getSubAlertCategory());
         dueDate.sendKeys(createAlert.getDueDate());
+        waits.waitForElementToBeClickable(saveButton);
         saveButton.click();
     }
 }

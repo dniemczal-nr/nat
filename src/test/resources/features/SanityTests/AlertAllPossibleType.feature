@@ -10,7 +10,7 @@ Feature: NetReveal sanity tests - selected type of alerts visible for user
     Given I open NetReveal Environment
     And I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
-    And I am choosing Group Work -> All Alerts
+    And I open menu item: "Group Work->All Alerts"
 
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
     When I am providing and submitting a search criteria on All Alerts:

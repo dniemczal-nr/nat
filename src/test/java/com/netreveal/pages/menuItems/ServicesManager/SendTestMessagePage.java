@@ -43,6 +43,7 @@ public class SendTestMessagePage extends CommonNetRevealPage {
     }
 
     private void fillMessageField(String message) {
+        waits.waitForElementToBeClickable(messageTextField);
         messageTextField.clear();
         messageTextField.sendKeys(message);
     }
