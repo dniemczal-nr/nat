@@ -55,8 +55,7 @@ public class CreateAlertPage extends CommonNetRevealPage {
     }
 
     public void fillCreateAlertFirstFields(CreateAlert createAlert) {
-        waits.waitForElementToBeClickable(description);
-        description.click();
+        waits.waitForElementVisibility(description);
         description.sendKeys(createAlert.getDescription());
         selectElementByVisibleText(domainType, createAlert.getDomainType());
         selectElementByVisibleText(orgUnit, createAlert.getOrgUnit());
@@ -65,7 +64,7 @@ public class CreateAlertPage extends CommonNetRevealPage {
     }
 
     public void fillCreateAlertWorkflowFields(CreateAlert createAlert) {
-        waits.waitForElementToBeClickable(alertCategory);
+        waits.waitForElementVisibility(alertCategory);
         selectElementByVisibleText(alertCategory, createAlert.getAlertCategory());
         score.sendKeys(createAlert.getScore());
         selectElementByVisibleText(alertReason, createAlert.getAlertReason());
