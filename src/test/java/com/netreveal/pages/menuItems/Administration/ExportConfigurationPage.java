@@ -3,4 +3,7 @@ package com.netreveal.pages.menuItems.Administration;
 import com.netreveal.pages.CommonNetRevealPage;
 
 public class ExportConfigurationPage extends CommonNetRevealPage {
+    public static ExportConfigurationPage initExportConfigurationPage() {
+        return (ExportConfigurationPage) new ExportConfigurationPage().get();
+    }
 }
