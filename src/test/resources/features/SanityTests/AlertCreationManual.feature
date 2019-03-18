@@ -1,9 +1,10 @@
 #mvn clean verify -Dtags="@AML" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@AML
 @NetReveal
 @NetRevealSanity
+@NetRevealNoWLMRT
 @P1
-@AML
 Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be created
 
   Background:

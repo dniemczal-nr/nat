@@ -2,6 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
+@NetRevealNoWLMRT
 @P1
 Feature: NetReveal sanity tests
 

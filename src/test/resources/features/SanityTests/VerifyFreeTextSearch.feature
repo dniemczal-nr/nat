@@ -3,6 +3,7 @@
 @FTS
 @NetReveal
 @NetRevealSanity
+@NetRevealNoWLMRT
 @P1
 Feature: NetReveal Free Text Search Verification
 
