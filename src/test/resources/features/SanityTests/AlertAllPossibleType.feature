@@ -3,7 +3,7 @@
 @Alerts
 @NetReveal
 @NetRevealSanity
-@NetRevealNoWLMRT
+@NoWLM
 @P1
 Feature: NetReveal sanity tests - selected type of alerts visible for user
 

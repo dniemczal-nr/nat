@@ -3,7 +3,7 @@
 @AML
 @NetReveal
 @NetRevealSanity
-@NetRevealNoWLMRT
+@NoWLM
 @P1
 Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be created
 
