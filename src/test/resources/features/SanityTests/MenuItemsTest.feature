@@ -3,6 +3,7 @@
 @MainMenu
 @NetReveal
 @NetRevealSanity
+@NoWLM
 @P1
 Feature: NetReveal Menu Items test
 

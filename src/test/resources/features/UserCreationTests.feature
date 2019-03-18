@@ -3,6 +3,7 @@
 @ignore
 @NetRevealNonSanity
 @UserCreation
+@NoWLM
 @P2
 Feature: NetReveal user creation
 
