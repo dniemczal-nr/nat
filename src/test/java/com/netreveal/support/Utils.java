@@ -319,7 +319,7 @@ public class Utils extends BasePage<Utils> {
         return isPresent;
     }
 
-    public static void unzip(String source, String destination, String password) {
+    public void unzip(String source, String destination, String password) {
         try {
             ZipFile zipFile = new ZipFile(source);
             if (zipFile.isEncrypted()) {
@@ -331,7 +331,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public static void unzip(String source, String destination) {
+    public void unzip(String source, String destination) {
         try {
             ZipFile zipFile = new ZipFile(source);
             zipFile.extractAll(destination);
@@ -340,7 +340,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public static void scpDownload(String fileToDownload, String savePath) throws IOException {
+    public void scpDownload(String fileToDownload, String savePath) throws IOException {
         Path path = Paths.get(savePath);
         if (Files.notExists(path.getParent())) {
             Files.createDirectories(path.getParent());
@@ -362,7 +362,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public static void deleteOldFiles(Path dir) throws IOException {
+    public void deleteOldFiles(Path dir) throws IOException {
         File folder = new File(dir.toString());
         File[] listOfFiles = folder.listFiles();
         if (listOfFiles != null) {

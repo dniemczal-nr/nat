@@ -232,11 +232,12 @@ public class StepDefs {
 
     @Given("^I download Dow Jones test file to \"(.*)\" and unzip it into \"(.*)\" folder$")
     public void iDownloadDowJonesTestFileToAndUnzipItIntoFolder(String savePath, String unzipPath) throws IOException {
+        Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get((tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName()));
-        Utils.deleteOldFiles(path.subpath(0,1));
-        Utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), path.toString());
-        Utils.unzip(path.toString(),unzipPath);
+        utils.deleteOldFiles(path.subpath(0,1));
+        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), path.toString());
+        utils.unzip(path.toString(),unzipPath);
     }
 
     @Then("^The Dow Jones was imported successfully$")
