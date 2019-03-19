@@ -99,4 +99,20 @@ public class Config {
     public static String getSvnMessageDirectory() {
         return getProperty(sSVNMessageDirectory, false);
     }
+
+    public static String getNordeaQaBatchUsername() {
+        return getProperty(sNordeaQaBatchUsername, false);
+    }
+
+    public static String getNordeaQaBatchPassword() {
+        return getProperty(sNordeaQaBatchPassword, false);
+    }
+
+    public static String getNordeaQaBatchWatchlistDirectory() {
+        return getProperty(sNordeaQaBatchWatchlistDirectory, false);
+    }
+
+    public static String getNordeaQaBatchHostname() {
+        return getProperty(sNordeaQaBatchHostname, false);
+    }
 }

@@ -18,4 +18,9 @@ public class Constants {
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
+
+    public static final String sNordeaQaBatchUsername = "nordeaQaBatchUsername";
+    public static final String sNordeaQaBatchPassword = "nordeaQaBatchPassword";
+    public static final String sNordeaQaBatchWatchlistDirectory = "nordeaQaBatchWatchlistDirectory";
+    public static final String sNordeaQaBatchHostname = "nordeaQaBatchHostname";
 }

@@ -1,6 +1,28 @@
 package com.netreveal.pages.menuItems.WatchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 public class DowJonesPFAPage extends  CommonNetRevealPage {
+    public static DowJonesPFAPage initDowJonesPFAPage() {
+        return (DowJonesPFAPage) new DowJonesPFAPage().get();
+    }
+
+    @FindBy(id = "sys_wlm_section_leftbarsys_wlm_button_importLists1_spanicon")
+    WebElement importButton;
+
+    @FindBy(id = "sys_wlm_section_ListImport_Factiva__sys_wlm_field_ListImport")
+    WebElement chooseFileInput;
+
+    @FindBy(id = "Import Now_spanicon")
+    WebElement importNowButton;
+
+    public void importFile(String fileLocation) {
+        waits.waitForElementToBeClickable(importButton);
+        importButton.click();
+        waits.waitForElementVisibility(chooseFileInput);
+        chooseFileInput.sendKeys(fileLocation);
+        importNowButton.click();
+    }
 }

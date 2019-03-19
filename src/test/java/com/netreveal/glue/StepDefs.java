@@ -8,14 +8,21 @@ import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
+import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
 
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -39,6 +46,7 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private UserDetailPage userDetailPage;
     private UserPage userPage;
+    private DowJonesPFAPage dowJonesPFAPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -214,5 +222,29 @@ public class StepDefs {
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+    }
+
+    @Given("^I download Dow Jones test file to \"(.*)\"$")
+    public void iDownloadDowJonesFileFormTo( String savePath) throws IOException {
+        Path tempPath = Paths.get(savePath);
+        Path path = Paths.get((tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName()));
+        Utils.deleteOldFiles(path.subpath(0,1));
+        Utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), path.toString());
+        System.out.println("downloaded");
+        Utils.unzip(path.toString(),"TestFiles" );
+
+    }
+
+    @And("^I Select watchlist file to import from \"(.*)\" in a \"(.*)\"mode$")
+    public void iSelectWatchlistFileToImportFromInAMode(String fileLocation, String mode) {
+        dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
+        Path path = Paths.get(fileLocation);
+        System.out.println(path);
+    }
+
+    @Then("^The result list section should contain records from the imported file$")
+    public void theResultListSectionShouldContainRecordsFromTheImportedFile() {
+        // Write code here that turns the phrase above into concrete actions
+        throw new PendingException();
     }
 }
