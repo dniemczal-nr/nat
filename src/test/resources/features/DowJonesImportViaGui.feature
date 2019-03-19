@@ -14,5 +14,5 @@ Feature: NetReveal Dow Jones import via GUI  tests
   Scenario: A test for importing Dow Jones
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->DowJones PFA"
-    And I Select watchlist file to import from "TestFiles/Watchlist/AutomationDJ/PFA2_201304162200_D.xml" in a "Daily Incremental" mode
+    And I select watchlist file to import from "TestFiles/Watchlist/AutomationDJ/PFA2_201304162200_D.xml" in a "Daily Incremental" mode
     Then The Dow Jones was imported successfully

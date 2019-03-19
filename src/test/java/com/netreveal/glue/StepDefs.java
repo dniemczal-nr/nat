@@ -46,7 +46,6 @@ public class StepDefs {
     private UserDetailPage userDetailPage;
     private UserPage userPage;
 
-
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.initLoginPage();
@@ -223,7 +222,7 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
     }
 
-    @When("^I Select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
+    @When("^I select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
     public void iSelectWatchlistFileToImportFromInAMode(String fileLocation, String mode) {
         Path path = Paths.get(fileLocation);
         dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
@@ -234,7 +233,7 @@ public class StepDefs {
     public void iDownloadDowJonesTestFileToAndUnzipItIntoFolder(String savePath, String unzipPath) throws IOException {
         Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
-        Path path = Paths.get((tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName()));
+        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
         utils.deleteOldFiles(path.subpath(0,1));
         utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), path.toString());
         utils.unzip(path.toString(),unzipPath);

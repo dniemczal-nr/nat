@@ -16,10 +16,17 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.Select;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -31,12 +38,7 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
+
 
 import static com.util.Config.*;
 import static java.lang.Thread.sleep;
@@ -77,7 +79,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getOrConvertValue(String variable) throws NoSuchFieldException {
-        //if variable has format ALERT_ID-> it means this is variable from replacement container
         if (variable.endsWith("->")) {
             String temp = getVariable(variable.replace("->", ""));
             if (temp != null) {
@@ -373,5 +374,10 @@ public class Utils extends BasePage<Utils> {
                 }
             }
         }
+    }
+
+    public void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        dropdown.selectByVisibleText(value);
     }
 }
