@@ -23,17 +23,14 @@ public class DowJonesPFAPage extends CommonNetRevealPage {
     @FindBy(css = "select[name='LIST_LOAD_METHOD']")
     WebElement loadMethodsSelect;
 
-    private void selectLoadMethod(String method) {
-        utils.selectElementByVisibleText(loadMethodsSelect, method);
-    }
-
     public void importFile(String fileLocation, String mode) {
         waits.waitForElementToBeClickable(importButton);
         importButton.click();
         waits.waitForElementVisibility(chooseFileInput);
         chooseFileInput.sendKeys(fileLocation);
-        selectLoadMethod(mode);
+        utils.selectElementByVisibleText(loadMethodsSelect, mode);
         importNowButton.click();
+        waits.waitForElementInvisibility(importNowButton, 360);
     }
 
     public boolean wasImportSuccessfull() {
