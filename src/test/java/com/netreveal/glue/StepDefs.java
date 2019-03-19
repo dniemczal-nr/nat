@@ -12,8 +12,6 @@ import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -38,6 +36,7 @@ public class StepDefs {
     private CreateAlertPage createAlertPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
+    private DowJonesPFAPage dowJonesPFAPage;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
     private LoginPage loginPage;
@@ -46,7 +45,7 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private UserDetailPage userDetailPage;
     private UserPage userPage;
-    private DowJonesPFAPage dowJonesPFAPage;
+
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -224,27 +223,24 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
     }
 
-    @Given("^I download Dow Jones test file to \"(.*)\"$")
-    public void iDownloadDowJonesFileFormTo( String savePath) throws IOException {
+    @When("^I Select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
+    public void iSelectWatchlistFileToImportFromInAMode(String fileLocation, String mode) {
+        Path path = Paths.get(fileLocation);
+        dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
+        dowJonesPFAPage.importFile(path.toAbsolutePath().toString(), mode);
+    }
+
+    @Given("^I download Dow Jones test file to \"(.*)\" and unzip it into \"(.*)\" folder$")
+    public void iDownloadDowJonesTestFileToAndUnzipItIntoFolder(String savePath, String unzipPath) throws IOException {
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get((tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName()));
         Utils.deleteOldFiles(path.subpath(0,1));
         Utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), path.toString());
-        System.out.println("downloaded");
-        Utils.unzip(path.toString(),"TestFiles" );
-
+        Utils.unzip(path.toString(),unzipPath);
     }
 
-    @And("^I Select watchlist file to import from \"(.*)\" in a \"(.*)\"mode$")
-    public void iSelectWatchlistFileToImportFromInAMode(String fileLocation, String mode) {
-        dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
-        Path path = Paths.get(fileLocation);
-        System.out.println(path);
-    }
-
-    @Then("^The result list section should contain records from the imported file$")
-    public void theResultListSectionShouldContainRecordsFromTheImportedFile() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+    @Then("^The Dow Jones was imported successfully$")
+    public void theDowJonesWasImportedSuccessfully() {
+        assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
     }
 }

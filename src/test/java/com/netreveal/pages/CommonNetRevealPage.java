@@ -26,7 +26,7 @@ public class CommonNetRevealPage extends BasePage<CommonNetRevealPage> {
     @FindBy(name = "FTS_SEARCH_TEXT")
     private WebElement ftsSearchTextBox;
 
-    private Utils utils = new Utils();
+    public Utils utils = new Utils();
 
     public Waits waits = new Waits();
 

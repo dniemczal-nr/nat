@@ -76,7 +76,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public String getOrConvertValue(String variable) throws Throwable {
+    public String getOrConvertValue(String variable) throws NoSuchFieldException {
         //if variable has format ALERT_ID-> it means this is variable from replacement container
         if (variable.endsWith("->")) {
             String temp = getVariable(variable.replace("->", ""));
