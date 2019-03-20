@@ -11,6 +11,8 @@ public class DowJonesPFAPage extends CommonNetRevealPage {
         return (DowJonesPFAPage) new DowJonesPFAPage().get();
     }
 
+    By successfulMessage = By.xpath("//span[contains(text(),'Importing Lists completed successfully')]");
+
     @FindBy(id = "sys_wlm_section_leftbarsys_wlm_button_importLists1_spanicon")
     WebElement importButton;
 
@@ -30,16 +32,15 @@ public class DowJonesPFAPage extends CommonNetRevealPage {
         chooseFileInput.sendKeys(fileLocation);
         utils.selectElementByVisibleText(loadMethodsSelect, mode);
         importNowButton.click();
-        waits.waitForElementInvisibility(importNowButton, 360);
+        waits.waitForElementVisibility(successfulMessage, 360);
     }
 
     public boolean wasImportSuccessfull() {
-        By Successful = By.xpath("//span[contains(text(),'Importing Lists completed successfully')]");
         try {
-            waits.waitForElementVisibility(Successful);
+            waits.waitForElementVisibility(successfulMessage);
         } catch (ElementNotVisibleException e) {
             e.printStackTrace();
         }
-        return utils.isElementPresent(Successful);
+        return utils.isElementPresent(successfulMessage);
     }
 }
