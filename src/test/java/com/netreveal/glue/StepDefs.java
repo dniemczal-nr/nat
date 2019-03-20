@@ -235,8 +235,7 @@ public class StepDefs {
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
         utils.deleteOldFiles(path.subpath(0,1));
-        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), getNordeaQaBatchHostname(), getNordeaQaBatchUsername(),
-                getNordeaQaBatchPassword(), path.toString());
+        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), getNordeaQaBatchHostname(), path.toString());
         utils.unzip(path.toString(),unzipPath);
     }
 
@@ -251,8 +250,7 @@ public class StepDefs {
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
         utils.deleteOldFiles(path.subpath(0,1));
-        utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(),
-                getNordeaQaUiUsername(), getNordeaQaUiPassword(), path.toString());
+        utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(), path.toString());
     }
 
     @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")

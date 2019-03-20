@@ -100,12 +100,12 @@ public class Config {
         return getProperty(sSVNMessageDirectory, false);
     }
 
-    public static String getNordeaQaBatchUsername() {
-        return getProperty(sNordeaQaBatchUsername, false);
+    public static String getNordeaQaUsername() {
+        return getProperty(sNordeaQaUsername, false);
     }
 
-    public static String getNordeaQaBatchPassword() {
-        return getProperty(sNordeaQaBatchPassword, false);
+    public static String getNordeaQaPassword() {
+        return getProperty(sNordeaQaPassword, false);
     }
 
     public static String getNordeaQaBatchWatchlistDirectory() {
@@ -114,14 +114,6 @@ public class Config {
 
     public static String getNordeaQaUiHostname() {
         return getProperty(sNordeaQaUiHostname, false);
-    }
-
-    public static String getNordeaQaUiUsername() {
-        return getProperty(sNordeaQaUiUsername, false);
-    }
-
-    public static String getNordeaQaUiPassword() {
-        return getProperty(sNordeaQaUiPassword, false);
     }
 
     public static String getNordeaQaUiNorkomLogDirectory() {

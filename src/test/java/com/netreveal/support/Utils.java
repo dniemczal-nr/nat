@@ -340,8 +340,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void scpDownload(String fileToDownload, String serverHostname, String serverUsername, String serverPassword,
-                            String savePath) throws IOException {
+    public void scpDownload(String fileToDownload, String serverHostname, String savePath) throws IOException {
         Path path = Paths.get(savePath);
         if (Files.notExists(path.getParent())) {
             Files.createDirectories(path.getParent());
@@ -351,7 +350,7 @@ public class Utils extends BasePage<Utils> {
             ssh.addHostKeyVerifier(new PromiscuousVerifier());
             ssh.connect(serverHostname);
             try {
-                ssh.authPassword(serverUsername, serverPassword);
+                ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
                 try (Session session = ssh.startSession()) {
                     ssh.newSCPFileTransfer().download(fileToDownload,
                             new FileSystemFile(savePath));
