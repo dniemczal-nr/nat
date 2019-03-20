@@ -8,6 +8,7 @@ import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
+import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import cucumber.api.DataTable;
@@ -16,6 +17,10 @@ import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
 
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -31,6 +36,7 @@ public class StepDefs {
     private CreateAlertPage createAlertPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
+    private DowJonesPFAPage dowJonesPFAPage;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
     private LoginPage loginPage;
@@ -214,5 +220,27 @@ public class StepDefs {
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+    }
+
+    @When("^I select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
+    public void iSelectWatchlistFileToImportFromInAMode(String fileLocation, String mode) {
+        Path path = Paths.get(fileLocation);
+        dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
+        dowJonesPFAPage.importFile(path.toAbsolutePath().toString(), mode);
+    }
+
+    @Given("^I download Dow Jones test file to \"(.*)\" and unzip it into \"(.*)\" folder$")
+    public void iDownloadDowJonesTestFileToAndUnzipItIntoFolder(String savePath, String unzipPath) throws IOException {
+        Utils utils = new Utils();
+        Path tempPath = Paths.get(savePath);
+        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
+        utils.deleteOldFiles(path.subpath(0,1));
+        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), path.toString());
+        utils.unzip(path.toString(),unzipPath);
+    }
+
+    @Then("^The Dow Jones was imported successfully$")
+    public void theDowJonesWasImportedSuccessfully() {
+        assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
     }
 }

@@ -4,19 +4,28 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import net.lingala.zip4j.core.ZipFile;
+import net.lingala.zip4j.exception.ZipException;
+import net.schmizz.sshj.SSHClient;
+import net.schmizz.sshj.connection.channel.direct.Session;
+import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
+import net.schmizz.sshj.xfer.FileSystemFile;
 import org.apache.commons.configuration.PropertiesConfiguration;
+import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.Select;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-import java.io.StringWriter;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
 import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
@@ -30,6 +39,8 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
+
+import static com.util.Config.*;
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -67,8 +78,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public String getOrConvertValue(String variable) throws Throwable {
-        //if variable has format ALERT_ID-> it means this is variable from replacement container
+    public String getOrConvertValue(String variable) throws NoSuchFieldException {
         if (variable.endsWith("->")) {
             String temp = getVariable(variable.replace("->", ""));
             if (temp != null) {
@@ -308,5 +318,66 @@ public class Utils extends BasePage<Utils> {
             isPresent = false;
         }
         return isPresent;
+    }
+
+    public void unzip(String source, String destination, String password) {
+        try {
+            ZipFile zipFile = new ZipFile(source);
+            if (zipFile.isEncrypted()) {
+                zipFile.setPassword(password);
+            }
+            zipFile.extractAll(destination);
+        } catch (ZipException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void unzip(String source, String destination) {
+        try {
+            ZipFile zipFile = new ZipFile(source);
+            zipFile.extractAll(destination);
+        } catch (ZipException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void scpDownload(String fileToDownload, String savePath) throws IOException {
+        Path path = Paths.get(savePath);
+        if (Files.notExists(path.getParent())) {
+            Files.createDirectories(path.getParent());
+        }
+        if (Files.notExists(path)) {
+            SSHClient ssh = new SSHClient();
+            ssh.addHostKeyVerifier(new PromiscuousVerifier());
+            ssh.connect(getNordeaQaBatchHostname());
+            try {
+                ssh.authPassword(getNordeaQaBatchUsername(), getNordeaQaBatchPassword());
+                try (Session session = ssh.startSession()) {
+                    ssh.newSCPFileTransfer().download(fileToDownload,
+                            new FileSystemFile(savePath));
+                }
+            } finally {
+                ssh.disconnect();
+                ssh.close();
+            }
+        }
+    }
+
+    public void deleteOldFiles(Path dir) throws IOException {
+        File folder = new File(dir.toString());
+        File[] listOfFiles = folder.listFiles();
+        if (listOfFiles != null) {
+            for (File file : listOfFiles) {
+                if (file.isDirectory() && (LocalDate.parse(file.getName()).isBefore(LocalDate.now()))) {
+                    System.out.println(file.toString() + " is deleted");
+                    FileUtils.deleteDirectory(file);
+                }
+            }
+        }
+    }
+
+    public void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        dropdown.selectByVisibleText(value);
     }
 }

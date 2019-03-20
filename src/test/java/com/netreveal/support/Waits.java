@@ -13,8 +13,18 @@ public class Waits extends BasePage<Waits> {
                 .until(ExpectedConditions.visibilityOf(locator));
     }
 
+    public void waitForElementVisibility(WebElement locator, int timeout) {
+        new WebDriverWait(driver, timeout)
+                .until(ExpectedConditions.visibilityOf(locator));
+    }
+
     public void waitForElementVisibility(By locator) {
         new WebDriverWait(driver, 120)
+                .until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    public void waitForElementVisibility(By locator, int timeout) {
+        new WebDriverWait(driver, timeout)
                 .until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
@@ -23,8 +33,18 @@ public class Waits extends BasePage<Waits> {
                 .until(ExpectedConditions.invisibilityOf(locator));
     }
 
+    public void waitForElementInvisibility(WebElement locator, int timeout) {
+        new WebDriverWait(driver, timeout)
+                .until(ExpectedConditions.invisibilityOf(locator));
+    }
+
     public void waitForElementInvisibility(By locator) {
         new WebDriverWait(driver, 120)
+                .until(ExpectedConditions.invisibilityOfElementLocated(locator));
+    }
+
+    public void waitForElementInvisibility(By locator, int timeout) {
+        new WebDriverWait(driver, timeout)
                 .until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
 
@@ -33,8 +53,18 @@ public class Waits extends BasePage<Waits> {
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
+    public void waitForElementToBeClickable(WebElement locator, int timeout) {
+        new WebDriverWait(driver, timeout)
+                .until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
     public void waitForElementToBeClickable(By locator) {
         new WebDriverWait(driver, 120)
+                .until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
+    public void waitForElementToBeClickable(By locator, int timeout) {
+        new WebDriverWait(driver, timeout)
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 }
