@@ -112,6 +112,22 @@ public class Config {
         return getProperty(sNordeaQaBatchWatchlistDirectory, false);
     }
 
+    public static String getNordeaQaUiHostname() {
+        return getProperty(sNordeaQaUiHostname, false);
+    }
+
+    public static String getNordeaQaUiUsername() {
+        return getProperty(sNordeaQaUiUsername, false);
+    }
+
+    public static String getNordeaQaUiPassword() {
+        return getProperty(sNordeaQaUiPassword, false);
+    }
+
+    public static String getNordeaQaUiNorkomLogDirectory() {
+        return getProperty(sNordeaQaUiNorkomLogDirectory, false);
+    }
+
     public static String getNordeaQaBatchHostname() {
         return getProperty(sNordeaQaBatchHostname, false);
     }
