@@ -39,7 +39,6 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
-
 import static com.util.Config.*;
 import static java.lang.Thread.sleep;
 
@@ -341,7 +340,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void scpDownload(String fileToDownload, String savePath) throws IOException {
+    public void scpDownload(String fileToDownload, String serverHostname, String savePath) throws IOException {
         Path path = Paths.get(savePath);
         if (Files.notExists(path.getParent())) {
             Files.createDirectories(path.getParent());
@@ -349,9 +348,9 @@ public class Utils extends BasePage<Utils> {
         if (Files.notExists(path)) {
             SSHClient ssh = new SSHClient();
             ssh.addHostKeyVerifier(new PromiscuousVerifier());
-            ssh.connect(getNordeaQaBatchHostname());
+            ssh.connect(serverHostname);
             try {
-                ssh.authPassword(getNordeaQaBatchUsername(), getNordeaQaBatchPassword());
+                ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
                 try (Session session = ssh.startSession()) {
                     ssh.newSCPFileTransfer().download(fileToDownload,
                             new FileSystemFile(savePath));
@@ -361,6 +360,19 @@ public class Utils extends BasePage<Utils> {
                 ssh.close();
             }
         }
+    }
+
+    public boolean isWordInTheFile(String fileWord, Path dir) throws IOException {
+        File file = new File(dir.toString());
+        fileWord = fileWord.trim();
+        Scanner scanner = new Scanner(file);
+        while (scanner.hasNext()) {
+            String nextWord = scanner.next().trim();
+            if (nextWord.equals(fileWord)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void deleteOldFiles(Path dir) throws IOException {

@@ -235,12 +235,29 @@ public class StepDefs {
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
         utils.deleteOldFiles(path.subpath(0,1));
-        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), path.toString());
+        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), getNordeaQaBatchHostname(), path.toString());
         utils.unzip(path.toString(),unzipPath);
     }
 
     @Then("^The Dow Jones was imported successfully$")
     public void theDowJonesWasImportedSuccessfully() {
         assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
+    }
+
+    @Given("^I download Norkom.log file to \"(.*)\"$")
+    public void iDownloadNorkomLogToFolder(String savePath) throws IOException {
+        Utils utils = new Utils();
+        Path tempPath = Paths.get(savePath);
+        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
+        utils.deleteOldFiles(path.subpath(0,1));
+        utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(), path.toString());
+    }
+
+    @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")
+    public void iCheckIfThereIsWordInTheFile(String word, String filePath) throws IOException {
+        Utils utils = new Utils();
+        Path tempPath = Paths.get(filePath);
+        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
+        assertThat(utils.isWordInTheFile(word, path)).isFalse();
     }
 }
