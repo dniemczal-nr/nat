@@ -1,11 +1,12 @@
 #mvn clean verify -Dtags="@AML" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SWIFT
+@Batch
 @NetReveal
 @NetRevealSanity
 @NoWLM
 @P1
-Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be created
+  
+Feature: NetReveal sanity tests - Transactions loaded via Batch (Swift)
 
   Background:
     Given I open NetReveal Environment
@@ -17,6 +18,25 @@ Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be crea
     And I am providing and submitting a search criteria on All Alerts:
       | field         | value            |
       | Type/Sub-Type | Sanctions & PEP  |
-    And I enter value: "New" to text filed: "EIM_AlertsSearchResults_interactiveListTable_EIM_AlertStatusResourceKey_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER sorting_1" in section: "EIM_AlertsSearchResults_interactiveListTable"
-    And I 
+    And I am providing and submitting a search criteria on All Alerts in Matching Alerts Section:
+      | field         | value            |
+      | Status        | New              |
+    And I click on link in row: "1" in field "Status" in Matching Alerts Section
+    And I assign new Key Action in WLM Alerts Section
+    And I am providing and submitting a search criteria on EIM_Alert_Assign
+      | field         | value            |
+      | Name          | admin lastname   |
+    And I click on link in row: "1" in field "Select User 1" in Matching Users Section
+    And I click Save Button on WLM__SelectReasonAndComment_Edit
+    And I click on Alert Management Section
+    Then I assert that alert is assigned to "admin lastname"
+    When I match and confirm in Key Action Section on WLM__BatchAlertDetails_Subject_EimInt_v47
+    And I am providing and submitting a action comment parameters on WLM__SelectReasonCommentFlags:
+      | field         | value            |
+      | Comment       | Comment          |
+      | On RCA List:  | Checked          |
+    And I reopen in Key Actions Section on WLM__BatchAlertDetails_Subject_EimInt_v47
+    And I click Save Button on WLM__SelectReasonAndComment_Edit
+    And I disprove in Key Action Section on WLM__BatchAlertDetails_Subject_EimInt_v47
+    Then I click Save button
+
