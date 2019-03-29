@@ -17,14 +17,14 @@ Feature: NetReveal sanity tests - Batch Message Uploading To Server
   Scenario:
     When I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value            |
-      | Type/Sub-Type | Filtering Transactions  |
-    |   Alert Source            |  Real Time                       |
+      | field         | value                  |
+      | Type/Sub-Type | Filtering Transactions |
+      | Alert Source  | Real Time              |
     And I click on link in row: "1" in field "Status" in Matching Alerts Section
     And I assign new Key Action
     And I am providing and submitting a search criteria on Matching users
-      | field         | value            |
-      | Name          | admin lastname   |
+      | field | value          |
+      | Name  | admin lastname |
     Then I assert that alert is assigned to "admin lastname"
     When In Key Actions Section I submit a Request review
     Then I assert that Alert has now Review Requested status
