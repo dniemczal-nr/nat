@@ -28,4 +28,3 @@ Feature: NetReveal sanity tests - Sanctions And PEP Alerts
     When I click element by id: "Close button ID"
     And I click element by id: "Re-Open button ID"
     Then I assert that case details screen appeared
-    
