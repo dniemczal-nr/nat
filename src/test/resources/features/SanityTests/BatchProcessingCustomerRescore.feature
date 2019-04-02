@@ -5,7 +5,7 @@
 @NetRevealSanity
 @NoWLM
 @P1
-
+@ignore
 Feature: NetReveal sanity tests - Batch Processing (Customer rescore)
 
   Background:
