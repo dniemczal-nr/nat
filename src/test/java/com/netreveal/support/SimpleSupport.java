@@ -1,5 +1,10 @@
 package com.netreveal.support;
 
+
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -21,7 +26,7 @@ public class SimpleSupport {
     }
 
     public static String getXpathForListOfElementInElement(String webElementId) {
-        return  ".//table//div[@id='" + webElementId + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+        return ".//table//div[@id='" + webElementId + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + webElementId
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
     }
@@ -54,5 +59,16 @@ public class SimpleSupport {
             String value = aList.get("value");
             createAlert.setValues(field, value);
         }
+    }
+
+    public Date dateYesterday() {
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DATE,-1);
+        return calendar.getTime();
+    }
+
+    public String getDateString(Date date) {
+        DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+        return dateFormat.format(date);
     }
 }

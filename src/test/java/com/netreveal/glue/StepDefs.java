@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.support.SimpleSupport;
@@ -20,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.util.Config.*;
+import static com.util.Config.getLoginURL;
 
 public class StepDefs {
 
@@ -39,6 +40,7 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private UserDetailPage userDetailPage;
     private UserPage userPage;
+    private TransactionWorklistPage transactionWorklistPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -214,5 +216,14 @@ public class StepDefs {
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+    }
+
+    @Then("^In Alert Date Between in From I see yesterday date$")
+    public void inAlertDateBetweenInFromISeeYesterdayDate() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        simpleSupport = new SimpleSupport();
+        assertThat(transactionWorklistPage.getAlertDateValue())
+                .matches(simpleSupport.getDateString(
+                        simpleSupport.dateYesterday()));
     }
 }
