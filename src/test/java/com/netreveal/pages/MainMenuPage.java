@@ -49,6 +49,6 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     public CommonNetRevealPage goToPage(String pageName) {
         utils.callScreen(pageName);
-        return new CommonNetRevealPage().get();
+        return new CommonNetRevealPage();
     }
 }

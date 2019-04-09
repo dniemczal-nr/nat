@@ -2,5 +2,5 @@ package com.netreveal.pages.menuItems.WorkflowConfigurator;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class ReloadWorkflowsPage extends CommonNetRevealPage {
+public class ReloadWorkflowsPage extends CommonNetRevealPage<ReloadWorkflowsPage> {
 }

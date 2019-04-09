@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class DomainsPage extends CommonNetRevealPage {
+public class DomainsPage extends CommonNetRevealPage<DomainsPage> {
     public static DomainsPage initDomainsPage() {
-        return (DomainsPage) new DomainsPage().get();
+        return new DomainsPage();
     }
 }

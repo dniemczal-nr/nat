@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.ApplicationBuilder;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class FTSEntityConfigurationPage extends CommonNetRevealPage {
+public class FTSEntityConfigurationPage extends CommonNetRevealPage<FTSEntityConfigurationPage> {
     public static FTSEntityConfigurationPage initFTSEntityConfigurationPage() {
-        return (FTSEntityConfigurationPage) new FTSEntityConfigurationPage().get();
+        return new FTSEntityConfigurationPage();
     }
 }

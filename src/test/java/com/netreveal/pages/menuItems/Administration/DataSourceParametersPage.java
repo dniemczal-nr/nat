@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class DataSourceParametersPage extends CommonNetRevealPage {
+public class DataSourceParametersPage extends CommonNetRevealPage<DataSourceParametersPage> {
     public static DataSourceParametersPage initDataSourceParametersPage() {
-        return (DataSourceParametersPage) new DataSourceParametersPage().get();
+        return new DataSourceParametersPage();
     }
 }

@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class ServerStatesPage extends CommonNetRevealPage {
+public class ServerStatesPage extends CommonNetRevealPage<ServerStatesPage> {
     public static ServerStatesPage initServerStatesPage() {
-        return (ServerStatesPage) new ServerStatesPage().get();
+        return new ServerStatesPage();
     }
 }

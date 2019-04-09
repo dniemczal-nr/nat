@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class AllScreeningBatchesPage extends CommonNetRevealPage {
+public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
     public static AllScreeningBatchesPage initAllScreeningBatchesPage() {
-        return (AllScreeningBatchesPage) new AllScreeningBatchesPage().get();
+        return new AllScreeningBatchesPage();
     }
 }

@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.ApplicationBuilder;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class ConfigObjectsPage extends CommonNetRevealPage {
+public class ConfigObjectsPage extends CommonNetRevealPage<ConfigObjectsPage> {
     public static ConfigObjectsPage initConfigObjectsPage() {
-        return (ConfigObjectsPage) new ConfigObjectsPage().get();
+        return new ConfigObjectsPage();
     }
 }

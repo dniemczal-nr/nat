@@ -4,7 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class FreeTextSearchPage extends CommonNetRevealPage {
+public class FreeTextSearchPage extends CommonNetRevealPage<FreeTextSearchPage> {
 
     @FindBy(id = "screenPopupContainer")
     private WebElement popupContainer;
@@ -13,7 +13,7 @@ public class FreeTextSearchPage extends CommonNetRevealPage {
     private WebElement popupContainerCloseButton;
 
     public static FreeTextSearchPage initFreeTextSearchPage() {
-        return (FreeTextSearchPage)new FreeTextSearchPage().get();
+        return new FreeTextSearchPage();
     }
 
     private int rowFound = -1;

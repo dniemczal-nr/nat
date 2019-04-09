@@ -5,7 +5,7 @@ import com.netreveal.pages.MainMenuPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class CustomersPage extends CommonNetRevealPage {
+public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
     private WebElement customerNameField;
@@ -17,9 +17,7 @@ public class CustomersPage extends CommonNetRevealPage {
     private WebElement searchButton;
 
     public static CustomersPage initCustomersPage() {
-        MainMenuPage mainMenuPage = new MainMenuPage();
-        mainMenuPage.goToPage("Back Office->Subjects->Customers");
-        return (CustomersPage)new CustomersPage().get();
+        return new CustomersPage();
     }
 
     public boolean verifyCustomerExists(String customerName) {

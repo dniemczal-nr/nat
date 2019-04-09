@@ -60,7 +60,7 @@ public class StepDefs {
 
     @When("^I log into NetReveal application by login: \"(.*)\" and password: \"(.*)\"$")
     public void iLogIntoNetRevealApplicationByLoginAndPassword(String login, String password) {
-        homePage = loginPage.loginToNetReveal(login, password);
+        loginPage.loginToNetReveal(login, password);
     }
 
     @When("^I am on Main Menu")

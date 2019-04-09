@@ -2,5 +2,8 @@ package com.netreveal.pages.menuItems.MyWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class MyActiveCasesPage extends CommonNetRevealPage {
+public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
+    public static MyActiveCasesPage initMyActiveCasesPage() {
+        return new MyActiveCasesPage();
+    }
 }

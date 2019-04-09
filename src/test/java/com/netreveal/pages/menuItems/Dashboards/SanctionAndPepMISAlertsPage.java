@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Dashboards;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class SanctionAndPepMISAlertsPage extends CommonNetRevealPage {
+public class SanctionAndPepMISAlertsPage extends CommonNetRevealPage<SanctionAndPepMISAlertsPage> {
     public static SanctionAndPepMISAlertsPage initSanctionAndPepMISAlertsPage() {
-        return (SanctionAndPepMISAlertsPage) new SanctionAndPepMISAlertsPage().get();
+        return new SanctionAndPepMISAlertsPage();
     }
 }

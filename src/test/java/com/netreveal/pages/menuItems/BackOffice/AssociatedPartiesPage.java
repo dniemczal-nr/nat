@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.BackOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class AssociatedPartiesPage extends CommonNetRevealPage {
+public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedPartiesPage> {
     public static AssociatedPartiesPage initAssociatedPartiesPage() {
-        return (AssociatedPartiesPage) new AssociatedPartiesPage().get();
+        return new AssociatedPartiesPage();
     }
 }

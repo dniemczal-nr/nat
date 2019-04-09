@@ -6,9 +6,9 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 
-public class HomePage extends CommonNetRevealPage {
+public class HomePage extends CommonNetRevealPage<HomePage> {
     public static HomePage initHomePage() {
-        return (HomePage) new HomePage().get();
+        return new HomePage();
     }
 
     protected Waits waits = new Waits();

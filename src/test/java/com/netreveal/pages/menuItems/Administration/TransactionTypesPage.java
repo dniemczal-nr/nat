@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class TransactionTypesPage extends CommonNetRevealPage {
+public class TransactionTypesPage extends CommonNetRevealPage<TransactionTypesPage> {
     public static TransactionTypesPage initTransactionTypesPage() {
-        return (TransactionTypesPage) new TransactionTypesPage().get();
+        return new TransactionTypesPage();
     }
 }
