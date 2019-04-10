@@ -38,9 +38,8 @@ public class LoginPage extends BasePage<LoginPage> {
         return loginFormTitle.getText();
     }
 
-    public HomePage loginToNetReveal(String username, String password) {
+    public void loginToNetReveal(String username, String password) {
         fillUsernameAndPassword(username, password);
         loginButton.click();
-        return (HomePage) new HomePage().get();
     }
 }

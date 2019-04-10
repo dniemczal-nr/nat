@@ -10,10 +10,10 @@ import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
-public class AllAlertsPage extends CommonNetRevealPage {
+public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public static AllAlertsPage initAllAlertsPage() {
-        return (AllAlertsPage) new AllAlertsPage().get();
+        return new AllAlertsPage().get();
     }
 
     @FindBy(id = "main-content")

@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.CommandAndControl;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class ImportConfigurationPage extends CommonNetRevealPage {
+public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigurationPage> {
     public static ImportConfigurationPage initImportConfigurationPage() {
-        return (ImportConfigurationPage) new ImportConfigurationPage().get();
+        return new ImportConfigurationPage().get();
     }
 }

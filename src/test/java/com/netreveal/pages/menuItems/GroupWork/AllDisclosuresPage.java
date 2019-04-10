@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class AllDisclosuresPage extends CommonNetRevealPage {
+public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> {
     public static AllDisclosuresPage initAllDisclosuresPage() {
-        return (AllDisclosuresPage) new AllDisclosuresPage().get();
+        return new AllDisclosuresPage().get();
     }
 }

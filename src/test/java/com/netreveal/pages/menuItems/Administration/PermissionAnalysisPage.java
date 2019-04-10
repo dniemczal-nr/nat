@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class PermissionAnalysisPage extends CommonNetRevealPage {
+public class PermissionAnalysisPage extends CommonNetRevealPage<PermissionAnalysisPage> {
     public static PermissionAnalysisPage initPermissionAnalysisPage() {
-        return (PermissionAnalysisPage) new PermissionAnalysisPage().get();
+        return new PermissionAnalysisPage().get();
     }
 }

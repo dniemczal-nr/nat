@@ -7,7 +7,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class CommonNetRevealPage extends BasePage<CommonNetRevealPage> {
+public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
     private static final String sHeaderId = "main-content";
     private static final String sAlternativeHeaderId = "content";
 
@@ -31,7 +31,7 @@ public class CommonNetRevealPage extends BasePage<CommonNetRevealPage> {
     public Waits waits = new Waits();
 
     public static CommonNetRevealPage initCommonNetRevealPage() {
-        return new CommonNetRevealPage().get();
+        return new CommonNetRevealPage();
     }
 
     public String getsHeaderId() {

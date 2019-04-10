@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class ImportQueuesConfigurationPage extends CommonNetRevealPage {
+public class ImportQueuesConfigurationPage extends CommonNetRevealPage<ImportQueuesConfigurationPage> {
     public static ImportQueuesConfigurationPage initImportQueuesConfigurationPage() {
-        return (ImportQueuesConfigurationPage) new ImportQueuesConfigurationPage().get();
+        return new ImportQueuesConfigurationPage().get();
     }
 }

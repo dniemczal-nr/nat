@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.ApplicationBuilder;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class SectionGeneratorPage extends CommonNetRevealPage {
+public class SectionGeneratorPage extends CommonNetRevealPage<SectionGeneratorPage> {
     public static SectionGeneratorPage initSectionGeneratorPage() {
-        return (SectionGeneratorPage) new SectionGeneratorPage().get();
+        return new SectionGeneratorPage().get();
     }
 }

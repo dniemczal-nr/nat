@@ -38,6 +38,22 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
+    @FindBy(css = "#dd-trigger")
+    private WebElement mainMenuButton;
+
+    @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
+    private WebElement mainMenuHeader;
+
+    public static MainMenuPage initMainMenuPage() {
+        return new MainMenuPage().get();
+    }
+
+    public void goToMainMenuSection() {
+        waits.waitForElementToBeClickable(mainMenuButton);
+        mainMenuButton.click();
+        waits.waitForElementVisibility(mainMenuHeader);
+    }
+
     protected Waits waits = new Waits();
 
     private Utils utils = new Utils();
@@ -49,6 +65,6 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     public CommonNetRevealPage goToPage(String pageName) {
         utils.callScreen(pageName);
-        return new CommonNetRevealPage().get();
+        return new CommonNetRevealPage();
     }
 }

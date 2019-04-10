@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class FinCENPage extends CommonNetRevealPage {
+public class FinCENPage extends CommonNetRevealPage<FinCENPage> {
     public static FinCENPage initFinCENPage() {
-        return (FinCENPage) new FinCENPage().get();
+        return new FinCENPage().get();
     }
 }

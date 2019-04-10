@@ -6,10 +6,10 @@ import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class UserPage extends CommonNetRevealPage {
+public class UserPage extends CommonNetRevealPage<UserPage> {
 
     public static UserPage initUserPage() {
-        return (UserPage) new UserPage().get();
+        return new UserPage().get();
     }
 
     @FindBy(css = "#base_userSearchResults_interactiveListTable")
