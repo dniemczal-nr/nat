@@ -6,9 +6,9 @@ import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class DowJonesPFAPage extends CommonNetRevealPage {
+public class DowJonesPFAPage extends CommonNetRevealPage<DowJonesPFAPage> {
     public static DowJonesPFAPage initDowJonesPFAPage() {
-        return (DowJonesPFAPage) new DowJonesPFAPage().get();
+        return new DowJonesPFAPage().get();
     }
 
     By successfulMessage = By.xpath("//span[contains(text(),'Importing Lists completed successfully')]");

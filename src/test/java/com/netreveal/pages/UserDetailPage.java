@@ -6,9 +6,10 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-public class UserDetailPage extends CommonNetRevealPage {
+public class UserDetailPage extends CommonNetRevealPage<UserDetailPage> {
+
     public static UserDetailPage initUserDetailPage() {
-        return (UserDetailPage)new UserDetailPage().get();
+        return new UserDetailPage().get();
     }
 
     private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";

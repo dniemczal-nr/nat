@@ -2,8 +2,9 @@ package com.netreveal.pages.menuItems.Help;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class CDDRiskModelAdministrationUserGuidePage extends CommonNetRevealPage {
+public class CDDRiskModelAdministrationUserGuidePage
+        extends CommonNetRevealPage<CDDRiskModelAdministrationUserGuidePage> {
     public static CDDRiskModelAdministrationUserGuidePage initCDDRiskModelAdministrationUserGuidePage() {
-        return (CDDRiskModelAdministrationUserGuidePage) new CDDRiskModelAdministrationUserGuidePage().get();
+        return new CDDRiskModelAdministrationUserGuidePage().get();
     }
 }

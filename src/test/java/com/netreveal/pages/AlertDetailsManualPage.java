@@ -3,7 +3,7 @@ package com.netreveal.pages;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class AlertDetailsManualPage extends CommonNetRevealPage {
+public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
     @FindBy(xpath = "//div[contains(@class, 'success')]")
     private WebElement successLabel;
@@ -14,7 +14,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage {
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
-        return (AlertDetailsManualPage)new AlertDetailsManualPage().get();
+        return new AlertDetailsManualPage().get();
     }
 
     public boolean verifyAlertCreatedSuccessfully() {

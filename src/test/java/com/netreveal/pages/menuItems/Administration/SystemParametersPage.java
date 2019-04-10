@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class SystemParametersPage extends CommonNetRevealPage {
+public class SystemParametersPage extends CommonNetRevealPage<SystemParametersPage> {
     public static SystemParametersPage initSystemParametersPage() {
-        return (SystemParametersPage) new SystemParametersPage().get();
+        return new SystemParametersPage().get();
     }
 }

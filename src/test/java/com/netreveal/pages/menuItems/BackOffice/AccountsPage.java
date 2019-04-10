@@ -1,11 +1,10 @@
 package com.netreveal.pages.menuItems.BackOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.MainMenuPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class AccountsPage extends CommonNetRevealPage {
+public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
 
     @FindBy(id = "EIM_SearchAccount__EIM_SearchAccountName")
     private WebElement accountNameField;
@@ -17,9 +16,7 @@ public class AccountsPage extends CommonNetRevealPage {
     private WebElement searchButton;
 
     public static AccountsPage initAccountsPage() {
-        MainMenuPage mainMenuPage = new MainMenuPage();
-        mainMenuPage.goToPage("Back Office->Accounts");
-        return (AccountsPage)new AccountsPage().get();
+        return new AccountsPage();
     }
 
     public boolean verifyCustomerExists(String accountName) {

@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class SecurityClassificationsPage extends CommonNetRevealPage {
+public class SecurityClassificationsPage extends CommonNetRevealPage<SecurityClassificationsPage> {
     public static SecurityClassificationsPage initSecurityClassificationsPage() {
-        return (SecurityClassificationsPage) new SecurityClassificationsPage().get();
+        return new SecurityClassificationsPage().get();
     }
 }

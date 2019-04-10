@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.BackOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class TransactionsPage extends CommonNetRevealPage {
+public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     public static TransactionsPage initTransactionsPage() {
-        return (TransactionsPage) new TransactionsPage().get();
+        return new TransactionsPage().get();
     }
 }

@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.CommandAndControl;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class ReportBuilderPage extends CommonNetRevealPage {
+public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
     public static ReportBuilderPage initReportBuilderPage() {
-        return (ReportBuilderPage) new ReportBuilderPage().get();
+        return new ReportBuilderPage().get();
     }
 }

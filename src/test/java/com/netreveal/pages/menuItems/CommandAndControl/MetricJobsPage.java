@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.CommandAndControl;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class MetricJobsPage extends CommonNetRevealPage {
+public class MetricJobsPage extends CommonNetRevealPage<MetricJobsPage> {
     public static MetricJobsPage initMetricJobsPage() {
-        return (MetricJobsPage) new MetricJobsPage().get();
+        return new MetricJobsPage().get();
     }
 }

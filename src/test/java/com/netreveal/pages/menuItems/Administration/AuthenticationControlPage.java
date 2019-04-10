@@ -2,8 +2,8 @@ package com.netreveal.pages.menuItems.Administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class AuthenticationControlPage extends CommonNetRevealPage {
+public class AuthenticationControlPage extends CommonNetRevealPage<AuthenticationControlPage> {
     public static AuthenticationControlPage initAuthenticationControlPage() {
-        return (AuthenticationControlPage) new AuthenticationControlPage().get();
+        return new AuthenticationControlPage().get();
     }
 }

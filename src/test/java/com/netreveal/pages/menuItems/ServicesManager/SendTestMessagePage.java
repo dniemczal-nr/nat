@@ -22,10 +22,10 @@ import static com.util.Config.getSvnMessageDirectory;
 import static com.util.Config.getSvnPassword;
 import static com.util.Config.getSvnUsername;
 
-public class SendTestMessagePage extends CommonNetRevealPage {
+public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage> {
 
     public static SendTestMessagePage initSendTestMessagePage() {
-        return (SendTestMessagePage) new SendTestMessagePage().get();
+        return new SendTestMessagePage().get();
     }
 
     @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
