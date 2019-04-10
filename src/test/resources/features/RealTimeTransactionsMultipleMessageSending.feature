@@ -12,7 +12,7 @@ Feature: NetReveal real time transactions multi message sending tests
     Given I open NetReveal Environment
 
   Scenario: A test for NetReveal real time transactions message sending
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     Then I am checking success message for all files in svn message directory

@@ -10,7 +10,7 @@ Feature: NetReveal sanity tests
     Given I open NetReveal Environment
 
   Scenario: A test for NetReveal Login and Logout
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I am logging out
     Then I am on the NetReveal LoginPage

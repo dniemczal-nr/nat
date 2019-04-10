@@ -6,11 +6,13 @@ import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
+import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -43,6 +45,7 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private UserDetailPage userDetailPage;
     private UserPage userPage;
+    private TransactionWorklistPage transactionWorklistPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -56,9 +59,21 @@ public class StepDefs {
                 .contains("Login");
     }
 
-    @When("^I log into NetReveal application by login: \"(.*)\" and password: \"(.*)\"$")
-    public void iLogIntoNetRevealApplicationByLoginAndPassword(String login, String password) {
-        loginPage.loginToNetReveal(login, password);
+    @When("^I log into NetReveal as \"([^\"]*)\"$")
+    public void iLogIntoNetRevealAs(String userType) {
+        switch (userType.toLowerCase()) {
+            case "admin":
+                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
+                        Config.getUserDataAdminPassword());
+                break;
+            case "amlinvestigator":
+                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
+                        Config.getUserDataAmlInvestigatorPassword());
+                break;
+            default:
+                System.out.println("Enter the correct user type: [admin, amlinvestigator]");
+                break;
+        }
     }
 
     @When("^I am on Main Menu")
@@ -128,7 +143,7 @@ public class StepDefs {
     }
 
     @When("^I am searching default alerts$")
-    public void iAmSearchingDefaultAlerts()   {
+    public void iAmSearchingDefaultAlerts() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSearch();
     }
@@ -199,7 +214,7 @@ public class StepDefs {
     }
 
     @Then("^I see multiple Organization Unit on Create Alert:$")
-    public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable)  {
+    public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable) {
         List<String> organizationUnitOptionList = dataTable.asList(String.class);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         for (String orgUnitOption : organizationUnitOptionList) {
@@ -208,7 +223,7 @@ public class StepDefs {
     }
 
     @When("^I am providing and submitting a search criteria on Create Alert:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable)  {
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
@@ -220,6 +235,15 @@ public class StepDefs {
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+    }
+
+    @Then("^In Alert Date Between in From I see yesterday date$")
+    public void inAlertDateBetweenInFromISeeYesterdayDate() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        simpleSupport = new SimpleSupport();
+        assertThat(transactionWorklistPage.getAlertDateValue())
+                .matches(simpleSupport.getDateString(
+                        simpleSupport.dateYesterday()));
     }
 
     @When("^I select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
@@ -234,9 +258,9 @@ public class StepDefs {
         Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        utils.deleteOldFiles(path.subpath(0,1));
+        utils.deleteOldFiles(path.subpath(0, 1));
         utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), getNordeaQaBatchHostname(), path.toString());
-        utils.unzip(path.toString(),unzipPath);
+        utils.unzip(path.toString(), unzipPath);
     }
 
     @Then("^The Dow Jones was imported successfully$")
@@ -249,7 +273,7 @@ public class StepDefs {
         Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        utils.deleteOldFiles(path.subpath(0,1));
+        utils.deleteOldFiles(path.subpath(0, 1));
         utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(), path.toString());
     }
 

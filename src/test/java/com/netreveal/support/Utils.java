@@ -39,7 +39,8 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
-import static com.util.Config.*;
+import static com.util.Config.getNordeaQaPassword;
+import static com.util.Config.getNordeaQaUsername;
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {

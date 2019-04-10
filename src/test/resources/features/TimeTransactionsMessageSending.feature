@@ -11,7 +11,7 @@ Feature: NetReveal real time transactions message sending tests
     Given I open NetReveal Environment
 
   Scenario: A test for NetReveal real time transactions message sending
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     When on the page Send Real-Time Message I am filling Message Text field with message

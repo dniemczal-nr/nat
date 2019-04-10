@@ -25,4 +25,9 @@ public class Constants {
     public static final String sNordeaQaBatchHostname = "nordeaQaBatchHostname";
     public static final String sNordeaQaUiNorkomLogDirectory = "nordeaQaUiNorkomLogDirectory";
     public static final String sNordeaQaUiHostname = "nordeaQaUiHostname";
+
+    public static final String sUserDataAdminUsername = "userDataAdminUsername";
+    public static final String sUserDataAdminPassword = "userDataAdminPassword";
+    public static final String sUserDataAmlInvestigatorUsername = "userDataAmlInvestigatorUsername";
+    public static final String sUserDataAmlInvestigatorPassword = "userDataAmlInvestigatorPassword";
 }

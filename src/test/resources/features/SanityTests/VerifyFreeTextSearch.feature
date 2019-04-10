@@ -9,7 +9,7 @@ Feature: NetReveal Free Text Search Verification
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into NetReveal as "admin"
     Then I verify that the customer: "AMERY MEDLOCK" exists
     And I verify that the account: "PEMBROKE DIEHL-6-19920522" exists
 
