@@ -10,7 +10,7 @@ import org.openqa.selenium.support.FindBy;
 public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
     public static CreateUserPage initCreateUserPage() {
-        return new CreateUserPage();
+        return new CreateUserPage().get();
     }
 
     @FindBy(id = "base_UserCreateSection__base_Users_Login")

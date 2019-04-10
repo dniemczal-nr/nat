@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> {
     public static AllDisclosuresPage initAllDisclosuresPage() {
-        return new AllDisclosuresPage();
+        return new AllDisclosuresPage().get();
     }
 }

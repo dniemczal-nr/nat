@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class JobSchedulesPage extends CommonNetRevealPage<JobSchedulesPage> {
     public static JobSchedulesPage initJobSchedulesPage() {
-        return new JobSchedulesPage();
+        return new JobSchedulesPage().get();
     }
 }

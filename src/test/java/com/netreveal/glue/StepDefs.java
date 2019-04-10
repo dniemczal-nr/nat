@@ -28,7 +28,6 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.*;
 
 public class StepDefs {
-
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
@@ -38,7 +37,6 @@ public class StepDefs {
     private CustomersPage customersPage;
     private DowJonesPFAPage dowJonesPFAPage;
     private FreeTextSearchPage freeTextSearchPage;
-    private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SendTestMessagePage sendTestMessagePage;
@@ -65,7 +63,8 @@ public class StepDefs {
 
     @When("^I am on Main Menu")
     public void iAmOnMainMenu() {
-        mainMenuPage = homePage.goToMainMenuSection();
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
     }
 
     @When("^I am logging out")
@@ -84,11 +83,12 @@ public class StepDefs {
 
     @When("^I am saving User Create$")
     public void iAmSavingUserCreate() {
-        userDetailPage = createUserPage.saveCreatedUser();
+        createUserPage.saveCreatedUser();
     }
 
     @When("^I am going to User Create Role Tab$")
     public void iAmGoingToUserCreateRoleTab() {
+        userDetailPage = UserDetailPage.initUserDetailPage();
         userDetailPage.goToRolesTab();
     }
 

@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class BranchesPage extends CommonNetRevealPage<BranchesPage> {
     public static BranchesPage initBranchesPage() {
-        return new BranchesPage();
+        return new BranchesPage().get();
     }
 }

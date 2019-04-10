@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ReloadConfigurationPage extends CommonNetRevealPage<ReloadConfigurationPage> {
     public static ReloadConfigurationPage initReloadConfigurationPage() {
-        return new ReloadConfigurationPage();
+        return new ReloadConfigurationPage().get();
     }
 }

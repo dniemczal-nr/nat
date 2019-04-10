@@ -13,7 +13,7 @@ public class FreeTextSearchPage extends CommonNetRevealPage<FreeTextSearchPage> 
     private WebElement popupContainerCloseButton;
 
     public static FreeTextSearchPage initFreeTextSearchPage() {
-        return new FreeTextSearchPage();
+        return new FreeTextSearchPage().get();
     }
 
     private int rowFound = -1;

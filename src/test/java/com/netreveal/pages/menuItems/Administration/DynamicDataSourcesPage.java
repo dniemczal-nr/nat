@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class DynamicDataSourcesPage extends CommonNetRevealPage<DynamicDataSourcesPage> {
     public static DynamicDataSourcesPage initDynamicDataSourcesPage() {
-        return new DynamicDataSourcesPage();
+        return new DynamicDataSourcesPage().get();
     }
 }

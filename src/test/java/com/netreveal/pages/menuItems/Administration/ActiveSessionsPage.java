@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ActiveSessionsPage extends CommonNetRevealPage<ActiveSessionsPage> {
     public static ActiveSessionsPage initActiveSessionsPage() {
-        return new ActiveSessionsPage();
+        return new ActiveSessionsPage().get();
     }
 }

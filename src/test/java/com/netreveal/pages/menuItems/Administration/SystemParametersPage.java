@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class SystemParametersPage extends CommonNetRevealPage<SystemParametersPage> {
     public static SystemParametersPage initSystemParametersPage() {
-        return new SystemParametersPage();
+        return new SystemParametersPage().get();
     }
 }

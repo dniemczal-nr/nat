@@ -9,7 +9,7 @@ import org.openqa.selenium.support.FindBy;
 public class UserPage extends CommonNetRevealPage<UserPage> {
 
     public static UserPage initUserPage() {
-        return new UserPage();
+        return new UserPage().get();
     }
 
     @FindBy(css = "#base_userSearchResults_interactiveListTable")

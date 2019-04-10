@@ -8,18 +8,6 @@ import org.openqa.selenium.support.FindBy;
 
 public class HomePage extends CommonNetRevealPage<HomePage> {
     public static HomePage initHomePage() {
-        return new HomePage();
-    }
-
-    protected Waits waits = new Waits();
-
-    @FindBy(css = "#dd-trigger")
-    private WebElement mainMenuButton;
-
-    public MainMenuPage goToMainMenuSection() {
-        waits.waitForElementToBeClickable(mainMenuButton);
-        Actions action = new Actions(driver);
-        action.moveToElement(mainMenuButton).click().pause(1000).perform();
-        return new MainMenuPage().get();
+        return new HomePage().get();
     }
 }

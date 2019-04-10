@@ -42,7 +42,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     private WebElement saveButton;
 
     public static CreateAlertPage initCreateAlertPage() {
-        return new CreateAlertPage();
+        return new CreateAlertPage().get();
     }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {

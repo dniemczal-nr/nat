@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
     public static AllScreeningBatchesPage initAllScreeningBatchesPage() {
-        return new AllScreeningBatchesPage();
+        return new AllScreeningBatchesPage().get();
     }
 }

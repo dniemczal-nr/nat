@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.BackOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.MainMenuPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 

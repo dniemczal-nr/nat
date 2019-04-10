@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class CurrenciesPage extends CommonNetRevealPage<CurrenciesPage> {
     public static CurrenciesPage initCurrenciesPage() {
-        return new CurrenciesPage();
+        return new CurrenciesPage().get();
     }
 }

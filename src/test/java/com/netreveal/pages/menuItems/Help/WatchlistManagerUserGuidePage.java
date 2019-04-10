@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class WatchlistManagerUserGuidePage extends CommonNetRevealPage<WatchlistManagerUserGuidePage> {
     public static WatchlistManagerUserGuidePage initWatchlistManagerUserGuidePage() {
-        return new WatchlistManagerUserGuidePage();
+        return new WatchlistManagerUserGuidePage().get();
     }
 }

@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class NewApplicationPage extends CommonNetRevealPage<NewApplicationPage> {
     public static NewApplicationPage initNewApplicationPage() {
-        return new NewApplicationPage();
+        return new NewApplicationPage().get();
     }
 }

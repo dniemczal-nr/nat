@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ScenarioManagerUserGuidePage extends CommonNetRevealPage<ScenarioManagerUserGuidePage> {
     public static ScenarioManagerUserGuidePage initScenarioManagerUserGuidePage() {
-        return new ScenarioManagerUserGuidePage();
+        return new ScenarioManagerUserGuidePage().get();
     }
 }

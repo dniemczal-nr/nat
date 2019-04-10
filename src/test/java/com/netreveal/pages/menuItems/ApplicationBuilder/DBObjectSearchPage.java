@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class DBObjectSearchPage extends CommonNetRevealPage<DBObjectSearchPage> {
     public static DBObjectSearchPage initDBObjectSearchPage() {
-        return new DBObjectSearchPage();
+        return new DBObjectSearchPage().get();
     }
 }

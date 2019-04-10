@@ -14,7 +14,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
-        return new AlertDetailsManualPage();
+        return new AlertDetailsManualPage().get();
     }
 
     public boolean verifyAlertCreatedSuccessfully() {

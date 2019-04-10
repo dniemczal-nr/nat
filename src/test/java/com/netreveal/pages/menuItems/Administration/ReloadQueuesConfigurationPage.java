@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ReloadQueuesConfigurationPage extends CommonNetRevealPage<ReloadQueuesConfigurationPage> {
     public static ReloadQueuesConfigurationPage initReloadQueuesConfigurationPage() {
-        return new ReloadQueuesConfigurationPage();
+        return new ReloadQueuesConfigurationPage().get();
     }
 }

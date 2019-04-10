@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
@@ -37,6 +38,19 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
+
+    @FindBy(css = "#dd-trigger")
+    private WebElement mainMenuButton;
+
+    public static MainMenuPage initMainMenuPage() {
+        return new MainMenuPage().get();
+    }
+
+    public void goToMainMenuSection() {
+        waits.waitForElementToBeClickable(mainMenuButton);
+        Actions action = new Actions(driver);
+        action.moveToElement(mainMenuButton).click().pause(1000).perform();
+    }
 
     protected Waits waits = new Waits();
 

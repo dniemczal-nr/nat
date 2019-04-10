@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class DomainsPage extends CommonNetRevealPage<DomainsPage> {
     public static DomainsPage initDomainsPage() {
-        return new DomainsPage();
+        return new DomainsPage().get();
     }
 }

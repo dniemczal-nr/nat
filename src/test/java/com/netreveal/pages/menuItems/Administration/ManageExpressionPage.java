@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ManageExpressionPage extends CommonNetRevealPage<ManageExpressionPage> {
     public static ManageExpressionPage initManageExpressionPage() {
-        return new ManageExpressionPage();
+        return new ManageExpressionPage().get();
     }
 }

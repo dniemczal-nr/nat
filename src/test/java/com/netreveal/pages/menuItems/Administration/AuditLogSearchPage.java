@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class AuditLogSearchPage extends CommonNetRevealPage<AuditLogSearchPage> {
     public static AuditLogSearchPage initAuditLogSearchPage() {
-        return new AuditLogSearchPage();
+        return new AuditLogSearchPage().get();
     }
 }

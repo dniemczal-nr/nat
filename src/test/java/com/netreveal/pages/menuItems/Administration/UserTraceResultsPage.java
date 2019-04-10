@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class UserTraceResultsPage extends CommonNetRevealPage<UserTraceResultsPage> {
     public static UserTraceResultsPage initUserTraceResultsPage() {
-        return new UserTraceResultsPage();
+        return new UserTraceResultsPage().get();
     }
 }

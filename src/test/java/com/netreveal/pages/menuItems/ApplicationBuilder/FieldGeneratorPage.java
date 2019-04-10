@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class FieldGeneratorPage extends CommonNetRevealPage<FieldGeneratorPage> {
     public static FieldGeneratorPage initFieldGeneratorPage() {
-        return new FieldGeneratorPage();
+        return new FieldGeneratorPage().get();
     }
 }

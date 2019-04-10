@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class RecentlyChangedPage extends CommonNetRevealPage<RecentlyChangedPage> {
     public static RecentlyChangedPage initRecentlyChangedPage() {
-        return new RecentlyChangedPage();
+        return new RecentlyChangedPage().get();
     }
 }

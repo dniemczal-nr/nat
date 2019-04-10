@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class SQLTestResultsPage extends CommonNetRevealPage<SQLTestResultsPage> {
     public static SQLTestResultsPage initSQLTestResultsPage() {
-        return new SQLTestResultsPage();
+        return new SQLTestResultsPage().get();
     }
 }

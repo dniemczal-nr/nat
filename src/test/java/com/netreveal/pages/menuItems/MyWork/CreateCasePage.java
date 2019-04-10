@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     public static CreateCasePage initCreateCasePage() {
-        return new CreateCasePage();
+        return new CreateCasePage().get();
     }
 }

@@ -13,7 +13,7 @@ import java.util.List;
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public static AllAlertsPage initAllAlertsPage() {
-        return new AllAlertsPage();
+        return new AllAlertsPage().get();
     }
 
     @FindBy(id = "main-content")

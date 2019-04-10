@@ -9,7 +9,7 @@ import org.openqa.selenium.support.ui.Select;
 public class UserDetailPage extends CommonNetRevealPage<UserDetailPage> {
 
     public static UserDetailPage initUserDetailPage() {
-        return new UserDetailPage();
+        return new UserDetailPage().get();
     }
 
     private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";

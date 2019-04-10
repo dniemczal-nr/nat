@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> {
     public static AllMinorGroupsPage initAllMinorGroupsPage() {
-        return new AllMinorGroupsPage();
+        return new AllMinorGroupsPage().get();
     }
 }

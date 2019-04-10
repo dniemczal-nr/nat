@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ConflictsPage extends CommonNetRevealPage<ConflictsPage> {
     public static ConflictsPage initConflictsPage() {
-        return new ConflictsPage();
+        return new ConflictsPage().get();
     }
 }

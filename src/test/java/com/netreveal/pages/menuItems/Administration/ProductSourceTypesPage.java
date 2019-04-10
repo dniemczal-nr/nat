@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ProductSourceTypesPage extends CommonNetRevealPage<ProductSourceTypesPage> {
     public static ProductSourceTypesPage initProductSourceTypesPage() {
-        return new ProductSourceTypesPage();
+        return new ProductSourceTypesPage().get();
     }
 }

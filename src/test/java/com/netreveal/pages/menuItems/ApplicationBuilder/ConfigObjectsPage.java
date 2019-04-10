@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ConfigObjectsPage extends CommonNetRevealPage<ConfigObjectsPage> {
     public static ConfigObjectsPage initConfigObjectsPage() {
-        return new ConfigObjectsPage();
+        return new ConfigObjectsPage().get();
     }
 }

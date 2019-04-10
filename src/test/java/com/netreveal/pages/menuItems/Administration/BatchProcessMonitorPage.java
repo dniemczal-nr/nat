@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class BatchProcessMonitorPage extends CommonNetRevealPage<BatchProcessMonitorPage> {
     public static BatchProcessMonitorPage initBatchProcessMonitorPage() {
-        return new BatchProcessMonitorPage();
+        return new BatchProcessMonitorPage().get();
     }
 }

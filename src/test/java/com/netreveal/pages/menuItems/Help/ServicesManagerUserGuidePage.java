@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ServicesManagerUserGuidePage extends CommonNetRevealPage<ServicesManagerUserGuidePage> {
     public static ServicesManagerUserGuidePage initServicesManagerUserGuidePage() {
-        return new ServicesManagerUserGuidePage();
+        return new ServicesManagerUserGuidePage().get();
     }
 }

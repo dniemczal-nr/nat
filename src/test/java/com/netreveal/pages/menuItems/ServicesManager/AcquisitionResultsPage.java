@@ -2,5 +2,8 @@ package com.netreveal.pages.menuItems.ServicesManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
-public class AcquisitionResultsPage extends CommonNetRevealPage {
+public class AcquisitionResultsPage extends CommonNetRevealPage<AcquisitionResultsPage> {
+    public static AcquisitionResultsPage initAcquisitionResultsPage() {
+        return new AcquisitionResultsPage().get();
+    }
 }

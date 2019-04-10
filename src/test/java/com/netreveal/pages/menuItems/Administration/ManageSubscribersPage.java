@@ -4,6 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 
 public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribersPage> {
     public static ManageSubscribersPage initManageSubscribersPage() {
-        return new ManageSubscribersPage();
+        return new ManageSubscribersPage().get();
     }
 }
