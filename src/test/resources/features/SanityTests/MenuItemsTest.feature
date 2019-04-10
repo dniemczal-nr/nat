@@ -9,7 +9,7 @@ Feature: NetReveal Menu Items test
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into NetReveal as "admin"
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu

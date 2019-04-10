@@ -11,7 +11,7 @@ Feature: NetReveal sanity tests - Batch Message Uploading To Server
   Background:
     Given Transactions are loaded
     And I open NetReveal Environment
-    And I log into NetReveal application by login: "admin" and password: "password"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario:

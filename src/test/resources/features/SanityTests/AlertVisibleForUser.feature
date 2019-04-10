@@ -11,7 +11,7 @@ Feature: NetReveal sanity tests - alert visible for user
     Given I open NetReveal Environment
 
   Scenario: A test for NetReveal at least one alert visible for user
-    When I log into NetReveal application by login: "amlinvestigator" and password: "Password1"
+    When I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching default alerts

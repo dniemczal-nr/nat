@@ -12,7 +12,7 @@ Feature: NetReveal user creation
 
   @NetReveal
   Scenario Outline: A test for NetReveal User Creation with <Role> Role
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Create User"
     And On the page User Create I filling fields with value and random id added to login:

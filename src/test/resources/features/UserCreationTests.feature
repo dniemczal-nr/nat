@@ -11,7 +11,7 @@ Feature: NetReveal user creation
     Given I open NetReveal Environment
 
   Scenario: A test for NetReveal User Creation with WLM Read-Only Role
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Create User"
     And On the page User Create I filling fields with value and random id added to login:
@@ -31,7 +31,7 @@ Feature: NetReveal user creation
     And I am logging out
 
   Scenario: A test for NetReveal User Creation with WLM Real Time investigator
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Create User"
     And On the page User Create I filling fields with value and random id added to login:
@@ -51,7 +51,7 @@ Feature: NetReveal user creation
     And I am logging out
 
   Scenario: A test for NetReveal User Creation with WLM Real Time Senior investigator
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Create User"
     And On the page User Create I filling fields with value and random id added to login:

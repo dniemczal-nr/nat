@@ -123,4 +123,20 @@ public class Config {
     public static String getNordeaQaBatchHostname() {
         return getProperty(sNordeaQaBatchHostname, false);
     }
+
+    public static String getUserDataAdminUsername() {
+        return getProperty(sUserDataAdminUsername, false);
+    }
+
+    public static String getUserDataAdminPassword() {
+        return getProperty(sUserDataAdminPassword, false);
+    }
+
+    public static String getUserDataAmlInvestigatorUsername() {
+        return getProperty(sUserDataAdminUsername, false);
+    }
+
+    public static String getUserDataAmlInvestigatorPassword() {
+        return getProperty(sUserDataAdminPassword, false);
+    }
 }

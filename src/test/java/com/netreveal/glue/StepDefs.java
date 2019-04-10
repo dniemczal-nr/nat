@@ -12,6 +12,7 @@ import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
+import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -26,7 +27,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.util.Config.getLoginURL;
+import static com.util.Config.*;
 
 public class StepDefs {
 
@@ -60,9 +61,15 @@ public class StepDefs {
                 .contains("Login");
     }
 
-    @When("^I log into NetReveal application by login: \"(.*)\" and password: \"(.*)\"$")
-    public void iLogIntoNetRevealApplicationByLoginAndPassword(String login, String password) {
-        homePage = loginPage.loginToNetReveal(login, password);
+    @When("^I log into NetReveal as \"([^\"]*)\"$")
+    public void iLogIntoNetRevealAs(String userType) {
+        if (userType.toLowerCase().equals("admin")) {
+            homePage = loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
+                    Config.getUserDataAdminPassword());
+        } else if (userType.toLowerCase().equals("amlinvestigator")) {
+            homePage = loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
+                    Config.getUserDataAmlInvestigatorPassword());
+        }
     }
 
     @When("^I am on Main Menu")
@@ -130,7 +137,7 @@ public class StepDefs {
     }
 
     @When("^I am searching default alerts$")
-    public void iAmSearchingDefaultAlerts()   {
+    public void iAmSearchingDefaultAlerts() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSearch();
     }
@@ -201,7 +208,7 @@ public class StepDefs {
     }
 
     @Then("^I see multiple Organization Unit on Create Alert:$")
-    public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable)  {
+    public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable) {
         List<String> organizationUnitOptionList = dataTable.asList(String.class);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         for (String orgUnitOption : organizationUnitOptionList) {
@@ -210,7 +217,7 @@ public class StepDefs {
     }
 
     @When("^I am providing and submitting a search criteria on Create Alert:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable)  {
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
@@ -245,9 +252,9 @@ public class StepDefs {
         Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        utils.deleteOldFiles(path.subpath(0,1));
+        utils.deleteOldFiles(path.subpath(0, 1));
         utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), getNordeaQaBatchHostname(), path.toString());
-        utils.unzip(path.toString(),unzipPath);
+        utils.unzip(path.toString(), unzipPath);
     }
 
     @Then("^The Dow Jones was imported successfully$")
@@ -260,7 +267,7 @@ public class StepDefs {
         Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        utils.deleteOldFiles(path.subpath(0,1));
+        utils.deleteOldFiles(path.subpath(0, 1));
         utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(), path.toString());
     }
 

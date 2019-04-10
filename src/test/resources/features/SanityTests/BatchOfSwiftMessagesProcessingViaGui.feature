@@ -10,7 +10,7 @@ Feature: NetReveal sanity tests - Batch Of Swift Messages Processing Via Gui
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal application by login: "admin" and password: "password"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario:

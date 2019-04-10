@@ -9,7 +9,7 @@ Feature: NetReveal Dow Jones import via GUI  tests
   Background:
     Given I download Dow Jones test file to "temp/Watchilst.zip" and unzip it into "TestFiles" folder
     And I open NetReveal Environment
-    And I log into NetReveal application by login: "admin" and password: "password"
+    And I log into NetReveal as "admin"
 
   Scenario: A test for importing Dow Jones
     When I am on Main Menu

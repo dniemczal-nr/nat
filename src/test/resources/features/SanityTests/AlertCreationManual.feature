@@ -9,7 +9,7 @@ Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be crea
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal application by login: "amlinvestigator" and password: "Password1"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
   Scenario:
