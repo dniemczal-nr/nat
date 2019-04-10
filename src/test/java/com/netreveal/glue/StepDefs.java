@@ -61,12 +61,18 @@ public class StepDefs {
 
     @When("^I log into NetReveal as \"([^\"]*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
-        if (userType.toLowerCase().equals("admin")) {
-            loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                    Config.getUserDataAdminPassword());
-        } else if (userType.toLowerCase().equals("amlinvestigator")) {
-            loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                    Config.getUserDataAmlInvestigatorPassword());
+        switch (userType.toLowerCase()) {
+            case "admin":
+                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
+                        Config.getUserDataAdminPassword());
+                break;
+            case "amlinvestigator":
+                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
+                        Config.getUserDataAmlInvestigatorPassword());
+                break;
+            default:
+                System.out.println("Enter the correct user type: [admin, amlinvestigator]");
+                break;
         }
     }
 
