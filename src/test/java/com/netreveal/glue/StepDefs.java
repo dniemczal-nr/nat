@@ -59,7 +59,7 @@ public class StepDefs {
                 .contains("Login");
     }
 
-    @When("^I log into NetReveal as \"([^\"]*)\"$")
+    @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
         switch (userType.toLowerCase()) {
             case "admin":

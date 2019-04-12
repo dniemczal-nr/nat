@@ -5,6 +5,7 @@
 @NetRevealSanity
 @NoWLM
 @P1
+@ignore
 Feature: NetReveal Menu Items test
 
   Background:
