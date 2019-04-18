@@ -24,6 +24,11 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy (id="Search_spanicon")
     private WebElement searchButton;
 
+    @FindBy (xpath = "//div[@class='DataTables_sort_wrapper' and contains(text(), 'Alert Date/Time')]/span[@class='DataTables_sort_icon css_right ui-icon ui-icon-triangle-1-n']")
+    private WebElement sortByAlertDateTime;
+
+    @FindBy (xpath = "//td[@class='NO_OF_ALERTS' and contains(text(), 'WSR']")
+
     private String sepaTestMessageText = "message number 1";
 
     private String txID = "jakies tx ID";
@@ -39,10 +44,13 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         sendButton.click();
     }
 
-    public void selectLatestAlertFilterByTxID(){
+    public void filterByTxIDAndSelectTheLatestAlert(){
         clickMaximiseButton();
+        waits.waitForElementInvisibility(transactionReference);
         transactionReference.sendKeys(txID);
         searchButton.click();
+        sortByAlertDateTime.click();
+
 
     }
 
