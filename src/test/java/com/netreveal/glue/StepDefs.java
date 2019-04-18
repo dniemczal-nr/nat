@@ -14,8 +14,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -278,11 +276,21 @@ public class StepDefs {
         assertThat(utils.isWordInTheFile(word, path)).isFalse();
     }
 
-    @And("^In 'Message Text' field I paste message text and click 'Send' button$")
+    @When("^In 'Message Text' field I paste message text and click 'Send' button$")
     public void inMessageTextFieldIPasteMessageTextAndClickSendButton() {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.sendTestMessage();
     }
 
+    @When("^In 'Transaction Worklist Parameters' section in 'Transaction Reference' field I put TxID$")
+    public void inTransactionWorklistParametersSectionInTransactionReferenceFieldIPutTxIDOfTestMessageAndSearch() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.filterByTxIDAndSelectTheLatestAlert();
+    }
 
+    @When("^In 'Selected Transactions' section I click sort by alert date time and choose the first result$")
+    public void inSelectedTransactionsSectionIClickSortByAlertDateTimeAndChooseTheFirstResult() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.sortAlertsByAlertDateTimeAndSelectFirstAlert();
+    }
 }
