@@ -9,16 +9,32 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         return new TransactionWorklistPage().get();
     }
 
-    @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
-    private WebElement maximizeButton;
+    @FindBy (className ="minMaxButton")
+    private WebElement maximiseButton;
 
-    @FindBy(id = "WLM_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM")
-    private WebElement alertDateFrom;
+    @FindBy (id = "acq_send_realtime_message_section__acq_message_text")
+    private WebElement messageText;
 
-    public String getAlertDateValue() {
-        waits.waitForElementToBeClickable(maximizeButton);
-        maximizeButton.click();
-        waits.waitForElementVisibility(alertDateFrom);
-        return alertDateFrom.getAttribute("Value");
+    @FindBy (id = "Send_spanicon")
+    private WebElement sendButton;
+
+    public void clickMaximiseButton(){
+        waits.waitForElementInvisibility(maximiseButton);
+        waits.waitForElementToBeClickable(maximiseButton);
+        maximiseButton.click();
     }
+
+    private String sepaTestMessageText = "message number 1";
+
+    public void sendTestMessage(){
+        messageText.sendKeys(sepaTestMessageText);
+        sendButton.click();
+    }
+
+
+
+
+
+
+
 }

@@ -12,12 +12,12 @@ Feature: Testing Send Test Message tool
 
   Scenario Outline:
     When I open menu item: "Services Manager >> Send Test Message"
-    And In "Message Text" field I paste message text and click "Send" button
+    And In 'Message Text' field I paste message text and click 'Send' button
     And I am on Main Menu
     And I open menu item: "Group Work >> Transaction Worklist"
     And In "Transaction Worklist Parameters" section in "Transaction Reference" field I put TxID of test message
     And In "Selected Transactions" section in "Transaction Type" value I put TxID of test message
-    And From "Selected Transactions" Section I choose the first result by clicking the first URL under "No. of Alerts"
+    And In "Selected Transactions" section I click sort by alert date time and choose the first result by clicking the first URL under "No. of Alerts"
     Then I should see <checkName> and <matchData> nn all "matches section"
     And Number of transactions in database should equal number of alerts
 
