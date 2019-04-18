@@ -18,17 +18,32 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy (id = "Send_spanicon")
     private WebElement sendButton;
 
+    @FindBy (id = "WLM_TransactionWorklist_Parameters__WLM_Work_TransRef_EimInt_v46")
+    private WebElement transactionReference;
+
+    @FindBy (id="Search_spanicon")
+    private WebElement searchButton;
+
+    private String sepaTestMessageText = "message number 1";
+
+    private String txID = "jakies tx ID";
+
     public void clickMaximiseButton(){
         waits.waitForElementInvisibility(maximiseButton);
         waits.waitForElementToBeClickable(maximiseButton);
         maximiseButton.click();
     }
 
-    private String sepaTestMessageText = "message number 1";
-
     public void sendTestMessage(){
         messageText.sendKeys(sepaTestMessageText);
         sendButton.click();
+    }
+
+    public void selectLatestAlertFilterByTxID(){
+        clickMaximiseButton();
+        transactionReference.sendKeys(txID);
+        searchButton.click();
+
     }
 
 

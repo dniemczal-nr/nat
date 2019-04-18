@@ -239,15 +239,6 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
     }
 
-    @Then("^In Alert Date Between in From I see yesterday date$")
-    public void inAlertDateBetweenInFromISeeYesterdayDate() {
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        simpleSupport = new SimpleSupport();
-        assertThat(transactionWorklistPage.getAlertDateValue())
-                .matches(simpleSupport.getDateString(
-                        simpleSupport.dateYesterday()));
-    }
-
     @When("^I select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
     public void iSelectWatchlistFileToImportFromInAMode(String fileLocation, String mode) {
         Path path = Paths.get(fileLocation);
@@ -291,7 +282,7 @@ public class StepDefs {
     public void inMessageTextFieldIPasteMessageTextAndClickSendButton() {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.sendTestMessage();
-
-
     }
+
+
 }
