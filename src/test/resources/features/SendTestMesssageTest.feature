@@ -1,6 +1,6 @@
-#mvn clean verify -Dtags="@SendTestMessage" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@SendTestMessage666" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SendTestMessage
+@SendTestMessage666
 @SEPA
 
 Feature: Testing Send Test Message tool
@@ -18,7 +18,7 @@ Feature: Testing Send Test Message tool
     And In 'Transaction Worklist Parameters' section in 'Transaction Reference' field I put TxID
     And In 'Selected Transactions' section I click sort by alert date time and choose the first result
 
-    Then I should see <checkName> and <matchData> nn all "matches section"
+    Then I should see <checkName> and <matchData> in all 'matches section'
     And Number of transactions in database should equal number of alerts
 
     Examples:
