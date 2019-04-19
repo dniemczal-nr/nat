@@ -36,7 +36,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     private String sepaTestMessageText = "message number 1";
 
-    private String txID = "jakies tx ID";
+    private String txID = "T05+2916/2685489";
 
     public void clickMaximiseButton() {
         waits.waitForElementInvisibility(maximiseButton);

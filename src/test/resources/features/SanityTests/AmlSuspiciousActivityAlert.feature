@@ -19,7 +19,6 @@ Feature: NetReveal sanity tests - Aml Suspicious Activity Alert
       | field         | value                     |
       | Type/Sub-Type | AML - Suspicious Activity |
     And In Matching Alerts Section in Status field type "New" and submit
-    brak
     And In "Key Actions" section click on a "Assign button"
     And I type "admin lastname" in Name section and press Search button
     And I click element by id: "admin lastname hyperlink ID"

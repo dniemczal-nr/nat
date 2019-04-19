@@ -11,10 +11,10 @@ Feature: Testing Send Test Message tool
     And I am on Main Menu
 
   Scenario Outline:
-    When I open menu item: "Services Manager >> Send Test Message"
+    When I open menu item: "Services Manager->Send Test Message"
     And In 'Message Text' field I paste message text and click 'Send' button
     And I am on Main Menu
-    And I open menu item: "Group Work >> Transaction Worklist"
+    And I open menu item: "Group Work->Transaction Worklist"
     And In 'Transaction Worklist Parameters' section in 'Transaction Reference' field I put TxID
     And In 'Selected Transactions' section I click sort by alert date time and choose the first result
 
