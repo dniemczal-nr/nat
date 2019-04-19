@@ -14,6 +14,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -282,15 +283,15 @@ public class StepDefs {
         transactionWorklistPage.sendTestMessage();
     }
 
-    @When("^In 'Transaction Worklist Parameters' section in 'Transaction Reference' field I put TxID$")
-    public void inTransactionWorklistParametersSectionInTransactionReferenceFieldIPutTxIDOfTestMessageAndSearch() {
+    @Then("^I should see 'AL-RAFIDAIN BANK' highlighted$")
+    public void iShouldSeeAlRafidiainBankHighlighted() {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.filterByTxIDAndSelectTheLatestAlert();
+        System.out.println(transactionWorklistPage.getYellowText());
     }
 
-    @When("^In 'Selected Transactions' section I click sort by alert date time and choose the first result$")
-    public void inSelectedTransactionsSectionIClickSortByAlertDateTimeAndChooseTheFirstResult() {
+    @And("^In 'Transaction Reference' field I put TxID and I select the alert$")
+    public void inTransactionReferenceFieldIPutTxIDAndISelectTheAlert() {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.sortAlertsByAlertDateTimeAndSelectFirstAlert();
+        transactionWorklistPage.filterByTxIDAndSelectAlert();
     }
 }

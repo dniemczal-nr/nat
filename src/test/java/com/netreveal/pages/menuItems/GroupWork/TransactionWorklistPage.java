@@ -9,7 +9,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         return new TransactionWorklistPage().get();
     }
 
-    @FindBy(className = "minMaxButton")
+    @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
     private WebElement maximiseButton;
 
     @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
@@ -24,22 +24,25 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//div[@class='DataTables_sort_wrapper' and contains(text(), "
-            + "'Alert Date/Time')]/span[@class='DataTables_sort_icon css_right ui-icon ui-icon-triangle-1-n']")
-    private WebElement sortByAlertDateTimeButton;
-
-    @FindBy(xpath = "//td[@class='NO_OF_ALERTS' and contains(text(), 'WSR']")
+    @FindBy(partialLinkText = "WSR")
     private WebElement firstAlert;
 
-    @FindBy(xpath = "//tr[@id='3195']/td[5]")
-    private WebElement firstMatch;
+    @FindBy(xpath = "//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
+            + "//span[@class='platformHighlighted']")
+    private WebElement yellowText;
 
     private String sepaTestMessageText = "message number 1";
 
     private String txID = "T05+2916/2685489";
 
+    public String matchText = "FARC";
+
+    public String getYellowText() {
+        return yellowText.getText();
+    }
+
     public void clickMaximiseButton() {
-        waits.waitForElementInvisibility(maximiseButton);
+        waits.waitForElementVisibility(maximiseButton);
         waits.waitForElementToBeClickable(maximiseButton);
         maximiseButton.click();
     }
@@ -49,15 +52,12 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         sendButton.click();
     }
 
-    public void filterByTxIDAndSelectTheLatestAlert() {
+    public void filterByTxIDAndSelectAlert() {
         clickMaximiseButton();
-        waits.waitForElementInvisibility(transactionReference);
+        waits.waitForElementVisibility(transactionReference);
         transactionReference.sendKeys(txID);
         searchButton.click();
-    }
-
-    public void sortAlertsByAlertDateTimeAndSelectFirstAlert() {
-        sortByAlertDateTimeButton.click();
+        waits.waitForElementVisibility(firstAlert);
         firstAlert.click();
     }
 }
