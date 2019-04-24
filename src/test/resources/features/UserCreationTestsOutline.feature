@@ -1,5 +1,6 @@
 #mvn clean verify -Dtags="@UserCreationOutline" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@NetReveal
 @NetRevealNonSanity
 @UserCreationOutline
 @UserCreation
