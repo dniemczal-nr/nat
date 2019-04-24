@@ -14,6 +14,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -289,9 +290,20 @@ public class StepDefs {
         System.out.println(transactionWorklistPage.getYellowText());
     }
 
-    @And("^In 'Transaction Reference' field I put TxID and I select the alert$")
+    @When("^In 'Transaction Reference' field I put TxID and I select the alert$")
     public void inTransactionReferenceFieldIPutTxIDAndISelectTheAlert() {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.filterByTxIDAndSelectAlert();
+    }
+
+    @When("^The message gets successfully processed$")
+    public void theMessageGetsSuccessfullyProcessed() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.checkIfMessageWasSuccesfullySent();
+    }
+
+    @And("^I search for an alert with the Transaction Reference: \"([^\"]*)\"$")
+    public void iSearchForAnAlertWithTheTransactionReference(String X) throws Throwable {
+
     }
 }

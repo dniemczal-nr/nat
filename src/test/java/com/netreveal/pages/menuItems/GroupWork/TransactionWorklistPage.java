@@ -31,6 +31,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             + "//span[@class='platformHighlighted']")
     private WebElement yellowText;
 
+    @FindBy(xpath = "//div[@class='success'] and contains[text(), 'Action completed successfully.']")
+    private WebElement messageSentSuccesfullyNotification;
+
     private String sepaTestMessageText = "message number 1";
 
     private String txID = "T05+2916/2685489";
@@ -39,6 +42,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public String getYellowText() {
         return yellowText.getText();
+    }
+
+    public void checkIfMessageWasSuccesfullySent() {
+        waits.waitForElementVisibility(messageSentSuccesfullyNotification);
     }
 
     public void clickMaximiseButton() {
@@ -59,5 +66,12 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         searchButton.click();
         waits.waitForElementVisibility(firstAlert);
         firstAlert.click();
+    }
+
+    public void findMessageByTransactionReference(){
+        clickMaximiseButton();
+        waits.waitForElementVisibility(transactionReference);
+        transactionReference.sendKeys();
+        searchButton.click();
     }
 }
