@@ -1,11 +1,9 @@
 #mvn clean verify -Dtags="@FilteringTransactions" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @FilteringTransactions
-@NetReveal
 @NetRevealSanity
 @NoWLM
 @P1
-
 Feature: NetReveal sanity tests - Filtering Transactions Case
 
   Background:

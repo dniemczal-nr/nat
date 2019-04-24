@@ -1,11 +1,10 @@
 #mvn clean verify -Dtags="@MainMenu" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@ignore
 @MainMenu
-@NetReveal
 @NetRevealSanity
 @NoWLM
 @P1
-@ignore
 Feature: NetReveal Menu Items test
 
   Background:
