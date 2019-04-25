@@ -14,13 +14,13 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -278,22 +278,19 @@ public class StepDefs {
         assertThat(utils.isWordInTheFile(word, path)).isFalse();
     }
 
-    @When("^In 'Message Text' field I paste message text and click 'Send' button$")
-    public void inMessageTextFieldIPasteMessageTextAndClickSendButton() {
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.sendTestMessage();
+    @Given("^I have a test message (.*) available in SVN$")
+    public void iHaveATestMessageMessageAvailableInSVN(String message) {
+        File testMessage = new File(message);
+        boolean exists = testMessage.exists();
+        if (exists == false) {
+            System.out.println("The message is not available: " + message);
+        }
     }
 
-    @Then("^I should see 'AL-RAFIDAIN BANK' highlighted$")
-    public void iShouldSeeAlRafidiainBankHighlighted() {
+    @When("^I send this (.*) through NetReveal$")
+    public void iSendThisMessageThroughNetReveal(String message) throws IOException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        System.out.println(transactionWorklistPage.getYellowText());
-    }
-
-    @When("^In 'Transaction Reference' field I put TxID and I select the alert$")
-    public void inTransactionReferenceFieldIPutTxIDAndISelectTheAlert() {
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.filterByTxIDAndSelectAlert();
+        transactionWorklistPage.sendTestMessageFromFile(message);
     }
 
     @When("^The message gets successfully processed$")
@@ -302,8 +299,37 @@ public class StepDefs {
         transactionWorklistPage.checkIfMessageWasSuccesfullySent();
     }
 
-    @And("^I search for an alert with the Transaction Reference: \"([^\"]*)\"$")
-    public void iSearchForAnAlertWithTheTransactionReference(String X) throws Throwable {
+    @When("^I search for an alert with the Transaction Reference: (.*)$")
+    public void iSearchForAnAlertWithTheTransactionReferenceTransactionReference(String transactionReference) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.findMessageByTransactionReference(transactionReference);
+    }
+
+    @Then("^Searched alert (.*) is displayed in Selected Transactions section$")
+    public void searchedAlertTransactionReferenceIsDisplayedInSelectedTransactionsSection(String transactionReference) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.selectElementByVisibleText(transactionWorklistPage.ale,transactionReference);
+
 
     }
+
+    @Given("^I click on No. of Alerts hyperlink for the searched alerts$")
+    public void iClickOnNoOfAlertsHyperlinkForTheSearchedAlerts() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.getListOfAlertsSearchResults();
+        System.out.println(transactionWorklistPage.getListOfAlertsSearchResults());
+    }
+
+    @Then("^I see a match in the All Matches section with (.*) in Check Name column$")
+    public void iSeeAMatchInTheAllMatchesSectionWithCheckNameInCheckNameColumn(String checkName) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        assertThat(checkName).matches(transactionWorklistPage.getAlertDetailsCheckName());
+    }
+
+    @Then("^I see that (.*) highlighted in yellow in the match's entry$")
+    public void iSeeThatMatchTextHighlightedInYellowInTheMatchSEntry(String matchText) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        assertThat(matchText).matches(transactionWorklistPage.getYellowText());
+    }
+
 }
