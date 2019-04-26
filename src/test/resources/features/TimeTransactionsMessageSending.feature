@@ -2,9 +2,10 @@
 
 @NetReveal
 @NetRevealNonSanity
-@MessageSending
-@WLM
 @P2
+@WLM
+@MessageSending
+
 Feature: NetReveal real time transactions message sending tests
 
   Background:

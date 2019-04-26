@@ -1,10 +1,11 @@
 #mvn clean verify -Dtags="@NetRevealSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Alerts
 @NetReveal
 @NetRevealSanity
-@NoWLM
 @P1
+@NoWLM
+@Alerts
+
 Feature: NetReveal sanity tests - selected type of alerts visible for user
 
   Background:
@@ -24,6 +25,6 @@ Feature: NetReveal sanity tests - selected type of alerts visible for user
       | Type/Sub-Type          | Alert Source |
       | AML                    |              |
       | CDD                    |              |
-      | Filtering Transactions | Real Time    |
+#      | Filtering Transactions | Real Time    |
       | Filtering Transactions | Batch        |
       | Sanctions & PEP        | Batch        |

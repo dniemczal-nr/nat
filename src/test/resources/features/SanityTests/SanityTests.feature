@@ -2,8 +2,9 @@
 
 @NetReveal
 @NetRevealSanity
-@NoWLM
 @P1
+@NoWLM
+
 Feature: NetReveal sanity tests
 
   Background:
