@@ -2,9 +2,10 @@
 
 @NetReveal
 @NetRevealSanity
-@NoWLM
 @P1
+@NoWLM
 @NOR
+
 Feature: NetReveal verify norkom.log file - no error
 
   Scenario:

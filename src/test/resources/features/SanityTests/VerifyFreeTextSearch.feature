@@ -1,10 +1,11 @@
 #mvn clean verify -Dtags="@FTS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@FTS
 @NetReveal
 @NetRevealSanity
-@NoWLM
 @P1
+@NoWLM
+@FTS
+
 Feature: NetReveal Free Text Search Verification
 
   Background:
