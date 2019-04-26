@@ -2,6 +2,7 @@
 
 @ignore
 @Aml
+@NetReveal
 @NetRevealSanity
 @NoWLM
 @P1
