@@ -2,6 +2,7 @@
 
 @ignore
 @Batch
+@NetReveal
 @NetRevealSanity
 @NoWLM
 @P1
