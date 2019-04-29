@@ -7,7 +7,6 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
-
 import java.awt.*;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
@@ -47,11 +46,15 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(xpath = "//div[@class='success' and contains(text(), 'Action completed successfully.')]")
     private WebElement messageSentSuccesfullyNotification;
 
-    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable")
+    @FindBy(xpath = "//table[@id='WLM_TransactionWorklist_SelectedTransactions_interactiveListTable']")
     private WebElement alertsSearchResultsTable;
 
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_processing")
     private WebElement alertSearchResultsTableProcessing;
+
+    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_next")
+    private WebElement nextPage;
+
 
     public String getAlertDetailsCheckName() {
         return alertDetailsCheckName.getText();
@@ -63,6 +66,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public void checkIfMessageWasSuccesfullySent() {
         waits.waitForElementVisibility(messageSentSuccesfullyNotification);
+
+        searchButton.isDisplayed();
+        searchButton.sendKeys("Adrian");
+
     }
 
     public void clickMaximiseButton() {
@@ -101,4 +108,25 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         Select table = new Select(alertsSearchResultsTable);
         table.selectByVisibleText(transactionReference);
     }
+
+
+
+    public void findUnlockedAlert(String transactionReference) {
+        waits.waitForElementVisibility(alertsSearchResultsTable);
+        List<WebElement> tableRowsList = alertsSearchResultsTable.findElements(By
+                .xpath("//table[@id='WLM_TransactionWorklist_SelectedTransactions_interactiveListTable']"+"//tr"));
+
+
+
+        int rowNum = 0;
+        boolean rowWithLockedAlertFound = true;
+
+            for (WebElement tableRow : tableRowsList) {
+                System.out.println(tableRow.getText().contains(transactionReference));
+
+            }
+
+
+    }
+
 }

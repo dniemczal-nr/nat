@@ -308,7 +308,8 @@ public class StepDefs {
     @Then("^Searched alert (.*) is displayed in Selected Transactions section$")
     public void searchedAlertTransactionReferenceIsDisplayedInSelectedTransactionsSection(String transactionReference) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.selectElementByVisibleText(transactionWorklistPage.ale,transactionReference);
+        transactionWorklistPage.findUnlockedAlert(transactionReference);
+
 
 
     }
