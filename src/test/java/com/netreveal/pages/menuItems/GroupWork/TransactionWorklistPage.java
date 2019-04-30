@@ -1,18 +1,10 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
-import java.awt.*;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+
 import java.util.List;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
@@ -25,9 +17,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
     private WebElement messageTextField;
-
-    @FindBy(id = "Send_spanicon")
-    private WebElement sendButton;
 
     @FindBy(id = "WLM_TransactionWorklist_Parameters__WLM_Work_TransRef_EimInt_v46")
     private WebElement transactionReferenceField;
@@ -43,9 +32,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             + "//span[@class=' CHECK_NAME']")
     private WebElement alertDetailsCheckName;
 
-    @FindBy(xpath = "//div[@class='success' and contains(text(), 'Action completed successfully.')]")
-    private WebElement messageSentSuccesfullyNotification;
-
     @FindBy(xpath = "//table[@id='WLM_TransactionWorklist_SelectedTransactions_interactiveListTable']")
     private WebElement alertsSearchResultsTable;
 
@@ -55,78 +41,54 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_next")
     private WebElement nextPage;
 
+    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable")
+    private WebElement allMatchesSection;
 
-    public String getAlertDetailsCheckName() {
-        return alertDetailsCheckName.getText();
-    }
+    @FindBy(id = "Send_spanicon")
+    private WebElement sendButton;
 
-    public String getYellowText() {
-        return yellowText.getText();
-    }
+    @FindBy(partialLinkText = "WSR")
+    private WebElement alertHyperlink;
 
-    public void checkIfMessageWasSuccesfullySent() {
-        waits.waitForElementVisibility(messageSentSuccesfullyNotification);
-
-        searchButton.isDisplayed();
-        searchButton.sendKeys("Adrian");
-
-    }
-
-    public void clickMaximiseButton() {
+    private void clickMaximiseButton() {
         waits.waitForElementVisibility(maximiseButton);
         waits.waitForElementToBeClickable(maximiseButton);
         maximiseButton.click();
     }
 
-    public void findMessageByTransactionReference(String transactionReference) {
+    public void filterAlertsByTransactionReference(String transactionReference) {
         clickMaximiseButton();
         waits.waitForElementVisibility(transactionReferenceField);
         transactionReferenceField.sendKeys(transactionReference);
         searchButton.click();
     }
 
-    public void sendTestMessageFromFile(String message) throws IOException {
-        String testMessageText = new String(Files.readAllBytes(Paths.get(message)));
-        Toolkit toolkit = Toolkit.getDefaultToolkit();
-        Clipboard clipboard = toolkit.getSystemClipboard();
-        StringSelection copiedString = new StringSelection(testMessageText);
-        clipboard.setContents(copiedString, null);
-        messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
-        messageTextField.sendKeys(Keys.CLEAR);
-        sendButton.click();
-    }
-
-    public List<WebElement> getListOfAlertsSearchResults() {
-        String listXpath = SimpleSupport
-                .getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
-        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        waits.waitForElementVisibility(By.xpath(listXpath));
-        return driver.findElements(By.xpath(listXpath));
-    }
-
-    public void selectElementByVisibleText(WebElement alertsSearchResultsTable, String transactionReference) {
-        Select table = new Select(alertsSearchResultsTable);
-        table.selectByVisibleText(transactionReference);
-    }
-
-
-
-    public void findUnlockedAlert(String transactionReference) {
+    public List<WebElement> getListOfDisplayedAlerts() {
         waits.waitForElementVisibility(alertsSearchResultsTable);
-        List<WebElement> tableRowsList = alertsSearchResultsTable.findElements(By
-                .xpath("//table[@id='WLM_TransactionWorklist_SelectedTransactions_interactiveListTable']"+"//tr"));
-
-
-
-        int rowNum = 0;
-        boolean rowWithLockedAlertFound = true;
-
-            for (WebElement tableRow : tableRowsList) {
-                System.out.println(tableRow.getText().contains(transactionReference));
-
-            }
-
-
+        List<WebElement> filterResultsTableRowsList = alertsSearchResultsTable.findElements(By
+                .xpath("//table[@id='WLM_TransactionWorklist_SelectedTransactions_interactiveListTable']"
+                        + "//td[@class=' REFERENCE']"));
+        return filterResultsTableRowsList;
     }
 
+    public void clickAlertHyperlink() {
+        waits.waitForElementVisibility(alertHyperlink);
+        alertHyperlink.click();
+    }
+
+    public List<WebElement> getListOfCheckNameFieldValues() {
+        waits.waitForElementVisibility(yellowText);
+        List<WebElement> matchesTableRowsList = allMatchesSection.findElements(By
+                .xpath("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
+                        + "//td[@class=' CHECK_NAME']"));
+        return matchesTableRowsList;
+    }
+
+    public List<WebElement> getListOfMatchDataFieldValues() {
+        waits.waitForElementVisibility(yellowText);
+        List<WebElement> yellowTextList = allMatchesSection.findElements(By
+                .xpath("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
+                        + "//span[@class='platformHighlighted']"));
+        return yellowTextList;
+    }
 }

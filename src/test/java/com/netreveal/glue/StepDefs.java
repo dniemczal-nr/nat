@@ -282,55 +282,59 @@ public class StepDefs {
     public void iHaveATestMessageMessageAvailableInSVN(String message) {
         File testMessage = new File(message);
         boolean exists = testMessage.exists();
-        if (exists == false) {
-            System.out.println("The message is not available: " + message);
-        }
+        assertThat(exists).isTrue();
     }
 
     @When("^I send this (.*) through NetReveal$")
     public void iSendThisMessageThroughNetReveal(String message) throws IOException {
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.sendTestMessageFromFile(message);
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.sendTestMessageFromFile(message);
     }
 
     @When("^The message gets successfully processed$")
     public void theMessageGetsSuccessfullyProcessed() {
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.checkIfMessageWasSuccesfullySent();
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.checkIfMessageWasSuccesfullySent();
     }
 
     @When("^I search for an alert with the Transaction Reference: (.*)$")
     public void iSearchForAnAlertWithTheTransactionReferenceTransactionReference(String transactionReference) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.findMessageByTransactionReference(transactionReference);
+        transactionWorklistPage.filterAlertsByTransactionReference(transactionReference);
     }
 
     @Then("^Searched alert (.*) is displayed in Selected Transactions section$")
     public void searchedAlertTransactionReferenceIsDisplayedInSelectedTransactionsSection(String transactionReference) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.findUnlockedAlert(transactionReference);
-
-
-
+        for (WebElement tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
+            System.out.println("Transaction reference: " + tableRow.getText());
+            assertThat(tableRow.getText()).matches(transactionReference);
+        }
     }
 
-    @Given("^I click on No. of Alerts hyperlink for the searched alerts$")
-    public void iClickOnNoOfAlertsHyperlinkForTheSearchedAlerts() {
+    @When("^I click on the searched alert hyperlink$")
+    public void iClickOnTheSearchedAlertHyperlink() {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.getListOfAlertsSearchResults();
-        System.out.println(transactionWorklistPage.getListOfAlertsSearchResults());
+        transactionWorklistPage.clickAlertHyperlink();
     }
 
     @Then("^I see a match in the All Matches section with (.*) in Check Name column$")
     public void iSeeAMatchInTheAllMatchesSectionWithCheckNameInCheckNameColumn(String checkName) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        assertThat(checkName).matches(transactionWorklistPage.getAlertDetailsCheckName());
+        for (WebElement tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
+            System.out.println("check_name field: " + tableRow.getText());
+            System.out.println("expected: " + checkName);
+            assertThat(tableRow.getText()).matches(checkName);
+        }
     }
 
     @Then("^I see that (.*) highlighted in yellow in the match's entry$")
     public void iSeeThatMatchTextHighlightedInYellowInTheMatchSEntry(String matchText) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        assertThat(matchText).matches(transactionWorklistPage.getYellowText());
+        for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
+            System.out.println("match_data field: " + highlitedText.getText());
+            System.out.println("expected: " + matchText);
+            assertThat(highlitedText.getText()).containsMatch(matchText);
+        }
     }
-
 }

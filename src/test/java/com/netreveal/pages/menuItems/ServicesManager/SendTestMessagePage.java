@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.ServicesManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.tmatesoft.svn.core.SVNDirEntry;
@@ -13,7 +14,12 @@ import org.tmatesoft.svn.core.io.SVNRepository;
 import org.tmatesoft.svn.core.io.SVNRepositoryFactory;
 import org.tmatesoft.svn.core.wc.SVNWCUtil;
 
+import java.awt.*;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.StringSelection;
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,6 +42,9 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
 
     @FindBy(css = ".success")
     private WebElement successMessage;
+
+    @FindBy(xpath = "//div[@class='success' and contains(text(), 'Action completed successfully.')]")
+    private WebElement messageSentSuccesfullyNotification;
 
     public void fillMessageFieldHardcoded() {
         String hardcodedMessage = "test";
@@ -63,7 +72,6 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         }
         return fileContent.toString();
     }
-
 
     public void clickOnSend() {
         send.click();
@@ -105,5 +113,20 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         } catch (SVNException | IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void sendTestMessageFromFile(String message) throws IOException {
+        String testMessageText = new String(Files.readAllBytes(Paths.get(message)));
+        Toolkit toolkit = Toolkit.getDefaultToolkit();
+        Clipboard clipboard = toolkit.getSystemClipboard();
+        StringSelection copiedString = new StringSelection(testMessageText);
+        clipboard.setContents(copiedString, null);
+        messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
+        messageTextField.sendKeys(Keys.CLEAR);
+        send.click();
+    }
+
+    public void checkIfMessageWasSuccesfullySent() {
+        waits.waitForElementVisibility(messageSentSuccesfullyNotification);
     }
 }
