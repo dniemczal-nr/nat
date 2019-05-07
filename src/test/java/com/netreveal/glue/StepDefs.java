@@ -10,6 +10,7 @@ import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
+import com.netreveal.support.DatabaseConnection;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -24,6 +25,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -335,6 +337,18 @@ public class StepDefs {
             System.out.println("match_data field: " + highlitedText.getText());
             System.out.println("expected: " + matchText);
             assertThat(highlitedText.getText()).containsMatch(matchText);
+        }
+    }
+
+    @Then("^I see that the match with transaction reference: (.*) was created against index: (.*)$")
+    public void iSeeThatTheMatchWithTransactionReferenceTransactionReferenceWasCreatedAgainstIndexIndex(
+                String transactionReference, String indexName) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        databaseConnection.openConnection();
+        databaseConnection.closeConnection();
+        for (String result: databaseConnection.getIndexNameFromDB(transactionReference)) {
+            System.out.println("index found: " + result);
+            System.out.println("expected: " + indexName);
         }
     }
 }
