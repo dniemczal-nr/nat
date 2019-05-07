@@ -340,15 +340,30 @@ public class StepDefs {
         }
     }
 
+    @Then("^I found match's entry with transaction reference: (.*) and check name: (.*) in database$")
+    public void iFoundMatchSEntryWithTransactionReferenceTransactionReferenceAndCheckNameCheckNameInDatabase(
+            String transactionReference, String checkName) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        for (String result: databaseConnection.getDbCheckNameResultList(transactionReference, checkName)) {
+            System.out.println("check_name found: " + result);
+            System.out.println("check_name expected: " + checkName);
+            assertThat(result).matches(checkName);
+        }
+        for (String result: databaseConnection.getDbdbContentResultList(transactionReference, checkName)) {
+            System.out.println("content found: " + result);
+            System.out.println("content expected: " + transactionReference);
+            assertThat(result).containsMatch(transactionReference);
+        }
+    }
+
     @Then("^I see that the match with transaction reference: (.*) was created against index: (.*)$")
     public void iSeeThatTheMatchWithTransactionReferenceTransactionReferenceWasCreatedAgainstIndexIndex(
                 String transactionReference, String indexName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        databaseConnection.openConnection();
-        databaseConnection.closeConnection();
         for (String result: databaseConnection.getIndexNameFromDB(transactionReference)) {
             System.out.println("index found: " + result);
-            System.out.println("expected: " + indexName);
+            System.out.println("index expected: " + indexName);
+            assertThat(result).matches(indexName);
         }
     }
 }

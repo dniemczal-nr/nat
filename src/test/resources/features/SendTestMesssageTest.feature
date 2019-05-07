@@ -19,9 +19,8 @@ Feature: Verification of the detection checks connected with index ofac_name
    # When I click on the searched alert hyperlink
    # Then I see a match in the All Matches section with <check name> in Check Name column
    # And I see that <match text> highlighted in yellow in the match's entry
-   # Given I search for a match in the data base
-   # When I found match's entry in data base
-    Then I see that the match with transaction reference: <transaction reference> was created against index: <index>
+    Then I found match's entry with transaction reference: <transaction reference> and check name: <check name> in database
+   # Then I see that the match with transaction reference: <transaction reference> was created against index: <index>
 
     Examples:
       | message          | transaction reference | check name | match text | index   |
