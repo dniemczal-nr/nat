@@ -13,7 +13,7 @@ public class DatabaseConnection {
     private String basicQuery = "from "
             + "check_definition cd, "
             + "wlm_rule_alert wra, "
-            + "alerting_transaction at, "
+            + "alerting_transaction1 at, "
             + "alert_match am, "
             + "check_reason cr, "
             + "list_check lc, "
@@ -50,11 +50,12 @@ public class DatabaseConnection {
     public List<String> getIndexNameFromDB(String transactionReference) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "select distinct li.index_name "
+        String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by alert_date desc)"
+                + "select distinct li.index_name"
                 + basicQuery
                 + "and at.content like '%20 = "
-                + transactionReference
-                + "%'";
+                + transactionReference + "%'"
+                + "and rownum = 1";
         ResultSet rset = stmt.executeQuery(strSelect);
         List<String> resultList = new ArrayList<>();
         while (rset.next()) {
@@ -65,17 +66,19 @@ public class DatabaseConnection {
         return resultList;
     }
 
-    public List<String> getDbCheckNameResultList(
+    public List<String> getCheckNameFromDb(
             String transactionReference, String checkName) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "select cd.check_name, "
-                + "at.content "
+        String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by alert_date desc)"
+                + "select cd.check_name,"
+                + "at.content"
                 + basicQuery
                 + "and at.content like '%20 = "
-                + transactionReference + "%'"
+                + transactionReference + "%' "
                 + "and cd.check_name = '"
-                + checkName + "'";
+                + checkName + "' "
+                + "and rownum = 1";
         ResultSet rset = stmt.executeQuery(strSelect);
         List<String> dbCheckNameResultList = new ArrayList<>();
         while (rset.next()) {
@@ -86,17 +89,19 @@ public class DatabaseConnection {
         return dbCheckNameResultList;
     }
 
-    public List<String> getDbdbContentResultList(
+    public List<String> getMessageContentFromDb(
             String transactionReference, String checkName) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "select cd.check_name, "
+        String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by alert_date desc)"
+                + "select cd.check_name, "
                 + "at.content "
                 + basicQuery
                 + "and at.content like '%20 = "
-                + transactionReference + "%'"
+                + transactionReference + "%' "
                 + "and cd.check_name = '"
-                + checkName + "'";
+                + checkName + "' "
+                + "and rownum = 1";
         ResultSet rset = stmt.executeQuery(strSelect);
         List<String> dbContentResultList = new ArrayList<>();
         while (rset.next()) {
@@ -105,5 +110,27 @@ public class DatabaseConnection {
         }
         closeConnection();
         return dbContentResultList;
+    }
+
+    public String getAlertIdFromDb(String transactionReference) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "with alert_header1 as (select * from alert_header order by alert_identifier desc)"
+                + "select ah.alert_identifier "
+                + "from "
+                + "alerting_transaction at, "
+                + "alert_header1 ah "
+                + "where "
+                + "at.txn_id = ah.at_message_identifier "
+                + "and at.content like '%20 = "
+                + transactionReference + "%' "
+                + "and rownum = 1";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String DbAlertIdentifier = null;
+        while (rset.next()) {
+            DbAlertIdentifier = rset.getString("ALERT_IDENTIFIER");
+        }
+        closeConnection();
+        return DbAlertIdentifier;
     }
 }

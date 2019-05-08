@@ -314,10 +314,11 @@ public class StepDefs {
         }
     }
 
-    @When("^I click on the searched alert hyperlink$")
-    public void iClickOnTheSearchedAlertHyperlink() {
+    @When("^I click on the searched alert hyperlink containing (.*)$")
+    public void iClickOnTheSearchedAlertHyperlinkContainingTransactionReference(
+            String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.clickAlertHyperlink();
+        transactionWorklistPage.clickSearchedAlertHyperlink(transactionReference);
     }
 
     @Then("^I see a match in the All Matches section with (.*) in Check Name column$")
@@ -344,12 +345,12 @@ public class StepDefs {
     public void iFoundMatchSEntryWithTransactionReferenceTransactionReferenceAndCheckNameCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        for (String result: databaseConnection.getDbCheckNameResultList(transactionReference, checkName)) {
+        for (String result : databaseConnection.getCheckNameFromDb(transactionReference, checkName)) {
             System.out.println("check_name found: " + result);
             System.out.println("check_name expected: " + checkName);
             assertThat(result).matches(checkName);
         }
-        for (String result: databaseConnection.getDbdbContentResultList(transactionReference, checkName)) {
+        for (String result : databaseConnection.getMessageContentFromDb(transactionReference, checkName)) {
             System.out.println("content found: " + result);
             System.out.println("content expected: " + transactionReference);
             assertThat(result).containsMatch(transactionReference);
@@ -358,9 +359,9 @@ public class StepDefs {
 
     @Then("^I see that the match with transaction reference: (.*) was created against index: (.*)$")
     public void iSeeThatTheMatchWithTransactionReferenceTransactionReferenceWasCreatedAgainstIndexIndex(
-                String transactionReference, String indexName) throws SQLException {
+            String transactionReference, String indexName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        for (String result: databaseConnection.getIndexNameFromDB(transactionReference)) {
+        for (String result : databaseConnection.getIndexNameFromDB(transactionReference)) {
             System.out.println("index found: " + result);
             System.out.println("index expected: " + indexName);
             assertThat(result).matches(indexName);

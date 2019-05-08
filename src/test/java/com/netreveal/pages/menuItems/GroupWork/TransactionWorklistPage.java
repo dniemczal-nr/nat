@@ -1,10 +1,12 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.DatabaseConnection;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
@@ -47,9 +49,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "Send_spanicon")
     private WebElement sendButton;
 
-    @FindBy(partialLinkText = "WSR")
-    private WebElement alertHyperlink;
-
     private void clickMaximiseButton() {
         waits.waitForElementVisibility(maximiseButton);
         waits.waitForElementToBeClickable(maximiseButton);
@@ -71,8 +70,11 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         return filterResultsTableRowsList;
     }
 
-    public void clickAlertHyperlink() {
-        waits.waitForElementVisibility(alertHyperlink);
+    public void clickSearchedAlertHyperlink(String transactionReference) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
+        final String alertIdFromDb = databaseConnection.getAlertIdFromDb(transactionReference);
+        WebElement alertHyperlink = driver.findElement(By.linkText(alertIdFromDb));
         alertHyperlink.click();
     }
 
