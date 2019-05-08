@@ -51,7 +51,7 @@ public class DatabaseConnection {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by alert_date desc)"
-                + "select distinct li.index_name"
+                + "select distinct li.index_name "
                 + basicQuery
                 + "and at.content like '%20 = "
                 + transactionReference + "%'"
@@ -71,8 +71,8 @@ public class DatabaseConnection {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by alert_date desc)"
-                + "select cd.check_name,"
-                + "at.content"
+                + "select cd.check_name, "
+                + "at.content "
                 + basicQuery
                 + "and at.content like '%20 = "
                 + transactionReference + "%' "
