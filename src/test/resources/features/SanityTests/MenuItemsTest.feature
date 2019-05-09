@@ -119,7 +119,6 @@ Feature: NetReveal Menu Items test
       | Administration->Queuing and Routing->Manage Expressions                       | Manage Expressions                                |
       | Administration->Queuing and Routing->Import Configuration                     | Import Workflow Rules Configuration               |
       | Administration->Queuing and Routing->Export Configuration                     | Export Configuration                              |
-      | Administration->Queuing and Routing->Reload Configuration                     |                                                   |
 
       | Application Builder->View All Applications                                    | Application List                                  |
       | Application Builder->New Application                                          | Application : Create                              |
@@ -127,7 +126,6 @@ Feature: NetReveal Menu Items test
       | Application Builder->Wizards->Field Generator                                 | Generate Fields                                   |
       | Application Builder->Import Application                                       | Upload                                            |
       | Application Builder->Application Parameters                                   | Application Parameters                            |
-      | Application Builder->Reload Applications                                      | Application List                                  |
       | Application Builder->Search->Recently Changed                                 | Recently Changed                                  |
       | Application Builder->Search->General Search                                   | Screen Search                                     |
       | Application Builder->Set up->Config Objects                                   | Config Objects                                    |
@@ -143,7 +141,6 @@ Feature: NetReveal Menu Items test
       | Workflow Configurator->Import Workflows                                       | Workflow Import/Export                            |
       | Workflow Configurator->Export Workflows                                       | Workflow Configurator                             |
       | Workflow Configurator->Merge Workflows                                        | Workflow Configurator                             |
-      | Workflow Configurator->Reload Workflows                                       | Workflow Configurator                             |
       | Workflow Configurator->Consistency Checking Tools                             | Consistency Checking Tools                        |
 
       | Watchlist Manager->Lists->Standard Lists                                      | Standard List Manager                             |
@@ -172,7 +169,6 @@ Feature: NetReveal Menu Items test
       | Watchlist Manager->Match Exclusion->Match Exclusion Rules                     | Match Exclusion Rules                             |
       | Watchlist Manager->Match Exclusion->Recorded Match Exclusions                 | Recorded Match Exclusions                         |
       | Watchlist Manager->Match Exclusion->Match Exclusion Groups                    | Match Exclusion Groups                            |
-      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration      | Reload Match Exclusion Configuration              |
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration      | Export Match Exclusion Configuration              |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration      | Import Match Exclusion Configuration              |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker              | Match Exclusion Rule Checker                      |
@@ -208,7 +204,6 @@ Feature: NetReveal Menu Items test
       | Services Manager->Services Configuration                                      | Services Manager                                  |
       | Services Manager->Import Configuration                                        | Import Configuration                              |
       | Services Manager->Export Configuration                                        | Services Manager                                  |
-      | Services Manager->Reload Configuration                                        |                                                   |
       | Services Manager->Send Test Message                                           | Send Real-Time Message                            |
       | Services Manager->Error Log                                                   | Services Manager Error Log                        |
       | Services Manager->Operations->Monitoring Configuration                        | Operations Monitoring Details                     |
@@ -219,7 +214,6 @@ Feature: NetReveal Menu Items test
       | Command And Control->Configuration                                            | Command And Control                               |
       | Command And Control->Export Configuration                                     | Command And Control                               |
       | Command And Control->Import Configuration                                     | Import Configuration                              |
-      | Command And Control->Reload Configuration                                     |                                                   |
       | Command And Control->Report Builder                                           | Report Builder                                    |
       | Command And Control->Metric Jobs                                              | Metric Populator Jobs                             |
 
