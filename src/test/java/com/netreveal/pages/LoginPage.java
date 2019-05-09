@@ -1,7 +1,9 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -19,7 +21,11 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "/html/body/h1")
     private WebElement loginFormTitle;
 
+    @FindBy(xpath = "//div[@class='warning']")
+    private WebElement warning;
+
     protected Waits waits = new Waits();
+    private Utils utils = new Utils();
 
     private void fillUsernameAndPassword(String username, String password) {
         usernameField.sendKeys(username);
@@ -39,7 +45,13 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     public void loginToNetReveal(String username, String password) {
-        fillUsernameAndPassword(username, password);
-        loginButton.click();
+        if (!(utils.isElementPresent(By.xpath("//button[@title='Search']")))) {
+            fillUsernameAndPassword(username, password);
+            loginButton.click();
+            if (utils.isElementPresent(By.xpath("//div[@class='warning']")) && warning.isDisplayed()) {
+                System.out.println("Login Failed.");
+                driver.quit();
+            }
+        }
     }
 }
