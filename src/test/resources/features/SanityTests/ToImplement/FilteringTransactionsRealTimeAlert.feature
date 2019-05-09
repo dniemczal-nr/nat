@@ -3,7 +3,6 @@
 @ignore
 @RT
 @NetReveal
-@NetRevealSanity
 @NoWLM
 @P1
 Feature: NetReveal sanity tests - Batch Message Uploading To Server

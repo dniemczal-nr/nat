@@ -3,7 +3,6 @@
 @ignore
 @Batch
 @NetReveal
-@NetRevealSanity
 @NoWLM
 @P1
 Feature: NetReveal sanity tests - Batch Processing (Customer rescore)

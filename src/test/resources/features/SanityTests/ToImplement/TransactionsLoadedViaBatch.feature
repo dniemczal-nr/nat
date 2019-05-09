@@ -2,7 +2,6 @@
 
 @ignore
 @Batch
-@NetRevealSanity
 @NoWLM
 @P1
 Feature: NetReveal sanity tests - Transactions loaded via Batch (Swift)

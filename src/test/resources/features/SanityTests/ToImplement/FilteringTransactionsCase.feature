@@ -3,7 +3,6 @@
 @ignore
 @FilteringTransactions
 @NetReveal
-@NetRevealSanity
 @NoWLM
 @P1
 Feature: NetReveal sanity tests - Filtering Transactions Case

@@ -2,7 +2,6 @@
 
 @ignore
 @Sanctions
-@NetRevealSanity
 @NoWLM
 @P1
 Feature: NetReveal sanity tests - Sanctions And PEP Alerts

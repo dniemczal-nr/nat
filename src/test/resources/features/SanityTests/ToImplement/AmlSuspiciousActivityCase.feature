@@ -3,7 +3,6 @@
 @ignore
 @Aml
 @NetReveal
-@NetRevealSanity
 @NoWLM
 @P1
 Feature: NetReveal sanity tests - Aml Suspicious Activity Case
