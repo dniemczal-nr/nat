@@ -139,4 +139,16 @@ public class Config {
     public static String getUserDataAmlInvestigatorPassword() {
         return getProperty(sUserDataAdminPassword, false);
     }
+
+    public static String getDbUrl() {
+        return dbUrl;
+    }
+
+    public static String getDbUser() {
+        return dbUser;
+    }
+
+    public static String getDbPassword() {
+        return dbPassword;
+    }
 }

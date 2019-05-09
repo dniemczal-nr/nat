@@ -1,14 +1,17 @@
 package com.netreveal.support;
 
+import com.util.Config;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class DatabaseConnection {
 
-    private String url = "jdbc:oracle:thin:@IEDC1NKMORA03:1521:or122dv";
-    private String user = "NORDEA_UPGR_04";
-    private String password = "NORDEA_UPGR_04";
+    private String dbUrl = Config.getDbUrl();
+    private String dbUser = Config.getDbUser();
+    private String dbPassword = Config.getDbPassword();
+
     private Connection connection = null;
     private String basicQuery = "from "
             + "check_definition cd, "
@@ -37,7 +40,7 @@ public class DatabaseConnection {
             e.printStackTrace();
         }
         try {
-            connection = DriverManager.getConnection(url, user, password);
+            connection = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
         } catch (SQLException e) {
             e.printStackTrace();
         }

@@ -309,7 +309,6 @@ public class StepDefs {
     public void searchedAlertTransactionReferenceIsDisplayedInSelectedTransactionsSection(String transactionReference) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         for (WebElement tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
-            System.out.println("Transaction reference: " + tableRow.getText());
             assertThat(tableRow.getText()).matches(transactionReference);
         }
     }
@@ -325,8 +324,6 @@ public class StepDefs {
     public void iSeeAMatchInTheAllMatchesSectionWithCheckNameInCheckNameColumn(String checkName) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         for (WebElement tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
-            System.out.println("check_name field: " + tableRow.getText());
-            System.out.println("expected: " + checkName);
             assertThat(tableRow.getText()).matches(checkName);
         }
     }
@@ -335,8 +332,6 @@ public class StepDefs {
     public void iSeeThatMatchTextHighlightedInYellowInTheMatchSEntry(String matchText) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
-            System.out.println("match_data field: " + highlitedText.getText());
-            System.out.println("expected: " + matchText);
             assertThat(highlitedText.getText()).containsMatch(matchText);
         }
     }
@@ -346,13 +341,9 @@ public class StepDefs {
             String transactionReference, String checkName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String result : databaseConnection.getCheckNameFromDb(transactionReference, checkName)) {
-            System.out.println("check_name found: " + result);
-            System.out.println("check_name expected: " + checkName);
             assertThat(result).matches(checkName);
         }
         for (String result : databaseConnection.getMessageContentFromDb(transactionReference, checkName)) {
-            System.out.println("content found: " + result);
-            System.out.println("content expected: " + transactionReference);
             assertThat(result).containsMatch(transactionReference);
         }
     }
@@ -362,8 +353,6 @@ public class StepDefs {
             String transactionReference, String indexName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String result : databaseConnection.getIndexNameFromDB(transactionReference)) {
-            System.out.println("index found: " + result);
-            System.out.println("index expected: " + indexName);
             assertThat(result).matches(indexName);
         }
     }

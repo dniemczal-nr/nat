@@ -30,4 +30,8 @@ public class Constants {
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
     public static final String sUserDataAmlInvestigatorUsername = "userDataAmlInvestigatorUsername";
     public static final String sUserDataAmlInvestigatorPassword = "userDataAmlInvestigatorPassword";
+
+    public static String dbUrl = "jdbc:oracle:thin:@IEDC1NKMORA03:1521:or122dv";
+    public static String dbUser = "NORDEA_UPGR_04";
+    public static String dbPassword = "NORDEA_UPGR_04";
 }
