@@ -140,9 +140,7 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
-    public static String getDbUrl() {
-        return dbUrl;
-    }
+    public static String getDbUrl() { return dbUrl; }
 
     public static String getDbUser() {
         return dbUser;

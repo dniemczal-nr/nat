@@ -6,7 +6,7 @@ public class Constants {
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
 
-    public static final String sDefaultAppHostname = "IEDC1NKMDEVV0557";
+    public static final String sDefaultAppHostname = "IEDC1NKMDEVV0422";
     public static final String sDefaultAppPort = "9090";
     public static final String appsLoginURL = "/netreveal/login.do";
 
@@ -31,7 +31,9 @@ public class Constants {
     public static final String sUserDataAmlInvestigatorUsername = "userDataAmlInvestigatorUsername";
     public static final String sUserDataAmlInvestigatorPassword = "userDataAmlInvestigatorPassword";
 
-    public static String dbUrl = "jdbc:oracle:thin:@IEDC1NKMORA03:1521:or122dv";
-    public static String dbUser = "NORDEA_UPGR_04";
-    public static String dbPassword = "NORDEA_UPGR_04";
+    public static String dbUrl = "jdbc:oracle:thin:@IEDC1NKMORAV10:1521:or122dv1";
+    public static String dbUser = "NORDEA_UPGR_03";
+    public static String dbPassword = "NORDEA_UPGR_03";
+
+    public static final String sQueriesPath = "/com/netreveal/support/queries/";
 }
