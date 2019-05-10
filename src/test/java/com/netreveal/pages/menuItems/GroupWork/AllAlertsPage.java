@@ -46,6 +46,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(xpath = "//th[@class=\"AGE_IN_DAYS sorting ui-state-default\"]/div[@class=\"DataTables_sort_wrapper\"]")
+    private WebElement ageInDaysColumn;
+
     public void clickSearch() {
         searchButton.click();
     }
@@ -67,5 +70,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         supplementaryAttributesLabel.click();
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+    }
+
+    public Boolean checkOpenForColumn(String name) {
+        return ageInDaysColumn.getText().equals(name);
     }
 }

@@ -132,11 +132,11 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
-    public static String getUserDataAmlInvestigatorUsername() {
-        return getProperty(sUserDataAdminUsername, false);
+    public static String getUserDataAmlInquiryUsername() {
+        return getProperty(sUserDataAmlInquiryUsername, false);
     }
 
-    public static String getUserDataAmlInvestigatorPassword() {
-        return getProperty(sUserDataAdminPassword, false);
+    public static String getUserDataAmlInquiryPassword() {
+        return getProperty(sUserDataAmlInquiryPassword, false);
     }
 }

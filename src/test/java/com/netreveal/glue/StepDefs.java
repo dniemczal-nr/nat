@@ -66,12 +66,12 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "amlinvestigator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword());
+            case "amlinquiry":
+                loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
+                        Config.getUserDataAmlInquiryPassword());
                 break;
             default:
-                System.out.println("Enter the correct user type: [admin, amlinvestigator]");
+                System.out.println("Enter the correct user type: [admin, AmlInquiry]");
                 break;
         }
     }
@@ -281,5 +281,11 @@ public class StepDefs {
         Path tempPath = Paths.get(filePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
         assertThat(utils.isWordInTheFile(word, path)).isFalse();
+    }
+
+    @Then("^In the Matching Alerts section table there should be a column \"([^\"]*)\"$")
+    public void inTheMatchingAlertsSectionTableThereShouldBeAColumn(String name) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkOpenForColumn(name)).isTrue();
     }
 }
