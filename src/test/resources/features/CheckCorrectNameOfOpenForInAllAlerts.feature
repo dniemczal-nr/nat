@@ -4,6 +4,7 @@
 @NetRevealNonSanity
 @P2
 @CorrectName
+@AllAlerts
 @EBE000283-159
 
 Feature: Checking if the Open for (in days) column has the correct French name: Ouverte depuis (jours) in All Alerts.
@@ -11,7 +12,6 @@ Feature: Checking if the Open for (in days) column has the correct French name: 
   Background:
     Given I open NetReveal Environment
 
-  @NetReveal
   Scenario: Open for (in days) column has the correct French name
     When I log into NetReveal as "amlinquiry"
     And I am on Main Menu
