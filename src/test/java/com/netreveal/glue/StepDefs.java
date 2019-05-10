@@ -21,7 +21,6 @@ import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -280,17 +279,16 @@ public class StepDefs {
         assertThat(utils.isWordInTheFile(word, path)).isFalse();
     }
 
-    @Given("^I have a test message (.*) available in SVN$")
-    public void iHaveATestMessageMessageAvailableInSVN(String message) {
-        File testMessage = new File(message);
-        boolean exists = testMessage.exists();
-        assertThat(exists).isTrue();
+    @Given("^I have file (.*) available in SVN$")
+    public void iHaveFileFilenameAvailableInSVN(String filename) {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        assertThat(assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename).isEmpty()));
     }
 
-    @When("^I send this (.*) through NetReveal$")
-    public void iSendThisMessageThroughNetReveal(String message) throws IOException {
+    @When("^I send this (.*) through NetReveal SVN$")
+    public void iSendThisFilenameThroughNetRevealSVN(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.sendTestMessageFromFile(message);
+        sendTestMessagePage.sendMessageFromFileFromSvn(filename);
     }
 
     @When("^The message gets successfully processed$")
@@ -355,20 +353,5 @@ public class StepDefs {
         for (String result : databaseConnection.getIndexNameFromDB(transactionReference)) {
             assertThat(result).matches(indexName);
         }
-    }
-
-    @When("^I see file (.*) in SVN$")
-    public void iSeeFileFilenameInSVN(String filename) {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename)).isEmpty();
-        System.out.println(sendTestMessagePage.getMessageFromFileFromSvn(filename));
-    }
-
-    @When("^I send this (.*) through NetReveal SVN$")
-    public void iSendThisFilenameThroughNetRevealSVN(String filename) throws IOException {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.sendTestMessageFromFileSVN(filename);
-
-
     }
 }

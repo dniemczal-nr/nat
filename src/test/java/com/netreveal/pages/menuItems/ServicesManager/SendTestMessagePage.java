@@ -116,17 +116,6 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         }
     }
 
-    public void sendTestMessageFromFile(String message) throws IOException {
-        String testMessageText = new String(Files.readAllBytes(Paths.get(message)));
-        Toolkit toolkit = Toolkit.getDefaultToolkit();
-        Clipboard clipboard = toolkit.getSystemClipboard();
-        StringSelection copiedString = new StringSelection(testMessageText);
-        clipboard.setContents(copiedString, null);
-        messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
-        messageTextField.sendKeys(Keys.CLEAR);
-        send.click();
-    }
-
     public void checkIfMessageWasSuccesfullySent() {
         waits.waitForElementVisibility(messageSentSuccesfullyNotification);
     }
@@ -168,11 +157,19 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         return message;
     }
 
-    public void sendTestMessageFromFileSVN(String filename) throws IOException {
-        String messageDirectory = Config.getSvnMessageDirectory() + "/" + filename + ".txt";
-        // String testMessageText = new String(Files.readAllBytes(Paths.get(messageDirectory)));
-        System.out.println(messageDirectory);
-        /*
+    public void sendMessageFromFileFromSvn(String filename) {
+        String message = getMessageFromFileFromSvn(filename);
+        Toolkit toolkit = Toolkit.getDefaultToolkit();
+        Clipboard clipboard = toolkit.getSystemClipboard();
+        StringSelection copiedString = new StringSelection(message);
+        clipboard.setContents(copiedString, null);
+        messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
+        messageTextField.sendKeys(Keys.CLEAR);
+        send.click();
+    }
+
+    public void sendTestMessageFromFile(String message) throws IOException {
+        String testMessageText = new String(Files.readAllBytes(Paths.get(message)));
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Clipboard clipboard = toolkit.getSystemClipboard();
         StringSelection copiedString = new StringSelection(testMessageText);
@@ -180,6 +177,5 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
         messageTextField.sendKeys(Keys.CLEAR);
         send.click();
-        */
     }
 }
