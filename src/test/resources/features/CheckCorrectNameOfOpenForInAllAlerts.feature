@@ -4,6 +4,7 @@
 @NetRevealNonSanity
 @P2
 @CorrectName
+@AllAlerts
 @EBE000283-159
 
 Feature: Checking if the Open for (in days) column has the correct French name: Ouverte depuis (jours) in All Alerts.

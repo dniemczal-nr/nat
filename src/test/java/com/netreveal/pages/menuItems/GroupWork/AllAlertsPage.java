@@ -49,6 +49,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//th[@class=\"AGE_IN_DAYS sorting ui-state-default\"]/div[@class=\"DataTables_sort_wrapper\"]")
     private WebElement ageInDaysColumn;
 
+    @FindBy(xpath = "//a[@id=\"ToolTables_EIM_AlertsSearchResults_interactiveListTable_8\"]/span")
+    private WebElement plusMinusColumns;
+
+    @FindBy(xpath = "//a[@id=\"ToolTables_EIM_AlertsSearchResults_interactiveListTable_25\"]/input")
+    private WebElement descriptionCheckbox;
+
+    @FindBy(xpath = "//div[@class=\"DTTT_collection_background\"]")
+    private WebElement background;
+
+    @FindBy(xpath = "//th[@class=\"DESCRIPTION sorting ui-state-default\"]")
+    private WebElement descriptionLabel;
+
     public void clickSearch() {
         searchButton.click();
     }
@@ -74,5 +86,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public Boolean checkOpenForColumn(String name) {
         return ageInDaysColumn.getText().equals(name);
+    }
+
+    public void selectDescriptionToBeVisible() {
+        plusMinusColumns.click();
+        if (!(descriptionCheckbox.isSelected())) {
+            descriptionCheckbox.click();
+        }
+        background.click();
+        waits.waitForElementInvisibility(descriptionCheckbox);
+        waits.waitForElementVisibility(descriptionLabel);
+    }
+
+    public void selectDescriptionToBeInvisible() {
+        plusMinusColumns.click();
+        if (descriptionCheckbox.isSelected()) {
+            descriptionCheckbox.click();
+        }
+        background.click();
+        waits.waitForElementInvisibility(descriptionCheckbox);
+    }
+
+    public boolean isDescriptionVisible() {
+        return utils.isElementPresent(By.xpath("//th[@class='DESCRIPTION sorting ui-state-default']"));
     }
 }

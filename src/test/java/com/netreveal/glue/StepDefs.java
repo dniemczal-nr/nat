@@ -8,12 +8,14 @@ import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
+import com.netreveal.pages.menuItems.MyWork.MyAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -41,6 +43,7 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
+    private MyAlertsPage myAlertsPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private UserDetailPage userDetailPage;
@@ -287,5 +290,29 @@ public class StepDefs {
     public void inTheMatchingAlertsSectionTableThereShouldBeAColumn(String name) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.checkOpenForColumn(name)).isTrue();
+    }
+
+    @Then("^In the My Alerts section table there should be a column \"([^\"]*)\"$")
+    public void inTheMyAlertsSectionTableThereShouldBeAColumn(String name) {
+        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        assertThat(myAlertsPage.checkOpenForColumn(name)).isTrue();
+    }
+
+    @And("^I double-check if Description column can be added to all alerts$")
+    public void iDoubleCheckIfDescriptionColumnCanBeAddedToAllAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectDescriptionToBeVisible();
+        assertThat(allAlertsPage.isDescriptionVisible()).isTrue();
+        allAlertsPage.selectDescriptionToBeInvisible();
+        assertThat(allAlertsPage.isDescriptionVisible()).isFalse();
+    }
+
+    @And("^I double-check if Description column can be added to my alerts$")
+    public void iDoubleCheckIfDescriptionColumnCanBeAddedToMyAlerts() {
+        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        myAlertsPage.selectDescriptionToBeVisible();
+        assertThat(myAlertsPage.isDescriptionVisible()).isTrue();
+        myAlertsPage.selectDescriptionToBeInvisible();
+        assertThat(myAlertsPage.isDescriptionVisible()).isFalse();
     }
 }
