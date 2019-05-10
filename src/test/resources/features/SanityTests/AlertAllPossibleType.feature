@@ -16,15 +16,12 @@ Feature: NetReveal sanity tests - selected type of alerts visible for user
 
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
     When I am providing and submitting a search criteria on All Alerts:
-      | field         | value            |
-      | Type/Sub-Type | <Type/Sub-Type>  |
-      | Alert Source  | <Alert Source>   |
+      | field         | value           |
+      | Type/Sub-Type | <Type/Sub-Type> |
+      | Alert Source  | <Alert Source>  |
     Then I see at least: "2" rows in All Alerts section
 
     Examples:
-      | Type/Sub-Type          | Alert Source |
-      | AML                    |              |
-      | CDD                    |              |
-#      | Filtering Transactions | Real Time    |
-      | Filtering Transactions | Batch        |
-      | Sanctions & PEP        | Batch        |
+      | Type/Sub-Type             | Alert Source |
+      | AML                       |              |
+      | AML - Suspicious Activity |              |

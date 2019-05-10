@@ -20,14 +20,13 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(id = "screenId")
     private WebElement footer;
 
-    @FindBy(xpath = "//button[@title=\"Search\"]")
+    @FindBy(xpath = "//div[@class=\"pi-button-body\"]")
     private WebElement ftsSearchButton;
 
-    @FindBy(name = "FTS_SEARCH_TEXT")
+    @FindBy(xpath = "//input[@class=\"nw-search-box-input pi-text-box\"]")
     private WebElement ftsSearchTextBox;
 
     public Utils utils = new Utils();
-
     public Waits waits = new Waits();
 
     public static CommonNetRevealPage initCommonNetRevealPage() {

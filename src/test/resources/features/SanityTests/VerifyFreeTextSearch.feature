@@ -11,8 +11,12 @@ Feature: NetReveal Free Text Search Verification
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
-    Then I verify that the customer: "AMERY MEDLOCK" exists
-    And I verify that the account: "PEMBROKE DIEHL-6-19920522" exists
+#    And I am on Main Menu
+#    And I open menu item: "Back Office->Subjects->Counterparts / FSGs"
+#    Then I verify that the customer: "Customer MTE 4 CAI001" exists
+#    When I am on Main Menu
+#    And I open menu item: "Back Office->Accounts"
+#    And I verify that the account: "PEMBROKE DIEHL-6-19920522" exists
 
   Scenario Outline:
     When I search for "<name>" using free text search
@@ -20,5 +24,5 @@ Feature: NetReveal Free Text Search Verification
     And I should be able to open and close the show more section of the free text search
     Examples:
       | name                      | type     |
-      | AMERY MEDLOCK             | Customer |
+      | Customer MTE 4 CAI001     | Customer |
       | PEMBROKE DIEHL-6-19920522 | Account  |
