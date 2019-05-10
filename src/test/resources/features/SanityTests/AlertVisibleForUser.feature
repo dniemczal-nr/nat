@@ -1,10 +1,11 @@
 #mvn clean verify -Dtags="@Alerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Alerts
 @NetReveal
 @NetRevealSanity
-@NoWLM
 @P1
+@NoWLM
+@Alerts
+
 Feature: NetReveal sanity tests - alert visible for user
 
   Background:

@@ -2,8 +2,9 @@
 
 @NetReveal
 @NetRevealNonSanity
-@DowJones
 @P2
+@DowJones
+
 Feature: NetReveal Dow Jones import via GUI  tests
 
   Background:

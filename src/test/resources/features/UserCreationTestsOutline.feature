@@ -1,10 +1,12 @@
 #mvn clean verify -Dtags="@UserCreationOutline" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@NetReveal
 @NetRevealNonSanity
+@P2
+@NoWLM
 @UserCreationOutline
 @UserCreation
-@NoWLM
-@P2
+
 Feature: NetReveal user creation
 
   Background:
@@ -15,7 +17,7 @@ Feature: NetReveal user creation
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Create User"
-    And On the page User Create I filling fields with value and random id added to login:
+    And On the page User Create I am filling fields with value and random id added to login:
       | field            | value              |
       | Login            | <Login>            |
       | Password         | <Password>         |
@@ -32,8 +34,8 @@ Feature: NetReveal user creation
     And I am logging out
 
     Examples:
-      | Login                             | Password  | Confirm Password | First Name | Last Name                     | Role                              | Domain | Org_Unit |
-      | wlm_read-only                     | Password1 | Password1        | wlm        | read-only                     | WLM Read-Only                     | WLM    | Group    |
-      | wlm_real-time-investigator        | Password1 | Password1        | wlm        | real-time-investigator        | WLM Real Time Investigator        | WLM    | Group    |
-      | wlm_real-time-senior-investigator | Password1 | Password1        | wlm        | real-time-senior-investigator | WLM Real Time Senior Investigator | WLM    | Group    |
+      | Login                 | Password  | Confirm Password | First Name | Last Name         | Role                  | Domain | Org_Unit     |
+      | wlm_supervisor        | Password1 | Password1        | wlm        | supervisor        | WLM Supervisor        | WLM    | Nordea Group |
+      | wlm_investigator      | Password1 | Password1        | wlm        | investigator      | WLM Investigator      | WLM    | Nordea Group |
+      | wlm_quality-assurance | Password1 | Password1        | wlm        | quality-assurance | WLM Quality Assurance | WLM    | Nordea Group |
 

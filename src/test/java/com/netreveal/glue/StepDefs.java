@@ -90,8 +90,8 @@ public class StepDefs {
         loginPage = mainMenuPage.clickOnLogout();
     }
 
-    @When("^On the page User Create I filling fields with value and random id added to login:$")
-    public void onThePageUserCreateIFillingFieldsWithValueAndRandomIdAddedToLogin(DataTable dataTable) {
+    @When("^On the page User Create I am filling fields with value and random id added to login:$")
+    public void onThePageUserCreateIAmFillingFieldsWithValueAndRandomIdAddedToLogin(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setUser(list);

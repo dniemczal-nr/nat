@@ -31,7 +31,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public Waits waits = new Waits();
 
     public static CommonNetRevealPage initCommonNetRevealPage() {
-        return new CommonNetRevealPage();
+        return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
     public String getsHeaderId() {

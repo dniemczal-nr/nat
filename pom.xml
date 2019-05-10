@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>1.25.1-Version</version>
+    <version>1.26.3-Version</version>
     <name>BEAST</name>
     <description>BAE End-to-end Automation System Tests</description>
     <scm>
@@ -14,7 +14,7 @@
     </scm>
     <properties>
         <!-- Versions need to match those in Frameworkium-core -->
-        <aspectj.version>1.9.1</aspectj.version>
+        <aspectj.version>1.9.2</aspectj.version>
         <allure.version>2.7.0</allure.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
         <threads>1</threads>
@@ -120,9 +120,9 @@
             <version>6.14.3</version>
         </dependency>
         <dependency>
-            <groupId>com.oracle</groupId>
-            <artifactId>ojdbc7</artifactId>
-            <version>12.1.0</version>
+            <groupId>org.apache.tika</groupId>
+            <artifactId>tika-core</artifactId>
+            <version>1.14</version>
         </dependency>
         <dependency>
             <groupId>com.oracle</groupId>
