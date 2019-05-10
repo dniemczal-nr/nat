@@ -356,4 +356,19 @@ public class StepDefs {
             assertThat(result).matches(indexName);
         }
     }
+
+    @When("^I see file (.*) in SVN$")
+    public void iSeeFileFilenameInSVN(String filename) {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename)).isEmpty();
+        System.out.println(sendTestMessagePage.getMessageFromFileFromSvn(filename));
+    }
+
+    @When("^I send this (.*) through NetReveal SVN$")
+    public void iSendThisFilenameThroughNetRevealSVN(String filename) throws IOException {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.sendTestMessageFromFileSVN(filename);
+
+
+    }
 }

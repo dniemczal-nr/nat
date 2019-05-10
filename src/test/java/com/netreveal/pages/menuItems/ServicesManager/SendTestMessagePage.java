@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.ServicesManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.util.Config;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -128,5 +129,57 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
 
     public void checkIfMessageWasSuccesfullySent() {
         waits.waitForElementVisibility(messageSentSuccesfullyNotification);
+    }
+
+    private String getFileContentFromSvn(Collection entries, Map fileProperties,
+                                         SVNRepository repository, String filename)
+            throws IOException, SVNException {
+        String message = "";
+        for (Object entry : entries) {
+            SVNDirEntry file = (SVNDirEntry) entry;
+            if (file.getName().equals(filename)) {
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                repository.getFile(file.getName(), -1, SVNProperties.wrap(fileProperties), baos);
+                message = baos.toString();
+                baos.close();
+                return message;
+            }
+        }
+        return message;
+    }
+
+    public String getMessageFromFileFromSvn(String filename) {
+        DAVRepositoryFactory.setup();
+        String username = getSvnUsername();
+        String password = getSvnPassword();
+        String directory = Config.getSvnMessageDirectory();
+        String message = "";
+        try {
+            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
+                    password.toCharArray());
+            repository.setAuthenticationManager(authManager);
+            Map fileProperties = new HashMap();
+            Collection entries = repository.getDir("", -1, null, (Collection) null);
+            message = getFileContentFromSvn(entries, fileProperties, repository, filename);
+        } catch (SVNException | IOException e) {
+            e.printStackTrace();
+        }
+        return message;
+    }
+
+    public void sendTestMessageFromFileSVN(String filename) throws IOException {
+        String messageDirectory = Config.getSvnMessageDirectory() + "/" + filename + ".txt";
+        // String testMessageText = new String(Files.readAllBytes(Paths.get(messageDirectory)));
+        System.out.println(messageDirectory);
+        /*
+        Toolkit toolkit = Toolkit.getDefaultToolkit();
+        Clipboard clipboard = toolkit.getSystemClipboard();
+        StringSelection copiedString = new StringSelection(testMessageText);
+        clipboard.setContents(copiedString, null);
+        messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
+        messageTextField.sendKeys(Keys.CLEAR);
+        send.click();
+        */
     }
 }
