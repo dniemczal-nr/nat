@@ -15,7 +15,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
-    private WebElement maximiseButton;
+    private WebElement maximiseAndMinimiseButton;
 
     @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
     private WebElement messageTextField;
@@ -49,13 +49,13 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "Send_spanicon")
     private WebElement sendButton;
 
-    private void clickMaximiseButton() {
-        waits.waitForElementToBeClickable(maximiseButton);
-        maximiseButton.click();
+    private void maximiseTransactionWorklistParametersSection() {
+        waits.waitForElementToBeClickable(maximiseAndMinimiseButton);
+        maximiseAndMinimiseButton.click();
     }
 
     public void filterAlertsByTransactionReference(String transactionReference) {
-        clickMaximiseButton();
+        maximiseTransactionWorklistParametersSection();
         waits.waitForElementVisibility(transactionReferenceField);
         transactionReferenceField.sendKeys(transactionReference);
         searchButton.click();

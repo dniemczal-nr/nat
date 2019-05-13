@@ -279,14 +279,14 @@ public class StepDefs {
         assertThat(utils.isWordInTheFile(word, path)).isFalse();
     }
 
-    @Given("^I have file (.*) available in SVN$")
+    @Given("^I have file \"(.*)\" available in SVN$")
     public void iHaveFileFilenameAvailableInSVN(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
 
     @When("^I send this \"(.*)\" through NetReveal SVN$")
-    public void iSendThisFilenameThroughNetRevealSVN(String filename) {
+    public void iSendThisThroughNetRevealSVN(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.sendMessageFromFileFromSvn(filename);
     }
@@ -330,7 +330,7 @@ public class StepDefs {
     }
 
     @Then("^I see that \"(.*)\" highlighted in yellow in the match's entry$")
-    public void iSeeThatHighlightedInYellowInTheMatchSEntry(String matchText) {
+    public void iSeeThatHighlightedInYellowInTheMatchsEntry(String matchText) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
             assertThat(highlitedText.getText()).containsMatch(matchText);
