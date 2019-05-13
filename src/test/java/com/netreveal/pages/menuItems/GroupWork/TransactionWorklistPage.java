@@ -64,6 +64,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public List<WebElement> getListOfDisplayedAlerts() {
         waits.waitForElementVisibility(alertsSearchResultsTable);
+        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
         List<WebElement> filterResultsTableRowsList = alertsSearchResultsTable.findElements(By
                 .xpath("//table[@id='WLM_TransactionWorklist_SelectedTransactions_interactiveListTable']"
                         + "//td[@class=' REFERENCE']"));

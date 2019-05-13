@@ -306,6 +306,7 @@ public class StepDefs {
     @Then("^Searched alert (.*) is displayed in Selected Transactions section$")
     public void searchedAlertTransactionReferenceIsDisplayedInSelectedTransactionsSection(String transactionReference) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        assertThat(transactionWorklistPage.getListOfDisplayedAlerts()).isNotEmpty();
         for (WebElement tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
             assertThat(tableRow.getText()).matches(transactionReference);
         }
@@ -315,6 +316,8 @@ public class StepDefs {
     public void iClickOnTheSearchedAlertHyperlinkContainingTransactionReference(
             String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getAlertIdFromDb(transactionReference)).isNotEmpty();
         transactionWorklistPage.clickSearchedAlertHyperlink(transactionReference);
     }
 
@@ -338,6 +341,8 @@ public class StepDefs {
     public void iFoundMatchSEntryWithTransactionReferenceTransactionReferenceAndCheckNameCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
+        assertThat(databaseConnection.getMessageContentFromDb(transactionReference, checkName)).isNotEmpty();
         for (String result : databaseConnection.getCheckNameFromDb(transactionReference, checkName)) {
             assertThat(result).matches(checkName);
         }
@@ -350,6 +355,7 @@ public class StepDefs {
     public void iSeeThatTheMatchWithTransactionReferenceTransactionReferenceWasCreatedAgainstIndexIndex(
             String transactionReference, String indexName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getIndexNameFromDB(transactionReference)).isNotEmpty();
         for (String result : databaseConnection.getIndexNameFromDB(transactionReference)) {
             assertThat(result).matches(indexName);
         }
