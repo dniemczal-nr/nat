@@ -1,9 +1,9 @@
-# BEAST - BAE Systems
+# NetReveal BEAST - BAE Systems
 
 ## Introduction
 
-BAE End-to-end Automation System Test
-This is Pre-Alpha version of BEAST. Please report bugs here and we will fix them as soon as possible.
+NetReveal BAE End-to-end Automation System Test
+This is alpha version of BEAST. Please report bugs here and we will fix them as soon as possible.
 
 The project unifies previously created BAE Systems AI Technologies for Test Automation.
 

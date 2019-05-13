@@ -11,16 +11,12 @@ import java.util.List;
 
 public class EimCounterpartPage extends CommonNetRevealPage<EimCounterpartPage> {
 
-    @FindBy(id = "EIM_SubjectDetAlertsHeadAlertstab")
-    private WebElement alertsTab;
-
     public static EimCounterpartPage initEimCounterpartPage() {
         return new EimCounterpartPage().get();
     }
 
-    public void clickAlertsTab() {
-        alertsTab.click();
-    }
+    @FindBy(id = "EIM_SubjectDetAlertsHeadAlertstab")
+    private WebElement alertsTab;
 
     @FindBy(id = "main-content")
     private WebElement header;
@@ -69,6 +65,10 @@ public class EimCounterpartPage extends CommonNetRevealPage<EimCounterpartPage> 
 
     public void clickSearch() {
         searchButton.click();
+    }
+
+    public void clickAlertsTab() {
+        alertsTab.click();
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {

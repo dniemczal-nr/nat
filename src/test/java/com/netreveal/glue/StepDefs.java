@@ -288,13 +288,13 @@ public class StepDefs {
         assertThat(utils.isWordInTheFile(word, path)).isFalse();
     }
 
-    @Then("^In the Matching Alerts section table there should be a column \"([^\"]*)\"$")
+    @Then("^In the Matching Alerts section table there should be a column \"(.*)\"$")
     public void inTheMatchingAlertsSectionTableThereShouldBeAColumn(String name) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.checkOpenForColumn(name)).isTrue();
     }
 
-    @Then("^In the My Alerts section table there should be a column \"([^\"]*)\"$")
+    @Then("^In the My Alerts section table there should be a column \"(.*)\"$")
     public void inTheMyAlertsSectionTableThereShouldBeAColumn(String name) {
         myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
         assertThat(myAlertsPage.checkOpenForColumn(name)).isTrue();
@@ -318,7 +318,7 @@ public class StepDefs {
         assertThat(myAlertsPage.isDescriptionVisible()).isFalse();
     }
 
-    @When("^I search for counterpart from date: \"([^\"]*)\"$")
+    @When("^I search for counterpart from date: \"(.*)\"$")
     public void iSearchForCounterpartFromDate(String dateFrom) {
         counterpartiesPage = CounterpartiesPage.initCounterpartiesPage();
         counterpartiesPage.setDateFrom(dateFrom);
@@ -331,7 +331,7 @@ public class StepDefs {
         eimCounterpartPage.clickAlertsTab();
     }
 
-    @Then("^In the All Alerts table there should be a column \"([^\"]*)\"$")
+    @Then("^In the All Alerts table there should be a column \"(.*)\"$")
     public void inTheAllAlertsTableThereShouldBeAColumn(String name) {
         eimCounterpartPage = EimCounterpartPage.initEimCounterpartPage();
         assertThat(eimCounterpartPage.checkOpenForColumn(name)).isTrue();
