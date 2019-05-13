@@ -4,6 +4,7 @@ import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
+import com.netreveal.pages.menuItems.BackOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
@@ -15,7 +16,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -36,10 +36,12 @@ public class StepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
     private CommonNetRevealPage commonNetRevealPage;
+    private CounterpartiesPage counterpartiesPage;
     private CreateAlertPage createAlertPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
     private DowJonesPFAPage dowJonesPFAPage;
+    private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
@@ -286,19 +288,19 @@ public class StepDefs {
         assertThat(utils.isWordInTheFile(word, path)).isFalse();
     }
 
-    @Then("^In the Matching Alerts section table there should be a column \"([^\"]*)\"$")
+    @Then("^In the Matching Alerts section table there should be a column \"(.*)\"$")
     public void inTheMatchingAlertsSectionTableThereShouldBeAColumn(String name) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.checkOpenForColumn(name)).isTrue();
     }
 
-    @Then("^In the My Alerts section table there should be a column \"([^\"]*)\"$")
+    @Then("^In the My Alerts section table there should be a column \"(.*)\"$")
     public void inTheMyAlertsSectionTableThereShouldBeAColumn(String name) {
         myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
         assertThat(myAlertsPage.checkOpenForColumn(name)).isTrue();
     }
 
-    @And("^I double-check if Description column can be added to all alerts$")
+    @Then("^I double-check if Description column can be added to all alerts$")
     public void iDoubleCheckIfDescriptionColumnCanBeAddedToAllAlerts() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectDescriptionToBeVisible();
@@ -307,12 +309,31 @@ public class StepDefs {
         assertThat(allAlertsPage.isDescriptionVisible()).isFalse();
     }
 
-    @And("^I double-check if Description column can be added to my alerts$")
+    @Then("^I double-check if Description column can be added to my alerts$")
     public void iDoubleCheckIfDescriptionColumnCanBeAddedToMyAlerts() {
         myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
         myAlertsPage.selectDescriptionToBeVisible();
         assertThat(myAlertsPage.isDescriptionVisible()).isTrue();
         myAlertsPage.selectDescriptionToBeInvisible();
         assertThat(myAlertsPage.isDescriptionVisible()).isFalse();
+    }
+
+    @When("^I search for counterpart from date: \"(.*)\"$")
+    public void iSearchForCounterpartFromDate(String dateFrom) {
+        counterpartiesPage = CounterpartiesPage.initCounterpartiesPage();
+        counterpartiesPage.setDateFrom(dateFrom);
+        counterpartiesPage.clickSearch();
+    }
+
+    @When("^I click on Alerts Tab on CounterpartiesPage$")
+    public void iClickOnAlertsTabOnCounterpartiesPage() {
+        eimCounterpartPage = EimCounterpartPage.initEimCounterpartPage();
+        eimCounterpartPage.clickAlertsTab();
+    }
+
+    @Then("^In the All Alerts table there should be a column \"(.*)\"$")
+    public void inTheAllAlertsTableThereShouldBeAColumn(String name) {
+        eimCounterpartPage = EimCounterpartPage.initEimCounterpartPage();
+        assertThat(eimCounterpartPage.checkOpenForColumn(name)).isTrue();
     }
 }
