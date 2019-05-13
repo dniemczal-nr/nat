@@ -282,10 +282,10 @@ public class StepDefs {
     @Given("^I have file (.*) available in SVN$")
     public void iHaveFileFilenameAvailableInSVN(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        assertThat(assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename).isEmpty()));
+        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
 
-    @When("^I send this (.*) through NetReveal SVN$")
+    @When("^I send this \"(.*)\" through NetReveal SVN$")
     public void iSendThisFilenameThroughNetRevealSVN(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.sendMessageFromFileFromSvn(filename);
@@ -297,14 +297,14 @@ public class StepDefs {
         sendTestMessagePage.checkIfMessageWasSuccesfullySent();
     }
 
-    @When("^I search for an alert with the Transaction Reference: (.*)$")
-    public void iSearchForAnAlertWithTheTransactionReferenceTransactionReference(String transactionReference) {
+    @When("^I search for an alert with the Transaction Reference: \"(.*)\"$")
+    public void iSearchForAnAlertWithTheTransactionReference(String transactionReference) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.filterAlertsByTransactionReference(transactionReference);
     }
 
-    @Then("^Searched alert (.*) is displayed in Selected Transactions section$")
-    public void searchedAlertTransactionReferenceIsDisplayedInSelectedTransactionsSection(String transactionReference) {
+    @Then("^Searched alert \"(.*)\" is displayed in Selected Transactions section$")
+    public void searchedAlertIsDisplayedInSelectedTransactionsSection(String transactionReference) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         assertThat(transactionWorklistPage.getListOfDisplayedAlerts()).isNotEmpty();
         for (WebElement tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
@@ -312,8 +312,8 @@ public class StepDefs {
         }
     }
 
-    @When("^I click on the searched alert hyperlink containing (.*)$")
-    public void iClickOnTheSearchedAlertHyperlinkContainingTransactionReference(
+    @When("^I click on the searched alert hyperlink containing \"(.*)\"$")
+    public void iClickOnTheSearchedAlertHyperlinkContaining(
             String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         DatabaseConnection databaseConnection = new DatabaseConnection();
@@ -321,24 +321,24 @@ public class StepDefs {
         transactionWorklistPage.clickSearchedAlertHyperlink(transactionReference);
     }
 
-    @Then("^I see a match in the All Matches section with (.*) in Check Name column$")
-    public void iSeeAMatchInTheAllMatchesSectionWithCheckNameInCheckNameColumn(String checkName) {
+    @Then("^I see a match in the All Matches section with \"(.*)\" in Check Name column$")
+    public void iSeeAMatchInTheAllMatchesSectionWithInCheckNameColumn(String checkName) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         for (WebElement tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
             assertThat(tableRow.getText()).matches(checkName);
         }
     }
 
-    @Then("^I see that (.*) highlighted in yellow in the match's entry$")
-    public void iSeeThatMatchTextHighlightedInYellowInTheMatchSEntry(String matchText) {
+    @Then("^I see that \"(.*)\" highlighted in yellow in the match's entry$")
+    public void iSeeThatHighlightedInYellowInTheMatchSEntry(String matchText) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
             assertThat(highlitedText.getText()).containsMatch(matchText);
         }
     }
 
-    @Then("^I found match's entry with transaction reference: (.*) and check name: (.*) in database$")
-    public void iFoundMatchSEntryWithTransactionReferenceTransactionReferenceAndCheckNameCheckNameInDatabase(
+    @Then("^I found match's entry with transaction reference: \"(.*)\" and check name: \"(.*)\" in database$")
+    public void iFoundMatchsEntryWithTransactionReferenceAndCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         assertThat(databaseConnection.getCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
@@ -351,8 +351,8 @@ public class StepDefs {
         }
     }
 
-    @Then("^I see that the match with transaction reference: (.*) was created against index: (.*)$")
-    public void iSeeThatTheMatchWithTransactionReferenceTransactionReferenceWasCreatedAgainstIndexIndex(
+    @Then("^I see that the match with transaction reference: \"(.*)\" was created against index: \"(.*)\"$")
+    public void iSeeThatTheMatchWithTransactionReferenceWasCreatedAgainstIndex(
             String transactionReference, String indexName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         assertThat(databaseConnection.getIndexNameFromDB(transactionReference)).isNotEmpty();

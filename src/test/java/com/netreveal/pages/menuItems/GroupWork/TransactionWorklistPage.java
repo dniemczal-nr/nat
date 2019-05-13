@@ -28,13 +28,13 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     @FindBy(xpath = "//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
             + "//span[@class='platformHighlighted']")
-    private WebElement yellowText;
+    private WebElement highlightedText;
 
     @FindBy(xpath = "//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
             + "//span[@class=' CHECK_NAME']")
     private WebElement alertDetailsCheckName;
 
-    @FindBy(xpath = "//table[@id='WLM_TransactionWorklist_SelectedTransactions_interactiveListTable']")
+    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable")
     private WebElement alertsSearchResultsTable;
 
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_processing")
@@ -50,7 +50,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     private WebElement sendButton;
 
     private void clickMaximiseButton() {
-        waits.waitForElementVisibility(maximiseButton);
         waits.waitForElementToBeClickable(maximiseButton);
         maximiseButton.click();
     }
@@ -80,7 +79,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public List<WebElement> getListOfCheckNameFieldValues() {
-        waits.waitForElementVisibility(yellowText);
+        waits.waitForElementVisibility(highlightedText);
         List<WebElement> matchesTableRowsList = allMatchesSection.findElements(By
                 .xpath("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
                         + "//td[@class=' CHECK_NAME']"));
@@ -88,10 +87,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public List<WebElement> getListOfMatchDataFieldValues() {
-        waits.waitForElementVisibility(yellowText);
-        List<WebElement> yellowTextList = allMatchesSection.findElements(By
+        waits.waitForElementVisibility(highlightedText);
+        List<WebElement> highlightedTextList = allMatchesSection.findElements(By
                 .xpath("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
                         + "//span[@class='platformHighlighted']"));
-        return yellowTextList;
+        return highlightedTextList;
     }
 }
