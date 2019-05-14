@@ -13,16 +13,16 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//th[@class=\"AGE_IN_DAYS sorting ui-state-default\"]/div[@class=\"DataTables_sort_wrapper\"]")
     private WebElement ageInDaysColumn;
 
-    @FindBy(xpath = "//a[@id=\"ToolTables_EIM_MyAlertsSearchResults_interactiveListTable_8\"]/span")
+    @FindBy(xpath = "//span[text()=\"+/- Columns\"]")
     private WebElement plusMinusColumns;
 
-    @FindBy(xpath = "//a[@id=\"ToolTables_EIM_MyAlertsSearchResults_interactiveListTable_24\"]/input")
+    @FindBy(xpath = "//span[text()=\"Description\"]/preceding-sibling::input")
     private WebElement descriptionCheckbox;
 
     @FindBy(xpath = "//div[@class=\"DTTT_collection_background\"]")
     private WebElement background;
 
-    @FindBy(xpath = "//th[@class=\"DESCRIPTION sorting ui-state-default\"]")
+    @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement descriptionLabel;
 
     public Boolean checkOpenForColumn(String name) {
@@ -49,6 +49,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public boolean isDescriptionVisible() {
-        return utils.isElementPresent(By.xpath("//th[@class='DESCRIPTION sorting ui-state-default']"));
+        return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
     }
 }

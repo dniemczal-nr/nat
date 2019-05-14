@@ -139,4 +139,12 @@ public class Config {
     public static String getUserDataAmlInquiryPassword() {
         return getProperty(sUserDataAmlInquiryPassword, false);
     }
+
+    public static String getUserDataAmlInvestigatorUsername() {
+        return getProperty(sUserDataAmlInvestigatorUsername, false);
+    }
+
+    public static String getUserDataAmlInvestigatorPassword() {
+        return getProperty(sUserDataAmlInvestigatorPassword, false);
+    }
 }

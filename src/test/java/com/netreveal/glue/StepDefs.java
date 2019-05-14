@@ -75,6 +75,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
                         Config.getUserDataAmlInquiryPassword());
                 break;
+            case "amlinvestigator":
+                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
+                        Config.getUserDataAmlInvestigatorPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry]");
                 break;
