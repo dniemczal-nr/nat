@@ -294,7 +294,7 @@ public class StepDefs {
     @When("^The message gets successfully processed$")
     public void theMessageGetsSuccessfullyProcessed() {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.checkIfMessageWasSuccesfullySent();
+        sendTestMessagePage.checkIfMessageWasSuccessfullySent();
     }
 
     @When("^I search for an alert with the Transaction Reference: \"(.*)\"$")
@@ -338,16 +338,16 @@ public class StepDefs {
         }
     }
 
-    @Then("^I see that \"(.*)\" highlighted in yellow in the match's entry$")
-    public void iSeeThatHighlightedInYellowInTheMatchsEntry(String matchText) {
+    @Then("^I see that \"(.*)\" is highlighted in yellow in the match's entry$")
+    public void iSeeThatIsHighlightedInYellowInTheMatchsEntry(String matchText) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
             assertThat(highlitedText.getText()).containsMatch(matchText);
         }
     }
 
-    @Then("^I found match's entry with transaction reference: \"(.*)\" and check name: \"(.*)\" in database$")
-    public void iFoundMatchsEntryWithTransactionReferenceAndCheckNameInDatabase(
+    @Then("^I have found matching entry with transaction reference: \"(.*)\" and check name: \"(.*)\" in database$")
+    public void iHaveFoundMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         assertThat(databaseConnection.getCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
@@ -378,6 +378,7 @@ public class StepDefs {
         assertThat(sendTestMessagePage
                 .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir).exists());
         assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
-        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(filename, filenameFlag, tempDir);
+        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
+                filename, filenameFlag, tempDir);
     }
 }

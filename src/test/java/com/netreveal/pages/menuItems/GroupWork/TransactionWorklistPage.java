@@ -64,10 +64,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public List<WebElement> getListOfDisplayedAlerts() {
         waits.waitForElementVisibility(alertsSearchResultsTable);
         waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        List<WebElement> filterResultsTableRowsList = alertsSearchResultsTable.findElements(By
+        return alertsSearchResultsTable.findElements(By
                 .xpath("//table[@id='WLM_TransactionWorklist_SelectedTransactions_interactiveListTable']"
                         + "//td[@class=' REFERENCE']"));
-        return filterResultsTableRowsList;
     }
 
     public void clickSearchedRealTimeAlertHyperlink(String transactionReference) throws SQLException {
@@ -88,17 +87,15 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public List<WebElement> getListOfCheckNameFieldValues() {
         waits.waitForElementVisibility(highlightedText);
-        List<WebElement> matchesTableRowsList = allMatchesSection.findElements(By
+        return allMatchesSection.findElements(By
                 .xpath("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
                         + "//td[@class=' CHECK_NAME']"));
-        return matchesTableRowsList;
     }
 
     public List<WebElement> getListOfMatchDataFieldValues() {
         waits.waitForElementVisibility(highlightedText);
-        List<WebElement> highlightedTextList = allMatchesSection.findElements(By
+        return allMatchesSection.findElements(By
                 .xpath("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
                         + "//span[@class='platformHighlighted']"));
-        return highlightedTextList;
     }
 }
