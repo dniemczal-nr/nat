@@ -2,6 +2,10 @@ package com.netreveal.pages.menuItems.ServicesManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
+import net.schmizz.sshj.SSHClient;
+import net.schmizz.sshj.sftp.RemoteResourceInfo;
+import net.schmizz.sshj.sftp.SFTPClient;
+import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -21,13 +25,13 @@ import java.awt.datatransfer.StringSelection;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-import static com.util.Config.getSvnMessageDirectory;
-import static com.util.Config.getSvnPassword;
-import static com.util.Config.getSvnUsername;
+import static com.util.Config.*;
 
 public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage> {
 
@@ -157,7 +161,7 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         return message;
     }
 
-    public void sendMessageFromFileFromSvn(String filename) {
+    public void sendRealTimeMessageFromFileFromSvn(String filename) {
         String message = getMessageFromFileFromSvn(filename);
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Clipboard clipboard = toolkit.getSystemClipboard();
@@ -168,8 +172,8 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         send.click();
     }
 
-    public void sendTestMessageFromFile(String message) throws IOException {
-        String testMessageText = new String(Files.readAllBytes(Paths.get(message)));
+    public void sendRealTimeMessageFromFile(String filename) throws IOException {
+        String testMessageText = new String(Files.readAllBytes(Paths.get(filename)));
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Clipboard clipboard = toolkit.getSystemClipboard();
         StringSelection copiedString = new StringSelection(testMessageText);
@@ -177,5 +181,77 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
         messageTextField.sendKeys(Keys.CLEAR);
         send.click();
+    }
+
+    public File createTempDirFolder(String tempDir) {
+        File dir = new File(tempDir);
+        dir.mkdir();
+        return dir;
+    }
+
+    public File createTempTxtFileAndFillItWithTextFromMessageFromSvn(
+            String filename, String tempDir) throws IOException {
+        String absoluteTempFilenamePath = tempDir + "/" + filename;
+        File txtFile = new File(absoluteTempFilenamePath);
+        txtFile.createNewFile();
+        String message = getMessageFromFileFromSvn(filename);
+        Files.write(Paths.get(txtFile.toURI()), message.getBytes(), StandardOpenOption.APPEND);
+        return txtFile;
+    }
+
+    public File createTempFlagFile(String filenameFlag, String tempDir) throws IOException {
+        String absoluteTempFilenameFlagPath = tempDir + "/" + filenameFlag;
+        File flagFile = new File(absoluteTempFilenameFlagPath);
+        flagFile.createNewFile();
+        return flagFile;
+    }
+
+    public void deleteTempFiles(String filename, String filenameFlag, String tempDir) {
+        File dir = new File(tempDir);
+        File txtFile = new File(tempDir + "/" + filename);
+        File fileFlag = new File(tempDir + "/" + filenameFlag);
+        fileFlag.delete();
+        txtFile.delete();
+        dir.delete();
+    }
+
+    /**
+     * @param filename     swiftMessageFile.txt
+     * @param filenameFlag swiftMessageFile.txt.flag
+     * @param tempDir      temp directory where temp files will be created
+     * @throws IOException error msg
+     */
+    public void uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
+            String filename, String filenameFlag, String tempDir) throws IOException {
+        String flagFileDestinationPath = getNordeaDevBatchSwiftMessagesDirectory() + "/" + filenameFlag;
+        String txtFileDestinationPath = getNordeaDevBatchSwiftMessagesDirectory() + "/" + filename;
+        SSHClient ssh = new SSHClient();
+        ssh.addHostKeyVerifier(new PromiscuousVerifier());
+        ssh.connect(getNordeaDevHostname());
+        try {
+            ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
+            ssh.newSCPFileTransfer().upload(tempDir + "/" + filenameFlag,
+                    flagFileDestinationPath);
+            ssh.newSCPFileTransfer().upload(tempDir + "/" + filename,
+                    txtFileDestinationPath);
+            SFTPClient sftpClient = ssh.newSFTPClient();
+            long startTime = System.currentTimeMillis();
+            long waitTime = 120000;
+            long endTime = startTime + waitTime;
+            while (System.currentTimeMillis() < endTime) {
+                List<RemoteResourceInfo> files =
+                        sftpClient.ls(getNordeaDevBatchSwiftMessagesDirectory(), (resource) -> resource.getName()
+                                .contains(filename));
+                if (!files.isEmpty()) {
+                    continue;
+                } else {
+                    break;
+                }
+            }
+        } finally {
+            ssh.disconnect();
+            ssh.close();
+        }
+        deleteTempFiles(filename, filenameFlag, tempDir);
     }
 }

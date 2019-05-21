@@ -280,7 +280,7 @@ public class StepDefs {
     }
 
     @Given("^I have file \"(.*)\" available in SVN$")
-    public void iHaveFileFilenameAvailableInSVN(String filename) {
+    public void iHaveFileAvailableInSVN(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
@@ -288,7 +288,7 @@ public class StepDefs {
     @When("^I send this \"(.*)\" through NetReveal SVN$")
     public void iSendThisThroughNetRevealSVN(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.sendMessageFromFileFromSvn(filename);
+        sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename);
     }
 
     @When("^The message gets successfully processed$")
@@ -312,13 +312,22 @@ public class StepDefs {
         }
     }
 
-    @When("^I click on the searched alert hyperlink containing \"(.*)\"$")
-    public void iClickOnTheSearchedAlertHyperlinkContaining(
+    @When("^I click on the hyperlink of the newest batch alert containing \"(.*)\"$")
+    public void iClickOnTheHyperlinkOfTheNewestBatchAlertContaining(
             String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getAlertIdFromDb(transactionReference)).isNotEmpty();
-        transactionWorklistPage.clickSearchedAlertHyperlink(transactionReference);
+        assertThat(databaseConnection.getBatchAlertIdFromDb(transactionReference)).isNotEmpty();
+        transactionWorklistPage.clickSearchedBatchAlertHyperlink(transactionReference);
+    }
+
+    @When("^I click on the hyperlink of the newest RT alert containing \"(.*)\"$")
+    public void iClickOnTheHyperlinkOfTheNewestRtAlertContaining(
+            String transactionReference) throws SQLException {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getRealTimeAlertIdFromDb(transactionReference)).isNotEmpty();
+        transactionWorklistPage.clickSearchedRealTimeAlertHyperlink(transactionReference);
     }
 
     @Then("^I see a match in the All Matches section with \"(.*)\" in Check Name column$")
@@ -355,9 +364,20 @@ public class StepDefs {
     public void iSeeThatTheMatchWithTransactionReferenceWasCreatedAgainstIndex(
             String transactionReference, String indexName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getIndexNameFromDB(transactionReference)).isNotEmpty();
-        for (String result : databaseConnection.getIndexNameFromDB(transactionReference)) {
+        assertThat(databaseConnection.getAlertIndexNameFromDB(transactionReference)).isNotEmpty();
+        for (String result : databaseConnection.getAlertIndexNameFromDB(transactionReference)) {
             assertThat(result).matches(indexName);
         }
+    }
+
+    @Given("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
+    public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws Throwable {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
+        assertThat(sendTestMessagePage.createTempDirFolder(tempDir).exists());
+        assertThat(sendTestMessagePage
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir).exists());
+        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
+        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(filename, filenameFlag, tempDir);
     }
 }

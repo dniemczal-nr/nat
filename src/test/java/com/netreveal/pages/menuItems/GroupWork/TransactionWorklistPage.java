@@ -70,10 +70,18 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         return filterResultsTableRowsList;
     }
 
-    public void clickSearchedAlertHyperlink(String transactionReference) throws SQLException {
+    public void clickSearchedRealTimeAlertHyperlink(String transactionReference) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        final String alertIdFromDb = databaseConnection.getAlertIdFromDb(transactionReference);
+        final String alertIdFromDb = databaseConnection.getRealTimeAlertIdFromDb(transactionReference);
+        WebElement alertHyperlink = driver.findElement(By.linkText(alertIdFromDb));
+        alertHyperlink.click();
+    }
+
+    public void clickSearchedBatchAlertHyperlink(String transactionReference) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
+        final String alertIdFromDb = databaseConnection.getBatchAlertIdFromDb(transactionReference);
         WebElement alertHyperlink = driver.findElement(By.linkText(alertIdFromDb));
         alertHyperlink.click();
     }
