@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@FTS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
+@NetRevealCai
 @NetRevealSanity
 @P1
 @NoWLM
