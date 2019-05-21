@@ -2,6 +2,7 @@
 
 @SanityTest
 @NetReveal
+@NetRevealCai
 @NetRevealSanity
 @P1
 @NoWLM
