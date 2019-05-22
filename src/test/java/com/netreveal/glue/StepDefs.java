@@ -344,7 +344,7 @@ public class StepDefs {
         assertThat(eimCounterpartPage.checkOpenForColumn(name)).isTrue();
     }
 
-    @And("^I am searching for all alerts in status \"(.*)\"$")
+    @When("^I am searching for all alerts in status \"(.*)\"$")
     public void iAmSearchingForAllAlertsInStatus(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
@@ -360,7 +360,7 @@ public class StepDefs {
         allAlertsPage.openAlertInStatus(status);
     }
 
-    @And("^I assign alert by selecting action type: \"(.*)\"$")
+    @When("^I assign alert by selecting action type: \"(.*)\"$")
     public void iAssignAlertBySelectingActionType(String action) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
         amlAlertDetailsPage.selectAssignAlert(action);
@@ -372,7 +372,7 @@ public class StepDefs {
         assertThat(amlAlertDetailsPage.getAlertStatus().contains(status)).isTrue();
     }
 
-    @And("^The alert is assigned to: \"([^\"]*)\"$")
+    @Then("^The alert is assigned to: \"(.*)\"$")
     public void theAlertIsAssignedTo(String user) {
         assertThat(amlAlertDetailsPage.getAssignedTo().contains(user)).isTrue();
     }
