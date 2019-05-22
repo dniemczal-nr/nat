@@ -12,12 +12,11 @@ import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
+import com.netreveal.pages.other.AmlAlertDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -37,6 +36,7 @@ public class StepDefs {
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
+    private AmlAlertDetailsPage amlAlertDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CreateAlertPage createAlertPage;
@@ -341,6 +341,39 @@ public class StepDefs {
     public void inTheAllAlertsTableThereShouldBeAColumn(String name) {
         eimCounterpartPage = EimCounterpartPage.initEimCounterpartPage();
         assertThat(eimCounterpartPage.checkOpenForColumn(name)).isTrue();
+    }
+
+    @When("^I am searching for all alerts in status \"(.*)\"$")
+    public void iAmSearchingForAllAlertsInStatus(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField("A%");
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectStatus(status);
+        allAlertsPage.clickSearch();
+
+    }
+
+    @When("^I open alert in status \"(.*)\"$")
+    public void iOpenAlertInStatus(String status) {
+        allAlertsPage.openAlertInStatus(status);
+    }
+
+    @When("^I assign alert by selecting action type: \"(.*)\"$")
+    public void iAssignAlertBySelectingActionType(String action) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.selectAssignAlert(action);
+    }
+
+    @Then("^The alert status should be \"(.*)\"$")
+    public void theAlertStatusShouldBe(String status) {
+        amlAlertDetailsPage.selectManagementOfTheAlertTab();
+        assertThat(amlAlertDetailsPage.getAlertStatus().contains(status)).isTrue();
+    }
+
+    @Then("^The alert is assigned to: \"(.*)\"$")
+    public void theAlertIsAssignedTo(String user) {
+        assertThat(amlAlertDetailsPage.getAssignedTo().contains(user)).isTrue();
     }
 
     @When("^I search for an alert in Status: \"(.*)\"$")
