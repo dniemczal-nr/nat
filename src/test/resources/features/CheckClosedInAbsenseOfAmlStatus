@@ -1,0 +1,19 @@
+#mvn clean verify -Dtags="@EBE000283-276" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetReveal
+@NetRevealCai
+@NetRevealNonSanity
+@P2
+@EBE000283-276
+
+Feature: Checking if Closed in Absence of AML Indica status and corresponding actions are correctly translated.
+  Background:
+    Given I open NetReveal Environment
+
+  @AlertSearchScreen
+  Scenario: Possibility of adding the Description column to the Alert search screen
+    When I log into NetReveal as "amlinquiry"
+    And I am on Main Menu
+    And I open menu item: "Travail de groupe->Toutes les alertes"
+    And I search for an alert in Status: "Assigned"
+    And

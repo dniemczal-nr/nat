@@ -16,6 +16,8 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -339,5 +341,10 @@ public class StepDefs {
     public void inTheAllAlertsTableThereShouldBeAColumn(String name) {
         eimCounterpartPage = EimCounterpartPage.initEimCounterpartPage();
         assertThat(eimCounterpartPage.checkOpenForColumn(name)).isTrue();
+    }
+
+    @When("^I search for an alert in Status: \"(.*)\"$")
+    public void iSearchForAnAlertInStatus(String status) {
+
     }
 }
