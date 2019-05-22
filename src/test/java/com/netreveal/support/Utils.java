@@ -309,7 +309,6 @@ public class Utils extends BasePage<Utils> {
         PropertiesConfiguration config = new PropertiesConfiguration(propFileName);
         config.setProperty(propertyName, propertyValue);
         config.save();
-
     }
 
     public boolean isElementPresent(By by) {

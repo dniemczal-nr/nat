@@ -124,6 +124,10 @@ public class Config {
         return getProperty(sNordeaQaBatchHostname, false);
     }
 
+    public static String getNordeaQaBatchSwiftMessagesDirectory() {
+        return getProperty(nordeaQaBatchSwiftMessagesDirectory, false);
+    }
+
     public static String getUserDataAdminUsername() {
         return getProperty(sUserDataAdminUsername, false);
     }
@@ -138,5 +142,13 @@ public class Config {
 
     public static String getUserDataAmlInvestigatorPassword() {
         return getProperty(sUserDataAdminPassword, false);
+    }
+
+    public static String getNordeaDevHostname() {
+        return getProperty(sNordeaDevHostname, true);
+    }
+
+    public static String getNordeaDevBatchSwiftMessagesDirectory() {
+        return getProperty(sNordeaDevBatchSwiftMessagesDirectory, true);
     }
 }
