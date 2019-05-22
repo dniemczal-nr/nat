@@ -10,6 +10,7 @@ import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
+import com.netreveal.support.DatabaseConnection;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -18,10 +19,12 @@ import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -237,15 +240,6 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
     }
 
-    @Then("^In Alert Date Between in From I see yesterday date$")
-    public void inAlertDateBetweenInFromISeeYesterdayDate() {
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        simpleSupport = new SimpleSupport();
-        assertThat(transactionWorklistPage.getAlertDateValue())
-                .matches(simpleSupport.getDateString(
-                        simpleSupport.dateYesterday()));
-    }
-
     @When("^I select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
     public void iSelectWatchlistFileToImportFromInAMode(String fileLocation, String mode) {
         Path path = Paths.get(fileLocation);
@@ -283,5 +277,108 @@ public class StepDefs {
         Path tempPath = Paths.get(filePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
         assertThat(utils.isWordInTheFile(word, path)).isFalse();
+    }
+
+    @Given("^I have file \"(.*)\" available in SVN$")
+    public void iHaveFileAvailableInSVN(String filename) {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename)).isNotEmpty();
+    }
+
+    @When("^I send this \"(.*)\" through NetReveal SVN$")
+    public void iSendThisThroughNetRevealSVN(String filename) {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename);
+    }
+
+    @When("^The message gets successfully processed$")
+    public void theMessageGetsSuccessfullyProcessed() {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.checkIfMessageWasSuccessfullySent();
+    }
+
+    @When("^I search for an alert with the Transaction Reference: \"(.*)\"$")
+    public void iSearchForAnAlertWithTheTransactionReference(String transactionReference) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.filterAlertsByTransactionReference(transactionReference);
+    }
+
+    @Then("^Searched alert \"(.*)\" is displayed in Selected Transactions section$")
+    public void searchedAlertIsDisplayedInSelectedTransactionsSection(String transactionReference) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        assertThat(transactionWorklistPage.getListOfDisplayedAlerts()).isNotEmpty();
+        for (WebElement tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
+            assertThat(tableRow.getText()).matches(transactionReference);
+        }
+    }
+
+    @When("^I click on the hyperlink of the newest batch alert containing \"(.*)\"$")
+    public void iClickOnTheHyperlinkOfTheNewestBatchAlertContaining(
+            String transactionReference) throws SQLException {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getBatchAlertIdFromDb(transactionReference)).isNotEmpty();
+        transactionWorklistPage.clickSearchedBatchAlertHyperlink(transactionReference);
+    }
+
+    @When("^I click on the hyperlink of the newest RT alert containing \"(.*)\"$")
+    public void iClickOnTheHyperlinkOfTheNewestRtAlertContaining(
+            String transactionReference) throws SQLException {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getRealTimeAlertIdFromDb(transactionReference)).isNotEmpty();
+        transactionWorklistPage.clickSearchedRealTimeAlertHyperlink(transactionReference);
+    }
+
+    @Then("^I see a match in the All Matches section with \"(.*)\" in Check Name column$")
+    public void iSeeAMatchInTheAllMatchesSectionWithInCheckNameColumn(String checkName) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        for (WebElement tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
+            assertThat(tableRow.getText()).matches(checkName);
+        }
+    }
+
+    @Then("^I see that \"(.*)\" is highlighted in yellow in the match's entry$")
+    public void iSeeThatIsHighlightedInYellowInTheMatchsEntry(String matchText) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
+            assertThat(highlitedText.getText()).containsMatch(matchText);
+        }
+    }
+
+    @Then("^I have found matching entry with transaction reference: \"(.*)\" and check name: \"(.*)\" in database$")
+    public void iHaveFoundMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
+            String transactionReference, String checkName) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
+        assertThat(databaseConnection.getMessageContentFromDb(transactionReference, checkName)).isNotEmpty();
+        for (String result : databaseConnection.getCheckNameFromDb(transactionReference, checkName)) {
+            assertThat(result).matches(checkName);
+        }
+        for (String result : databaseConnection.getMessageContentFromDb(transactionReference, checkName)) {
+            assertThat(result).containsMatch(transactionReference);
+        }
+    }
+
+    @Then("^I see that the match with transaction reference: \"(.*)\" was created against index: \"(.*)\"$")
+    public void iSeeThatTheMatchWithTransactionReferenceWasCreatedAgainstIndex(
+            String transactionReference, String indexName) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getAlertIndexNameFromDB(transactionReference)).isNotEmpty();
+        for (String result : databaseConnection.getAlertIndexNameFromDB(transactionReference)) {
+            assertThat(result).matches(indexName);
+        }
+    }
+
+    @Given("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
+    public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws Throwable {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
+        assertThat(sendTestMessagePage.createTempDirFolder(tempDir).exists());
+        assertThat(sendTestMessagePage
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir).exists());
+        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
+        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
+                filename, filenameFlag, tempDir);
     }
 }

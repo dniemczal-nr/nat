@@ -1,6 +1,12 @@
 package com.netreveal.pages.menuItems.ServicesManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.util.Config;
+import net.schmizz.sshj.SSHClient;
+import net.schmizz.sshj.sftp.RemoteResourceInfo;
+import net.schmizz.sshj.sftp.SFTPClient;
+import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.tmatesoft.svn.core.SVNDirEntry;
@@ -13,14 +19,19 @@ import org.tmatesoft.svn.core.io.SVNRepository;
 import org.tmatesoft.svn.core.io.SVNRepositoryFactory;
 import org.tmatesoft.svn.core.wc.SVNWCUtil;
 
+import java.awt.*;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.StringSelection;
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-import static com.util.Config.getSvnMessageDirectory;
-import static com.util.Config.getSvnPassword;
-import static com.util.Config.getSvnUsername;
+import static com.util.Config.*;
 
 public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage> {
 
@@ -36,6 +47,9 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
 
     @FindBy(css = ".success")
     private WebElement successMessage;
+
+    @FindBy(xpath = "//div[@class='success' and contains(text(), 'Action completed successfully.')]")
+    private WebElement messageSentSuccesfullyNotification;
 
     public void fillMessageFieldHardcoded() {
         String hardcodedMessage = "test";
@@ -63,7 +77,6 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         }
         return fileContent.toString();
     }
-
 
     public void clickOnSend() {
         send.click();
@@ -104,6 +117,133 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
             repository.closeSession();
         } catch (SVNException | IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    public void checkIfMessageWasSuccessfullySent() {
+        waits.waitForElementVisibility(messageSentSuccesfullyNotification);
+    }
+
+    private String getFileContentFromSvn(Collection entries, Map fileProperties,
+                                         SVNRepository repository, String filename) throws IOException, SVNException {
+        String message = "";
+        for (Object entry : entries) {
+            SVNDirEntry file = (SVNDirEntry) entry;
+            if (file.getName().equals(filename)) {
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                repository.getFile(file.getName(), -1, SVNProperties.wrap(fileProperties), baos);
+                message = baos.toString();
+                baos.close();
+                return message;
+            }
+        }
+        return message;
+    }
+
+    public String getMessageFromFileFromSvn(String filename) {
+        DAVRepositoryFactory.setup();
+        String username = getSvnUsername();
+        String password = getSvnPassword();
+        String directory = Config.getSvnMessageDirectory();
+        String message = "";
+        try {
+            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
+                    password.toCharArray());
+            repository.setAuthenticationManager(authManager);
+            Map fileProperties = new HashMap();
+            Collection entries = repository.getDir("", -1, null, (Collection) null);
+            message = getFileContentFromSvn(entries, fileProperties, repository, filename);
+        } catch (SVNException | IOException e) {
+            e.printStackTrace();
+        }
+        return message;
+    }
+
+    public void sendRealTimeMessageFromFileFromSvn(String filename) {
+        String message = getMessageFromFileFromSvn(filename);
+        Toolkit toolkit = Toolkit.getDefaultToolkit();
+        Clipboard clipboard = toolkit.getSystemClipboard();
+        StringSelection copiedString = new StringSelection(message);
+        clipboard.setContents(copiedString, null);
+        messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
+        messageTextField.sendKeys(Keys.CLEAR);
+        send.click();
+    }
+
+    public void sendRealTimeMessageFromFile(String filename) throws IOException {
+        String testMessageText = new String(Files.readAllBytes(Paths.get(filename)));
+        Toolkit toolkit = Toolkit.getDefaultToolkit();
+        Clipboard clipboard = toolkit.getSystemClipboard();
+        StringSelection copiedString = new StringSelection(testMessageText);
+        clipboard.setContents(copiedString, null);
+        messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
+        messageTextField.sendKeys(Keys.CLEAR);
+        send.click();
+    }
+
+    public File createTempDirFolder(String tempDir) {
+        File dir = new File(tempDir);
+        dir.mkdir();
+        return dir;
+    }
+
+    public File createTempTxtFileAndFillItWithTextFromMessageFromSvn(
+            String filename, String tempDir) throws IOException {
+        String absoluteTempFilenamePath = tempDir + "/" + filename;
+        File txtFile = new File(absoluteTempFilenamePath);
+        txtFile.createNewFile();
+        String message = getMessageFromFileFromSvn(filename);
+        Files.write(Paths.get(txtFile.toURI()), message.getBytes(), StandardOpenOption.APPEND);
+        return txtFile;
+    }
+
+    public File createTempFlagFile(String filenameFlag, String tempDir) throws IOException {
+        String absoluteTempFilenameFlagPath = tempDir + "/" + filenameFlag;
+        File flagFile = new File(absoluteTempFilenameFlagPath);
+        flagFile.createNewFile();
+        return flagFile;
+    }
+
+    public void deleteTempFiles(String filename, String filenameFlag, String tempDir) {
+        File dir = new File(tempDir);
+        File txtFile = new File(tempDir + "/" + filename);
+        File fileFlag = new File(tempDir + "/" + filenameFlag);
+        fileFlag.delete();
+        txtFile.delete();
+        dir.delete();
+    }
+
+    public void uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
+            String filename, String filenameFlag, String tempDir) throws IOException {
+        SSHClient ssh = new SSHClient();
+        ssh.addHostKeyVerifier(new PromiscuousVerifier());
+        ssh.connect(getNordeaDevHostname());
+        try {
+            ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
+            ssh.newSCPFileTransfer().upload(tempDir + "/" + filenameFlag,
+                    getNordeaDevBatchSwiftMessagesDirectory() + "/" + filenameFlag);
+            ssh.newSCPFileTransfer().upload(tempDir + "/" + filename,
+                    getNordeaDevBatchSwiftMessagesDirectory() + "/" + filename);
+            waitForFilesToBeProcessed(ssh, filename);
+        } finally {
+            ssh.disconnect();
+            ssh.close();
+            deleteTempFiles(filename, filenameFlag, tempDir);
+        }
+    }
+
+    private void waitForFilesToBeProcessed(SSHClient ssh, String filename) throws IOException {
+        SFTPClient sftpClient = ssh.newSFTPClient();
+        long waitTime = 120000;
+        long timeout = System.currentTimeMillis() + waitTime;
+        while (System.currentTimeMillis() < timeout) {
+            List<RemoteResourceInfo> files =
+                    sftpClient.ls(getNordeaDevBatchSwiftMessagesDirectory(), (resource) -> resource.getName()
+                            .contains(filename));
+            if (files.isEmpty()) {
+                break;
+            }
         }
     }
 }
