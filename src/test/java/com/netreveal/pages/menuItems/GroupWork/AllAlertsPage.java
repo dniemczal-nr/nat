@@ -46,6 +46,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
+    private WebElement dateFrom;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertId")
+    private WebElement searchAlertId;
+
     @FindBy(xpath = "//th[@class=\"AGE_IN_DAYS sorting ui-state-default\"]/div[@class=\"DataTables_sort_wrapper\"]")
     private WebElement ageInDaysColumn;
 
@@ -61,8 +67,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement descriptionLabel;
 
+    @FindBy(id = "EIM_AlertsSearch__ACTIVE_FLAG")
+    private WebElement activeFlag;
+
+    @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
+    private WebElement alertStatus;
+
+    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
+    private WebElement additionalAttributes;
+
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
+    private WebElement processingField;
+
+    @FindBy(id = "Rechercher_spanicon")
+    private WebElement rechererButton;
+
     public void clickSearch() {
-        searchButton.click();
+        if (utils.isElementPresent(By.id("Search"))) {
+            searchButton.click();
+        } else {
+            rechererButton.click();
+        }
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
@@ -82,6 +107,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         supplementaryAttributesLabel.click();
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+    }
+
+    public void fillDateFromField(String date) {
+        dateFrom.clear();
+        dateFrom.sendKeys(date);
+    }
+
+    public void fillSearchAlertIdField(String id) {
+        searchAlertId.sendKeys(id);
     }
 
     public Boolean checkOpenForColumn(String name) {
@@ -109,5 +143,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean isDescriptionVisible() {
         return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
+    }
+
+    public void selectStatus(String status) {
+        waits.waitForElementVisibility(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, "Active");
+        waits.waitForElementVisibility(
+                By.xpath("//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\"Nouvelle alerte\")]"));
+        utils.selectElementByVisibleText(alertStatus ,status);
+    }
+
+    public void openAdditionalAttributesSection() {
+        if (!activeFlag.isDisplayed()) {
+            additionalAttributes.click();
+        }
+    }
+
+    public void openAlertInStatus(String status) {
+        String path = "(//tr/td[contains(text(),'" + status
+                + "')]/preceding-sibling::td[@class=\" ALERT_IDENTIFIER\"]/a)[1]";
+        waits.waitForElementVisibility(By.xpath(path));
+        WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
+        firstAlertInProvidedStatus.click();
     }
 }
