@@ -49,7 +49,7 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
     private WebElement successMessage;
 
     @FindBy(xpath = "//div[@class='success' and contains(text(), 'Action completed successfully.')]")
-    private WebElement messageSentSuccesfullyNotification;
+    private WebElement messageSentSuccessfullyNotification;
 
     public void fillMessageFieldHardcoded() {
         String hardcodedMessage = "test";
@@ -121,7 +121,7 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
     }
 
     public void checkIfMessageWasSuccessfullySent() {
-        waits.waitForElementVisibility(messageSentSuccesfullyNotification);
+        waits.waitForElementVisibility(messageSentSuccessfullyNotification);
     }
 
     private String getFileContentFromSvn(Collection entries, Map fileProperties,

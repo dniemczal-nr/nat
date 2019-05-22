@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.GroupWork.AllScreeningBatchesPage;
 import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
@@ -15,6 +16,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -49,6 +51,7 @@ public class StepDefs {
     private UserDetailPage userDetailPage;
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
+    private AllScreeningBatchesPage allScreeningBatchesPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -380,5 +383,27 @@ public class StepDefs {
         assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
                 filename, filenameFlag, tempDir);
+    }
+
+    @When("^I copy files \"(.*)\" and \"(.*)\" from SVN to server using temporary directory \"(.*)\"$")
+    public void iCopyFilesAndFromSVNToServerUsingTemporaryDirectory(
+            String filename, String filenameFlag, String tempDir) throws Throwable {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
+        assertThat(sendTestMessagePage.createTempDirFolder(tempDir).exists());
+        assertThat(sendTestMessagePage
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir).exists());
+        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
+        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
+                filename, filenameFlag, tempDir);
+    }
+
+    @And("^I search for batch file with name \"(.*)\"$")
+    public void iSearchForBatchFileWithName(String filename) throws Throwable {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.filterByDataSourceSwiftMxSepaIn();
+        allScreeningBatchesPage.filterByBatchName(filename);
+        allScreeningBatchesPage.filterByStatusEnded();
+        allScreeningBatchesPage.clickSubmitButton();
     }
 }
