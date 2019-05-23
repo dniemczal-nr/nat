@@ -153,4 +153,40 @@ public class DatabaseConnection {
         closeConnection();
         return DbAlertIdentifier;
     }
+
+    public Long getNumberOfAlertsGeneratedByOneBatchMessage(String filename) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "with alert_header1 as (select * from alert_header order by at_batch_info_id desc)"
+                + "select count(*) "
+                + "from  "
+                + "alert_header "
+                + "where "
+                + "at_batch_info_id = "
+                + "(select distinct at_batch_info_id "
+                + "from "
+                + "alert_header1 "
+                + "where "
+                + "batch_name like '%"
+                + filename + "%' "
+                + "and rownum = 1) "
+                + "group by at_batch_info_id";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        Long DbAlertCount = null;
+        while (rset.next()) {
+            DbAlertCount = rset.getLong("COUNT(*)");
+        }
+        closeConnection();
+        return DbAlertCount;
+    }
+
+    public void waitForAlertsToBeGenerated(Long desiredNumberOfAlerts, String filename) throws SQLException {
+        long waitTime = 3600000;
+        long timeout = System.currentTimeMillis() + waitTime;
+        while (System.currentTimeMillis() < timeout) {
+            if (desiredNumberOfAlerts <= getNumberOfAlertsGeneratedByOneBatchMessage(filename)) {
+                break;
+            }
+        }
+    }
 }

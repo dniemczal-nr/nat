@@ -125,7 +125,7 @@ public class Config {
     }
 
     public static String getNordeaQaBatchSwiftMessagesDirectory() {
-        return getProperty(nordeaQaBatchSwiftMessagesDirectory, false);
+        return getProperty(sNordeaQaBatchSwiftMessagesDirectory, false);
     }
 
     public static String getUserDataAdminUsername() {
@@ -150,5 +150,9 @@ public class Config {
 
     public static String getNordeaDevBatchSwiftMessagesDirectory() {
         return getProperty(sNordeaDevBatchSwiftMessagesDirectory, true);
+    }
+
+    public static String getNordeaDevBatchSepaMessagesDirectory() {
+        return getProperty(sNordeaDevBatchSepaMessagesDirectory, true);
     }
 }
