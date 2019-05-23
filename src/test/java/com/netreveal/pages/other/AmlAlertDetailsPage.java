@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.Calendar;
@@ -44,6 +45,18 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     @FindBy(id = "AML__PeopleAndDates_RO_v32")
     private WebElement peopleAndDates;
+
+    @FindBy(id = "AML__uAskFrontOffice(Assigned)")
+    private WebElement keyActionsMainAction;
+
+    @FindBy(id = "AML__uCloseAlertNonSusp(Triage)_v32_spanicon")
+    private WebElement keyActionsCloseInAbsenceOfAMLIndicia;
+
+    @FindBy(id = "AML__uReopenAlert(ClosedNonSusp)_v32_spanicon")
+    private WebElement keyActionsReopen;
+
+    @FindBy(id = "EIM_AlertKeyActiontab")
+    private WebElement alertKeyActionTab;
 
 
     public void selectAssignAlert(String action) {
@@ -95,5 +108,20 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     public void selectManagementOfTheAlertTab() {
         managementTab.click();
+    }
+
+    public void keyActionsChoose(String option) {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(keyActionsMainAction);
+        String keyActionsOptionXpath = "//span[contains[text(), \"" + option + "\")]";
+        actions.click(driver.findElement(By.xpath(keyActionsOptionXpath)));
+    }
+
+    public String getAlertKeyActionTab() {
+        return alertKeyActionTab.getText();
+    }
+
+    public String getKeyActionReopen() {
+        return keyActionsReopen.getText();
     }
 }

@@ -13,6 +13,7 @@ import com.netreveal.pages.menuItems.MyWork.MyAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
+import com.netreveal.pages.other.EimReasonAndCommentPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -44,6 +45,7 @@ public class StepDefs {
     private CustomersPage customersPage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EimCounterpartPage eimCounterpartPage;
+    private EimReasonAndCommentPage eimReasonAndCommentPage;
     private FreeTextSearchPage freeTextSearchPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
@@ -376,8 +378,33 @@ public class StepDefs {
         assertThat(amlAlertDetailsPage.getAssignedTo().contains(user)).isTrue();
     }
 
-    @When("^I search for an alert in Status: \"(.*)\"$")
-    public void iSearchForAnAlertInStatus(String status) {
+    @When("^I click on first alert link on All Alerts$")
+    public void iClickOnFirstAlertLinkOnAllAlerts()  {
+        allAlertsPage.openFirstAlert();
+    }
 
+    @When("^In Key Actions section click on the option: \"(.*)\"$")
+    public void inKeyActionsSectionClickOnTheOption(String option) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.keyActionsChoose(option);
+    }
+
+
+    @When("^I fill in the mandatory fields: \"(.*)\" on EIM_ReasonAndComment and click Save$")
+    public void iFillInTheMandatoryFieldsOnEimReasonAndCommentAndClickSave(String text) {
+        eimReasonAndCommentPage = EimReasonAndCommentPage.initEimReasonAndCommentPage();
+        eimReasonAndCommentPage.fillMandatoryFieldsAndSave(text);
+    }
+
+    @Then("^In Key Actions section there should be an option: \"(.*)\"$")
+    public void inKeyActionsSectionThereShouldBeAnOption(String option)  {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        assertThat(amlAlertDetailsPage.getKeyActionReopen().contains(option)).isTrue();
+    }
+
+    @Then("^The Alert Key Action status should be: \"(.*)\"$")
+    public void theAlertKeyActionStatusShouldBe(String alertKeyActionText) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        assertThat(amlAlertDetailsPage.getAlertKeyActionTab().contains(alertKeyActionText)).isTrue();
     }
 }

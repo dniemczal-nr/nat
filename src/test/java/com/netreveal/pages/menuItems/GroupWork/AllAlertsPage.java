@@ -166,4 +166,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
         firstAlertInProvidedStatus.click();
     }
+
+    public void openFirstAlert() {
+        String path = "(//td[@class=\" ALERT_IDENTIFIER\"]/a)[1]";
+        waits.waitForElementVisibility(By.xpath(path));
+        WebElement firstAlert = driver.findElement(By.xpath(path));
+        firstAlert.click();
+    }
 }
