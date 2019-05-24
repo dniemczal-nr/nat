@@ -23,7 +23,7 @@ Feature: Checking correct translations
     Then The alert status should be "Clôturée avec clarification satisfaisante"
 
   Scenario:  Checking if Closed with Satisfactory Clarification alert is correctly translated
-    And I log into NetReveal as "AmlSupervisor"
+    And I log into NetReveal as "amlsupervisor"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
     And I am searching for all alerts in status "Clôturée avec clarification satisfaisante"
