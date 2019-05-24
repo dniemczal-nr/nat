@@ -45,14 +45,22 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "AML__PeopleAndDates_RO_v32")
     private WebElement peopleAndDates;
 
+    @FindBy(id = "AML__uCloseAlertwithSC(Assigned)_spanicon")
+    private WebElement closeWithClarificationButton;
 
-    public void selectAssignAlert(String action) {
+
+
+
+    public void selectAlertAction(String action) {
         switch (action) {
             case "Nouvelle alerte":
                 assignAlertToUser("admin");
                 break;
             case "Assigner à moi-même":
                 assignAlertToMe();
+                break;
+            case "Clôturer avec clarification satisfaisante":
+                closeAlertWithClarification();
                 break;
             default:
                 System.out.println("Action not found");
@@ -95,5 +103,18 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     public void selectManagementOfTheAlertTab() {
         managementTab.click();
+    }
+
+    private void closeAlertWithClarification() {
+        waits.waitForElementToBeClickable(closeWithClarificationButton);
+        closeWithClarificationButton.click();
+        waits.waitForElementVisibility(commentField);
+        commentField.sendKeys("Automatic Test " + Calendar.getInstance().getTime());
+        saveButton.click();
+    }
+
+    public boolean isButtonDisplayed(String buttonName) {
+        String path = "//form[@name=\"EIM_AlertKeyActionForm\"]//span[text()=\"" + buttonName + "\"]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }
