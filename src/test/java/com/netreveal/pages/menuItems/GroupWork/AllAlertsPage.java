@@ -145,11 +145,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
     }
 
-    public void selectStatus(String status) {
+    public void selectStatus(String activeStatus, String status) {
         waits.waitForElementVisibility(activeFlag);
-        utils.selectElementByVisibleText(activeFlag, "Active");
-        waits.waitForElementVisibility(
-                By.xpath("//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\"Nouvelle alerte\")]"));
+        utils.selectElementByVisibleText(activeFlag, activeStatus);
+        waits.waitForElementVisibility(alertStatus);
         utils.selectElementByVisibleText(alertStatus ,status);
     }
 
@@ -167,8 +166,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         firstAlertInProvidedStatus.click();
     }
 
-    public void openFirstAlert() {
-        String path = "(//td[@class=\" ALERT_IDENTIFIER\"]/a)[1]";
+    public void openAlertFromListWithRow(String row) {
+        String path = "(//td[@class=\" ALERT_IDENTIFIER\"]/a)[" + row + "]";
         waits.waitForElementVisibility(By.xpath(path));
         WebElement firstAlert = driver.findElement(By.xpath(path));
         firstAlert.click();

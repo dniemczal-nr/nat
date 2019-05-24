@@ -111,10 +111,20 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     }
 
     public void keyActionsChoose(String option) {
+        waits.waitForElementVisibility(keyActionsMainAction);
         Actions actions = new Actions(driver);
-        actions.moveToElement(keyActionsMainAction);
-        String keyActionsOptionXpath = "//span[contains[text(), \"" + option + "\")]";
-        actions.click(driver.findElement(By.xpath(keyActionsOptionXpath)));
+        switch (option) {
+            case "Clôturer dans l’absence d’indice LCB":
+                actions
+                        .moveToElement(keyActionsMainAction)
+                        .moveToElement(keyActionsCloseInAbsenceOfAMLIndicia)
+                        .click(keyActionsCloseInAbsenceOfAMLIndicia)
+                        .perform();
+                break;
+            default:
+                actions.click();
+                break;
+        };
     }
 
     public String getAlertKeyActionTab() {

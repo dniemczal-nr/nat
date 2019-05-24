@@ -345,13 +345,13 @@ public class StepDefs {
         assertThat(eimCounterpartPage.checkOpenForColumn(name)).isTrue();
     }
 
-    @When("^I am searching for all alerts in status \"(.*)\"$")
-    public void iAmSearchingForAllAlertsInStatus(String status) {
+    @When("^I am searching for all alerts in active/inactive: \"(.*)\" status: \"(.*)\"$")
+    public void iAmSearchingForAllAlertsInStatus(String activeStatus,String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField("A%");
         allAlertsPage.openAdditionalAttributesSection();
-        allAlertsPage.selectStatus(status);
+        allAlertsPage.selectStatus(activeStatus, status);
         allAlertsPage.clickSearch();
 
     }
@@ -378,9 +378,9 @@ public class StepDefs {
         assertThat(amlAlertDetailsPage.getAssignedTo().contains(user)).isTrue();
     }
 
-    @When("^I click on first alert link on All Alerts$")
-    public void iClickOnFirstAlertLinkOnAllAlerts()  {
-        allAlertsPage.openFirstAlert();
+    @When("^I click on \"(.*)\" alert link on All Alerts$")
+    public void iClickOnFirstAlertLinkOnAllAlerts(String row)  {
+        allAlertsPage.openAlertFromListWithRow(row);
     }
 
     @When("^In Key Actions section click on the option: \"(.*)\"$")

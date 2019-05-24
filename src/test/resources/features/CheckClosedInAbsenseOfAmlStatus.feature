@@ -15,17 +15,16 @@ Feature: Checking if Closed in Absence of AML Indica status and corresponding ac
     When I log into NetReveal as "amlinquiry"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
-    And I am searching for all alerts in status "Alerte affectée"
-    And I click on first alert link on All Alerts
+    And I am searching for all alerts in active/inactive: "Active" status: "Alerte affectée"
+    And I click on "4" alert link on All Alerts
     And In Key Actions section click on the option: "Clôturer dans l’absence d’indice LCB"
     And I fill in the mandatory fields: "test" on EIM_ReasonAndComment and click Save
-    Then The Alert Key Action status should be: "Clôturer dans l’absence d’indice LCB"
-    When I am on Main Menu
+    And I am on Main Menu
     And I am logging out
     And I am on the NetReveal LoginPage
     And I log into NetReveal as "amlinquiry"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
-    And I am searching for all alerts in status "Clôturée en l’absence d’indice LCB"
-    And I click on first alert link on All Alerts
+    And I am searching for all alerts in active/inactive: "Inactive" status: "Clôturée en l’absence d’indice LCB"
+    And I click on "4" alert link on All Alerts
     Then In Key Actions section there should be an option: "Rouvrir"

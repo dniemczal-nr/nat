@@ -19,6 +19,7 @@ public class EimReasonAndCommentPage extends CommonNetRevealPage<EimReasonAndCom
     private WebElement saveButtonFr;
 
     public void fillMandatoryFieldsAndSave(String text) {
+        waits.waitForElementVisibility(commentTextBox);
         commentTextBox.sendKeys(text);
         saveButtonFr.click();
     }
