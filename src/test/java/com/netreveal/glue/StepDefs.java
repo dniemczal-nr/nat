@@ -81,8 +81,12 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword());
                 break;
+            case "amlsupervisor":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername(),
+                        Config.getUserDataAmlSupervisorPassword());
+                break;
             default:
-                System.out.println("Enter the correct user type: [admin, AmlInquiry]");
+                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]]");
                 break;
         }
     }
@@ -262,28 +266,9 @@ public class StepDefs {
         dowJonesPFAPage.importFile(path.toAbsolutePath().toString(), mode);
     }
 
-    @Given("^I download Dow Jones test file to \"(.*)\" and unzip it into \"(.*)\" folder$")
-    public void iDownloadDowJonesTestFileToAndUnzipItIntoFolder(String savePath, String unzipPath) throws IOException {
-        Utils utils = new Utils();
-        Path tempPath = Paths.get(savePath);
-        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        utils.deleteOldFiles(path.subpath(0, 1));
-        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), getNordeaQaBatchHostname(), path.toString());
-        utils.unzip(path.toString(), unzipPath);
-    }
-
     @Then("^The Dow Jones was imported successfully$")
     public void theDowJonesWasImportedSuccessfully() {
         assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
-    }
-
-    @Given("^I download Norkom.log file to \"(.*)\"$")
-    public void iDownloadNorkomLogToFolder(String savePath) throws IOException {
-        Utils utils = new Utils();
-        Path tempPath = Paths.get(savePath);
-        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        utils.deleteOldFiles(path.subpath(0, 1));
-        utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(), path.toString());
     }
 
     @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")
@@ -351,18 +336,11 @@ public class StepDefs {
         allAlertsPage.openAdditionalAttributesSection();
         allAlertsPage.selectStatus(status);
         allAlertsPage.clickSearch();
-
     }
 
     @When("^I open alert in status \"(.*)\"$")
     public void iOpenAlertInStatus(String status) {
         allAlertsPage.openAlertInStatus(status);
-    }
-
-    @When("^I assign alert by selecting action type: \"(.*)\"$")
-    public void iAssignAlertBySelectingActionType(String action) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectAssignAlert(action);
     }
 
     @Then("^The alert status should be \"(.*)\"$")
@@ -374,5 +352,17 @@ public class StepDefs {
     @Then("^The alert is assigned to: \"(.*)\"$")
     public void theAlertIsAssignedTo(String user) {
         assertThat(amlAlertDetailsPage.getAssignedTo().contains(user)).isTrue();
+    }
+
+    @Then("^I assert that there is \"(.*)\" button displayed$")
+    public void iAssertThatThereIsButtonDisplayed(String buttonName) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        assertThat(amlAlertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
+    }
+
+    @When("^I select action type: \"(.*)\"$")
+    public void iSelectActionType(String action) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.selectAlertAction(action);
     }
 }

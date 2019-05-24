@@ -19,7 +19,7 @@ Feature: Checking correct translations
 
   Scenario Outline: Checking if Assigned status and corresponding actions are correctly translated
 
-    And I assign alert by selecting action type: "<Action type>"
+    And I select action type: "<Action type>"
     Then The alert status should be "<Alert status>"
     And The alert is assigned to: "<User>"
 
@@ -27,10 +27,3 @@ Feature: Checking correct translations
       | Action type         | Alert status    | User                  |
       | Nouvelle alerte     | Alerte affectée | admin lastname        |
       | Assigner à moi-même | Alerte affectée | amlinquiry amlinquiry |
-
-
-
-
-
-
-

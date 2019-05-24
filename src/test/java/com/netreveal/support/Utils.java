@@ -6,10 +6,6 @@ import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
-import net.schmizz.sshj.SSHClient;
-import net.schmizz.sshj.connection.channel.direct.Session;
-import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
-import net.schmizz.sshj.xfer.FileSystemFile;
 import org.apache.commons.configuration.PropertiesConfiguration;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
@@ -21,12 +17,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -38,9 +28,11 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Path;
+import java.time.LocalDate;
+import java.util.*;
 
-import static com.util.Config.getNordeaQaPassword;
-import static com.util.Config.getNordeaQaUsername;
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -338,28 +330,6 @@ public class Utils extends BasePage<Utils> {
             zipFile.extractAll(destination);
         } catch (ZipException e) {
             e.printStackTrace();
-        }
-    }
-
-    public void scpDownload(String fileToDownload, String serverHostname, String savePath) throws IOException {
-        Path path = Paths.get(savePath);
-        if (Files.notExists(path.getParent())) {
-            Files.createDirectories(path.getParent());
-        }
-        if (Files.notExists(path)) {
-            SSHClient ssh = new SSHClient();
-            ssh.addHostKeyVerifier(new PromiscuousVerifier());
-            ssh.connect(serverHostname);
-            try {
-                ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
-                try (Session session = ssh.startSession()) {
-                    ssh.newSCPFileTransfer().download(fileToDownload,
-                            new FileSystemFile(savePath));
-                }
-            } finally {
-                ssh.disconnect();
-                ssh.close();
-            }
         }
     }
 
