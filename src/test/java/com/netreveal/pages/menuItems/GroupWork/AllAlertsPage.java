@@ -25,6 +25,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search")
     private WebElement searchButton;
 
+    @FindBy(id = "back")
+    private WebElement backButton;
+
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
     private WebElement alertsSearchResultsTable;
 
@@ -81,6 +84,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechererButton;
+
+    @FindBy(xpath = "//div[@class=\"warning\"]")
+    private WebElement warning;
 
     public void clickSearch() {
         if (utils.isElementPresent(By.id("Search"))) {
@@ -163,11 +169,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openAlertInStatus(String status) {
-        String path = "(//tr/td[contains(text(),'" + status
-                + "')]/preceding-sibling::td[@class=\" ALERT_IDENTIFIER\"]/a)[1]";
-        waits.waitForElementVisibility(By.xpath(path));
-        WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
-        firstAlertInProvidedStatus.click();
+        boolean found = false;
+        int row = 1;
+        while (!found) {
+            String path = "(//tr/td[contains(text(),'" + status
+                    + "')]/preceding-sibling::td[@class=\" ALERT_IDENTIFIER\"]/a)[" + row + "]";
+            waits.waitForElementVisibility(By.xpath(path));
+            WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
+            firstAlertInProvidedStatus.click();
+            if (utils.isElementPresent(By.xpath("//div[@class=\"warning\"]")) && warning.isDisplayed()) {
+                backButton.click();
+                row++;
+            } else {
+                found = true;
+            }
+        }
     }
 
     public void openAlertFromListWithRow(String row) {
