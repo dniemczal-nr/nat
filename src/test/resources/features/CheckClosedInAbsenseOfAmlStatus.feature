@@ -18,8 +18,7 @@ Feature: Checking if Closed in Absence of AML Indica status and corresponding ac
     When I am searching for all alerts in status "Alerte affectée"
     And I open alert in status "Alerte affectée"
     And I select action type: "Clôturer dans l’absence d’indice LCB"
-    Then The alert status should be "Clôturer dans l’absence d’indice LCB"
-
+    Then The alert status should be "Clôturée en l’absence d’indice LCB"
 
   Scenario: Checking if alert have actions changed
     When I am searching for all alerts in status "Clôturée en l’absence d’indice LCB"
