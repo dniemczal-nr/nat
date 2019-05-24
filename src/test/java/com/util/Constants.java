@@ -19,19 +19,14 @@ public class Constants {
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
 
-    public static final String sNordeaQaUsername = "nordeaQaUsername";
-    public static final String sNordeaQaPassword = "nordeaQaPassword";
-    public static final String sNordeaQaBatchWatchlistDirectory = "nordeaQaBatchWatchlistDirectory";
-    public static final String sNordeaQaBatchHostname = "nordeaQaBatchHostname";
-    public static final String sNordeaQaUiNorkomLogDirectory = "nordeaQaUiNorkomLogDirectory";
-    public static final String sNordeaQaUiHostname = "nordeaQaUiHostname";
-
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
     public static final String sUserDataAmlInquiryUsername = "userDataAmlInquiryUsername";
     public static final String sUserDataAmlInquiryPassword = "userDataAmlInquiryPassword";
     public static final String sUserDataAmlInvestigatorUsername = "userDataAmlInvestigatorUsername";
     public static final String sUserDataAmlInvestigatorPassword = "userDataAmlInvestigatorPassword";
+    public static final String sUserDataAmlSupervisorUsername = "userDataAmlSupervisorUsername";
+    public static final String sUserDataAmlSupervisorPassword = "userDataAmlSupervisorPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 }

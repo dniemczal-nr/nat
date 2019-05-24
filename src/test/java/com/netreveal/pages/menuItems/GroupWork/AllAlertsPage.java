@@ -145,11 +145,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
     }
 
-    public void selectStatus(String activeStatus, String status) {
-        waits.waitForElementVisibility(activeFlag);
-        utils.selectElementByVisibleText(activeFlag, activeStatus);
-        waits.waitForElementVisibility(alertStatus);
-        utils.selectElementByVisibleText(alertStatus ,status);
+    public void selectStatus(String status) {
+        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\"" + status + "\")]";
+        waits.waitForElementToBeClickable(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, "Active");
+        if (!utils.isElementPresent(By.xpath(path))) {
+            utils.selectElementByVisibleText(activeFlag, "Inactive");
+        }
+        waits.waitForElementToBeClickable(By.xpath(path));
+        utils.selectElementByVisibleText(alertStatus, status);
     }
 
     public void openAdditionalAttributesSection() {

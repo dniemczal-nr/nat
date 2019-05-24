@@ -13,7 +13,6 @@ import com.netreveal.pages.menuItems.MyWork.MyAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
-import com.netreveal.pages.other.EimReasonAndCommentPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -45,7 +44,6 @@ public class StepDefs {
     private CustomersPage customersPage;
     private DowJonesPFAPage dowJonesPFAPage;
     private EimCounterpartPage eimCounterpartPage;
-    private EimReasonAndCommentPage eimReasonAndCommentPage;
     private FreeTextSearchPage freeTextSearchPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
@@ -83,8 +81,12 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword());
                 break;
+            case "amlsupervisor":
+                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername(),
+                        Config.getUserDataAmlSupervisorPassword());
+                break;
             default:
-                System.out.println("Enter the correct user type: [admin, AmlInquiry]");
+                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]]");
                 break;
         }
     }
@@ -264,28 +266,9 @@ public class StepDefs {
         dowJonesPFAPage.importFile(path.toAbsolutePath().toString(), mode);
     }
 
-    @Given("^I download Dow Jones test file to \"(.*)\" and unzip it into \"(.*)\" folder$")
-    public void iDownloadDowJonesTestFileToAndUnzipItIntoFolder(String savePath, String unzipPath) throws IOException {
-        Utils utils = new Utils();
-        Path tempPath = Paths.get(savePath);
-        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        utils.deleteOldFiles(path.subpath(0, 1));
-        utils.scpDownload(getNordeaQaBatchWatchlistDirectory(), getNordeaQaBatchHostname(), path.toString());
-        utils.unzip(path.toString(), unzipPath);
-    }
-
     @Then("^The Dow Jones was imported successfully$")
     public void theDowJonesWasImportedSuccessfully() {
         assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
-    }
-
-    @Given("^I download Norkom.log file to \"(.*)\"$")
-    public void iDownloadNorkomLogToFolder(String savePath) throws IOException {
-        Utils utils = new Utils();
-        Path tempPath = Paths.get(savePath);
-        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        utils.deleteOldFiles(path.subpath(0, 1));
-        utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(), path.toString());
     }
 
     @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")
@@ -345,26 +328,19 @@ public class StepDefs {
         assertThat(eimCounterpartPage.checkOpenForColumn(name)).isTrue();
     }
 
-    @When("^I am searching for all alerts in active/inactive: \"(.*)\" status: \"(.*)\"$")
-    public void iAmSearchingForAllAlertsInStatus(String activeStatus,String status) {
+    @When("^I am searching for all alerts in status \"(.*)\"$")
+    public void iAmSearchingForAllAlertsInStatus(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField("A%");
         allAlertsPage.openAdditionalAttributesSection();
-        allAlertsPage.selectStatus(activeStatus, status);
+        allAlertsPage.selectStatus(status);
         allAlertsPage.clickSearch();
-
     }
 
     @When("^I open alert in status \"(.*)\"$")
     public void iOpenAlertInStatus(String status) {
         allAlertsPage.openAlertInStatus(status);
-    }
-
-    @When("^I assign alert by selecting action type: \"(.*)\"$")
-    public void iAssignAlertBySelectingActionType(String action) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectAssignAlert(action);
     }
 
     @Then("^The alert status should be \"(.*)\"$")
@@ -383,28 +359,15 @@ public class StepDefs {
         allAlertsPage.openAlertFromListWithRow(row);
     }
 
-    @When("^In Key Actions section click on the option: \"(.*)\"$")
-    public void inKeyActionsSectionClickOnTheOption(String option) {
+    @Then("^I assert that there is \"(.*)\" button displayed$")
+    public void iAssertThatThereIsButtonDisplayed(String buttonName) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.keyActionsChoose(option);
+        assertThat(amlAlertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
     }
 
-
-    @When("^I fill in the mandatory fields: \"(.*)\" on EIM_ReasonAndComment and click Save$")
-    public void iFillInTheMandatoryFieldsOnEimReasonAndCommentAndClickSave(String text) {
-        eimReasonAndCommentPage = EimReasonAndCommentPage.initEimReasonAndCommentPage();
-        eimReasonAndCommentPage.fillMandatoryFieldsAndSave(text);
-    }
-
-    @Then("^In Key Actions section there should be an option: \"(.*)\"$")
-    public void inKeyActionsSectionThereShouldBeAnOption(String option)  {
+    @When("^I select action type: \"(.*)\"$")
+    public void iSelectActionType(String action) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        assertThat(amlAlertDetailsPage.getKeyActionReopen().contains(option)).isTrue();
-    }
-
-    @Then("^The Alert Key Action status should be: \"(.*)\"$")
-    public void theAlertKeyActionStatusShouldBe(String alertKeyActionText) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        assertThat(amlAlertDetailsPage.getAlertKeyActionTab().contains(alertKeyActionText)).isTrue();
+        amlAlertDetailsPage.selectAlertAction(action);
     }
 }
