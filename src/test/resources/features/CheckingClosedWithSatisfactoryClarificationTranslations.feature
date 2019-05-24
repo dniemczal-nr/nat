@@ -6,7 +6,6 @@
 @P2
 @Translation
 @EBE000283-293
-@Test
 
 Feature: Checking correct translations
 

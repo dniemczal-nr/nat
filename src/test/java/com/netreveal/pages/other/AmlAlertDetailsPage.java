@@ -47,7 +47,10 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     @FindBy(id = "AML__uCloseAlertwithSC(Assigned)_spanicon")
     private WebElement closeWithClarificationButton;
-    
+
+    @FindBy(id = "AML__uCloseAlertNonSusp(Triage)_v32_spanicon")
+    private WebElement closeAlertNonSusp;
+
     public void selectAlertAction(String action) {
         switch (action) {
             case "Nouvelle alerte":
@@ -58,6 +61,9 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
                 break;
             case "Clôturer avec clarification satisfaisante":
                 closeAlertWithClarification();
+                break;
+            case "Clôturer dans l’absence d’indice LCB":
+                closeAlertNonSusp();
                 break;
             default:
                 System.out.println("Action not found");
@@ -105,6 +111,14 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     private void closeAlertWithClarification() {
         waits.waitForElementToBeClickable(closeWithClarificationButton);
         closeWithClarificationButton.click();
+        waits.waitForElementVisibility(commentField);
+        commentField.sendKeys("Automatic Test " + Calendar.getInstance().getTime());
+        saveButton.click();
+    }
+
+    private void closeAlertNonSusp() {
+        waits.waitForElementToBeClickable(closeAlertNonSusp);
+        closeAlertNonSusp.click();
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys("Automatic Test " + Calendar.getInstance().getTime());
         saveButton.click();

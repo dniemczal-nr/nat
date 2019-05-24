@@ -354,6 +354,11 @@ public class StepDefs {
         assertThat(amlAlertDetailsPage.getAssignedTo().contains(user)).isTrue();
     }
 
+    @When("^I click on \"(.*)\" alert link on All Alerts$")
+    public void iClickOnFirstAlertLinkOnAllAlerts(String row)  {
+        allAlertsPage.openAlertFromListWithRow(row);
+    }
+
     @Then("^I assert that there is \"(.*)\" button displayed$")
     public void iAssertThatThereIsButtonDisplayed(String buttonName) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
