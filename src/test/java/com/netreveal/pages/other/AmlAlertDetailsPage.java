@@ -47,10 +47,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     @FindBy(id = "AML__uCloseAlertwithSC(Assigned)_spanicon")
     private WebElement closeWithClarificationButton;
-
-
-
-
+    
     public void selectAlertAction(String action) {
         switch (action) {
             case "Nouvelle alerte":
