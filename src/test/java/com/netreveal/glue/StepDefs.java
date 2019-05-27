@@ -180,7 +180,7 @@ public class StepDefs {
     }
 
     @When("^I open menu item: \"(.*)\"$")
-    public void casesTabiOpenMenuItem(String pageName) {
+    public void iOpenMenuItem(String pageName) {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
