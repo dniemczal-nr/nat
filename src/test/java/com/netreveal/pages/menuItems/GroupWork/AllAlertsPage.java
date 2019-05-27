@@ -192,4 +192,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement firstAlert = driver.findElement(By.xpath(path));
         firstAlert.click();
     }
+
+    public boolean isOrgUnitOptionPresent(String option) {
+        Select orgUnitDropDown = new Select(organizationUnitDropDown);
+        try {
+            orgUnitDropDown.selectByVisibleText(option);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }
