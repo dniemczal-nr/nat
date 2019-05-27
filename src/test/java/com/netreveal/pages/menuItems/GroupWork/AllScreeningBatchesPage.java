@@ -83,25 +83,27 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
                 .xpath("//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[3]")).getText();
     }
 
-    public void waitForNumberOfAlertsToBeGenerated(String numberOfAlerts) {
+    public void waitForNumberOfAlertsToBeGenerated(String numberOfAlerts) throws InterruptedException {
         long waitTime = 3600000;
         long timeout = System.currentTimeMillis() + waitTime;
         while (System.currentTimeMillis() < timeout) {
             if (getNumberOfAlertsFromGui().matches(numberOfAlerts)) {
                 break;
             } else {
+                Thread.sleep(20000);
                 submitButton.click();
             }
         }
     }
 
-    public void waitForNumberOfRecordssToBeGenerated(String numberOfRecords) {
+    public void waitForNumberOfRecordsToBeGenerated(String numberOfRecords) throws InterruptedException {
         long waitTime = 3600000;
         long timeout = System.currentTimeMillis() + waitTime;
         while (System.currentTimeMillis() < timeout) {
             if (getNumberOfRecordsFromGui().matches(numberOfRecords)) {
                 break;
             } else {
+                Thread.sleep(20000);
                 submitButton.click();
             }
         }

@@ -222,10 +222,10 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         ssh.connect(getNordeaDevHostname());
         try {
             ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
-            ssh.newSCPFileTransfer().upload(tempDir + "/" + filenameFlag,
-                    batchMessagesFinalDirectory + "/" + filenameFlag);
             ssh.newSCPFileTransfer().upload(tempDir + "/" + filename,
                     batchMessagesFinalDirectory + "/" + filename);
+            ssh.newSCPFileTransfer().upload(tempDir + "/" + filenameFlag,
+                    batchMessagesFinalDirectory + "/" + filenameFlag);
             waitForFilesToBeProcessed(ssh, filename, batchMessagesFinalDirectory);
         } finally {
             ssh.disconnect();

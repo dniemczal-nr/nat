@@ -9,7 +9,7 @@ import static com.util.Config.*;
 public class DatabaseConnection {
 
     private Connection connection = null;
-    private String basicQuery = "from "
+    private String swiftBasicQuery = "from "
             + "check_definition cd, "
             + "wlm_rule_alert wra, "
             + "alerting_transaction1 at, "
@@ -28,6 +28,27 @@ public class DatabaseConnection {
             + "and lwdsc.list_index_id=li.id "
             + "and lc.check_definition_id=cd.id ";
 
+    private String sepaBatchBasicQuery = "from "
+            + "check_definition cd, "
+            + "wlm_rule_alert wra, "
+            + "alerting_transaction at, "
+            + "alert_header1 ah, "
+            + "alert_match am, "
+            + "check_reason cr, "
+            + "list_check lc, "
+            + "LIST_WITH_DATA_SOURCE_CHECK lwdsc, "
+            + "LIST_INDEX li "
+            + "where "
+            + "cd.id = wra.check_definition_id "
+            + "and wra.transaction_id = at.id "
+            + "and at.id = ah.at_id "
+            + "and am.wlm_rule_alert_id = wra.id "
+            + "and am.check_reason_id = cr.id "
+            + "and cr.id = lc.check_reason_id "
+            + "and lc.id = lwdsc.list_check_id "
+            + "and lwdsc.list_index_id = li.id "
+            + "and lc.check_definition_id = cd.id ";
+
     private void openConnection() {
         try {
             Class.forName("oracle.jdbc.driver.OracleDriver");
@@ -45,33 +66,32 @@ public class DatabaseConnection {
         connection.close();
     }
 
-    public List<String> getAlertIndexNameFromDB(String transactionReference) throws SQLException {
+    public List<String> getSwiftRealTimeAlertIndexNameFromDb(String transactionReference) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by alert_date desc)"
                 + "select distinct li.index_name "
-                + basicQuery
+                + swiftBasicQuery
                 + "and at.content like '%20 = "
                 + transactionReference + "%'"
                 + "and rownum = 1";
         ResultSet rset = stmt.executeQuery(strSelect);
-        List<String> resultList = new ArrayList<>();
+        List<String> dbIndexNameResultList = new ArrayList<>();
         while (rset.next()) {
-            String DbIndexName = rset.getString("INDEX_NAME");
-            resultList.add(DbIndexName);
+            String dbIndexName = rset.getString("INDEX_NAME");
+            dbIndexNameResultList.add(dbIndexName);
         }
         closeConnection();
-        return resultList;
+        return dbIndexNameResultList;
     }
 
-    public List<String> getCheckNameFromDb(
+    public List<String> getSwiftAlertCheckNameFromDb(
             String transactionReference, String checkName) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by alert_date desc)"
-                + "select cd.check_name, "
-                + "at.content "
-                + basicQuery
+                + "select cd.check_name "
+                + swiftBasicQuery
                 + "and at.content like '%20 = "
                 + transactionReference + "%' "
                 + "and cd.check_name = '"
@@ -80,8 +100,8 @@ public class DatabaseConnection {
         ResultSet rset = stmt.executeQuery(strSelect);
         List<String> dbCheckNameResultList = new ArrayList<>();
         while (rset.next()) {
-            String DbCheckName = rset.getString("CHECK_NAME");
-            dbCheckNameResultList.add(DbCheckName);
+            String dbCheckName = rset.getString("CHECK_NAME");
+            dbCheckNameResultList.add(dbCheckName);
         }
         closeConnection();
         return dbCheckNameResultList;
@@ -94,7 +114,7 @@ public class DatabaseConnection {
         String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by alert_date desc)"
                 + "select cd.check_name, "
                 + "at.content "
-                + basicQuery
+                + swiftBasicQuery
                 + "and at.content like '%20 = "
                 + transactionReference + "%' "
                 + "and cd.check_name = '"
@@ -103,14 +123,14 @@ public class DatabaseConnection {
         ResultSet rset = stmt.executeQuery(strSelect);
         List<String> dbContentResultList = new ArrayList<>();
         while (rset.next()) {
-            String DbContent = rset.getString("CONTENT");
-            dbContentResultList.add(DbContent);
+            String dbContent = rset.getString("CONTENT");
+            dbContentResultList.add(dbContent);
         }
         closeConnection();
         return dbContentResultList;
     }
 
-    public String getBatchAlertIdFromDb(String transactionReference) throws SQLException {
+    public String getSwiftBatchAlertIdFromDb(String transactionReference) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by id desc)"
@@ -124,15 +144,15 @@ public class DatabaseConnection {
                 + transactionReference + "%' "
                 + "and rownum = 1";
         ResultSet rset = stmt.executeQuery(strSelect);
-        String DbAlertIdentifier = null;
+        String dbAlertIdentifier = null;
         while (rset.next()) {
-            DbAlertIdentifier = rset.getString("ALERT_IDENTIFIER");
+            dbAlertIdentifier = rset.getString("ALERT_IDENTIFIER");
         }
         closeConnection();
-        return DbAlertIdentifier;
+        return dbAlertIdentifier;
     }
 
-    public String getRealTimeAlertIdFromDb(String transactionReference) throws SQLException {
+    public String getSwiftRealTimeAlertIdFromDb(String transactionReference) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by id desc)"
@@ -146,12 +166,12 @@ public class DatabaseConnection {
                 + transactionReference + "%' "
                 + "and rownum = 1";
         ResultSet rset = stmt.executeQuery(strSelect);
-        String DbAlertIdentifier = null;
+        String dbAlertIdentifier = null;
         while (rset.next()) {
-            DbAlertIdentifier = rset.getString("ALERT_IDENTIFIER");
+            dbAlertIdentifier = rset.getString("ALERT_IDENTIFIER");
         }
         closeConnection();
-        return DbAlertIdentifier;
+        return dbAlertIdentifier;
     }
 
     public Long getNumberOfAlertsGeneratedByOneBatchMessage(String filename) throws SQLException {
@@ -172,19 +192,65 @@ public class DatabaseConnection {
                 + "and rownum = 1) "
                 + "group by at_batch_info_id";
         ResultSet rset = stmt.executeQuery(strSelect);
-        Long DbAlertCount = null;
+        Long dbAlertCount = null;
         while (rset.next()) {
-            DbAlertCount = rset.getLong("COUNT(*)");
+            dbAlertCount = rset.getLong("COUNT(*)");
         }
         closeConnection();
-        return DbAlertCount;
+        return dbAlertCount;
+    }
+
+    public List<String> getSepaBatchAlertCheckNameFromDb(String filename) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "with alert_header1 as (select * from alert_header order by alert_identifier desc)"
+                + "select distinct "
+                + "cd.check_name "
+                + sepaBatchBasicQuery
+                + "and at_batch_info_id = (select distinct at_batch_info_id from alert_header1 "
+                + "where batch_name like '%"
+                + filename + "%' "
+                + "and rownum = 1) "
+                + "and ah.batch_name like '%"
+                + filename + "%'";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        List<String> dbCheckNameResultList = new ArrayList<>();
+        while (rset.next()) {
+            String dbCheckName = rset.getString("CHECK_NAME");
+            dbCheckNameResultList.add(dbCheckName);
+        }
+        closeConnection();
+        return dbCheckNameResultList;
+    }
+
+    public List<String> getSepaBatchAlertIndexNameFromDb(String filename) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "with alert_header1 as (select * from alert_header order by alert_identifier desc)"
+                + "select distinct "
+                + "li.index_name "
+                + sepaBatchBasicQuery
+                + "and at_batch_info_id = (select distinct at_batch_info_id from alert_header1 "
+                + "where batch_name like '%"
+                + filename + "%' "
+                + "and rownum = 1) "
+                + "and ah.batch_name like '%"
+                + filename + "%'";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        List<String> dbIndexNameResultList = new ArrayList<>();
+        while (rset.next()) {
+            String dbIndexName = rset.getString("INDEX_NAME");
+            dbIndexNameResultList.add(dbIndexName);
+        }
+        closeConnection();
+        return dbIndexNameResultList;
     }
 
     public void waitForAlertsToBeGenerated(Long desiredNumberOfAlerts, String filename) throws SQLException {
         long waitTime = 3600000;
         long timeout = System.currentTimeMillis() + waitTime;
         while (System.currentTimeMillis() < timeout) {
-            if (desiredNumberOfAlerts <= getNumberOfAlertsGeneratedByOneBatchMessage(filename)) {
+            if (desiredNumberOfAlerts.equals(getNumberOfAlertsGeneratedByOneBatchMessage(filename))) {
                 break;
             }
         }

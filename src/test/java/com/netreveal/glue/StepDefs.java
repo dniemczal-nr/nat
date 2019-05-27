@@ -27,6 +27,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -319,7 +320,7 @@ public class StepDefs {
             String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getBatchAlertIdFromDb(transactionReference)).isNotEmpty();
+        assertThat(databaseConnection.getSwiftBatchAlertIdFromDb(transactionReference)).isNotEmpty();
         transactionWorklistPage.clickSearchedBatchAlertHyperlink(transactionReference);
     }
 
@@ -328,7 +329,7 @@ public class StepDefs {
             String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getRealTimeAlertIdFromDb(transactionReference)).isNotEmpty();
+        assertThat(databaseConnection.getSwiftRealTimeAlertIdFromDb(transactionReference)).isNotEmpty();
         transactionWorklistPage.clickSearchedRealTimeAlertHyperlink(transactionReference);
     }
 
@@ -352,9 +353,9 @@ public class StepDefs {
     public void iHaveFoundMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
+        assertThat(databaseConnection.getSwiftAlertCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
         assertThat(databaseConnection.getMessageContentFromDb(transactionReference, checkName)).isNotEmpty();
-        for (String result : databaseConnection.getCheckNameFromDb(transactionReference, checkName)) {
+        for (String result : databaseConnection.getSwiftAlertCheckNameFromDb(transactionReference, checkName)) {
             assertThat(result).matches(checkName);
         }
         for (String result : databaseConnection.getMessageContentFromDb(transactionReference, checkName)) {
@@ -366,13 +367,13 @@ public class StepDefs {
     public void iSeeThatTheMatchWithTransactionReferenceWasCreatedAgainstIndex(
             String transactionReference, String indexName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getAlertIndexNameFromDB(transactionReference)).isNotEmpty();
-        for (String result : databaseConnection.getAlertIndexNameFromDB(transactionReference)) {
+        assertThat(databaseConnection.getSwiftRealTimeAlertIndexNameFromDb(transactionReference)).isNotEmpty();
+        for (String result : databaseConnection.getSwiftRealTimeAlertIndexNameFromDb(transactionReference)) {
             assertThat(result).matches(indexName);
         }
     }
 
-    @Given("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
+    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
     public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws Throwable {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
@@ -397,8 +398,8 @@ public class StepDefs {
                 filename, filenameFlag, tempDir, getNordeaDevBatchSepaMessagesDirectory());
     }
 
-    @When("^I search for batch \"(.*)\" data source index: \"(.*)\"$")
-    public void iSearchForBatchDataSourceIndexAndStatus(String filename, String dataSource) {
+    @When("^I search for batch \"(.*)\" and data source index: \"(.*)\"$")
+    public void iSearchForBatchDataSourceAndIndexAndStatus(String filename, String dataSource) {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         SimpleSupport simpleSupport = new SimpleSupport();
         allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateToday()));
@@ -415,11 +416,30 @@ public class StepDefs {
     }
 
     @Then("^Searched batch has \"(.*)\" alerts and \"(.*)\" records assigned to it$")
-    public void searchedBatchHasAlertsAndRecordsAssignedToIt(String numberOfAlerts, String numberOfRecords) {
+    public void searchedBatchHasAlertsAndRecordsAssignedToIt(String numberOfAlerts, String numberOfRecords)
+            throws InterruptedException {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         allScreeningBatchesPage.waitForNumberOfAlertsToBeGenerated(numberOfAlerts);
-        allScreeningBatchesPage.waitForNumberOfRecordssToBeGenerated(numberOfRecords);
+        allScreeningBatchesPage.waitForNumberOfRecordsToBeGenerated(numberOfRecords);
         assertThat(allScreeningBatchesPage.getNumberOfAlertsFromGui()).matches(numberOfAlerts);
         assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).matches(numberOfRecords);
+    }
+
+    @Then("^In DB I found matches triggered by \"(.*)\" batch file against following checks using \"(.*)\" index:$")
+    public void inDBIFoundMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
+            String filename, String index, DataTable table) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
+            assertThat(result.matches(index));
+        }
+        List<String> checks = new ArrayList<>();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> e : data) {
+            checks.add(e.get("check name"));
+        }
+        for (String result : databaseConnection.getSepaBatchAlertCheckNameFromDb(filename)) {
+            assertThat(checks).contains(result);
+        }
+        assertThat(checks.size()).isEqualTo(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size());
     }
 }
