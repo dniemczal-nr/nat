@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.util.Config.*;
+import static com.util.Config.getLoginURL;
 
 public class StepDefs {
     private AccountsPage accountsPage;
@@ -355,7 +355,7 @@ public class StepDefs {
     }
 
     @When("^I click on \"(.*)\" alert link on All Alerts$")
-    public void iClickOnFirstAlertLinkOnAllAlerts(String row)  {
+    public void iClickOnFirstAlertLinkOnAllAlerts(String row) {
         allAlertsPage.openAlertFromListWithRow(row);
     }
 
@@ -369,5 +369,11 @@ public class StepDefs {
     public void iSelectActionType(String action) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
         amlAlertDetailsPage.selectAlertAction(action);
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownList(String option) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 }

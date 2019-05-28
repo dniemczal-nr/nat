@@ -105,7 +105,9 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     }
 
     public void selectManagementOfTheAlertTab() {
-        managementTab.click();
+        if (utils.isElementPresent(By.id("AML__SMAlertManagement_v32tab"))) {
+            managementTab.click();
+        }
     }
 
     private void closeAlertForSpecificAction(WebElement element) {
