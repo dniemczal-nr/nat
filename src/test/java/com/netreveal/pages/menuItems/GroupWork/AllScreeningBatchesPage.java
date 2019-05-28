@@ -13,7 +13,7 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
 
     @FindBy(id = "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_Active"
             + "WLMBatchesFilter_EimInt_select_tokenised_chosen")
-    private WebElement dataSourceDropdownList;
+    private WebElement dataSourceField;
 
     @FindBy(id = "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt")
     private WebElement batchNameField;
@@ -33,17 +33,18 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     @FindBy(id = "WLM_ActiveWLMBatches_EimInt_interactiveListTable_processing")
     private WebElement directBatchesResultTableProcessing;
 
+    @FindBy(id = "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_ActiveWLMBatchesFilter_EimInt_select"
+            + "_tokenised_chosen")
+    private WebElement dataSourceDropdownList;
+
     /**
      * @param index (1 - Generic Transaction, 2 - SWIFT, 3 - SWIFT_MX_SEPA_IN, 4 - Subject)
      */
     public void filterByDataSource(String index) {
-        waits.waitForElementToBeClickable(dataSourceDropdownList);
-        dataSourceDropdownList.click();
-        driver.findElement(By.xpath(
-                "//*[@id='WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_ActiveWLMBatchesFilter_EimInt_select"
-                        + "_tokenised_chosen']")).findElement(By.xpath("//*[@id='WLM_batch_DataSource_EimInt_tokenised"
-                + "_dropdown_WLM_ActiveWLMBatchesFilter_EimInt_select_tokenised_chosen']/div/ul/li[" + index + "]"))
-                .click();
+        waits.waitForElementToBeClickable(dataSourceField);
+        dataSourceField.click();
+        dataSourceDropdownList.findElement(By.xpath("//div[@id='WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_"
+                + "ActiveWLMBatchesFilter_EimInt_select_tokenised_chosen']/div/ul/li[" + index + "]")).click();
     }
 
     public void filterByStatus(String status) {
@@ -73,14 +74,15 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
         waits.waitForElementVisibility(directBatchesResultTable);
         waits.waitForElementInvisibility(directBatchesResultTableProcessing);
         return directBatchesResultTable.findElement(By
-                .xpath("//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[4]")).getText();
+                .xpath("//table[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[4]")).getText();
+
     }
 
     public String getNumberOfRecordsFromGui() {
         waits.waitForElementVisibility(directBatchesResultTable);
         waits.waitForElementInvisibility(directBatchesResultTableProcessing);
         return directBatchesResultTable.findElement(By
-                .xpath("//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[3]")).getText();
+                .xpath("//table[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr/td[3]")).getText();
     }
 
     public void waitForNumberOfRecordsToBeGenerated(String number) throws InterruptedException {

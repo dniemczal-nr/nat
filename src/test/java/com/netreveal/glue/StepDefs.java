@@ -377,10 +377,10 @@ public class StepDefs {
     public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws IOException {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir).exists());
+        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
         assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir).exists());
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir)).isNotNull();
+        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
                 filename, filenameFlag, tempDir, getNordeaDevBatchSwiftMessagesDirectory());
     }
@@ -390,10 +390,10 @@ public class StepDefs {
             String filename, String filenameFlag, String tempDir) throws IOException {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir).exists());
+        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
         assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir).exists());
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir)).isNotNull();
+        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
                 filename, filenameFlag, tempDir, getNordeaDevBatchSepaMessagesDirectory());
     }
@@ -430,7 +430,7 @@ public class StepDefs {
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
-            assertThat(result.matches(index));
+            assertThat(result).matches(index);
         }
         List<String> checks = new ArrayList<>();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
