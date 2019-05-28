@@ -371,9 +371,23 @@ public class StepDefs {
         amlAlertDetailsPage.selectAlertAction(action);
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownList(String option) {
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Alerts Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllAlertsPage(String option) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Alerts Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyAlertsPage(String option) {
+        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        assertThat(myAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Alert Details Manual Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAlertDetailsManualPage(String option) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 }
