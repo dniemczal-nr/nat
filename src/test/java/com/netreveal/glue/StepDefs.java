@@ -419,8 +419,8 @@ public class StepDefs {
     public void searchedBatchHasAlertsAndRecordsAssignedToIt(String numberOfAlerts, String numberOfRecords)
             throws InterruptedException {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
-        allScreeningBatchesPage.waitForNumberOfAlertsToBeGenerated(numberOfAlerts);
-        allScreeningBatchesPage.waitForNumberOfRecordsToBeGenerated(numberOfRecords);
+        allScreeningBatchesPage.waitForNumberOfRecordsToBeGeneratedInGui(numberOfAlerts);
+        allScreeningBatchesPage.waitForNumberOfRecordsToBeGeneratedInGui(numberOfRecords);
         assertThat(allScreeningBatchesPage.getNumberOfAlertsFromGui()).matches(numberOfAlerts);
         assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).matches(numberOfRecords);
     }
