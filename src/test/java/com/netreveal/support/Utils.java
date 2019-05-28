@@ -114,7 +114,7 @@ public class Utils extends BasePage<Utils> {
                 clickActionForElement(menuElement, menuPath.get(i + 1));
             } else {
                 By submenuItem = (By.xpath("//a[contains(text(),\"" + menuPath.get(i - 1)
-                        + "\")]/following::li//a[contains(text(),\"" + menuPath.get(i) + "\")]"));
+                        + "\")]/parent::li//a[contains(text(),\"" + menuPath.get(i) + "\")]"));
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) {  // last menu option must be clicked
