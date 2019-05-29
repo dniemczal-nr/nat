@@ -1,17 +1,14 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.menuItems.Administration.CreateUserPage;
-import com.netreveal.pages.menuItems.Administration.UserPage;
+import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
+import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
-import com.netreveal.pages.menuItems.BackOffice.CounterpartiesPage;
-import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
-import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
-import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
-import com.netreveal.pages.menuItems.MyWork.MyAlertsPage;
+import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
+import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
-import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -41,8 +38,6 @@ public class StepDefs {
     private CounterpartiesPage counterpartiesPage;
     private CreateAlertPage createAlertPage;
     private CreateUserPage createUserPage;
-    private CustomersPage customersPage;
-    private DowJonesPFAPage dowJonesPFAPage;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
     private LoginPage loginPage;
@@ -51,8 +46,7 @@ public class StepDefs {
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private UserDetailPage userDetailPage;
-    private UserPage userPage;
-    private TransactionWorklistPage transactionWorklistPage;
+    private UsersPage usersPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -129,8 +123,8 @@ public class StepDefs {
 
     @Then("^I am searching created User Login from list$")
     public void iAmSearchingCreatedUserLoginFromList() {
-        userPage = UserPage.initUserPage();
-        userDetailPage = userPage.findUser(simpleSupport.getUser().getLogin());
+        usersPage = UsersPage.initUserPage();
+        userDetailPage = usersPage.findUser(simpleSupport.getUser().getLogin());
     }
 
     @When("^on the page Send Real-Time Message I am filling Message Text field with message$")
@@ -214,12 +208,6 @@ public class StepDefs {
         freeTextSearchPage.openAndCloseTheShowMoreSectionOfTheFreeTextSearch();
     }
 
-    @Then("^I verify that the customer: \"(.*)\" exists$")
-    public void iVerifyThatTheCustomerExists(String customerName) {
-        customersPage = CustomersPage.initCustomersPage();
-        assertThat(customersPage.verifyCustomerExists(customerName));
-    }
-
     @Then("^I verify that the account: \"(.*)\" exists$")
     public void iVerifyThatTheAccountExists(String accountName) {
         accountsPage = AccountsPage.initAccountsPage();
@@ -248,27 +236,6 @@ public class StepDefs {
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
-    }
-
-    @Then("^In Alert Date Between in From I see yesterday date$")
-    public void inAlertDateBetweenInFromISeeYesterdayDate() {
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        simpleSupport = new SimpleSupport();
-        assertThat(transactionWorklistPage.getAlertDateValue())
-                .matches(simpleSupport.getDateString(
-                        simpleSupport.dateYesterday()));
-    }
-
-    @When("^I select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
-    public void iSelectWatchlistFileToImportFromInAMode(String fileLocation, String mode) {
-        Path path = Paths.get(fileLocation);
-        dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
-        dowJonesPFAPage.importFile(path.toAbsolutePath().toString(), mode);
-    }
-
-    @Then("^The Dow Jones was imported successfully$")
-    public void theDowJonesWasImportedSuccessfully() {
-        assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
     }
 
     @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")
