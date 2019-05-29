@@ -17,4 +17,17 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
 
   Scenario: Shared option is not available on the Search Alerts screen
     When I open menu item: "Travail de groupe->Toutes les alertes"
-    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list All Alerts Page
+
+  Scenario: Shared option is not available on the My Alerts screen
+    When I open menu item: "Mon travail->Mes alertes->Mes alertes"
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list My Alerts Page
+
+  Scenario: Shared option is not available on the Manual Alert Details screen
+    When I open menu item: "Travail de groupe->Toutes les alertes"
+    And I am providing and submitting a search criteria on All Alerts:
+    | field         | value    |
+    | Type/Sub-Type |          |
+    | Alert Source  | MANUELLE |
+    And I click on "1" alert link on All Alerts
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Alert Details Manual Page
