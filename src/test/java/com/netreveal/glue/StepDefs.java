@@ -377,7 +377,6 @@ public class StepDefs {
         assertThat(allAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Alerts Page$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyAlertsPage(String option) {
         myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
