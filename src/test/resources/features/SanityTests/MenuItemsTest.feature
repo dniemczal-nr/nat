@@ -155,17 +155,4 @@ Feature: NetReveal Menu Items test
       | Command And Control->Import Configuration                    | Import Configuration                     |
       | Command And Control->Report Builder                          | Report Builder                           |
       | Command And Control->Metric Jobs                             | Metric Populator Jobs                    |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    

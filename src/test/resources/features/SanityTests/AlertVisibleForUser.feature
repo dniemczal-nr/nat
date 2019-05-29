@@ -15,6 +15,6 @@ Feature: NetReveal sanity tests - alert visible for user
   Scenario: A test for NetReveal at least one alert visible for user
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    And I open menu item: "Travail de groupe->Toutes les alertes"
     And I am searching default alerts
     Then I see at least: "1" rows in All Alerts section
