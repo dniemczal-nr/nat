@@ -38,13 +38,12 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     private WebElement dataSourceDropdownList;
 
     /**
-     * @param index (1 - Generic Transaction, 2 - SWIFT, 3 - SWIFT_MX_SEPA_IN, 4 - Subject)
+     * @param source (Generic Transaction, SWIFT, SWIFT_MX_SEPA_IN, Subject)
      */
-    public void filterByDataSource(String index) {
+    public void filterByDataSource(String source) {
         waits.waitForElementToBeClickable(dataSourceField);
         dataSourceField.click();
-        dataSourceDropdownList.findElement(By.xpath("//div[@id='WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_"
-                + "ActiveWLMBatchesFilter_EimInt_select_tokenised_chosen']/div/ul/li[" + index + "]")).click();
+        driver.findElement(By.xpath("//li[contains(text(),'" + source + "')]")).click();
     }
 
     public void filterByStatus(String status) {

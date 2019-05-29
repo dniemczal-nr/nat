@@ -398,8 +398,8 @@ public class StepDefs {
                 filename, filenameFlag, tempDir, getNordeaDevBatchSepaMessagesDirectory());
     }
 
-    @When("^I search for batch \"(.*)\" and data source index: \"(.*)\"$")
-    public void iSearchForBatchDataSourceAndIndexAndStatus(String filename, String dataSource) {
+    @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
+    public void iSearchForBatchAndDataSource(String filename, String dataSource) {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         SimpleSupport simpleSupport = new SimpleSupport();
         allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateToday()));
