@@ -33,6 +33,7 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
+
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -105,8 +106,8 @@ public class Utils extends BasePage<Utils> {
                 WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
                 clickActionForElement(menuElement, menuPath.get(i + 1));
             } else {
-                By submenuItem = (By.xpath("//a[contains(text(),\"" + menuPath.get(i - 1)
-                        + "\")]/parent::li//a[contains(text(),\"" + menuPath.get(i) + "\")]"));
+                By submenuItem = (By.xpath("//parent::li/a[contains(text(),\"" + menuPath.get(i - 1) + "\")]"
+                        + "/following::li/a[contains(text(),\"" + menuPath.get(i) + "\")]"));
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) {  // last menu option must be clicked
