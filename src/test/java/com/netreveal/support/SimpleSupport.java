@@ -70,4 +70,34 @@ public class SimpleSupport {
         DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
         return dateFormat.format(date);
     }
+
+    private Transactions transactions;
+
+    public Transactions getTransactions() {
+        return transactions;
+    }
+
+    public void setTransactions(List<Map<String, String>> list) {
+        transactions = new Transactions();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            transactions.setValues(field, value);
+        }
+    }
+
+    private MyAlerts myAlerts;
+
+    public MyAlerts getMyAlerts() {
+        return myAlerts;
+    }
+
+    public void setMyAlerts(List<Map<String, String>> list) {
+        myAlerts = new MyAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            myAlerts.setValues(field, value);
+        }
+    }
 }

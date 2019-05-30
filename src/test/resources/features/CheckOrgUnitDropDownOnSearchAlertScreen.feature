@@ -31,3 +31,37 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     | Alert Source  | MANUELLE |
     And I click on "1" alert link on All Alerts
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Alert Details Manual Page
+    
+  Scenario: Shared option is not available on the Create Alert screen
+    When I open menu item: "Mon travail->Mes alertes->Créer une nouvelle alerte"
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page
+    When I am providing and submitting a search criteria on Create Alert:
+    | field             | value                         |
+    | Description       | AutoTest                      |
+    | Type/Sub-Type     | AML                           |
+    | Organization Unit | Belgique - Gestion de Fortune |
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page
+
+  Scenario: Shared option is not available on the Search All Cases screen
+    When I open menu item: "Travail de groupe->Tous les dossiers"
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list All Cases Page
+     
+  Scenario: Shared option is not available on the My Cases screen
+    When I open menu item: "Mon travail->Mes dossiers->Mes dossiers"
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list My Cases Page
+
+  Scenario: Shared option is not available on the Cases screen
+    When I open menu item: "Back Office->Transactions"
+    And I am providing and submitting a search criteria on Transactions:
+    | field                | value      |
+    | Accounting Date From | 01/05/2009 |
+    And I check "1" alert on Transactions and click Link selected Transactions to an existing case
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Search Case Page
+
+  Scenario: Shared option is not available on the Case Details screen
+    When I open menu item: "Mon travail->Mes dossiers->Mes dossiers"
+    And I am providing and submitting a search criteria on My Alerts:
+    | field               | value      |
+    | Create Between From | 01/05/2009 |
+    And I click on "1" alert link on My Alerts
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Alert Details Manual Page

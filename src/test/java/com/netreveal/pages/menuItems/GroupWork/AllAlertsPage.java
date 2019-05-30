@@ -83,7 +83,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement processingField;
 
     @FindBy(id = "Rechercher_spanicon")
-    private WebElement rechererButton;
+    private WebElement rechercherButton;
 
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
@@ -92,7 +92,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(By.id("Search"))) {
             searchButton.click();
         } else {
-            rechererButton.click();
+            rechercherButton.click();
         }
     }
 

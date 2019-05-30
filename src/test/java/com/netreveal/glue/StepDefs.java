@@ -6,17 +6,23 @@ import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
+import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
+import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
+import com.netreveal.pages.other.SearchCasePage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -36,6 +42,7 @@ public class StepDefs {
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
+    private AllCasesPage allCasesPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
@@ -53,6 +60,9 @@ public class StepDefs {
     private UserDetailPage userDetailPage;
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
+    private MyActiveCasesPage myActiveCasesPage;
+    private TransactionsPage transactionsPage;
+    private SearchCasePage searchCasePage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -389,4 +399,63 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
+
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Create Alert Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Cases Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllCasesPage(String option) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Cases Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyCasesPage(String option) {
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        assertThat(myActiveCasesPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on Transactions:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnTransactions(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactions(list);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.fillTransactionsFields(simpleSupport.getTransactions());
+        transactionsPage.clickSearch();
+    }
+
+    @When("^I check \"(.*)\" alert on Transactions and click Link selected Transactions to an existing case$")
+    public void iCheckAlertOnTransactionsAndClickLinkSelectedTransactionSToAnExistingCase(String row) {
+        transactionsPage.checkAlertFromListWithRow(row);
+        transactionsPage.clickLinkTransactionToCase();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list Search Case Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option)  {
+        searchCasePage = SearchCasePage.initSearchCasePage();
+        assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on My Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactions(list);
+        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        myAlertsPage.fillMyAlertsFields(simpleSupport.getMyAlerts());
+        myAlertsPage.clickSearch();
+    }
+
+    @When("^I click on \"(.*)\" alert link on My Alerts$")
+    public void iClickOnAlertLinkOnMyAlerts(String row) {
+        myAlertsPage.openAlertFromListWithRow(row);
+    }
+
+
 }
