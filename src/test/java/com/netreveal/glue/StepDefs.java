@@ -5,11 +5,13 @@ import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPag
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
+import com.netreveal.pages.other.CounterpartsFSGsDetailPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -36,6 +38,8 @@ public class StepDefs {
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
+    private CounterpartsFSGs counterpartsFSGs;
+    private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
     private CreateAlertPage createAlertPage;
     private CreateUserPage createUserPage;
     private EimCounterpartPage eimCounterpartPage;
@@ -359,5 +363,27 @@ public class StepDefs {
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAlertDetailsManualPage(String option) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @When("^I am searching for Counterpart with ID: \"(.*)\"$")
+    public void iAmSearchingForCounterpartWithID(String idValue) {
+        counterpartsFSGs = CounterpartsFSGs.initCounterpartsFSGs();
+        counterpartsFSGs.searchForCounterpartUsingId(idValue);
+    }
+
+    @When("^I open Customer with ID: \"(.*)\"$")
+    public void iOpenCustomerWithID(String idValue) {
+        counterpartsFSGs.openCustomerWithId(idValue);
+    }
+
+    @Then("^I assert that Customer status is: \"(.*)\"$")
+    public void iAssertThatCustomerStatusIs(String status) {
+        counterpartsFSGsDetailPage = CounterpartsFSGsDetailPage.initCounterpartsFSGsDetailPage();
+        assertThat(counterpartsFSGsDetailPage.getCustomerStatus().equals(status)).isTrue();
+    }
+
+    @When("^I select view full details$")
+    public void iSelectViewFullDetails() {
+        counterpartsFSGsDetailPage.viewFullDetails();
     }
 }
