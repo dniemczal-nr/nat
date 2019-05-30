@@ -19,7 +19,6 @@ public class CounterpartsFSGs extends CommonNetRevealPage<CounterpartsFSGs> {
     @FindBy(xpath = "//td[@class=\" CUSTOMER_NAME\"]/a[1]")
     private WebElement firstCustomerLink;
 
-
     public void searchForCounterpartUsingId(String idValue) {
         waits.waitForElementVisibility(searchId);
         searchId.clear();
