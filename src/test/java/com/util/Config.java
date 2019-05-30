@@ -131,4 +131,12 @@ public class Config {
     public static String getUserDataAmlSupervisorPassword() {
         return getProperty(sUserDataAmlSupervisorPassword, false);
     }
+
+    public static String getUserDataAdminFrUsername() {
+        return getProperty(sUserDataAdminFrUsername, false);
+    }
+
+    public static String getUserDataAdminFrPassword() {
+        return getProperty(sUserDataAdminFrPassword, false);
+    }
 }

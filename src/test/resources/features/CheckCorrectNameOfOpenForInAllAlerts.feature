@@ -17,4 +17,4 @@ Feature: Checking if the Open for (in days) column has the correct French name: 
     When I log into NetReveal as "amlinquiry"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
-    Then In the Matching Alerts section table there should be a column "Ouverte depuis (jours)"
+    Then In the Matching Alerts section table there should be a column "Ouverte depuis (en jrs)"
