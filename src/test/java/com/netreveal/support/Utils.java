@@ -93,6 +93,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
@@ -111,6 +112,8 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                    ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    waits.waitForElementToBeClickable(menuElement);
                     menuElement.click();
                 } else {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
