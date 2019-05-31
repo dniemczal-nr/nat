@@ -392,4 +392,16 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
     }
+
+    @Then("^I assert that Activites constatees is displayed$")
+    public void iAssertThatActivitesConstateesIsDisplayed() {
+        counterpartsFSGsDetailPage = CounterpartsFSGsDetailPage.initCounterpartsFSGsDetailPage();
+        assertThat(counterpartsFSGsDetailPage.isActivitesConstateesDisplayed()).isTrue();
+    }
+
+    @Then("^I assert that Activites constatees is displayed on list table$")
+    public void iAssertThatActivitesConstateesIsDisplayedOnListTable() {
+        counterpartsFSGsDetailPage = CounterpartsFSGsDetailPage.initCounterpartsFSGsDetailPage();
+        assertThat(counterpartsFSGsDetailPage.isActivitesConstateesDisplayedOnListTable()).isTrue();
+    }
 }

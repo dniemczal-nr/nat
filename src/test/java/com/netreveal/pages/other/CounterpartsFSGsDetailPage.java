@@ -12,6 +12,12 @@ public class CounterpartsFSGsDetailPage extends CommonNetRevealPage<Counterparts
     @FindBy (xpath = "//span[input[@name=\"STATUS\"]]")
     private WebElement status;
 
+    @FindBy (xpath = "//label[contains(text(),\"Activités constatées\")]")
+    private WebElement activitesConstatees;
+
+    @FindBy (xpath = "//span[contains(text(),\"Activités constatées\")]")
+    private WebElement activitesConstateesListTable;
+
     @FindBy (id = "EIM_CustBioSummaryPersonalEIM_Sctn_BioSummary_viewFullPerDetails0_spanicon")
     private WebElement viewDetails;
 
@@ -21,5 +27,13 @@ public class CounterpartsFSGsDetailPage extends CommonNetRevealPage<Counterparts
 
     public void viewFullDetails() {
         viewDetails.click();
+    }
+
+    public boolean isActivitesConstateesDisplayed() {
+        return activitesConstatees.isDisplayed();
+    }
+
+    public boolean isActivitesConstateesDisplayedOnListTable() {
+        return activitesConstateesListTable.isDisplayed();
     }
 }
