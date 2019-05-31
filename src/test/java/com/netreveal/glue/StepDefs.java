@@ -16,6 +16,8 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -393,8 +395,8 @@ public class StepDefs {
         assertThat(allAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
     }
 
-    @When("^I select \"(.*)\" tab$")
-    public void iSelectTab(String tab) {
+    @When("^I select \"(.*)\" tab on Counterparts screen$")
+    public void iSelectTabOnCounterpartsScreen(String tab) {
         counterpartsFSGsDetailPage = CounterpartsFSGsDetailPage.initCounterpartsFSGsDetailPage();
         counterpartsFSGsDetailPage.selectTab(tab);
     }
