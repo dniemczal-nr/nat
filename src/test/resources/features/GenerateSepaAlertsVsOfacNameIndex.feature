@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@SepaBatch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0599
+#mvn clean verify -Dtags="@SendTestMessage" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0599
 
 @SEPA
 @SWIFT
@@ -47,7 +47,7 @@ Feature: Verification of the detection checks connected with index ofac_name
       | filename                | transaction reference | check name | match text | index   |
       | WLM_SWIFT_BATCH_001.txt | TEST001               | 39_EU_na   | Salih al   | eu_name |
 
-  @SepaBatch20000
+  @Ignore
   Scenario: SEPA messages - Batch with 20000 transactions
     And I have file "testsbox20000.xml" available in SVN
     When I copy files "testsbox20000.xml" and "testsbox20000.xml.flag" from SVN to server using temporary directory "batchSepa"
