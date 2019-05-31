@@ -386,4 +386,10 @@ public class StepDefs {
     public void iSelectViewFullDetails() {
         counterpartsFSGsDetailPage.viewFullDetails();
     }
+
+    @Then("^I assert that the value \"(.*)\" is present in the list$")
+    public void iAssertThatTheValueIsPresentInTheList(String value) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
+    }
 }
