@@ -16,6 +16,8 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -391,5 +393,16 @@ public class StepDefs {
     public void iAssertThatTheValueIsPresentInTheList(String value) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
+    }
+
+    @When("^I select \"(.*)\" tab on Counterparts screen$")
+    public void iSelectTabOnCounterpartsScreen(String tab) {
+        counterpartsFSGsDetailPage = CounterpartsFSGsDetailPage.initCounterpartsFSGsDetailPage();
+        counterpartsFSGsDetailPage.selectTab(tab);
+    }
+
+    @Then("^I assert that Search for Transactions section on counterparts screen is maximized$")
+    public void iAssertThatSearchForTransactionsSectionOnCounterpartsScreenIsMaximized() {
+        assertThat(counterpartsFSGsDetailPage.isSearchForTransactionsMaximized()).isTrue();
     }
 }
