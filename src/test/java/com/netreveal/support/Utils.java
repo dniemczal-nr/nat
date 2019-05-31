@@ -33,7 +33,6 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
-
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
