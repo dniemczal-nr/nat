@@ -7,12 +7,12 @@ import org.openqa.selenium.support.ui.Select;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
-    @FindBy(id = "EIM_SearchCase_1__ORGUNIT_ID")
-    private WebElement organizationUnitDropDown;
-
     public static AllCasesPage initAllCasesPage() {
         return new AllCasesPage().get();
     }
+
+    @FindBy(id = "EIM_SearchCase_1__ORGUNIT_ID")
+    private WebElement organizationUnitDropDown;
 
     public boolean isOrgUnitOptionPresent(String option) {
         Select orgUnitDropDown = new Select(organizationUnitDropDown);

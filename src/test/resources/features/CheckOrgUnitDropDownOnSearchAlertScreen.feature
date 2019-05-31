@@ -66,3 +66,4 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     And I click on "1" alert link on My Cases
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Alert Details Manual Page
 
+  Scenario: Shared option is

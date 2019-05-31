@@ -84,7 +84,6 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         sauvegarderButton.click();
     }
 
-
     public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
         Select orgUnitDropDown = new Select(
                 (screenNumber.equals("1")) ? organizationUnitDropDown : organizationUnitDropDown2);
