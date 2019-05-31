@@ -392,4 +392,15 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
     }
+
+    @When("^I select \"(.*)\" tab$")
+    public void iSelectTab(String tab) {
+        counterpartsFSGsDetailPage = CounterpartsFSGsDetailPage.initCounterpartsFSGsDetailPage();
+        counterpartsFSGsDetailPage.selectTab(tab);
+    }
+
+    @Then("^I assert that Search for Transactions section is maximized$")
+    public void iAssertThatSearchForTransactionsSectionIsMaximized() {
+        assertThat(counterpartsFSGsDetailPage.isSearchForTransactionsMaximized()).isTrue();
+    }
 }
