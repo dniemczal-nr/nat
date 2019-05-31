@@ -401,8 +401,8 @@ public class StepDefs {
         counterpartsFSGsDetailPage.selectTab(tab);
     }
 
-    @Then("^I assert that Search for Transactions section is maximized$")
-    public void iAssertThatSearchForTransactionsSectionIsMaximized() {
+    @Then("^I assert that Search for Transactions section on counterparts screen is maximized$")
+    public void iAssertThatSearchForTransactionsSectionOnCounterpartsScreenIsMaximized() {
         assertThat(counterpartsFSGsDetailPage.isSearchForTransactionsMaximized()).isTrue();
     }
 }

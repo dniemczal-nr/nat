@@ -18,4 +18,4 @@ Feature: Displaying the transations search window
     And I am searching for Counterpart with ID: "CIB-REF-CLT-1_CAI001_2"
     And I open Customer with ID: "CIB-REF-CLT-1_CAI001_2"
     And I select "Transactions" tab on Counterparts screen
-    Then I assert that Search for Transactions section is maximized
+    Then I assert that Search for Transactions section on counterparts screen is maximized
