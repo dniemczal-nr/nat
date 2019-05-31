@@ -371,8 +371,8 @@ public class StepDefs {
         counterpartsFSGs.searchForCounterpartUsingId(idValue);
     }
 
-    @When("^I open Customer with ID: \"(.*)\"$")
-    public void iOpenCustomerWithID(String idValue) {
+    @When("^I open Customer with ID: \"(.*)\" on counterparts screen$")
+    public void iOpenCustomerWithIdOnCounterpartsScreen(String idValue) {
         counterpartsFSGs.openCustomerWithId(idValue);
     }
 
@@ -382,8 +382,8 @@ public class StepDefs {
         assertThat(counterpartsFSGsDetailPage.getCustomerStatus().equals(status)).isTrue();
     }
 
-    @When("^I select view full details$")
-    public void iSelectViewFullDetails() {
+    @When("^I select view full details on counterparts screen$")
+    public void iSelectViewFullDetailsOnCounterpartscreen() {
         counterpartsFSGsDetailPage.viewFullDetails();
     }
 
@@ -403,5 +403,16 @@ public class StepDefs {
     public void iAssertThatActivitesConstateesIsDisplayedOnListTable() {
         counterpartsFSGsDetailPage = CounterpartsFSGsDetailPage.initCounterpartsFSGsDetailPage();
         assertThat(counterpartsFSGsDetailPage.isActivitesConstateesDisplayedOnListTable()).isTrue();
+    }
+
+    @When("^I select \"(.*)\" tab on Counterparts screen$")
+    public void iSelectTabOnCounterpartsScreen(String tab) {
+        counterpartsFSGsDetailPage = CounterpartsFSGsDetailPage.initCounterpartsFSGsDetailPage();
+        counterpartsFSGsDetailPage.selectTab(tab);
+    }
+
+    @Then("^I assert that Search for Transactions section on counterparts screen is maximized$")
+    public void iAssertThatSearchForTransactionsSectionOnCounterpartsScreenIsMaximized() {
+        assertThat(counterpartsFSGsDetailPage.isSearchForTransactionsMaximized()).isTrue();
     }
 }
