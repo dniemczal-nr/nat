@@ -95,12 +95,12 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public void fillTransactionsFields(Transactions transactions) {
+        waits.waitForElementVisibility(accountingDateFrom);
         accountingDateFrom.sendKeys(transactions.getAccountingDateFrom());
     }
 
-
     public void checkAlertFromListWithRow(String row) {
-        String path = "(//td[@class=\" check\"]/a)[" + row + "]";
+        String path = "(//td[@class=\" check\"]/input)[" + row + "]";
         waits.waitForElementVisibility(By.xpath(path));
         WebElement alert = driver.findElement(By.xpath(path));
         alert.click();
@@ -109,5 +109,4 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     public void clickLinkTransactionToCase() {
         matchTxnLinkToCase.click();
     }
-
 }

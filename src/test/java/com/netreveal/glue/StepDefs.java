@@ -1,21 +1,20 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.menuItems.Administration.CreateUserPage;
-import com.netreveal.pages.menuItems.Administration.UserPage;
+import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
+import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
-import com.netreveal.pages.menuItems.BackOffice.CounterpartiesPage;
-import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
-import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
-import com.netreveal.pages.menuItems.MyWork.MyAlertsPage;
+import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
+import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
-import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
+import com.netreveal.pages.other.CounterpartsFSGsDetailPage;
 import com.netreveal.pages.other.SearchCasePage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -44,10 +43,10 @@ public class StepDefs {
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
+    private CounterpartsFSGs counterpartsFSGs;
+    private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
     private CreateAlertPage createAlertPage;
     private CreateUserPage createUserPage;
-    private CustomersPage customersPage;
-    private DowJonesPFAPage dowJonesPFAPage;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
     private LoginPage loginPage;
@@ -56,8 +55,7 @@ public class StepDefs {
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private UserDetailPage userDetailPage;
-    private UserPage userPage;
-    private TransactionWorklistPage transactionWorklistPage;
+    private UsersPage usersPage;
     private MyActiveCasesPage myActiveCasesPage;
     private TransactionsPage transactionsPage;
     private SearchCasePage searchCasePage;
@@ -80,6 +78,10 @@ public class StepDefs {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
+                break;
+            case "admin_fr":
+                loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
+                        Config.getUserDataAdminFrPassword());
                 break;
             case "amlinquiry":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
@@ -137,8 +139,8 @@ public class StepDefs {
 
     @Then("^I am searching created User Login from list$")
     public void iAmSearchingCreatedUserLoginFromList() {
-        userPage = UserPage.initUserPage();
-        userDetailPage = userPage.findUser(simpleSupport.getUser().getLogin());
+        usersPage = UsersPage.initUserPage();
+        userDetailPage = usersPage.findUser(simpleSupport.getUser().getLogin());
     }
 
     @When("^on the page Send Real-Time Message I am filling Message Text field with message$")
@@ -222,12 +224,6 @@ public class StepDefs {
         freeTextSearchPage.openAndCloseTheShowMoreSectionOfTheFreeTextSearch();
     }
 
-    @Then("^I verify that the customer: \"(.*)\" exists$")
-    public void iVerifyThatTheCustomerExists(String customerName) {
-        customersPage = CustomersPage.initCustomersPage();
-        assertThat(customersPage.verifyCustomerExists(customerName));
-    }
-
     @Then("^I verify that the account: \"(.*)\" exists$")
     public void iVerifyThatTheAccountExists(String accountName) {
         accountsPage = AccountsPage.initAccountsPage();
@@ -249,34 +245,12 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
-        createAlertPage.fillCreateAlertWorkflowFields(simpleSupport.getCreateAlert());
     }
 
     @Then("^I see successfully created Manual Alert with alert ID, status and description$")
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
-    }
-
-    @Then("^In Alert Date Between in From I see yesterday date$")
-    public void inAlertDateBetweenInFromISeeYesterdayDate() {
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        simpleSupport = new SimpleSupport();
-        assertThat(transactionWorklistPage.getAlertDateValue())
-                .matches(simpleSupport.getDateString(
-                        simpleSupport.dateYesterday()));
-    }
-
-    @When("^I select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
-    public void iSelectWatchlistFileToImportFromInAMode(String fileLocation, String mode) {
-        Path path = Paths.get(fileLocation);
-        dowJonesPFAPage = DowJonesPFAPage.initDowJonesPFAPage();
-        dowJonesPFAPage.importFile(path.toAbsolutePath().toString(), mode);
-    }
-
-    @Then("^The Dow Jones was imported successfully$")
-    public void theDowJonesWasImportedSuccessfully() {
-        assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
     }
 
     @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")
@@ -295,7 +269,7 @@ public class StepDefs {
 
     @Then("^In the My Alerts section table there should be a column \"(.*)\"$")
     public void inTheMyAlertsSectionTableThereShouldBeAColumn(String name) {
-        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         assertThat(myAlertsPage.checkOpenForColumn(name)).isTrue();
     }
 
@@ -310,7 +284,7 @@ public class StepDefs {
 
     @Then("^I double-check if Description column can be added to my alerts$")
     public void iDoubleCheckIfDescriptionColumnCanBeAddedToMyAlerts() {
-        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.selectDescriptionToBeVisible();
         assertThat(myAlertsPage.isDescriptionVisible()).isTrue();
         myAlertsPage.selectDescriptionToBeInvisible();
@@ -387,7 +361,7 @@ public class StepDefs {
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Alerts Page$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyAlertsPage(String option) {
-        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         assertThat(myAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
@@ -445,7 +419,7 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setTransactions(list);
-        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.fillMyAlertsFields(simpleSupport.getMyAlerts());
         myAlertsPage.clickSearch();
     }
@@ -455,5 +429,25 @@ public class StepDefs {
         myAlertsPage.openAlertFromListWithRow(row);
     }
 
+    @When("^I am searching for Counterpart with ID: \"(.*)\"$")
+    public void iAmSearchingForCounterpartWithID(String idValue) {
+        counterpartsFSGs = CounterpartsFSGs.initCounterpartsFSGs();
+        counterpartsFSGs.searchForCounterpartUsingId(idValue);
+    }
 
+    @When("^I open Customer with ID: \"(.*)\"$")
+    public void iOpenCustomerWithID(String idValue) {
+        counterpartsFSGs.openCustomerWithId(idValue);
+    }
+
+    @Then("^I assert that Customer status is: \"(.*)\"$")
+    public void iAssertThatCustomerStatusIs(String status) {
+        counterpartsFSGsDetailPage = CounterpartsFSGsDetailPage.initCounterpartsFSGsDetailPage();
+        assertThat(counterpartsFSGsDetailPage.getCustomerStatus().equals(status)).isTrue();
+    }
+
+    @When("^I select view full details$")
+    public void iSelectViewFullDetails() {
+        counterpartsFSGsDetailPage.viewFullDetails();
+    }
 }
