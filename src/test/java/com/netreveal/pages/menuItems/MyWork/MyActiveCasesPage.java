@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.MyWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
