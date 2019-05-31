@@ -7,7 +7,7 @@
 @MessageSending
 @MultiMessageSending
 
-Feature: NetReveal real time transactions multi message sending tests
+Feature: Send files from SVN via Send Test Message
 
   Background:
     Given I open NetReveal Environment

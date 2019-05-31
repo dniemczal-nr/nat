@@ -6,13 +6,13 @@
 @NoWLM
 @MainMenu
 
-Feature: NetReveal Menu Items test
+Feature: Open each item from menu
 
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
 
-  Scenario Outline: A test for asserting that all of the menu items are displayed correctly
+  Scenario Outline: Open each item from menu and verify that all of them are displayed correctly
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
