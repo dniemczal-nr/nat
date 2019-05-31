@@ -12,6 +12,7 @@ import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
+import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
 import com.netreveal.pages.other.CounterpartsFSGsDetailPage;
@@ -59,6 +60,7 @@ public class StepDefs {
     private MyActiveCasesPage myActiveCasesPage;
     private TransactionsPage transactionsPage;
     private SearchCasePage searchCasePage;
+    private MyCasesPage myCasesPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -374,10 +376,11 @@ public class StepDefs {
 
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
-            + "Create Alert Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option) {
+            + "Create Alert Page \"(.*)\"$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
+                                                                                                 String screenNumber) {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
-        assertThat(createAlertPage.isOrgUnitOptionPresent(option)).isFalse();
+        assertThat(createAlertPage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Cases Page$")
@@ -414,19 +417,19 @@ public class StepDefs {
         assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @When("^I am providing and submitting a search criteria on My Alerts:$")
+    @When("^I am providing and submitting a search criteria on My Cases:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
-        simpleSupport.setTransactions(list);
-        myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        myAlertsPage.fillMyAlertsFields(simpleSupport.getMyAlerts());
-        myAlertsPage.clickSearch();
+        simpleSupport.setMyCasesList(list);
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        myCasesPage.fillMyAlertsFields(simpleSupport.getMyCases());
+        myCasesPage.clickSearch();
     }
 
-    @When("^I click on \"(.*)\" alert link on My Alerts$")
-    public void iClickOnAlertLinkOnMyAlerts(String row) {
-        myAlertsPage.openAlertFromListWithRow(row);
+    @When("^I click on \"(.*)\" alert link on My Cases$")
+    public void iClickOnAlertLinkOnMyCases(String row) {
+        myCasesPage.openAlertFromListWithRow(row);
     }
 
     @When("^I am searching for Counterpart with ID: \"(.*)\"$")

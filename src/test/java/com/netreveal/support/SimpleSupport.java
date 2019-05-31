@@ -86,13 +86,28 @@ public class SimpleSupport {
         }
     }
 
+    private MyCases myCases;
+
+    public MyCases getMyCases() {
+        return myCases;
+    }
+
+    public void setMyCasesList(List<Map<String, String>> list) {
+        myCases = new MyCases();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            myCases.setValues(field, value);
+        }
+    }
+
     private MyAlerts myAlerts;
 
     public MyAlerts getMyAlerts() {
         return myAlerts;
     }
 
-    public void setMyAlerts(List<Map<String, String>> list) {
+    public void setMyAlertsList(List<Map<String, String>> list) {
         myAlerts = new MyAlerts();
         for (Map<String, String> aList : list) {
             String field = aList.get("field");

@@ -34,13 +34,13 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     
   Scenario: Shared option is not available on the Create Alert screen
     When I open menu item: "Mon travail->Mes alertes->Créer une nouvelle alerte"
-    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page "1"
     When I am providing and submitting a search criteria on Create Alert:
     | field             | value                         |
     | Description       | AutoTest                      |
     | Type/Sub-Type     | AML                           |
     | Organization Unit | Belgique - Gestion de Fortune |
-    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page
+    Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page "2"
 
   Scenario: Shared option is not available on the Search All Cases screen
     When I open menu item: "Travail de groupe->Tous les dossiers"
@@ -60,8 +60,9 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
 
   Scenario: Shared option is not available on the Case Details screen
     When I open menu item: "Mon travail->Mes dossiers->Mes dossiers"
-    And I am providing and submitting a search criteria on My Alerts:
+    And I am providing and submitting a search criteria on My Cases:
     | field               | value      |
     | Create Between From | 01/05/2009 |
-    And I click on "1" alert link on My Alerts
+    And I click on "1" alert link on My Cases
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Alert Details Manual Page
+

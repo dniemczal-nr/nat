@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.MyWork.MyAlerts;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.MyAlerts;
+import com.netreveal.support.MyCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -90,9 +90,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         firstAlert.click();
     }
 
-    public void fillMyAlertsFields(MyAlerts myAlerts) {
-        waits.waitForElementVisibility(minMaxButton);
-        minMaxButton.click();
+    public void fillMyAlertsFields(MyCases myAlerts) {
         waits.waitForElementVisibility(createdBetweenFrom);
         createdBetweenFrom.sendKeys(myAlerts.getCreateBetweenFrom());
     }
