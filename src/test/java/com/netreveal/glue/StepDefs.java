@@ -4,14 +4,23 @@ import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
-import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
+import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
+import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
+import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
+import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
+import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
+import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
+import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
 import com.netreveal.pages.other.CounterpartsFSGsDetailPage;
+import com.netreveal.pages.other.SearchCasePage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -35,20 +44,29 @@ public class StepDefs {
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
+    private AllCasesPage allCasesPage;
+    private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
     private CreateAlertPage createAlertPage;
+    private CreateCasePage createCasePage;
+    private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
+    private MyActiveCasesPage myActiveCasesPage;
     private MyAlertsPage myAlertsPage;
+    private MyCasesPage myCasesPage;
+    private MyMinorGroupsPage myMinorGroupsPage;
+    private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
+    private TransactionsPage transactionsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
 
@@ -237,7 +255,6 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
-        createAlertPage.fillCreateAlertWorkflowFields(simpleSupport.getCreateAlert());
     }
 
     @Then("^I see successfully created Manual Alert with alert ID, status and description$")
@@ -262,7 +279,7 @@ public class StepDefs {
 
     @Then("^In the My Alerts section table there should be a column \"(.*)\"$")
     public void inTheMyAlertsSectionTableThereShouldBeAColumn(String name) {
-        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         assertThat(myAlertsPage.checkOpenForColumn(name)).isTrue();
     }
 
@@ -277,7 +294,7 @@ public class StepDefs {
 
     @Then("^I double-check if Description column can be added to my alerts$")
     public void iDoubleCheckIfDescriptionColumnCanBeAddedToMyAlerts() {
-        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.selectDescriptionToBeVisible();
         assertThat(myAlertsPage.isDescriptionVisible()).isTrue();
         myAlertsPage.selectDescriptionToBeInvisible();
@@ -354,7 +371,7 @@ public class StepDefs {
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Alerts Page$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyAlertsPage(String option) {
-        myAlertsPage = MyAlertsPage.initMyActiveAlertsPage();
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         assertThat(myAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
@@ -363,6 +380,63 @@ public class StepDefs {
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAlertDetailsManualPage(String option) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+    
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Create Alert Page \"(.*)\"$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
+                                                                                                 String screenNumber) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Cases Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllCasesPage(String option) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Cases Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyCasesPage(String option) {
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        assertThat(myActiveCasesPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on Transactions:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnTransactions(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactions(list);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.fillTransactionsFields(simpleSupport.getTransactions());
+        transactionsPage.clickSearch();
+    }
+
+    @When("^I check \"(.*)\" alert on Transactions and click Link selected Transactions to an existing case$")
+    public void iCheckAlertOnTransactionsAndClickLinkSelectedTransactionSToAnExistingCase(String row) {
+        transactionsPage.checkAlertFromListWithRow(row);
+        transactionsPage.clickLinkTransactionToCase();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list Search Case Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option)  {
+        searchCasePage = SearchCasePage.initSearchCasePage();
+        assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on My Cases:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMyCasesList(list);
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        myCasesPage.fillMyAlertsFields(simpleSupport.getMyCases());
+        myCasesPage.clickSearch();
+    }
+
+    @When("^I click on \"(.*)\" alert link on My Cases$")
+    public void iClickOnAlertLinkOnMyCases(String row) {
+        myCasesPage.openAlertFromListWithRow(row);
     }
 
     @When("^I am searching for Counterpart with ID: \"(.*)\"$")
@@ -414,5 +488,57 @@ public class StepDefs {
     @Then("^I assert that Search for Transactions section on counterparts screen is maximized$")
     public void iAssertThatSearchForTransactionsSectionOnCounterpartsScreenIsMaximized() {
         assertThat(counterpartsFSGsDetailPage.isSearchForTransactionsMaximized()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Create Case Page \"(.*)\"$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateCasePage(String option,
+                                                                                                String screenNumber) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        assertThat(createCasePage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on Create Case:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateCase(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "All Minor Group Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllMinorGroupPage(String option) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "My Minor Group Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyMinorGroupPage(String option) {
+        myMinorGroupsPage = MyMinorGroupsPage.initMyMinorGroupsPage();
+        assertThat(myMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Create Minor Group Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateMinorGroupPage(String option) {
+        createMinorGroupPage = CreateMinorGroupPage.initCreateMyMinorGroupsPage();
+        assertThat(createMinorGroupPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Counterparts / FSGs Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCounterpartsFSGsPage(String option) {
+        counterpartsFSGs = CounterpartsFSGs.initCounterpartsFSGs();
+        assertThat(counterpartsFSGs.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Transactions Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListTransactionsPage(String option) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        assertThat(transactionsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 }
