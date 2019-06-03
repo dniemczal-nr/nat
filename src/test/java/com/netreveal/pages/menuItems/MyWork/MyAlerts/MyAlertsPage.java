@@ -88,6 +88,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
+        waits.waitForElementToBeClickable(organizationUnitDropDown);
         Select orgUnitDropDown = new Select(organizationUnitDropDown);
         try {
             orgUnitDropDown.selectByVisibleText(option);
