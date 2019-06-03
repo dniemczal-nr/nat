@@ -34,20 +34,34 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void selectDescriptionToBeVisible() {
+        waits.waitForElementToBeClickable(plusMinusColumns);
         plusMinusColumns.click();
-        if (!(descriptionCheckbox.isSelected())) {
-            descriptionCheckbox.click();
+        try {
+            waits.waitForElementToBeClickable(descriptionCheckbox);
+            if (!(descriptionCheckbox.isSelected())) {
+                descriptionCheckbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Could not find Description Checkbox");
         }
+        waits.waitForElementToBeClickable(background);
         background.click();
         waits.waitForElementInvisibility(descriptionCheckbox);
         waits.waitForElementVisibility(descriptionLabel);
     }
 
     public void selectDescriptionToBeInvisible() {
+        waits.waitForElementToBeClickable(plusMinusColumns);
         plusMinusColumns.click();
-        if (descriptionCheckbox.isSelected()) {
-            descriptionCheckbox.click();
+        try {
+            waits.waitForElementToBeClickable(descriptionCheckbox);
+            if (descriptionCheckbox.isSelected()) {
+                descriptionCheckbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Could not find Description Checkbox");
         }
+        waits.waitForElementToBeClickable(background);
         background.click();
         waits.waitForElementInvisibility(descriptionCheckbox);
     }
