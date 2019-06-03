@@ -5,6 +5,7 @@ import com.netreveal.support.Transactions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     public static TransactionsPage initTransactionsPage() {
@@ -108,5 +109,15 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void clickLinkTransactionToCase() {
         matchTxnLinkToCase.click();
+    }
+
+    public boolean isOrgUnitOptionPresent(String option) {
+        Select orgUnitDropDown = new Select(organizationUnitDropdown);
+        try {
+            orgUnitDropDown.selectByVisibleText(option);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

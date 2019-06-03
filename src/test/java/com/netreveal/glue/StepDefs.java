@@ -9,10 +9,14 @@ import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
+import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
 import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
+import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
 import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
+import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
+import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
 import com.netreveal.pages.other.CounterpartsFSGsDetailPage;
@@ -41,12 +45,15 @@ public class StepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
+    private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
     private CreateAlertPage createAlertPage;
+    private CreateCasePage createCasePage;
+    private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
@@ -61,6 +68,7 @@ public class StepDefs {
     private TransactionsPage transactionsPage;
     private SearchCasePage searchCasePage;
     private MyCasesPage myCasesPage;
+    private MyMinorGroupsPage myMinorGroupsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -480,5 +488,57 @@ public class StepDefs {
     @Then("^I assert that Search for Transactions section on counterparts screen is maximized$")
     public void iAssertThatSearchForTransactionsSectionOnCounterpartsScreenIsMaximized() {
         assertThat(counterpartsFSGsDetailPage.isSearchForTransactionsMaximized()).isTrue();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Create Case Page \"(.*)\"$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateCasePage(String option,
+                                                                                                String screenNumber) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        assertThat(createCasePage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
+    }
+
+    @When("^I am providing and submitting a search criteria on Create Case:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateCase(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "All Minor Group Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllMinorGroupPage(String option) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "My Minor Group Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyMinorGroupPage(String option) {
+        myMinorGroupsPage = MyMinorGroupsPage.initMyMinorGroupsPage();
+        assertThat(myMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Create Minor Group Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateMinorGroupPage(String option) {
+        createMinorGroupPage = CreateMinorGroupPage.initCreateMyMinorGroupsPage();
+        assertThat(createMinorGroupPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Counterparts / FSGs Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCounterpartsFSGsPage(String option) {
+        counterpartsFSGs = CounterpartsFSGs.initCounterpartsFSGs();
+        assertThat(counterpartsFSGs.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Transactions Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListTransactionsPage(String option) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        assertThat(transactionsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 }

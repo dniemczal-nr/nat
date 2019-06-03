@@ -115,4 +115,19 @@ public class SimpleSupport {
             myAlerts.setValues(field, value);
         }
     }
+
+    private CreateCase createCase;
+
+    public CreateCase getCreateCase() {
+        return createCase;
+    }
+
+    public void setCreateCaseList(List<Map<String, String>> list) {
+        createCase = new CreateCase();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            createCase.setValues(field, value);
+        }
+    }
 }
