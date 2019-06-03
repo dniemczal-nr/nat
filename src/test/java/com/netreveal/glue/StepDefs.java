@@ -57,6 +57,7 @@ public class StepDefs {
     private CreateUserPage createUserPage;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
+    private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private MyActiveCasesPage myActiveCasesPage;
@@ -540,5 +541,15 @@ public class StepDefs {
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListTransactionsPage(String option) {
         transactionsPage = TransactionsPage.initTransactionsPage();
         assertThat(transactionsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I assert that the \"(.*)\" option is \"(.*)\" on the label Create New Alert drop down list on Home Page$")
+    public void iAssertThatTheOptionIsOnTheLabelCreateNewAlertDropDownListOnHomePage(String option, String isVisible) {
+        homePage = HomePage.initHomePage();
+        if (isVisible.startsWith("visible")) {
+            assertThat(homePage.isCreateNewAlertOptionPresent(option)).isTrue();
+        } else {
+            assertThat(homePage.isCreateNewAlertOptionPresent(option)).isFalse();
+        }
     }
 }
