@@ -88,6 +88,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
+    private WebElement nextResultPage;
+
     public void clickSearch() {
         if (utils.isElementPresent(By.id("Search"))) {
             searchButton.click();
@@ -168,20 +171,29 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    /**
+     * @param status
+     */
     public void openAlertInStatus(String status) {
         boolean found = false;
         int row = 1;
         while (!found) {
-            String path = "(//tr/td[contains(text(),'" + status
-                    + "')]/preceding-sibling::td[@class=\" ALERT_IDENTIFIER\"]/a)[" + row + "]";
-            waits.waitForElementVisibility(By.xpath(path));
-            WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
-            firstAlertInProvidedStatus.click();
-            if (utils.isElementPresent(By.xpath("//div[@class=\"warning\"]")) && warning.isDisplayed()) {
-                backButton.click();
-                row++;
-            } else {
-                found = true;
+            while (row <= 20 && !found) {
+                String path = "(//tr/td[contains(text(),'" + status
+                        + "')]/preceding-sibling::td[@class=\" ALERT_IDENTIFIER\"]/a)[" + row + "]";
+                waits.waitForElementVisibility(By.xpath(path));
+                WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
+                firstAlertInProvidedStatus.click();
+                if (utils.isElementPresent(By.xpath("//div[@class=\"warning\"]")) && warning.isDisplayed()) {
+                    backButton.click();
+                    row++;
+                } else {
+                    found = true;
+                }
+            }
+            if (!found) {
+                nextResultPage.click();
+                row = 1;
             }
         }
     }
