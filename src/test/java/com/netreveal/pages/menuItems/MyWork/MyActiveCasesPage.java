@@ -6,7 +6,6 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
-
     public static MyActiveCasesPage initMyActiveCasesPage() {
         return new MyActiveCasesPage().get();
     }

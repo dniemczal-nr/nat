@@ -7,6 +7,9 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
+    public static CreateAlertPage initCreateAlertPage() {
+        return new CreateAlertPage().get();
+    }
 
     @FindBy(id = "EIM_ChangeAlertType__EIM_DescriptionCreateAlert")
     private WebElement description;
@@ -49,10 +52,6 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
 
     @FindBy(id = "AML__CreateAlertStep2_v32__ORGUNIT_ID")
     private WebElement organizationUnitDropDown2;
-
-    public static CreateAlertPage initCreateAlertPage() {
-        return new CreateAlertPage().get();
-    }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
