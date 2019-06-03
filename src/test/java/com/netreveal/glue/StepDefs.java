@@ -4,9 +4,9 @@ import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
-import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
@@ -551,5 +551,29 @@ public class StepDefs {
         } else {
             assertThat(homePage.isCreateNewAlertOptionPresent(option)).isFalse();
         }
+    }
+
+    @When("^I enter the test description on Create Alert Page$")
+    public void iEnterTheTestDescriptionOnCreateAlertPage() {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.fillTestDescription();
+    }
+
+    @When("^I proceed to second step of Create Alert$")
+    public void iProceedToSecondStepOfCreateAlert() {
+        createAlertPage.goToNextStep();
+    }
+
+    @Then("^I assert that options on Create alert page in dropdown are$")
+    public void iAssertThatOptionsOnCreateAlertPageInDropdownAre(DataTable dataTable) {
+        List<Map<String, String>> organizationUnitOptionList = dataTable.asMaps(String.class, String.class);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        String page = "";
+        for (Map<String, String> aList : organizationUnitOptionList) {
+            String orgUnit = aList.get("orgUnit");
+            page = aList.get("page");
+            assertThat(createAlertPage.isOrgUnitOptionPresent(orgUnit, page)).isTrue();
+        }
+        assertThat(organizationUnitOptionList.size() == createAlertPage.getOrgUnitCount(page)).isTrue();
     }
 }
