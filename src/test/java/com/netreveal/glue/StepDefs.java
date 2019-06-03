@@ -59,16 +59,16 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
-    private MyAlertsPage myAlertsPage;
-    private SendTestMessagePage sendTestMessagePage;
-    private SimpleSupport simpleSupport;
-    private UserDetailPage userDetailPage;
-    private UsersPage usersPage;
     private MyActiveCasesPage myActiveCasesPage;
-    private TransactionsPage transactionsPage;
-    private SearchCasePage searchCasePage;
+    private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
+    private SearchCasePage searchCasePage;
+    private SendTestMessagePage sendTestMessagePage;
+    private SimpleSupport simpleSupport;
+    private TransactionsPage transactionsPage;
+    private UserDetailPage userDetailPage;
+    private UsersPage usersPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
