@@ -93,4 +93,19 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
             return false;
         }
     }
+
+    public int getOrgUnitCount(String screenNumber) {
+        Select orgUnitDropDown = new Select(
+                (screenNumber.equals("1")) ? organizationUnitDropDown : organizationUnitDropDown2);
+        return orgUnitDropDown.getOptions().size();
+    }
+
+    public void fillTestDescription() {
+        description.sendKeys("at test message");
+    }
+
+    public void goToNextStep() {
+        suiteButton.click();
+        waits.waitForElementVisibility(sauvegarderButton);
+    }
 }

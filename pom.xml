@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>1.15.1-Version</version>
+    <version>1.16.0-Version</version>
     <name>NetReveal BEAST</name>
     <description>NetReveal BAE End-to-end Automation System Tests</description>
     <scm>
