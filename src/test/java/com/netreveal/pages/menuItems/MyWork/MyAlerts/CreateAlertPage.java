@@ -7,6 +7,9 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
+    public static CreateAlertPage initCreateAlertPage() {
+        return new CreateAlertPage().get();
+    }
 
     @FindBy(id = "EIM_ChangeAlertType__EIM_DescriptionCreateAlert")
     private WebElement description;
@@ -15,10 +18,13 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     private WebElement domainType;
 
     @FindBy(id = "EIM_ChangeAlertType__ORGUNIT_ID")
-    private WebElement orgUnit;
+    private WebElement organizationUnitDropDown;
 
     @FindBy(id = "Continue_spanicon")
     private WebElement continueButton;
+
+    @FindBy(id = "Suite_spanicon")
+    private WebElement suiteButton;
 
     @FindBy(id = "AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE_PARENT")
     private WebElement alertCategory;
@@ -41,9 +47,11 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    public static CreateAlertPage initCreateAlertPage() {
-        return new CreateAlertPage().get();
-    }
+    @FindBy(id = "Sauvegarder_spanicon")
+    private WebElement sauvegarderButton;
+
+    @FindBy(id = "AML__CreateAlertStep2_v32__ORGUNIT_ID")
+    private WebElement organizationUnitDropDown2;
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
@@ -51,16 +59,16 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     }
 
     public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(orgUnit, value);
+        selectElementByVisibleText(organizationUnitDropDown, value);
     }
 
     public void fillCreateAlertFirstFields(CreateAlert createAlert) {
         waits.waitForElementVisibility(description);
         description.sendKeys(createAlert.getDescription());
         selectElementByVisibleText(domainType, createAlert.getDomainType());
-        selectElementByVisibleText(orgUnit, createAlert.getOrgUnit());
-        waits.waitForElementToBeClickable(continueButton);
-        continueButton.click();
+        selectElementByVisibleText(organizationUnitDropDown, createAlert.getOrgUnit());
+        waits.waitForElementToBeClickable(suiteButton);
+        suiteButton.click();
     }
 
     public void fillCreateAlertWorkflowFields(CreateAlert createAlert) {
@@ -71,7 +79,18 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         reportedBy.sendKeys(createAlert.getReportedBy());
         selectElementByVisibleText(subAlertCategory, createAlert.getSubAlertCategory());
         dueDate.sendKeys(createAlert.getDueDate());
-        waits.waitForElementToBeClickable(saveButton);
-        saveButton.click();
+        waits.waitForElementToBeClickable(sauvegarderButton);
+        sauvegarderButton.click();
+    }
+
+    public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
+        Select orgUnitDropDown = new Select(
+                (screenNumber.equals("1")) ? organizationUnitDropDown : organizationUnitDropDown2);
+        try {
+            orgUnitDropDown.selectByVisibleText(option);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
