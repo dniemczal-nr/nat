@@ -26,7 +26,9 @@ public class Constants {
     public static final String sNordeaQaUiNorkomLogDirectory = "nordeaQaUiNorkomLogDirectory";
     public static final String sNordeaQaUiHostname = "nordeaQaUiHostname";
     public static final String sNordeaQaBatchSwiftMessagesDirectory = "nordeaQaBatchSwiftMessagesDirectory";
+    public static final String sNordeaQaBatchSepaMessagesDirectory = "nordeaQaBatchSepaMessagesDirectory";
     public static final String sNordeaDevHostname = "NordeaDevHostname";
+    public static final String sNordeaHostname = "nordeaHostname";
     public static final String sNordeaDevBatchSwiftMessagesDirectory = "NordeaDevBatchSwiftMessagesDirectory";
     public static final String sNordeaDevBatchSepaMessagesDirectory = "NordeaDevBatchSepaMessagesDirectory";
 
