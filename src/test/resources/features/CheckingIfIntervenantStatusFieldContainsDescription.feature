@@ -18,8 +18,8 @@ Feature: Checking if the "Intervenant Status" field contains description of a st
   Scenario: "Intervenant Status" field contains description of a status instead of status code
     When I open menu item: "Back Office->Intervenants / GSFs->Intervenants / GSFs"
     And I am searching for Counterpart with ID: "CIB-REF-CLT-1_CAI001_1"
-    And I open Customer with ID: "CIB-REF-CLT-1_CAI001_1"
+    And I open Customer with ID: "CIB-REF-CLT-1_CAI001_1" on counterparts screen
 #    Awaiting client's information for correct status:
     Then I assert that Customer status is: "THIS CUSTOMER IS AN ACTIVE CUSTOMER"
-    When I select view full details
+    When I select view full details on counterparts screen
     Then I assert that Customer status is: "THIS CUSTOMER IS AN ACTIVE CUSTOMER"

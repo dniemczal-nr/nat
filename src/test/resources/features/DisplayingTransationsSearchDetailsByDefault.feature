@@ -16,6 +16,6 @@ Feature: Displaying the transations search window
   Scenario: Displaying the transations search window in the intervenant/GSF details by default
     When I open menu item: "Back Office->Intervenants / GSFs->Intervenants / GSFs"
     And I am searching for Counterpart with ID: "CIB-REF-CLT-1_CAI001_2"
-    And I open Customer with ID: "CIB-REF-CLT-1_CAI001_2"
+    And I open Customer with ID: "CIB-REF-CLT-1_CAI001_2" on counterparts screen
     And I select "Transactions" tab on Counterparts screen
     Then I assert that Search for Transactions section on counterparts screen is maximized
