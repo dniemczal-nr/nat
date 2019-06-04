@@ -11,7 +11,7 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
   Scenario:
@@ -19,3 +19,5 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
     And I am providing and submitting a search criteria on Transactions:
       | field                | value      |
       | Accounting Date From | 01/05/2009 |
+    And I am on Main Menu
+    And I am logging out

@@ -14,10 +14,12 @@ Feature: Checking if the Open for (in days) column has the correct French name: 
 
   @NetReveal
   Scenario: Open for (in days) column has the correct French name
-    When I log into NetReveal as "amlinquiry"
+    When I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
     And I open menu item: "Back Office->Intervenants / GSFs->Intervenants / GSFs"
     And I search for counterpart from date: "02/01/2019"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section: "EIM_ListCustomersMatching_interactiveListTable_wrapper"
     And I click on Alerts Tab on CounterpartiesPage
     Then In the All Alerts table there should be a column "Ouverte depuis (en jrs)"
+    And I am on Main Menu
+    And I am logging out

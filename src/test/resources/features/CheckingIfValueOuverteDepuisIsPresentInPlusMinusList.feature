@@ -10,10 +10,12 @@ Feature: The value "Ouverte depuis (en jrs)" should be present in the list
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
   Scenario: The value "Ouverte depuis (en jrs)" should be present in the list after clicking a button "+/- Columns"
     When I open menu item: "Travail de groupe->Toutes les alertes"
     And I click button with label: "+/- Columns"
     Then  I assert that the value "Ouverte depuis (en jrs)" is present in the list
+    And I am on Main Menu
+    And I am logging out

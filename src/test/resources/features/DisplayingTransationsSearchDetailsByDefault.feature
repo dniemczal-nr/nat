@@ -10,7 +10,7 @@ Feature: Displaying the transations search window
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
   Scenario: Displaying the transations search window in the intervenant/GSF details by default
@@ -19,3 +19,5 @@ Feature: Displaying the transations search window
     And I open Customer with ID: "CIB-REF-CLT-1_CAI001_2" on counterparts screen
     And I select "Transactions" tab on Counterparts screen
     Then I assert that Search for Transactions section on counterparts screen is maximized
+    And I am on Main Menu
+    And I am logging out

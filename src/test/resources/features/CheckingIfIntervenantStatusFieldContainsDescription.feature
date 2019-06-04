@@ -12,7 +12,7 @@ Feature: Checking if the "Intervenant Status" field contains description of a st
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
   Scenario: "Intervenant Status" field contains description of a status instead of status code
@@ -23,3 +23,5 @@ Feature: Checking if the "Intervenant Status" field contains description of a st
     Then I assert that Customer status is: "THIS CUSTOMER IS AN ACTIVE CUSTOMER"
     When I select view full details on counterparts screen
     Then I assert that Customer status is: "THIS CUSTOMER IS AN ACTIVE CUSTOMER"
+    And I am on Main Menu
+    And I am logging out

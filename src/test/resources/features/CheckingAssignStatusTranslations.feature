@@ -11,7 +11,7 @@ Feature: Checking correct translations
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlsupervisor"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
     And I am searching for all alerts in status "Nouvelle alerte"
@@ -22,8 +22,10 @@ Feature: Checking correct translations
     And I select action type: "<Action type>"
     Then The alert status should be "<Alert status>"
     And The alert is assigned to: "<User>"
+    And I am on Main Menu
+    And I am logging out
 
     Examples:
-      | Action type         | Alert status    | User                  |
-      | Nouvelle alerte     | Alerte affectée | admin lastname        |
-      | Assigner à moi-même | Alerte affectée | amlinquiry amlinquiry |
+      | Action type         | Alert status    | User           |
+      | Nouvelle alerte     | Alerte affectée | admin lastname |
+      | Assigner à moi-même | Alerte affectée | Supervisor CH  |

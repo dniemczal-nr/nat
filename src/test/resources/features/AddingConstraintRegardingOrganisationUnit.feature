@@ -27,3 +27,5 @@ Feature: Adding a constraint regarding the choice of the Organisation Unit
       | Hong Kong - Gestion de Fortune | 2    |
       | Singapour - Gestion de Fortune | 2    |
       | Suisse - Gestion de Fortune    | 2    |
+    And I am on Main Menu
+    And I am logging out
