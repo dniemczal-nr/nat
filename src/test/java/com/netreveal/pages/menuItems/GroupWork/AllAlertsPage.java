@@ -55,7 +55,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertId")
     private WebElement searchAlertId;
 
-    @FindBy(xpath = "//th[@class=\"AGE_IN_DAYS sorting ui-state-default\"]/div[@class=\"DataTables_sort_wrapper\"]")
+    @FindBy(xpath = "//th[contains(concat(\" \",normalize-space(@class),\" \"),\"AGE_IN_DAYS\")]"
+            + "/div[@class=\"DataTables_sort_wrapper\"]")
     private WebElement ageInDaysColumn;
 
     @FindBy(xpath = "//span[text()=\"+/- Columns\"]")
