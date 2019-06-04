@@ -13,7 +13,7 @@ Feature: Checking if it is possible to add the Description column to search scre
 
   @AlertSearchScreen
   Scenario: Possibility of adding the Description column to the Alert search screen
-    When I log into NetReveal as "amlinquiry"
+    When I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
     Then I double-check if Description column can be added to all alerts

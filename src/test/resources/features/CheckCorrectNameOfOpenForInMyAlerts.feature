@@ -14,7 +14,7 @@ Feature: Checking if the Open for (in days) column has the correct French name: 
     Given I open NetReveal Environment
 
   Scenario: Open for (in days) column has the correct French name
-    When I log into NetReveal as "amlinquiry"
+    When I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
     And I open menu item: "Mon travail->Mes alertes->Mes alertes"
     Then In the My Alerts section table there should be a column "Ouvert depuis (en jrs)"

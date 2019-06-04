@@ -11,7 +11,7 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
   Scenario:

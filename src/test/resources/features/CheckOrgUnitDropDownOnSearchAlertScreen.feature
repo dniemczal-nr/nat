@@ -12,7 +12,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
   Scenario: Shared option is not available on the Search Alerts screen
