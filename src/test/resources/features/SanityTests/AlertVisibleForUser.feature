@@ -18,3 +18,5 @@ Feature: NetReveal sanity tests - alert visible for user
     And I open menu item: "Travail de groupe->Toutes les alertes"
     And I am searching default alerts
     Then I see at least: "1" rows in All Alerts section
+    And I am on Main Menu
+    And I am logging out

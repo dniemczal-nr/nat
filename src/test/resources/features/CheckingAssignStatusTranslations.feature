@@ -22,6 +22,8 @@ Feature: Checking correct translations
     And I select action type: "<Action type>"
     Then The alert status should be "<Alert status>"
     And The alert is assigned to: "<User>"
+    And I am on Main Menu
+    And I am logging out
 
     Examples:
       | Action type         | Alert status    | User                  |
