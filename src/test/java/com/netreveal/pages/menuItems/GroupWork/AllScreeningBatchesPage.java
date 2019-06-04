@@ -74,7 +74,6 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
         waits.waitForElementInvisibility(directBatchesResultTableProcessing);
         return directBatchesResultTable.findElement(By
                 .xpath("//table[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[4]")).getText();
-
     }
 
     public String getNumberOfRecordsFromGui() {

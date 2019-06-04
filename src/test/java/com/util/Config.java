@@ -121,11 +121,19 @@ public class Config {
     }
 
     public static String getNordeaQaBatchHostname() {
-        return getProperty(sNordeaQaBatchHostname, false);
+        return getProperty(sNordeaQaBatchHostname, true);
+    }
+
+    public static String getNordeaHostname() {
+        return getProperty(sNordeaHostname, true);
     }
 
     public static String getNordeaQaBatchSwiftMessagesDirectory() {
-        return getProperty(sNordeaQaBatchSwiftMessagesDirectory, false);
+        return getProperty(sNordeaQaBatchSwiftMessagesDirectory, true);
+    }
+
+    public static String getNordeaQaBatchSepaMessagesDirectory() {
+        return getProperty(sNordeaQaBatchSepaMessagesDirectory, true);
     }
 
     public static String getUserDataAdminUsername() {

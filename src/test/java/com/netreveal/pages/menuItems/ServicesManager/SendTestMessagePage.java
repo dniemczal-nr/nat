@@ -219,7 +219,7 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
             String batchMessagesFinalDirectory) throws IOException {
         SSHClient ssh = new SSHClient();
         ssh.addHostKeyVerifier(new PromiscuousVerifier());
-        ssh.connect(getNordeaDevHostname());
+        ssh.connect(getNordeaHostname());
         try {
             ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
             ssh.newSCPFileTransfer().upload(tempDir + "/" + filename,

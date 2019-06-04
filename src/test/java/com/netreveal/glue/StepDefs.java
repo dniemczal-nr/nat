@@ -382,7 +382,7 @@ public class StepDefs {
                 .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir)).isNotNull();
         assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaDevBatchSwiftMessagesDirectory());
+                filename, filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
     }
 
     @When("^I copy files \"(.*)\" and \"(.*)\" from SVN to server using temporary directory \"(.*)\"$")
@@ -395,7 +395,7 @@ public class StepDefs {
                 .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir)).isNotNull();
         assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaDevBatchSepaMessagesDirectory());
+                filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
     }
 
     @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
