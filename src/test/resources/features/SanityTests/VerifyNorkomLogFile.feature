@@ -6,8 +6,8 @@
 @NoWLM
 @NOR
 
-Feature: NetReveal verify norkom.log file - no error
+Feature: Verify Norkom log file
 
-  Scenario:
+  Scenario: Verify that there are no errors in Norkom log file
     Given I download Norkom.log file to "temp/norkom.log"
     Then I check if there is word "Error" in the file "temp/norkom.log"

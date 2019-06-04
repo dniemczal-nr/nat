@@ -6,7 +6,7 @@
 @WLM
 @MessageSending
 
-Feature: NetReveal real time transactions message sending tests
+Feature: Send value hardcoded in test via Send Test Message
 
   Background:
     Given I open NetReveal Environment

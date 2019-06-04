@@ -6,12 +6,12 @@
 @NoWLM
 @Alerts
 
-Feature: NetReveal sanity tests - alert visible for user
+Feature: Find any alerts
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: A test for NetReveal at least one alert visible for user
+  Scenario: Find any alerts on All Alerts screen
     When I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

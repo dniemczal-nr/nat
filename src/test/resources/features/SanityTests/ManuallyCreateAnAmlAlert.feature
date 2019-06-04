@@ -6,14 +6,14 @@
 @NoWLM
 @AML
 
-Feature: NetReveal sanity tests - manual 'AML - Susp Activity' Alert can be created
+Feature: Manually create an AML alert
 
   Background:
     Given I open NetReveal Environment
     And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
-  Scenario:
+  Scenario: Manually create an AML - Susp Activity alert
     When I open menu item: "My Work->My Alerts->Create Alert"
     Then I see multiple Organization Unit on Create Alert:
       | Nordea Bank Denmark                |
