@@ -6,7 +6,7 @@
 @NoWLM
 @Alerts
 
-Feature: NetReveal sanity tests - selected type of alerts visible for user
+Feature: Find alerts of all possible types on All Alerts screen
 
   Background:
     Given I open NetReveal Environment

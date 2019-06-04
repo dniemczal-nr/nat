@@ -7,7 +7,7 @@
 @UserCreationOutline
 @UserCreation
 
-Feature: NetReveal user creation
+Feature: Create user
 
   Background:
     Given I open NetReveal Environment

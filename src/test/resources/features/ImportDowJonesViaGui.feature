@@ -5,7 +5,7 @@
 @P2
 @DowJones
 
-Feature: NetReveal Dow Jones import via GUI  tests
+Feature: Import Dow Jones list via GUI
 
   Background:
     Given I download Dow Jones test file to "temp/Watchilst.zip" and unzip it into "TestFiles" folder

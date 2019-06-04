@@ -6,12 +6,12 @@
 @P1
 @NoWLM
 
-Feature: NetReveal sanity tests
+Feature: Log in and log out from NetReveal
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: A test for NetReveal Login and Logout
+  Scenario: Log in and log out from NetReveal
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I am logging out
