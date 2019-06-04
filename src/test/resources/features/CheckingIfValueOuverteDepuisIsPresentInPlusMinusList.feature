@@ -17,3 +17,5 @@ Feature: The value "Ouverte depuis (en jrs)" should be present in the list
     When I open menu item: "Travail de groupe->Toutes les alertes"
     And I click button with label: "+/- Columns"
     Then  I assert that the value "Ouverte depuis (en jrs)" is present in the list
+    And I am on Main Menu
+    And I am logging out

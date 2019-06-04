@@ -23,6 +23,8 @@ Feature: NetReveal Free Text Search Verification
     When I search for "<name>" using free text search
     Then I should see "<name>" as "<type>" on search results
     And I should be able to open and close the show more section of the free text search
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | name                      | type     |
       | Customer MTE 4 CAI001     | Customer |

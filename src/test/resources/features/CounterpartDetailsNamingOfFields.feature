@@ -21,6 +21,8 @@ Feature: Counterpart Details Naming Of Fields
     Then I assert that Activites constatees is displayed
     When I select view full details on counterparts screen
     Then I assert that Activites constatees is displayed
+    And I am on Main Menu
+    And I am logging out
 
   Scenario:
     When I open menu item: "Back Office->Intervenants / GSFs->Intervenants / GSFs"
@@ -29,14 +31,20 @@ Feature: Counterpart Details Naming Of Fields
     Then I assert that Activites constatees is displayed
     When I select view full details on counterparts screen
     Then I assert that Activites constatees is displayed
+    And I am on Main Menu
+    And I am logging out
 
   Scenario:
     When I open menu item: "Mon travail->Mes alertes->Mes alertes"
     And I click button with label: "+/- Columns"
     Then I assert that Activites constatees is displayed on list table
+    And I am on Main Menu
+    And I am logging out
 
   Scenario:
     When I open menu item: "Travail de groupe->Toutes les alertes"
     And I click button with label: "+/- Columns"
     Then I assert that Activites constatees is displayed on list table
+    And I am on Main Menu
+    And I am logging out
 
