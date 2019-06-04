@@ -14,7 +14,7 @@ Feature: Checking if the Open for (in days) column has the correct French name: 
 
   @NetReveal
   Scenario: Open for (in days) column has the correct French name
-    When I log into NetReveal as "amlinvestigator"
+    When I log into NetReveal as "amlinquiry"
     And I am on Main Menu
     And I open menu item: "Back Office->Intervenants / GSFs->Intervenants / GSFs"
     And I search for counterpart from date: "02/01/2019"
