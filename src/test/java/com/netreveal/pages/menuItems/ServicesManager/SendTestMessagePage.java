@@ -49,7 +49,7 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
     private WebElement successMessage;
 
     @FindBy(xpath = "//div[@class='success' and contains(text(), 'Action completed successfully.')]")
-    private WebElement messageSentSuccesfullyNotification;
+    private WebElement messageSentSuccessfullyNotification;
 
     public void fillMessageFieldHardcoded() {
         String hardcodedMessage = "test";
@@ -121,7 +121,7 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
     }
 
     public void checkIfMessageWasSuccessfullySent() {
-        waits.waitForElementVisibility(messageSentSuccesfullyNotification);
+        waits.waitForElementVisibility(messageSentSuccessfullyNotification);
     }
 
     private String getFileContentFromSvn(Collection entries, Map fileProperties,
@@ -215,17 +215,18 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
     }
 
     public void uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-            String filename, String filenameFlag, String tempDir) throws IOException {
+            String filename, String filenameFlag, String tempDir,
+            String batchMessagesFinalDirectory) throws IOException {
         SSHClient ssh = new SSHClient();
         ssh.addHostKeyVerifier(new PromiscuousVerifier());
         ssh.connect(getNordeaDevHostname());
         try {
             ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
-            ssh.newSCPFileTransfer().upload(tempDir + "/" + filenameFlag,
-                    getNordeaDevBatchSwiftMessagesDirectory() + "/" + filenameFlag);
             ssh.newSCPFileTransfer().upload(tempDir + "/" + filename,
-                    getNordeaDevBatchSwiftMessagesDirectory() + "/" + filename);
-            waitForFilesToBeProcessed(ssh, filename);
+                    batchMessagesFinalDirectory + "/" + filename);
+            ssh.newSCPFileTransfer().upload(tempDir + "/" + filenameFlag,
+                    batchMessagesFinalDirectory + "/" + filenameFlag);
+            waitForFilesToBeProcessed(ssh, filename, batchMessagesFinalDirectory);
         } finally {
             ssh.disconnect();
             ssh.close();
@@ -233,13 +234,13 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         }
     }
 
-    private void waitForFilesToBeProcessed(SSHClient ssh, String filename) throws IOException {
+    private void waitForFilesToBeProcessed(SSHClient ssh, String filename, String batchDirectory) throws IOException {
         SFTPClient sftpClient = ssh.newSFTPClient();
-        long waitTime = 120000;
+        long waitTime = 3600000;
         long timeout = System.currentTimeMillis() + waitTime;
         while (System.currentTimeMillis() < timeout) {
             List<RemoteResourceInfo> files =
-                    sftpClient.ls(getNordeaDevBatchSwiftMessagesDirectory(), (resource) -> resource.getName()
+                    sftpClient.ls(batchDirectory, (resource) -> resource.getName()
                             .contains(filename));
             if (files.isEmpty()) {
                 break;

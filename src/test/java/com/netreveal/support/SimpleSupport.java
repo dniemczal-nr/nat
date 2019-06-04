@@ -62,12 +62,22 @@ public class SimpleSupport {
 
     public Date dateYesterday() {
         Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DATE,-1);
+        calendar.add(Calendar.DATE, -1);
+        return calendar.getTime();
+    }
+
+    public Date dateToday() {
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DATE, 0);
         return calendar.getTime();
     }
 
     public String getDateString(Date date) {
         DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
         return dateFormat.format(date);
+    }
+
+    public Date getCurrentTimeStamp() {
+        return new java.sql.Timestamp(dateToday().getTime());
     }
 }

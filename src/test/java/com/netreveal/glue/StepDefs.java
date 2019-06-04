@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.GroupWork.AllScreeningBatchesPage;
 import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
@@ -26,6 +27,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -49,6 +51,7 @@ public class StepDefs {
     private UserDetailPage userDetailPage;
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
+    private AllScreeningBatchesPage allScreeningBatchesPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -317,7 +320,7 @@ public class StepDefs {
             String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getBatchAlertIdFromDb(transactionReference)).isNotEmpty();
+        assertThat(databaseConnection.getSwiftBatchAlertIdFromDb(transactionReference)).isNotEmpty();
         transactionWorklistPage.clickSearchedBatchAlertHyperlink(transactionReference);
     }
 
@@ -326,7 +329,7 @@ public class StepDefs {
             String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getRealTimeAlertIdFromDb(transactionReference)).isNotEmpty();
+        assertThat(databaseConnection.getSwiftRealTimeAlertIdFromDb(transactionReference)).isNotEmpty();
         transactionWorklistPage.clickSearchedRealTimeAlertHyperlink(transactionReference);
     }
 
@@ -350,9 +353,9 @@ public class StepDefs {
     public void iHaveFoundMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
+        assertThat(databaseConnection.getSwiftAlertCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
         assertThat(databaseConnection.getMessageContentFromDb(transactionReference, checkName)).isNotEmpty();
-        for (String result : databaseConnection.getCheckNameFromDb(transactionReference, checkName)) {
+        for (String result : databaseConnection.getSwiftAlertCheckNameFromDb(transactionReference, checkName)) {
             assertThat(result).matches(checkName);
         }
         for (String result : databaseConnection.getMessageContentFromDb(transactionReference, checkName)) {
@@ -364,21 +367,79 @@ public class StepDefs {
     public void iSeeThatTheMatchWithTransactionReferenceWasCreatedAgainstIndex(
             String transactionReference, String indexName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getAlertIndexNameFromDB(transactionReference)).isNotEmpty();
-        for (String result : databaseConnection.getAlertIndexNameFromDB(transactionReference)) {
+        assertThat(databaseConnection.getSwiftRealTimeAlertIndexNameFromDb(transactionReference)).isNotEmpty();
+        for (String result : databaseConnection.getSwiftRealTimeAlertIndexNameFromDb(transactionReference)) {
             assertThat(result).matches(indexName);
         }
     }
 
-    @Given("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
-    public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws Throwable {
+    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
+    public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws IOException {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir).exists());
+        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
         assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir).exists());
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir)).isNotNull();
+        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir);
+                filename, filenameFlag, tempDir, getNordeaDevBatchSwiftMessagesDirectory());
+    }
+
+    @When("^I copy files \"(.*)\" and \"(.*)\" from SVN to server using temporary directory \"(.*)\"$")
+    public void iCopyFilesAndFromSVNToServerUsingTemporaryDirectory(
+            String filename, String filenameFlag, String tempDir) throws IOException {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
+        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
+        assertThat(sendTestMessagePage
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir)).isNotNull();
+        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
+        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
+                filename, filenameFlag, tempDir, getNordeaDevBatchSepaMessagesDirectory());
+    }
+
+    @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
+    public void iSearchForBatchAndDataSource(String filename, String dataSource) {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        SimpleSupport simpleSupport = new SimpleSupport();
+        allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateToday()));
+        allScreeningBatchesPage.filterByDataSource(dataSource);
+        allScreeningBatchesPage.filterByBatchName(filename);
+        allScreeningBatchesPage.clickSubmitButton();
+    }
+
+    @Then("^I have found \"(.*)\" alerts generated by \"(.*)\" in database$")
+    public void iHaveFoundAlertsGeneratedByInDatabase(Long numberOfAlerts, String filename) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        databaseConnection.waitForAlertsToBeGenerated(numberOfAlerts, filename);
+        assertThat(databaseConnection.getNumberOfAlertsGeneratedByOneBatchMessage(filename)).isAtLeast(numberOfAlerts);
+    }
+
+    @Then("^Searched batch has \"(.*)\" alerts and \"(.*)\" records assigned to it$")
+    public void searchedBatchHasAlertsAndRecordsAssignedToIt(String numberOfAlerts, String numberOfRecords)
+            throws InterruptedException {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.waitForNumberOfRecordsToBeGenerated(numberOfAlerts);
+        allScreeningBatchesPage.waitForNumberOfRecordsToBeGenerated(numberOfRecords);
+        assertThat(allScreeningBatchesPage.getNumberOfAlertsFromGui()).matches(numberOfAlerts);
+        assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).matches(numberOfRecords);
+    }
+
+    @Then("^In DB I found matches triggered by \"(.*)\" batch file against following checks using \"(.*)\" index:$")
+    public void inDBIFoundMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
+            String filename, String index, DataTable table) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
+            assertThat(result).matches(index);
+        }
+        List<String> checks = new ArrayList<>();
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> e : data) {
+            checks.add(e.get("check name"));
+        }
+        for (String result : databaseConnection.getSepaBatchAlertCheckNameFromDb(filename)) {
+            assertThat(checks).contains(result);
+        }
+        assertThat(checks.size()).isEqualTo(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size());
     }
 }

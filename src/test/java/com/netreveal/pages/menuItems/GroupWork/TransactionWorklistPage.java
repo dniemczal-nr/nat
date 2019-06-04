@@ -72,7 +72,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void clickSearchedRealTimeAlertHyperlink(String transactionReference) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        final String alertIdFromDb = databaseConnection.getRealTimeAlertIdFromDb(transactionReference);
+        final String alertIdFromDb = databaseConnection.getSwiftRealTimeAlertIdFromDb(transactionReference);
         WebElement alertHyperlink = driver.findElement(By.linkText(alertIdFromDb));
         alertHyperlink.click();
     }
@@ -80,7 +80,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void clickSearchedBatchAlertHyperlink(String transactionReference) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        final String alertIdFromDb = databaseConnection.getBatchAlertIdFromDb(transactionReference);
+        final String alertIdFromDb = databaseConnection.getSwiftBatchAlertIdFromDb(transactionReference);
         WebElement alertHyperlink = driver.findElement(By.linkText(alertIdFromDb));
         alertHyperlink.click();
     }
