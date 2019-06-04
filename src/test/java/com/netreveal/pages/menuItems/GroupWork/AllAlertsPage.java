@@ -132,6 +132,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectDescriptionToBeVisible() {
+        waits.waitForElementToBeClickable(plusMinusColumns);
         plusMinusColumns.click();
         if (!(descriptionCheckbox.isSelected())) {
             descriptionCheckbox.click();
@@ -142,6 +143,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectDescriptionToBeInvisible() {
+        waits.waitForElementToBeClickable(plusMinusColumns);
         plusMinusColumns.click();
         if (descriptionCheckbox.isSelected()) {
             descriptionCheckbox.click();

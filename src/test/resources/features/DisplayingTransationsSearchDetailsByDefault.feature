@@ -10,7 +10,7 @@ Feature: Displaying the transations search window
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
   Scenario: Displaying the transations search window in the intervenant/GSF details by default

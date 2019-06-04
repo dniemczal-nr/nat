@@ -11,7 +11,7 @@ Feature: Counterpart Details Naming Of Fields
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
   Scenario:

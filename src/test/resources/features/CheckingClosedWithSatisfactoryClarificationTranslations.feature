@@ -13,7 +13,7 @@ Feature: Checking correct translations
     Given I open NetReveal Environment
 
   Scenario: Checking if alert status is correctly translated
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
     And I am searching for all alerts in status "Alerte affectée"
