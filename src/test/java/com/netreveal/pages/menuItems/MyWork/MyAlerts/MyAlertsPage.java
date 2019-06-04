@@ -56,8 +56,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     public void selectDescriptionToBeVisible() {
         waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
         try {
+            plusMinusColumns.click();
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (!(descriptionCheckbox.isSelected())) {
                 descriptionCheckbox.click();
@@ -73,8 +73,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     public void selectDescriptionToBeInvisible() {
         waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
         try {
+            plusMinusColumns.click();
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (descriptionCheckbox.isSelected()) {
                 descriptionCheckbox.click();
@@ -88,9 +88,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
-        waits.waitForElementToBeClickable(organizationUnitDropDown);
         Select orgUnitDropDown = new Select(organizationUnitDropDown);
         try {
+            if (!organizationUnitDropDown.isDisplayed()) {
+                minMaxButton.click();
+            }
+            waits.waitForElementToBeClickable(organizationUnitDropDown);
             orgUnitDropDown.selectByVisibleText(option);
             return true;
         } catch (Exception e) {
