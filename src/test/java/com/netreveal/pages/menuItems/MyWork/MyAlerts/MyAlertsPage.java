@@ -63,7 +63,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 descriptionCheckbox.click();
             }
         } catch (Exception e) {
-            plusMinusColumns.click();
             System.out.println("Could not find Description Checkbox");
         }
         waits.waitForElementToBeClickable(background);
