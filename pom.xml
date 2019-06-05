@@ -124,6 +124,16 @@
             <artifactId>tika-core</artifactId>
             <version>1.14</version>
         </dependency>
+        <dependency>
+            <groupId>ru.yandex.qatools.htmlelements</groupId>
+            <artifactId>htmlelements-java</artifactId>
+            <version>1.19</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle</groupId>
+            <artifactId>ojdbc7</artifactId>
+            <version>12.1.0</version>
+        </dependency>
     </dependencies>
     <repositories>
         <repository>
@@ -219,7 +229,7 @@
                 </executions>
                 <configuration>
                     <outputXML>true</outputXML>
-                    <failOnWarning>true</failOnWarning>
+                    <failOnWarning>false</failOnWarning>
                     <ignoreNonCompile>true</ignoreNonCompile>
                     <usedDependencies>io.qameta.allure:allure-cucumber-jvm</usedDependencies>
                 </configuration>
