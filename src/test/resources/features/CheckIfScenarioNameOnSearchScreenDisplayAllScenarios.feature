@@ -1,0 +1,28 @@
+#mvn clean verify -Dtags="@EBE000283-295" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetReveal
+@NetRevealCai
+@NetRevealNonSanity
+@P2
+@EBE000283-295
+
+Feature: The column "Scenario name" displays all the scenarios in case of alert grouping
+
+  Background:
+    Given I open NetReveal Environment
+    And I log into NetReveal as "amlinvestigator"
+    And I am on Main Menu
+
+  Scenario: The column "Scenario name" in the "All Alerts"
+    When I open menu item: "Travail de groupe->Toutes les alertes"
+    And I am searching for alert with ID "A20190517034613" on all alerts page
+    Then I assert that Scenario Name popup on all alerts page contains more than "200" characters
+    When On all alerts page I filter Scenario name using: "IWM-MNE-2 High number and amount of cheque deposits"
+    Then I see exacktly: "1" rows in All Alerts section
+
+  Scenario: The column "Scenario name" in the "My Alerts"
+    When I open menu item: "Mon travail->Mes alertes->Mes alertes"
+    And I am searching for alert with ID "A20190517034613" on My alerts page
+    Then I assert that Scenario Name popup on my alerts page contains more than "200" characters
+    When On my alerts page I filter Scenario name using: "IWM-MNE-2 High number and amount of cheque deposits"
+    Then I see exacktly: "1" rows in My Alerts section

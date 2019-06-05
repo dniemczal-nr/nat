@@ -576,4 +576,56 @@ public class StepDefs {
         }
         assertThat(organizationUnitOptionList.size() == createAlertPage.getOrgUnitCount(page)).isTrue();
     }
+
+    @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
+    public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField(id);
+        allAlertsPage.clickSearch();
+    }
+
+    @Then("^I assert that Scenario Name popup on all alerts page contains more than \"(.*)\" characters$")
+    public void iAssertThatScenarioNamePopupOnAllAlertsPageContainsMoreThanCharacters(String numberOfChars) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        int chars = Integer.parseInt(numberOfChars);
+        assertThat(allAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
+    }
+
+    @When("^On all alerts page I filter Scenario name using: \"(.*)\"$")
+    public void onAllAlertsPageIFilterScenarioNameUsing(String value) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.filterResultsTableByScenarioName(value);
+    }
+
+    @Then("^I see exacktly: \"(.*)\" rows in All Alerts section$")
+    public void iSeeExacktlyRowsInAllAlertsSection(String rowNumber) {
+        assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
+    }
+
+    @When("^I am searching for alert with ID \"(.*)\" on My alerts page$")
+    public void iAmSearchingForAlertWithIdOnMyAlertsPage(String id) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.fillDateFromField("01/05/2009");
+        myAlertsPage.fillSearchAlertIdField(id);
+        myAlertsPage.clickSearch();
+    }
+
+    @Then("^I assert that Scenario Name popup on my alerts page contains more than \"(.*)\" characters$")
+    public void iAssertThatScenarioNamePopupOnMyAlertsPageContainsMoreThanCharacters(String numberOfChars) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        int chars = Integer.parseInt(numberOfChars);
+        assertThat(myAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
+    }
+
+    @When("^On my alerts page I filter Scenario name using: \"(.*)\"$")
+    public void onMyAlertsPageIFilterScenarioNameUsing(String value) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.filterResultsTableByScenarioName(value);
+    }
+
+    @Then("^I see exacktly: \"(.*)\" rows in My Alerts section$")
+    public void iSeeExacktlyRowsInMyAlertsSection(String rowNumber) {
+        assertThat(myAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
+    }
 }
