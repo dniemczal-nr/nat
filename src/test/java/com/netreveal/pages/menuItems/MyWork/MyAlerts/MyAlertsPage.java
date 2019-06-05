@@ -154,8 +154,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public boolean isDescriptionVisible() {
         return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
     }
-
-
+    
     private void waitForProcessingToFinish() {
         waits.waitForElementVisibility(processingField);
         waits.waitForElementInvisibility(processingField);
