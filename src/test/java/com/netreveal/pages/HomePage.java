@@ -19,14 +19,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             switch (option) {
                 case "AML":
                     button10CreateNewAlert.getAttribute(getTitle());
-                    break;
+                    return true;
                 case "AML - Activité suspecte":
                     button20CreateNewAlert.getAttribute(getTitle());
-                    break;
+                    return true;
                 default:
-                    break;
+                    return false;
             }
-            return true;
         } catch (Exception e) {
             return false;
         }

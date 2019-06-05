@@ -12,7 +12,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinvestigator"
+    And I log into NetReveal as "amlinquiry"
     And I am on Main Menu
 
   Scenario: Shared option is not available on the Search Alerts screen
@@ -42,10 +42,10 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     When I open menu item: "Mon travail->Mes alertes->Créer une nouvelle alerte"
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page "1"
     When I am providing and submitting a search criteria on Create Alert:
-    | field             | value                         |
-    | Description       | AutoTest                      |
-    | Type/Sub-Type     | AML                           |
-    | Organization Unit | Belgique - Gestion de Fortune |
+    | field             | value                          |
+    | Description       | AutoTest                       |
+    | Type/Sub-Type     | AML                            |
+    | Organization Unit | Hong Kong - Gestion de Fortune |
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page "2"
     And I am on Main Menu
     And I am logging out
@@ -86,11 +86,11 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     When I open menu item: "Mon travail->Mes dossiers->Créer un nouveau dossier"
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Case Page "1"
     When I am providing and submitting a search criteria on Create Case:
-      | field             | value                         |
-      | Name              | AutoTest                      |
-      | Description       | AutoTest                      |
-      | Type/Sub-Type     | AML                           |
-      | Organization Unit | Belgique - Gestion de Fortune |
+      | field             | value                          |
+      | Name              | AutoTest                       |
+      | Description       | AutoTest                       |
+      | Type/Sub-Type     | AML                            |
+      | Organization Unit | Hong Kong - Gestion de Fortune |
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Case Page "2"
     And I am on Main Menu
     And I am logging out
