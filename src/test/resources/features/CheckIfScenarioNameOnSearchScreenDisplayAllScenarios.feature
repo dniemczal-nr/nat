@@ -17,12 +17,12 @@ Feature: The column "Scenario name" displays all the scenarios in case of alert 
     When I open menu item: "Travail de groupe->Toutes les alertes"
     And I am searching for alert with ID "A20190517034613" on all alerts page
     Then I assert that Scenario Name popup on all alerts page contains more than "200" characters
-    When On all alerts page I filter Scenario name using: "IWM-MNE-2 High number and amount of cheque deposits"
+    When I filter Scenario name on all alerts page using: "IWM-MNE-2 High number and amount of cheque deposits"
     Then I see exacktly: "1" rows in All Alerts section
 
   Scenario: The column "Scenario name" in the "My Alerts"
     When I open menu item: "Mon travail->Mes alertes->Mes alertes"
     And I am searching for alert with ID "A20190517034613" on My alerts page
     Then I assert that Scenario Name popup on my alerts page contains more than "200" characters
-    When On my alerts page I filter Scenario name using: "IWM-MNE-2 High number and amount of cheque deposits"
+    When I filter Scenario name on my alerts page using: "IWM-MNE-2 High number and amount of cheque deposits"
     Then I see exacktly: "1" rows in My Alerts section

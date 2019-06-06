@@ -592,8 +592,8 @@ public class StepDefs {
         assertThat(allAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
     }
 
-    @When("^On all alerts page I filter Scenario name using: \"(.*)\"$")
-    public void onAllAlertsPageIFilterScenarioNameUsing(String value) {
+    @When("^I filter Scenario name on all alerts page using: \"(.*)\"$")
+    public void iFilterScenarioNameOnAllAlertsPageUsing(String value) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.filterResultsTableByScenarioName(value);
     }
@@ -618,8 +618,8 @@ public class StepDefs {
         assertThat(myAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
     }
 
-    @When("^On my alerts page I filter Scenario name using: \"(.*)\"$")
-    public void onMyAlertsPageIFilterScenarioNameUsing(String value) {
+    @When("^I filter Scenario name on my alerts page using: \"(.*)\"$")
+    public void iFilterScenarioNameOnMyAlertsPageUsing(String value) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.filterResultsTableByScenarioName(value);
     }
