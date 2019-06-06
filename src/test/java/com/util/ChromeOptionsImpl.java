@@ -12,7 +12,7 @@ public class ChromeOptionsImpl extends ChromeImpl {
         ChromeOptions chromeOptions = super.getCapabilities();
         chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("disable-infobars");
-        chromeOptions.addArguments("--window-size=1920,1080");
+        chromeOptions.addArguments("window-size=1920,1080");
         return chromeOptions;
     }
 
