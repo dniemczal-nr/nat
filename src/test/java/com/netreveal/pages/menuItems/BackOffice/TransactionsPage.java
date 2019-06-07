@@ -87,6 +87,12 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(id = "EIM_TransactionsSearchResultsEIM_MatchTxnLinkToCase3_spanicon")
     private WebElement matchTxnLinkToCase;
 
+    @FindBy(xpath = "//td[@class=\" ORIGINATION_DATE\"]")
+    private WebElement accountingDate;
+
+    @FindBy(xpath = "//td[@class=\" VALUE_DATE\"]")
+    private WebElement valueDate;
+
     public void clickSearch() {
         if (utils.isElementPresent(By.id("Search"))) {
             searchButton.click();
@@ -98,6 +104,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     public void fillTransactionsFields(Transactions transactions) {
         waits.waitForElementVisibility(accountingDateFrom);
         accountingDateFrom.sendKeys(transactions.getAccountingDateFrom());
+        waits.waitForElementVisibility(transactionId);
+        transactionId.sendKeys(transactions.getTransactionId());
     }
 
     public void checkAlertFromListWithRow(String row) {
@@ -119,5 +127,13 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public String getAccountingDate() {
+        return accountingDate.getText();
+    }
+
+    public String getValueDate() {
+        return valueDate.getText();
     }
 }

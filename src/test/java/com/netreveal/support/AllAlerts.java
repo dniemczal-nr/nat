@@ -3,6 +3,8 @@ package com.netreveal.support;
 public class AllAlerts {
     private String typeSubType;
     private String alertSource;
+    private String searchAlertId;
+    private String dateFrom;
 
     void setValues(String field, String value) {
         switch (field) {
@@ -11,6 +13,12 @@ public class AllAlerts {
                 break;
             case "Alert Source":
                 alertSource = value;
+                break;
+            case "Alert ID":
+                searchAlertId = value;
+                break;
+            case "Date From":
+                dateFrom = value;
                 break;
             default:
                 break;
@@ -23,5 +31,13 @@ public class AllAlerts {
 
     public String getAlertSource() {
         return alertSource;
+    }
+
+    public String getSearchAlertId() {
+        return searchAlertId;
+    }
+
+    public String getDateFrom() {
+        return dateFrom;
     }
 }

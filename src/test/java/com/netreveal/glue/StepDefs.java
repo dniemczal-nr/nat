@@ -18,9 +18,7 @@ import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
-import com.netreveal.pages.other.AmlAlertDetailsPage;
-import com.netreveal.pages.other.CounterpartsFSGsDetailPage;
-import com.netreveal.pages.other.SearchCasePage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -34,6 +32,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -43,6 +42,7 @@ import static com.util.Config.getLoginURL;
 public class StepDefs {
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
+    private AlertEntitiesPage alertEntitiesPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
@@ -67,6 +67,7 @@ public class StepDefs {
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
+    private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
@@ -420,7 +421,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list Search Case Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option)  {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option) {
         searchCasePage = SearchCasePage.initSearchCasePage();
         assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
     }
@@ -628,4 +629,100 @@ public class StepDefs {
     public void iSeeExacktlyRowsInMyAlertsSection(String rowNumber) {
         assertThat(myAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
     }
+
+    @Then("^I assert that Accounting Date from Transactions screen is in correct format$")
+    public void iAssertThatAccountingDateFromTransactionsScreenIsInCorrectFormat() {
+        String accountingDateToSplit = transactionsPage.getAccountingDate();
+        String[] splitAccountingDate = accountingDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitAccountingDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @Then("^I assert that Value Date from Transactions screen is in correct format$")
+    public void iAssertThatValueDateFromTransactionsScreenIsInCorrectFormat() {
+        String valueDateToSplit = transactionsPage.getValueDate();
+        String[] splitValueDate = valueDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitValueDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @Then("^I assert that Accounting Date from Transaction Summary section is in correct format$")
+    public void iAssertThatAccountingDateFromTransactionSummarySectionIsInCorrectFormat() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        String accountingDateToSplit = transactionDetailsPage.getAccountingDate();
+        String[] splitAccountingDate = accountingDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitAccountingDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @Then("^I assert that Value Date from Transaction Summary section is in correct format$")
+    public void iAssertThatValueDateFromTransactionSummarySectionIsInCorrectFormat() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        String valueDateToSplit = transactionDetailsPage.getValueDate();
+        String[] splitValueDate = valueDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitValueDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+
+    @Then("^I assert that Creation Date from All Alerts screen is in correct format$")
+    public void iAssertThatCreationDateFromAllAlertsScreenIsInCorrectFormat() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        String creationDateToSplit = allAlertsPage.getCreationDate();
+        String[] splitCreationDate = creationDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitCreationDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @Then("^I assert that Accounting Date from Alert Entities for transaction: \"([^\"]*)\" is in correct format$")
+    public void iAssertThatAccountingDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
+        alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
+        String accountingDateToSplit = alertEntitiesPage.getCreationDateByTransactionId(transactionId);
+        String[] splitAccountingDate = accountingDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitAccountingDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
