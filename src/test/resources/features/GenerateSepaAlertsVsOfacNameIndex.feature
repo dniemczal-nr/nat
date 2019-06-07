@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@SendTestMessage" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0470
+#mvn clean verify -Dtags="@SendTestMessage" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0531
 
 @SEPA
 @SWIFT
