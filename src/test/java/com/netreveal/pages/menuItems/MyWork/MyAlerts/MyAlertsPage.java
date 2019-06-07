@@ -2,10 +2,14 @@ package com.netreveal.pages.menuItems.MyWork.MyAlerts;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.MyCases;
+import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+
+import java.util.List;
 
 public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public static MyAlertsPage initMyAlertsPage() {
@@ -33,14 +37,34 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
 
+    @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_processing")
+    private WebElement processingField;
+
+    @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_wrapper")
+    private WebElement alertsSearchResultsTable;
+
     @FindBy(id = "Search")
     private WebElement searchButton;
 
     @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
     private WebElement minMaxButton;
 
+    @FindBy(id = "EIM_MyAlertsSearch__EIM_FilterMyAlertsIDentifier")
+    private WebElement searchAlertId;
+
     @FindBy(id = "EIM_MyAlertsSearch__EIM_SearchMyAlertCreatedBetween__FROM")
     private WebElement createdBetweenFrom;
+
+    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell\"]"
+            + "/input")
+    private WebElement scenarioNameFilterField;
+
+    @FindBy(id = "popup_EIM_MyAlertsSearchResultsrow0__EIM_ScenarioNameExtended__EIM_Description_PopupScenarioName")
+    private WebElement scenarioNameShowMore;
+
+    @FindBy(xpath = "//div[@id=\"EIM_Description_PopupScenarioName\"]"
+            + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
+    private WebElement scenarioNamePopupMessage;
 
     public Boolean checkOpenForColumn(String name) {
         return ageInDaysColumn.getText().equals(name);
@@ -113,7 +137,50 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         createdBetweenFrom.sendKeys(myAlerts.getCreateBetweenFrom());
     }
 
+    public void fillDateFromField(String date) {
+        if (utils.isElementPresent(By.id("EIM_MyAlertsSearch__EIM_SearchMyAlertCreatedBetween__FROM"))) {
+            waits.waitForElementToBeClickable(minMaxButton);
+            minMaxButton.click();
+        }
+        waits.waitForElementToBeClickable(createdBetweenFrom);
+        createdBetweenFrom.clear();
+        createdBetweenFrom.sendKeys(date);
+    }
+
+    public void fillSearchAlertIdField(String id) {
+        searchAlertId.sendKeys(id);
+    }
+
     public boolean isDescriptionVisible() {
         return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
+    }
+
+    private void waitForProcessingToFinish() {
+        waits.waitForElementVisibility(processingField);
+        waits.waitForElementInvisibility(processingField);
+    }
+
+    public int getNumberOfCharsScenarioNamePopup() {
+        waits.waitForElementVisibility(scenarioNameShowMore);
+        Actions action = new Actions(driver);
+        action.moveToElement(scenarioNameShowMore).perform();
+        waits.waitForElementVisibility(scenarioNamePopupMessage);
+        action.moveToElement(searchAlertId).perform();
+        return scenarioNamePopupMessage.getText().length();
+    }
+
+    public void filterResultsTableByScenarioName(String value) {
+        waits.waitForElementToBeClickable(scenarioNameFilterField);
+        scenarioNameFilterField.clear();
+        scenarioNameFilterField.sendKeys(value);
+        waitForProcessingToFinish();
+    }
+
+    public List<WebElement> getListOfAlertsSearchResults() {
+        String listXpath = SimpleSupport
+                .getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
+        waits.waitForElementInvisibility(processingField);
+        waits.waitForElementVisibility(By.xpath(listXpath));
+        return driver.findElements(By.xpath(listXpath));
     }
 }
