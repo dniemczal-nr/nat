@@ -84,7 +84,7 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     }
 
     public void waitForNumberOfRecordsToBeGenerated(String numberOfRecords) throws InterruptedException {
-        long waitTime = 7200000;
+        long waitTime = 3600000;
         long timeout = System.currentTimeMillis() + waitTime;
         while (System.currentTimeMillis() < timeout) {
             if (getNumberOfRecordsFromGui().matches(numberOfRecords)) {
