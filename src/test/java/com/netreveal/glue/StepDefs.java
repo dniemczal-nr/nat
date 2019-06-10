@@ -198,6 +198,7 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAllAlertsFields(simpleSupport
                 .getAllAlerts());
+        allAlertsPage.performActionsOnList(list);
         allAlertsPage.clickSearch();
     }
 

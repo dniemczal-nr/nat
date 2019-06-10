@@ -9,7 +9,9 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -103,6 +105,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//td[@class=\" CREATION_TIMESTAMP\"]")
     private WebElement creationDate;
 
+    private HashMap<String, String> hashMap = new HashMap<>();
+
     public void clickSearch() {
         if (utils.isElementPresent(By.id("Search"))) {
             searchButton.click();
@@ -124,9 +128,47 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         dropdown.selectByVisibleText(value);
     }
 
+    private HashMap createMap(HashMap<String, String> hashMap, AllAlerts allAlerts) {
+        hashMap.put("Type/Sub-Type", allAlerts.getTypeSubType());
+        hashMap.put("Alert Source", allAlerts.getAlertSource());
+        hashMap.put("Alert ID", allAlerts.getSearchAlertId());
+        hashMap.put("Date From", allAlerts.getDateFrom());
+        return hashMap;
+    }
+
+    /**
+     * @param list
+     */
+    public void performActionsOnList(List<Map<String, String>> list) {
+        AllAlerts allAlerts = new AllAlerts();
+        supplementaryAttributesLabel.click();
+        HashMap<String, String> map = new HashMap<>();
+        allAlerts.removeEntriesNotForUse(createMap(map, allAlerts));
+        for (String i : map.values()) {
+            switch (i) {
+                case "Type/Sub-Type":
+                    selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
+                    break;
+                case "Alert Source":
+                    selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+                    break;
+                case "Alert ID":
+                    searchAlertId.clear();
+                    searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                    break;
+                case "Date From":
+                    dateFrom.clear();
+                    dateFrom.sendKeys(allAlerts.getDateFrom());
+                    break;
+                default:
+                    break;
+            }
+        }
+
+    }
+
     public void fillAllAlertsFields(AllAlerts allAlerts) {
         supplementaryAttributesLabel.click();
-        selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
         searchAlertId.clear();
         searchAlertId.sendKeys(allAlerts.getSearchAlertId());
