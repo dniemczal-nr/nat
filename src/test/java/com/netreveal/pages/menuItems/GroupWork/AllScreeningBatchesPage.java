@@ -4,7 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import ru.yandex.qatools.htmlelements.element.Select;
+import org.openqa.selenium.support.ui.Select;
 
 public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
     public static AllScreeningBatchesPage initAllScreeningBatchesPage() {
@@ -83,11 +83,24 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
                 .xpath("//table[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr/td[3]")).getText();
     }
 
-    public void waitForNumberOfRecordsToBeGenerated(String number) throws InterruptedException {
+    public void waitForNumberOfRecordsToBeGenerated(String numberOfRecords) throws InterruptedException {
         long waitTime = 3600000;
         long timeout = System.currentTimeMillis() + waitTime;
         while (System.currentTimeMillis() < timeout) {
-            if (getNumberOfRecordsFromGui().matches(number)) {
+            if (getNumberOfRecordsFromGui().matches(numberOfRecords)) {
+                break;
+            } else {
+                Thread.sleep(20000);
+                submitButton.click();
+            }
+        }
+    }
+
+    public void waitForNumberOfAlertsToBeGenerated(String numberOfAlert) throws InterruptedException {
+        long waitTime = 3600000;
+        long timeout = System.currentTimeMillis() + waitTime;
+        while (System.currentTimeMillis() < timeout) {
+            if (getNumberOfAlertsFromGui().matches(numberOfAlert)) {
                 break;
             } else {
                 Thread.sleep(20000);
