@@ -89,8 +89,13 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         } catch (Exception e) {
             System.out.println("Could not find Description Checkbox");
         }
-        waits.waitForElementToBeClickable(background);
-        background.click();
+        new Actions(driver).moveToElement(descriptionCheckbox)
+                .moveByOffset(-300, 0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
         waits.waitForElementInvisibility(descriptionCheckbox);
         waits.waitForElementVisibility(descriptionLabel);
     }
@@ -106,8 +111,13 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         } catch (Exception e) {
             System.out.println("Could not find Description Checkbox");
         }
-        waits.waitForElementToBeClickable(background);
-        background.click();
+        new Actions(driver).moveToElement(descriptionCheckbox)
+                .moveByOffset(-300,0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
         waits.waitForElementInvisibility(descriptionCheckbox);
     }
 

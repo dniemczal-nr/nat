@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
@@ -50,7 +51,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     public void goToMainMenuSection() {
         waits.waitForElementToBeClickable(mainMenuButton);
-        mainMenuButton.click();
+        Actions actions = new Actions(driver);
+        actions.moveToElement(mainMenuButton).click().build().perform();
         waits.waitForElementVisibility(mainMenuHeader);
     }
 
@@ -59,7 +61,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     private Utils utils = new Utils();
 
     public LoginPage clickOnLogout() {
-        logout.click();
+        waits.waitForElementToBeClickable(logout);
+        Actions actions = new Actions(driver);
+        actions.moveToElement(logout).click().build().perform();
         return new LoginPage().get();
     }
 
