@@ -96,7 +96,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public void fillTransactionsFields(Transactions transactions) {
-        waits.waitForElementVisibility(accountingDateFrom);
+        waits.waitForElementVisibility(transactionId);
+        transactionId.sendKeys((transactions.getTransactionId()));
         accountingDateFrom.sendKeys(transactions.getAccountingDateFrom());
     }
 
@@ -119,5 +120,12 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public void openTransactionFromListWithRow(String row) {
+        String path = "(//td[@class=\" SOURCE_TXN_NUM\"]/a)[" + row + "]";
+        waits.waitForElementVisibility(By.xpath(path));
+        WebElement firstAlert = driver.findElement(By.xpath(path));
+        firstAlert.click();
     }
 }
