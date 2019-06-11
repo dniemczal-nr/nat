@@ -638,7 +638,11 @@ public class StepDefs {
     public void iSaveValueOfAmountCurrencyAndAmountInOperationCurrencyOnTransactionSummaryDetails() {
         transactionSummaryDetailsPage = TransactionSummaryDetailsPage.initTransactionSummaryDetailsPage();
         simpleSupport = new SimpleSupport();
-        transactionSummaryDetailsPage.setTransactionValues(simpleSupport.getTransactionSummaryDetails());
+        simpleSupport.setTransactionSummaryDetails(
+                transactionSummaryDetailsPage.getAmountValue(),
+                transactionSummaryDetailsPage.getCurrencyValue(),
+                transactionSummaryDetailsPage.getAmountInOperationCurrencyValue()
+        );
     }
 
     @When("^I click on Counterpart / FSG ID on Transaction Summary Details$")
@@ -661,10 +665,10 @@ public class StepDefs {
             + "screen are correct$")
     public void iAssertThatSavedValuesOfAmountCurrencyAndAmountInOperationCurrencyOnCounterpartFSGScreenAreCorrect()  {
         assertThat(simpleSupport.getTransactionSummaryDetails().getAmount())
-                .isEqualTo(personalCustomerSummaryPage.getAmoutValue());
+                .isEqualTo(personalCustomerSummaryPage.getAmountValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getCurrency())
                 .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
-        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency())
-                .isEqualTo(personalCustomerSummaryPage.getAmoutInOperationCurrencyValue());
+        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency().replaceAll("\\s", ""))
+                .isEqualTo(personalCustomerSummaryPage.getAmountInOperationCurrencyValue());
     }
 }

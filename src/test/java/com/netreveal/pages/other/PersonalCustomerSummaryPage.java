@@ -32,7 +32,10 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
 
     @FindBy(xpath = "//tr[@id=\"EIM_CustomerTransListPersonalrow0\"]/"
             + "td[@class=\"cell_EIM_AmountInOperationCurrency\"]")
-    private WebElement amoutInOperationCurrencyValueFromTable;
+    private WebElement amountInOperationCurrencyValueFromTable;
+
+    @FindBy(id = "EIM_CustTransSearchPersonal__EIM_CustomerTransSearchPersonal_searchFrom__FROM")
+    private WebElement customerTransactionsSearchPersonalSearchFrom;
 
     public void searchTransaction(String transactionId) {
         waits.waitForElementVisibility(customerTransactionsTab);
@@ -41,26 +44,29 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
         customerTransactionListPersonalTab.click();
         waits.waitForElementVisibility(customerTransactionSearchPersonalTransactionId);
         customerTransactionSearchPersonalTransactionId.sendKeys(transactionId);
+        customerTransactionsSearchPersonalSearchFrom.clear();
         searchButton.click();
-
     }
 
     public void openTransactionFromListWithRow(String row) {
-        String path = "(//td[@class=\" SOURCE_TXN_NUM\"]/a)[" + row + "]";
+        String path = "(//td[@class=\"cell_EIM_CustomerTransListPersonal_sourceTxnNum\"]/a)[" + row + "]";
         waits.waitForElementVisibility(By.xpath(path));
         WebElement firstAlert = driver.findElement(By.xpath(path));
         firstAlert.click();
     }
 
-    public String getAmoutValue() {
-        return amountValueFromTable.getText();
+    public String getAmountValue() {
+        waits.waitForElementVisibility(amountValueFromTable);
+        return amountValueFromTable.getText().replace("€", "EUR");
     }
 
     public String getCurrencyValue() {
+        waits.waitForElementVisibility(currencyValueFromTable);
         return currencyValueFromTable.getText();
     }
 
-    public String getAmoutInOperationCurrencyValue() {
-        return amoutInOperationCurrencyValueFromTable.getText();
+    public String getAmountInOperationCurrencyValue() {
+        waits.waitForElementVisibility(amountInOperationCurrencyValueFromTable);
+        return amountInOperationCurrencyValueFromTable.getText().replaceAll("\\s", "");
     }
 }

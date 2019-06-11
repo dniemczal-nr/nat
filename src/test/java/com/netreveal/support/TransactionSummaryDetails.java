@@ -5,6 +5,12 @@ public class TransactionSummaryDetails {
     private String currency;
     private String amountInOperationCurrency;
 
+    public TransactionSummaryDetails(String amount, String currency, String amountInOperationCurrency) {
+        this.amount = amount;
+        this.currency = currency;
+        this.amountInOperationCurrency = amountInOperationCurrency;
+    }
+
     public String getAmount() {
         return amount;
     }

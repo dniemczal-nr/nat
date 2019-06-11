@@ -1,7 +1,6 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.TransactionSummaryDetails;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -22,12 +21,16 @@ public class TransactionSummaryDetailsPage extends CommonNetRevealPage<Transacti
     @FindBy(xpath = "//span[@class=\"pairRight fieldspan_EIM_CounterpartFSGID \"]/a")
     private WebElement counterpartFsgIdButton;
 
-    public TransactionSummaryDetails setTransactionValues(TransactionSummaryDetails transactionValues) {
-        transactionValues.setAmount(amountValue.getText());
-        transactionValues.setCurrency(currencyValue.getText());
-        transactionValues.setAmountInOperationCurrency(amountInOperationCurrencyValue.getText());
-        return transactionValues;
+    public String getAmountValue() {
+        return amountValue.getText();
+    }
 
+    public String getCurrencyValue() {
+        return currencyValue.getText();
+    }
+
+    public String getAmountInOperationCurrencyValue() {
+        return amountInOperationCurrencyValue.getText();
     }
 
     public void clickCounterpartFsgId() {
