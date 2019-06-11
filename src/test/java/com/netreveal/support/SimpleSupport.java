@@ -130,4 +130,10 @@ public class SimpleSupport {
             createCase.setValues(field, value);
         }
     }
+
+    private TransactionSummaryDetails transactionSummaryDetails;
+
+    public TransactionSummaryDetails getTransactionSummaryDetails() {
+        return transactionSummaryDetails;
+    }
 }

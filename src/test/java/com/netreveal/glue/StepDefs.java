@@ -18,9 +18,7 @@ import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
-import com.netreveal.pages.other.AmlAlertDetailsPage;
-import com.netreveal.pages.other.CounterpartsFSGsDetailPage;
-import com.netreveal.pages.other.SearchCasePage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -64,10 +62,12 @@ public class StepDefs {
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
+    private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private TransactionsPage transactionsPage;
+    private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
 
@@ -627,5 +627,44 @@ public class StepDefs {
     @Then("^I see exacktly: \"(.*)\" rows in My Alerts section$")
     public void iSeeExacktlyRowsInMyAlertsSection(String rowNumber) {
         assertThat(myAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
+    }
+
+    @When("^I click on \"(.*)\" transaction link on Transactions")
+    public void iClickOnTransactionLinkOnTransactions(String rowNumber) {
+        transactionsPage.openTransactionFromListWithRow(rowNumber);
+    }
+
+    @When("^I save value of Amount, Currency and Amount in operation Currency on Transaction Summary Details")
+    public void iSaveValueOfAmountCurrencyAndAmountInOperationCurrencyOnTransactionSummaryDetails() {
+        transactionSummaryDetailsPage = TransactionSummaryDetailsPage.initTransactionSummaryDetailsPage();
+        simpleSupport = new SimpleSupport();
+        transactionSummaryDetailsPage.setTransactionValues(simpleSupport.getTransactionSummaryDetails());
+    }
+
+    @When("^I click on Counterpart / FSG ID on Transaction Summary Details$")
+    public void iClickOnCounterpartFSGIDOnTransactionSummaryDetails() {
+        transactionSummaryDetailsPage.clickCounterpartFsgId();
+    }
+
+    @When("^I am searching for Transaction \"(.*)\" on Personal Customer Summary$")
+    public void iAmSearchingForTransactionOnPersonalCustomerSummary(String transactionId)  {
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        personalCustomerSummaryPage.searchTransaction(transactionId);
+    }
+
+    @When("^I click on \"(.*)\" transaction link on Transaction Personal Customer Summary$")
+    public void iClickOnTransactionLinkOnTransactionPersonalCustomerSummary(String rowNumber) {
+        personalCustomerSummaryPage.openTransactionFromListWithRow(rowNumber);
+    }
+
+    @Then("^I assert that saved values of Amount, Currency and Amount in operation Currency on Counterpart / FSG "
+            + "screen are correct$")
+    public void iAssertThatSavedValuesOfAmountCurrencyAndAmountInOperationCurrencyOnCounterpartFSGScreenAreCorrect()  {
+        assertThat(simpleSupport.getTransactionSummaryDetails().getAmount())
+                .isEqualTo(personalCustomerSummaryPage.getAmoutValue());
+        assertThat(simpleSupport.getTransactionSummaryDetails().getCurrency())
+                .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
+        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency())
+                .isEqualTo(personalCustomerSummaryPage.getAmoutInOperationCurrencyValue());
     }
 }

@@ -4,8 +4,8 @@
 @NetRevealCai
 @NetRevealNonSanity
 @P2
-@Translation
-@EBE000283-293
+@Transactions
+@EBE000283-303
 
 Feature: Checking if a transaction in Counterpart / FSG has correct values for "Amount", "Currency" and "Amount in Operation Currency"
 
@@ -17,7 +17,13 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
   Scenario:
     When I open menu item: "Back Office->Transactions"
     And I am providing and submitting a search criteria on Transactions:
-      | field                | value      |
-      | Accounting Date From | 01/05/2009 |
+      | field                | value            |
+      | Transaction ID       | TXN-CAI-PBK-0042 |
+      | Accounting Date From |                  |
+    And I click on "1" transaction link on Transactions
+    And I save value of Amount, Currency and Amount in operation Currency on Transaction Summary Details
+    And I click on Counterpart / FSG ID on Transaction Summary Details
+    And I am searching for Transaction "TXN-CAI-PBK-0042" on Personal Customer Summary
+    Then I assert that saved values of Amount, Currency and Amount in operation Currency on Counterpart / FSG screen are correct
     And I am on Main Menu
     And I am logging out
