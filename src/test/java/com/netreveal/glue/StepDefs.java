@@ -18,9 +18,7 @@ import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
-import com.netreveal.pages.other.AmlAlertDetailsPage;
-import com.netreveal.pages.other.CounterpartsFSGsDetailPage;
-import com.netreveal.pages.other.SearchCasePage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -34,6 +32,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -43,6 +42,7 @@ import static com.util.Config.getLoginURL;
 public class StepDefs {
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
+    private AlertEntitiesPage alertEntitiesPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
@@ -67,6 +67,7 @@ public class StepDefs {
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
+    private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
@@ -575,5 +576,127 @@ public class StepDefs {
             assertThat(createAlertPage.isOrgUnitOptionPresent(orgUnit, page)).isTrue();
         }
         assertThat(organizationUnitOptionList.size() == createAlertPage.getOrgUnitCount(page)).isTrue();
+    }
+
+    @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
+    public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField(id);
+        allAlertsPage.clickSearch();
+    }
+
+    @Then("^I assert that Scenario Name popup on all alerts page contains more than \"(.*)\" characters$")
+    public void iAssertThatScenarioNamePopupOnAllAlertsPageContainsMoreThanCharacters(String numberOfChars) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        int chars = Integer.parseInt(numberOfChars);
+        assertThat(allAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
+    }
+
+    @When("^I filter Scenario name on all alerts page using: \"(.*)\"$")
+    public void iFilterScenarioNameOnAllAlertsPageUsing(String value) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.filterResultsTableByScenarioName(value);
+    }
+
+    @Then("^I see exacktly: \"(.*)\" rows in All Alerts section$")
+    public void iSeeExacktlyRowsInAllAlertsSection(String rowNumber) {
+        assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
+    }
+
+    @When("^I am searching for alert with ID \"(.*)\" on My alerts page$")
+    public void iAmSearchingForAlertWithIdOnMyAlertsPage(String id) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.fillDateFromField("01/05/2009");
+        myAlertsPage.fillSearchAlertIdField(id);
+        myAlertsPage.clickSearch();
+    }
+
+    @Then("^I assert that Scenario Name popup on my alerts page contains more than \"(.*)\" characters$")
+    public void iAssertThatScenarioNamePopupOnMyAlertsPageContainsMoreThanCharacters(String numberOfChars) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        int chars = Integer.parseInt(numberOfChars);
+        assertThat(myAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
+    }
+
+    @When("^I filter Scenario name on my alerts page using: \"(.*)\"$")
+    public void iFilterScenarioNameOnMyAlertsPageUsing(String value) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.filterResultsTableByScenarioName(value);
+    }
+
+    @Then("^I see exacktly: \"(.*)\" rows in My Alerts section$")
+    public void iSeeExacktlyRowsInMyAlertsSection(String rowNumber) {
+        assertThat(myAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
+    }
+
+    @Then("^I assert that Accounting Date from Transactions screen is in correct format$")
+    public void iAssertThatAccountingDateFromTransactionsScreenIsInCorrectFormat() {
+        String accountingDateToSplit = transactionsPage.getAccountingDate();
+        String[] splitAccountingDate = accountingDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitAccountingDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @Then("^I assert that Value Date from Transactions screen is in correct format$")
+    public void iAssertThatValueDateFromTransactionsScreenIsInCorrectFormat() {
+        String valueDateToSplit = transactionsPage.getValueDate();
+        String[] splitValueDate = valueDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitValueDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @Then("^I assert that Accounting Date from Transaction Summary section is in correct format$")
+    public void iAssertThatAccountingDateFromTransactionSummarySectionIsInCorrectFormat() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        String accountingDateToSplit = transactionDetailsPage.getAccountingDate();
+        String[] splitAccountingDate = accountingDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitAccountingDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @Then("^I assert that Value Date from Transaction Summary section is in correct format$")
+    public void iAssertThatValueDateFromTransactionSummarySectionIsInCorrectFormat() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        String valueDateToSplit = transactionDetailsPage.getValueDate();
+        String[] splitValueDate = valueDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitValueDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @Then("^I assert that Creation Date from All Alerts screen is in correct format$")
+    public void iAssertThatCreationDateFromAllAlertsScreenIsInCorrectFormat() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        String creationDateToSplit = allAlertsPage.getCreationDate();
+        String[] splitCreationDate = creationDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitCreationDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @Then("^I assert that Accounting Date from Alert Entities for transaction: \"([^\"]*)\" is in correct format$")
+    public void iAssertThatAccountingDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
+        alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
+        String accountingDateToSplit = alertEntitiesPage.getCreationDateByTransactionId(transactionId);
+        String[] splitAccountingDate = accountingDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitAccountingDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
     }
 }
