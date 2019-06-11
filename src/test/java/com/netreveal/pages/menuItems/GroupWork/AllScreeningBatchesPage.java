@@ -1,10 +1,14 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.DatabaseConnection;
+import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+
+import java.sql.SQLException;
 
 public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
     public static AllScreeningBatchesPage initAllScreeningBatchesPage() {
@@ -53,9 +57,11 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
         batchStatus.selectByVisibleText(status);
     }
 
-    public void filterByBatchName(String filename) {
+    public void filterByBatchName(String filename) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        String batchName = databaseConnection.getSepaBatchNameFromDb(filename);
         waits.waitForElementToBeClickable(batchNameField);
-        batchNameField.sendKeys("%" + filename + "%");
+        batchNameField.sendKeys(batchName);
     }
 
     public void setYesterdayDateAsStartDate(String yesterdayDate) {
@@ -80,30 +86,28 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
         waits.waitForElementVisibility(directBatchesResultTable);
         waits.waitForElementInvisibility(directBatchesResultTableProcessing);
         return directBatchesResultTable.findElement(By
-                .xpath("//table[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr/td[3]")).getText();
+                .xpath("//table[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[3]")).getText();
     }
 
-    public void waitForNumberOfRecordsToBeGenerated(String numberOfRecords) throws InterruptedException {
-        long waitTime = 3600000;
-        long timeout = System.currentTimeMillis() + waitTime;
-        while (System.currentTimeMillis() < timeout) {
-            if (getNumberOfRecordsFromGui().matches(numberOfRecords)) {
-                break;
-            } else {
-                Thread.sleep(20000);
-                submitButton.click();
-            }
-        }
+    public String getBatchStatusFromGui() {
+        waits.waitForElementVisibility(directBatchesResultTable);
+        waits.waitForElementInvisibility(directBatchesResultTableProcessing);
+        return directBatchesResultTable.findElement(By
+                .xpath("//table[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']"
+                        + "//tr[1]/td[@class=' BATCH_STATE']")).getText();
     }
 
-    public void waitForNumberOfAlertsToBeGenerated(String numberOfAlert) throws InterruptedException {
+    public void waitForBatchStatusToChangeFromRunning() {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        long sleepTime = 20000;
         long waitTime = 3600000;
         long timeout = System.currentTimeMillis() + waitTime;
+        String status = "Running";
         while (System.currentTimeMillis() < timeout) {
-            if (getNumberOfAlertsFromGui().matches(numberOfAlert)) {
+            if (!getBatchStatusFromGui().matches(status)) {
                 break;
             } else {
-                Thread.sleep(20000);
+                simpleSupport.sleep(sleepTime);
                 submitButton.click();
             }
         }
