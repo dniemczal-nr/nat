@@ -42,6 +42,7 @@ public class CounterpartsFSGsDetailPage extends CommonNetRevealPage<Counterparts
     }
 
     public void viewFullDetails() {
+        waits.waitForElementToBeClickable(viewDetails);
         viewDetails.click();
         waits.waitForElementVisibility(canalDarrivee);
     }
