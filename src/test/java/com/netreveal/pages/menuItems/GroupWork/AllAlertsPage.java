@@ -176,22 +176,44 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectDescriptionToBeVisible() {
         waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
-        if (!(descriptionCheckbox.isSelected())) {
-            descriptionCheckbox.click();
+        try {
+            plusMinusColumns.click();
+            waits.waitForElementToBeClickable(descriptionCheckbox);
+            if (!(descriptionCheckbox.isSelected())) {
+                descriptionCheckbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Could not find Description Checkbox");
         }
-        background.click();
+        new Actions(driver).moveToElement(descriptionCheckbox)
+                .moveByOffset(-300, 0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
         waits.waitForElementInvisibility(descriptionCheckbox);
         waits.waitForElementVisibility(descriptionLabel);
     }
 
     public void selectDescriptionToBeInvisible() {
         waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
-        if (descriptionCheckbox.isSelected()) {
-            descriptionCheckbox.click();
+        try {
+            plusMinusColumns.click();
+            waits.waitForElementToBeClickable(descriptionCheckbox);
+            if (descriptionCheckbox.isSelected()) {
+                descriptionCheckbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Could not find Description Checkbox");
         }
-        background.click();
+        new Actions(driver).moveToElement(descriptionCheckbox)
+                .moveByOffset(-300,0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
         waits.waitForElementInvisibility(descriptionCheckbox);
     }
 

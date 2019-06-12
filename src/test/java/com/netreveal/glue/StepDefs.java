@@ -23,7 +23,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -66,11 +65,13 @@ public class StepDefs {
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
+    private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
+    private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
 
@@ -702,12 +703,55 @@ public class StepDefs {
         LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
     }
 
-    @And("^I select value: \"([^\"]*)\" from Entities dropdown list$")
+    @When("^I select value: \"(.*)\" from Entities dropdown list$")
     public void iSelectValueFromEntitiesDropdownList(String value) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
         WebElement entitiesDropdown = amlAlertDetailsPage.getEntitiesDropdown();
         entitiesDropdown.click();
         amlAlertDetailsPage.selectElementFromDropdown(entitiesDropdown, value);
+    }
+
+    @When("^I click on \"(.*)\" transaction link on Transactions")
+    public void iClickOnTransactionLinkOnTransactions(String rowNumber) {
+        transactionsPage.openTransactionFromListWithRow(rowNumber);
+    }
+
+    @When("^I save value of Amount, Currency and Amount in operation Currency on Transaction Summary Details")
+    public void iSaveValueOfAmountCurrencyAndAmountInOperationCurrencyOnTransactionSummaryDetails() {
+        transactionSummaryDetailsPage = TransactionSummaryDetailsPage.initTransactionSummaryDetailsPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setTransactionSummaryDetails(
+                transactionSummaryDetailsPage.getAmountValue(),
+                transactionSummaryDetailsPage.getCurrencyValue(),
+                transactionSummaryDetailsPage.getAmountInOperationCurrencyValue()
+        );
+    }
+
+    @When("^I click on Counterpart / FSG ID on Transaction Summary Details$")
+    public void iClickOnCounterpartFSGIDOnTransactionSummaryDetails() {
+        transactionSummaryDetailsPage.clickCounterpartFsgId();
+    }
+
+    @When("^I am searching for Transaction \"(.*)\" on Personal Customer Summary$")
+    public void iAmSearchingForTransactionOnPersonalCustomerSummary(String transactionId)  {
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        personalCustomerSummaryPage.searchTransaction(transactionId);
+    }
+
+    @When("^I click on \"(.*)\" transaction link on Transaction Personal Customer Summary$")
+    public void iClickOnTransactionLinkOnTransactionPersonalCustomerSummary(String rowNumber) {
+        personalCustomerSummaryPage.openTransactionFromListWithRow(rowNumber);
+    }
+
+    @Then("^I assert that saved values of Amount, Currency and Amount in operation Currency on Counterpart / FSG "
+            + "screen are correct$")
+    public void iAssertThatSavedValuesOfAmountCurrencyAndAmountInOperationCurrencyOnCounterpartFSGScreenAreCorrect()  {
+        assertThat(simpleSupport.getTransactionSummaryDetails().getAmount())
+                .isEqualTo(personalCustomerSummaryPage.getAmountValue());
+        assertThat(simpleSupport.getTransactionSummaryDetails().getCurrency())
+                .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
+        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency().replaceAll("\\s", ""))
+                .isEqualTo(personalCustomerSummaryPage.getAmountInOperationCurrencyValue());
     }
 }

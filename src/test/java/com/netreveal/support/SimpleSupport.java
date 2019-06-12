@@ -130,4 +130,14 @@ public class SimpleSupport {
             createCase.setValues(field, value);
         }
     }
+
+    private TransactionSummaryDetails transactionSummaryDetails;
+
+    public TransactionSummaryDetails getTransactionSummaryDetails() {
+        return transactionSummaryDetails;
+    }
+
+    public void setTransactionSummaryDetails(String amount, String currency, String amountInOperationCurrency) {
+        transactionSummaryDetails = new TransactionSummaryDetails(amount, currency, amountInOperationCurrency);
+    }
 }

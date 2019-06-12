@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.Calendar;
@@ -55,6 +56,9 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30_dd_icon")
     private WebElement entitiesDropdown;
 
+    @FindBy(xpath = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]//div[@class=\"collapsibleButtons full\"]/a[1]")
+    private WebElement firstAction;
+
     public void selectAlertAction(String action) {
         switch (action) {
             case "Nouvelle alerte":
@@ -76,16 +80,28 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     }
 
     private void assignAlertToMe() {
-        waits.waitForElementToBeClickable(assignAlertToMe);
-        assignAlertToMe.click();
+        waits.waitForElementToBeClickable(firstAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(firstAction)
+                .pause(3000)
+                .moveToElement(assignAlertToMe)
+                .click(assignAlertToMe)
+                .build()
+                .perform();
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys("Automatic Test " + Calendar.getInstance().getTime());
         saveButton.click();
     }
 
     private void assignAlertToUser(String username) {
-        waits.waitForElementToBeClickable(assignAlert);
-        assignAlert.click();
+        waits.waitForElementToBeClickable(firstAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(firstAction)
+                .pause(3000)
+                .moveToElement(assignAlert)
+                .click(assignAlert)
+                .build()
+                .perform();
         waits.waitForElementVisibility(userSearch);
         userSearch.sendKeys("a%");
         searchButton.click();
@@ -115,8 +131,14 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     }
 
     private void closeAlertForSpecificAction(WebElement element) {
-        waits.waitForElementToBeClickable(element);
-        element.click();
+        waits.waitForElementToBeClickable(firstAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(firstAction)
+                .pause(3000)
+                .moveToElement(element)
+                .click(element)
+                .build()
+                .perform();
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys("Automatic Test " + Calendar.getInstance().getTime());
         saveButton.click();
