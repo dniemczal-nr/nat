@@ -5,10 +5,12 @@ import com.netreveal.support.AllAlerts;
 import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
+import java.util.Map;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -92,6 +94,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextResultPage;
 
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell_0")
+    private WebElement scenarioNameFilterField;
+
+    @FindBy(id = "popup_EIM_AlertsSearchResultsrow0__EIM_ScenarioNameExtended__EIM_Description_PopupScenarioName")
+    private WebElement scenarioNameShowMore;
+
+    @FindBy(xpath = "//div[@id=\"EIM_Description_PopupScenarioName\"]"
+            + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
+    private WebElement scenarioNamePopupMessage;
+
+    @FindBy(xpath = "//td[@class=\" CREATION_TIMESTAMP\"]")
+    private WebElement creationDate;
+
     public void clickSearch() {
         if (utils.isElementPresent(By.id("Search"))) {
             searchButton.click();
@@ -103,7 +118,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public List<WebElement> getListOfAlertsSearchResults() {
         String listXpath = SimpleSupport
                 .getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
-        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
+        waits.waitForElementInvisibility(processingField);
         waits.waitForElementVisibility(By.xpath(listXpath));
         return driver.findElements(By.xpath(listXpath));
     }
@@ -113,10 +128,37 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         dropdown.selectByVisibleText(value);
     }
 
-    public void fillAllAlertsFields(AllAlerts allAlerts) {
+    /**
+     * @param mapList
+     */
+    public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         supplementaryAttributesLabel.click();
-        selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
-        selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Type/Sub-Type":
+                        selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
+                        break;
+                    case "Alert Source":
+                        selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+                        break;
+                    case "Alert ID":
+                        searchAlertId.clear();
+                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                        break;
+                    case "Date From":
+                        dateFrom.clear();
+                        dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+        //selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
+        //selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
     }
 
     public void fillDateFromField(String date) {
@@ -227,5 +269,33 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } else {
             return false;
         }
+    }
+
+    private void waitForProcessingToFinish() {
+        try {
+            waits.waitForElementVisibility(processingField);
+            waits.waitForElementInvisibility(processingField);
+        } catch (Exception ignored) {
+        }
+    }
+
+    public int getNumberOfCharsScenarioNamePopup() {
+        waits.waitForElementVisibility(scenarioNameShowMore);
+        Actions action = new Actions(driver);
+        action.moveToElement(scenarioNameShowMore).perform();
+        waits.waitForElementVisibility(scenarioNamePopupMessage);
+        action.moveToElement(scenarioNameFilterField).perform();
+        return scenarioNamePopupMessage.getText().length();
+    }
+
+    public void filterResultsTableByScenarioName(String value) {
+        waits.waitForElementVisibility(scenarioNameFilterField);
+        scenarioNameFilterField.clear();
+        scenarioNameFilterField.sendKeys(value);
+        waitForProcessingToFinish();
+    }
+
+    public String getCreationDate() {
+        return creationDate.getText();
     }
 }

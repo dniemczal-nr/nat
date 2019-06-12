@@ -23,10 +23,12 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -197,7 +199,7 @@ public class StepDefs {
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAllAlertsFields(simpleSupport
-                .getAllAlerts());
+                .getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
 
@@ -691,12 +693,21 @@ public class StepDefs {
     @Then("^I assert that Accounting Date from Alert Entities for transaction: \"([^\"]*)\" is in correct format$")
     public void iAssertThatAccountingDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
-        String accountingDateToSplit = alertEntitiesPage.getCreationDateByTransactionId(transactionId);
+        String accountingDateToSplit = alertEntitiesPage.getAccountingDateByTransactionId(transactionId);
         String[] splitAccountingDate = accountingDateToSplit.split("/");
         List<Integer> list = new ArrayList<>();
         for (String s : splitAccountingDate) {
             list.add(Integer.parseInt(s));
         }
         LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+    }
+
+    @And("^I select value: \"([^\"]*)\" from Entities dropdown list$")
+    public void iSelectValueFromEntitiesDropdownList(String value) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
+        WebElement entitiesDropdown = amlAlertDetailsPage.getEntitiesDropdown();
+        entitiesDropdown.click();
+        amlAlertDetailsPage.selectElementFromDropdown(entitiesDropdown, value);
     }
 }

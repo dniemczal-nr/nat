@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.Calendar;
+import java.util.NoSuchElementException;
 
 public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage> {
     public static AmlAlertDetailsPage initAmlAlertDetailsPage() {
@@ -50,6 +51,9 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     @FindBy(id = "AML__uCloseAlertNonSusp(Triage)_v32_spanicon")
     private WebElement closeAlertNonSuspButton;
+
+    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30_dd_icon")
+    private WebElement entitiesDropdown;
 
     public void selectAlertAction(String action) {
         switch (action) {
@@ -121,5 +125,22 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     public boolean isButtonDisplayed(String buttonName) {
         String path = "//form[@name=\"EIM_AlertKeyActionForm\"]//span[text()=\"" + buttonName + "\"]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public WebElement getEntitiesDropdown() {
+        return entitiesDropdown;
+    }
+
+    public void selectElementFromDropdown(WebElement dropdown, String value) {
+        switch (value) {
+            case "Transactions":
+                dropdown.findElement(By.xpath("//a[@id = 'EIM_AssembleViewAlertInform"
+                        + "ationEIM_AlertDetailsAssembleViewCase"
+                        + "Information_Entities_TransactionsEIM_AlertDetails"
+                        + "AssembleViewCaseInformation_Entities40']")).click();
+                break;
+            default:
+                throw new NoSuchElementException("Incorrect value entered.");
+        }
     }
 }
