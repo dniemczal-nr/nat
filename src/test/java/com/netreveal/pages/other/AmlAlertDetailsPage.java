@@ -52,7 +52,8 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "AML__uCloseAlertNonSusp(Triage)_v32_spanicon")
     private WebElement closeAlertNonSuspButton;
 
-    @FindBy(xpath = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]//div[@class=\"collapsibleButtons full\"]/a[1]")
+    @FindBy(xpath = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]"
+            + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a[1]")
     private WebElement firstAction;
 
     public void selectAlertAction(String action) {
