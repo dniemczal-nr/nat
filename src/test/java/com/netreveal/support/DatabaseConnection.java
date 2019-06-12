@@ -246,13 +246,23 @@ public class DatabaseConnection {
         return dbIndexNameResultList;
     }
 
-    public void waitForAlertsToBeGenerated(Long desiredNumberOfAlerts, String filename) throws SQLException {
-        long waitTime = 3600000;
-        long timeout = System.currentTimeMillis() + waitTime;
-        while (System.currentTimeMillis() < timeout) {
-            if (desiredNumberOfAlerts.equals(getNumberOfAlertsGeneratedByOneBatchMessage(filename))) {
-                break;
-            }
+    public String getSepaBatchNameFromDb(String filename) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "with batch_info1 as (select * from batch_info order by start_time desc) "
+                + "select "
+                + "batch_name "
+                + "from "
+                + "batch_info1 "
+                + "where batch_name like '%"
+                + filename + "%'"
+                + "and rownum = 1";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbBatchName = null;
+        while (rset.next()) {
+            dbBatchName = rset.getString("BATCH_NAME");
         }
+        closeConnection();
+        return dbBatchName;
     }
 }
