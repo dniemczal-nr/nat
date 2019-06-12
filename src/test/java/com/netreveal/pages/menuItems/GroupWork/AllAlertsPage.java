@@ -218,7 +218,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
                 firstAlertInProvidedStatus.click();
                 if (utils.isElementPresent(By.xpath("//div[@class=\"warning\"]")) && warning.isDisplayed()) {
-                    backButton.click();
+                    new Actions(driver).pause(2000)
+                            .moveToElement(backButton)
+                            .click()
+                            .build()
+                            .perform();
                     row++;
                 } else {
                     found = true;
