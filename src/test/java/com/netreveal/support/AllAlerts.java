@@ -1,5 +1,8 @@
 package com.netreveal.support;
 
+import java.util.HashMap;
+import java.util.Iterator;
+
 public class AllAlerts {
     private String typeSubType;
     private String alertSource;
@@ -22,6 +25,17 @@ public class AllAlerts {
                 break;
             default:
                 break;
+        }
+    }
+
+    public void removeEntriesNotForUse(HashMap mp) {
+        Iterator it = mp.entrySet().iterator();
+        while (it.hasNext()) {
+            HashMap.Entry pair = (HashMap.Entry) it.next();
+            if (pair.getValue() == null) {
+                mp.remove(pair);
+            }
+            it.remove();
         }
     }
 
