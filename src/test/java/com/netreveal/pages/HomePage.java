@@ -18,10 +18,10 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         try {
             switch (option) {
                 case "AML":
-                    button10CreateNewAlert.getAttribute(getTitle());
+                    button10CreateNewAlert.isEnabled();
                     return true;
                 case "AML - Activité suspecte":
-                    button20CreateNewAlert.getAttribute(getTitle());
+                    button20CreateNewAlert.isEnabled();
                     return true;
                 default:
                     return false;
