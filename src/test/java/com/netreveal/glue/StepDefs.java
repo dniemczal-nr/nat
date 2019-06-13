@@ -106,6 +106,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername(),
                         Config.getUserDataAmlSupervisorPassword());
                 break;
+            case "sm_admin":
+                loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
+                        Config.getUserDataSmAdminPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]]");
                 break;
@@ -670,5 +674,14 @@ public class StepDefs {
                 .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency().replaceAll("\\s", ""))
                 .isEqualTo(personalCustomerSummaryPage.getAmountInOperationCurrencyValue());
+    }
+
+    @Then("^I assert that menu item: \"(.*)\" is \"(.*)\"$")
+    public void iAssertThatMenuItemIs(String menuItem, String isVisible) {
+        if (isVisible.startsWith("visible")) {
+            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
+        } else {
+            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
+        }
     }
 }
