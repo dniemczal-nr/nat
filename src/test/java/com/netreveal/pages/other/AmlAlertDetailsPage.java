@@ -62,7 +62,8 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Content40_dd_icon")
     private WebElement contentDropdown;
 
-    @FindBy(xpath = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]//div[@class=\"collapsibleButtons full\"]/a[1]")
+    @FindBy(xpath = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]"
+            + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a[1]")
     private WebElement firstAction;
 
     public void selectAlertAction(String action) {
