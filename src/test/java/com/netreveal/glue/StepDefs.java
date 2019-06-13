@@ -386,7 +386,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-    
+
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
@@ -424,7 +424,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list Search Case Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option)  {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option) {
         searchCasePage = SearchCasePage.initSearchCasePage();
         assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
     }
@@ -655,7 +655,7 @@ public class StepDefs {
     }
 
     @When("^I am searching for Transaction \"(.*)\" on Personal Customer Summary$")
-    public void iAmSearchingForTransactionOnPersonalCustomerSummary(String transactionId)  {
+    public void iAmSearchingForTransactionOnPersonalCustomerSummary(String transactionId) {
         personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
         personalCustomerSummaryPage.searchTransaction(transactionId);
     }
@@ -667,13 +667,33 @@ public class StepDefs {
 
     @Then("^I assert that saved values of Amount, Currency and Amount in operation Currency on Counterpart / FSG "
             + "screen are correct$")
-    public void iAssertThatSavedValuesOfAmountCurrencyAndAmountInOperationCurrencyOnCounterpartFSGScreenAreCorrect()  {
+    public void iAssertThatSavedValuesOfAmountCurrencyAndAmountInOperationCurrencyOnCounterpartFSGScreenAreCorrect() {
         assertThat(simpleSupport.getTransactionSummaryDetails().getAmount())
                 .isEqualTo(personalCustomerSummaryPage.getAmountValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getCurrency())
                 .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency().replaceAll("\\s", ""))
                 .isEqualTo(personalCustomerSummaryPage.getAmountInOperationCurrencyValue());
+    }
+
+    @Then("^I check on transactions screen if dropdown fields have values:$")
+    public void iCheckOnTransactionsScreenIfDropdownFieldsHaveValues(DataTable dataTable) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        assertThat(transactionsPage.checkIfDropdownsHaveCorrectCountryValues(dataTable)).isTrue();
+    }
+
+    @Then("^I assert that on first \"(.*)\" record pages column \"(.*)\" contains only values from list \"(.*)\"$")
+    public void iAssertThatOnFirstRecordPagesColumnContainsOnlyValuesFromList(
+            String numberOfPages, String columnName, String allowedList) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        assertThat(transactionsPage
+                .areOnlyAllowedCountriesInTheColumn(numberOfPages, columnName, allowedList)).isTrue();
+    }
+
+    @When("^I proceed to the first list view page on Transactions page$")
+    public void iProceedToTheFirstListViewPageOnTransactionsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickFirstPageSelector();
     }
 
     @Then("^I assert that menu item: \"(.*)\" is \"(.*)\"$")

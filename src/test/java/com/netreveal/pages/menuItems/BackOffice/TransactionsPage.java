@@ -2,10 +2,16 @@ package com.netreveal.pages.menuItems.BackOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Transactions;
+import cucumber.api.DataTable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     public static TransactionsPage initTransactionsPage() {
@@ -87,12 +93,32 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(id = "EIM_TransactionsSearchResultsEIM_MatchTxnLinkToCase3_spanicon")
     private WebElement matchTxnLinkToCase;
 
+    @FindBy(id = "EIM_TransactionsSearch__COUNTER_PARTY_BNK_CNTRY_CD1")
+    private WebElement countryOfOriginatorsBank;
+
+    @FindBy(id = "EIM_TransactionsSearch__COUNTER_PARTY_BNK_CNTRY_CD")
+    private WebElement countryOfBeneficiaryBank;
+
+    @FindBy(id = "EIM_SearchTxnAttributesPartition")
+    private WebElement otherAttributes;
+
+    @FindBy(xpath = "//a[@class=\"fg-button ui-button ui-state-default next\"]")
+    private WebElement nextResultsPage;
+
+    @FindBy(id = "EIM_TransactionsSearchResults_interactiveListTable_processing")
+    private WebElement processing;
+
+    @FindBy(xpath = "//div[@id=\"EIM_TransactionsSearchResults_interactiveListTable_paginate\"]/span/a[1]")
+    private WebElement firstPageSelector;
+
     public void clickSearch() {
         if (utils.isElementPresent(By.id("Search"))) {
             searchButton.click();
         } else {
             rechercherButton.click();
         }
+        waits.waitForElementVisibility(processing);
+        waits.waitForElementInvisibility(processing);
     }
 
     public void fillTransactionsFields(Transactions transactions) {
@@ -127,5 +153,78 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         waits.waitForElementVisibility(By.xpath(path));
         WebElement firstAlert = driver.findElement(By.xpath(path));
         firstAlert.click();
+    }
+
+    private List<String> getCountryList(WebElement field) {
+        Select dropdown = new Select(field);
+        List list = dropdown.getOptions();
+        List<String> countries = new ArrayList<>();
+        for (int i = 0; i <= list.size() - 1; i++) {
+            WebElement element = (WebElement) list.get(i);
+            countries.add(element.getText());
+        }
+        return countries;
+    }
+
+    private Boolean isCountryInDropdownCorrect(List<String> countries, String value) {
+        return countries.contains(value);
+    }
+
+    public Boolean checkIfDropdownsHaveCorrectCountryValues(DataTable dataTable) {
+        if (!countryOfOriginatorsBank.isDisplayed()) {
+            waits.waitForElementToBeClickable(otherAttributes);
+            otherAttributes.click();
+            waits.waitForElementToBeClickable(countryOfOriginatorsBank);
+        }
+        List<String> originatorsBankList = getCountryList(countryOfOriginatorsBank);
+        List<String> beneficiaryBankList = getCountryList(countryOfBeneficiaryBank);
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if ((field.equals("Pays de la banque du donneur d'ordre:") && originatorsBankList != null)) {
+                return isCountryInDropdownCorrect(originatorsBankList, value);
+            } else if ((field.equals("Pays de la banque du bénéficiaire:") && beneficiaryBankList != null)) {
+                return isCountryInDropdownCorrect(beneficiaryBankList, value);
+            }
+        }
+        return true;
+    }
+
+    /**
+     */
+    public boolean areOnlyAllowedCountriesInTheColumn(String numberOfPages, String columnName, String allowedList) {
+        List<String> allowed = new ArrayList<>(Arrays.asList(allowedList.split(",")));
+        int currentPage = 1;
+        String path = "";
+        while (currentPage < Integer.parseInt(numberOfPages)) {
+            switch (columnName) {
+                case ("Pays de la banque du donneur d'ordre"):
+                    path = "(//td[@class=\" COUNTER_PARTY_BNK_CNTRY_CD1\"])[";
+                    break;
+                case ("Pays de la banque du bénéficiaire"):
+                    path = "(//td[@class=\" COUNTER_PARTY_BNK_CNTRY_CD\"])[";
+                    break;
+                default:
+                    System.out.println("Wrong column name.");
+            }
+            waits.waitForElementVisibility(driver.findElement(By.xpath(path + "1]")));
+            for (int rowNum = 1; rowNum <= 20; rowNum++) {
+                if (!allowed.contains(driver.findElement(By.xpath(path + rowNum + "]")).getText())) {
+                    return false;
+                }
+            }
+            nextResultsPage.click();
+            waits.waitForElementVisibility(processing);
+            waits.waitForElementInvisibility(processing);
+            currentPage++;
+        }
+        return true;
+    }
+
+    public void clickFirstPageSelector() {
+        firstPageSelector.click();
+        waits.waitForElementVisibility(processing);
+        waits.waitForElementInvisibility(processing);
     }
 }
