@@ -676,10 +676,9 @@ public class StepDefs {
     public void iCheckOnTransactionsScreenIfDropdownFieldsHaveValues(DataTable dataTable) {
         transactionsPage = TransactionsPage.initTransactionsPage();
         assertThat(transactionsPage.checkIfDropdownsHaveCorrectCountryValues(dataTable)).isTrue();
-
     }
 
-    @Then("^I assert that on first \"(.*)\" record pages column \"(.*)\" Contains only values from list \"(.*)\"$")
+    @Then("^I assert that on first \"(.*)\" record pages column \"(.*)\" contains only values from list \"(.*)\"$")
     public void iAssertThatOnFirstRecordPagesColumnContainsOnlyValuesFromList(
             String numberOfPages, String columnName, String allowedList) {
         transactionsPage = TransactionsPage.initTransactionsPage();
