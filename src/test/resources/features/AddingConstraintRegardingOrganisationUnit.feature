@@ -10,7 +10,7 @@ Feature: Adding a constraint regarding the choice of the Organisation Unit
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinvestigator"
+    And I log into NetReveal as "investigator_ch"
     And I am on Main Menu
 
   Scenario:

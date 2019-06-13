@@ -11,7 +11,7 @@ Feature: Checking correct translations
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlsupervisor"
+    And I log into NetReveal as "supervisor_ch"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
     And I am searching for all alerts in status "Nouvelle alerte"

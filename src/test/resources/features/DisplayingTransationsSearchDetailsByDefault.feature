@@ -6,11 +6,11 @@
 @P2
 @EBE000283-312
 
-Feature: Displaying the transations search window
+Feature: Displaying the transactions search window
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinvestigator"
+    And I log into NetReveal as "investigator_ch"
     And I am on Main Menu
 
   Scenario: Displaying the transations search window in the intervenant/GSF details by default
