@@ -26,8 +26,8 @@ Feature: Counterpart Details Naming Of Fields
 
   Scenario:
     When I open menu item: "Back Office->Intervenants / GSFs->Intervenants / GSFs"
-    And I am searching for Counterpart with ID: "PBK-AUM-2_CAI001"
-    And I open Customer with ID: "PBK-AUM-2_CAI001" on counterparts screen
+    And I am searching for Counterpart with ID: "PBK-AUM-1_CAF001"
+    And I open Customer with ID: "PBK-AUM-1_CAF001" on counterparts screen
     Then I assert that Activites constatees is displayed
     When I select view full details on counterparts screen
     Then I assert that Activites constatees is displayed
