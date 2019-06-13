@@ -2,10 +2,8 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-
 
 public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
     public static AlertEntitiesPage initAlertEntitiesPage() {
@@ -24,6 +22,7 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
 
     public String getAccountingDateByTransactionId(String transactionId) {
         By processing = By.id("EIM_EntityAlertTransactions_interactiveListTable_processing");
+        waits.waitForElementVisibility(processing);
         if (utils.isElementPresent(processing) && driver.findElement(processing).isDisplayed()) {
             waits.waitForElementInvisibility(processing);
         }
@@ -32,15 +31,9 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
         return accountingDateByTransactionId.getText();
     }
 
-    public String findElementFromEntitiesDropdownList(String value) {
-        String elementPath = "";
-        switch (value) {
-            case "Transactions":
-                elementPath = "";
-                break;
-            default:
-                throw new NoSuchElementException("No such element.");
-        }
-        return elementPath;
+    public String getValueDateByTransactionId(String transactionId) {
+        WebElement valueDateByTransactionId =
+                driver.findElement(By.xpath("//tr[@id=\"" + transactionId + "\"]/td[@class = \" VALUE_DATE\"]"));
+        return valueDateByTransactionId.getText();
     }
 }

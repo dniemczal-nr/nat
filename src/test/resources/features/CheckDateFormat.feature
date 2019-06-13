@@ -37,7 +37,8 @@ Feature: Checking correct format date
       | Date From                                                |                    |
     And I assert that Creation Date from All Alerts screen is in correct format
     And I click on link in row: "1" in field " ALERT_IDENTIFIER" in section: "outerSectionEIM_AlertsSearchResults"
-    And I select value: "Transactions" from Entities dropdown list
+    And I select value: "Transactions" from "Entités" dropdown list
     And I assert that Accounting Date from Alert Entities for transaction: "TXN-CAI001-PBK2-0001bis" is in correct format
+    And I assert that Value Date from Alert Entities for transaction: "TXN-CAI001-PBK2-0001bis" is in correct format
     And I am on Main Menu
     And I am logging out

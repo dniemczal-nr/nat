@@ -703,13 +703,14 @@ public class StepDefs {
         LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
     }
 
-    @When("^I select value: \"(.*)\" from Entities dropdown list$")
-    public void iSelectValueFromEntitiesDropdownList(String value) {
+    @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list$")
+    public void iSelectValueFromEntitiesDropdownList(String value, String dropdownName) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
-        WebElement entitiesDropdown = amlAlertDetailsPage.getEntitiesDropdown();
-        entitiesDropdown.click();
-        amlAlertDetailsPage.selectElementFromDropdown(entitiesDropdown, value);
+        WebElement dropdown = amlAlertDetailsPage.selectDropdown(dropdownName);
+        dropdown.click();
+        amlAlertDetailsPage.selectDropdown(dropdownName);
+        amlAlertDetailsPage.selectElementFromDropdown(dropdown, value);
     }
 
     @When("^I click on \"(.*)\" transaction link on Transactions")
@@ -753,5 +754,17 @@ public class StepDefs {
                 .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency().replaceAll("\\s", ""))
                 .isEqualTo(personalCustomerSummaryPage.getAmountInOperationCurrencyValue());
+    }
+
+    @Then("^I assert that Value Date from Alert Entities for transaction: \"(.*)\" is in correct format$")
+    public void iAssertThatValueDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
+        //alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
+        String valueDateToSplit = alertEntitiesPage.getValueDateByTransactionId(transactionId);
+        String[] splitValueDate = valueDateToSplit.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitValueDate) {
+            list.add(Integer.parseInt(s));
+        }
+        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
     }
 }
