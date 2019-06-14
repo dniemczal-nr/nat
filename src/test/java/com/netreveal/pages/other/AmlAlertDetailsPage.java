@@ -159,7 +159,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public WebElement selectDropdown(String dropdownName) {
+    public WebElement selectAndClickDropdown(String dropdownName) {
         WebElement dropdown;
         switch (dropdownName) {
             case "Personnes":
@@ -174,6 +174,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
             default:
                 throw new NoSuchElementException("Incorrect dropdown name. Please try French name of dropdown.");
         }
+        dropdown.click();
         return dropdown;
     }
 
