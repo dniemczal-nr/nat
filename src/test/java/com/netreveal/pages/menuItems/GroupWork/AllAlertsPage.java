@@ -129,23 +129,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      * @param mapList
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
-        expandSupplementaryAttributesLabel();
+        expandSupplementaryAttributesLabel()
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
             if (value != null) {
                 switch (field) {
                     case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
                         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
                         break;
                     case "Alert Source":
+                        waits.waitForElementVisibility(alertSourceDropDown);
                         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
                         break;
                     case "Alert ID":
+                        waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(allAlerts.getSearchAlertId());
                         break;
                     case "Date From":
+                        waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
                         break;
@@ -324,7 +328,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void expandSupplementaryAttributesLabel() {
-        if (!supplementaryAttributesLabel.isDisplayed()) {
+        if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
         }
     }
