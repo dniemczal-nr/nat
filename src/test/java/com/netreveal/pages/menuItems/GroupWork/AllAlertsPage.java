@@ -151,6 +151,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } catch (Exception e) {
             System.out.println("Could not find Description Checkbox");
         }
+        waits.waitForElementToBeClickable(descriptionCheckbox);
         new Actions(driver).moveToElement(descriptionCheckbox)
                 .moveByOffset(-300, 0)
                 .pause(1000)
@@ -173,6 +174,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } catch (Exception e) {
             System.out.println("Could not find Description Checkbox");
         }
+        waits.waitForElementToBeClickable(descriptionCheckbox);
         new Actions(driver).moveToElement(descriptionCheckbox)
                 .moveByOffset(-300,0)
                 .pause(1000)
@@ -213,7 +215,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         while (!found) {
             while (row <= 20 && !found) {
                 String path = "(//tr/td[contains(text(),'" + status
-                        + "')]/preceding-sibling::td[@class=\" ALERT_IDENTIFIER\"]/a)[" + row + "]";
+                        + "')]/preceding-sibling::"
+                        + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementVisibility(By.xpath(path));
                 WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
                 firstAlertInProvidedStatus.click();
