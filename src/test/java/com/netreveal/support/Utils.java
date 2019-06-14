@@ -366,4 +366,25 @@ public class Utils extends BasePage<Utils> {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
     }
+
+    private List<Integer> splitDate(String date) {
+        String[] splitDate = date.split("/");
+        List<Integer> list = new ArrayList<>();
+        for (String s : splitDate) {
+            list.add(Integer.parseInt(s));
+        }
+        return list;
+    }
+
+    public boolean checkDateFormat(String date) {
+        List<Integer> list = splitDate(date);
+        boolean isDateCorrect;
+        try {
+            LocalDate.of(list.get(2), list.get(1), list.get(0));
+            isDateCorrect = true;
+        } catch (Exception dateTimeException) {
+            isDateCorrect = false;
+        }
+        return isDateCorrect;
+    }
 }

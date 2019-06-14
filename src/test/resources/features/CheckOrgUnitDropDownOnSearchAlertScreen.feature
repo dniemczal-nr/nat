@@ -55,7 +55,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list All Cases Page
     And I am on Main Menu
     And I am logging out
-     
+
   Scenario: Shared option is not available on the My Cases screen
     When I open menu item: "Mon travail->Mes dossiers->Mes dossiers"
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list My Cases Page
@@ -81,7 +81,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Alert Details Manual Page
     And I am on Main Menu
     And I am logging out
-    
+
   Scenario: Shared option is not available on the Create Case screen
     When I open menu item: "Mon travail->Mes dossiers->Créer un nouveau dossier"
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Case Page "1"
@@ -100,7 +100,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list All Minor Group Page
     And I am on Main Menu
     And I am logging out
-  
+
   Scenario: Shared option is not available on the My Minor Groups screen
     When I open menu item: "Mon travail->Mes groupes mineurs->Mes groupes mineurs"
     And I click on link in row: "1" in field "NAME sorting_1" in section: "EIM_MyMinorGroups_interactiveListTable"
@@ -113,7 +113,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Minor Group Page
     And I am on Main Menu
     And I am logging out
-    
+
   Scenario: Shared option is not available on the Counterparts / FSGs screen
     When I open menu item: "Back Office->Intervenants / GSFs->Intervenants / GSFs"
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Counterparts / FSGs Page
