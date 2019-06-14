@@ -80,8 +80,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     public void selectDescriptionToBeVisible() {
         waits.waitForElementToBeClickable(plusMinusColumns);
+        plusMinusColumns.click();
         try {
-            plusMinusColumns.click();
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (!(descriptionCheckbox.isSelected())) {
                 descriptionCheckbox.click();
@@ -103,8 +103,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     public void selectDescriptionToBeInvisible() {
         waits.waitForElementToBeClickable(plusMinusColumns);
+        plusMinusColumns.click();
         try {
-            plusMinusColumns.click();
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (descriptionCheckbox.isSelected()) {
                 descriptionCheckbox.click();
