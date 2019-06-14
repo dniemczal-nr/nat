@@ -635,43 +635,37 @@ public class StepDefs {
     @Then("^I assert that Accounting Date from Transactions screen is in correct format$")
     public void iAssertThatAccountingDateFromTransactionsScreenIsInCorrectFormat() {
         transactionsPage = TransactionsPage.initTransactionsPage();
-        boolean isDateOk = transactionsPage.utils.checkDateFormat(transactionsPage.getAccountingDate());
-        assertThat(isDateOk).isTrue();
+        assertThat(transactionsPage.utils.checkDateFormat(transactionsPage.getAccountingDate())).isTrue();
     }
 
     @Then("^I assert that Value Date from Transactions screen is in correct format$")
     public void iAssertThatValueDateFromTransactionsScreenIsInCorrectFormat() {
-        boolean isDateOk = transactionsPage.utils.checkDateFormat(transactionsPage.getValueDate());
-        assertThat(isDateOk).isTrue();
+        assertThat(transactionsPage.utils.checkDateFormat(transactionsPage.getValueDate())).isTrue();
     }
 
     @Then("^I assert that Accounting Date from Transaction Summary section is in correct format$")
     public void iAssertThatAccountingDateFromTransactionSummarySectionIsInCorrectFormat() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        boolean isDateOk = transactionDetailsPage.utils.checkDateFormat(transactionDetailsPage.getAccountingDate());
-        assertThat(isDateOk).isTrue();
+        assertThat(transactionDetailsPage.utils.checkDateFormat(transactionDetailsPage.getAccountingDate())).isTrue();
     }
 
     @Then("^I assert that Value Date from Transaction Summary section is in correct format$")
     public void iAssertThatValueDateFromTransactionSummarySectionIsInCorrectFormat() {
-        boolean isDateOk = transactionDetailsPage.utils.checkDateFormat(transactionDetailsPage.getValueDate());
-        assertThat(isDateOk).isTrue();
+        assertThat(transactionDetailsPage.utils.checkDateFormat(transactionDetailsPage.getValueDate())).isTrue();
     }
 
     @Then("^I assert that Creation Date from All Alerts screen is in correct format$")
     public void iAssertThatCreationDateFromAllAlertsScreenIsInCorrectFormat() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        boolean isDateOk = allAlertsPage.utils.checkDateFormat(allAlertsPage.getCreationDate());
-        assertThat(isDateOk).isTrue();
+        assertThat(allAlertsPage.utils.checkDateFormat(allAlertsPage.getCreationDate())).isTrue();
     }
 
     @Then("^I assert that Accounting Date from Alert Entities for transaction: \"([^\"]*)\" is in correct format$")
     public void iAssertThatAccountingDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
         alertEntitiesPage.waitForTransactionToBeDisplayed(transactionId);
-        boolean isDateOk = alertEntitiesPage.utils.checkDateFormat(
-                alertEntitiesPage.getAccountingDateByTransactionId(transactionId));
-        assertThat(isDateOk).isTrue();
+        assertThat(alertEntitiesPage.utils.checkDateFormat(
+                alertEntitiesPage.getAccountingDateByTransactionId(transactionId))).isTrue();
     }
 
     @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list on aml Alert Details Page$")
@@ -728,9 +722,8 @@ public class StepDefs {
 
     @Then("^I assert that Value Date from Alert Entities for transaction: \"(.*)\" is in correct format$")
     public void iAssertThatValueDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
-        boolean isDateOk = alertEntitiesPage.utils.checkDateFormat(
-                alertEntitiesPage.getValueDateByTransactionId(transactionId));
-        assertThat(isDateOk).isTrue();
+        assertThat(alertEntitiesPage.utils.checkDateFormat(
+                alertEntitiesPage.getValueDateByTransactionId(transactionId))).isTrue();
     }
 
     @Then("^I check on transactions screen if dropdown fields have values:$")
