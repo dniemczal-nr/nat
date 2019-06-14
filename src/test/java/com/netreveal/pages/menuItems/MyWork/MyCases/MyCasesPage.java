@@ -84,7 +84,7 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     }
 
     public void openAlertFromListWithRow(String row) {
-        String path = "(//td[@class=\" ALERT_IDENTIFIER\"]/a)[" + row + "]";
+        String path = "(//td[@class=\" ALERT_IDENTIFIER\"]/a[" + row + "])";
         waits.waitForElementVisibility(By.xpath(path));
         WebElement firstAlert = driver.findElement(By.xpath(path));
         firstAlert.click();
