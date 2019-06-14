@@ -66,6 +66,9 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
             + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a[1]")
     private WebElement firstAction;
 
+
+    private WebElement processing;
+
     public void selectAlertAction(String action) {
         switch (action) {
             case "Nouvelle alerte":

@@ -668,6 +668,7 @@ public class StepDefs {
     @Then("^I assert that Accounting Date from Alert Entities for transaction: \"([^\"]*)\" is in correct format$")
     public void iAssertThatAccountingDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
+        alertEntitiesPage.waitForTransactionToBeDisplayed(transactionId);
         boolean isDateOk = alertEntitiesPage.utils.checkDateFormat(
                 alertEntitiesPage.getAccountingDateByTransactionId(transactionId));
         assertThat(isDateOk).isTrue();

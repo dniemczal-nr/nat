@@ -14,18 +14,18 @@ Feature: Checking correct format date
     When I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
-  Scenario: Checking if the date format is correct for transactions search
-    And I open menu item: "Back Office->Transactions"
-    And I am providing and submitting a search criteria on Transactions:
-      | field                | value                    |
-      | Transaction ID       | TXN-CAI001-PBK2-0001bis  |
-    Then I assert that Accounting Date from Transactions screen is in correct format
-    Then I assert that Value Date from Transactions screen is in correct format
-    When I click on link in row: "1" in field " SOURCE_TXN_NUM" in section: "outerSectionEIM_TransactionsSearchResults"
-    Then I assert that Accounting Date from Transaction Summary section is in correct format
-    Then I assert that Value Date from Transaction Summary section is in correct format
-    And I am on Main Menu
-    And I am logging out
+#  Scenario: Checking if the date format is correct for transactions search
+#    And I open menu item: "Back Office->Transactions"
+#    And I am providing and submitting a search criteria on Transactions:
+#      | field                | value                    |
+#      | Transaction ID       | TXN-CAI001-PBK2-0001bis  |
+#    Then I assert that Accounting Date from Transactions screen is in correct format
+#    Then I assert that Value Date from Transactions screen is in correct format
+#    When I click on link in row: "1" in field " SOURCE_TXN_NUM" in section: "outerSectionEIM_TransactionsSearchResults"
+#    Then I assert that Accounting Date from Transaction Summary section is in correct format
+#    Then I assert that Value Date from Transaction Summary section is in correct format
+#    And I am on Main Menu
+#    And I am logging out
 
   Scenario: Checking if the date format is correct for Search for Alerts
     And I open menu item: "Travail de groupe->Toutes les alertes"

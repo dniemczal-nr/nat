@@ -13,6 +13,10 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
     @FindBy(xpath = "//a[@id = 'EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCase"
             + "Information_Entities_TransactionsEIM_AlertDetailsAssembleViewCaseInformation_Entities40']")
     private WebElement entitiesTransactionDropdownItem;
+
+    @FindBy(id = "//div[@id=\"EIM_EntityAlertTransactions_interactiveListTable_processing\"]")
+    private WebElement processing;
+
     private AlertEntitiesPage alertEntitiesPage;
 
     public WebElement getEntitiesTransactionDropdownItem() {
@@ -34,5 +38,16 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
         WebElement valueDateByTransactionId =
                 driver.findElement(By.xpath("//tr[@id=\"" + transactionId + "\"]/td[@class = \" VALUE_DATE\"]"));
         return valueDateByTransactionId.getText();
+    }
+
+    public void waitForTransactionToBeDisplayed(String transactionId) {
+        if (!utils.isElementPresent(By.xpath(
+                "//td[contains(concat(' ',normalize-space(@class),' '),'SOURCE_TXN_NUM')]"
+                        + "/a[contains(text(),'" + transactionId + "')]"))) {
+            if (utils.isElementPresent(By.id(
+                    "//div[@id=\"EIM_EntityAlertTransactions_interactiveListTable_processing\"]"))) {
+                waits.waitForElementInvisibility(this.processing);
+            }
+        }
     }
 }
