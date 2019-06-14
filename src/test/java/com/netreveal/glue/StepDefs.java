@@ -46,6 +46,7 @@ public class StepDefs {
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
+    private CaseDetailsPage caseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
@@ -752,5 +753,12 @@ public class StepDefs {
         } else {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
         }
+    }
+
+    @Then("^I assert that the \"([^\"]*)\" option is not visible on the Organization Unit drop down list "
+            + "Case Details Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCaseDetailsPage(String option) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 }
