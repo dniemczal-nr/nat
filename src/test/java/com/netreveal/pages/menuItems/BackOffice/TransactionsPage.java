@@ -123,8 +123,6 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         } else {
             rechercherButton.click();
         }
-        waits.waitForElementVisibility(processing);
-        waits.waitForElementInvisibility(processing);
     }
 
     public void fillTransactionsFields(Transactions transactions) {
