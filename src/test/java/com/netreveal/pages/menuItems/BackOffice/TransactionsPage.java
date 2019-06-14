@@ -207,6 +207,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     /**
      */
     public boolean areOnlyAllowedCountriesInTheColumn(String numberOfPages, String columnName, String allowedList) {
+        waits.waitForElementVisibility(processing);
+        waits.waitForElementInvisibility(processing);
         List<String> allowed = new ArrayList<>(Arrays.asList(allowedList.split(",")));
         int currentPage = 1;
         String path = "";
@@ -237,7 +239,5 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void clickFirstPageSelector() {
         firstPageSelector.click();
-        waits.waitForElementVisibility(processing);
-        waits.waitForElementInvisibility(processing);
     }
 }
