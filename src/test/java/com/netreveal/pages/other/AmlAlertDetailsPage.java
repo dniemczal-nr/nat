@@ -156,29 +156,17 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
         return utils.isElementPresent(By.xpath(path));
     }
 
-    private WebElement getEntitiesDropdown() {
-        return entitiesDropdown;
-    }
-
-    private WebElement getSubjectsDropdown() {
-        return subjectsDropdown;
-    }
-
-    private WebElement getContentDropdown() {
-        return contentDropdown;
-    }
-
     public WebElement selectDropdown(String dropdownName) {
         WebElement dropdown;
         switch (dropdownName) {
             case "Personnes":
-                dropdown = getSubjectsDropdown();
+                dropdown = subjectsDropdown;
                 break;
             case "Entités":
-                dropdown = getEntitiesDropdown();
+                dropdown = entitiesDropdown;
                 break;
             case "Contenu":
-                dropdown = getContentDropdown();
+                dropdown = contentDropdown;
                 break;
             default:
                 throw new NoSuchElementException("Incorrect dropdown name. Please try French name of dropdown.");
@@ -187,95 +175,81 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     }
 
     /**
-     * Clicks on an element from dropdown list from Alert Details Page
      * @param dropdown
      * @param value
      */
     public void selectElementFromDropdown(WebElement dropdown, String value) {
+        String idPart1 = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities_";
+        String idPart2 = "EIM_AssembleViewAlertInformationEIM__AlertDetailsAssembleView";
+        String idPart3 = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects_";
+        String idPart4 = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Content_";
         switch (value) {
             case "Alertes apparentées":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Entities_RelatedAlerts"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart1 + "RelatedAlerts"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Entities0\"]")).click();
                 break;
             case "Dossiers associées":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Entities_RelatedCases"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart1 + "RelatedCases"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Entities10\"]")).click();
                 break;
             case "Comptes":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Entities_Accounts"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart1 + "Accounts"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Entities20\"]")).click();
                 break;
             case "Cartes":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Entities_Cards"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart1 + "Cards"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Entities30\"]")).click();
                 break;
             case "Transactions":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Entities_Transactions"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart1 + "Transactions"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Entities40\"]")).click();
                 break;
             case "Transactions CB":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Entities_CB_Transactions"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart1 + "CB_Transactions"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Entities50\"]")).click();
                 break;
             case "Evènements":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Entities_Events"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart1 + "Events"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Entities60\"]")).click();
                 break;
             case "Web Events":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM__AlertDetailsAssembleViewCaseInformation_Entities_WebEvents_v42"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart2 + "CaseInformation_Entities_WebEvents_v42"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Entities90\"]")).click();
                 break;
             case "Applications":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM__AlertDetailsAssembleViewAlertInformation_Entities_Applications"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart2 + "AlertInformation_Entities_Applications"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Entities100\"]")).click();
                 break;
             case "Intervenant / GSF associés":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Subjects_AssociatedCustomers"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart3 + "AssociatedCustomers"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Subjects0\"]")).click();
                 break;
             case "Employés associés":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Subjects_AssociatedEmployees"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart3 + "AssociatedEmployees"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Subjects1\"]")).click();
                 break;
             case "Contreparties associées":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Subjects_AssociatedCounterparties"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart3 + "AssociatedCounterparties"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Subjects10\"]")).click();
                 break;
             case "Individus":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Subjects_OtherAssociatedParties"
+                dropdown.findElement(By.xpath("//a[@id=\""  + idPart3 + "OtherAssociatedParties"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Subjects20\"]")).click();
                 break;
             case "Documents attachés":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Content_AttachedFiles"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart4 + "AttachedFiles"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Content0\"]")).click();
                 break;
             case "Note":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Content_Notes"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart4 + "Notes"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Content1\"]")).click();
                 break;
             case "Email":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Content_Email"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart4 + "Email"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Content2\"]")).click();
                 break;
             case "Commentaires":
-                dropdown.findElement(By.xpath("//a[@id=\"EIM_AssembleViewAlertInformation"
-                        + "EIM_AlertDetailsAssembleViewCaseInformation_Content_Commentary"
+                dropdown.findElement(By.xpath("//a[@id=\"" + idPart4 + "Commentary"
                         + "EIM_AlertDetailsAssembleViewCaseInformation_Content4\"]")).click();
                 break;
             default:

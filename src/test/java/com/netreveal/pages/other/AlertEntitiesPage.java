@@ -13,12 +13,11 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
     @FindBy(xpath = "//a[@id = 'EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCase"
             + "Information_Entities_TransactionsEIM_AlertDetailsAssembleViewCaseInformation_Entities40']")
     private WebElement entitiesTransactionDropdownItem;
+    private AlertEntitiesPage alertEntitiesPage;
 
     public WebElement getEntitiesTransactionDropdownItem() {
         return entitiesTransactionDropdownItem;
     }
-
-    private AlertEntitiesPage alertEntitiesPage;
 
     public String getAccountingDateByTransactionId(String transactionId) {
         By processing = By.id("EIM_EntityAlertTransactions_interactiveListTable_processing");

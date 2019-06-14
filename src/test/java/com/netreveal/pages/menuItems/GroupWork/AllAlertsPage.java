@@ -79,9 +79,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
     private WebElement alertStatus;
 
-    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
-    private WebElement additionalAttributes;
-
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
     private WebElement processingField;
 
@@ -132,7 +129,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      * @param mapList
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
-        supplementaryAttributesLabel.click();
+        expandSupplementaryAttributesLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -157,8 +154,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 }
             }
         }
-        //selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
-        //selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
     }
 
     public void fillDateFromField(String date) {
@@ -208,7 +203,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             System.out.println("Could not find Description Checkbox");
         }
         new Actions(driver).moveToElement(descriptionCheckbox)
-                .moveByOffset(-300,0)
+                .moveByOffset(-300, 0)
                 .pause(1000)
                 .click()
                 .pause(2000)
@@ -234,7 +229,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void openAdditionalAttributesSection() {
         if (!activeFlag.isDisplayed()) {
-            additionalAttributes.click();
+            supplementaryAttributesLabel.click();
         }
     }
 
@@ -324,4 +319,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public String getCreationDate() {
         return creationDate.getText();
     }
+
+    public void expandSupplementaryAttributesLabel() {
+        if (!supplementaryAttributesLabel.isDisplayed()) {
+            supplementaryAttributesLabel.click();
+        }
+    }
 }
+

@@ -33,7 +33,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -74,6 +73,7 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
+    private Utils utils;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -386,7 +386,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-    
+
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
@@ -424,7 +424,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list Search Case Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option)  {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option) {
         searchCasePage = SearchCasePage.initSearchCasePage();
         assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
     }
@@ -635,81 +635,51 @@ public class StepDefs {
 
     @Then("^I assert that Accounting Date from Transactions screen is in correct format$")
     public void iAssertThatAccountingDateFromTransactionsScreenIsInCorrectFormat() {
-        String accountingDateToSplit = transactionsPage.getAccountingDate();
-        String[] splitAccountingDate = accountingDateToSplit.split("/");
-        List<Integer> list = new ArrayList<>();
-        for (String s : splitAccountingDate) {
-            list.add(Integer.parseInt(s));
-        }
-        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        boolean isDateOk = transactionsPage.utils.checkDateFormat(transactionsPage.getAccountingDate());
+        assertThat(isDateOk).isTrue();
     }
 
     @Then("^I assert that Value Date from Transactions screen is in correct format$")
     public void iAssertThatValueDateFromTransactionsScreenIsInCorrectFormat() {
-        String valueDateToSplit = transactionsPage.getValueDate();
-        String[] splitValueDate = valueDateToSplit.split("/");
-        List<Integer> list = new ArrayList<>();
-        for (String s : splitValueDate) {
-            list.add(Integer.parseInt(s));
-        }
-        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+        boolean isDateOk = transactionsPage.utils.checkDateFormat(transactionsPage.getValueDate());
+        assertThat(isDateOk).isTrue();
     }
 
     @Then("^I assert that Accounting Date from Transaction Summary section is in correct format$")
     public void iAssertThatAccountingDateFromTransactionSummarySectionIsInCorrectFormat() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        String accountingDateToSplit = transactionDetailsPage.getAccountingDate();
-        String[] splitAccountingDate = accountingDateToSplit.split("/");
-        List<Integer> list = new ArrayList<>();
-        for (String s : splitAccountingDate) {
-            list.add(Integer.parseInt(s));
-        }
-        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+        boolean isDateOk = transactionDetailsPage.utils.checkDateFormat(transactionDetailsPage.getAccountingDate());
+        assertThat(isDateOk).isTrue();
     }
 
     @Then("^I assert that Value Date from Transaction Summary section is in correct format$")
     public void iAssertThatValueDateFromTransactionSummarySectionIsInCorrectFormat() {
-        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        String valueDateToSplit = transactionDetailsPage.getValueDate();
-        String[] splitValueDate = valueDateToSplit.split("/");
-        List<Integer> list = new ArrayList<>();
-        for (String s : splitValueDate) {
-            list.add(Integer.parseInt(s));
-        }
-        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+        boolean isDateOk = transactionDetailsPage.utils.checkDateFormat(transactionDetailsPage.getValueDate());
+        assertThat(isDateOk).isTrue();
     }
 
     @Then("^I assert that Creation Date from All Alerts screen is in correct format$")
     public void iAssertThatCreationDateFromAllAlertsScreenIsInCorrectFormat() {
-        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
-        String creationDateToSplit = allAlertsPage.getCreationDate();
-        String[] splitCreationDate = creationDateToSplit.split("/");
-        List<Integer> list = new ArrayList<>();
-        for (String s : splitCreationDate) {
-            list.add(Integer.parseInt(s));
-        }
-        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        boolean isDateOk = allAlertsPage.utils.checkDateFormat(allAlertsPage.getCreationDate());
+        assertThat(isDateOk).isTrue();
     }
 
     @Then("^I assert that Accounting Date from Alert Entities for transaction: \"([^\"]*)\" is in correct format$")
     public void iAssertThatAccountingDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
-        String accountingDateToSplit = alertEntitiesPage.getAccountingDateByTransactionId(transactionId);
-        String[] splitAccountingDate = accountingDateToSplit.split("/");
-        List<Integer> list = new ArrayList<>();
-        for (String s : splitAccountingDate) {
-            list.add(Integer.parseInt(s));
-        }
-        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+        boolean isDateOk = alertEntitiesPage.utils.checkDateFormat(
+                alertEntitiesPage.getAccountingDateByTransactionId(transactionId));
+        assertThat(isDateOk).isTrue();
     }
 
-    @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list$")
-    public void iSelectValueFromEntitiesDropdownList(String value, String dropdownName) {
+    @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list on aml Alert Details Page$")
+    public void iSelectValueFromDropdownListOnAmlAlertDetailsPage(String value, String dropdownName) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
         WebElement dropdown = amlAlertDetailsPage.selectDropdown(dropdownName);
         dropdown.click();
-        amlAlertDetailsPage.selectDropdown(dropdownName);
         amlAlertDetailsPage.selectElementFromDropdown(dropdown, value);
     }
 
@@ -735,7 +705,7 @@ public class StepDefs {
     }
 
     @When("^I am searching for Transaction \"(.*)\" on Personal Customer Summary$")
-    public void iAmSearchingForTransactionOnPersonalCustomerSummary(String transactionId)  {
+    public void iAmSearchingForTransactionOnPersonalCustomerSummary(String transactionId) {
         personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
         personalCustomerSummaryPage.searchTransaction(transactionId);
     }
@@ -747,7 +717,7 @@ public class StepDefs {
 
     @Then("^I assert that saved values of Amount, Currency and Amount in operation Currency on Counterpart / FSG "
             + "screen are correct$")
-    public void iAssertThatSavedValuesOfAmountCurrencyAndAmountInOperationCurrencyOnCounterpartFSGScreenAreCorrect()  {
+    public void iAssertThatSavedValuesOfAmountCurrencyAndAmountInOperationCurrencyOnCounterpartFSGScreenAreCorrect() {
         assertThat(simpleSupport.getTransactionSummaryDetails().getAmount())
                 .isEqualTo(personalCustomerSummaryPage.getAmountValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getCurrency())
@@ -758,13 +728,8 @@ public class StepDefs {
 
     @Then("^I assert that Value Date from Alert Entities for transaction: \"(.*)\" is in correct format$")
     public void iAssertThatValueDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
-        //alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
-        String valueDateToSplit = alertEntitiesPage.getValueDateByTransactionId(transactionId);
-        String[] splitValueDate = valueDateToSplit.split("/");
-        List<Integer> list = new ArrayList<>();
-        for (String s : splitValueDate) {
-            list.add(Integer.parseInt(s));
-        }
-        LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+        boolean isDateOk = alertEntitiesPage.utils.checkDateFormat(
+                alertEntitiesPage.getValueDateByTransactionId(transactionId));
+        assertThat(isDateOk).isTrue();
     }
 }
