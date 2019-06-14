@@ -29,15 +29,13 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
         if (utils.isElementPresent(processing) && driver.findElement(processing).isDisplayed()) {
             waits.waitForElementInvisibility(processing);
         }
-        WebElement accountingDateByTransactionId =
-                driver.findElement(By.xpath("//tr[@id=\"" + transactionId + "\"]/td[@class=\" ORIGINATION_DATE\"]"));
-        return accountingDateByTransactionId.getText();
+        return driver.findElement(By.xpath(
+                "//tr[@id=\"" + transactionId + "\"]/td[@class=\" ORIGINATION_DATE\"]")).getText();
     }
 
     public String getValueDateByTransactionId(String transactionId) {
-        WebElement valueDateByTransactionId =
-                driver.findElement(By.xpath("//tr[@id=\"" + transactionId + "\"]/td[@class = \" VALUE_DATE\"]"));
-        return valueDateByTransactionId.getText();
+        return driver.findElement(By.xpath(
+                "//tr[@id=\"" + transactionId + "\"]/td[@class = \" VALUE_DATE\"]")).getText();
     }
 
     public void waitForTransactionToBeDisplayed(String transactionId) {
