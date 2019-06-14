@@ -377,11 +377,10 @@ public class Utils extends BasePage<Utils> {
     }
 
     public boolean checkDateFormat(String date) {
-        Utils utils = new Utils();
-        List<Integer> list = utils.splitDate(date);
+        List<Integer> list = splitDate(date);
         boolean isDateCorrect;
         try {
-            LocalDate localDate = LocalDate.of(list.get(2), list.get(1), list.get(0));
+            LocalDate.of(list.get(2), list.get(1), list.get(0));
             isDateCorrect = true;
         } catch (Exception dateTimeException) {
             isDateCorrect = false;
