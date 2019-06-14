@@ -149,7 +149,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public void openTransactionFromListWithRow(String row) {
-        String path = "(//td[@class=\" SOURCE_TXN_NUM\"]/a)[" + row + "]";
+        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),'SOURCE_TXN_NUM')]/a[" + row + "])";
         waits.waitForElementVisibility(By.xpath(path));
         WebElement firstAlert = driver.findElement(By.xpath(path));
         firstAlert.click();
