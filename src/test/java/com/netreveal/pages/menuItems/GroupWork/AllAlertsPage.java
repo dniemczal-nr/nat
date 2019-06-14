@@ -10,6 +10,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
+import java.util.Map;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -31,6 +32,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
     private WebElement alertsSearchResultsTable;
+
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
+    private WebElement alertSearchResultsTableProcessing;
 
     @FindBy(id = "EIM_AlertsSearch__DOMAIN_ID")
     private WebElement typeSubTypeDropDown;
@@ -75,9 +79,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
     private WebElement alertStatus;
 
-    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
-    private WebElement additionalAttributes;
-
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
     private WebElement processingField;
 
@@ -100,6 +101,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
     private WebElement scenarioNamePopupMessage;
 
+    @FindBy(xpath = "//td[@class=\" CREATION_TIMESTAMP\"]")
+    private WebElement creationDate;
+
     public void clickSearch() {
         if (utils.isElementPresent(By.id("Search"))) {
             searchButton.click();
@@ -121,10 +125,35 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         dropdown.selectByVisibleText(value);
     }
 
-    public void fillAllAlertsFields(AllAlerts allAlerts) {
-        supplementaryAttributesLabel.click();
-        selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
-        selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+    /**
+     * @param mapList
+     */
+    public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+        expandSupplementaryAttributesLabel();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Type/Sub-Type":
+                        selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
+                        break;
+                    case "Alert Source":
+                        selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+                        break;
+                    case "Alert ID":
+                        searchAlertId.clear();
+                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                        break;
+                    case "Date From":
+                        dateFrom.clear();
+                        dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
     }
 
     public void fillDateFromField(String date) {
@@ -176,7 +205,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         waits.waitForElementToBeClickable(descriptionCheckbox);
         new Actions(driver).moveToElement(descriptionCheckbox)
-                .moveByOffset(-300,0)
+                .moveByOffset(-300, 0)
                 .pause(1000)
                 .click()
                 .pause(2000)
@@ -202,7 +231,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void openAdditionalAttributesSection() {
         if (!activeFlag.isDisplayed()) {
-            additionalAttributes.click();
+            supplementaryAttributesLabel.click();
         }
     }
 
@@ -289,4 +318,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioNameFilterField.sendKeys(value);
         waitForProcessingToFinish();
     }
+
+    public String getCreationDate() {
+        return creationDate.getText();
+    }
+
+    public void expandSupplementaryAttributesLabel() {
+        if (!supplementaryAttributesLabel.isDisplayed()) {
+            supplementaryAttributesLabel.click();
+        }
+    }
 }
+

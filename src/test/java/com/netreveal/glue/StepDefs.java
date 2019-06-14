@@ -41,6 +41,7 @@ import static com.util.Config.getLoginURL;
 public class StepDefs {
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
+    private AlertEntitiesPage alertEntitiesPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
@@ -66,6 +67,7 @@ public class StepDefs {
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
+    private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
@@ -200,7 +202,7 @@ public class StepDefs {
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAllAlertsFields(simpleSupport
-                .getAllAlerts());
+                .getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
 
@@ -386,7 +388,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-
+    
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
@@ -592,8 +594,7 @@ public class StepDefs {
     @Then("^I assert that Scenario Name popup on all alerts page contains more than \"(.*)\" characters$")
     public void iAssertThatScenarioNamePopupOnAllAlertsPageContainsMoreThanCharacters(String numberOfChars) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        int chars = Integer.parseInt(numberOfChars);
-        assertThat(allAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
+        assertThat(allAlertsPage.getNumberOfCharsScenarioNamePopup() > Integer.parseInt(numberOfChars)).isTrue();
     }
 
     @When("^I filter Scenario name on all alerts page using: \"(.*)\"$")
@@ -618,8 +619,7 @@ public class StepDefs {
     @Then("^I assert that Scenario Name popup on my alerts page contains more than \"(.*)\" characters$")
     public void iAssertThatScenarioNamePopupOnMyAlertsPageContainsMoreThanCharacters(String numberOfChars) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        int chars = Integer.parseInt(numberOfChars);
-        assertThat(myAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
+        assertThat(myAlertsPage.getNumberOfCharsScenarioNamePopup() > Integer.parseInt(numberOfChars)).isTrue();
     }
 
     @When("^I filter Scenario name on my alerts page using: \"(.*)\"$")
@@ -631,6 +631,49 @@ public class StepDefs {
     @Then("^I see exactly: \"(.*)\" rows in My Alerts section$")
     public void iSeeExactlyRowsInMyAlertsSection(String rowNumber) {
         assertThat(myAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
+    }
+
+    @Then("^I assert that Accounting Date from Transactions screen is in correct format$")
+    public void iAssertThatAccountingDateFromTransactionsScreenIsInCorrectFormat() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        assertThat(transactionsPage.utils.checkDateFormat(transactionsPage.getAccountingDate())).isTrue();
+    }
+
+    @Then("^I assert that Value Date from Transactions screen is in correct format$")
+    public void iAssertThatValueDateFromTransactionsScreenIsInCorrectFormat() {
+        assertThat(transactionsPage.utils.checkDateFormat(transactionsPage.getValueDate())).isTrue();
+    }
+
+    @Then("^I assert that Accounting Date from Transaction Summary section is in correct format$")
+    public void iAssertThatAccountingDateFromTransactionSummarySectionIsInCorrectFormat() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        assertThat(transactionDetailsPage.utils.checkDateFormat(transactionDetailsPage.getAccountingDate())).isTrue();
+    }
+
+    @Then("^I assert that Value Date from Transaction Summary section is in correct format$")
+    public void iAssertThatValueDateFromTransactionSummarySectionIsInCorrectFormat() {
+        assertThat(transactionDetailsPage.utils.checkDateFormat(transactionDetailsPage.getValueDate())).isTrue();
+    }
+
+    @Then("^I assert that Creation Date from All Alerts screen is in correct format$")
+    public void iAssertThatCreationDateFromAllAlertsScreenIsInCorrectFormat() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.utils.checkDateFormat(allAlertsPage.getCreationDate())).isTrue();
+    }
+
+    @Then("^I assert that Accounting Date from Alert Entities for transaction: \"([^\"]*)\" is in correct format$")
+    public void iAssertThatAccountingDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
+        alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
+        alertEntitiesPage.waitForTransactionToBeDisplayed(transactionId);
+        assertThat(alertEntitiesPage.utils.checkDateFormat(
+                alertEntitiesPage.getAccountingDateByTransactionId(transactionId))).isTrue();
+    }
+
+    @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list on aml Alert Details Page$")
+    public void iSelectValueFromDropdownListOnAmlAlertDetailsPage(String value, String dropdownName) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
+        amlAlertDetailsPage.selectElementFromDropdown(amlAlertDetailsPage.selectAndClickDropdown(dropdownName), value);
     }
 
     @When("^I click on \"(.*)\" transaction link on Transactions")
@@ -674,6 +717,12 @@ public class StepDefs {
                 .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency().replaceAll("\\s", ""))
                 .isEqualTo(personalCustomerSummaryPage.getAmountInOperationCurrencyValue());
+    }
+
+    @Then("^I assert that Value Date from Alert Entities for transaction: \"(.*)\" is in correct format$")
+    public void iAssertThatValueDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
+        assertThat(alertEntitiesPage.utils.checkDateFormat(
+                alertEntitiesPage.getValueDateByTransactionId(transactionId))).isTrue();
     }
 
     @Then("^I check on transactions screen if dropdown fields have values:$")
