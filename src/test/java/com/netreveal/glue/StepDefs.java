@@ -113,7 +113,7 @@ public class StepDefs {
                         Config.getUserDataSmAdminPassword());
                 break;
             default:
-                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]]");
+                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
         }
     }
