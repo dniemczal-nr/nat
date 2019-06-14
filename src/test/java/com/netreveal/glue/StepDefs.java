@@ -27,7 +27,6 @@ import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -591,8 +590,7 @@ public class StepDefs {
     @Then("^I assert that Scenario Name popup on all alerts page contains more than \"(.*)\" characters$")
     public void iAssertThatScenarioNamePopupOnAllAlertsPageContainsMoreThanCharacters(String numberOfChars) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        int chars = Integer.parseInt(numberOfChars);
-        assertThat(allAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
+        assertThat(allAlertsPage.getNumberOfCharsScenarioNamePopup() > Integer.parseInt(numberOfChars)).isTrue();
     }
 
     @When("^I filter Scenario name on all alerts page using: \"(.*)\"$")
@@ -617,8 +615,7 @@ public class StepDefs {
     @Then("^I assert that Scenario Name popup on my alerts page contains more than \"(.*)\" characters$")
     public void iAssertThatScenarioNamePopupOnMyAlertsPageContainsMoreThanCharacters(String numberOfChars) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        int chars = Integer.parseInt(numberOfChars);
-        assertThat(myAlertsPage.getNumberOfCharsScenarioNamePopup() > chars).isTrue();
+        assertThat(myAlertsPage.getNumberOfCharsScenarioNamePopup() > Integer.parseInt(numberOfChars)).isTrue();
     }
 
     @When("^I filter Scenario name on my alerts page using: \"(.*)\"$")
@@ -672,9 +669,7 @@ public class StepDefs {
     public void iSelectValueFromDropdownListOnAmlAlertDetailsPage(String value, String dropdownName) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
-        WebElement dropdown = amlAlertDetailsPage.selectDropdown(dropdownName);
-        dropdown.click();
-        amlAlertDetailsPage.selectElementFromDropdown(dropdown, value);
+        amlAlertDetailsPage.selectElementFromDropdown(amlAlertDetailsPage.selectAndClickDropdown(dropdownName), value);
     }
 
     @When("^I click on \"(.*)\" transaction link on Transactions")
