@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@EBE000283-159" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#ignored - no data for do the test
 
 @NetReveal
-@NetRevealCai
 @EBE000283-159
 @P2
 @NoWLM
