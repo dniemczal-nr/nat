@@ -73,7 +73,6 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
-    private Utils utils;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -386,7 +385,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-
+    
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
@@ -731,5 +730,25 @@ public class StepDefs {
         boolean isDateOk = alertEntitiesPage.utils.checkDateFormat(
                 alertEntitiesPage.getValueDateByTransactionId(transactionId));
         assertThat(isDateOk).isTrue();
+    }
+
+    @Then("^I check on transactions screen if dropdown fields have values:$")
+    public void iCheckOnTransactionsScreenIfDropdownFieldsHaveValues(DataTable dataTable) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        assertThat(transactionsPage.checkIfDropdownsHaveCorrectCountryValues(dataTable)).isTrue();
+    }
+
+    @Then("^I assert that on first \"(.*)\" record pages column \"(.*)\" contains only values from list \"(.*)\"$")
+    public void iAssertThatOnFirstRecordPagesColumnContainsOnlyValuesFromList(
+            String numberOfPages, String columnName, String allowedList) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        assertThat(transactionsPage
+                .areOnlyAllowedCountriesInTheColumn(numberOfPages, columnName, allowedList)).isTrue();
+    }
+
+    @When("^I proceed to the first list view page on Transactions page$")
+    public void iProceedToTheFirstListViewPageOnTransactionsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickFirstPageSelector();
     }
 }
