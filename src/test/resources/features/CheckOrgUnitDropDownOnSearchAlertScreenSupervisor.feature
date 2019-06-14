@@ -76,7 +76,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
     When I open menu item: "Mon travail->Mes dossiers->Mes dossiers"
     And I am providing and submitting a search criteria on My Cases:
       | field               | value      |
-      | Create Between From | 01/05/2000 |
+      | Create Between From | 01/05/2009 |
     And I click on "1" alert link on My Cases
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Alert Details Manual Page
     And I am on Main Menu

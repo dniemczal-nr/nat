@@ -10,7 +10,7 @@ Feature: Checking if bank country code was added to columns and fields in the se
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinvestigator"
+    And I log into NetReveal as "investigator_ch"
     And I am on Main Menu
 
   Scenario: Check country codes for the beneficiary bank and for the issuing bank.
