@@ -13,7 +13,7 @@ Feature: Adding a constraint regarding the choice of the Organisation Unit
     And I log into NetReveal as "investigator_ch"
     And I am on Main Menu
 
-  Scenario:
+  Scenario: Adding a constraint regarding the choice of the Organisation Unit
     When I open menu item: "Mon travail->Mes alertes->Créer une nouvelle alerte"
     And I enter the test description on Create Alert Page
     Then I assert that options on Create alert page in dropdown are
