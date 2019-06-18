@@ -19,13 +19,13 @@ Feature: NetReveal Free Text Search Verification
 #    And I open menu item: "Back Office->Accounts"
 #    And I verify that the account: "PEMBROKE DIEHL-6-19920522" exists
 
-  Scenario Outline:
+  Scenario Outline: Testing Free Text Search for <name>
     When I search for "<name>" using free text search
     Then I should see "<name>" as "<type>" on search results
     And I should be able to open and close the show more section of the free text search
     And I am on Main Menu
     And I am logging out
     Examples:
-      | name                      | type     |
-      | Customer MTE 4 CAI001     | Customer |
-      | PEMBROKE DIEHL-6-19920522 | Account  |
+      | name                        | type     |
+      | Customer CIB MTE 4 CAI001 1 | Customer |
+      | Account CIB MTE 4 CAI001 1  | Account  |

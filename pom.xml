@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>1.19.1-Version</version>
+    <version>1.19.2-Version</version>
     <name>NetReveal BEAST</name>
     <description>NetReveal BAE End-to-end Automation System Tests</description>
     <scm>
@@ -291,7 +291,7 @@
             <plugin>
                 <groupId>net.masterthought</groupId>
                 <artifactId>maven-cucumber-reporting</artifactId>
-                <version>3.20.0</version>
+                <version>4.7.0</version>
                 <executions>
                     <execution>
                         <id>execution</id>
@@ -308,7 +308,6 @@
                             </jsonFiles>
                             <checkBuildResult>false</checkBuildResult>
                         </configuration>
-
                     </execution>
                 </executions>
             </plugin>
