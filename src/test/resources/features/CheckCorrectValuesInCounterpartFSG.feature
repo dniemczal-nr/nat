@@ -11,19 +11,35 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinvestigator"
-    And I am on Main Menu
 
   Scenario:
-    When I open menu item: "Back Office->Transactions"
+    When I log into NetReveal as "investigator_ch"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
     And I am providing and submitting a search criteria on Transactions:
-      | field                | value            |
-      | Transaction ID       | TXN-CAI-PBK-0042 |
-      | Accounting Date From |                  |
+      | field                | value                   |
+      | Transaction ID       | TXN-CAI001-CIB-REF-0044 |
+      | Accounting Date From |                         |
     And I click on "1" transaction link on Transactions
     And I save value of Amount, Currency and Amount in operation Currency on Transaction Summary Details
     And I click on Counterpart / FSG ID on Transaction Summary Details
-    And I am searching for Transaction "TXN-CAI-PBK-0042" on Personal Customer Summary
+    And I am searching for Transaction "TXN-CAI001-CIB-REF-0044" on Personal Customer Summary
+    Then I assert that saved values of Amount, Currency and Amount in operation Currency on Counterpart / FSG screen are correct
+    And I am on Main Menu
+    And I am logging out
+
+  Scenario:
+    When I log into NetReveal as "supervisor_ch"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    And I am providing and submitting a search criteria on Transactions:
+      | field                | value                   |
+      | Transaction ID       | TXN-CAI001-CIB-REF-0044 |
+      | Accounting Date From |                         |
+    And I click on "1" transaction link on Transactions
+    And I save value of Amount, Currency and Amount in operation Currency on Transaction Summary Details
+    And I click on Counterpart / FSG ID on Transaction Summary Details
+    And I am searching for Transaction "TXN-CAI001-CIB-REF-0044" on Personal Customer Summary
     Then I assert that saved values of Amount, Currency and Amount in operation Currency on Counterpart / FSG screen are correct
     And I am on Main Menu
     And I am logging out

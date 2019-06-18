@@ -46,6 +46,7 @@ public class StepDefs {
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
+    private CaseDetailsPage caseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
@@ -100,16 +101,20 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
                         Config.getUserDataAmlInquiryPassword());
                 break;
-            case "amlinvestigator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword());
+            case "investigator_ch":
+                loginPage.loginToNetReveal(Config.getUserDataInvestigatorChUsername(),
+                        Config.getUserDataInvestigatorChPassword());
                 break;
-            case "amlsupervisor":
-                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername(),
-                        Config.getUserDataAmlSupervisorPassword());
+            case "supervisor_ch":
+                loginPage.loginToNetReveal(Config.getUserDataSupervisorChUsername(),
+                        Config.getUserDataSupervisorChPassword());
+                break;
+            case "sm_admin":
+                loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
+                        Config.getUserDataSmAdminPassword());
                 break;
             default:
-                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]]");
+                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
         }
     }
@@ -599,8 +604,8 @@ public class StepDefs {
         allAlertsPage.filterResultsTableByScenarioName(value);
     }
 
-    @Then("^I see exacktly: \"(.*)\" rows in All Alerts section$")
-    public void iSeeExacktlyRowsInAllAlertsSection(String rowNumber) {
+    @Then("^I see exactly: \"(.*)\" rows in All Alerts section$")
+    public void iSeeExactlyRowsInAllAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
     }
 
@@ -624,8 +629,8 @@ public class StepDefs {
         myAlertsPage.filterResultsTableByScenarioName(value);
     }
 
-    @Then("^I see exacktly: \"(.*)\" rows in My Alerts section$")
-    public void iSeeExacktlyRowsInMyAlertsSection(String rowNumber) {
+    @Then("^I see exactly: \"(.*)\" rows in My Alerts section$")
+    public void iSeeExactlyRowsInMyAlertsSection(String rowNumber) {
         assertThat(myAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
     }
 
@@ -739,5 +744,21 @@ public class StepDefs {
     public void iProceedToTheFirstListViewPageOnTransactionsPage() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickFirstPageSelector();
+    }
+
+    @Then("^I assert that menu item: \"(.*)\" is \"(.*)\"$")
+    public void iAssertThatMenuItemIs(String menuItem, String isVisible) {
+        if (isVisible.startsWith("visible")) {
+            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
+        } else {
+            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
+        }
+    }
+
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+            + "Case Details Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCaseDetailsPage(String option) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 }

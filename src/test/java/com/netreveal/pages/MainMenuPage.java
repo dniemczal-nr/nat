@@ -30,6 +30,18 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.administration:home.administration.authentication:base_userlist.caption")
     private WebElement administrationAuthenticationUserList;
 
+    @FindBy(id = "home.scenariomanager:scenariomanager.scenariomanager.aml.suspicious.activity")
+    private WebElement scenarioManagerAmlSuspiciousActivity;
+
+    @FindBy(id = "home.scenariomanager:scenariomanager.shared.list.management")
+    private WebElement scenarioManagerSharedListManagement;
+
+    @FindBy(id = "home.scenariomanager:menu-item.refresh_-_aml_suspicious_activity.path")
+    private WebElement scenarioManagerRefreshAmlSuspiciousActivity;
+
+    @FindBy(id = "home.scenariomanager:scenariomanager.scenariomanager")
+    private WebElement scenarioManagerScenarioManager;
+
     @FindBy(id = "home.services")
     private WebElement serviceManager;
 
@@ -70,5 +82,28 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public CommonNetRevealPage goToPage(String pageName) {
         utils.callScreen(pageName);
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
+    }
+
+    public boolean isMenuItemPresent(String menuItem) {
+        try {
+            switch (menuItem) {
+                case "Scenario Manager - AML Suspicious Activity":
+                    scenarioManagerAmlSuspiciousActivity.isEnabled();
+                    return true;
+                case "Shared List Management":
+                    scenarioManagerSharedListManagement.isEnabled();
+                    return true;
+                case "Scenario Manager":
+                    scenarioManagerScenarioManager.isEnabled();
+                    return true;
+                case "Refresh - AML Suspicious Activity":
+                    scenarioManagerRefreshAmlSuspiciousActivity.isEnabled();
+                    return true;
+                default:
+                    return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

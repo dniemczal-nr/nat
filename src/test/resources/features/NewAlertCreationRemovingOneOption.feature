@@ -12,7 +12,7 @@ Feature: New alert creation - Removing one option.
     Given I open NetReveal Environment
 
   Scenario: Checking Create New Alert dropdown options as investigator_ch
-    When I log into NetReveal as "amlinvestigator"
+    When I log into NetReveal as "investigator_ch"
     And I am on Main Menu
     And I open menu item: "Mon travail->Page d'accueil"
     Then I assert that the "AML - Activité suspecte" option is "visible" on the label Create New Alert drop down list on Home Page
@@ -21,7 +21,7 @@ Feature: New alert creation - Removing one option.
     And I am logging out
 
   Scenario: Checking Create New Alert dropdown options as investigator_ch
-    When I log into NetReveal as "amlsupervisor"
+    When I log into NetReveal as "supervisor_ch"
     And I am on Main Menu
     And I open menu item: "Mon travail->Page d'accueil"
     Then I assert that the "AML - Activité suspecte" option is "visible" on the label Create New Alert drop down list on Home Page

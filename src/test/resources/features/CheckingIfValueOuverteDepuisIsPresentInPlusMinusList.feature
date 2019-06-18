@@ -10,7 +10,7 @@ Feature: The value "Ouverte depuis (en jrs)" should be present in the list
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinvestigator"
+    And I log into NetReveal as "investigator_ch"
     And I am on Main Menu
 
   Scenario: The value "Ouverte depuis (en jrs)" should be present in the list after clicking a button "+/- Columns"

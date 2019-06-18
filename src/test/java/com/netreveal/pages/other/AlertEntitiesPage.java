@@ -24,10 +24,10 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
     }
 
     public String getAccountingDateByTransactionId(String transactionId) {
-        By processing = By.id("EIM_EntityAlertTransactions_interactiveListTable_processing");
-        waits.waitForElementVisibility(processing);
-        if (utils.isElementPresent(processing) && driver.findElement(processing).isDisplayed()) {
-            waits.waitForElementInvisibility(processing);
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
         return driver.findElement(By.xpath(
                 "//tr[@id=\"" + transactionId + "\"]/td[@class=\" ORIGINATION_DATE\"]")).getText();
