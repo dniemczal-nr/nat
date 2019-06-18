@@ -755,7 +755,7 @@ public class StepDefs {
         }
     }
 
-    @Then("^I assert that the \"([^\"]*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Case Details Page$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCaseDetailsPage(String option) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
