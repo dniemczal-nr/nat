@@ -12,7 +12,7 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
   Background:
     Given I open NetReveal Environment
 
-  Scenario:
+  Scenario: Checking correct values for "Amount", "Currency" and "Amount in Operation Currency" for investigator_ch
     When I log into NetReveal as "investigator_ch"
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
@@ -28,7 +28,7 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
     And I am on Main Menu
     And I am logging out
 
-  Scenario:
+  Scenario:Checking correct values for "Amount", "Currency" and "Amount in Operation Currency" for supervisor_ch
     When I log into NetReveal as "supervisor_ch"
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"

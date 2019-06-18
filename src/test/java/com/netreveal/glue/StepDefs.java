@@ -234,7 +234,7 @@ public class StepDefs {
     @Then("^I should see \"(.*)\" as \"(.*)\" on search results$")
     public void iShouldSeeAsOnSearchResults(String name, String type) {
         freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
-        assertThat(freeTextSearchPage.findRowMachingNameAndTypeInSearchResults(name, type) >= 0);
+        assertThat(freeTextSearchPage.findRowMachingNameAndTypeInSearchResults(name, type) >= 0).isTrue();
     }
 
     @Then("^I should be able to open and close the show more section of the free text search$")

@@ -13,7 +13,7 @@ Feature: Checking if Top Level Scenario Manager menu items + Refresh options are
     And I log into NetReveal as "sm_admin"
     And I am on Main Menu
 
-  Scenario:
+  Scenario: Checking if Top Level Scenario Manager menu items + Refresh options are hidden
     Then I assert that menu item: "Scenario Manager - AML Suspicious Activity" is "visible"
     And I assert that menu item: "Shared List Management" is "not visible"
     And I assert that menu item: "Scenario Manager" is "not visible"
