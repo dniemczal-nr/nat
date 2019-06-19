@@ -30,9 +30,9 @@ Feature: Checking correct format date
   Scenario: Checking if the date format is correct for Search for Alerts
     And I open menu item: "Travail de groupe->Toutes les alertes"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                                                    | value              |
-      | Alert ID                                                 | A20190328032605    |
-      | Date From                                                |                    |
+      | field       | value                       |
+      | Alert ID    | A20190328032605             |
+      | Date From   |                             |
     Then I assert that Creation Date from All Alerts screen is in correct format
     And I click on link in row: "1" in field " ALERT_IDENTIFIER" in section: "outerSectionEIM_AlertsSearchResults"
     When I select value: "Transactions" from "Entités" dropdown list on aml Alert Details Page

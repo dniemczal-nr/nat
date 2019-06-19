@@ -21,6 +21,7 @@ import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
+import com.netreveal.support.Waits;
 import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -654,6 +655,8 @@ public class StepDefs {
     @Then("^I assert that Creation Date from All Alerts screen is in correct format$")
     public void iAssertThatCreationDateFromAllAlertsScreenIsInCorrectFormat() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Waits waits = new Waits();
+        waits.waitForElementVisibility(By.xpath("//td[@class=\" CREATION_TIMESTAMP\"]"));
         assertThat(allAlertsPage.utils.checkDateFormat(allAlertsPage.getCreationDate())).isTrue();
     }
 

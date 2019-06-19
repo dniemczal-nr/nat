@@ -39,12 +39,15 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
     }
 
     public void waitForTransactionToBeDisplayed(String transactionId) {
-        if (!utils.isElementPresent(By.xpath(
+        long startTime = System.currentTimeMillis();
+        while (utils.isElementPresent(By.xpath(
                 "//td[contains(concat(' ',normalize-space(@class),' '),'SOURCE_TXN_NUM')]"
-                        + "/a[contains(text(),'" + transactionId + "')]"))) {
+                        + "/a[contains(text(),'" + transactionId + "')]"))
+                && (System.currentTimeMillis() - startTime) < 10000) {
             if (utils.isElementPresent(By.id(
                     "//div[@id=\"EIM_EntityAlertTransactions_interactiveListTable_processing\"]"))) {
-                waits.waitForElementInvisibility(this.processing);
+                waits.waitForElementInvisibility(processing);
+                return;
             }
         }
     }
