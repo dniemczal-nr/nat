@@ -123,8 +123,6 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         } else {
             rechercherButton.click();
         }
-        waits.waitForElementVisibility(processing);
-        waits.waitForElementInvisibility(processing);
     }
 
     public void fillTransactionsFields(Transactions transactions) {
@@ -164,7 +162,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public void openTransactionFromListWithRow(String row) {
-        String path = "(//td[@class=\" SOURCE_TXN_NUM\"]/a)[" + row + "]";
+        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),'SOURCE_TXN_NUM')]/a[" + row + "])";
         waits.waitForElementVisibility(By.xpath(path));
         WebElement firstAlert = driver.findElement(By.xpath(path));
         firstAlert.click();
@@ -209,6 +207,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     /**
      */
     public boolean areOnlyAllowedCountriesInTheColumn(String numberOfPages, String columnName, String allowedList) {
+        waits.waitForElementVisibility(processing);
+        waits.waitForElementInvisibility(processing);
         List<String> allowed = new ArrayList<>(Arrays.asList(allowedList.split(",")));
         int currentPage = 1;
         String path = "";
@@ -239,7 +239,5 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void clickFirstPageSelector() {
         firstPageSelector.click();
-        waits.waitForElementVisibility(processing);
-        waits.waitForElementInvisibility(processing);
     }
 }

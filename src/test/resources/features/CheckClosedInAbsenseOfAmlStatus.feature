@@ -10,7 +10,7 @@
 Feature: Checking if Closed in Absence of AML Indica status and corresponding actions are correctly translated.
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinquiry"
+    And I log into NetReveal as "supervisor_ch"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
 

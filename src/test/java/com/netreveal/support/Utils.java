@@ -308,11 +308,16 @@ public class Utils extends BasePage<Utils> {
     }
 
     public boolean isElementPresent(By by) {
-        boolean isPresent = true;
-        if (driver.findElements(by).isEmpty()) {
-            isPresent = false;
+        return !driver.findElements(by).isEmpty();
+    }
+
+    public boolean isElementPresent(WebElement webElement) {
+        try {
+            webElement.getText();
+            return true;
+        } catch (Exception e) {
+            return false;
         }
-        return isPresent;
     }
 
     public void unzip(String source, String destination, String password) {

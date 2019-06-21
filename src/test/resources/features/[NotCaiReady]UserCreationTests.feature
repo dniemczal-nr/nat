@@ -58,11 +58,11 @@ Feature: NetReveal user creation
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Create User"
     And On the page User Create I am filling fields with value and random id added to login:
-      | field            | value                             |
+      | field            | value                 |
       | Login            | wlm_quality-assurance |
-      | Password         | Password1                         |
-      | Confirm Password | Password1                         |
-      | First Name       | wlm                               |
+      | Password         | Password1             |
+      | Confirm Password | Password1             |
+      | First Name       | wlm                   |
       | Last Name        | quality-assurance     |
     And I am saving User Create
     And I am going to User Create Role Tab

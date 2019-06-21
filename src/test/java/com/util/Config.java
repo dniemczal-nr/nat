@@ -116,20 +116,28 @@ public class Config {
         return getProperty(sUserDataAmlInquiryPassword, false);
     }
 
-    public static String getUserDataAmlInvestigatorUsername() {
-        return getProperty(sUserDataAmlInvestigatorUsername, false);
+    public static String getUserDataInvestigatorChUsername() {
+        return getProperty(sUserDataInvestigatorChUsername, false);
     }
 
-    public static String getUserDataAmlInvestigatorPassword() {
-        return getProperty(sUserDataAmlInvestigatorPassword, false);
+    public static String getUserDataInvestigatorChPassword() {
+        return getProperty(sUserDataInvestigatorChPassword, false);
     }
 
-    public static String getUserDataAmlSupervisorUsername() {
-        return getProperty(sUserDataAmlSupervisorUsername, false);
+    public static String getUserDataSupervisorChUsername() {
+        return getProperty(sUserDataSupervisorChUsername, false);
     }
 
-    public static String getUserDataAmlSupervisorPassword() {
-        return getProperty(sUserDataAmlSupervisorPassword, false);
+    public static String getUserDataSupervisorChPassword() {
+        return getProperty(sUserDataSupervisorChPassword, false);
+    }
+
+    public static String getUserDataSmAdminUsername() {
+        return getProperty(sUserDataSmAdminUsername, false);
+    }
+
+    public static String getUserDataSmAdminPassword() {
+        return getProperty(sUserDataSmAdminPassword, false);
     }
 
     public static String getUserDataAdminFrUsername() {

@@ -6,14 +6,14 @@
 @P2
 @EBE000283-312
 
-Feature: Displaying the transations search window
+Feature: Displaying the transactions search window
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinvestigator"
+    And I log into NetReveal as "investigator_ch"
     And I am on Main Menu
 
-  Scenario: Displaying the transations search window in the intervenant/GSF details by default
+  Scenario: Displaying the transactions search window in the intervenant/GSF details by default
     When I open menu item: "Back Office->Intervenants / GSFs->Intervenants / GSFs"
     And I am searching for Counterpart with ID: "CIB-REF-CLT-1_CAI001_2"
     And I open Customer with ID: "CIB-REF-CLT-1_CAI001_2" on counterparts screen
