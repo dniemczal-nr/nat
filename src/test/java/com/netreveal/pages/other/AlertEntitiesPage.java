@@ -42,8 +42,7 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
         if (!utils.isElementPresent(By.xpath(
                 "//td[contains(concat(' ',normalize-space(@class),' '),'SOURCE_TXN_NUM')]"
                         + "/a[contains(text(),'" + transactionId + "')]"))) {
-            if (utils.isElementPresent(By.id(
-                    "//div[@id=\"EIM_EntityAlertTransactions_interactiveListTable_processing\"]"))) {
+            if (utils.isElementPresent(processing)) {
                 waits.waitForElementInvisibility(this.processing);
             }
         }

@@ -140,4 +140,15 @@ public class SimpleSupport {
     public void setTransactionSummaryDetails(String amount, String currency, String amountInOperationCurrency) {
         transactionSummaryDetails = new TransactionSummaryDetails(amount, currency, amountInOperationCurrency);
     }
+
+    private AlertDetails alertDetails;
+
+    public AlertDetails getAlertDetails() {
+        return alertDetails;
+    }
+
+    public void setAlertDetails(String type, String value) {
+        alertDetails = new AlertDetails();
+        alertDetails.setValues(type, value);
+    }
 }
