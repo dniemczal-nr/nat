@@ -71,7 +71,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void clickSearch() {
-        if (utils.isElementPresent(By.id("Search"))) {
+        if (utils.isElementPresent(searchButton)) {
             searchButton.click();
         } else {
             rechercherButton.click();
@@ -150,7 +150,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void fillDateFromField(String date) {
-        if (utils.isElementPresent(By.id("EIM_MyAlertsSearch__EIM_SearchMyAlertCreatedBetween__FROM"))) {
+        if (utils.isElementPresent(createdBetweenFrom)) {
             waits.waitForElementToBeClickable(minMaxButton);
             minMaxButton.click();
         }
@@ -164,7 +164,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public boolean isDescriptionVisible() {
-        return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
+        return utils.isElementPresent(descriptionLabel);
     }
 
     private void waitForProcessingToFinish() {

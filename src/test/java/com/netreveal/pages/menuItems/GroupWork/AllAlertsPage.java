@@ -88,6 +88,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
+    @FindBy(xpath = ("//div[text()=\"Description\"]"))
+    private WebElement description;
+
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextResultPage;
 
@@ -105,7 +108,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement creationDate;
 
     public void clickSearch() {
-        if (utils.isElementPresent(By.id("Search"))) {
+        if (utils.isElementPresent(searchButton)) {
             searchButton.click();
         } else {
             rechercherButton.click();
@@ -219,7 +222,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isDescriptionVisible() {
-        return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
+        return utils.isElementPresent(description);
     }
 
     public void selectStatus(String status) {
@@ -253,7 +256,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waits.waitForElementVisibility(By.xpath(path));
                 WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
                 firstAlertInProvidedStatus.click();
-                if (utils.isElementPresent(By.xpath("//div[@class=\"warning\"]")) && warning.isDisplayed()) {
+                if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)
                             .moveToElement(backButton)
                             .click()

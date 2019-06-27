@@ -392,4 +392,9 @@ public class Utils extends BasePage<Utils> {
         }
         return isDateCorrect;
     }
+
+    public void debuggingHighlightElement(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].set Attribute(arguments[1], arguments[2])",
+                element, "style", "border: 2px solid yellow; color: yellow; font-weight: bold;");
+    }
 }

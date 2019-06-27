@@ -47,7 +47,7 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     }
 
     public void clickSearch() {
-        if (utils.isElementPresent(By.id("Search"))) {
+        if (utils.isElementPresent(searchButton)) {
             searchButton.click();
         } else {
             rechercherButton.click();
@@ -96,6 +96,6 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     }
 
     public boolean isDescriptionVisible() {
-        return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
+        return utils.isElementPresent(descriptionLabel);
     }
 }

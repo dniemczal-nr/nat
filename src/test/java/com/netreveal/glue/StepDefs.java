@@ -371,6 +371,12 @@ public class StepDefs {
         amlAlertDetailsPage.selectAlertAction(action);
     }
 
+    @When("^I select action type: \"(.*)\" to save$")
+    public void iSelectActionTypeToSave(String action) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.selectAlertAction(action, simpleSupport.getAlertDetails());
+    }
+
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Alerts Page$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllAlertsPage(String option) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -760,5 +766,53 @@ public class StepDefs {
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCaseDetailsPage(String option) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @When("^I open Alert Management tab on the Alert details screen$")
+    public void iOpenAlertManagementTabOnTheAlertDetailsScreen() {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.selectManagementOfTheAlertTab();
+        amlAlertDetailsPage.openPeoplesAndDates();
+    }
+
+    @Then("^I save value of \"(.*)\" field on Alert details screen$")
+    public void iSaveValueOfFieldOnAlertDetailsScreen(String userValueType) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        simpleSupport = new SimpleSupport();
+        switch (userValueType) {
+            case "Assigné à":
+                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getAssignedToValue());
+                break;
+            case "Mis à jour par":
+                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getUpdatedByValue());
+                break;
+            case "Assigné par":
+                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getAssignedByValue());
+                break;
+            default:
+                break;
+        }
+    }
+
+    @Then("^I assert that \"(.*)\" user haven't change$")
+    public void iAssertThatUserHaventChange(String userValueType) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.selectManagementOfTheAlertTab();
+        switch (userValueType) {
+            case "Assigné à":
+                assertThat(amlAlertDetailsPage.getAssignedToValue()
+                        .equals(simpleSupport.getAlertDetails().getAssignedTo())).isTrue();
+                break;
+            case "Mis à jour par":
+                assertThat(amlAlertDetailsPage.getUpdatedByValue()
+                        .equals(simpleSupport.getAlertDetails().getUpdatedBy())).isTrue();
+                break;
+            case "Assigné par":
+                assertThat(amlAlertDetailsPage.getAssignedByValue()
+                        .equals(simpleSupport.getAlertDetails().getAssignedBy())).isTrue();
+                break;
+            default:
+                break;
+        }
     }
 }

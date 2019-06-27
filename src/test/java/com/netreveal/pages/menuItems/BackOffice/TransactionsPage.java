@@ -118,7 +118,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     private WebElement firstPageSelector;
 
     public void clickSearch() {
-        if (utils.isElementPresent(By.id("Search"))) {
+        if (utils.isElementPresent(searchButton)) {
             searchButton.click();
         } else {
             rechercherButton.click();
