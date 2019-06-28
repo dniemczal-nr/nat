@@ -100,6 +100,10 @@ public class Config {
         return getProperty(sSVNMessageDirectory, false);
     }
 
+    public static String getSvnSmbdTestdataDirectory() {
+        return getProperty(sSvnSmbdTestdataDirectory, false);
+    }
+
     public static String getNordeaQaUsername() {
         return getProperty(sNordeaQaUsername, false);
     }
@@ -162,5 +166,13 @@ public class Config {
 
     public static String getNordeaDevBatchSepaMessagesDirectory() {
         return getProperty(sNordeaDevBatchSepaMessagesDirectory, true);
+    }
+
+    public static String getSmbdAcquisitionFolder() {
+        return getProperty(sSmbdAcquisitionFolder, true);
+    }
+
+    public static String getSmbdBinDirectory() {
+        return getProperty(sSmbdBinDirectory, true);
     }
 }

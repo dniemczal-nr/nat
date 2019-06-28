@@ -12,6 +12,7 @@ import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.DatabaseConnection;
+import com.netreveal.support.FileOperationsSshSvn;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -438,5 +439,33 @@ public class StepDefs {
             assertThat(checks).contains(result);
         }
         assertThat(checks.size()).isEqualTo(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size());
+    }
+
+    @When("^I put the transaction's \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
+    public void iPutTheTransactionSFromIntoSMBDAcquisitionFolder(String filename, String localDirectory)
+            throws IOException {
+        FileOperationsSshSvn fileOperationsSshSvn = new FileOperationsSshSvn();
+        fileOperationsSshSvn.createFolder(localDirectory);
+        fileOperationsSshSvn.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
+        fileOperationsSshSvn.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
+                filename, localDirectory, getSmbdAcquisitionFolder());
+        fileOperationsSshSvn.deleteFile(localDirectory + "/" + filename);
+    }
+
+    @When("^I put \"(.*)\" from \"(.*)\" script into bin directory$")
+    public void iPutFromScriptIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
+        FileOperationsSshSvn fileOperationsSshSvn = new FileOperationsSshSvn();
+        fileOperationsSshSvn.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
+        fileOperationsSshSvn.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
+                scriptname, localDirectory, getSmbdBinDirectory());
+        fileOperationsSshSvn.deleteFile(localDirectory + "/" + scriptname);
+        fileOperationsSshSvn.deleteFile(localDirectory);
+    }
+
+    @When("^I start the \"(.*)\" script via command line, in the bin directory$")
+    public void iStartTheScriptViaCommandLineInTheBinDirectory(String scriptname) throws IOException {
+        FileOperationsSshSvn fileOperationsSshSvn = new FileOperationsSshSvn();
+        fileOperationsSshSvn.navigateToRemoteDirectoryAndRunScript(getNordeaHostname(), getNordeaQaUsername(),
+                getNordeaQaPassword(), scriptname, getSmbdBinDirectory());
     }
 }

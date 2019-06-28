@@ -18,6 +18,7 @@ public class Constants {
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
+    public static final String sSvnSmbdTestdataDirectory = "svnSmbdTestdataDirectory";
 
     public static final String sNordeaQaUsername = "nordeaQaUsername";
     public static final String sNordeaQaPassword = "nordeaQaPassword";
@@ -31,6 +32,9 @@ public class Constants {
     public static final String sNordeaHostname = "nordeaHostname";
     public static final String sNordeaDevBatchSwiftMessagesDirectory = "NordeaDevBatchSwiftMessagesDirectory";
     public static final String sNordeaDevBatchSepaMessagesDirectory = "NordeaDevBatchSepaMessagesDirectory";
+    public static final String sSmbdAcquisitionFolder = "smbdAcquisitionFolder";
+    public static final String sSmbdBinDirectory = "smbdBinDirectory";
+
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
