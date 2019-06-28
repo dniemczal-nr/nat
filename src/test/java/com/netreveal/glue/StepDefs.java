@@ -202,8 +202,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAllAlertsFields(simpleSupport
-                .getAllAlerts(), list);
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
 
@@ -643,7 +642,7 @@ public class StepDefs {
     @Then("^I assert that Accounting Date from Transactions screen is in correct format$")
     public void iAssertThatAccountingDateFromTransactionsScreenIsInCorrectFormat() {
         transactionsPage = TransactionsPage.initTransactionsPage();
-        assertThat(transactionsPage.utils.checkDateFormat(transactionsPage.getAccountingDate())).isTrue();
+        assertThat(transactionsPage.utils.checkDateFormat(transactionsPage.getFirstAccountingDate())).isTrue();
     }
 
     @Then("^I assert that Value Date from Transactions screen is in correct format$")
@@ -665,22 +664,21 @@ public class StepDefs {
     @Then("^I assert that Creation Date from All Alerts screen is in correct format$")
     public void iAssertThatCreationDateFromAllAlertsScreenIsInCorrectFormat() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.utils.checkDateFormat(allAlertsPage.getCreationDate())).isTrue();
+        assertThat(allAlertsPage.utils.checkDateFormat(allAlertsPage.getFirstCreationDate())).isTrue();
     }
 
-    @Then("^I assert that Accounting Date from Alert Entities for transaction: \"([^\"]*)\" is in correct format$")
-    public void iAssertThatAccountingDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
+    @Then("^I assert that Accounting Date from Alert Entities for first transaction is in correct format$")
+    public void iAssertThatAccountingDateFromAlertEntitiesForFirstTransactionIsInCorrectFormat() {
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
-        alertEntitiesPage.waitForTransactionToBeDisplayed(transactionId);
+        alertEntitiesPage.waitForTransactionToBeDisplayed();
         assertThat(alertEntitiesPage.utils.checkDateFormat(
-                alertEntitiesPage.getAccountingDateByTransactionId(transactionId))).isTrue();
+                alertEntitiesPage.getFirstAccountingOriginDate())).isTrue();
     }
 
     @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list on aml Alert Details Page$")
     public void iSelectValueFromDropdownListOnAmlAlertDetailsPage(String value, String dropdownName) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
-        amlAlertDetailsPage.selectElementFromDropdown(amlAlertDetailsPage.selectAndClickDropdown(dropdownName), value);
+        amlAlertDetailsPage.selectElementFromDropdown(amlAlertDetailsPage.hoverOverDropdown(dropdownName), value);
     }
 
     @When("^I click on \"(.*)\" transaction link on Transactions")

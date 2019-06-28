@@ -93,8 +93,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(id = "EIM_TransactionsSearchResultsEIM_MatchTxnLinkToCase3_spanicon")
     private WebElement matchTxnLinkToCase;
 
-    @FindBy(xpath = "//td[@class=\" ORIGINATION_DATE\"]")
-    private WebElement accountingDate;
+    @FindBy(xpath = "(//td[@class=\" ORIGINATION_DATE\"])[1]")
+    private WebElement firstAccountingDate;
 
     @FindBy(xpath = "//td[@class=\" VALUE_DATE\"]")
     private WebElement valueDate;
@@ -153,8 +153,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         }
     }
 
-    public String getAccountingDate() {
-        return accountingDate.getText();
+    public String getFirstAccountingDate() {
+        return firstAccountingDate.getText();
     }
 
     public String getValueDate() {
