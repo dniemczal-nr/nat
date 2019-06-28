@@ -104,8 +104,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
     private WebElement scenarioNamePopupMessage;
 
-    @FindBy(xpath = "//td[@class=\" CREATION_TIMESTAMP\"]")
-    private WebElement creationDate;
+    @FindBy(xpath = "(//td[@class=\" CREATION_TIMESTAMP\"])[1]")
+    private WebElement firstCreationDate;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -326,11 +326,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waitForProcessingToFinish();
     }
 
-    public String getCreationDate() {
-        return creationDate.getText();
+    public String getFirstCreationDate() {
+        if (utils.isElementPresent(processingField)) {
+            waitForProcessingToFinish();
+        }
+        waits.waitForElementVisibility(firstCreationDate);
+        return firstCreationDate.getText();
     }
 
-    public void expandSupplementaryAttributesLabel() {
+    private void expandSupplementaryAttributesLabel() {
         if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
         }

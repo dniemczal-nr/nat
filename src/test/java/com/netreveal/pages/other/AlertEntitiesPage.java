@@ -17,6 +17,9 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
     @FindBy(id = "//div[@id=\"EIM_EntityAlertTransactions_interactiveListTable_processing\"]")
     private WebElement processing;
 
+    @FindBy(xpath = "(//td[@class=\" ORIGINATION_DATE\"])[1]")
+    private WebElement firsTransactiontOriginDate;
+
     private AlertEntitiesPage alertEntitiesPage;
 
     public WebElement getEntitiesTransactionDropdownItem() {
@@ -33,17 +36,20 @@ public class AlertEntitiesPage extends CommonNetRevealPage<AlertEntitiesPage> {
                 "//tr[@id=\"" + transactionId + "\"]/td[@class=\" ORIGINATION_DATE\"]")).getText();
     }
 
+    public String getFirstAccountingOriginDate() {
+        waits.waitForElementVisibility(firsTransactiontOriginDate);
+        return firsTransactiontOriginDate.getText();
+    }
+
     public String getValueDateByTransactionId(String transactionId) {
         return driver.findElement(By.xpath(
                 "//tr[@id=\"" + transactionId + "\"]/td[@class = \" VALUE_DATE\"]")).getText();
     }
 
-    public void waitForTransactionToBeDisplayed(String transactionId) {
-        if (!utils.isElementPresent(By.xpath(
-                "//td[contains(concat(' ',normalize-space(@class),' '),'SOURCE_TXN_NUM')]"
-                        + "/a[contains(text(),'" + transactionId + "')]"))) {
+    public void waitForTransactionToBeDisplayed() {
+        if (!utils.isElementPresent(firsTransactiontOriginDate)) {
             if (utils.isElementPresent(processing)) {
-                waits.waitForElementInvisibility(this.processing);
+                waits.waitForElementInvisibility(processing);
             }
         }
     }
