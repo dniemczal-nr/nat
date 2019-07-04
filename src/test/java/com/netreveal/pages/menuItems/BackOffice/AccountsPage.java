@@ -16,7 +16,7 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     private WebElement searchButton;
 
     public static AccountsPage initAccountsPage() {
-        return new AccountsPage();
+        return new AccountsPage().get();
     }
 
     public boolean verifyCustomerExists(String accountName) {

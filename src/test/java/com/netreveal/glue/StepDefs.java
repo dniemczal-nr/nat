@@ -165,8 +165,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAllAlertsFields(simpleSupport
-                .getAllAlerts());
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
         allAlertsPage.clickSearch();
     }
 
@@ -207,14 +206,12 @@ public class StepDefs {
 
     @Then("^I verify that the customer: \"(.*)\" exists$")
     public void iVerifyThatTheCustomerExists(String customerName) {
-        iAmOnMainMenu();
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.verifyCustomerExists(customerName));
     }
 
     @Then("^I verify that the account: \"(.*)\" exists$")
     public void iVerifyThatTheAccountExists(String accountName) {
-        iAmOnMainMenu();
         accountsPage = AccountsPage.initAccountsPage();
         assertThat(accountsPage.verifyCustomerExists(accountName));
     }
