@@ -1,9 +1,9 @@
 #mvn clean verify -Dtags="@NetRevealSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@1
 @NetReveal
-@NetRevealSanity
 @P1
-@NoWLM
+@CrossVerticals
 @Alerts
 
 Feature: Find alerts of all possible types on All Alerts screen
@@ -14,6 +14,7 @@ Feature: Find alerts of all possible types on All Alerts screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 
+  @1-1
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
     When I am providing and submitting a search criteria on All Alerts:
       | field         | value           |

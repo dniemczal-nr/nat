@@ -1,9 +1,9 @@
 #mvn clean verify -Dtags="@MainMenu" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@7
 @NetReveal
-@NetRevealSanity
 @P1
-@NoWLM
+@BasePlar
 @MainMenu
 
 Feature: Open each item from menu
@@ -12,6 +12,7 @@ Feature: Open each item from menu
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
 
+  @7-1
   Scenario Outline: Open each item from menu and verify that all of them are displayed correctly
     When I am on Main Menu
     And I open menu item: "<page>"

@@ -1,10 +1,11 @@
 #mvn clean verify -Dtags="@AML" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@4
 @NetReveal
-@NetRevealSanity
 @P1
-@NoWLM
 @AML
+@Alerts
+@AMLSuspActivity
 
 Feature: Manually create an AML alert
 
@@ -13,6 +14,7 @@ Feature: Manually create an AML alert
     And I log into NetReveal as "amlinvestigator"
     And I am on Main Menu
 
+  @4-1
   Scenario: Manually create an AML - Susp Activity alert
     When I open menu item: "My Work->My Alerts->Create Alert"
     Then I see multiple Organization Unit on Create Alert:
