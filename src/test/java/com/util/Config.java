@@ -168,11 +168,23 @@ public class Config {
         return getProperty(sNordeaDevBatchSepaMessagesDirectory, true);
     }
 
-    public static String getSmbdAcquisitionFolder() {
-        return getProperty(sSmbdAcquisitionFolder, true);
+    public static String getNordeaSmbdAcquisitionFolder() {
+        return getProperty(sNordeaSmbdAcquisitionFolder, false);
     }
 
-    public static String getSmbdBinDirectory() {
-        return getProperty(sSmbdBinDirectory, true);
+    public static String getNordeaSmbdBinDirectory() {
+        return getProperty(sNordeaSmbdBinDirectory, false);
+    }
+
+    public static String getNordeaSmbdHostname() {
+        return getProperty(sNordeaSmbdHostname, false);
+    }
+
+    public static String getNordeaSmbdUsername() {
+        return getProperty(sNordeaSmbdUsername, false);
+    }
+
+    public static String getNordeaSmbdPassword() {
+        return getProperty(sNordeaSmbdPassword, false);
     }
 }

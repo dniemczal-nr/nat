@@ -32,9 +32,11 @@ public class Constants {
     public static final String sNordeaHostname = "nordeaHostname";
     public static final String sNordeaDevBatchSwiftMessagesDirectory = "NordeaDevBatchSwiftMessagesDirectory";
     public static final String sNordeaDevBatchSepaMessagesDirectory = "NordeaDevBatchSepaMessagesDirectory";
-    public static final String sSmbdAcquisitionFolder = "smbdAcquisitionFolder";
-    public static final String sSmbdBinDirectory = "smbdBinDirectory";
-
+    public static final String sNordeaSmbdAcquisitionFolder = "nordeaSmbdAcquisitionFolder";
+    public static final String sNordeaSmbdBinDirectory = "nordeaSmbdBinDirectory";
+    public static final String sNordeaSmbdHostname = "nordeaSmbdHostname";
+    public static final String sNordeaSmbdUsername = "nordeaSmbdUsername";
+    public static final String sNordeaSmbdPassword = "nordeaSmbdPassword";
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";

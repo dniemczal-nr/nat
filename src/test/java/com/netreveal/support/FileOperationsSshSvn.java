@@ -1,6 +1,8 @@
 package com.netreveal.support;
 
 import net.schmizz.sshj.SSHClient;
+import net.schmizz.sshj.common.IOUtils;
+import net.schmizz.sshj.connection.channel.direct.Session;
 import net.schmizz.sshj.sftp.RemoteResourceInfo;
 import net.schmizz.sshj.sftp.SFTPClient;
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
@@ -24,6 +26,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import static com.util.Config.*;
 
@@ -115,22 +118,28 @@ public class FileOperationsSshSvn {
         return content;
     }
 
-    public void navigateToRemoteDirectoryAndRunScript(String hostname, String username, String password,
-                                                      String scriptname, String directory) throws IOException {
+    private void runScript(SSHClient ssh, String scriptname) throws IOException {
+        Session session = ssh.startSession();
+        Session.Command makeFileExecutable = session.exec("chmod +x " + getNordeaSmbdBinDirectory() + "/" + scriptname);
+        System.out.println(IOUtils.readFully(makeFileExecutable.getInputStream()).toString());
+        makeFileExecutable.join(10, TimeUnit.SECONDS);
+
+        session = ssh.startSession();
+        Session.Command runScript = session.exec(  getNordeaSmbdBinDirectory() + "/" + scriptname);
+        System.out.println(IOUtils.readFully(runScript.getInputStream()).toString());
+    }
+
+    public void loginToRemoteServerAndRunCommand(String hostname, String username, String password, String scriptname)
+            throws IOException {
         SSHClient ssh = new SSHClient();
         ssh.addHostKeyVerifier(new PromiscuousVerifier());
         ssh.connect(hostname);
         try {
             ssh.authPassword(username, password);
-            runScriptUsingCommandLine(scriptname, directory);
+            runScript(ssh, scriptname);
         } finally {
             ssh.disconnect();
             ssh.close();
         }
-    }
-
-    public void runScriptUsingCommandLine(String scriptname, String directory) throws IOException {
-        String command = "./" + scriptname;
-        Runtime.getRuntime().exec(new String[]{"cmd.exe", directory, command});
     }
 }
