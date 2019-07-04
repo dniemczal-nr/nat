@@ -16,4 +16,4 @@ Feature: Find any alerts
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching default alerts
-    Then I see at least: "1" rows in All Alerts section
+    Then I see at least: "2" rows in All Alerts section
