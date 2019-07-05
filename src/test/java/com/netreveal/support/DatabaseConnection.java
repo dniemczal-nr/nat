@@ -277,7 +277,7 @@ public class DatabaseConnection {
                 + "SMBD_detection1 "
                 + "where CHECK_NAME ='"
                 + checkName + "'"
-                + "and VIEW_ID = '"
+                + "and VIEW_ID = 'cho"
                 + viewId + "'"
                 + "and CHECK_TIME_PERIOD = '"
                 + checkTimePeriod + "'"

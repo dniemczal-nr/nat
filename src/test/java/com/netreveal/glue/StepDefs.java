@@ -289,6 +289,13 @@ public class StepDefs {
         assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
 
+    @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
+    public void iHaveFileAvailableInSVNDirectory(String filename, String directory) {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename,
+                getSvnMessageDirectory() + "/" + directory)).isNotEmpty();
+    }
+
     @When("^I send this \"(.*)\" through NetReveal SVN$")
     public void iSendThisThroughNetRevealSVN(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
@@ -380,7 +387,8 @@ public class StepDefs {
         sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
         assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
         assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir)).isNotNull();
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
+                        getSvnMessageDirectory())).isNotNull();
         assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
                 filename, filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
@@ -393,7 +401,8 @@ public class StepDefs {
         sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
         assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
         assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir)).isNotNull();
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
+                        getSvnMessageDirectory() + "/testBox")).isNotNull();
         assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
                 filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
@@ -442,23 +451,29 @@ public class StepDefs {
     }
 
     @When("^I put the transaction's \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
-    public void iPutTheTransactionSFromIntoSMBDAcquisitionFolder(String filename, String localDirectory)
-            throws IOException {
+    public void iPutTheTransactionsFromIntoSMBDAcquisitionFolder(String filename, String localDirectory)
+            throws IOException, InterruptedException {
         FileOperationsSshSvn fileOperationsSshSvn = new FileOperationsSshSvn();
         fileOperationsSshSvn.createFolder(localDirectory);
         fileOperationsSshSvn.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
-        fileOperationsSshSvn.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
-                filename, localDirectory, getNordeaSmbdAcquisitionFolder());
+        fileOperationsSshSvn.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
+                getNordeaSmbdPassword(), filename, localDirectory, getNordeaSmbdAcquisitionFolder());
+        fileOperationsSshSvn.deleteFile(localDirectory + "/" + filename);
+        fileOperationsSshSvn.deleteFile(localDirectory);
+        Thread.sleep(30_000);
     }
 
     @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
-    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
+    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException,
+            InterruptedException {
         FileOperationsSshSvn fileOperationsSshSvn = new FileOperationsSshSvn();
+        fileOperationsSshSvn.createFolder(localDirectory);
         fileOperationsSshSvn.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
         fileOperationsSshSvn.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), scriptname, localDirectory, getNordeaSmbdBinDirectory());
         fileOperationsSshSvn.deleteFile(localDirectory + "/" + scriptname);
         fileOperationsSshSvn.deleteFile(localDirectory);
+        Thread.sleep(30_000);
     }
 
     @When("^I start the \"(.*)\" script via command line, in the bin directory$")
@@ -469,7 +484,7 @@ public class StepDefs {
     }
 
     @Then("^Jobs are finished and I am able to see following detection in SMBD_detection DB table$")
-    public void JobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDBTable(DataTable table)
+    public void jobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDbTable(DataTable table)
             throws SQLException, InterruptedException {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         DatabaseConnection databaseConnection = new DatabaseConnection();
@@ -495,12 +510,12 @@ public class StepDefs {
         while (System.currentTimeMillis() < timeout) {
             if (!databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0), viewIdList.get(0),
                     checkTimePeriodList.get(0), validList.get(0)).equals(zero)) {
-                System.out.println(databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0), viewIdList.get(0),
-                        checkTimePeriodList.get(0), validList.get(0)));
+                System.out.println(databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0),
+                        viewIdList.get(0), checkTimePeriodList.get(0), validList.get(0)));
                 break;
             } else {
-                System.out.println(databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0), viewIdList.get(0),
-                        checkTimePeriodList.get(0), validList.get(0)));
+                System.out.println(databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0),
+                        viewIdList.get(0), checkTimePeriodList.get(0), validList.get(0)));
                 Thread.sleep(60_000);
             }
         }
@@ -572,10 +587,8 @@ public class StepDefs {
             accountIdList.add(e.get("Account ID"));
             System.out.println(accountIdList.get(0));
         }
-
         customersPage = CustomersPage.initCustomersPage();
         customersPage.insertFilterCriteria(timePeriodList.get(0), scenarioNameList.get(0), accountIdList.get(0));
-
         assertThat(customersPage.getFirstMatchingTimePeriod().matches(timePeriodList.get(0)));
         assertThat(customersPage.getFirstMatchingScenarioName().matches(scenarioNameList.get(0)));
         assertThat(customersPage.getFirstMatchingAccountId().matches(accountIdList.get(0)));

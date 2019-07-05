@@ -72,8 +72,18 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         alertsTab.click();
     }
 
+    public void insertFilterCriteria(String timePeriod, String scenarioName, String accountId) {
+        waits.waitForElementVisibility(timePeriodFilter);
+        timePeriodFilter.sendKeys(timePeriod);
+        waits.waitForElementInvisibility(alertDetailsTableProcessing);
+        scenarioNameFilter.sendKeys(scenarioName);
+        waits.waitForElementInvisibility(alertDetailsTableProcessing);
+        accountIdFilter.sendKeys(accountId);
+        waits.waitForElementInvisibility(alertDetailsTableProcessing);
+    }
+
     public void clickOnTheFirstAlert() {
-        waits.waitForElementToBeClickable(firstMatchingAlertIdentifier);
+        waits.waitForElementVisibility(firstMatchingAlertIdentifier);
         firstMatchingAlertIdentifier.click();
     }
 
@@ -87,13 +97,5 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public String getFirstMatchingAccountId() {
         return firstMatchingAccountId.getText();
-    }
-
-    public void insertFilterCriteria(String timePeriod, String scenarioName, String accountId) {
-        waits.waitForElementVisibility(timePeriodFilter);
-        timePeriodFilter.sendKeys(timePeriod);
-        scenarioNameFilter.sendKeys(scenarioName);
-        accountIdFilter.sendKeys(accountId);
-        waits.waitForElementInvisibility(alertDetailsTableProcessing);
     }
 }

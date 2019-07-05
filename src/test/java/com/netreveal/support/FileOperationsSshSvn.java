@@ -118,14 +118,32 @@ public class FileOperationsSshSvn {
         return content;
     }
 
+    public String getContentFromFileFromSvn(String filename, String directory) {
+        DAVRepositoryFactory.setup();
+        String username = getSvnUsername();
+        String password = getSvnPassword();
+        String content = "";
+        try {
+            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
+                    password.toCharArray());
+            repository.setAuthenticationManager(authManager);
+            Map fileProperties = new HashMap();
+            Collection entries = repository.getDir("", -1, null, (Collection) null);
+            content = getFileContentFromSvn(entries, fileProperties, repository, filename);
+        } catch (SVNException | IOException e) {
+            e.printStackTrace();
+        }
+        return content;
+    }
+
     private void runScript(SSHClient ssh, String scriptname) throws IOException {
         Session session = ssh.startSession();
         Session.Command makeFileExecutable = session.exec("chmod +x " + getNordeaSmbdBinDirectory() + "/" + scriptname);
         System.out.println(IOUtils.readFully(makeFileExecutable.getInputStream()).toString());
         makeFileExecutable.join(10, TimeUnit.SECONDS);
-
         session = ssh.startSession();
-        Session.Command runScript = session.exec(  getNordeaSmbdBinDirectory() + "/" + scriptname);
+        Session.Command runScript = session.exec(  "nohup cd " + getNordeaSmbdBinDirectory() + " | ./" + scriptname);
         System.out.println(IOUtils.readFully(runScript.getInputStream()).toString());
     }
 
