@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@EBE000320-496" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0531
+#mvn clean verify -Dtags="@12" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0531
 
 @12
 @P2

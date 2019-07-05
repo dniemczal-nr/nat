@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@SwiftBatch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0531
+#mvn clean verify -Dtags="@14" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0531
 
 @ignore
 @14
