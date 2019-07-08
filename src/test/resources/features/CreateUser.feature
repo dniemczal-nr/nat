@@ -1,10 +1,9 @@
-#mvn clean verify -Dtags="@UserCreationOutline" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@8" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@8
 @NetReveal
-@NetRevealNonSanity
 @P2
-@NoWLM
-@UserCreationOutline
+@BasePlat
 @UserCreation
 
 Feature: Create user
@@ -12,7 +11,7 @@ Feature: Create user
   Background:
     Given I open NetReveal Environment
 
-  @NetReveal
+  @8-1
   Scenario Outline: A test for NetReveal User Creation with <Role> Role
     When I log into NetReveal as "admin"
     And I am on Main Menu

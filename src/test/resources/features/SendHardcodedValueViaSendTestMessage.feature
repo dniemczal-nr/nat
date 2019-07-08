@@ -1,16 +1,18 @@
-#mvn clean verify -Dtags="@RealTimeTransactions" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@11
 @NetReveal
-@NetRevealNonSanity
 @P2
 @WLM
-@MessageSending
+@SendTestMessage
+@HardcodedValue
 
 Feature: Send value hardcoded in test via Send Test Message
 
   Background:
     Given I open NetReveal Environment
 
+  @11-1
   Scenario: A test for NetReveal real time transactions message sending
     When I log into NetReveal as "admin"
     And I am on Main Menu

@@ -1,8 +1,9 @@
-#mvn clean verify -Dtags="@DowJones" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@9" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@9
 @NetReveal
-@NetRevealNonSanity
 @P2
+@WLM
 @DowJones
 
 Feature: Import Dow Jones list via GUI
@@ -12,6 +13,7 @@ Feature: Import Dow Jones list via GUI
     And I open NetReveal Environment
     And I log into NetReveal as "admin"
 
+  @9-1
   Scenario: A test for importing Dow Jones
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->DowJones PFA"

@@ -1,16 +1,17 @@
-#mvn clean verify -Dtags="@SanityTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@3" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SanityTest
+@3
 @NetReveal
-@NetRevealSanity
 @P1
-@NoWLM
+@BasePlat
+@LogInOut
 
 Feature: Log in and log out from NetReveal
 
   Background:
     Given I open NetReveal Environment
 
+  @3-1
   Scenario: Log in and log out from NetReveal
     When I log into NetReveal as "admin"
     And I am on Main Menu
