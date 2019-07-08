@@ -183,6 +183,7 @@ public class StepDefs {
                 || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
             assertThat(commonNetRevealPage.getHeader().getText().contains(title));
         } else {
+            mainMenuPage.closeMenu();
             assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
         }
     }

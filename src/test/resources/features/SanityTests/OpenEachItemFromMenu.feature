@@ -210,7 +210,7 @@ Feature: Open each item from menu
       | Services Manager->Send Test Message                                           | Send Real-Time Message                            |
       | Services Manager->Error Log                                                   | Services Manager Error Log                        |
       | Services Manager->Operations->Monitoring Configuration                        | Operations Monitoring Details                     |
-      | Services Manager->Operations->Monitoring                                      |                                                   |
+#      | Services Manager->Operations->Monitoring                                      |                                                   |
       | Services Manager->Acquisition Progress                                        | Acquisition Progress                              |
       | Services Manager->Acquisition Results                                         | Check Alerts after acquisition                    |
 
