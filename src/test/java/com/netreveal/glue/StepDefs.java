@@ -11,10 +11,7 @@ import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
-import com.netreveal.support.DatabaseConnection;
-import com.netreveal.support.FileOperationsSshSvn;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -453,41 +450,42 @@ public class StepDefs {
     @When("^I put the transaction's \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
     public void iPutTheTransactionsFromIntoSMBDAcquisitionFolder(String filename, String localDirectory)
             throws IOException, InterruptedException {
-        FileOperationsSshSvn fileOperationsSshSvn = new FileOperationsSshSvn();
-        fileOperationsSshSvn.createFolder(localDirectory);
-        fileOperationsSshSvn.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
-        fileOperationsSshSvn.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
+        FileOperations fileOperations = new FileOperations();
+        fileOperations.createFolder(localDirectory);
+        SvnClient svnClient = new SvnClient();
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
+        SshClient sshClient = new SshClient();
+        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), filename, localDirectory, getNordeaSmbdAcquisitionFolder());
-        fileOperationsSshSvn.deleteFile(localDirectory + "/" + filename);
-        fileOperationsSshSvn.deleteFile(localDirectory);
+        fileOperations.deleteFile(localDirectory + "/" + filename);
         Thread.sleep(30_000);
     }
 
     @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
     public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException,
             InterruptedException {
-        FileOperationsSshSvn fileOperationsSshSvn = new FileOperationsSshSvn();
-        fileOperationsSshSvn.createFolder(localDirectory);
-        fileOperationsSshSvn.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
-        fileOperationsSshSvn.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
+        SvnClient svnClient = new SvnClient();
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
+        SshClient sshClient = new SshClient();
+        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), scriptname, localDirectory, getNordeaSmbdBinDirectory());
-        fileOperationsSshSvn.deleteFile(localDirectory + "/" + scriptname);
-        fileOperationsSshSvn.deleteFile(localDirectory);
+        FileOperations fileOperations = new FileOperations();
+        fileOperations.deleteFile(localDirectory + "/" + scriptname);
+        fileOperations.deleteFile(localDirectory);
         Thread.sleep(30_000);
     }
 
     @When("^I start the \"(.*)\" script via command line, in the bin directory$")
     public void iStartTheScriptViaCommandLineInTheBinDirectory(String scriptname) throws IOException {
-        FileOperationsSshSvn fileOperationsSshSvn = new FileOperationsSshSvn();
-        fileOperationsSshSvn.loginToRemoteServerAndRunCommand(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
+        SshClient sshClient = new SshClient();
+        sshClient.loginToRemoteServerAndRunScript(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), scriptname);
     }
 
     @Then("^Jobs are finished and I am able to see following detection in SMBD_detection DB table$")
     public void jobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDbTable(DataTable table)
-            throws SQLException, InterruptedException {
+            throws SQLException {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        DatabaseConnection databaseConnection = new DatabaseConnection();
         List<String> checkNameList = new ArrayList<>();
         for (Map<String, String> e : data) {
             checkNameList.add(e.get("CHECK_NAME"));
@@ -504,24 +502,12 @@ public class StepDefs {
         for (Map<String, String> e : data) {
             validList.add(e.get("VALID"));
         }
-        long waitTime = 28_800_000;
-        long timeout = System.currentTimeMillis() + waitTime;
-        long zero = 0;
-        while (System.currentTimeMillis() < timeout) {
-            if (!databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0), viewIdList.get(0),
-                    checkTimePeriodList.get(0), validList.get(0)).equals(zero)) {
-                System.out.println(databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0),
-                        viewIdList.get(0), checkTimePeriodList.get(0), validList.get(0)));
-                break;
-            } else {
-                System.out.println(databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0),
-                        viewIdList.get(0), checkTimePeriodList.get(0), validList.get(0)));
-                Thread.sleep(60_000);
-            }
-        }
-        long desiredCount = 1;
-        assertThat(databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0), viewIdList.get(0),
-                checkTimePeriodList.get(0), validList.get(0)).equals(desiredCount));
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        System.out.println(databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0),
+                viewIdList.get(0), checkTimePeriodList.get(0), validList.get(0)));
+        String desiredNumberOfResults = "1";
+        assertThat(databaseConnection.getNumberOfDesiredSmbdDetections(checkNameList.get(0),
+                viewIdList.get(0), checkTimePeriodList.get(0), validList.get(0))).matches(desiredNumberOfResults);
     }
 
     @When("^I search for the customer: \"(.*)\" and I click on the value in Name column to go to EIM: Customer screen$")
@@ -536,9 +522,10 @@ public class StepDefs {
         customersPage.openAlertsTab();
     }
 
-    @When("^I click on the Alert Identifier value to open alert displayed on the list$")
-    public void iClickOnTheAlertIdentifierValueToOpenAlertDisplayedOnTheList() {
+    @When("^I click on the Alert Identifier value to open alert displayed on the list with description \"(.*)\"$")
+    public void iClickOnTheAlertIdentifierValueToOpenAlertDisplayedOnTheList(String description) {
         customersPage = CustomersPage.initCustomersPage();
+        customersPage.alerTabInsertFilterCriteria(description);
         customersPage.clickOnTheFirstAlert();
     }
 
@@ -562,11 +549,11 @@ public class StepDefs {
         System.out.println(databaseConnection
                 .getAccountWithSourceUniqueIdFromAccountsTable(accountSourceUniqueIdList.get(0)));
         assertThat(databaseConnection
-                .getCustomerWithSourceUniqueIdFromCustomersTable(customerSourceUniqueIdList.get(0))
-                .matches(customerSourceUniqueIdList.get(0)));
+                .getCustomerWithSourceUniqueIdFromCustomersTable(customerSourceUniqueIdList.get(0)))
+                .matches(customerSourceUniqueIdList.get(0));
         assertThat(databaseConnection
-                .getAccountWithSourceUniqueIdFromAccountsTable(accountSourceUniqueIdList.get(0))
-                .matches(accountSourceUniqueIdList.get(0)));
+                .getAccountWithSourceUniqueIdFromAccountsTable(accountSourceUniqueIdList.get(0)))
+                .matches(accountSourceUniqueIdList.get(0));
     }
 
     @Then("^I can see the following detection in Alert Score section:$")
@@ -588,9 +575,10 @@ public class StepDefs {
             System.out.println(accountIdList.get(0));
         }
         customersPage = CustomersPage.initCustomersPage();
-        customersPage.insertFilterCriteria(timePeriodList.get(0), scenarioNameList.get(0), accountIdList.get(0));
-        assertThat(customersPage.getFirstMatchingTimePeriod().matches(timePeriodList.get(0)));
-        assertThat(customersPage.getFirstMatchingScenarioName().matches(scenarioNameList.get(0)));
-        assertThat(customersPage.getFirstMatchingAccountId().matches(accountIdList.get(0)));
+        customersPage.alertScoreTabInsertFilterCriteria(timePeriodList.get(0), scenarioNameList.get(0),
+                accountIdList.get(0));
+        assertThat(customersPage.getFirstMatchingTimePeriod()).matches(timePeriodList.get(0));
+        assertThat(customersPage.getFirstMatchingScenarioName()).matches(scenarioNameList.get(0));
+        assertThat(customersPage.getFirstMatchingAccountId()).matches(accountIdList.get(0));
     }
 }

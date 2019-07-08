@@ -49,6 +49,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_processing")
     private WebElement alertDetailsTableProcessing;
 
+    @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_EIM_AlertShortDescription_filterCell_0")
+    private WebElement descriptionFilter;
+
+    @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_processing")
+    private WebElement allAlertsTableProcessing;
+
     public boolean verifyCustomerExists(String customerName) {
         waits.waitForElementToBeClickable(customerNameField);
         customerNameField.clear();
@@ -72,7 +78,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         alertsTab.click();
     }
 
-    public void insertFilterCriteria(String timePeriod, String scenarioName, String accountId) {
+    public void alertScoreTabInsertFilterCriteria(String timePeriod, String scenarioName, String accountId) {
         waits.waitForElementVisibility(timePeriodFilter);
         timePeriodFilter.sendKeys(timePeriod);
         waits.waitForElementInvisibility(alertDetailsTableProcessing);
@@ -80,6 +86,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementInvisibility(alertDetailsTableProcessing);
         accountIdFilter.sendKeys(accountId);
         waits.waitForElementInvisibility(alertDetailsTableProcessing);
+    }
+
+    public void alerTabInsertFilterCriteria(String description) {
+        waits.waitForElementVisibility(descriptionFilter);
+        descriptionFilter.sendKeys(description);
+        waits.waitForElementInvisibility(allAlertsTableProcessing);
     }
 
     public void clickOnTheFirstAlert() {

@@ -266,18 +266,17 @@ public class DatabaseConnection {
         return dbBatchName;
     }
 
-    public Long getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
-                                                   String valid) throws SQLException {
+    public String getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
+                                                 String valid) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "with SMBD_detection1 as (select * from SMBD_detection order by ID desc) "
-                + "select "
-                + "count(*) "
+        String strSelect = "with SMBD_detection1 as (select * from SMBD_detection order by DETECTION_TIMESTAMP desc) "
+                + "select count(*) "
                 + "from "
                 + "SMBD_detection1 "
                 + "where CHECK_NAME ='"
                 + checkName + "'"
-                + "and VIEW_ID = 'cho"
+                + "and VIEW_ID = '"
                 + viewId + "'"
                 + "and CHECK_TIME_PERIOD = '"
                 + checkTimePeriod + "'"
@@ -285,9 +284,9 @@ public class DatabaseConnection {
                 + valid + "'"
                 + "and rownum = 1";
         ResultSet rset = stmt.executeQuery(strSelect);
-        Long resultCount = null;
+        String resultCount = null;
         while (rset.next()) {
-            resultCount = rset.getLong("COUNT(*)");
+            resultCount = rset.getString("COUNT(*)");
         }
         closeConnection();
         return resultCount;
