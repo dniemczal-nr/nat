@@ -3,7 +3,6 @@
 @NetReveal
 @SMBD
 
-
 Feature: Generating the TM alert via SMBD custom configuration for Nordea
 
   Scenario: Generating an alert with detection for For Each Transaction Record scenario
@@ -22,7 +21,7 @@ Feature: Generating the TM alert via SMBD custom configuration for Nordea
     And I open menu item: "Back Office->Subjects->Customers"
     And I search for the customer: "EBE000320-535_RF_CUST_CB01d_01" and I click on the value in Name column to go to EIM: Customer screen
     And I open the Alerts tab
-    And I click on the Alert Identifier value to open alert displayed on the list with description "CB01d Transactions to or from countries known for corruption"
+    And I click on the Alert Identifier value with description "CB01d Transactions to or from countries known for corruption" to open alert displayed on the list
     Then I can see the following detection in Alert Score section:
       | Time Period | Scenario Name                                                | Account ID                     |
       | Weekly      | CB01d Transactions to or from countries known for corruption | EBE000320-535_RF_ACCT_CB01d_01 |

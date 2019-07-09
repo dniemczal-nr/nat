@@ -69,7 +69,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
         searchButton.click();
-        waits.waitForElementVisibility(firstMatchingCustomerName);
+        waits.waitForElementToBeClickable(firstMatchingCustomerName);
         firstMatchingCustomerName.click();
     }
 
@@ -88,14 +88,14 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementInvisibility(alertDetailsTableProcessing);
     }
 
-    public void alerTabInsertFilterCriteria(String description) {
+    public void alertTabInsertFilterCriteria(String description) {
         waits.waitForElementVisibility(descriptionFilter);
         descriptionFilter.sendKeys(description);
         waits.waitForElementInvisibility(allAlertsTableProcessing);
     }
 
     public void clickOnTheFirstAlert() {
-        waits.waitForElementVisibility(firstMatchingAlertIdentifier);
+        waits.waitForElementToBeClickable(firstMatchingAlertIdentifier);
         firstMatchingAlertIdentifier.click();
     }
 
