@@ -33,8 +33,6 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
-import static java.lang.Thread.sleep;
-
 public class Utils extends BasePage<Utils> {
 
     private Waits waits = new Waits();
@@ -82,13 +80,6 @@ public class Utils extends BasePage<Utils> {
         } else {
             return variable;
         }
-    }
-
-    public void goToMainMenuSection() throws InterruptedException {
-        waits.waitForElementVisibility(By.xpath(".//button[@id='dd-trigger']"));
-        JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(".//button[@id='dd-trigger']")));
-        sleep(2000);
     }
 
     private void clickActionForElement(WebElement element, String menuElementToWaitFor) {

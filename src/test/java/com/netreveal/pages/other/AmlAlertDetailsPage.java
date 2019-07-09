@@ -187,7 +187,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     public String getAssignedTo() {
         if (!assignedTo.isDisplayed()) {
-            peopleAndDates.click();
+            waits.waitForElementToBeClickableAndClick(peopleAndDates);
             waits.waitForElementVisibility(assignedTo);
         }
         return assignedTo.getText();
@@ -195,15 +195,13 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     public void selectManagementOfTheAlertTab() {
         if (utils.isElementPresent(managementTab)) {
-            waits.waitForElementToBeClickable(managementTab);
-            managementTab.click();
+            waits.waitForElementToBeClickableAndClick(managementTab);
         }
     }
 
     public void openPeoplesAndDates() {
         if (!assignedTo.isDisplayed()) {
-            waits.waitForElementToBeClickable(peopleAndDates);
-            peopleAndDates.click();
+            waits.waitForElementToBeClickableAndClick(peopleAndDates);
             waits.waitForElementVisibility(assignedTo);
         }
     }

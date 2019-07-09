@@ -57,25 +57,28 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
     private WebElement mainMenuHeader;
 
+    protected Waits waits = new Waits();
+    private Utils utils = new Utils();
+
     public static MainMenuPage initMainMenuPage() {
         return new MainMenuPage().get();
     }
 
     public void goToMainMenuSection() {
         waits.waitForElementToBeClickable(mainMenuButton);
-        Actions actions = new Actions(driver);
-        actions.moveToElement(mainMenuButton).click().build().perform();
+        new Actions(driver)
+                .moveToElement(mainMenuButton)
+                .click()
+                .build().perform();
         waits.waitForElementVisibility(mainMenuHeader);
     }
 
-    protected Waits waits = new Waits();
-
-    private Utils utils = new Utils();
-
     public LoginPage clickOnLogout() {
         waits.waitForElementToBeClickable(logout);
-        Actions actions = new Actions(driver);
-        actions.moveToElement(logout).click().build().perform();
+        new Actions(driver)
+                .moveToElement(logout)
+                .click()
+                .build().perform();
         return new LoginPage().get();
     }
 
