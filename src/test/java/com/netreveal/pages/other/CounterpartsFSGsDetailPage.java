@@ -42,8 +42,7 @@ public class CounterpartsFSGsDetailPage extends CommonNetRevealPage<Counterparts
     }
 
     public void viewFullDetails() {
-        waits.waitForElementToBeClickable(viewDetails);
-        viewDetails.click();
+        waits.waitForElementToBeClickableAndClick(viewDetails);
         waits.waitForElementVisibility(canalDarrivee);
     }
 
@@ -63,8 +62,7 @@ public class CounterpartsFSGsDetailPage extends CommonNetRevealPage<Counterparts
     public void selectTab(String tab) {
         WebElement element = driver.findElement(
                 By.xpath("//ul[@class=\"tabs multipleTabs\"]//a[contains(text(),\"" + tab + "\")]"));
-        waits.waitForElementToBeClickable(element);
-        element.click();
+        waits.waitForElementToBeClickableAndClick(element);
     }
 
     public boolean isSearchForTransactionsMaximized() {

@@ -45,12 +45,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id("loginButton")).click();
     }
 
-    @And("^I select menu option: \"(.*)\" to call screen")
-    public void iSelectMenuOptionToCallPage(String menuItem) throws Throwable {
-        utils.goToMainMenuSection();
-        utils.callScreen(menuItem);
-    }
-
     @Then("^I am on login page$")
     public void iAmOnLoginPage() {
         String xpath = "//body[@class='loginPage']/h1";

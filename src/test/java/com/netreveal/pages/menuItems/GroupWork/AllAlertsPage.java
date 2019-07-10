@@ -124,8 +124,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
+        new Select(elementDropdown).selectByVisibleText(value);
     }
 
     /**
@@ -169,6 +168,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillSearchAlertIdField(String id) {
+        searchAlertId.clear();
         searchAlertId.sendKeys(id);
     }
 
@@ -177,8 +177,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectDescriptionToBeVisible() {
-        waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (!(descriptionCheckbox.isSelected())) {
@@ -200,8 +199,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectDescriptionToBeInvisible() {
-        waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (descriptionCheckbox.isSelected()) {
@@ -250,12 +248,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         int row = 1;
         while (!found) {
             while (row <= 20 && !found) {
-                String path = "(//tr/td[contains(text(),'" + status
-                        + "')]/preceding-sibling::"
+                String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::"
                         + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
-                waits.waitForElementVisibility(By.xpath(path));
-                WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
-                firstAlertInProvidedStatus.click();
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)
                             .moveToElement(backButton)
@@ -282,9 +277,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
-        Select orgUnitDropDown = new Select(organizationUnitDropDown);
         try {
-            orgUnitDropDown.selectByVisibleText(option);
+            new Select(organizationUnitDropDown).selectByVisibleText(option);
             return true;
         } catch (Exception e) {
             return false;

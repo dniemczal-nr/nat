@@ -14,9 +14,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement organizationUnitDropDown;
 
     public boolean isOrgUnitOptionPresent(String option) {
-        Select orgUnitDropDown = new Select(organizationUnitDropDown);
         try {
-            orgUnitDropDown.selectByVisibleText(option);
+            new Select(organizationUnitDropDown).selectByVisibleText(option);
             return true;
         } catch (Exception e) {
             return false;

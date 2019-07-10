@@ -21,3 +21,5 @@ Feature: Keeping the same assigned user of the alert after "Front Office Sollici
     Then I save value of "Assigné à" field on Alert details screen
     When I select action type: "Solliciter Front Office" to save
     Then I assert that "Assigné à" user haven't change
+    And I am on Main Menu
+    And I am logging out
