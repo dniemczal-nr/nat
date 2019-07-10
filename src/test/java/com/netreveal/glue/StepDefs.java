@@ -445,7 +445,7 @@ public class StepDefs {
 
     @When("^I put the transaction's \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
     public void iPutTheTransactionsFromIntoSMBDAcquisitionFolder(String filename, String localDirectory)
-            throws IOException, InterruptedException {
+            throws IOException {
         FileOperations fileOperations = new FileOperations();
         fileOperations.createFolder(localDirectory);
         SvnClient svnClient = new SvnClient();
