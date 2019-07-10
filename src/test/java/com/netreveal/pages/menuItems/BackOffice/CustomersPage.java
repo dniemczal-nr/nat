@@ -80,10 +80,13 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void alertScoreTabInsertFilterCriteria(String timePeriod, String scenarioName, String accountId) {
         waits.waitForElementVisibility(timePeriodFilter);
+        timePeriodFilter.clear();
         timePeriodFilter.sendKeys(timePeriod);
         waits.waitForElementInvisibility(alertDetailsTableProcessing);
+        scenarioNameFilter.clear();
         scenarioNameFilter.sendKeys(scenarioName);
         waits.waitForElementInvisibility(alertDetailsTableProcessing);
+        accountIdFilter.clear();
         accountIdFilter.sendKeys(accountId);
         waits.waitForElementInvisibility(alertDetailsTableProcessing);
     }

@@ -454,11 +454,11 @@ public class StepDefs {
         sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), filename, localDirectory, getNordeaSmbdAcquisitionFolder());
         fileOperations.deleteFile(localDirectory + "/" + filename);
-        Thread.sleep(30_000);
     }
 
     @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
-    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
+    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException,
+            InterruptedException {
         SvnClient svnClient = new SvnClient();
         svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
         SshClient sshClient = new SshClient();
@@ -480,19 +480,13 @@ public class StepDefs {
     public void jobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDbTable(DataTable table)
             throws SQLException {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        List<String> checkNameList = new ArrayList<>();
-        List<String> viewIdList = new ArrayList<>();
-        List<String> checkTimePeriodList = new ArrayList<>();
-        List<String> validList = new ArrayList<>();
-        for (Map<String, String> e : data) {
-            checkNameList.add(e.get("CHECK_NAME"));
-            viewIdList.add(e.get("VIEW_ID"));
-            checkTimePeriodList.add(e.get("CHECK_TIME_PERIOD"));
-            validList.add(e.get("VALID"));
-        }
+        DatabaseConnection databaseConnection = new DatabaseConnection();
         String desiredNumberOfResults = "1";
-        assertThat(new DatabaseConnection().getNumberOfDesiredSmbdDetections(checkNameList.get(0),
-                viewIdList.get(0), checkTimePeriodList.get(0), validList.get(0))).matches(desiredNumberOfResults);
+        for (Map<String, String> e : data) {
+            assertThat(databaseConnection
+                    .getNumberOfDesiredSmbdDetections(e.get("CHECK_NAME"), e.get("VIEW_ID"), e.get("CHECK_TIME_PERIOD"),
+                            e.get("VALID"))).matches(desiredNumberOfResults);
+        }
     }
 
     @When("^I search for the customer: \"(.*)\" and I click on the value in Name column to go to EIM: Customer screen$")
@@ -525,30 +519,26 @@ public class StepDefs {
             accountSourceUniqueIdList.add(e.get("ACCOUNT_SOURCE_UNIQUE_ID"));
         }
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection
-                .getCustomerWithSourceUniqueIdFromCustomersTable(customerSourceUniqueIdList.get(0)))
-                .matches(customerSourceUniqueIdList.get(0));
-        assertThat(databaseConnection
-                .getAccountWithSourceUniqueIdFromAccountsTable(accountSourceUniqueIdList.get(0)))
-                .matches(accountSourceUniqueIdList.get(0));
+        for (String customer : customerSourceUniqueIdList) {
+            assertThat(databaseConnection
+                    .getCustomerWithSourceUniqueIdFromCustomersTable(customer).matches(customer));
+        }
+        for (String account : accountSourceUniqueIdList) {
+            assertThat(databaseConnection
+                    .getAccountWithSourceUniqueIdFromAccountsTable(account).matches(account));
+        }
     }
 
     @Then("^I can see the following detection in Alert Score section:$")
     public void iCanSeeTheFollowingDetectionInAlertScoreSection(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        List<String> timePeriodList = new ArrayList<>();
-        List<String> scenarioNameList = new ArrayList<>();
-        List<String> accountIdList = new ArrayList<>();
-        for (Map<String, String> e : data) {
-            timePeriodList.add(e.get("Time Period"));
-            scenarioNameList.add(e.get("Scenario Name"));
-            accountIdList.add(e.get("Account ID"));
-        }
         customersPage = CustomersPage.initCustomersPage();
-        customersPage.alertScoreTabInsertFilterCriteria(timePeriodList.get(0), scenarioNameList.get(0),
-                accountIdList.get(0));
-        assertThat(customersPage.getFirstMatchingTimePeriod()).matches(timePeriodList.get(0));
-        assertThat(customersPage.getFirstMatchingScenarioName()).matches(scenarioNameList.get(0));
-        assertThat(customersPage.getFirstMatchingAccountId()).matches(accountIdList.get(0));
+        for (Map<String, String> e : data) {
+            customersPage.alertScoreTabInsertFilterCriteria(e.get("Time Period"), e.get("Scenario Name"),
+                    e.get("Account ID"));
+            assertThat(customersPage.getFirstMatchingTimePeriod()).matches(e.get("Time Period"));
+            assertThat(customersPage.getFirstMatchingScenarioName()).matches(e.get("Scenario Name"));
+            assertThat(customersPage.getFirstMatchingAccountId()).matches(e.get("Account ID"));
+        }
     }
 }
