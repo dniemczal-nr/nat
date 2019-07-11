@@ -9,7 +9,6 @@ Feature: Generating the TM alert via SMBD custom configuration for Nordea
     Given I have the information about a Transaction made on Account of a Customer in the DB
       | CUSTOMER_SOURCE_UNIQUE_ID      | ACCOUNT_SOURCE_UNIQUE_ID       |
       | EBE000320-535_UQ_CUST_CB01d_01 | EBE000320-535_UQ_ACCT_CB01d_01 |
-    When I put the transaction's "TRANSACTIONS_20160930.txt" from "smbdTest" into SMBD acquisition folder
     And I put "profiling_detection_ff.sh" from "smbdTest" into bin directory
     And I start the "profiling_detection_ff.sh" script via command line, in the bin directory
     Then Jobs are finished and I am able to see following detection in SMBD_detection DB table

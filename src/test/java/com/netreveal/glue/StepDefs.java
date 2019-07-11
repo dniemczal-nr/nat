@@ -280,20 +280,13 @@ public class StepDefs {
 
     @Given("^I have file \"(.*)\" available in SVN$")
     public void iHaveFileAvailableInSVN(String filename) {
-         assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
+        assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN testBox directory$")
     public void iHaveFileAvailableInSVNTestBoxDirectory(String filename) {
         assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + "/testBox"))
                 .isNotEmpty();
-    }
-
-    @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
-    public void iHaveFileAvailableInSVNDirectory(String filename, String directory) {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename,
-                getSvnMessageDirectory() + "/" + directory)).isNotEmpty();
     }
 
     @When("^I send this \"(.*)\" through NetReveal SVN$")
@@ -350,8 +343,8 @@ public class StepDefs {
     @Then("^I see that \"(.*)\" is highlighted in yellow in the match's entry$")
     public void iSeeThatIsHighlightedInYellowInTheMatchsEntry(String matchText) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
-            assertThat(highlitedText.getText()).containsMatch(matchText);
+        for (WebElement highlightedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
+            assertThat(highlightedText.getText()).containsMatch(matchText);
         }
     }
 
@@ -379,31 +372,58 @@ public class StepDefs {
         }
     }
 
-    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
-    public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws IOException {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
-        assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
-                        getSvnMessageDirectory())).isNotNull();
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
-        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
+    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to \"(.*)\" batch directory using \"(.*)\"$")
+    public void iCopyAndFromSVNToBatchDirectoryUsing(String filename, String filenameFlag, String swiftOrSepaUpperCase,
+                                                     String tempDir) throws IOException {
+        FileOperations fileOperations = new FileOperations();
+        SvnClient svnClient = new SvnClient();
+        SshClient sshClient = new SshClient();
+        fileOperations.deleteFile(filename, tempDir);
+        fileOperations.deleteFile(filenameFlag, tempDir);
+        fileOperations.deleteFolder(tempDir);
+        assertThat(fileOperations.createFolder(tempDir)).isNotNull();
+        assertThat(fileOperations.createFile(filenameFlag, tempDir)).isNotNull();
+        if (swiftOrSepaUpperCase.matches("SEPA")) {
+            assertThat(svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
+                    getSvnMessageDirectory() + "/testBox")).isNotNull();
+            sshClient.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
+                    filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
+            sshClient.uploadBatchFileToTheServerAndWaitForFileToBeProcessed
+                    (getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(), filename,tempDir,
+                            getNordeaQaBatchSepaMessagesDirectory(), (long) 3_600_000);
+        } else {
+            assertThat(svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
+                    getSvnMessageDirectory())).isNotNull();
+            sshClient.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
+                    filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
+            sshClient.uploadBatchFileToTheServerAndWaitForFileToBeProcessed
+                    (getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(), filename, tempDir,
+                            getNordeaQaBatchSwiftMessagesDirectory(), (long) 3_600_000);
+        }
+        fileOperations.deleteFile(filename, tempDir);
+        fileOperations.deleteFile(filenameFlag, tempDir);
+        fileOperations.deleteFolder(tempDir);
     }
 
-    @When("^I copy files \"(.*)\" and \"(.*)\" from SVN to server using temporary directory \"(.*)\"$")
-    public void iCopyFilesAndFromSVNToServerUsingTemporaryDirectory(
+    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to SEPA batch directory using \"(.*)\"$")
+    public void iCopyFilesAndFromSVNToSepaBatchDirectoryUsing(
             String filename, String filenameFlag, String tempDir) throws IOException {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
-        assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
+        FileOperations fileOperations = new FileOperations();
+        SvnClient svnClient = new SvnClient();
+        SshClient sshClient = new SshClient();
+        fileOperations.deleteFile(filename, tempDir);
+        fileOperations.deleteFile(filenameFlag, tempDir);
+        fileOperations.deleteFolder(tempDir);
+//        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
+        assertThat(fileOperations.createFolder(tempDir)).isNotNull();
+        assertThat(svnClient
+                .createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
                         getSvnMessageDirectory() + "/testBox")).isNotNull();
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
-        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
+        assertThat(fileOperations.createFile(filenameFlag, tempDir)).isNotNull();
+        sshClient.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(), filename,
+                tempDir, getNordeaQaBatchSepaMessagesDirectory());
+//        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
+//                filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
     }
 
     @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
@@ -439,8 +459,8 @@ public class StepDefs {
         }
         List<String> checks = new ArrayList<>();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> e : data) {
-            checks.add(e.get("check name"));
+        for (Map<String, String> element : data) {
+            checks.add(element.get("check name"));
         }
         for (String result : databaseConnection.getSepaBatchAlertCheckNameFromDb(filename)) {
             assertThat(checks).contains(result);
@@ -455,22 +475,24 @@ public class StepDefs {
         fileOperations.createFolder(localDirectory);
         SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory,
+                getSvnSmbdTestdataDirectory());
         sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), filename, localDirectory, getNordeaSmbdAcquisitionFolder());
-        fileOperations.deleteFile(localDirectory + "/" + filename);
+        fileOperations.deleteFile(filename, localDirectory);
     }
 
     @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
     public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
         SvnClient svnClient = new SvnClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
         SshClient sshClient = new SshClient();
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory,
+                getSvnSmbdTestdataDirectory());
         sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), scriptname, localDirectory, getNordeaSmbdBinDirectory());
         FileOperations fileOperations = new FileOperations();
-        fileOperations.deleteFile(localDirectory + "/" + scriptname);
-        fileOperations.deleteFile(localDirectory);
+        fileOperations.deleteFile(scriptname, localDirectory);
+        fileOperations.deleteFolder(localDirectory);
     }
 
     @When("^I start the \"(.*)\" script via command line, in the bin directory$")
@@ -486,10 +508,10 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         DatabaseConnection databaseConnection = new DatabaseConnection();
         String desiredNumberOfResults = "1";
-        for (Map<String, String> e : data) {
+        for (Map<String, String> element : data) {
             assertThat(databaseConnection
-                    .getNumberOfDesiredSmbdDetections(e.get("CHECK_NAME"), e.get("VIEW_ID"), e.get("CHECK_TIME_PERIOD"),
-                            e.get("VALID"))).matches(desiredNumberOfResults);
+                    .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"), element.get("CHECK_TIME_PERIOD"),
+                            element.get("VALID"))).matches(desiredNumberOfResults);
         }
     }
 
@@ -518,9 +540,9 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         List<String> customerSourceUniqueIdList = new ArrayList<>();
         List<String> accountSourceUniqueIdList = new ArrayList<>();
-        for (Map<String, String> e : data) {
-            customerSourceUniqueIdList.add(e.get("CUSTOMER_SOURCE_UNIQUE_ID"));
-            accountSourceUniqueIdList.add(e.get("ACCOUNT_SOURCE_UNIQUE_ID"));
+        for (Map<String, String> element : data) {
+            customerSourceUniqueIdList.add(element.get("CUSTOMER_SOURCE_UNIQUE_ID"));
+            accountSourceUniqueIdList.add(element.get("ACCOUNT_SOURCE_UNIQUE_ID"));
         }
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String customer : customerSourceUniqueIdList) {
@@ -537,12 +559,12 @@ public class StepDefs {
     public void iCanSeeTheFollowingDetectionInAlertScoreSection(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         customersPage = CustomersPage.initCustomersPage();
-        for (Map<String, String> e : data) {
-            customersPage.alertScoreTabInsertFilterCriteria(e.get("Time Period"), e.get("Scenario Name"),
-                    e.get("Account ID"));
-            assertThat(customersPage.getFirstMatchingTimePeriod()).matches(e.get("Time Period"));
-            assertThat(customersPage.getFirstMatchingScenarioName()).matches(e.get("Scenario Name"));
-            assertThat(customersPage.getFirstMatchingAccountId()).matches(e.get("Account ID"));
+        for (Map<String, String> element : data) {
+            customersPage.alertScoreTabInsertFilterCriteria(element.get("Time Period"), element.get("Scenario Name"),
+                    element.get("Account ID"));
+            assertThat(customersPage.getFirstMatchingTimePeriod()).matches(element.get("Time Period"));
+            assertThat(customersPage.getFirstMatchingScenarioName()).matches(element.get("Scenario Name"));
+            assertThat(customersPage.getFirstMatchingAccountId()).matches(element.get("Account ID"));
         }
     }
 }

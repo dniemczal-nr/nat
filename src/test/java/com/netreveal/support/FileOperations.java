@@ -11,13 +11,19 @@ public class FileOperations {
         return dir;
     }
 
-    public void deleteFile(String filename) {
-        File file = new File(filename);
-        file.delete();
+    public void deleteFolder(String directory) {
+        File dir = new File (directory);
+        dir.delete();
     }
 
-    public void createFile(String filename, String directory) throws IOException {
+    public File createFile(String filename, String directory) throws IOException {
         File file = new File(directory + "/" + filename);
         file.createNewFile();
+        return file;
+    }
+
+    public void deleteFile(String filename, String directory) {
+        File file = new File(directory + "/" + filename);
+        file.delete();
     }
 }

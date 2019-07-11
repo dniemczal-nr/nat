@@ -3,9 +3,12 @@ package com.netreveal.support;
 import net.schmizz.sshj.SSHClient;
 import net.schmizz.sshj.common.IOUtils;
 import net.schmizz.sshj.connection.channel.direct.Session;
+import net.schmizz.sshj.sftp.RemoteResourceInfo;
+import net.schmizz.sshj.sftp.SFTPClient;
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static com.util.Config.getNordeaSmbdBinDirectory;
@@ -24,6 +27,37 @@ public class SshClient {
         } finally {
             ssh.disconnect();
             ssh.close();
+        }
+    }
+
+    public void uploadBatchFileToTheServerAndWaitForFileToBeProcessed
+            (String hostname, String username, String password, String filename, String localDirectory,
+             String remoteDirectory, Long waitTime) throws IOException {
+        SSHClient ssh = new SSHClient();
+        ssh.addHostKeyVerifier(new PromiscuousVerifier());
+        ssh.connect(hostname);
+        try {
+            ssh.authPassword(username, password);
+            ssh.newSCPFileTransfer().upload(localDirectory + "/" + filename,
+                    remoteDirectory + "/" + filename);
+            waitForFilesToBeProcessed(ssh, filename, remoteDirectory, waitTime);
+        } finally {
+            ssh.disconnect();
+            ssh.close();
+        }
+    }
+
+    private void waitForFilesToBeProcessed(SSHClient ssh, String filename, String remoteDirectory, Long waitTime)
+            throws IOException {
+        SFTPClient sftpClient = ssh.newSFTPClient();
+        long timeout = System.currentTimeMillis() + waitTime;
+        while (System.currentTimeMillis() < timeout) {
+            List<RemoteResourceInfo> files =
+                    sftpClient.ls(remoteDirectory, (resource) -> resource.getName()
+                            .contains(filename));
+            if (files.isEmpty()) {
+                break;
+            }
         }
     }
 
