@@ -7,18 +7,16 @@
 @EBE000320-496
 Feature: Verification of the detection checks connected with index ofac_name
 
-  Background:
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
-    And I am on Main Menu
-
   @ignore
   @12-1
   @Batch
   @SepaBatch
   @Performance
   Scenario: SEPA messages - Batch with 20000 transactions
-    And I have file "testsbox20000.xml" available in SVN
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I have file "testsbox20000.xml" available in SVN testBox directory
     When I copy files "testsbox20000.xml" and "testsbox20000.xml.flag" from SVN to server using temporary directory "batchSepa"
     And I open menu item: "Group Work->All Screening Batches"
     And I search for batch "testsbox20000.xml" and data source: "SWIFT_MX_SEPA_IN"
