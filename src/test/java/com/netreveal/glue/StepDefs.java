@@ -457,8 +457,7 @@ public class StepDefs {
     }
 
     @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
-    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException,
-            InterruptedException {
+    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
         SvnClient svnClient = new SvnClient();
         svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
         SshClient sshClient = new SshClient();
