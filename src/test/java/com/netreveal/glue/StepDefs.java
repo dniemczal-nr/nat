@@ -280,7 +280,7 @@ public class StepDefs {
 
     @Given("^I have file \"(.*)\" available in SVN$")
     public void iHaveFileAvailableInSVN(String filename) {
-         assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
+        assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN testBox directory$")
@@ -439,8 +439,8 @@ public class StepDefs {
         }
         List<String> checks = new ArrayList<>();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> e : data) {
-            checks.add(e.get("check name"));
+        for (Map<String, String> element : data) {
+            checks.add(element.get("check name"));
         }
         for (String result : databaseConnection.getSepaBatchAlertCheckNameFromDb(filename)) {
             assertThat(checks).contains(result);
@@ -448,24 +448,28 @@ public class StepDefs {
         assertThat(checks.size()).isEqualTo(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size());
     }
 
-    @When("^I put the transaction's \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
-    public void iPutTheTransactionsFromIntoSMBDAcquisitionFolder(String filename, String localDirectory)
+    @When("^I put \"(.*)\" and \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
+    public void iPutAndFromIntoSMBDAcquisitionFolder(String filename1, String filename2, String localDirectory)
             throws IOException {
         FileOperations fileOperations = new FileOperations();
         fileOperations.createFolder(localDirectory);
         SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename1, localDirectory);
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename2, localDirectory);
         sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), filename, localDirectory, getNordeaSmbdAcquisitionFolder());
-        fileOperations.deleteFile(localDirectory + "/" + filename);
+                getNordeaSmbdPassword(), filename1, localDirectory, getNordeaSmbdAcquisitionFolder());
+        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
+                getNordeaSmbdPassword(), filename2, localDirectory, getNordeaSmbdAcquisitionFolder());
+        fileOperations.deleteFile(localDirectory + "/" + filename1);
+        fileOperations.deleteFile(localDirectory + "/" + filename2);
     }
 
     @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
     public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
         SvnClient svnClient = new SvnClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
         SshClient sshClient = new SshClient();
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
         sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), scriptname, localDirectory, getNordeaSmbdBinDirectory());
         FileOperations fileOperations = new FileOperations();
@@ -486,10 +490,10 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         DatabaseConnection databaseConnection = new DatabaseConnection();
         String desiredNumberOfResults = "1";
-        for (Map<String, String> e : data) {
+        for (Map<String, String> element : data) {
             assertThat(databaseConnection
-                    .getNumberOfDesiredSmbdDetections(e.get("CHECK_NAME"), e.get("VIEW_ID"), e.get("CHECK_TIME_PERIOD"),
-                            e.get("VALID"))).matches(desiredNumberOfResults);
+                    .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"), element.get("CHECK_TIME_PERIOD"),
+                            element.get("VALID"))).matches(desiredNumberOfResults);
         }
     }
 
@@ -518,9 +522,9 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         List<String> customerSourceUniqueIdList = new ArrayList<>();
         List<String> accountSourceUniqueIdList = new ArrayList<>();
-        for (Map<String, String> e : data) {
-            customerSourceUniqueIdList.add(e.get("CUSTOMER_SOURCE_UNIQUE_ID"));
-            accountSourceUniqueIdList.add(e.get("ACCOUNT_SOURCE_UNIQUE_ID"));
+        for (Map<String, String> element : data) {
+            customerSourceUniqueIdList.add(element.get("CUSTOMER_SOURCE_UNIQUE_ID"));
+            accountSourceUniqueIdList.add(element.get("ACCOUNT_SOURCE_UNIQUE_ID"));
         }
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String customer : customerSourceUniqueIdList) {
@@ -537,12 +541,25 @@ public class StepDefs {
     public void iCanSeeTheFollowingDetectionInAlertScoreSection(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         customersPage = CustomersPage.initCustomersPage();
-        for (Map<String, String> e : data) {
-            customersPage.alertScoreTabInsertFilterCriteria(e.get("Time Period"), e.get("Scenario Name"),
-                    e.get("Account ID"));
-            assertThat(customersPage.getFirstMatchingTimePeriod()).matches(e.get("Time Period"));
-            assertThat(customersPage.getFirstMatchingScenarioName()).matches(e.get("Scenario Name"));
-            assertThat(customersPage.getFirstMatchingAccountId()).matches(e.get("Account ID"));
+        for (Map<String, String> element : data) {
+            customersPage.alertScoreTabInsertFilterCriteria(element.get("Time Period"), element.get("Scenario Name"),
+                    element.get("Account ID"));
+            assertThat(customersPage.getFirstMatchingTimePeriod()).matches(element.get("Time Period"));
+            assertThat(customersPage.getFirstMatchingScenarioName()).matches(element.get("Scenario Name"));
+            assertThat(customersPage.getFirstMatchingAccountId()).matches(element.get("Account ID"));
         }
+    }
+
+    @When("^I click on view hyperlink in Contributing Transactions column next to detection details$")
+    public void iClickOnViewHyperlinkInContributingTransactionsColumnNextToDetectionDetails() {
+        CustomersPage customersPage = new CustomersPage();
+        customersPage.clickOnTheFirstContributingTransactionsView();
+    }
+
+    @Then("^The Contributing Transactions section gets populated with following transactions:$")
+    public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactions(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+
+
     }
 }

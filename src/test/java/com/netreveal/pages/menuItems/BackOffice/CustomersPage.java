@@ -55,6 +55,19 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_processing")
     private WebElement allAlertsTableProcessing;
 
+    @FindBy(xpath = "//td[@class=\" TRANSACTIONS\"][1]")
+    private WebElement firstMatchingContributingTransactions;
+
+    @FindBy(xpath = "//td[@class=\" TRANSACTION_ID\"][1] < DO SPRAWDZENIA-")
+    private WebElement firstMatchingIdFromContributingTransactions;
+
+    @FindBy(xpath = "//td[@class=\" LINKED_AS\"][1] < TO TEZ")
+    private WebElement firstMatchingLinkedAsFromContributingTransactions;
+
+    @FindBy(xpath = "//td[@class=\" UNLINK\"][1] < I TO")
+    private WebElement firstMatchingUnlinkFromContributingTransactions;
+
+
     public boolean verifyCustomerExists(String customerName) {
         waits.waitForElementToBeClickable(customerNameField);
         customerNameField.clear();
@@ -102,6 +115,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         firstMatchingAlertIdentifier.click();
     }
 
+    public void clickOnTheFirstContributingTransactionsView() {
+        waits.waitForElementToBeClickable(firstMatchingContributingTransactions);
+        firstMatchingContributingTransactions.click();
+    }
+
     public String getFirstMatchingTimePeriod() {
         return firstMatchingTimePeriod.getText();
     }
@@ -113,4 +131,17 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public String getFirstMatchingAccountId() {
         return firstMatchingAccountId.getText();
     }
+
+    public String getFirstMatchingIdFromContributingTransactions() {
+        return firstMatchingIdFromContributingTransactions.getText();
+    }
+
+    public String getFirstMatchingLinkedAsFromContributingTransactions() {
+        return firstMatchingLinkedAsFromContributingTransactions.getText();
+    }
+
+    public String getFirstMatchingUnlinkFromContributingTransactions() {
+        return firstMatchingUnlinkFromContributingTransactions.getText();
+    }
+
 }
