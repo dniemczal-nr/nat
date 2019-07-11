@@ -40,11 +40,11 @@ public class SvnClient {
         return message;
     }
 
-    public String getContentFromFileFromSvn(String filename) {
+    public String getMessageFromFileFromSvn(String filename) {
         DAVRepositoryFactory.setup();
         String username = getSvnUsername();
         String password = getSvnPassword();
-        String directory = getSvnSmbdTestdataDirectory();
+        String directory = getSvnMessageDirectory();
         String content = "";
         try {
             SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
@@ -60,7 +60,7 @@ public class SvnClient {
         return content;
     }
 
-    public String getContentFromFileFromSvn(String filename, String directory) {
+    public String getMessageFromFileFromSvn(String filename, String directory) {
         DAVRepositoryFactory.setup();
         String username = getSvnUsername();
         String password = getSvnPassword();
@@ -84,7 +84,7 @@ public class SvnClient {
         String absoluteTempFilenamePath = localDirectory + "/" + filename;
         File txtFile = new File(absoluteTempFilenamePath);
         txtFile.createNewFile();
-        String message = getContentFromFileFromSvn(filename);
+        String message = getMessageFromFileFromSvn(filename);
         Files.write(Paths.get(txtFile.toURI()), message.getBytes(), StandardOpenOption.APPEND);
         return txtFile;
     }

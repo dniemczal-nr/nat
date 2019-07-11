@@ -280,8 +280,13 @@ public class StepDefs {
 
     @Given("^I have file \"(.*)\" available in SVN$")
     public void iHaveFileAvailableInSVN(String filename) {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename)).isNotEmpty();
+         assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
+    }
+
+    @Given("^I have file \"(.*)\" available in SVN testBox directory$")
+    public void iHaveFileAvailableInSVNTestBoxDirectory(String filename) {
+        assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + "/testBox"))
+                .isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
@@ -449,8 +454,8 @@ public class StepDefs {
         FileOperations fileOperations = new FileOperations();
         fileOperations.createFolder(localDirectory);
         SvnClient svnClient = new SvnClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
         SshClient sshClient = new SshClient();
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
         sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), filename, localDirectory, getNordeaSmbdAcquisitionFolder());
         fileOperations.deleteFile(localDirectory + "/" + filename);
