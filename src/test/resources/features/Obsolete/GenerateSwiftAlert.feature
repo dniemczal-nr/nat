@@ -6,7 +6,7 @@
 @P2
 @WLM
 @SWIFT
-Feature: Verification of the batch and real-time SWIFT processing
+Feature: Generate SWIFT alert
 
   Background:
     Given I open NetReveal Environment
@@ -17,10 +17,10 @@ Feature: Verification of the batch and real-time SWIFT processing
   @Batch
   @SwiftBatch
   @Functional
-  Scenario Outline: SWIFT messages - Batch
+  Scenario Outline: Generate SWIFT alert using batch
     And I have file "<filename>" available in SVN
     When I copy "<filename>" and "<filename flag>" from SVN to server using "<temporary directory>"
-    Then I have found matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
+    Then I find matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
     And I see that the match with transaction reference: "<transaction reference>" was created against index: "<index>"
     When I open menu item: "Group Work->Transaction Worklist"
     And I search for an alert with the Transaction Reference: "<transaction reference>"
@@ -38,12 +38,12 @@ Feature: Verification of the batch and real-time SWIFT processing
   @SwiftRealTime
   @SendTestMessage
   @Functional
-  Scenario Outline: SWIFT messages - Real Time
+  Scenario Outline: Generate SWIFT alert using Send Test Message
     And I have file "<filename>" available in SVN
     When I open menu item: "Services Manager->Send Test Message"
     And I send this "<filename>" through NetReveal SVN
     And The message gets successfully processed
-    Then I have found matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
+    Then I find matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
     And I see that the match with transaction reference: "<transaction reference>" was created against index: "<index>"
     When I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"

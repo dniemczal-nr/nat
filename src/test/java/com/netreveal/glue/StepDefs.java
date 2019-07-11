@@ -88,13 +88,13 @@ public class StepDefs {
         mainMenuPage.goToMainMenuSection();
     }
 
-    @When("^I am logging out")
+    @When("^I log out")
     public void iLogOut() {
         loginPage = mainMenuPage.clickOnLogout();
     }
 
-    @When("^On the page User Create I am filling fields with value and random id added to login:$")
-    public void onThePageUserCreateIAmFillingFieldsWithValueAndRandomIdAddedToLogin(DataTable dataTable) {
+    @When("^I provide following values on Create User screen:$")
+    public void iProvideFollowingValuesOnCreateUserScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setUser(list);
@@ -102,48 +102,48 @@ public class StepDefs {
         createUserPage.fillUserFields(simpleSupport.getUser());
     }
 
-    @When("^I am saving User Create$")
-    public void iAmSavingUserCreate() {
+    @When("^I save user details$")
+    public void iSaveUserDetails() {
         createUserPage.saveCreatedUser();
     }
 
-    @When("^I am going to User Create Role Tab$")
-    public void iAmGoingToUserCreateRoleTab() {
+    @When("^I open the Roles tab$")
+    public void iOpenTheRolesTab() {
         userDetailPage = UserDetailPage.initUserDetailPage();
         userDetailPage.goToRolesTab();
     }
 
-    @When("^I am creating user role with values - Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
-    public void iAmCreatingUserCreateRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
+    @When("^I add user role with values - Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
+    public void iAddUserRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
         userDetailPage.grantRole(role, domain, unit);
     }
 
-    @Then("^I am searching created User Login from list$")
-    public void iAmSearchingCreatedUserLoginFromList() {
+    @Then("^I search for the created user on the Users list$")
+    public void iSearchForTheCreatedUserOnTheUsersList() {
         userPage = UserPage.initUserPage();
         userDetailPage = userPage.findUser(simpleSupport.getUser().getLogin());
     }
 
-    @When("^on the page Send Real-Time Message I am filling Message Text field with message$")
-    public void onThePageSendRealTimeMessageIAmFillingMessageTextFieldWithMessage() {
+    @When("^I provide any value for Message Text field$")
+    public void iProvideAnyValueForMessageTextField() {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.fillMessageFieldHardcoded();
     }
 
-    @When("^I am clicking Send on Send Real-Time Message page$")
-    public void iAmClickingSendOnSendRealTimeMessagePage() {
+    @When("^I send the test message$")
+    public void iSendTheTestMessage() {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.clickOnSend();
     }
 
-    @Then("^I am checking success message on Send Real-Time Message page$")
-    public void iAmCheckingSuccessMessageOnSendRealTimeMessagePage() {
+    @Then("^The Action completed successfully message si displayed$")
+    public void theActionCompletedSuccessfullyMessageIsDisplayed() {
         assertThat(sendTestMessagePage.getSuccessMessage())
                 .contains("Action completed successfully");
     }
 
-    @Then("^I am checking success message for all files in svn message directory")
-    public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
+    @Then("^The Action completed successfully message is displayed for all files from the SVN directory")
+    public void theActionCompletedSuccessfullyMessageIsDisplayedForAllFilesFromTheSvnDirectory() {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
     }
@@ -154,13 +154,13 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @Then("^I see at least: \"(.*)\" rows in All Alerts section$")
-    public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
+    @Then("^I see at least: \"(.*)\" rows in Matching Alerts section$")
+    public void iSeeAtLeastRowsInMatchingAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    @When("^I am providing and submitting a search criteria on All Alerts:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
+    @When("^I provide and submit a search criteria on All Alerts screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllAlertsScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
@@ -194,14 +194,14 @@ public class StepDefs {
         commonNetRevealPage.searchUsingFreeTextSearch(name);
     }
 
-    @Then("^I should see \"(.*)\" as \"(.*)\" on search results$")
-    public void iShouldSeeAsOnSearchResults(String name, String type) {
+    @Then("^I see \"(.*)\" as \"(.*)\" on search results$")
+    public void iSeeAsOnSearchResults(String name, String type) {
         freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
         assertThat(freeTextSearchPage.findRowMachingNameAndTypeInSearchResults(name, type) >= 0);
     }
 
-    @Then("^I should be able to open and close the show more section of the free text search$")
-    public void iShouldBeAbleToOpenAndCloseTheShowMoreSectionOfTheFreeTextSearch() {
+    @Then("^I am able to open and close the show more section of the free text search$")
+    public void iAmAbleToOpenAndCloseTheShowMoreSectionOfTheFreeTextSearch() {
         freeTextSearchPage.openAndCloseTheShowMoreSectionOfTheFreeTextSearch();
     }
 
@@ -217,8 +217,8 @@ public class StepDefs {
         assertThat(accountsPage.verifyCustomerExists(accountName));
     }
 
-    @Then("^I see multiple Organization Unit on Create Alert:$")
-    public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable) {
+    @Then("^I see multiple Organization Unit on Create Alert screen:$")
+    public void iSeeMultipleOrganizationUnitOnCreateAlertScreen(DataTable dataTable) {
         List<String> organizationUnitOptionList = dataTable.asList(String.class);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         for (String orgUnitOption : organizationUnitOptionList) {
@@ -226,8 +226,8 @@ public class StepDefs {
         }
     }
 
-    @When("^I am providing and submitting a search criteria on Create Alert:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable) {
+    @When("^I provide and submit following values on Create Alert screen:$")
+    public void iProvideAndSubmitFollowingValuesOnCreateAlertScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
@@ -258,8 +258,8 @@ public class StepDefs {
         utils.unzip(path.toString(), unzipPath);
     }
 
-    @Then("^The Dow Jones was imported successfully$")
-    public void theDowJonesWasImportedSuccessfully() {
+    @Then("^The Dow Jones list is imported successfully$")
+    public void theDowJonesListIsImportedSuccessfully() {
         assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
     }
 
@@ -272,8 +272,8 @@ public class StepDefs {
         utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(), path.toString());
     }
 
-    @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")
-    public void iCheckIfThereIsWordInTheFile(String word, String filePath) throws IOException {
+    @Then("^I check if there is a word \"(.*)\" in the file \"(.*)\"$")
+    public void iCheckIfThereIsAWordInTheFile(String word, String filePath) throws IOException {
         Utils utils = new Utils();
         Path tempPath = Paths.get(filePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
@@ -347,8 +347,8 @@ public class StepDefs {
         }
     }
 
-    @Then("^I have found matching entry with transaction reference: \"(.*)\" and check name: \"(.*)\" in database$")
-    public void iHaveFoundMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
+    @Then("^I find matching entry with transaction reference: \"(.*)\" and check name: \"(.*)\" in database$")
+    public void iFindMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         assertThat(databaseConnection.getSwiftAlertCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
@@ -406,8 +406,8 @@ public class StepDefs {
         allScreeningBatchesPage.clickSubmitButton();
     }
 
-    @Then("^I have found \"(.*)\" alerts generated by \"(.*)\" in database$")
-    public void iHaveFoundAlertsGeneratedByInDatabase(Long numberOfAlerts, String filename) throws SQLException {
+    @Then("^I find \"(.*)\" alerts generated by \"(.*)\" in database$")
+    public void iFindAlertsGeneratedByInDatabase(Long numberOfAlerts, String filename) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         assertThat(databaseConnection.getNumberOfAlertsGeneratedByOneBatchMessage(filename)).isEqualTo(numberOfAlerts);
     }
@@ -420,8 +420,8 @@ public class StepDefs {
         assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).matches(numberOfRecords);
     }
 
-    @Then("^In DB I found matches triggered by \"(.*)\" batch file against following checks using \"(.*)\" index:$")
-    public void inDBIFoundMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
+    @Then("^In DB I find matches triggered by \"(.*)\" batch file against following checks using \"(.*)\" index:$")
+    public void inDBIFindMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {

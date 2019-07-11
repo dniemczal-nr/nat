@@ -6,21 +6,22 @@
 @CrossVerticals
 @Alerts
 
-Feature: Find alerts of all possible types on All Alerts screen
+Feature: Find alerts of all possible types
 
   Background:
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+
 
   @1-1
-  Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
-    When I am providing and submitting a search criteria on All Alerts:
+  Scenario Outline: Find alert of type: <Type/Sub-Type>, <Alert Source> on All Alerts screen
+    When I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
       | field         | value           |
       | Type/Sub-Type | <Type/Sub-Type> |
       | Alert Source  | <Alert Source>  |
-    Then I see at least: "2" rows in All Alerts section
+    Then I see at least: "2" rows in Matching Alerts section
 
     Examples:
       | Type/Sub-Type          | Alert Source |

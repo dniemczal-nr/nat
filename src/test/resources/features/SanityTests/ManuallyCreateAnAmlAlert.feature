@@ -17,7 +17,7 @@ Feature: Manually create an AML alert
   @4-1
   Scenario: Manually create an AML - Susp Activity alert
     When I open menu item: "My Work->My Alerts->Create Alert"
-    Then I see multiple Organization Unit on Create Alert:
+    Then I see multiple Organization Unit on Create Alert screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -63,7 +63,7 @@ Feature: Manually create an AML alert
       | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
-    When I am providing and submitting a search criteria on Create Alert:
+    When I provide and submit following values on Create Alert screen:
       | field             | value                     |
       | Description       | [AUTOTEST] Testing        |
       | Type/Sub-Type     | AML - Suspicious Activity |

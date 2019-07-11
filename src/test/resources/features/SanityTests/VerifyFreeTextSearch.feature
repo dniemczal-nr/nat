@@ -7,7 +7,7 @@
 @BasePlat
 @Search
 
-Feature: NetReveal Free Text Search Verification
+Feature: Verify free text search
 
   Background:
     Given I open NetReveal Environment
@@ -20,10 +20,10 @@ Feature: NetReveal Free Text Search Verification
     And I verify that the account: "PEMBROKE DIEHL-6-19920522" exists
 
   @5-1
-  Scenario Outline:
+  Scenario Outline: Verify searching for <name> via free text search
     When I search for "<name>" using free text search
-    Then I should see "<name>" as "<type>" on search results
-    And I should be able to open and close the show more section of the free text search
+    Then I see "<name>" as "<type>" on search results
+    And I am able to open and close the show more section of the free text search
     Examples:
       | name                      | type     |
       | AMERY MEDLOCK             | Customer |

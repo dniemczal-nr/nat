@@ -13,10 +13,10 @@ Feature: Send value hardcoded in test via Send Test Message
     Given I open NetReveal Environment
 
   @11-1
-  Scenario: A test for NetReveal real time transactions message sending
+  Scenario: Send value hardcoded in test via Send Test Message
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
-    When on the page Send Real-Time Message I am filling Message Text field with message
-    When I am clicking Send on Send Real-Time Message page
-    Then I am checking success message on Send Real-Time Message page
+    When I provide any value for Message Text field
+    When I send the test message
+    Then The Action completed successfully message si displayed

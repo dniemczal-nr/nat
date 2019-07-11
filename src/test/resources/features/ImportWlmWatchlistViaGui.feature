@@ -6,16 +6,14 @@
 @WLM
 @DowJones
 
-Feature: Import Dow Jones list via GUI
+Feature: Import WLM watchlist via GUI
 
-  Background:
+  @9-1
+  Scenario: Import Dow Jones list via GUI
     Given I download Dow Jones test file to "temp/Watchilst.zip" and unzip it into "TestFiles" folder
     And I open NetReveal Environment
     And I log into NetReveal as "admin"
-
-  @9-1
-  Scenario: A test for importing Dow Jones
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->DowJones PFA"
     And I select watchlist file to import from "TestFiles/Watchlist/AutomationDJ/PFA2_201304162200_D.xml" in a "Daily Incremental" mode
-    Then The Dow Jones was imported successfully
+    Then The Dow Jones list is imported successfully

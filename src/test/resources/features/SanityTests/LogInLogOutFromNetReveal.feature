@@ -12,8 +12,8 @@ Feature: Log in and log out from NetReveal
     Given I open NetReveal Environment
 
   @3-1
-  Scenario: Log in and log out from NetReveal
+  Scenario: Log in and log out from NetReveal as Admin
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I am logging out
+    And I log out
     Then I am on the NetReveal LoginPage

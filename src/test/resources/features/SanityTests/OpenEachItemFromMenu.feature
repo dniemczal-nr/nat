@@ -3,7 +3,7 @@
 @7
 @NetReveal
 @P1
-@BasePlar
+@BasePlat
 @MainMenu
 
 Feature: Open each item from menu
@@ -13,12 +13,12 @@ Feature: Open each item from menu
     When I log into NetReveal as "admin"
 
   @7-1
-  Scenario Outline: Open each item from menu and verify that all of them are displayed correctly
+  Scenario Outline: Open <page> item from menu and verify that it is displayed correctly
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu
-    And I am logging out
+    And I log out
     Examples:
       | page                                                                          | title                                             |
       | My Work->My Alerts->My Active Alerts                                          | EIM: My Alerts                                    |

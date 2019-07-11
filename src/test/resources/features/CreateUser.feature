@@ -12,25 +12,25 @@ Feature: Create user
     Given I open NetReveal Environment
 
   @8-1
-  Scenario Outline: A test for NetReveal User Creation with <Role> Role
+  Scenario Outline: Create User with <Role> role
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Create User"
-    And On the page User Create I am filling fields with value and random id added to login:
+    And I provide following values on Create User screen:
       | field            | value              |
       | Login            | <Login>            |
       | Password         | <Password>         |
       | Confirm Password | <Confirm Password> |
       | First Name       | <First Name>       |
       | Last Name        | <Last Name>        |
-    And I am saving User Create
-    And I am going to User Create Role Tab
-    And I am creating user role with values - Role: "<Role>", Domain: "<Domain>", Organization Unit: "<Org_Unit>"
+    And I save user details
+    And I open the Roles tab
+    And I add user role with values - Role: "<Role>", Domain: "<Domain>", Organization Unit: "<Org_Unit>"
     Then I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
-    And I am searching created User Login from list
+    And I search for the created user on the Users list
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | Login                 | Password  | Confirm Password | First Name | Last Name         | Role                  | Domain | Org_Unit     |
