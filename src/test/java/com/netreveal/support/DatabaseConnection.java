@@ -158,8 +158,8 @@ public class DatabaseConnection {
         String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by id desc)"
                 + "select ah.alert_identifier "
                 + "from "
-                + "alerting_transaction at, "
-                + "alert_header1 ah "
+                + "alert_header ah "
+                + "alerting_transaction1 at, "
                 + "where "
                 + "at.txn_id = ah.at_message_identifier "
                 + "and at.content like '%20 = "
@@ -246,13 +246,79 @@ public class DatabaseConnection {
         return dbIndexNameResultList;
     }
 
-    public void waitForAlertsToBeGenerated(Long desiredNumberOfAlerts, String filename) throws SQLException {
-        long waitTime = 3600000;
-        long timeout = System.currentTimeMillis() + waitTime;
-        while (System.currentTimeMillis() < timeout) {
-            if (desiredNumberOfAlerts.equals(getNumberOfAlertsGeneratedByOneBatchMessage(filename))) {
-                break;
-            }
+    public String getSepaBatchNameFromDb(String filename) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "with batch_info1 as (select * from batch_info order by start_time desc) "
+                + "select "
+                + "batch_name "
+                + "from "
+                + "batch_info1 "
+                + "where batch_name like '%"
+                + filename + "%'"
+                + "and rownum = 1";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbBatchName = null;
+        while (rset.next()) {
+            dbBatchName = rset.getString("BATCH_NAME");
         }
+        closeConnection();
+        return dbBatchName;
+    }
+
+    public String getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
+                                                 String valid) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "with SMBD_detection1 as (select * from SMBD_detection order by DETECTION_TIMESTAMP desc) "
+                + "select count(*) "
+                + "from "
+                + "SMBD_detection1 "
+                + "where CHECK_NAME ='"
+                + checkName + "'"
+                + "and VIEW_ID = '"
+                + viewId + "'"
+                + "and CHECK_TIME_PERIOD = '"
+                + checkTimePeriod + "'"
+                + "and VALID = '"
+                + valid + "'"
+                + "and rownum = 1";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String resultCount = null;
+        while (rset.next()) {
+            resultCount = rset.getString("COUNT(*)");
+        }
+        closeConnection();
+        return resultCount;
+    }
+
+    public String getCustomerWithSourceUniqueIdFromCustomersTable(String customerId) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "select CUSTOMER_ID from customers "
+                + "where CUSTOMER_SOURCE_UNIQUE_ID = '"
+                + customerId + "'";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbCustomer = null;
+        while (rset.next()) {
+            dbCustomer = rset.getString("CUSTOMER_ID");
+        }
+        closeConnection();
+        return dbCustomer;
+    }
+
+    public String getAccountWithSourceUniqueIdFromAccountsTable(String accountId) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "select ACCOUNT_ID from accounts "
+                + "where ACCOUNT_SOURCE_UNIQUE_ID = '"
+                + accountId + "'";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbAccount = null;
+        while (rset.next()) {
+            dbAccount = rset.getString("ACCOUNT_ID");
+        }
+        closeConnection();
+        return dbAccount;
     }
 }

@@ -18,6 +18,7 @@ public class Constants {
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
+    public static final String sSvnSmbdTestdataDirectory = "svnSmbdTestdataDirectory";
 
     public static final String sNordeaQaUsername = "nordeaQaUsername";
     public static final String sNordeaQaPassword = "nordeaQaPassword";
@@ -26,9 +27,16 @@ public class Constants {
     public static final String sNordeaQaUiNorkomLogDirectory = "nordeaQaUiNorkomLogDirectory";
     public static final String sNordeaQaUiHostname = "nordeaQaUiHostname";
     public static final String sNordeaQaBatchSwiftMessagesDirectory = "nordeaQaBatchSwiftMessagesDirectory";
+    public static final String sNordeaQaBatchSepaMessagesDirectory = "nordeaQaBatchSepaMessagesDirectory";
     public static final String sNordeaDevHostname = "NordeaDevHostname";
+    public static final String sNordeaHostname = "nordeaHostname";
     public static final String sNordeaDevBatchSwiftMessagesDirectory = "NordeaDevBatchSwiftMessagesDirectory";
     public static final String sNordeaDevBatchSepaMessagesDirectory = "NordeaDevBatchSepaMessagesDirectory";
+    public static final String sNordeaSmbdAcquisitionFolder = "nordeaSmbdAcquisitionFolder";
+    public static final String sNordeaSmbdBinDirectory = "nordeaSmbdBinDirectory";
+    public static final String sNordeaSmbdHostname = "nordeaSmbdHostname";
+    public static final String sNordeaSmbdUsername = "nordeaSmbdUsername";
+    public static final String sNordeaSmbdPassword = "nordeaSmbdPassword";
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";

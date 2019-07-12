@@ -11,9 +11,7 @@ import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
-import com.netreveal.support.DatabaseConnection;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -165,8 +163,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAllAlertsFields(simpleSupport
-                .getAllAlerts());
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
         allAlertsPage.clickSearch();
     }
 
@@ -184,6 +181,7 @@ public class StepDefs {
                 || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
             assertThat(commonNetRevealPage.getHeader().getText().contains(title));
         } else {
+            mainMenuPage.closeMenu();
             assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
         }
     }
@@ -207,14 +205,12 @@ public class StepDefs {
 
     @Then("^I verify that the customer: \"(.*)\" exists$")
     public void iVerifyThatTheCustomerExists(String customerName) {
-        iAmOnMainMenu();
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.verifyCustomerExists(customerName));
     }
 
     @Then("^I verify that the account: \"(.*)\" exists$")
     public void iVerifyThatTheAccountExists(String accountName) {
-        iAmOnMainMenu();
         accountsPage = AccountsPage.initAccountsPage();
         assertThat(accountsPage.verifyCustomerExists(accountName));
     }
@@ -284,8 +280,20 @@ public class StepDefs {
 
     @Given("^I have file \"(.*)\" available in SVN$")
     public void iHaveFileAvailableInSVN(String filename) {
+         assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
+    }
+
+    @Given("^I have file \"(.*)\" available in SVN testBox directory$")
+    public void iHaveFileAvailableInSVNTestBoxDirectory(String filename) {
+        assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + "/testBox"))
+                .isNotEmpty();
+    }
+
+    @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
+    public void iHaveFileAvailableInSVNDirectory(String filename, String directory) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename)).isNotEmpty();
+        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename,
+                getSvnMessageDirectory() + "/" + directory)).isNotEmpty();
     }
 
     @When("^I send this \"(.*)\" through NetReveal SVN$")
@@ -319,8 +327,7 @@ public class StepDefs {
     public void iClickOnTheHyperlinkOfTheNewestBatchAlertContaining(
             String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getSwiftBatchAlertIdFromDb(transactionReference)).isNotEmpty();
+        assertThat(new DatabaseConnection().getSwiftBatchAlertIdFromDb(transactionReference)).isNotEmpty();
         transactionWorklistPage.clickSearchedBatchAlertHyperlink(transactionReference);
     }
 
@@ -328,8 +335,7 @@ public class StepDefs {
     public void iClickOnTheHyperlinkOfTheNewestRtAlertContaining(
             String transactionReference) throws SQLException {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getSwiftRealTimeAlertIdFromDb(transactionReference)).isNotEmpty();
+        assertThat(new DatabaseConnection().getSwiftRealTimeAlertIdFromDb(transactionReference)).isNotEmpty();
         transactionWorklistPage.clickSearchedRealTimeAlertHyperlink(transactionReference);
     }
 
@@ -374,32 +380,34 @@ public class StepDefs {
     }
 
     @When("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
-    public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws Throwable {
+    public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws IOException {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir).exists());
+        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
         assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir).exists());
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
+                        getSvnMessageDirectory())).isNotNull();
+        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaDevBatchSwiftMessagesDirectory());
+                filename, filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
     }
 
     @When("^I copy files \"(.*)\" and \"(.*)\" from SVN to server using temporary directory \"(.*)\"$")
     public void iCopyFilesAndFromSVNToServerUsingTemporaryDirectory(
-            String filename, String filenameFlag, String tempDir) throws Throwable {
+            String filename, String filenameFlag, String tempDir) throws IOException {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir).exists());
+        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
         assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir).exists());
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir).exists());
+                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
+                        getSvnMessageDirectory() + "/testBox")).isNotNull();
+        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
         sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaDevBatchSepaMessagesDirectory());
+                filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
     }
 
-    @When("^I search for batch \"(.*)\" and data source index: \"(.*)\"$")
-    public void iSearchForBatchDataSourceAndIndexAndStatus(String filename, String dataSource) {
+    @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
+    public void iSearchForBatchAndDataSource(String filename, String dataSource) throws SQLException {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         SimpleSupport simpleSupport = new SimpleSupport();
         allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateToday()));
@@ -409,18 +417,15 @@ public class StepDefs {
     }
 
     @Then("^I have found \"(.*)\" alerts generated by \"(.*)\" in database$")
-    public void iHaveFoundAlertsGeneratedByInDatabase(Long numberOfAlerts, String filename) throws Throwable {
-        DatabaseConnection databaseConnection = new DatabaseConnection();
-        databaseConnection.waitForAlertsToBeGenerated(numberOfAlerts, filename);
-        assertThat(databaseConnection.getNumberOfAlertsGeneratedByOneBatchMessage(filename)).isAtLeast(numberOfAlerts);
+    public void iHaveFoundAlertsGeneratedByInDatabase(Long numberOfAlerts, String filename) throws SQLException {
+        assertThat(new DatabaseConnection().getNumberOfAlertsGeneratedByOneBatchMessage(filename))
+                .isEqualTo(numberOfAlerts);
     }
 
     @Then("^Searched batch has \"(.*)\" alerts and \"(.*)\" records assigned to it$")
-    public void searchedBatchHasAlertsAndRecordsAssignedToIt(String numberOfAlerts, String numberOfRecords)
-            throws InterruptedException {
+    public void searchedBatchHasAlertsAndRecordsAssignedToIt(String numberOfAlerts, String numberOfRecords) {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
-        allScreeningBatchesPage.waitForNumberOfRecordsToBeGeneratedInGui(numberOfAlerts);
-        allScreeningBatchesPage.waitForNumberOfRecordsToBeGeneratedInGui(numberOfRecords);
+        allScreeningBatchesPage.waitForBatchStatusToChangeFromRunning();
         assertThat(allScreeningBatchesPage.getNumberOfAlertsFromGui()).matches(numberOfAlerts);
         assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).matches(numberOfRecords);
     }
@@ -430,7 +435,7 @@ public class StepDefs {
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
-            assertThat(result.matches(index));
+            assertThat(result).matches(index);
         }
         List<String> checks = new ArrayList<>();
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
@@ -441,5 +446,103 @@ public class StepDefs {
             assertThat(checks).contains(result);
         }
         assertThat(checks.size()).isEqualTo(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size());
+    }
+
+    @When("^I put the transaction's \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
+    public void iPutTheTransactionsFromIntoSMBDAcquisitionFolder(String filename, String localDirectory)
+            throws IOException {
+        FileOperations fileOperations = new FileOperations();
+        fileOperations.createFolder(localDirectory);
+        SvnClient svnClient = new SvnClient();
+        SshClient sshClient = new SshClient();
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
+        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
+                getNordeaSmbdPassword(), filename, localDirectory, getNordeaSmbdAcquisitionFolder());
+        fileOperations.deleteFile(localDirectory + "/" + filename);
+    }
+
+    @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
+    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
+        SvnClient svnClient = new SvnClient();
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
+        SshClient sshClient = new SshClient();
+        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
+                getNordeaSmbdPassword(), scriptname, localDirectory, getNordeaSmbdBinDirectory());
+        FileOperations fileOperations = new FileOperations();
+        fileOperations.deleteFile(localDirectory + "/" + scriptname);
+        fileOperations.deleteFile(localDirectory);
+    }
+
+    @When("^I start the \"(.*)\" script via command line, in the bin directory$")
+    public void iStartTheScriptViaCommandLineInTheBinDirectory(String scriptname) throws IOException {
+        SshClient sshClient = new SshClient();
+        sshClient.loginToRemoteServerAndRunScript(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
+                getNordeaSmbdPassword(), scriptname);
+    }
+
+    @Then("^Jobs are finished and I am able to see following detection in SMBD_detection DB table$")
+    public void jobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDbTable(DataTable table)
+            throws SQLException {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        String desiredNumberOfResults = "1";
+        for (Map<String, String> e : data) {
+            assertThat(databaseConnection
+                    .getNumberOfDesiredSmbdDetections(e.get("CHECK_NAME"), e.get("VIEW_ID"), e.get("CHECK_TIME_PERIOD"),
+                            e.get("VALID"))).matches(desiredNumberOfResults);
+        }
+    }
+
+    @When("^I search for the customer: \"(.*)\" and I click on the value in Name column to go to EIM: Customer screen$")
+    public void iSearchForTheCustomerAndIClickOnTheValueInNameColumnToGoToEIMCustomerScreen(String customerID) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById(customerID);
+    }
+
+    @When("^I open the Alerts tab$")
+    public void iOpenTheAlertsTab() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.openAlertsTab();
+    }
+
+    @When("^I click on the Alert Identifier value with description \"(.*)\" to open alert displayed on the list$")
+    public void iClickOnTheAlertIdentifierValueWithDescriptionToOpenAlertDisplayedOnTheList(String description) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.alertTabInsertFilterCriteria(description);
+        customersPage.clickOnTheFirstAlert();
+    }
+
+    @Given("^I have the information about a Transaction made on Account of a Customer in the DB$")
+    public void iHaveTheInformationAboutATransactionMadeOnAccountOfACustomerInTheDb(DataTable table)
+            throws SQLException {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        List<String> customerSourceUniqueIdList = new ArrayList<>();
+        List<String> accountSourceUniqueIdList = new ArrayList<>();
+        for (Map<String, String> e : data) {
+            customerSourceUniqueIdList.add(e.get("CUSTOMER_SOURCE_UNIQUE_ID"));
+            accountSourceUniqueIdList.add(e.get("ACCOUNT_SOURCE_UNIQUE_ID"));
+        }
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        for (String customer : customerSourceUniqueIdList) {
+            assertThat(databaseConnection
+                    .getCustomerWithSourceUniqueIdFromCustomersTable(customer).matches(customer));
+        }
+        for (String account : accountSourceUniqueIdList) {
+            assertThat(databaseConnection
+                    .getAccountWithSourceUniqueIdFromAccountsTable(account).matches(account));
+        }
+    }
+
+    @Then("^I can see the following detection in Alert Score section:$")
+    public void iCanSeeTheFollowingDetectionInAlertScoreSection(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        customersPage = CustomersPage.initCustomersPage();
+        for (Map<String, String> e : data) {
+            customersPage.alertScoreTabInsertFilterCriteria(e.get("Time Period"), e.get("Scenario Name"),
+                    e.get("Account ID"));
+            assertThat(customersPage.getFirstMatchingTimePeriod()).matches(e.get("Time Period"));
+            assertThat(customersPage.getFirstMatchingScenarioName()).matches(e.get("Scenario Name"));
+            assertThat(customersPage.getFirstMatchingAccountId()).matches(e.get("Account ID"));
+        }
     }
 }

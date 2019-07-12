@@ -224,7 +224,7 @@
                 </executions>
                 <configuration>
                     <outputXML>true</outputXML>
-                    <failOnWarning>true</failOnWarning>
+                    <failOnWarning>false</failOnWarning>
                     <ignoreNonCompile>true</ignoreNonCompile>
                     <usedDependencies>io.qameta.allure:allure-cucumber-jvm</usedDependencies>
                 </configuration>

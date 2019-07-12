@@ -1,12 +1,8 @@
 package com.netreveal.support;
 
-import java.sql.Timestamp;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class SimpleSupport {
 
@@ -78,9 +74,16 @@ public class SimpleSupport {
         return dateFormat.format(date);
     }
 
-    public Date currentTimeStamp() {
-        Date date = new Date();
-        long time = date.getTime();
-        return new Timestamp(time);
+    public Date getCurrentTimeStamp() {
+        return new java.sql.Timestamp(dateToday().getTime());
+    }
+
+    public void sleep(long sleepTimeMillis) {
+        long timeout = System.currentTimeMillis() + sleepTimeMillis;
+        while (true) {
+            if (System.currentTimeMillis() >= timeout) {
+                break;
+            }
+        }
     }
 }

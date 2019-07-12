@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.ServicesManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.util.Config;
 import net.schmizz.sshj.SSHClient;
 import net.schmizz.sshj.sftp.RemoteResourceInfo;
 import net.schmizz.sshj.sftp.SFTPClient;
@@ -144,7 +143,27 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         DAVRepositoryFactory.setup();
         String username = getSvnUsername();
         String password = getSvnPassword();
-        String directory = Config.getSvnMessageDirectory();
+        String directory = getSvnMessageDirectory();
+        String message = "";
+        try {
+            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
+                    password.toCharArray());
+            repository.setAuthenticationManager(authManager);
+            Map fileProperties = new HashMap();
+            Collection entries = repository.getDir("", -1, null, (Collection) null);
+            message = getFileContentFromSvn(entries, fileProperties, repository, filename);
+        } catch (SVNException | IOException e) {
+            e.printStackTrace();
+        }
+        return message;
+    }
+
+
+    public String getMessageFromFileFromSvn(String filename, String directory) {
+        DAVRepositoryFactory.setup();
+        String username = getSvnUsername();
+        String password = getSvnPassword();
         String message = "";
         try {
             SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
@@ -189,11 +208,11 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
     }
 
     public File createTempTxtFileAndFillItWithTextFromMessageFromSvn(
-            String filename, String tempDir) throws IOException {
+            String filename, String tempDir, String sepaDirectory) throws IOException {
         String absoluteTempFilenamePath = tempDir + "/" + filename;
         File txtFile = new File(absoluteTempFilenamePath);
         txtFile.createNewFile();
-        String message = getMessageFromFileFromSvn(filename);
+        String message = getMessageFromFileFromSvn(filename, sepaDirectory);
         Files.write(Paths.get(txtFile.toURI()), message.getBytes(), StandardOpenOption.APPEND);
         return txtFile;
     }
@@ -219,7 +238,7 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
             String batchMessagesFinalDirectory) throws IOException {
         SSHClient ssh = new SSHClient();
         ssh.addHostKeyVerifier(new PromiscuousVerifier());
-        ssh.connect(getNordeaDevHostname());
+        ssh.connect(getNordeaHostname());
         try {
             ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
             ssh.newSCPFileTransfer().upload(tempDir + "/" + filename,

@@ -1,21 +1,24 @@
-#mvn clean verify -Dtags="@MainMenu" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@7" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@7
 @NetReveal
-@NetRevealSanity
 @P1
-@NoWLM
+@BasePlar
 @MainMenu
 
-Feature: NetReveal Menu Items test
+Feature: Open each item from menu
 
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
 
-  Scenario Outline: A test for asserting that all of the menu items are displayed correctly
+  @7-1
+  Scenario Outline: Open each item from menu and verify that all of them are displayed correctly
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | page                                                                          | title                                             |
       | My Work->My Alerts->My Active Alerts                                          | EIM: My Alerts                                    |
@@ -207,7 +210,7 @@ Feature: NetReveal Menu Items test
       | Services Manager->Send Test Message                                           | Send Real-Time Message                            |
       | Services Manager->Error Log                                                   | Services Manager Error Log                        |
       | Services Manager->Operations->Monitoring Configuration                        | Operations Monitoring Details                     |
-      | Services Manager->Operations->Monitoring                                      |                                                   |
+#      | Services Manager->Operations->Monitoring                                      |                                                   |
       | Services Manager->Acquisition Progress                                        | Acquisition Progress                              |
       | Services Manager->Acquisition Results                                         | Check Alerts after acquisition                    |
 

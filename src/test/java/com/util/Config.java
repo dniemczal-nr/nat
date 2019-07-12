@@ -100,6 +100,10 @@ public class Config {
         return getProperty(sSVNMessageDirectory, false);
     }
 
+    public static String getSvnSmbdTestdataDirectory() {
+        return getProperty(sSvnSmbdTestdataDirectory, false);
+    }
+
     public static String getNordeaQaUsername() {
         return getProperty(sNordeaQaUsername, false);
     }
@@ -121,11 +125,19 @@ public class Config {
     }
 
     public static String getNordeaQaBatchHostname() {
-        return getProperty(sNordeaQaBatchHostname, false);
+        return getProperty(sNordeaQaBatchHostname, true);
+    }
+
+    public static String getNordeaHostname() {
+        return getProperty(sNordeaHostname, true);
     }
 
     public static String getNordeaQaBatchSwiftMessagesDirectory() {
-        return getProperty(sNordeaQaBatchSwiftMessagesDirectory, false);
+        return getProperty(sNordeaQaBatchSwiftMessagesDirectory, true);
+    }
+
+    public static String getNordeaQaBatchSepaMessagesDirectory() {
+        return getProperty(sNordeaQaBatchSepaMessagesDirectory, true);
     }
 
     public static String getUserDataAdminUsername() {
@@ -154,5 +166,25 @@ public class Config {
 
     public static String getNordeaDevBatchSepaMessagesDirectory() {
         return getProperty(sNordeaDevBatchSepaMessagesDirectory, true);
+    }
+
+    public static String getNordeaSmbdAcquisitionFolder() {
+        return getProperty(sNordeaSmbdAcquisitionFolder, false);
+    }
+
+    public static String getNordeaSmbdBinDirectory() {
+        return getProperty(sNordeaSmbdBinDirectory, false);
+    }
+
+    public static String getNordeaSmbdHostname() {
+        return getProperty(sNordeaSmbdHostname, false);
+    }
+
+    public static String getNordeaSmbdUsername() {
+        return getProperty(sNordeaSmbdUsername, false);
+    }
+
+    public static String getNordeaSmbdPassword() {
+        return getProperty(sNordeaSmbdPassword, false);
     }
 }

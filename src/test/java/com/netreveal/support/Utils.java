@@ -100,6 +100,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
@@ -109,15 +110,17 @@ public class Utils extends BasePage<Utils> {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementVisibility(By.linkText(menuPath.get(i)));
+                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
                 WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
                 clickActionForElement(menuElement, menuPath.get(i + 1));
             } else {
-                By submenuItem = (By.xpath("//a[contains(text(),\"" + menuPath.get(i - 1)
-                        + "\")]/parent::li//a[contains(text(),\"" + menuPath.get(i) + "\")]"));
+                By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
+                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
-                if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                if (i == menuPath.size() - 1) { // last menu option must be clicked
+                    ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    waits.waitForElementToBeClickable(menuElement);
                     menuElement.click();
                 } else {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
@@ -224,7 +227,6 @@ public class Utils extends BasePage<Utils> {
             Properties prop = new Properties();
             String propFileName = new File(System.getProperty("workspace") + "/"
                     + System.getProperty("projectName") + "/properties/mainParameters.properties").getCanonicalPath();
-
             //inputStream = getClass().getClassLoader().getResourceAsStream(propFileName);
             inputStream = new FileInputStream(propFileName);
             prop.load(inputStream);
@@ -241,7 +243,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     private JmsConnectionFactory prepareJMSCF() throws Throwable {
-
         // Create variables for the connection to MQ
         String HOST = getPropertyValue("MQ_HOST_NAME"); // Host name or IP address
         int PORT = Integer.parseInt(getPropertyValue("MQ_PORT")); // Listener port for your queue manager
@@ -249,11 +250,9 @@ public class Utils extends BasePage<Utils> {
         String qmgr = getPropertyValue("MQ_MANAGER_NAME"); // Queue manager name
         String appUser = getPropertyValue("MQ_USER"); // User name that application uses to connect to MQ
         String appPassword = getPropertyValue("MQ_PASSW"); // Password that the application uses
-
         // Create a connection factory
         JmsFactoryFactory ff = JmsFactoryFactory.getInstance(WMQConstants.WMQ_PROVIDER);
         JmsConnectionFactory cf = ff.createConnectionFactory();
-
         // Set the properties
         cf.setStringProperty(WMQConstants.WMQ_HOST_NAME, HOST);
         cf.setIntProperty(WMQConstants.WMQ_PORT, PORT);
@@ -268,7 +267,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getMsgFromQueue(String queueName) throws Throwable {
-
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
         JMSConsumer consumer = context.createConsumer(destination); // autoclosable
@@ -276,7 +274,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void putMsgToQueue(String queueName, String msgText) throws Throwable {
-
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
         JMSProducer producer = context.createProducer();
@@ -285,7 +282,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void clearAllMsgFromQueue(String queueName) throws Throwable {
-
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
         JMSConsumer consumer = context.createConsumer(destination); // autoclosable
@@ -300,7 +296,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void putPropertyValue(String propertyName, String propertyValue, String fileName) throws Throwable {
-
         String propFileName = new File(System.getProperty("workspace") + "/" + fileName).getCanonicalPath();
         File propertyFile = new File(propFileName);
         if (!propertyFile.exists()) {

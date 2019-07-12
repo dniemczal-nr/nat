@@ -1,19 +1,25 @@
-#mvn clean verify -Dtags="@FTS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@5" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@ignore
+@5
 @NetReveal
-@NetRevealSanity
 @P1
-@NoWLM
-@FTS
+@BasePlat
+@Search
 
 Feature: NetReveal Free Text Search Verification
 
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
     Then I verify that the customer: "AMERY MEDLOCK" exists
+    And I am on Main Menu
+    And I open menu item: "Back Office->Accounts"
     And I verify that the account: "PEMBROKE DIEHL-6-19920522" exists
 
+  @5-1
   Scenario Outline:
     When I search for "<name>" using free text search
     Then I should see "<name>" as "<type>" on search results
