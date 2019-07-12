@@ -280,7 +280,7 @@ public class StepDefs {
 
     @Given("^I have file \"(.*)\" available in SVN$")
     public void iHaveFileAvailableInSVN(String filename) {
-         assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
+        assertThat(new SvnClient().getMessageFromFileFromSvn(filename)).isNotEmpty();
     }
 
     @Given("^I have file \"(.*)\" available in SVN testBox directory$")
