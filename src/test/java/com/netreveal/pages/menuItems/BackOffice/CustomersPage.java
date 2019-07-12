@@ -56,7 +56,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     private WebElement allAlertsTableProcessing;
 
     @FindBy(xpath = "//td[@class=\" TRANSACTIONS\"][1]//a")
-    public WebElement firstMatchingContributingTransactionsView;
+    private WebElement firstMatchingContributingTransactionsView;
 
     @FindBy(xpath = "//td[@class=\"SOURCE_TXN_NUM sorting_1\"][1]")
     private WebElement firstMatchingIdFromContributingTransactions;
@@ -75,7 +75,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(id = "imgAML_Alert_ContributingTransactions__EIM_AlertEntity_Unlink__AML_Alert_"
             + "ContributingTransactionsrow0")
-    public WebElement unlinkTransactionFromAlertIcon;
+    private WebElement unlinkTransactionFromAlertIcon;
+
+    @FindBy(xpath = "//td[@class=\" check\"][1]")
+    private WebElement firstMatchingContributingTransactionsCheckbox;
 
     public boolean verifyCustomerExists(String customerName) {
         waits.waitForElementToBeClickable(customerNameField);
@@ -158,12 +161,19 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void clickLinkTransactionsToCurrentAlert() {
-        waits.waitForElementToBeClickable(linkTransactionsToCurrentAlert);
-        linkTransactionsToCurrentAlert.click();
+        waits.waitForElementVisibility(firstMatchingIdFromContributingTransactions);
+        if (linkTransactionsToCurrentAlert.isDisplayed()) {
+            linkTransactionsToCurrentAlert.click();
+        }
     }
 
     public void clickUnlinkTransactionFromAlertIcon() {
         waits.waitForElementToBeClickable(unlinkTransactionFromAlertIcon);
         unlinkTransactionFromAlertIcon.click();
+    }
+
+    public void clickFirstMatchingContributingTransactionsCheckbox() {
+        waits.waitForElementToBeClickable(firstMatchingContributingTransactionsCheckbox);
+        firstMatchingContributingTransactionsCheckbox.click();
     }
 }

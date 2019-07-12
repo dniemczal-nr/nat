@@ -455,8 +455,12 @@ public class StepDefs {
         fileOperations.createFolder(localDirectory);
         SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename1, localDirectory);
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename2, localDirectory);
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename1, localDirectory,
+                getSvnSmbdTestdataDirectory());
+
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename2, localDirectory,
+                getSvnSmbdTestdataDirectory());
+
         sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), filename1, localDirectory, getNordeaSmbdAcquisitionFolder());
         sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
@@ -469,7 +473,10 @@ public class StepDefs {
     public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
         SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
+
+        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory,
+                getSvnSmbdTestdataDirectory());
+
         sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
                 getNordeaSmbdPassword(), scriptname, localDirectory, getNordeaSmbdBinDirectory());
         FileOperations fileOperations = new FileOperations();
@@ -573,9 +580,8 @@ public class StepDefs {
     @When("^I click on Link transactions to current alert icon$")
     public void iClickOnLinkTransactionsToCurrentAlertIcon() {
         customersPage = CustomersPage.initCustomersPage();
-        if (customersPage.firstMatchingContributingTransactionsView.isEnabled()) {
-            customersPage.clickLinkTransactionsToCurrentAlert();
-        }
+        customersPage.clickFirstMatchingContributingTransactionsCheckbox();
+        customersPage.clickLinkTransactionsToCurrentAlert();
     }
 
     @Then("^The transaction is described by initial values$")
@@ -597,12 +603,6 @@ public class StepDefs {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.getFirstMatchingLinkedAsFromContributingTransactions())
                 .matches(linkedAs);
-    }
-
-    @Then("^In Unlink column an Unlink Transaction From Alert icon is displayed$")
-    public void inUnlinkColumnAnUnlinkTransactionFromAlertIconIsDisplayed() {
-        customersPage = CustomersPage.initCustomersPage();
-        assertThat(customersPage.unlinkTransactionFromAlertIcon).isNotNull();
     }
 
     @When("^I click on Unlink Transaction From Alert icon$")

@@ -80,11 +80,11 @@ public class SvnClient {
     }
 
     public File createTxtFileAndFillItWithTextFromFileFromSvn(
-            String filename, String localDirectory) throws IOException {
+            String filename, String localDirectory, String remoteDirectory) throws IOException {
         String absoluteTempFilenamePath = localDirectory + "/" + filename;
         File txtFile = new File(absoluteTempFilenamePath);
         txtFile.createNewFile();
-        String message = getMessageFromFileFromSvn(filename);
+        String message = getMessageFromFileFromSvn(filename, remoteDirectory);
         Files.write(Paths.get(txtFile.toURI()), message.getBytes(), StandardOpenOption.APPEND);
         return txtFile;
     }
