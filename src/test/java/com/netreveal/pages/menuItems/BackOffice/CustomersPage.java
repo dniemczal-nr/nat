@@ -15,7 +15,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//td[@class=\" CUSTOMER_NAME\"][1]")
     private WebElement firstMatchingCustomerName;
 
-    @FindBy(xpath = "//td[@class=\" ALERT_IDENTIFIER\"][1]")
+    @FindBy(xpath = "//td[@class=\"ALERT_IDENTIFIER sorting_1\"][1]")
     private WebElement firstMatchingAlertIdentifier;
 
     @FindBy(id = "Search_spanicon")
@@ -55,18 +55,27 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_processing")
     private WebElement allAlertsTableProcessing;
 
-    @FindBy(xpath = "//td[@class=\" TRANSACTIONS\"][1]")
-    private WebElement firstMatchingContributingTransactions;
+    @FindBy(xpath = "//td[@class=\" TRANSACTIONS\"][1]//a")
+    public WebElement firstMatchingContributingTransactionsView;
 
-    @FindBy(xpath = "//td[@class=\" TRANSACTION_ID\"][1] < DO SPRAWDZENIA-")
+    @FindBy(xpath = "//td[@class=\"SOURCE_TXN_NUM sorting_1\"][1]")
     private WebElement firstMatchingIdFromContributingTransactions;
 
-    @FindBy(xpath = "//td[@class=\" LINKED_AS\"][1] < TO TEZ")
+    @FindBy(xpath = "//td[@class=\" LINK_TYPE\"][1]")
     private WebElement firstMatchingLinkedAsFromContributingTransactions;
 
-    @FindBy(xpath = "//td[@class=\" UNLINK\"][1] < I TO")
+    @FindBy(xpath = "//td[@class=\" UNLINK_IMG_SRC_IMG\"][1]")
     private WebElement firstMatchingUnlinkFromContributingTransactions;
 
+    @FindBy(id = "AML_Alert_ContributingTransactionsEIM__LinkTransactionsToCurrentAlert6_spanicon")
+    private WebElement linkTransactionsToCurrentAlert;
+
+    @FindBy(id = "AML_Alert_ContributingTransactions_interactiveListTable_processing")
+    private WebElement contributingTransactionsTableProcessing;
+
+    @FindBy(id = "imgAML_Alert_ContributingTransactions__EIM_AlertEntity_Unlink__AML_Alert_"
+            + "ContributingTransactionsrow0")
+    public WebElement unlinkTransactionFromAlertIcon;
 
     public boolean verifyCustomerExists(String customerName) {
         waits.waitForElementToBeClickable(customerNameField);
@@ -106,6 +115,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void alertTabInsertFilterCriteria(String description) {
         waits.waitForElementVisibility(descriptionFilter);
+        descriptionFilter.clear();
         descriptionFilter.sendKeys(description);
         waits.waitForElementInvisibility(allAlertsTableProcessing);
     }
@@ -116,8 +126,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void clickOnTheFirstContributingTransactionsView() {
-        waits.waitForElementToBeClickable(firstMatchingContributingTransactions);
-        firstMatchingContributingTransactions.click();
+        waits.waitForElementToBeClickable(firstMatchingContributingTransactionsView);
+        firstMatchingContributingTransactionsView.click();
     }
 
     public String getFirstMatchingTimePeriod() {
@@ -133,15 +143,27 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public String getFirstMatchingIdFromContributingTransactions() {
+        waits.waitForElementInvisibility(contributingTransactionsTableProcessing);
         return firstMatchingIdFromContributingTransactions.getText();
     }
 
     public String getFirstMatchingLinkedAsFromContributingTransactions() {
+        waits.waitForElementInvisibility(contributingTransactionsTableProcessing);
         return firstMatchingLinkedAsFromContributingTransactions.getText();
     }
 
     public String getFirstMatchingUnlinkFromContributingTransactions() {
+        waits.waitForElementInvisibility(contributingTransactionsTableProcessing);
         return firstMatchingUnlinkFromContributingTransactions.getText();
     }
 
+    public void clickLinkTransactionsToCurrentAlert() {
+        waits.waitForElementToBeClickable(linkTransactionsToCurrentAlert);
+        linkTransactionsToCurrentAlert.click();
+    }
+
+    public void clickUnlinkTransactionFromAlertIcon() {
+        waits.waitForElementToBeClickable(unlinkTransactionFromAlertIcon);
+        unlinkTransactionFromAlertIcon.click();
+    }
 }

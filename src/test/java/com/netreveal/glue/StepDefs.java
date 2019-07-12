@@ -492,8 +492,8 @@ public class StepDefs {
         String desiredNumberOfResults = "1";
         for (Map<String, String> element : data) {
             assertThat(databaseConnection
-                    .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"), element.get("CHECK_TIME_PERIOD"),
-                            element.get("VALID"))).matches(desiredNumberOfResults);
+                    .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
+                            element.get("CHECK_TIME_PERIOD"), element.get("VALID"))).matches(desiredNumberOfResults);
         }
     }
 
@@ -552,14 +552,62 @@ public class StepDefs {
 
     @When("^I click on view hyperlink in Contributing Transactions column next to detection details$")
     public void iClickOnViewHyperlinkInContributingTransactionsColumnNextToDetectionDetails() {
-        CustomersPage customersPage = new CustomersPage();
+        customersPage = CustomersPage.initCustomersPage();
         customersPage.clickOnTheFirstContributingTransactionsView();
     }
 
     @Then("^The Contributing Transactions section gets populated with following transactions:$")
     public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactions(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        customersPage = CustomersPage.initCustomersPage();
+        for (Map<String, String> element : data) {
+            assertThat(customersPage.getFirstMatchingIdFromContributingTransactions())
+                    .matches(element.get("Transaction ID"));
+            assertThat(customersPage.getFirstMatchingLinkedAsFromContributingTransactions())
+                    .matches(element.get("Linked As"));
+            assertThat(customersPage.getFirstMatchingUnlinkFromContributingTransactions())
+                    .matches(element.get("Unlink"));
+        }
+    }
 
+    @When("^I click on Link transactions to current alert icon$")
+    public void iClickOnLinkTransactionsToCurrentAlertIcon() {
+        customersPage = CustomersPage.initCustomersPage();
+        if (customersPage.firstMatchingContributingTransactionsView.isEnabled()) {
+            customersPage.clickLinkTransactionsToCurrentAlert();
+        }
+    }
 
+    @Then("^The transaction is described by initial values$")
+    public void theTransactionIsDescribedByInitialValues(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        customersPage = CustomersPage.initCustomersPage();
+        for (Map<String, String> element : data) {
+            assertThat(customersPage.getFirstMatchingIdFromContributingTransactions())
+                    .matches(element.get("Transaction ID"));
+            assertThat(customersPage.getFirstMatchingLinkedAsFromContributingTransactions())
+                    .matches(element.get("Linked As"));
+            assertThat(customersPage.getFirstMatchingUnlinkFromContributingTransactions())
+                    .matches(element.get("Unlink"));
+        }
+    }
+
+    @Then("^Linked As value is changed to \"(.*)\"$")
+    public void linkedAsValueIsChangedToEvidence(String linkedAs) {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.getFirstMatchingLinkedAsFromContributingTransactions())
+                .matches(linkedAs);
+    }
+
+    @Then("^In Unlink column an Unlink Transaction From Alert icon is displayed$")
+    public void inUnlinkColumnAnUnlinkTransactionFromAlertIconIsDisplayed() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.unlinkTransactionFromAlertIcon).isNotNull();
+    }
+
+    @When("^I click on Unlink Transaction From Alert icon$")
+    public void iClickOnUnlinkTransactionFromAlertIcon() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickUnlinkTransactionFromAlertIcon();
     }
 }
