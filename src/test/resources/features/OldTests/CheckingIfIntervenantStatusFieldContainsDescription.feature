@@ -1,18 +1,14 @@
-#mvn clean verify -Dtags="@NetRevealCai" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P2
 @CorrectName
 @AllAlerts
-@EBE000283-288
 
 Feature: Checking if the "Intervenant Status" field contains description of a status instead of status code
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "investigator_ch"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario: "Intervenant Status" field contains description of a status instead of status code

@@ -1,16 +1,11 @@
-#mvn clean verify -Dtags="@ClosedInAbsence" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P1
-@EBE000283-293
-@ClosedInAbsence
 
 Feature: Checking if Closed in Absence of AML Indica status and corresponding actions are correctly translated.
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "supervisor_ch"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
 

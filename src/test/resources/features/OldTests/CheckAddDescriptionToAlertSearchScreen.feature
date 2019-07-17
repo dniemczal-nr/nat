@@ -1,10 +1,6 @@
-#mvn clean verify -Dtags="@EBE000283-276" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P2
-@EBE000283-276
 
 Feature: Checking if it is possible to add the Description column to search screens.
 
@@ -13,7 +9,7 @@ Feature: Checking if it is possible to add the Description column to search scre
 
   @AlertSearchScreen
   Scenario: Possibility of adding the Description column to the Alert search screen
-    When I log into NetReveal as "investigator_ch"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
     Then I double-check if Description column can be added to all alerts
@@ -22,7 +18,7 @@ Feature: Checking if it is possible to add the Description column to search scre
     
   @MyAlertScreen
   Scenario: Possibility of adding the Description column to the My Alert screen
-    When I log into NetReveal as "investigator_ch"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Mon travail->Mes alertes->Mes alertes"
     Then I double-check if Description column can be added to my alerts

@@ -1,16 +1,12 @@
-#mvn clean verify -Dtags="@EBE000283-321" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P2
-@EBE000283-321
 
 Feature: Checking if bank country code was added to columns and fields in the search transaction screen
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "investigator_ch"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario: Check country codes for the beneficiary bank and for the issuing bank.

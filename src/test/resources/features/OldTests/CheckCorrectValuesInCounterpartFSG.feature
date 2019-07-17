@@ -1,11 +1,7 @@
-#mvn clean verify -Dtags="@EBE000283-303" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P2
 @Transactions
-@EBE000283-303
 
 Feature: Checking if a transaction in Counterpart / FSG has correct values for "Amount", "Currency" and "Amount in Operation Currency"
 
@@ -13,7 +9,7 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
     Given I open NetReveal Environment
 
   Scenario: Checking correct values for "Amount", "Currency" and "Amount in Operation Currency" for investigator_ch
-    When I log into NetReveal as "investigator_ch"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
     And I am providing and submitting a search criteria on Transactions:
@@ -29,7 +25,7 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
     And I am logging out
 
   Scenario:Checking correct values for "Amount", "Currency" and "Amount in Operation Currency" for supervisor_ch
-    When I log into NetReveal as "supervisor_ch"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
     And I am providing and submitting a search criteria on Transactions:

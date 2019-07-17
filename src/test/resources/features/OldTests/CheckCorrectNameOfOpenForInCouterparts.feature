@@ -1,9 +1,7 @@
-#mvn clean verify -Dtags="@EBE000283-159" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #ignored - no data for do the test
 
-@NetReveal
-@EBE000283-159
-@P2
+@NetRevealNonSanity
 @NoWLM
 @Alerts
 
@@ -14,7 +12,7 @@ Feature: Checking if the Open for (in days) column has the correct French name: 
 
   @NetReveal
   Scenario: Open for (in days) column has the correct French name
-    When I log into NetReveal as "amlinquiry"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Intervenants / GSFs->Intervenants / GSFs"
     And I search for counterpart from date: "02/01/2019"

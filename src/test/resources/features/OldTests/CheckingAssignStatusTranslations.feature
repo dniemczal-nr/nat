@@ -1,17 +1,13 @@
 #mvn clean verify -Dtags="@Translation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P2
 @Translation
-@EBE000283-293
 
 Feature: Checking correct translations
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "supervisor_ch"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Travail de groupe->Toutes les alertes"
     And I am searching for all alerts in status "Nouvelle alerte"

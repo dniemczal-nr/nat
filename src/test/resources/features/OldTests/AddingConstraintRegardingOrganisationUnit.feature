@@ -1,16 +1,12 @@
-#mvn clean verify -Dtags="@EBE000283-281" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P2
-@EBE000283-281
 
 Feature: Adding a constraint regarding the choice of the Organisation Unit
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "investigator_ch"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario: Adding a constraint regarding the choice of the Organisation Unit

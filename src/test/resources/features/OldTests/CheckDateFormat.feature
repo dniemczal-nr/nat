@@ -1,17 +1,13 @@
-#mvn clean verify -Dtags="@EBE000283-287" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#mvn clean verify -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@EBE000283-287" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-@P2
-@NetReveal
-@NetRevealCai
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @NetRevealNonSanity
 @Format
-@EBE000283-287
 
 Feature: Checking correct format date
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "investigator_ch"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario: Checking if the date format is correct for transactions search

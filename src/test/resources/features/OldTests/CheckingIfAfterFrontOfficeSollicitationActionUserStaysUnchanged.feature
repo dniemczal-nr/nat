@@ -1,16 +1,12 @@
-#mvn clean verify -Dtags="@EBE000283-323" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P2
-@EBE000283-323
 
 Feature: Keeping the same assigned user of the alert after "Front Office Sollicitation" Action
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "investigator_ch"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario: Keeping the same assigned user of the alert after "Front Office Sollicitation" Action

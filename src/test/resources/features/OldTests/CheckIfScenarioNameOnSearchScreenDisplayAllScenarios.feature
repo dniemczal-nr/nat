@@ -1,16 +1,12 @@
-#mvn clean verify -Dtags="@EBE000283-295" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P2
-@EBE000283-295
 
 Feature: The column "Scenario name" displays all the scenarios in case of alert grouping
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "investigator_ch"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario: The column "Scenario name" in the "All Alerts"

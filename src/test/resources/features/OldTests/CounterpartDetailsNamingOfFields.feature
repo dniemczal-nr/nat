@@ -1,17 +1,13 @@
-#mvn clean verify -Dtags="@EBE000283-309" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
-@P2
 @CorrectName
-@EBE000283-309
 
 Feature: Counterpart Details Naming Of Fields
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "investigator_ch"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario: Counterpart Details Naming Of Fields using customer CIB-REF-CLT-1_CAI001_1

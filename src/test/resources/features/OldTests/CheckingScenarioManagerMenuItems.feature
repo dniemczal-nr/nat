@@ -1,16 +1,13 @@
-#mvn clean verify -Dtags="@EBE000283-117" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
 @NetRevealNonSanity
 @P2
-@EBE000283-117
 
 Feature: Checking if Top Level Scenario Manager menu items + Refresh options are hidden
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "sm_admin"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario: Checking if Top Level Scenario Manager menu items + Refresh options are hidden
