@@ -147,4 +147,172 @@ public class Config {
     public static String getUserDataAdminFrPassword() {
         return getProperty(sUserDataAdminFrPassword, false);
     }
+
+    public static String getUserDataL1AnalystRPBUsername() {
+        return getProperty(sUserDataL1AnalystRPBUsername, false);
+    }
+
+    public static String getUserDataL1AnalystRPBPassword() {
+        return getProperty(sUserDataL1AnalystRPBPassword, false);
+    }
+
+    public static String getUserDataL1AnalystCBUsername() {
+        return getProperty(sUserDataL1AnalystCBUsername, false);
+    }
+
+    public static String getUserDataL1AnalystCBPassword() {
+        return getProperty(sUserDataL1AnalystCBPassword, false);
+    }
+
+    public static String getUserDataL1SupervisorRPBUsername() {
+        return getProperty(sUserDataL1SupervisorRPBUsername, false);
+    }
+
+    public static String getUserDataL1SupervisorRPBPassword() {
+        return getProperty(sUserDataL1SupervisorRPBPassword, false);
+    }
+
+    public static String getUserDataL1SupervisorCBUsername() {
+        return getProperty(sUserDataL1SupervisorCBUsername, false);
+    }
+
+    public static String getUserDataL1SupervisorCBPassword() {
+        return getProperty(sUserDataL1SupervisorCBPassword, false);
+    }
+
+    public static String getUserDataL1SupportRPBUsername() {
+        return getProperty(sUserDataL1SupportRPBUsername, false);
+    }
+
+    public static String getUserDataL1SupportRPBPassword() {
+        return getProperty(sUserDataL1SupportRPBPassword, false);
+    }
+
+    public static String getUserDataL1SupportCBUsername() {
+        return getProperty(sUserDataL1SupportCBUsername, false);
+    }
+
+    public static String getUserDataL1SupportCBPassword() {
+        return getProperty(sUserDataL1SupportCBPassword, false);
+    }
+
+    public static String getUserDataL1QualityReviewerRPBUsername() {
+        return getProperty(sUserDataL1QualityReviewerRPBUsername, false);
+    }
+
+    public static String getUserDataL1QualityReviewerRPBPassword() {
+        return getProperty(sUserDataL1QualityReviewerRPBPassword, false);
+    }
+
+    public static String getUserDataL1QualityReviewerCBUsername() {
+        return getProperty(sUserDataL1QualityReviewerCBUsername, false);
+    }
+
+    public static String getUserDataL1QualityReviewerCBPassword() {
+        return getProperty(sUserDataL1QualityReviewerCBPassword, false);
+    }
+
+    public static String getUserDataL2InvestigatorUsername() {
+        return getProperty(sUserDataL2InvestigatorUsername, false);
+    }
+
+    public static String getUserDataL2InvestigatorPassword() {
+        return getProperty(sUserDataL2InvestigatorPassword, false);
+    }
+
+    public static String getUserDataL2SeniorInvestigatorUsername() {
+        return getProperty(sUserDataL2SeniorInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL2SeniorInvestigatorPassword() {
+        return getProperty(sUserDataL2SeniorInvestigatorPassword, false);
+    }
+
+    public static String getUserDataL2SupportUsername() {
+        return getProperty(sUserDataL2SupportUsername, false);
+    }
+
+    public static String getUserDataL2SupportPassword() {
+        return getProperty(sUserDataL2SupportPassword, false);
+    }
+
+    public static String getUserDataL3InvestigatoUsername() {
+        return getProperty(sUserDataL3InvestigatoUsername, false);
+    }
+
+    public static String getUserDataL3InvestigatoPassword() {
+        return getProperty(sUserDataL3InvestigatoPassword, false);
+    }
+
+    public static String getUserDataL3SeniorInvestigatorUsername() {
+        return getProperty(sUserDataL3SeniorInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL3SeniorInvestigatorPassword() {
+        return getProperty(sUserDataL3SeniorInvestigatorPassword, false);
+    }
+
+    public static String getUserDataSMAdminComplianceUsername() {
+        return getProperty(sUserDataSMAdminComplianceUsername, false);
+    }
+
+    public static String getUserDataSMAdminCompliancePassword() {
+        return getProperty(sUserDataSMAdminCompliancePassword, false);
+    }
+
+    public static String getUserDataFOAnalystRPBUsername() {
+        return getProperty(sUserDataFOAnalystRPBUsername, false);
+    }
+
+    public static String getUserDataFOAnalystRPBPassword() {
+        return getProperty(sUserDataFOAnalystRPBPassword, false);
+    }
+
+    public static String getUserDataFOAnalystCBUsername() {
+        return getProperty(sUserDataFOAnalystCBUsername, false);
+    }
+
+    public static String getUserDataFOAnalystCBPassword() {
+        return getProperty(sUserDataFOAnalystCBPassword, false);
+    }
+
+    public static String getUserDataFOSupportRPBUsername() {
+        return getProperty(sUserDataFOSupportRPBUsername, false);
+    }
+
+    public static String getUserDataFOSupportRPBPassword() {
+        return getProperty(sUserDataFOSupportRPBPassword, false);
+    }
+
+    public static String getUserDataFOSupportCBUsername() {
+        return getProperty(sUserDataFOSupportCBUsername, false);
+    }
+
+    public static String getUserDataFOSupportCBPassword() {
+        return getProperty(sUserDataFOSupportCBPassword, false);
+    }
+
+    public static String getUserDataSMAdminBusinessUsername() {
+        return getProperty(sUserDataSMAdminBusinessUsername, false);
+    }
+
+    public static String getUserDataSMAdminBusinessPassword() {
+        return getProperty(sUserDataSMAdminBusinessPassword, false);
+    }
+
+    public static String getUserDataUserAdministratorUsername() {
+        return getProperty(sUserDataUserAdministratorUsername, false);
+    }
+
+    public static String getUserDataUserAdministratorPassword() {
+        return getProperty(sUserDataUserAdministratorPassword, false);
+    }
+
+    public static String sUserDataITAdministratorUsername() {
+        return getProperty(sUserDataITAdministratorUsername, false);
+    }
+
+    public static String sUserDataITAdministratorPassword() {
+        return getProperty(sUserDataITAdministratorPassword, false);
+    }
 }
