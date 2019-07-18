@@ -308,11 +308,11 @@ public class Config {
         return getProperty(sUserDataUserAdministratorPassword, false);
     }
 
-    public static String sUserDataITAdministratorUsername() {
+    public static String getUserDataITAdministratorUsername() {
         return getProperty(sUserDataITAdministratorUsername, false);
     }
 
-    public static String sUserDataITAdministratorPassword() {
+    public static String getUserDataITAdministratorPassword() {
         return getProperty(sUserDataITAdministratorPassword, false);
     }
 }
