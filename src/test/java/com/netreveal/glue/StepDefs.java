@@ -114,8 +114,8 @@ public class StepDefs {
                         Config.getUserDataSmAdminPassword());
                 break;
             case "L1_Analyst_RPB":
-                loginPage.loginToNetReveal((Config.getUserDataL1AnalystRPBUsername(),
-                        Config.getUserDataL1AnalystRPBPassword()));
+                loginPage.loginToNetReveal(Config.getUserDataL1AnalystRPBUsername(),
+                        Config.getUserDataL1AnalystRPBPassword());
                 break;
             case "L1_Analyst_CB":
                 loginPage.loginToNetReveal(Config.getUserDataL1AnalystCBUsername(),
