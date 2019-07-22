@@ -334,10 +334,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 if (!element.getText().equals("")) {
                     found = true;
                     break;
-                } else {
-                    nextResultPage.click();
                 }
             }
+            nextResultPage.click();
         }
         return element.getText();
     }
