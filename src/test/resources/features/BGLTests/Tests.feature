@@ -18,13 +18,13 @@ Feature: NetReveal sanity tests
   #  And I am logging out
   #  Then I am on the NetReveal LoginPage
 
-  Scenario: Create Manual Alert (UAR Spontaneous) A.1
-    When I log into NetReveal as "FO_Analyst_RPB"
+  Scenario: Create Manual Alert (UAR External Trigger) B.1
+    When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->Create FO Alert"
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer
-    And I select a customer from the list
-    And I fill description field
+    And I select first customer from the list
+    And I fill the step2 fields and click save
 
 
     #Then I am logging out

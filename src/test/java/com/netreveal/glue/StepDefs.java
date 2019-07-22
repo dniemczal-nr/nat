@@ -906,15 +906,17 @@ public class StepDefs {
         createAlertBGLPage.searchForAllCustomers();
     }
 
-    @When("^I select a customer from the list$")
-    public void iSelectACustomerFromTheList() {
+    @When("^I select first customer from the list$")
+    public void iSelectFirstCustomerFromTheList() {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
         createAlertBGLPage.selectFirstCustomerFromTheList();
     }
 
-    @When("^I fill description field$")
-    public void iFillDescriptionField() {
+    @When("^I fill the step2 fields and click save$")
+    public void iFillTheStepFieldsAndClickSave() {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
-        createAlertBGLPage.fillDescriptionFiels();
+        createAlertBGLPage.fillStep2Fields();
+
+        createAlertBGLPage.saveNewAlert();
     }
 }

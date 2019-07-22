@@ -10,12 +10,7 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
         return new CreateAlertBGLPage().get();
     }
 
-    @FindBy(xpath = "//td/div[contains(@id,'outerSectionF_AML_CreateAlertSearchCustomerSearch')]")
-    private WebElement step1SeatchForCustomerSection;
-
-    @FindBy(xpath = "//td/div[contains(@id,'outerSectionF_AML_CreateAlertSearchCustomerMatch')]")
-    private WebElement matchingCustomersSection;
-
+    //step 1----------------------------------------------------------------------------------------------------
     @FindBy(xpath = "//input[@type='text'"
             + " and contains(@id,'F_AML_CreateAlertSearchCustomerSearch__F_AML_CreateAlertSearchCustomerID')]")
     private WebElement customerIDInputSearch;
@@ -34,9 +29,27 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
     @FindBy(xpath = "//*[@id=\"F_AML_CreateAlertSearchCustomerMatch_interactiveListTable\"]/tbody")
     private WebElement customersListSearchResults;
 
-    //test
-    @FindBy(xpath = "//*[@id=\"F_AML__CreateAlertStep2_v32_1__AML__AlertDescription_Edit_v32_1_1\"]")
+    //step 2----------------------------------------------------------------------------------------------------
+    @FindBy(xpath = "//*[@id=\"F_AML__CreateAlertStep2_v32__AML__AlertDescription_Edit_v32_1\"]")
     private WebElement description;
+
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__DOMAIN_ID")
+    private WebElement domainType;
+
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE_PARENT")
+    private WebElement alertCategory;
+
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__AML__AlertScore_Edit_v32_1")
+    private WebElement scoreInput;
+
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__REASON_CODE")
+    private WebElement alertReason;
+
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__ORGUNIT_ID")
+    private WebElement organizationUnit;
+
+    @FindBy(id = "Save")
+    private WebElement saveButton;
 
     public void searchForAllCustomers() {
         waits.waitForElementVisibility(customerIDInputSearch);
@@ -50,9 +63,17 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
         customersListSearchResults.findElement(By.xpath("//*[@id=\"REF-BNP-TEST1-CUST009\"]/td[2]/a")).click();
     }
 
-    public void fillDescriptionFiels() {
+    public void fillStep2Fields() {
         waits.waitForElementVisibility(description);
-        description.sendKeys("asdasdasdasdasdasdasdasdasdasdasdasdasdasdasdasdasdasdasd");
+        description.sendKeys("automate test - description");
+        waits.waitForElementVisibility(scoreInput);
+        scoreInput.sendKeys("9999");
+        //todo: other fields?
+    }
+
+    public void saveNewAlert() {
+        waits.waitForElementVisibility(saveButton);
+        saveButton.click();
     }
 
 
