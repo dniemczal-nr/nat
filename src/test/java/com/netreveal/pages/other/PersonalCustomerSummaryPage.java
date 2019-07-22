@@ -41,8 +41,8 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
         waits.waitForElementToBeClickableAndClick(customerTransactionListPersonalTab);
         waits.waitForElementVisibility(customerTransactionSearchPersonalTransactionId);
-        customerTransactionSearchPersonalTransactionId.sendKeys(transactionId);
         customerTransactionsSearchPersonalSearchFrom.clear();
+        customerTransactionSearchPersonalTransactionId.sendKeys(transactionId);
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 

@@ -33,6 +33,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
       | field         | value    |
       | Type/Sub-Type |          |
       | Alert Source  | MANUELLE |
+      | Date From     | 02/01/2019 |
     And I click on "1" alert link on All Alerts
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Alert Details Manual Page
     And I am on Main Menu
