@@ -11,6 +11,7 @@ import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
 import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
+import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertBGLPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
@@ -73,6 +74,7 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
+    private CreateAlertBGLPage createAlertBGLPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -896,5 +898,23 @@ public class StepDefs {
             default:
                 break;
         }
+    }
+
+    @When("^I search for a customer$")
+    public void iSearchForACustomer() {
+        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
+        createAlertBGLPage.searchForAllCustomers();
+    }
+
+    @When("^I select a customer from the list$")
+    public void iSelectACustomerFromTheList() {
+        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
+        createAlertBGLPage.selectFirstCustomerFromTheList();
+    }
+
+    @When("^I fill description field$")
+    public void iFillDescriptionField() {
+        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
+        createAlertBGLPage.fillDescriptionFiels();
     }
 }
