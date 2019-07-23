@@ -24,7 +24,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -928,14 +927,14 @@ public class StepDefs {
         createAlertBGLPage.fillStep2NewAlertFields(simpleSupport.getCreateAlert());
     }
 
-    @And("^I click save button to create new alert$")
+    @When("^I click save button to create new alert$")
     public void iClickSaveButtonToCreateNewAlert() {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
         createAlertBGLPage.saveNewAlert();
     }
 
-    @Then("^I assert that there are (\\d+) options on the Alert Catergory drop down list BGL Create Alert Page$")
-    public void iAssertThatThereAreOptionsOnTheAlertCatergoryDropDownListBGLCreateAlertPage(int noOptionsExpected) {
+    @Then("^I assert that there are (\\d+) options on the Alert Category drop down list BGL Create Alert Page$")
+    public void iAssertThatThereAreOptionsOnTheAlertCategoryDropDownListBGLCreateAlertPage(int noOptionsExpected) {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
         int noOptions = createAlertBGLPage.getNumberOfAlertCategoryOptions();
         assertThat(noOptions).isEqualTo(noOptionsExpected);
@@ -946,5 +945,15 @@ public class StepDefs {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
         boolean isVisible = createAlertBGLPage.isOptionAlertCateregoryOption(option);
         assertThat(isVisible).isTrue();
+    }
+
+    @Then("^I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:$")
+    public void iAssertThatFollowingOptionsAreVisibleOnTheAlertCategoryDropDownListBGLCreateAlertPage(DataTable table) {
+        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
+        List<String> options = table.asList(String.class);
+        for (String option: options) {
+            boolean isVisible = createAlertBGLPage.isOptionAlertCateregoryOption(option);
+            assertThat(isVisible).isTrue();
+        }
     }
 }
