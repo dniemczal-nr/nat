@@ -24,6 +24,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -480,7 +481,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-    
+
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
@@ -900,10 +901,10 @@ public class StepDefs {
         }
     }
 
-    @When("^I search for a customer$")
-    public void iSearchForACustomer() {
+    @When("^I search for a customer using Customer ID: \"([^\"]*)\"$")
+    public void iSearchForACustomerUsingCustomerID(String customerID) {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
-        createAlertBGLPage.searchForAllCustomers();
+        createAlertBGLPage.searchForCustomerUsingID(customerID);
     }
 
     @When("^I select first customer from the list$")
@@ -912,11 +913,38 @@ public class StepDefs {
         createAlertBGLPage.selectFirstCustomerFromTheList();
     }
 
-    @When("^I fill the step2 fields and click save$")
-    public void iFillTheStepFieldsAndClickSave() {
-        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
-        createAlertBGLPage.fillStep2Fields();
+    @Then("^The alert is created and I am on details page$")
+    public void theAlertIsCreatedAndIAmOnDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        //assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
+    }
 
+    @When("^I fill the step2 fields with the following data:$")
+    public void iFillTheStepFieldsWithTheFollowingData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateAlert(list);
+
+        createAlertBGLPage.fillStep2NewAlertFields(simpleSupport.getCreateAlert());
+    }
+
+    @And("^I click save button to create new alert$")
+    public void iClickSaveButtonToCreateNewAlert() {
+        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
         createAlertBGLPage.saveNewAlert();
+    }
+
+    @Then("^I assert that there are (\\d+) options on the Alert Catergory drop down list BGL Create Alert Page$")
+    public void iAssertThatThereAreOptionsOnTheAlertCatergoryDropDownListBGLCreateAlertPage(int noOptionsExpected) {
+        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
+        int noOptions = createAlertBGLPage.getNumberOfAlertCategoryOptions();
+        assertThat(noOptions).isEqualTo(noOptionsExpected);
+    }
+
+    @Then("^I assert that \"([^\"]*)\" option is visible on the Alert Category drop down list BGL Create Alert Page$")
+    public void iAssertThatOptionIsVisibleOnTheAlertCategoryDropDownListBGLCreateAlertPage(String option) {
+        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
+        boolean isVisible = createAlertBGLPage.isOptionAlertCateregoryOption(option);
+        assertThat(isVisible).isTrue();
     }
 }
