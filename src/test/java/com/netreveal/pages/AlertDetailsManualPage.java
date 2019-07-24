@@ -24,18 +24,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32')]")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//*[@id=\"AML__PeopleAndDates_RO_v32\"]")
+    @FindBy(id = "AML__PeopleAndDates_RO_v32")
     private WebElement peopleAndDateSubsectionExpander;
 
-    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32 ')]")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
     private WebElement alertAssignee;
 
-    @FindBy(xpath = "//*[@id=\"AML__iAlertDetails_ManualAlert_FlagsAndTypes\"]")
+    @FindBy(id = "AML__iAlertDetails_ManualAlert_FlagsAndTypes")
     private WebElement flagsAndTypesSubsectionExpander;
 
-    @FindBy(xpath = "//*[@id=\"F_AML_Case_Flags\"]")
+    @FindBy(id = "F_AML_Case_Flags")
     private WebElement caseFlagsSubsectionsExpander;
-
 
     public boolean verifyAlertCreatedSuccessfully() {
         return alertId.getText().startsWith("A") && successLabel.isDisplayed();
@@ -54,16 +53,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean verifyAlertProperties(Map<String, String> map) {
         this.expandAlertDetailsSubsections();
         waits.waitForElementVisibility(alertAssignee);
-
         return alertStatus.getText().equals(map.get("status"))
                 && alertAssignee.getText().equals(map.get("assignedTo"));
         //todo: lw0: refactor this mechanism
     }
 
     private void expandAlertDetailsSubsections() {
-        waits.waitForElementVisibility(peopleAndDateSubsectionExpander);
-        peopleAndDateSubsectionExpander.click();
-        waits.waitForElementVisibility(flagsAndTypesSubsectionExpander);
-        flagsAndTypesSubsectionExpander.click();
+        waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+        waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
     }
 }

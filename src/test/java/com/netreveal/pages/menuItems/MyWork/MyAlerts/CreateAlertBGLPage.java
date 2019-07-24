@@ -15,32 +15,29 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
     }
 
     //step 1 - F_EIM__CreateAlertStep1 ---------------------------------------------------------------------------------
-    @FindBy(xpath = "//input[@type='text'"
-            + " and contains(@id,'F_AML_CreateAlertSearchCustomerSearch__F_AML_CreateAlertSearchCustomerID')]")
+    @FindBy(id = "F_AML_CreateAlertSearchCustomerSearch__F_AML_CreateAlertSearchCustomerID")
     private WebElement customerIDInputSearch;
 
-    @FindBy(xpath = "//input[@type='text' and"
-            + " contains(@id, 'F_AML_CreateAlertSearchCustomerSearch__F_AML_CreateAlertSearchCustomerID')]")
+    @FindBy(id = "F_AML_CreateAlertSearchCustomerSearch__F_AML_CreateAlertSearchCustomerID")
     private WebElement firstNameInputSearch;
 
-    @FindBy(xpath = "//input[@type='text' and "
-            + " contains(@id, 'F_AML_CreateAlertSearchCustomerSearch__F_AML_CreateAlertSearchCustomerLastName')]")
+    @FindBy(id = "F_AML_CreateAlertSearchCustomerSearch__F_AML_CreateAlertSearchCustomerLastName")
     private WebElement lastNameInputSearch;
 
-    @FindBy(xpath = "//a[@id='Search']")
+    @FindBy(id = "Search")
     private WebElement customerSearchButton;
 
-    @FindBy(xpath = "//*[@id=\"F_AML_CreateAlertSearchCustomerMatch_interactiveListTable\"]/tbody")
+    @FindBy(xpath = "//table[@id=\"F_AML_CreateAlertSearchCustomerMatch_interactiveListTable\"]/tbody")
     private WebElement customersListSearchResults;
 
     //step 2 - F_AML__iCreateAlertStep2_v32 ----------------------------------------------------------------------------
-    @FindBy(xpath = "//*[@id=\"F_AML__CreateAlertStep2_v32__AML__AlertDescription_Edit_v32_1\"]")
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__AML__AlertDescription_Edit_v32_1")
     private WebElement description;
 
     @FindBy(id = "F_AML__CreateAlertStep2_v32__DOMAIN_ID")
     private WebElement domainTypeDropDown;
 
-    @FindBy(xpath = "//*[@id=\"F_AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE_PARENT\"]")
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE_PARENT")
     private WebElement alertCategoryDropDown;
 
     @FindBy(id = "F_AML__CreateAlertStep2_v32__AML__AlertScore_Edit_v32_1")
@@ -55,15 +52,10 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
     @FindBy(id = "Save")
     private WebElement saveButton;
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        new Select(elementDropdown).selectByVisibleText(value);
-    }
-
-    public void searchForCustomerUsingID(String id) {
+    public void searchForCustomerUsingId(String id) {
         waits.waitForElementVisibility(customerIDInputSearch);
         customerIDInputSearch.sendKeys(id);
-        waits.waitForElementVisibility(customerSearchButton);
-        customerSearchButton.click();
+        waits.waitForElementToBeClickableAndClick(customerSearchButton);
     }
 
     public void selectFirstCustomerFromTheList() {
@@ -77,16 +69,14 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
         description.sendKeys(alert.getDescription());
         waits.waitForElementVisibility(scoreInput);
         scoreInput.sendKeys(alert.getScore());
-
         String domainType = alert.getDomainType();
         if (!domainType.isEmpty()) {
-            selectElementByVisibleText(domainTypeDropDown, domainType);
+            utils.selectElementByVisibleText(domainTypeDropDown, domainType);
         }
     }
 
     public void saveNewAlert() {
-        waits.waitForElementVisibility(saveButton);
-        saveButton.click();
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public int getNumberOfAlertCategoryOptions() {
@@ -95,7 +85,7 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
         return options.size();
     }
 
-    public boolean isOptionAlertCateregoryOption(String option) {
+    public boolean isOptionVisibleInAlertCategoryDropDown(String option) {
         try {
             new Select(alertCategoryDropDown).selectByVisibleText(option);
             return true;
