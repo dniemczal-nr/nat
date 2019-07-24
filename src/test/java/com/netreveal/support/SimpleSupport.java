@@ -4,6 +4,9 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
+import static com.util.Config.getNordeaSmbdAcquisitionFolder;
+import static com.util.Config.getNordeaSmbdBinDirectory;
+
 public class SimpleSupport {
 
     private User user;
@@ -86,4 +89,16 @@ public class SimpleSupport {
             }
         }
     }
+
+    public static String setUploadDir(String dir) {
+        switch (dir) {
+            case "SMBD acquisition folder":
+                return getNordeaSmbdAcquisitionFolder();
+            case "SMBD bin directory":
+                return getNordeaSmbdBinDirectory();
+            default:
+                throw new IllegalArgumentException();
+        }
+    }
+
 }

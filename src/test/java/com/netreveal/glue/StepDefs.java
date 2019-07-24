@@ -34,6 +34,7 @@ import static com.util.Config.*;
 
 public class StepDefs {
     private AccountsPage accountsPage;
+    private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
     private CommonNetRevealPage commonNetRevealPage;
@@ -50,6 +51,7 @@ public class StepDefs {
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
+
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -434,61 +436,33 @@ public class StepDefs {
     public void inDBIFoundMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
+        List<String> expectedChecks = table.asList(String.class);
+        List<String> alertsChecks = databaseConnection.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
             assertThat(result).matches(index);
         }
-        List<String> checks = new ArrayList<>();
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> element : data) {
-            checks.add(element.get("check name"));
+        for (String result :alertsChecks) {
+            assertThat(expectedChecks).contains(result);
         }
-        for (String result : databaseConnection.getSepaBatchAlertCheckNameFromDb(filename)) {
-            assertThat(checks).contains(result);
-        }
-        assertThat(checks.size()).isEqualTo(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size());
+        assertThat(expectedChecks.size()).isEqualTo(alertsChecks.size());
     }
 
-    @When("^I put \"(.*)\" and \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
-    public void iPutAndFromIntoSMBDAcquisitionFolder(String filename1, String filename2, String localDirectory)
+    @When("^I put \"([^\"]*)\" from SVN into \"(.*)\" on SMBD server$")
+    public void iPutFromSvnIntoOnSmbdServer(String filename, String uploadDir)
             throws IOException {
-        FileOperations fileOperations = new FileOperations();
-        fileOperations.createFolder(localDirectory);
+        uploadDir = SimpleSupport.setUploadDir(uploadDir);
+        Path localPath = Paths.get("TestFiles/SMBD");
         SvnClient svnClient = new SvnClient();
-        SshClient sshClient = new SshClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename1, localDirectory,
-                getSvnSmbdTestdataDirectory());
-
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename2, localDirectory,
-                getSvnSmbdTestdataDirectory());
-
-        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), filename1, localDirectory, getNordeaSmbdAcquisitionFolder());
-        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), filename2, localDirectory, getNordeaSmbdAcquisitionFolder());
-        fileOperations.deleteFile(localDirectory + "/" + filename1);
-        fileOperations.deleteFile(localDirectory + "/" + filename2);
+        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
+        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnSmbdTestdataDirectory());
+        sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
     }
 
-    @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
-    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
-        SvnClient svnClient = new SvnClient();
-        SshClient sshClient = new SshClient();
-
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory,
-                getSvnSmbdTestdataDirectory());
-
-        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), scriptname, localDirectory, getNordeaSmbdBinDirectory());
-        FileOperations fileOperations = new FileOperations();
-        fileOperations.deleteFile(localDirectory + "/" + scriptname);
-        fileOperations.deleteFile(localDirectory);
-    }
-
-    @When("^I start the \"(.*)\" script via command line, in the bin directory$")
-    public void iStartTheScriptViaCommandLineInTheBinDirectory(String scriptname) throws IOException {
-        SshClient sshClient = new SshClient();
-        sshClient.loginToRemoteServerAndRunScript(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), scriptname);
+    @When("I run remote script \"(.*)\" from \"(.*)\" on SMBD server$")
+    public void iRunRemoteScriptFromOnSMBDServer(String scriptName, String dir) throws IOException {
+        dir = SimpleSupport.setUploadDir(dir);
+        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
+        sshClient.loginToRemoteServerAndRunScript(scriptName, dir);
     }
 
     @Then("^Jobs are finished and I am able to see following detection in SMBD_detection DB table$")
@@ -496,11 +470,11 @@ public class StepDefs {
             throws SQLException {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        String desiredNumberOfResults = "1";
+        int desiredNumberOfResults = 1;
         for (Map<String, String> element : data) {
             assertThat(databaseConnection
                     .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
-                            element.get("CHECK_TIME_PERIOD"), element.get("VALID"))).matches(desiredNumberOfResults);
+                            element.get("CHECK_TIME_PERIOD"), element.get("VALID"))).isEqualTo(desiredNumberOfResults);
         }
     }
 
@@ -547,67 +521,64 @@ public class StepDefs {
     @Then("^I can see the following detection in Alert Score section:$")
     public void iCanSeeTheFollowingDetectionInAlertScoreSection(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        customersPage = CustomersPage.initCustomersPage();
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         for (Map<String, String> element : data) {
-            customersPage.alertScoreTabInsertFilterCriteria(element.get("Time Period"), element.get("Scenario Name"),
-                    element.get("Account ID"));
-            assertThat(customersPage.getFirstMatchingTimePeriod()).matches(element.get("Time Period"));
-            assertThat(customersPage.getFirstMatchingScenarioName()).matches(element.get("Scenario Name"));
-            assertThat(customersPage.getFirstMatchingAccountId()).matches(element.get("Account ID"));
+            alertDetailsAmlPage.alertScoreTabInsertFilterCriteria(element.get("Time Period"),
+                    element.get("Scenario Name"), element.get("Account ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingTimePeriod()).matches(element.get("Time Period"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).matches(element.get("Scenario Name"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId()).matches(element.get("Account ID"));
         }
     }
 
     @When("^I click on view hyperlink in Contributing Transactions column next to detection details$")
     public void iClickOnViewHyperlinkInContributingTransactionsColumnNextToDetectionDetails() {
-        customersPage = CustomersPage.initCustomersPage();
-        customersPage.clickOnTheFirstContributingTransactionsView();
+        alertDetailsAmlPage.clickOnTheFirstContributingTransactionsView();
     }
 
     @Then("^The Contributing Transactions section gets populated with following transactions:$")
     public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactions(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        customersPage = CustomersPage.initCustomersPage();
         for (Map<String, String> element : data) {
-            assertThat(customersPage.getFirstMatchingIdFromContributingTransactions())
+            assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
                     .matches(element.get("Transaction ID"));
-            assertThat(customersPage.getFirstMatchingLinkedAsFromContributingTransactions())
+            assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
                     .matches(element.get("Linked As"));
-            assertThat(customersPage.getFirstMatchingUnlinkFromContributingTransactions())
+            assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
                     .matches(element.get("Unlink"));
         }
     }
 
     @When("^I click on Link transactions to current alert icon$")
     public void iClickOnLinkTransactionsToCurrentAlertIcon() {
-        customersPage = CustomersPage.initCustomersPage();
-        customersPage.clickFirstMatchingContributingTransactionsCheckbox();
-        customersPage.clickLinkTransactionsToCurrentAlert();
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickFirstMatchingContributingTransactionsCheckbox();
+        alertDetailsAmlPage.clickLinkTransactionsToCurrentAlert();
     }
 
     @Then("^The transaction is described by initial values$")
     public void theTransactionIsDescribedByInitialValues(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        customersPage = CustomersPage.initCustomersPage();
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         for (Map<String, String> element : data) {
-            assertThat(customersPage.getFirstMatchingIdFromContributingTransactions())
+            assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
                     .matches(element.get("Transaction ID"));
-            assertThat(customersPage.getFirstMatchingLinkedAsFromContributingTransactions())
+            assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
                     .matches(element.get("Linked As"));
-            assertThat(customersPage.getFirstMatchingUnlinkFromContributingTransactions())
+            assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
                     .matches(element.get("Unlink"));
         }
     }
 
     @Then("^Linked As value is changed to \"(.*)\"$")
     public void linkedAsValueIsChangedToEvidence(String linkedAs) {
-        customersPage = CustomersPage.initCustomersPage();
-        assertThat(customersPage.getFirstMatchingLinkedAsFromContributingTransactions())
+        assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
                 .matches(linkedAs);
     }
 
     @When("^I click on Unlink Transaction From Alert icon$")
     public void iClickOnUnlinkTransactionFromAlertIcon() {
-        customersPage = CustomersPage.initCustomersPage();
-        customersPage.clickUnlinkTransactionFromAlertIcon();
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
     }
 }

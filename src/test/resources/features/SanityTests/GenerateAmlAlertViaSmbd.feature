@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@SMBD" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0422
 
-@NetReveal
+@NetReveald
 @SMBD
 
 Feature: Generating the TM alert via SMBD custom configuration for Nordea
@@ -10,9 +10,10 @@ Feature: Generating the TM alert via SMBD custom configuration for Nordea
       | CUSTOMER_SOURCE_UNIQUE_ID      | ACCOUNT_SOURCE_UNIQUE_ID       |
       | EBE000320-535_UQ_CUST_CB01d_01 | EBE000320-535_UQ_ACCT_CB01d_01 |
       | EBE000320-535_UQ_CUST_CB04_01  | EBE000320-535_UQ_ACCT_CB04_01  |
-    When I put "TRANSACTIONS_20160930.txt" and "TRANSACTIONS_20160927.txt" from "smbdTest" into SMBD acquisition folder
-    And I put "profiling_detection_ff.sh" from "smbdTest" into bin directory
-    And I start the "profiling_detection_ff.sh" script via command line, in the bin directory
+    When I put "TRANSACTIONS_20160930.txt" from SVN into "SMBD acquisition folder" on SMBD server
+    And I put "TRANSACTIONS_20160927.txt" from SVN into "SMBD acquisition folder" on SMBD server
+    And I put "profiling_detection_ff.sh" from SVN into "SMBD bin directory" on SMBD server
+    And I run remote script "profiling_detection_ff.sh" from "SMBD bin directory" on SMBD server
     Then Jobs are finished and I am able to see following detection in SMBD_detection DB table
       | CHECK_NAME                                                                       | VIEW_ID                        | CHECK_TIME_PERIOD | VALID |
       | CB01d Transactions to or from countries known for corruption                     | EBE000320-535_UQ_ACCT_CB01d_01 | Weekly            | 1     |
@@ -22,13 +23,13 @@ Feature: Generating the TM alert via SMBD custom configuration for Nordea
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
 
+
   Scenario: Generate an AML Alert for time based (Weekly) scenario
     When I search for the customer: "EBE000320-535_RF_CUST_CB01d_01" and I click on the value in Name column to go to EIM: Customer screen
-    When I search for the customer: "EBE000320-535_RF_CUST_CB01b_02" and I click on the value in Name column to go to EIM: Customer screen
     And I open the Alerts tab
-    And I click on the Alert Identifier value with description "CB01d" to open alert displayed on the list
+    And I click on the Alert Identifier value with description "CB01c" to open alert displayed on the list
     Then I can see the following detection in Alert Score section:
-      | Time Period | Scenario Name                                                | Accou nt ID                     |
+      | Time Period | Scenario Name                                                | Account ID                     |
       | Weekly      | CB01d Transactions to or from countries known for corruption | EBE000320-535_RF_ACCT_CB01d_01 |
     When I click on view hyperlink in Contributing Transactions column next to detection details
     Then The Contributing Transactions section gets populated with following transactions:
@@ -42,7 +43,7 @@ Feature: Generating the TM alert via SMBD custom configuration for Nordea
       | EBE000320-535-TX20160930000000-CB01d-1.1 |           |        |
 
   Scenario: Generate an AML Alert for For Each Transaction Record scenario
-    And I search for the customer: "EBE000320-535_RF_CUST_CB04_01" and I click on the value in Name column to go to EIM: Customer screen
+    When I search for the customer: "EBE000320-535_RF_CUST_CB04_01" and I click on the value in Name column to go to EIM: Customer screen
     And I open the Alerts tab
     And I click on the Alert Identifier value with description "CB04" to open alert displayed on the list
     Then I can see the following detection in Alert Score section:

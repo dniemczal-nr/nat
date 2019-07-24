@@ -31,7 +31,6 @@ Feature: Verification of the detection checks connected with index ofac_name
     And I have file "testallchecks.xml" available in SVN
     When I copy files "testallchecks.xml" and "testallchecks.xml.flag" from SVN to server using temporary directory "batchSepa"
     Then In DB I found matches triggered by "testallchecks.xml" batch file against following checks using "ofac_name" index:
-      | check name                      |
       | PACS8_ULTMTDBTRNAME_OFAC        |
       | PACS8_DBTRADDRESS_OFAC          |
       | PACS8_CDTRADDRESS_OFAC          |
