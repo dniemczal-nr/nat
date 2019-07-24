@@ -65,7 +65,5 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         peopleAndDateSubsectionExpander.click();
         waits.waitForElementVisibility(flagsAndTypesSubsectionExpander);
         flagsAndTypesSubsectionExpander.click();
-        waits.waitForElementVisibility(caseFlagsSubsectionsExpander);
-        caseFlagsSubsectionsExpander.click();
     }
 }
