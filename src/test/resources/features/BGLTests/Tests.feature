@@ -25,7 +25,7 @@ Feature: BGL Tests
   #  And I search for a customer using Customer ID: "%"
   #  And I select first customer from the list
   #  And I fill the step2 fields and click save
-  #  Then The alert is created and I am on details page
+  # Then The alert is created and I am on details page
 
   #Scenario: Create Manual Alert (UAR – Other Department) C.2
   #  When I log into NetReveal as "L2_Investigator"

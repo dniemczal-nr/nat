@@ -52,8 +52,6 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
     @FindBy(id = "F_AML__CreateAlertStep2_v32__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
-
-
     @FindBy(id = "Save")
     private WebElement saveButton;
 
@@ -70,8 +68,8 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
 
     public void selectFirstCustomerFromTheList() {
         waits.waitForElementVisibility(customersListSearchResults);
-        customersListSearchResults.findElement(By.xpath("//*[@id=\"REF-BNP-TEST1-CUST009\"]/td[2]/a")).click();
-        //todo: lw0 fix the xpath above
+        List<WebElement> customers = customersListSearchResults.findElements(By.xpath("tr/td/a"));
+        customers.get(0).click();
     }
 
     public void fillStep2NewAlertFields(CreateAlert alert) {
@@ -80,9 +78,9 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
         waits.waitForElementVisibility(scoreInput);
         scoreInput.sendKeys(alert.getScore());
 
-        String domain = alert.getDomainType();
-        if (!domain.isEmpty()) {
-            selectElementByVisibleText(domainTypeDropDown, domain);
+        String domainType = alert.getDomainType();
+        if (!domainType.isEmpty()) {
+            selectElementByVisibleText(domainTypeDropDown, domainType);
         }
     }
 
@@ -90,7 +88,6 @@ public class CreateAlertBGLPage extends CommonNetRevealPage<CreateAlertBGLPage> 
         waits.waitForElementVisibility(saveButton);
         saveButton.click();
     }
-
 
     public int getNumberOfAlertCategoryOptions() {
         waits.waitForElementVisibility(alertCategoryDropDown);

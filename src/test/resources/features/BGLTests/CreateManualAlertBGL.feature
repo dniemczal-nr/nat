@@ -27,7 +27,7 @@ Feature: BGL Create Manual Alert
   #  Then I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:
   #    | Questions CFI |
   #    | Other         |
-    
+
   Scenario: Create Manual Alert (UAR External Trigger) B.1
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
@@ -39,6 +39,10 @@ Feature: BGL Create Manual Alert
       | Description | AutoTest B.1 |
       | Score       | 8888         |
     And I click save button to create new alert
+    Then The alert is created and I am on details page
+    And I assert that new alert properties are correct:
+      | status     | Escalated            |
+      | assignedTo | Tech L2 Investigator |
 
   #Scenario: Create Manual Alert (UAR – Other Department) C.1 - Assert Alert Category Options
   #  When I log into NetReveal as "L2_Investigator"

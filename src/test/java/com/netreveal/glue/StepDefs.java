@@ -915,7 +915,7 @@ public class StepDefs {
     @Then("^The alert is created and I am on details page$")
     public void theAlertIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        //assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
+        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
     }
 
     @When("^I fill the step2 fields with the following data:$")
@@ -955,5 +955,12 @@ public class StepDefs {
             boolean isVisible = createAlertBGLPage.isOptionAlertCateregoryOption(option);
             assertThat(isVisible).isTrue();
         }
+    }
+
+    @Then("^I assert that new alert properties are correct:$")
+    public void iAssertThatNewAlertPropertiesAreCorrect(DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
     }
 }
