@@ -11,7 +11,6 @@ import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
 import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
-import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertBGLPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
@@ -53,7 +52,6 @@ public class StepDefs {
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
     private CreateAlertPage createAlertPage;
-    private CreateAlertBGLPage createAlertBGLPage;
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
@@ -902,14 +900,14 @@ public class StepDefs {
 
     @When("^I search for a customer using Customer ID: \"(.*)\"$")
     public void iSearchForACustomerUsingCustomerId(String customerId) {
-        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
-        createAlertBGLPage.searchForCustomerUsingId(customerId);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.searchForCustomerUsingId(customerId);
     }
 
     @When("^I select first customer from the list$")
     public void iSelectFirstCustomerFromTheList() {
-        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
-        createAlertBGLPage.selectFirstCustomerFromTheList();
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.selectFirstCustomerFromTheList();
     }
 
     @Then("^The alert is created and I am on details page$")
@@ -923,27 +921,27 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
-        createAlertBGLPage.fillStep2NewAlertFields(simpleSupport.getCreateAlert());
+        createAlertPage.fillStep2NewAlertFields(simpleSupport.getCreateAlert());
     }
 
     @When("^I click save button to create new alert$")
     public void iClickSaveButtonToCreateNewAlert() {
-        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
-        createAlertBGLPage.saveNewAlert();
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.saveNewAlert();
     }
 
     @Then("^I assert that there are (\\d+) options on the Alert Category drop down list BGL Create Alert Page$")
     public void iAssertThatThereAreOptionsOnTheAlertCategoryDropDownListBglCreateAlertPage(int noOptionsExpected) {
-        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
-        assertThat(createAlertBGLPage.getNumberOfAlertCategoryOptions()).isEqualTo(noOptionsExpected);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.getNumberOfAlertCategoryOptions()).isEqualTo(noOptionsExpected);
     }
 
     @Then("^I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:$")
     public void iAssertThatFollowingOptionsAreVisibleOnTheAlertCategoryDropDownListBglCreateAlertPage(DataTable table) {
-        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
         List<String> options = table.asList(String.class);
         for (String option : options) {
-            assertThat(createAlertBGLPage.isOptionVisibleInAlertCategoryDropDown(option)).isTrue();
+            assertThat(createAlertPage.isOptionVisibleInAlertCategoryDropDown(option)).isTrue();
         }
     }
 
