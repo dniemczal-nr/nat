@@ -53,6 +53,7 @@ public class StepDefs {
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
     private CreateAlertPage createAlertPage;
+    private CreateAlertBGLPage createAlertBGLPage;
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
@@ -74,7 +75,6 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
-    private CreateAlertBGLPage createAlertBGLPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
