@@ -1,11 +1,11 @@
 #mvn clean verify -Dtags="@FTS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealSanity
-@P1
-@NoWLM
-@FTS
+#@NetReveal
+#@NetRevealCasa
+#@NetRevealSanity - as for now there is no FTS
+#@P1
+#@NoWLM
+#@FTS
 
 Feature: NetReveal Free Text Search Verification
 
