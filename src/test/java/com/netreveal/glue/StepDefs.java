@@ -938,12 +938,6 @@ public class StepDefs {
         assertThat(createAlertBGLPage.getNumberOfAlertCategoryOptions()).isEqualTo(noOptionsExpected);
     }
 
-    @Then("^I assert that \"([^\"]*)\" option is visible on the Alert Category drop down list BGL Create Alert Page$")
-    public void iAssertThatOptionIsVisibleOnTheAlertCategoryDropDownListBGLCreateAlertPage(String option) {
-        createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
-        assertThat(createAlertBGLPage.isOptionVisibleInAlertCategoryDropDown(option)).isTrue();
-    }
-
     @Then("^I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:$")
     public void iAssertThatFollowingOptionsAreVisibleOnTheAlertCategoryDropDownListBGLCreateAlertPage(DataTable table) {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();

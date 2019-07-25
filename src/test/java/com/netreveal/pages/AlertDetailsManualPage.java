@@ -51,11 +51,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean verifyAlertProperties(Map<String, String> map) {
-        this.expandAlertDetailsSubsections();
+        expandAlertDetailsSubsections();
         waits.waitForElementVisibility(alertAssignee);
         return alertStatus.getText().equals(map.get("status"))
                 && alertAssignee.getText().equals(map.get("assignedTo"));
-        //todo: lw0: refactor this mechanism
     }
 
     private void expandAlertDetailsSubsections() {

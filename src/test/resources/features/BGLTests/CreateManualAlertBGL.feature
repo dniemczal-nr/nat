@@ -1,11 +1,7 @@
 #mvn clean verify -Dtags="@BGL" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @BGL
-@NetReveal
-@NetRevealCai
-@NetRevealSanity
 @P0
-@NoWLM
 
 Feature: BGL Create Manual Alert
   Description: Smoke Tests
