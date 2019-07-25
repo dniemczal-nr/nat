@@ -3,9 +3,14 @@ package com.netreveal.support;
 import net.schmizz.sshj.SSHClient;
 import net.schmizz.sshj.common.IOUtils;
 import net.schmizz.sshj.connection.channel.direct.Session;
+import net.schmizz.sshj.sftp.RemoteResourceInfo;
+import net.schmizz.sshj.sftp.SFTPClient;
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
 
 import static com.util.Config.getNordeaSmbdBinDirectory;
 
@@ -30,6 +35,29 @@ public class SshClient {
             ssh.authPassword(username, password);
             ssh.newSCPFileTransfer().upload(localDirectory + "/" + filename,
                     remoteDirectory + "/" + filename);
+        } finally {
+            Files.deleteIfExists(Paths.get(localDirectory + "/" + filename));
+            ssh.disconnect();
+            ssh.close();
+        }
+    }
+
+    public void waitForFilesToBeProcessed(String filename, String batchDirectory) throws IOException {
+        SSHClient ssh = new SSHClient();
+        ssh.addHostKeyVerifier(new PromiscuousVerifier());
+        ssh.connect(hostname);
+        try {
+            ssh.authPassword(username, password);
+            SFTPClient sftpClient = ssh.newSFTPClient();
+            long waitTime = 3600000;
+            long timeout = System.currentTimeMillis() + waitTime;
+            while (System.currentTimeMillis() < timeout) {
+                List<RemoteResourceInfo> files =
+                        sftpClient.ls(batchDirectory, (resource) -> resource.getName().contains(filename));
+                if (files.isEmpty()) {
+                    break;
+                }
+            }
         } finally {
             ssh.disconnect();
             ssh.close();

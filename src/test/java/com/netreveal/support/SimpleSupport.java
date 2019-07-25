@@ -4,8 +4,7 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-import static com.util.Config.getNordeaSmbdAcquisitionFolder;
-import static com.util.Config.getNordeaSmbdBinDirectory;
+import static com.util.Config.*;
 
 public class SimpleSupport {
 
@@ -96,6 +95,10 @@ public class SimpleSupport {
                 return getNordeaSmbdAcquisitionFolder();
             case "SMBD bin directory":
                 return getNordeaSmbdBinDirectory();
+            case "SWIFT":
+                return getNordeaQaBatchSwiftMessagesDirectory();
+            case "SEPA":
+                return getNordeaQaBatchSepaMessagesDirectory();
             default:
                 throw new IllegalArgumentException();
         }

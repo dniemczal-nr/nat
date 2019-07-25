@@ -21,6 +21,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
@@ -381,32 +382,21 @@ public class StepDefs {
         }
     }
 
-    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
-    public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws IOException {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
-        assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
-                        getSvnMessageDirectory())).isNotNull();
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
-        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
+
+    @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
+    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename,
+                                                                          String dir) throws IOException {
+        String uploadDir = SimpleSupport.setUploadDir(messageType);
+        SvnClient svnClient = new SvnClient();
+        SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
+        Path localPath = Paths.get("TestFiles/" + messageType);
+        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
+        Files.createFile(Paths.get(localPath + "/" + filename + ".flag"));
+        sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
+        sshClient.uploadFileToTheServer(filename + ".flag", localPath.toString(), uploadDir);
+        sshClient.waitForFilesToBeProcessed(filename, uploadDir);
     }
 
-    @When("^I copy files \"(.*)\" and \"(.*)\" from SVN to server using temporary directory \"(.*)\"$")
-    public void iCopyFilesAndFromSVNToServerUsingTemporaryDirectory(
-            String filename, String filenameFlag, String tempDir) throws IOException {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
-        assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
-                        getSvnMessageDirectory() + "/testBox")).isNotNull();
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
-        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
-    }
 
     @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
     public void iSearchForBatchAndDataSource(String filename, String dataSource) throws SQLException {
@@ -441,7 +431,7 @@ public class StepDefs {
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
             assertThat(result).matches(index);
         }
-        for (String result :alertsChecks) {
+        for (String result : alertsChecks) {
             assertThat(expectedChecks).contains(result);
         }
         assertThat(expectedChecks.size()).isEqualTo(alertsChecks.size());
@@ -581,4 +571,5 @@ public class StepDefs {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
     }
+
 }

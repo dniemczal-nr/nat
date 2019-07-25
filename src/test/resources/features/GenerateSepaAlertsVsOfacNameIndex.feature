@@ -17,7 +17,7 @@ Feature: Verification of the detection checks connected with index ofac_name
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I have file "testsbox20000.xml" available in SVN testBox directory
-    When I copy files "testsbox20000.xml" and "testsbox20000.xml.flag" from SVN to server using temporary directory "batchSepa"
+    When I put "SEPA" batch named "testsbox20000.xml" from SVN dir "/testBox" with its corresponding flag file
     And I open menu item: "Group Work->All Screening Batches"
     And I search for batch "testsbox20000.xml" and data source: "SWIFT_MX_SEPA_IN"
     Then Searched batch has "20,000" alerts and "20,000" records assigned to it
@@ -28,8 +28,8 @@ Feature: Verification of the detection checks connected with index ofac_name
   @SepaBatch
   @Functional
   Scenario: SEPA messages - Batch with 13 different checks
-    And I have file "testallchecks.xml" available in SVN
-    When I copy files "testallchecks.xml" and "testallchecks.xml.flag" from SVN to server using temporary directory "batchSepa"
+    Given I have file "testallchecks.xml" available in SVN
+    When I put "SEPA" batch named "testallchecks.xml" from SVN dir "" with its corresponding flag file
     Then In DB I found matches triggered by "testallchecks.xml" batch file against following checks using "ofac_name" index:
       | PACS8_ULTMTDBTRNAME_OFAC        |
       | PACS8_DBTRADDRESS_OFAC          |

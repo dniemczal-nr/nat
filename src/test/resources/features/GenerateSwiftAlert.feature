@@ -19,7 +19,7 @@ Feature: Verification of the batch and real-time SWIFT processing
   @Functional
   Scenario Outline: SWIFT messages - Batch
     And I have file "<filename>" available in SVN
-    When I copy "<filename>" and "<filename flag>" from SVN to server using "<temporary directory>"
+    When I put "SWIFT" batch named "<filename>" from SVN dir "" with its corresponding flag file
     Then I have found matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
     And I see that the match with transaction reference: "<transaction reference>" was created against index: "<index>"
     When I open menu item: "Group Work->Transaction Worklist"
@@ -30,8 +30,8 @@ Feature: Verification of the batch and real-time SWIFT processing
     And I see that "<match text>" is highlighted in yellow in the match's entry
 
     Examples:
-      | filename                | filename flag                | temporary directory | transaction reference | check name | match text | index   |
-      | WLM_SWIFT_BATCH_001.txt | WLM_SWIFT_BATCH_001.txt.flag | batchSwift          | TEST001               | 39_EU_na   | Salih al   | eu_name |
+      | filename                | transaction reference | check name | match text | index   |
+      | WLM_SWIFT_BATCH_001.txt | TEST001               | 39_EU_na   | Salih al   | eu_name |
 
   @14-2
   @RT
