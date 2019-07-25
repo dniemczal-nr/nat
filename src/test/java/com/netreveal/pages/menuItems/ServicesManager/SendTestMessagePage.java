@@ -151,7 +151,6 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         return message;
     }
 
-
     public String getMessageFromFileFromSvn(String filename, String directory) {
         DAVRepositoryFactory.setup();
         String username = getSvnUsername();
@@ -181,5 +180,4 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         messageTextField.sendKeys(Keys.CLEAR);
         send.click();
     }
-
 }
