@@ -900,8 +900,8 @@ public class StepDefs {
         }
     }
 
-    @When("^I search for a customer using Customer ID: \"([^\"]*)\"$")
-    public void iSearchForACustomerUsingCustomerID(String customerId) {
+    @When("^I search for a customer using Customer ID: \"(.*)\"$")
+    public void iSearchForACustomerUsingCustomerId(String customerId) {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
         createAlertBGLPage.searchForCustomerUsingId(customerId);
     }
@@ -933,13 +933,13 @@ public class StepDefs {
     }
 
     @Then("^I assert that there are (\\d+) options on the Alert Category drop down list BGL Create Alert Page$")
-    public void iAssertThatThereAreOptionsOnTheAlertCategoryDropDownListBGLCreateAlertPage(int noOptionsExpected) {
+    public void iAssertThatThereAreOptionsOnTheAlertCategoryDropDownListBglCreateAlertPage(int noOptionsExpected) {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
         assertThat(createAlertBGLPage.getNumberOfAlertCategoryOptions()).isEqualTo(noOptionsExpected);
     }
 
     @Then("^I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:$")
-    public void iAssertThatFollowingOptionsAreVisibleOnTheAlertCategoryDropDownListBGLCreateAlertPage(DataTable table) {
+    public void iAssertThatFollowingOptionsAreVisibleOnTheAlertCategoryDropDownListBglCreateAlertPage(DataTable table) {
         createAlertBGLPage = CreateAlertBGLPage.initCreateAlertBGLPage();
         List<String> options = table.asList(String.class);
         for (String option : options) {
