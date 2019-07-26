@@ -7,8 +7,8 @@ public class Constants {
     public static final String appPortKey = "application.port";
 
     //Todo
-    public static final String sDefaultAppHostname = "10.227.4.111";
-    public static final String sDefaultAppPort = "9080";
+    public static final String sDefaultAppHostname = "10.227.12.81";
+    public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
