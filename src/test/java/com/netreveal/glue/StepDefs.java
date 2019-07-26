@@ -917,7 +917,7 @@ public class StepDefs {
     }
 
     @When("^I fill the step2 fields with the following data:$")
-    public void iFillTheStepFieldsWithTheFollowingData(DataTable dataTable) {
+    public void iFillTheStep2FieldsWithTheFollowingData(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
