@@ -1,11 +1,11 @@
 #mvn clean verify -Dtags="@Test" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealNonSanity
-@P2
-@Translation
-@EBE000283-293
+#@NetReveal
+#@NetRevealCai
+#@NetRevealNonSanity
+#@P2
+#@Translation
+#@EBE000283-293
 
 Feature: Checking correct translations
 

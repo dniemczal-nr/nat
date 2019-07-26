@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@EBE000283-295" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
+#@NetReveal
 #@NetRevealCai
-@NetRevealNonSanity
-@P2
-@EBE000283-295
+#@NetRevealNonSanity
+#@P2
+#@EBE000283-295
 
 Feature: The column "Scenario name" displays all the scenarios in case of alert grouping
 

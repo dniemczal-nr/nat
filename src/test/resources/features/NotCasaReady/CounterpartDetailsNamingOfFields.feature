@@ -1,11 +1,11 @@
 #mvn clean verify -Dtags="@EBE000283-309" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealNonSanity
-@P2
-@CorrectName
-@EBE000283-309
+#@NetReveal
+#@NetRevealCai
+#@NetRevealNonSanity
+#@P2
+#@CorrectName
+#@EBE000283-309
 
 Feature: Counterpart Details Naming Of Fields
 

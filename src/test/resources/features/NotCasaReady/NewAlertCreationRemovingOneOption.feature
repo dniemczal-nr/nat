@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@EBE000283-283" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@EBE000283-283
-@P2
-@Alerts
+#@NetReveal
+#@NetRevealCai
+#@EBE000283-283
+#@P2
+#@Alerts
 
 Feature: New alert creation - Removing one option.
 

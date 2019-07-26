@@ -1,11 +1,11 @@
 #mvn clean verify -Dtags="@EBE000283-159" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #ignored - no data for do the test
-
-@NetReveal
-@EBE000283-159
-@P2
-@NoWLM
-@Alerts
+#
+#@NetReveal
+#@EBE000283-159
+#@P2
+#@NoWLM
+#@Alerts
 
 Feature: Checking if the Open for (in days) column has the correct French name: Ouverte depuis (jours) in Counterparts.
 

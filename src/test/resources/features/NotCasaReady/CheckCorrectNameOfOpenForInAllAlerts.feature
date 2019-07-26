@@ -1,12 +1,12 @@
 #mvn clean verify -Dtags="@CorrectName" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealNonSanity
-@P2
-@CorrectName
-@AllAlerts
-@EBE000283-159
+#@NetReveal
+#@NetRevealCai
+#@NetRevealNonSanity
+#@P2
+#@CorrectName
+#@AllAlerts
+#@EBE000283-159
 
 Feature: Checking if the Open for (in days) column has the correct French name: Ouverte depuis (jours) in All Alerts.
 

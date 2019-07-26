@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@EBE000283-312" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealNonSanity
-@P2
-@EBE000283-312
+#@NetReveal
+#@NetRevealCai
+#@NetRevealNonSanity
+#@P2
+#@EBE000283-312
 
 Feature: Displaying the transactions search window
 
