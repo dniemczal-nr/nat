@@ -1,11 +1,12 @@
 #mvn clean verify -Dtags="@EBE000283-287" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #mvn clean verify -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@EBE000283-287" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-@P2
-@NetReveal
-@NetRevealCai
-@NetRevealNonSanity
-@Format
-@EBE000283-287
+
+#@P2
+#@NetReveal
+#@NetRevealCai
+#@NetRevealNonSanity
+#@Format
+#@EBE000283-287
 
 Feature: Checking correct format date
 

@@ -1,9 +1,9 @@
 #mvn clean verify -Dtags="@Sanctions" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@ignore
-@Sanctions
-@NoWLM
-@P1
+#@ignore
+#@Sanctions
+#@NoWLM
+#@P1
 Feature: NetReveal sanity tests - Sanctions And PEP Alerts
 
   Background:

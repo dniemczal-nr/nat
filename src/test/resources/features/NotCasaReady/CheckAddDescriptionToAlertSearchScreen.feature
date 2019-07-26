@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@EBE000283-276" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealNonSanity
-@P2
-@EBE000283-276
+#@NetReveal
+#@NetRevealCai
+#@NetRevealNonSanity
+#@P2
+#@EBE000283-276
 
 Feature: Checking if it is possible to add the Description column to search screens.
 

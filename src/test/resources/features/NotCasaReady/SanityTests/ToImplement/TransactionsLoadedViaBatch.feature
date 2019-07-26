@@ -1,9 +1,9 @@
 #mvn clean verify -Dtags="@AML" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@ignore
-@Batch
-@NoWLM
-@P1
+#@ignore
+#@Batch
+#@NoWLM
+#@P1
 Feature: NetReveal sanity tests - Transactions loaded via Batch (Swift)
 
   Background:

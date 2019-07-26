@@ -1,9 +1,9 @@
 #mvn clean verify -Dtags="@RT" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@ignore
-@RT
-@NoWLM
-@P1
+#@ignore
+#@RT
+#@NoWLM
+#@P1
 Feature: NetReveal sanity tests - Batch Message Uploading To Server
 
   Background:

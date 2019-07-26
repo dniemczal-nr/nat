@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@EBE000283-323" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-#@NetRevealCai - moved to release 1.8
-@NetRevealNonSanity
-@P2
-@EBE000283-323
+#@NetReveal
+##@NetRevealCai - moved to release 1.8
+#@NetRevealNonSanity
+#@P2
+#@EBE000283-323
 
 Feature: Keeping the same assigned user of the alert after "Front Office Sollicitation" Action
 

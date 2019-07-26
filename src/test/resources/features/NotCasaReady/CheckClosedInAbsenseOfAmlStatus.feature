@@ -1,11 +1,11 @@
 #mvn clean verify -Dtags="@ClosedInAbsence" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealNonSanity
-@P1
-@EBE000283-293
-@ClosedInAbsence
+#@NetReveal
+#@NetRevealCai
+#@NetRevealNonSanity
+#@P1
+#@EBE000283-293
+#@ClosedInAbsence
 
 Feature: Checking if Closed in Absence of AML Indica status and corresponding actions are correctly translated.
   Background:

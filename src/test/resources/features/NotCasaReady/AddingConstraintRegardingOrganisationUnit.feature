@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@EBE000283-281" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealNonSanity
-@P2
-@EBE000283-281
+#@NetReveal
+#@NetRevealCai
+#@NetRevealNonSanity
+#@P2
+#@EBE000283-281
 
 Feature: Adding a constraint regarding the choice of the Organisation Unit
 

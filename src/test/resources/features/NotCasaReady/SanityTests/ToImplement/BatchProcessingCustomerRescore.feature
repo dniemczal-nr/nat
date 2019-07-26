@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@Batch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@ignore
-@Batch
-@NetReveal
-@NoWLM
-@P1
+#@ignore
+#@Batch
+#@NetReveal
+#@NoWLM
+#@P1
 Feature: NetReveal sanity tests - Batch Processing (Customer rescore)
 
   Background:

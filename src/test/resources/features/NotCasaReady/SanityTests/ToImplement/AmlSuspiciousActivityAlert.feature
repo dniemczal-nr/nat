@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@Aml" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@ignore
-@Aml
-@NetReveal
-@NoWLM
-@P1
+#@ignore
+#@Aml
+#@NetReveal
+#@NoWLM
+#@P1
 Feature: NetReveal sanity tests - Aml Suspicious Activity Alert
 
   Background:

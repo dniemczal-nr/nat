@@ -1,11 +1,11 @@
 #mvn clean verify -Dtags="@EBE000283-303" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealNonSanity
-@P2
-@Transactions
-@EBE000283-303
+#@NetReveal
+#@NetRevealCai
+#@NetRevealNonSanity
+#@P2
+#@Transactions
+#@EBE000283-303
 
 Feature: Checking if a transaction in Counterpart / FSG has correct values for "Amount", "Currency" and "Amount in Operation Currency"
 
