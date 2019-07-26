@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@12-2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0531
+#mvn clean verify -Dtags="@12" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0531
 
 @12
 @P2
@@ -7,18 +7,16 @@
 @EBE000320-496
 Feature: Generate SEPA alerts versus ofac_name index
 
-  Background:
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
-    And I am on Main Menu
-
   @ignore
   @12-1
   @Batch
   @SepaBatch
   @Performance
   Scenario: Generate SEPA alerts versus ofac_name index using batch with 20000 transactions
-    And I have file "testsbox20000.xml" available in SVN
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I have file "testsbox20000.xml" available in SVN testBox directory
     When I copy files "testsbox20000.xml" and "testsbox20000.xml.flag" from SVN to server using temporary directory "batchSepa"
     And I open menu item: "Group Work->All Screening Batches"
     And I search for batch "testsbox20000.xml" and data source: "SWIFT_MX_SEPA_IN"
