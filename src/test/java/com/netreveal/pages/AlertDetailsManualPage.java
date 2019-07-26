@@ -4,9 +4,15 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
+import java.util.Map;
 
-    @FindBy(xpath = "//div[contains(@class, 'success')]")
+public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
+    public static AlertDetailsManualPage initAlertDetailsManualPage() {
+        return new AlertDetailsManualPage().get();
+    }
+
+    @FindBy(xpath = "//div[@class='success' and contains(text(),'CFG-20009')"
+            + " and contains(text(), 'Workflow action completed')]")
     private WebElement successLabel;
 
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AlertIdentifier_RO_v32')]")
@@ -15,14 +21,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__ManualAlertDetails_v32__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
-    private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32')]")
+    private WebElement alertStatus;
 
-    public static AlertDetailsManualPage initAlertDetailsManualPage() {
-        return new AlertDetailsManualPage().get();
-    }
+    @FindBy(id = "AML__PeopleAndDates_RO_v32")
+    private WebElement peopleAndDateSubsectionExpander;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
+    private WebElement alertAssignee;
+
+    @FindBy(id = "AML__iAlertDetails_ManualAlert_FlagsAndTypes")
+    private WebElement flagsAndTypesSubsectionExpander;
+
+    @FindBy(id = "F_AML_Case_Flags")
+    private WebElement caseFlagsSubsectionsExpander;
 
     public boolean verifyAlertCreatedSuccessfully() {
-        return alertId.getText().startsWith("A") && successLabel.getText().matches(succesLabelCorrect);
+        return alertId.getText().startsWith("A") && successLabel.isDisplayed();
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
@@ -33,5 +48,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public boolean verifyAlertProperties(Map<String, String> map) {
+        expandAlertDetailsSubsections();
+        waits.waitForElementVisibility(alertAssignee);
+        return alertStatus.getText().equals(map.get("status"))
+                && alertAssignee.getText().equals(map.get("assignedTo"));
+    }
+
+    private void expandAlertDetailsSubsections() {
+        waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+        waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
     }
 }

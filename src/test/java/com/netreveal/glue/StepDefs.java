@@ -113,6 +113,90 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
                         Config.getUserDataSmAdminPassword());
                 break;
+            case "l1_analyst_rpb":
+                loginPage.loginToNetReveal(Config.getUserDataL1AnalystRPBUsername(),
+                        Config.getUserDataL1AnalystRPBPassword());
+                break;
+            case "l1_analyst_cb":
+                loginPage.loginToNetReveal(Config.getUserDataL1AnalystCBUsername(),
+                        Config.getUserDataL1AnalystCBPassword());
+                break;
+            case "l1_supervisor_rpb":
+                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorRPBUsername(),
+                        Config.getUserDataL1SupervisorRPBPassword());
+                break;
+            case "l1_supervisor_cb":
+                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorCBUsername(),
+                        Config.getUserDataL1SupervisorCBPassword());
+                break;
+            case "l1_support_rpb":
+                loginPage.loginToNetReveal(Config.getUserDataL1SupportRPBUsername(),
+                        Config.getUserDataL1SupportRPBPassword());
+                break;
+            case "l1_support_cb":
+                loginPage.loginToNetReveal(Config.getUserDataL1SupportCBUsername(),
+                        Config.getUserDataL1SupportCBPassword());
+                break;
+            case "l1_quality_reviewer_rpb":
+                loginPage.loginToNetReveal(Config.getUserDataL1QualityReviewerRPBUsername(),
+                        Config.getUserDataL1QualityReviewerRPBPassword());
+                break;
+            case "l1_quality_reviewer_cb":
+                loginPage.loginToNetReveal(Config.getUserDataL1QualityReviewerCBUsername(),
+                        Config.getUserDataL1QualityReviewerCBPassword());
+                break;
+            case "l2_investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL2InvestigatorUsername(),
+                        Config.getUserDataL2InvestigatorPassword());
+                break;
+            case "l2_senior_investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL2SeniorInvestigatorUsername(),
+                        Config.getUserDataL2SeniorInvestigatorPassword());
+                break;
+            case "l2_support":
+                loginPage.loginToNetReveal(Config.getUserDataL2SupportUsername(),
+                        Config.getUserDataL2SupportPassword());
+                break;
+            case "l3_investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL3InvestigatoUsername(),
+                        Config.getUserDataL3InvestigatoPassword());
+                break;
+            case "l3_senior_investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL3SeniorInvestigatorUsername(),
+                        Config.getUserDataL3SeniorInvestigatorPassword());
+                break;
+            case "sm_admin_compliance":
+                loginPage.loginToNetReveal(Config.getUserDataSMAdminComplianceUsername(),
+                        Config.getUserDataSMAdminCompliancePassword());
+                break;
+            case "fo_analyst_rpb":
+                loginPage.loginToNetReveal(Config.getUserDataFOAnalystRPBUsername(),
+                        Config.getUserDataFOAnalystRPBPassword());
+                break;
+            case "fo_analyst_cb":
+                loginPage.loginToNetReveal(Config.getUserDataFOAnalystCBUsername(),
+                        Config.getUserDataFOAnalystCBPassword());
+                break;
+            case "fo_Support_rpb":
+                loginPage.loginToNetReveal(Config.getUserDataFOSupportRPBUsername(),
+                        Config.getUserDataFOSupportRPBPassword());
+                break;
+            case "fo_support_cb":
+                loginPage.loginToNetReveal(Config.getUserDataFOSupportCBUsername(),
+                        Config.getUserDataFOSupportCBPassword());
+                break;
+            case "sm_admin_business":
+                loginPage.loginToNetReveal(Config.getUserDataSMAdminBusinessUsername(),
+                        Config.getUserDataSMAdminBusinessPassword());
+                break;
+            case "administrator":
+                loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
+                        Config.getUserDataITAdministratorPassword());
+                break;
+            case "it_administrator":
+                loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
+                        Config.getUserDataITAdministratorPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
@@ -394,7 +478,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-    
+
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
@@ -812,5 +896,59 @@ public class StepDefs {
             default:
                 break;
         }
+    }
+
+    @When("^I search for a customer using Customer ID: \"(.*)\"$")
+    public void iSearchForACustomerUsingCustomerId(String customerId) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.searchForCustomerUsingId(customerId);
+    }
+
+    @When("^I select first customer from the list$")
+    public void iSelectFirstCustomerFromTheList() {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.selectFirstCustomerFromTheList();
+    }
+
+    @Then("^The alert is created and I am on details page$")
+    public void theAlertIsCreatedAndIAmOnDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
+    }
+
+    @When("^I fill the step2 fields with the following data:$")
+    public void iFillTheStep2FieldsWithTheFollowingData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateAlert(list);
+        createAlertPage.fillStep2NewAlertFields(simpleSupport.getCreateAlert());
+    }
+
+    @When("^I click save button to create new alert$")
+    public void iClickSaveButtonToCreateNewAlert() {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.saveNewAlert();
+    }
+
+    @Then("^I assert that there are (\\d+) options on the Alert Category drop down list BGL Create Alert Page$")
+    public void iAssertThatThereAreOptionsOnTheAlertCategoryDropDownListBglCreateAlertPage(int noOptionsExpected) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.getNumberOfAlertCategoryOptions()).isEqualTo(noOptionsExpected);
+    }
+
+    @Then("^I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:$")
+    public void iAssertThatFollowingOptionsAreVisibleOnTheAlertCategoryDropDownListBglCreateAlertPage(DataTable table) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        List<String> options = table.asList(String.class);
+        for (String option : options) {
+            assertThat(createAlertPage.isOptionVisibleInAlertCategoryDropDown(option)).isTrue();
+        }
+    }
+
+    @Then("^I assert that new alert properties are correct:$")
+    public void iAssertThatNewAlertPropertiesAreCorrect(DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
     }
 }

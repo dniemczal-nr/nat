@@ -53,8 +53,8 @@ public class Constants {
     public static final String sUserDataL2SeniorInvestigatorPassword = "userDataL2SeniorInvestigatorPassword";
     public static final String sUserDataL2SupportUsername = "userDataL2SupportUsername";
     public static final String sUserDataL2SupportPassword = "userDataL2SupportPassword";
-    public static final String sUserDataL3InvestigatoUsername = "userDataL3InvestigatoUsername";
-    public static final String sUserDataL3InvestigatoPassword = "userDataL3InvestigatoPassword";
+    public static final String sUserDataL3InvestigatoUsername = "userDataL3InvestigatorUsername";
+    public static final String sUserDataL3InvestigatoPassword = "userDataL3InvestigatorPassword";
     public static final String sUserDataL3SeniorInvestigatorUsername = "userDataL3SeniorInvestigatorUsername";
     public static final String sUserDataL3SeniorInvestigatorPassword = "userDataL3SeniorInvestigatorPassword";
     public static final String sUserDataSMAdminComplianceUsername = "userDataSMAdminComplianceUsername";
