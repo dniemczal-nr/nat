@@ -38,6 +38,9 @@ Feature: BGL Create Manual Alert
     And I assert that new alert properties are correct:
       | status     | Escalated            |
       | assignedTo | Tech L2 Investigator |
+    Then I assert that action is visible in audit log and has correct data:
+      | Action      | Create L2 Alert      |
+      | PerformedBy | Demo L2 Investigator |
 
   Scenario: Create Manual Alert (UAR – Other Department) C.1 - Assert Alert Category Options
     When I log into NetReveal as "L2_Investigator"
@@ -66,6 +69,9 @@ Feature: BGL Create Manual Alert
     And I assert that new alert properties are correct:
       | status     | Escalated            |
       | assignedTo | Tech L2 Investigator |
+    Then I assert that action is visible in audit log and has correct data:
+      | Action      | Create L2 Alert      |
+      | PerformedBy | Demo L2 Investigator |
 
   Scenario: Create Manual Alert (CA Non Sensitive) D.1
     When I log into NetReveal as "l1_analyst_rpb"
@@ -83,3 +89,6 @@ Feature: BGL Create Manual Alert
     And I assert that new alert properties are correct:
       | status     | New                |
       | assignedTo | Tech L1 Analyst CB |
+    Then I assert that action is visible in audit log and has correct data:
+      | Action      | Create Alert        |
+      | PerformedBy | Demo L1 Analyst RPB |
