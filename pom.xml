@@ -58,6 +58,12 @@
             <artifactId>cucumber-testng</artifactId>
             <version>${info-cukes.version}</version>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/info.cukes/cucumber-picocontainer -->
+        <dependency>
+            <groupId>info.cukes</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>${info-cukes.version}</version>
+        </dependency>
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-cucumber-jvm</artifactId>
@@ -216,7 +222,10 @@
                     <outputXML>true</outputXML>
                     <failOnWarning>true</failOnWarning>
                     <ignoreNonCompile>true</ignoreNonCompile>
-                    <usedDependencies>io.qameta.allure:allure-cucumber-jvm</usedDependencies>
+                    <usedDependencies>
+                        <dependency>io.qameta.allure:allure-cucumber-jvm</dependency>
+                        <dependency>info.cukes:cucumber-picocontainer</dependency>
+                    </usedDependencies>
                 </configuration>
             </plugin>
 

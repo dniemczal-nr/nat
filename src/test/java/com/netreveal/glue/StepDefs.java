@@ -40,6 +40,12 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
+    private World world;
+
+    public StepDefs(World world) {
+        this.world = world;
+    }
+
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AlertEntitiesPage alertEntitiesPage;
@@ -970,9 +976,22 @@ public class StepDefs {
     @Then("^I assert that action is visible in audit log and has correct data:$")
     public void iAssertThatActionIsVisibleInAuditLogAndHasCorrectData(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+
+        world.putValue("alertID", alertDetailsManualPage.getAlertId());
+
         alertDetailsManualPage.switchToAuditLogAndListActions();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(alertDetailsManualPage.isAlertCreationActionCorrectInAuditLog(map)).isTrue();
+    }
+
+    @Then("^I assert that the alert is correctly displayed on Home Page Sections:$")
+    public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) throws Throwable {
+        //alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        if (world.getValue("alertID").isEmpty()) {
+            throw new Exception("\n\n\n DEPENDENCY INJECTION FAILED \n\n\n");
+        } else {
+            System.out.println("\n\n\n" + world.getValue("alertID") + "\n\n\n");
+        }
 
     }
 }

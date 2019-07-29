@@ -139,4 +139,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 && row.findElement(By.xpath("td[@class='cell_EIM_AuditPerformedBy']")).getText()
                 .equals(map.get("PerformedBy"));
     }
+
+    public String getAlertId() {
+        return alertId.getText();
+    }
 }
