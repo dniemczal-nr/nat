@@ -92,7 +92,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     private void expandAlertDetailsSubsections() {
         waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
-        waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        //waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
     }
 
     public void putNoteIntoAnalysisTextarea() {
