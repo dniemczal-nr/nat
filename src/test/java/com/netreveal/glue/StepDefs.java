@@ -383,48 +383,55 @@ public class StepDefs {
         fileOperations.deleteFolder(tempDir);
         assertThat(fileOperations.createFolder(tempDir)).isNotNull();
         assertThat(fileOperations.createFile(filenameFlag, tempDir)).isNotNull();
-        if (swiftOrSepaUpperCase.matches("SEPA")) {
-            assertThat(svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
-                    getSvnMessageDirectory() + "/testBox")).isNotNull();
-            sshClient.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
-                    filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
-            sshClient.uploadBatchFileToTheServerAndWaitForFileToBeProcessed
-                    (getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(), filename,tempDir,
-                            getNordeaQaBatchSepaMessagesDirectory(), (long) 3_600_000);
-        } else {
-            assertThat(svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
-                    getSvnMessageDirectory())).isNotNull();
-            sshClient.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
-                    filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
-            sshClient.uploadBatchFileToTheServerAndWaitForFileToBeProcessed
-                    (getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(), filename, tempDir,
-                            getNordeaQaBatchSwiftMessagesDirectory(), (long) 3_600_000);
+        switch (swiftOrSepaUpperCase) {
+            case "SEPA":
+                assertThat(svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
+                        getSvnMessageDirectory() + "/testBox")).isNotNull();
+                sshClient.uploadFileToTheServer(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
+                        filename, tempDir, getNordeaQaBatchSepaMessagesDirectory());
+                sshClient.uploadFileToTheServer(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
+                        filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
+                sshClient.waitForBatchFileToBeProcessed(getNordeaQaBatchHostname(), getNordeaQaUsername(),
+                        getNordeaQaPassword(), filename, getNordeaQaBatchSepaMessagesDirectory(), (long) 3_600_000);
+                break;
+            case "SWIFT":
+                assertThat(svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
+                        getSvnMessageDirectory())).isNotNull();
+                sshClient.uploadFileToTheServer(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
+                        filename, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
+                sshClient.uploadFileToTheServer(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
+                        filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
+                sshClient.waitForBatchFileToBeProcessed(getNordeaQaBatchHostname(), getNordeaQaUsername(),
+                        getNordeaQaPassword(), filename, getNordeaQaBatchSwiftMessagesDirectory(), (long) 3_600_000);
+            default:
+                System.out.println("Enter the correct message type: [SEPA, SWIFT]");
+                break;
         }
         fileOperations.deleteFile(filename, tempDir);
         fileOperations.deleteFile(filenameFlag, tempDir);
         fileOperations.deleteFolder(tempDir);
     }
 
-    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to SEPA batch directory using \"(.*)\"$")
-    public void iCopyFilesAndFromSVNToSepaBatchDirectoryUsing(
-            String filename, String filenameFlag, String tempDir) throws IOException {
-        FileOperations fileOperations = new FileOperations();
-        SvnClient svnClient = new SvnClient();
-        SshClient sshClient = new SshClient();
-        fileOperations.deleteFile(filename, tempDir);
-        fileOperations.deleteFile(filenameFlag, tempDir);
-        fileOperations.deleteFolder(tempDir);
-//        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(fileOperations.createFolder(tempDir)).isNotNull();
-        assertThat(svnClient
-                .createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
-                        getSvnMessageDirectory() + "/testBox")).isNotNull();
-        assertThat(fileOperations.createFile(filenameFlag, tempDir)).isNotNull();
-        sshClient.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(), filename,
-                tempDir, getNordeaQaBatchSepaMessagesDirectory());
-//        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-//                filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
-    }
+//    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to SEPA batch directory using \"(.*)\"$")
+//    public void iCopyFilesAndFromSVNToSepaBatchDirectoryUsing(
+//            String filename, String filenameFlag, String tempDir) throws IOException {
+//        FileOperations fileOperations = new FileOperations();
+//        SvnClient svnClient = new SvnClient();
+//        SshClient sshClient = new SshClient();
+//        fileOperations.deleteFile(filename, tempDir);
+//        fileOperations.deleteFile(filenameFlag, tempDir);
+//        fileOperations.deleteFolder(tempDir);
+////        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
+//        assertThat(fileOperations.createFolder(tempDir)).isNotNull();
+//        assertThat(svnClient
+//                .createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
+//                        getSvnMessageDirectory() + "/testBox")).isNotNull();
+//        assertThat(fileOperations.createFile(filenameFlag, tempDir)).isNotNull();
+//        sshClient.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(), filename,
+//                tempDir, getNordeaQaBatchSepaMessagesDirectory());
+////        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
+////                filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
+//    }
 
     @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
     public void iSearchForBatchAndDataSource(String filename, String dataSource) throws SQLException {
@@ -465,7 +472,7 @@ public class StepDefs {
         for (String result : databaseConnection.getSepaBatchAlertCheckNameFromDb(filename)) {
             assertThat(checks).contains(result);
         }
-        assertThat(checks.size()).isEqualTo(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size());
+        assertThat(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size()).isEqualTo(checks.size());
     }
 
     @When("^I put the transaction's \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")

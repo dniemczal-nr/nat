@@ -19,7 +19,7 @@ Feature: Verification of the batch and real-time SWIFT processing
   @Functional
   Scenario Outline: SWIFT messages - Batch
     And I have file "<filename>" available in SVN
-    When I copy "<filename>" and "<filename flag>" from SVN to "<SWIFT>" batch directory using "<temporary directory>"
+    When I copy "<filename>" and "<filename flag>" from SVN to "SWIFT" batch directory using "<temporary directory>"
     Then I have found matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
     And I see that the match with transaction reference: "<transaction reference>" was created against index: "<index>"
     When I open menu item: "Group Work->Transaction Worklist"

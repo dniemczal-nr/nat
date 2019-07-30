@@ -30,16 +30,14 @@ public class SshClient {
         }
     }
 
-    public void uploadBatchFileToTheServerAndWaitForFileToBeProcessed
-            (String hostname, String username, String password, String filename, String localDirectory,
-             String remoteDirectory, Long waitTime) throws IOException {
+    public void waitForBatchFileToBeProcessed
+            (String hostname, String username, String password, String filename, String remoteDirectory, Long waitTime)
+            throws IOException {
         SSHClient ssh = new SSHClient();
         ssh.addHostKeyVerifier(new PromiscuousVerifier());
         ssh.connect(hostname);
         try {
             ssh.authPassword(username, password);
-            ssh.newSCPFileTransfer().upload(localDirectory + "/" + filename,
-                    remoteDirectory + "/" + filename);
             waitForFilesToBeProcessed(ssh, filename, remoteDirectory, waitTime);
         } finally {
             ssh.disconnect();
