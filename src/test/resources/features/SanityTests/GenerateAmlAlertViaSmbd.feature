@@ -1,7 +1,10 @@
 #mvn clean verify -Dtags="@SMBD" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0422
 
-@NetReveald
+@13
+@P1
+@NetReveal
 @SMBD
+@AML
 
 Feature: Generating the TM alert via SMBD custom configuration for Nordea
 
@@ -23,7 +26,7 @@ Feature: Generating the TM alert via SMBD custom configuration for Nordea
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
 
-
+  @13-1
   Scenario: Generate an AML Alert for time based (Weekly) scenario
     When I search for the customer: "EBE000320-535_RF_CUST_CB01d_01" and I click on the value in Name column to go to EIM: Customer screen
     And I open the Alerts tab
@@ -42,6 +45,7 @@ Feature: Generating the TM alert via SMBD custom configuration for Nordea
       | Transaction ID                           | Linked As | Unlink |
       | EBE000320-535-TX20160930000000-CB01d-1.1 |           |        |
 
+  @13-2
   Scenario: Generate an AML Alert for For Each Transaction Record scenario
     When I search for the customer: "EBE000320-535_RF_CUST_CB04_01" and I click on the value in Name column to go to EIM: Customer screen
     And I open the Alerts tab

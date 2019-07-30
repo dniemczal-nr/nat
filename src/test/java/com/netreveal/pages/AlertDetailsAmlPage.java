@@ -4,6 +4,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class AlertDetailsAmlPage  extends CommonNetRevealPage<AlertDetailsAmlPage> {
+    public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
+        return new AlertDetailsAmlPage().get();
+    }
 
     @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_AML_"
             + "SMAlertDetDetailsReasonTimePeriod_filterCell_0")
@@ -18,28 +21,28 @@ public class AlertDetailsAmlPage  extends CommonNetRevealPage<AlertDetailsAmlPag
     @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_EIM_AlertAccountsrcID_filterCell_0")
     private WebElement accountIdFilter;
 
-    @FindBy(xpath = "//td[@class=\" REASON_TIME_PERIOD\"][1]")
+    @FindBy(xpath = "//td[contains(@class,\"REASON_TIME_PERIOD\")][1]")
     private WebElement firstMatchingTimePeriod;
 
-    @FindBy(xpath = "//td[@class=\" REASON_NAME\"][1]")
+    @FindBy(xpath = "//td[contains(@class,\"REASON_NAME\")][1]")
     private WebElement firstMatchingScenarioName;
 
-    @FindBy(xpath = "//td[@class=\" ACCOUNT_SOURCE_REF_ID\"][1]")
+    @FindBy(xpath = "//td[contains(@class,\"ACCOUNT_SOURCE_REF_ID\")][1]")
     private WebElement firstMatchingAccountId;
 
-    @FindBy(xpath = "//td[@class=\" TRANSACTIONS\"][1]//a")
+    @FindBy(xpath = "//td[contains(@class,\"TRANSACTIONS\")][1]//a")
     private WebElement firstMatchingContributingTransactionsView;
 
     @FindBy(id = "AML_Alert_ContributingTransactions_interactiveListTable_processing")
     private WebElement contributingTransactionsTableProcessing;
 
-    @FindBy(xpath = "//td[starts-with(@class, \"SOURCE_TXN_NUM\")][1]")
+    @FindBy(xpath = "//td[contains(@class,\"SOURCE_TXN_NUM\")][1]")
     private WebElement firstMatchingIdFromContributingTransactions;
 
-    @FindBy(xpath = "//td[@class=\" LINK_TYPE\"][1]")
+    @FindBy(xpath = "//td[contains(@class,\"LINK_TYPE\")][1]")
     private WebElement firstMatchingLinkedAsFromContributingTransactions;
 
-    @FindBy(xpath = "//td[@class=\" UNLINK_IMG_SRC_IMG\"][1]")
+    @FindBy(xpath = "//td[contains(@class,\"UNLINK_IMG_SRC_IMG\")][1]")
     private WebElement firstMatchingUnlinkFromContributingTransactions;
 
     @FindBy(id = "AML_Alert_ContributingTransactionsEIM__LinkTransactionsToCurrentAlert6_spanicon")
@@ -49,12 +52,8 @@ public class AlertDetailsAmlPage  extends CommonNetRevealPage<AlertDetailsAmlPag
             + "ContributingTransactionsrow0")
     private WebElement unlinkTransactionFromAlertIcon;
 
-    @FindBy(xpath = "//td[@class=\" check\"][1]")
+    @FindBy(xpath = "//td[contains(@class,\"check\")][1]")
     private WebElement firstMatchingContributingTransactionsCheckbox;
-
-    public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
-        return new AlertDetailsAmlPage().get();
-    }
 
     public String getFirstMatchingTimePeriod() {
         return firstMatchingTimePeriod.getText();
@@ -118,4 +117,3 @@ public class AlertDetailsAmlPage  extends CommonNetRevealPage<AlertDetailsAmlPag
         unlinkTransactionFromAlertIcon.click();
     }
 }
-

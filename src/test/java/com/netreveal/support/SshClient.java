@@ -49,7 +49,7 @@ public class SshClient {
         try {
             ssh.authPassword(username, password);
             SFTPClient sftpClient = ssh.newSFTPClient();
-            long waitTime = 3600000;
+            long waitTime = 3_600_000;
             long timeout = System.currentTimeMillis() + waitTime;
             while (System.currentTimeMillis() < timeout) {
                 List<RemoteResourceInfo> files =

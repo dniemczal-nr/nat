@@ -437,7 +437,7 @@ public class StepDefs {
         assertThat(expectedChecks.size()).isEqualTo(alertsChecks.size());
     }
 
-    @When("^I put \"([^\"]*)\" from SVN into \"(.*)\" on SMBD server$")
+    @When("^I put \"(.*)\" from SVN into \"(.*)\" on SMBD server$")
     public void iPutFromSvnIntoOnSmbdServer(String filename, String uploadDir)
             throws IOException {
         uploadDir = SimpleSupport.setUploadDir(uploadDir);
@@ -571,5 +571,4 @@ public class StepDefs {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
     }
-
 }
