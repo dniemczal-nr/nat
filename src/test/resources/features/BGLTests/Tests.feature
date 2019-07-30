@@ -39,6 +39,8 @@ Feature: BGL Tests
     Then I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert      |
       | PerformedBy | Demo L2 Investigator |
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts        | Not Visible |
       | New Escalated Alerts L2 | Visible     |

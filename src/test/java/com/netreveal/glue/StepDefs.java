@@ -921,6 +921,7 @@ public class StepDefs {
     public void theAlertIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
+        world.putValue("alertId", alertDetailsManualPage.getAlertId());
     }
 
     @When("^I fill the step2 fields with the following data:$")
@@ -976,9 +977,6 @@ public class StepDefs {
     @Then("^I assert that action is visible in audit log and has correct data:$")
     public void iAssertThatActionIsVisibleInAuditLogAndHasCorrectData(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-
-        world.putValue("alertID", alertDetailsManualPage.getAlertId());
-
         alertDetailsManualPage.switchToAuditLogAndListActions();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(alertDetailsManualPage.isAlertCreationActionCorrectInAuditLog(map)).isTrue();
@@ -986,12 +984,15 @@ public class StepDefs {
 
     @Then("^I assert that the alert is correctly displayed on Home Page Sections:$")
     public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) throws Throwable {
-        //alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        if (world.getValue("alertID").isEmpty()) {
-            throw new Exception("\n\n\n DEPENDENCY INJECTION FAILED \n\n\n");
-        } else {
-            System.out.println("\n\n\n" + world.getValue("alertID") + "\n\n\n");
+        homePage = HomePage.initHomePage();
+        Map<String, String> tabs = dataTable.asMap(String.class, String.class);
+        String alertId = world.getValue("alertId");
+        for (String tab : tabs.keySet()) {
+            if (tabs.get(tab).equals("Visible")) {
+                assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isTrue();
+            } else {
+                assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isFalse();
+            }
         }
-
     }
 }

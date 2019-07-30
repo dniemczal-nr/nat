@@ -1,9 +1,12 @@
 package com.netreveal.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
 import java.util.List;
+import java.util.Map;
 
 public class HomePage extends CommonNetRevealPage<HomePage> {
     public static HomePage initHomePage() {
@@ -12,13 +15,17 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     // F_AML_HomePage --------------------------------------------------------------------------------------------------
     @FindBy(id = "F_EIM_MyAlertsSearchResultstab")
-    WebElement myActiveAlertsTab;
+    private WebElement myActiveAlertsTab;
+
+    @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2tab")
+    private WebElement newEscalatedAlertsL2Tab;
 
     @FindBy(id = "F_AML_HomePageNewAlertsL1tab")
-    WebElement newAlertsL1Tab;
+    private WebElement newAlertsL1Tab;
 
     @FindBy(xpath = "//*[@id=\"F_EIM_MyAlertsSearchResults_interactiveListTable\"]/tbody")
-    WebElement myActiveAlertsTable;
+    private WebElement myActiveAlertsTable;
+
 
     public void enterTheFirstAlertOnMyActiveAlertsTab() throws Exception {
         waits.waitForElementVisibility(myActiveAlertsTable);
@@ -27,6 +34,24 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             throw new Exception("ERROR: My Active Alerts table contains no alerts or the program couldn't find any!");
         }
         alerts.get(0).click();
+    }
+
+    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws InvalidArgumentException {
+        switch (tab) {
+            case "My Active Alerts":
+                return isDisplayedOnTab(alertId, myActiveAlertsTab);
+            case "New Escalated Alerts L2":
+                return isDisplayedOnTab(alertId, newEscalatedAlertsL2Tab);
+            default:
+                throw new InvalidArgumentException("Exception in: "
+                        + "I assert that the alert is correctly displayed on Home Page Sections"
+                        + "\nTab name " + tab + " not recognized!");
+        }
+    }
+
+    private boolean isDisplayedOnTab(String alertId, WebElement tab) {
+        waits.waitForElementToBeClickableAndClick(tab);
+        //todo: tbody?
     }
 
     // old code below --------------------------------------------------------------------------------------------------
