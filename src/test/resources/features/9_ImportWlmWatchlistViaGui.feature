@@ -1,15 +1,15 @@
 #mvn clean verify -Dtags="@9" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @9
-@NetReveal
-@P2
 @WLM
 @DowJones
 
-Feature: Import WLM watchlist via GUI
+Feature: 9 Import WLM watchlist via GUI
 
   @9-1
-  Scenario: Import Dow Jones list via GUI
+  @NetReveal
+  @P2
+  Scenario: 9-1 Import Dow Jones list via GUI
     Given I download Dow Jones test file to "temp/Watchilst.zip" and unzip it into "TestFiles" folder
     And I open NetReveal Environment
     And I log into NetReveal as "admin"

@@ -1,19 +1,19 @@
 #mvn clean verify -Dtags="@7" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @7
-@NetReveal
-@P1
 @BasePlat
 @MainMenu
 
-Feature: Open each item from menu
+Feature: 7 Open each item from menu
 
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
 
   @7-1
-  Scenario Outline: Open <page> item from menu and verify that it is displayed correctly
+  @NetReveal
+  @P1
+  Scenario Outline: 7-1 Open <page> item from menu and verify that it is displayed correctly
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"

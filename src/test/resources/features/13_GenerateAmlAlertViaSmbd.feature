@@ -1,11 +1,16 @@
 #mvn clean verify -Dtags="@SMBD" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0422
 
-@NetReveal
-@SMBD
+@13
+@AML
+@SMBDProcessing
 
-Feature: Generating the TM alert via SMBD custom configuration for Nordea
+Feature: 13 Generate an AML alert on Nordea's SMBD configuration
 
-  Scenario: Generating an alert with detection for For Each Transaction Record scenario
+  @NetReveal
+  @P1
+  @AlertCreation
+  @Functional
+  Scenario: 13-1 Generating an alert with detection for For Each Transaction Record scenario
     Given I have the information about a Transaction made on Account of a Customer in the DB
       | CUSTOMER_SOURCE_UNIQUE_ID      | ACCOUNT_SOURCE_UNIQUE_ID       |
       | EBE000320-535_UQ_CUST_CB01d_01 | EBE000320-535_UQ_ACCT_CB01d_01 |

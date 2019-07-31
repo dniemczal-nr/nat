@@ -1,13 +1,10 @@
 #mvn clean verify -Dtags="@4" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @4
-@NetReveal
-@P1
 @AML
 @Alerts
-@AMLSuspActivity
 
-Feature: Manually create an AML alert
+Feature: 4 Manually create an AML alert
 
   Background:
     Given I open NetReveal Environment
@@ -15,7 +12,10 @@ Feature: Manually create an AML alert
     And I am on Main Menu
 
   @4-1
-  Scenario: Manually create an AML - Susp Activity alert
+  @NetReveal
+  @P1
+  @AMLSuspActivity
+  Scenario: 4-1 Manually create an AML - Susp Activity alert
     When I open menu item: "My Work->My Alerts->Create Alert"
     Then I see multiple Organization Unit on Create Alert screen:
       | Nordea Bank Denmark                |

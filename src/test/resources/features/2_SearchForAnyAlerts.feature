@@ -1,12 +1,10 @@
 #mvn clean verify -Dtags="@2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @2
-@NetReveal
-@P1
-@CrossVerticals
+@BasePlat
 @Alerts
 
-Feature: Find any alerts
+Feature: 2 Search for any alerts
 
   Background:
     Given I open NetReveal Environment
@@ -14,7 +12,9 @@ Feature: Find any alerts
     And I am on Main Menu
 
   @2-1
-  Scenario: Find any alerts on All Alerts screen
+  @NetReveal
+  @P1
+  Scenario: 2-1 Search for any alerts on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
     And I am searching default alerts
     Then I see at least: "2" rows in Matching Alerts section

@@ -1,18 +1,18 @@
 #mvn clean verify -Dtags="@8" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @8
-@NetReveal
-@P2
 @BasePlat
 @UserCreation
 
-Feature: Create user
+Feature: 8 Create user
 
   Background:
     Given I open NetReveal Environment
 
   @8-1
-  Scenario Outline: Create User with <Role> role
+  @NetReveal
+  @P2
+  Scenario Outline: 8-1 Create User with <Role> role
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Create User"

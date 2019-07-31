@@ -1,19 +1,19 @@
 #mvn clean verify -Dtags="@11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @11
-@NetReveal
-@P2
-@WLM
+@BasePlat
 @SendTestMessage
-@HardcodedValue
 
-Feature: Send value hardcoded in test via Send Test Message
+Feature: 11 Send value hardcoded in test via Send Test Message
 
   Background:
     Given I open NetReveal Environment
 
   @11-1
-  Scenario: Send value hardcoded in test via Send Test Message
+  @NetReveal
+  @P2
+  @HardcodedValue
+  Scenario: 11-1 Send value hardcoded in test via Send Test Message
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
