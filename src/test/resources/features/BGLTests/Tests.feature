@@ -28,9 +28,9 @@ Feature: BGL Tests
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field       | value        |
-      | Description | AutoTest B.1 |
-      | Score       | 8888         |
+      | field       | value                                                     |
+      | Description | AutoTest - Create Manual Alert (UAR External Trigger) B.1 |
+      | Score       | 8888                                                      |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that new alert properties are correct:

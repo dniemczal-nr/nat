@@ -30,9 +30,9 @@ Feature: BGL Create Manual Alert
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field       | value        |
-      | Description | AutoTest B.1 |
-      | Score       | 8888         |
+      | field       | value                                                     |
+      | Description | AutoTest - Create Manual Alert (UAR External Trigger) B.1 |
+      | Score       | 8888                                                      |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that new alert properties are correct:
@@ -41,6 +41,11 @@ Feature: BGL Create Manual Alert
     Then I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert      |
       | PerformedBy | Demo L2 Investigator |
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the alert is correctly displayed on Home Page Sections:
+      | My Active Alerts        | Not Visible |
+      | New Escalated Alerts L2 | Visible     |
 
   Scenario: Create Manual Alert (UAR – Other Department) C.1 - Assert Alert Category Options
     When I log into NetReveal as "L2_Investigator"
@@ -60,10 +65,10 @@ Feature: BGL Create Manual Alert
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value                  |
-      | Description   | AutoTest C.1           |
-      | Type/Sub-Type | UAR - Other Department |
-      | Score         | 8888                   |
+      | field         | value                                                     |
+      | Description   | AutoTest - Create Manual Alert (UAR Other Department) C.1 |
+      | Type/Sub-Type | UAR - Other Department                                    |
+      | Score         | 8888                                                      |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that new alert properties are correct:
@@ -72,6 +77,11 @@ Feature: BGL Create Manual Alert
     Then I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert      |
       | PerformedBy | Demo L2 Investigator |
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the alert is correctly displayed on Home Page Sections:
+      | My Active Alerts        | Not Visible |
+      | New Escalated Alerts L2 | Visible     |
 
   Scenario: Create Manual Alert (CA Non Sensitive) D.1
     When I log into NetReveal as "l1_analyst_rpb"
@@ -80,10 +90,10 @@ Feature: BGL Create Manual Alert
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value              |
-      | Description   | AutoTest D.1       |
-      | Type/Sub-Type | CA - Non Sensitive |
-      | Score         | 8888               |
+      | field         | value                                                 |
+      | Description   | AutoTest - Create Manual Alert (CA Non Sensitive) D.1 |
+      | Type/Sub-Type | CA - Non Sensitive                                    |
+      | Score         | 8888                                                  |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that new alert properties are correct:
@@ -92,3 +102,9 @@ Feature: BGL Create Manual Alert
     Then I assert that action is visible in audit log and has correct data:
       | Action      | Create Alert        |
       | PerformedBy | Demo L1 Analyst RPB |
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
+    #The next step will fail, because alert is assigned to L1 Analyst CB, not RPB
+    Then I assert that the alert is correctly displayed on Home Page Sections:
+      | My Active Alerts | Not Visible |
+      | New Alerts L1    | Visible     |
