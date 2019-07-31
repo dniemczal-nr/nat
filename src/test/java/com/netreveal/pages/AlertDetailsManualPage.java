@@ -67,6 +67,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__SMAlertAnalysisAML_AlertAnalysisSave2")
     private WebElement saveButtonAnalysisTab;
 
+    @FindBy(id = "F_AML_uAssignToMe(New)_spanicon")
+    private WebElement assignToMeKeyActionButton;
+
+    @FindBy(id = "AML__SMAlertManagement_v32tab")
+    private WebElement alertManagmentTab;
+
     private final String analysisNote = "AutoTest: Analysis note.";
 
     public boolean verifyAlertCreatedSuccessfully() {
@@ -83,7 +89,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public boolean verifyAlertProperties(Map<String, String> map) {
+    public boolean verifyNewAlertProperties(Map<String, String> map) {
         expandAlertDetailsSubsections();
         waits.waitForElementVisibility(alertAssignee);
         return alertStatus.getText().equals(map.get("status"))
@@ -142,5 +148,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public String getAlertId() {
         return alertId.getText();
+    }
+
+    public void assigneAlertToMe() {
+        waits.waitForElementToBeClickableAndClick(assignToMeKeyActionButton);
+    }
+
+    public boolean verifyAlertProperties(Map<String, String> map) {
+        waits.waitForElementToBeClickableAndClick(alertManagmentTab);
+        expandAlertDetailsSubsections();
+        waits.waitForElementVisibility(alertAssignee);
+        return alertStatus.getText().matches(map.get("status"))
+                && alertAssignee.getText().matches(map.get("assignedTo"));
     }
 }

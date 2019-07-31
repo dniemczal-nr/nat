@@ -44,6 +44,26 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         alerts.get(0).click();
     }
 
+    public void selectTheNewestAlertOnNewAlertsL1Tab() throws Exception {
+        waits.waitForElementVisibility(newAlertsL1TabBody);
+        WebElement order1 = newAlertsL1TabBody.findElement(
+                By.xpath("tr/th[@class='cell_F_AML_HomePageAlertAgeInDays']/a"));
+        waits.waitForElementToBeClickableAndClick(order1);
+        WebElement order2 = newAlertsL1TabBody.findElement(
+                By.xpath("tr/th[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
+        waits.waitForElementToBeClickableAndClick(order2);
+        waits.waitForElementToBeClickableAndClick(order2);
+        WebElement sortButton = driver.findElement(By.id("sort2874_SortButton"));
+        waits.waitForElementToBeClickableAndClick(sortButton);
+        driver.navigate().refresh();
+        List<WebElement> alerts = newAlertsL1TabBody.findElements(
+                By.xpath("tr/td[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("ERROR: New Alerts L1 table contains no alerts or the program couldn't find any!");
+        }
+        alerts.get(0).click();
+    }
+
     public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws InvalidArgumentException {
         switch (tab) {
             case "My Active Alerts":
@@ -85,8 +105,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         WebElement sortButton = driver.findElement(By.id("sort2863_SortButton_spanicon"));
         waits.waitForElementToBeClickableAndClick(sortButton);
         driver.navigate().refresh();
-        WebElement alert = tabBody.findElement(By.xpath("tr/td/a[contains(text(),'" + alertId + "')]"));
-        return alert.isDisplayed();
+        try {
+            WebElement alert = tabBody.findElement(By.xpath("tr/td/a[contains(text(),'" + alertId + "')]"));
+            return alert.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+
     }
 
     private boolean isDisplayedOnNewAlertL1Tab(String alertId, WebElement tabBody) {
@@ -99,8 +124,26 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         WebElement sortButton = driver.findElement(By.id("sort2874_SortButton"));
         waits.waitForElementToBeClickableAndClick(sortButton);
         driver.navigate().refresh();
-        WebElement alert = tabBody.findElement(By.xpath("tr/td/a[contains(text(),'" + alertId + "')]"));
-        return alert.isDisplayed();
+        try {
+            WebElement alert = tabBody.findElement(By.xpath("tr/td/a[contains(text(),'" + alertId + "')]"));
+            return alert.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+
+    }
+
+    public void switchToSectionTab(String tabName) throws InvalidArgumentException {
+        switch (tabName) {
+            case "My Active Alerts":
+                waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
+                break;
+            case "New Alerts L1":
+                waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
+                break;
+            default:
+                throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
+        }
     }
 
     // old code below --------------------------------------------------------------------------------------------------

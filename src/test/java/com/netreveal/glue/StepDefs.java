@@ -23,7 +23,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -957,7 +956,7 @@ public class StepDefs {
     public void iAssertThatNewAlertPropertiesAreCorrect(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
-        assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
+        assertThat(alertDetailsManualPage.verifyNewAlertProperties(map)).isTrue();
     }
 
     @When("^I am on Home Page and I enter into the first alert from My Active Alerts tab$")
@@ -966,7 +965,7 @@ public class StepDefs {
         homePage.enterTheFirstAlertOnMyActiveAlertsTab();
     }
 
-    @And("^I am on Alert Details Page and I complete Analysis section$")
+    @Then("^I am on Alert Details Page and I complete Analysis section$")
     public void iAmOnAlertDetailsPageAndICompleteAnalysisSection() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.switchToAnalysisTab();
@@ -994,5 +993,32 @@ public class StepDefs {
                 assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isFalse();
             }
         }
+    }
+
+    @When("^At Home Page I switch to \"([^\"]*)\" tab$")
+    public void atHomePageISwitchToTab(String tabName) throws Throwable {
+        homePage = HomePage.initHomePage();
+        homePage.switchToSectionTab(tabName);
+    }
+
+    @When("^I select the newest alert from the list$")
+    public void iSelectTheNewestAlertFromTheList() throws Throwable {
+        homePage = HomePage.initHomePage();
+        homePage.selectTheNewestAlertOnNewAlertsL1Tab();
+
+    }
+
+    @Then("^I am on Alert Details Page and I assign the alert to myself$")
+    public void iAmOnAlertDetailsPageAndIAssignTheAlertToMyself() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.assigneAlertToMe();
+    }
+
+    @Then("^I assert that the alert properties are correct:$")
+    public void iAssertThatTheAlertPropertiesAreCorrect(DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
+        world.putValue("alertId", alertDetailsManualPage.getAlertId());
     }
 }
