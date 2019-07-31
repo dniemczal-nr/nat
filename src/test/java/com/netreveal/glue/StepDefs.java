@@ -93,6 +93,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
+            case "isp_arm":
+                loginPage.loginToNetReveal(Config.getUserDataAssistantRMUsername(),
+                        Config.getUserDataAssistantRMPassword());
+                break;
             case "admin_fr":
                 loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
                         Config.getUserDataAdminFrPassword());
