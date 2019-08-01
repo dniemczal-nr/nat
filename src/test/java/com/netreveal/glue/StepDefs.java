@@ -23,6 +23,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -53,6 +54,7 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CaseDetailsPage caseDetailsPage;
+    private CloseAlertPage closeAlertPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
@@ -959,26 +961,20 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.verifyNewAlertProperties(map)).isTrue();
     }
 
-    @When("^I am on Home Page and I enter into the first alert from My Active Alerts tab$")
-    public void iAmOnHomePageAndIEnterIntoTheFirstAlertFromMyActiveAlertsTab() throws Throwable {
-        homePage = HomePage.initHomePage();
-        homePage.enterTheFirstAlertOnMyActiveAlertsTab();
-    }
-
     @Then("^I am on Alert Details Page and I complete Analysis section$")
     public void iAmOnAlertDetailsPageAndICompleteAnalysisSection() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.switchToAnalysisTab();
-        alertDetailsManualPage.putNoteIntoAnalysisTextarea();
+        alertDetailsManualPage.putNoteIntoAnalysisTextarea("AutoTest");
         alertDetailsManualPage.saveAnalysisNote();
     }
 
     @Then("^I assert that action is visible in audit log and has correct data:$")
-    public void iAssertThatActionIsVisibleInAuditLogAndHasCorrectData(DataTable dataTable) {
+    public void iAssertThatActionIsVisibleInAuditLogAndHasCorrectData(DataTable dataTable) throws Throwable {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.switchToAuditLogAndListActions();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
-        assertThat(alertDetailsManualPage.isAlertCreationActionCorrectInAuditLog(map)).isTrue();
+        assertThat(alertDetailsManualPage.isActionCorrectlyVisibleInAuditLog(map)).isTrue();
     }
 
     @Then("^I assert that the alert is correctly displayed on Home Page Sections:$")
@@ -1020,5 +1016,33 @@ public class StepDefs {
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
         world.putValue("alertId", alertDetailsManualPage.getAlertId());
+    }
+
+    @And("^I select the first alert from My Active Alerts$")
+    public void iSelectTheFirstAlertFromMyActiveAlerts() throws Throwable {
+        homePage = HomePage.initHomePage();
+        homePage.selectTheFirstAlertOnMyActiveAlertsTab();
+    }
+
+    @And("^I click close button from Key Actions$")
+    public void iClickCloseButtonFromKeyActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickCloseAlertKeyActionButton();
+    }
+
+    @Then("^I assert that there are following options available on Reason Dropdown:$")
+    public void iAssertThatThereAreFollowingOptionsAvailableOnReasonDropdown(DataTable dataTable) {
+        closeAlertPage = CloseAlertPage.initAlertDetailsManualPage();
+        List<String> options = dataTable.asList(String.class);
+        for (String option : options ) {
+            assertThat(closeAlertPage.isOptionVisibleOnReasonDropdown(option)).isTrue();
+        }
+    }
+
+    @Then("^I provide reason and comment and click save button to close the alert$")
+    public void iProvideReasonAndCommentAndClickSaveButtonToCloseTheAlert() {
+        closeAlertPage = CloseAlertPage.initAlertDetailsManualPage();
+        closeAlertPage.provideReasonAndComment("");
+        closeAlertPage.clickSaveButton();
     }
 }

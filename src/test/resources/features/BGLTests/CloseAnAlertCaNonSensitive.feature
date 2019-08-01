@@ -28,3 +28,37 @@ Feature: Close an alert (CA - Non sensitive)
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Visible     |
       | New Alerts L1    | Not Visible |
+
+  Scenario: Close an alert (CA - Non sensitive) A.3 - Assert Options on Reason Dropdown
+    When I log into NetReveal as "l1_analyst_rpb"
+    And At Home Page I switch to "My Active Alerts" tab
+    And I select the first alert from My Active Alerts
+    Then I am on Alert Details Page and I complete Analysis section
+    And I click close button from Key Actions
+    Then I assert that there are following options available on Reason Dropdown:
+      | Duplicate        |
+      | Error            |
+      | Irrelevant Alert |
+      | Other            |
+    Then I am on Main Menu
+    And I am logging out
+
+  Scenario: Close an alert (CA - Non sensitive) A.3
+    When I log into NetReveal as "l1_analyst_rpb"
+    And At Home Page I switch to "My Active Alerts" tab
+    And I select the first alert from My Active Alerts
+    Then I am on Alert Details Page and I complete Analysis section
+    And I click close button from Key Actions
+    Then I provide reason and comment and click save button to close the alert
+    Then I assert that the alert properties are correct:
+      | status     | Closed              |
+      | assignedTo | Demo L1 Analyst RPB |
+    And I assert that action is visible in audit log and has correct data:
+      | Action      | Analysis            |
+      | Comment     | AutoTest            |
+      | PerformedBy | Demo L1 Analyst RPB |
+    Then I assert that action is visible in audit log and has correct data:
+      | Action      | Close               |
+      | Comment     | AutoTest            |
+      | PerformedBy | Demo L1 Analyst RPB |
+      | Reason      | Other               |

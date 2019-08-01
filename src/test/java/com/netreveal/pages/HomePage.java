@@ -34,16 +34,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageNewAlertsL1_listTable\"]/tbody")
     private WebElement newAlertsL1TabBody;
 
-
-    public void enterTheFirstAlertOnMyActiveAlertsTab() throws Exception {
-        waits.waitForElementVisibility(myActiveAlertsTabBody);
-        List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a"));
-        if (alerts.isEmpty()) {
-            throw new Exception("ERROR: My Active Alerts table contains no alerts or the program couldn't find any!");
-        }
-        alerts.get(0).click();
-    }
-
     public void selectTheNewestAlertOnNewAlertsL1Tab() throws Exception {
         waits.waitForElementVisibility(newAlertsL1TabBody);
         WebElement order1 = newAlertsL1TabBody.findElement(
@@ -144,6 +134,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             default:
                 throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
         }
+    }
+
+    public void selectTheFirstAlertOnMyActiveAlertsTab() throws Exception {
+        waits.waitForElementVisibility(myActiveAlertsTabBody);
+        List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("ERROR: My Active Alerts table contains no alerts or the program couldn't find any!");
+        }
+        alerts.get(0).click();
     }
 
     // old code below --------------------------------------------------------------------------------------------------
