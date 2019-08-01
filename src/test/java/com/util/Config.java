@@ -108,6 +108,14 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
+    public static String getUserDataAssistantRMUsername() {
+        return getProperty(sUserDataAssistantRMUsername, false);
+    }
+
+    public static String getUserDataAssistantRMPassword() {
+        return getProperty(sUserDataAssistantRMPassword, false);
+    }
+
     public static String getUserDataAmlAnalystUsername() {
         return getProperty(sUserDataAmlAnalystUsername, false);
     }

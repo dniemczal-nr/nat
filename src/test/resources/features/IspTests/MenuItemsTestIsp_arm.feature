@@ -2,12 +2,13 @@
 
 @NetrevaelIsp
 @NetrevaelISP_BasePlatform
+  @Marta2
 
 Feature: NetReveal Menu Items test
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "isp_arm"
+    When I log into NetReveal as "assistant_relationship_manager"
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
@@ -26,4 +27,5 @@ Feature: NetReveal Menu Items test
       | My Work->My Notifications->Inbox                                          | EIM: Notifications                            |
       | My Work->My Notifications->Sent Items                                     | EIM: Notifications                            |
       | Group Work->All Alerts                                                    | EIM: Search Alerts                            |
+      | Back Office->Subjects                                                     | EIM: Search Subjects                          |
       | Back Office->Subjects->Customers                                          | EIM: Search Subjects                          |
