@@ -11,8 +11,12 @@ Feature: Create Alert Workflow QA.
     Given I open NetReveal Environment
 
   @CreateAlert
-  Scenario: Possibility of adding the Description column to the Alert search screen
-    When I log into NetReveal as "aml_analyst"
+  Scenario Outline: Check if specified user can create an alert.
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I am logging out
     Then I am on the NetReveal LoginPage
+
+    Examples:
+      | user  |
+      | admin |
