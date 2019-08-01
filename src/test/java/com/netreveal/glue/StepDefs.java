@@ -21,6 +21,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
@@ -34,6 +35,7 @@ import static com.util.Config.*;
 
 public class StepDefs {
     private AccountsPage accountsPage;
+    private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
     private CommonNetRevealPage commonNetRevealPage;
@@ -50,6 +52,7 @@ public class StepDefs {
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
+
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -379,32 +382,21 @@ public class StepDefs {
         }
     }
 
-    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to server using \"(.*)\"$")
-    public void iCopyAndFromSVNToServerUsing(String filename, String filenameFlag, String tempDir) throws IOException {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
-        assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
-                        getSvnMessageDirectory())).isNotNull();
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
-        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
+
+    @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
+    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename,
+                                                                          String dir) throws IOException {
+        String uploadDir = SimpleSupport.setUploadDir(messageType);
+        SvnClient svnClient = new SvnClient();
+        SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
+        Path localPath = Paths.get("TestFiles/" + messageType);
+        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
+        Files.createFile(Paths.get(localPath + "/" + filename + ".flag"));
+        sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
+        sshClient.uploadFileToTheServer(filename + ".flag", localPath.toString(), uploadDir);
+        sshClient.waitForFilesToBeProcessed(filename, uploadDir);
     }
 
-    @When("^I copy files \"(.*)\" and \"(.*)\" from SVN to server using temporary directory \"(.*)\"$")
-    public void iCopyFilesAndFromSVNToServerUsingTemporaryDirectory(
-            String filename, String filenameFlag, String tempDir) throws IOException {
-        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
-        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-        assertThat(sendTestMessagePage.createTempDirFolder(tempDir)).isNotNull();
-        assertThat(sendTestMessagePage
-                .createTempTxtFileAndFillItWithTextFromMessageFromSvn(filename, tempDir,
-                        getSvnMessageDirectory() + "/testBox")).isNotNull();
-        assertThat(sendTestMessagePage.createTempFlagFile(filenameFlag, tempDir)).isNotNull();
-        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-                filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
-    }
 
     @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
     public void iSearchForBatchAndDataSource(String filename, String dataSource) throws SQLException {
@@ -434,50 +426,33 @@ public class StepDefs {
     public void inDBIFindMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
+        List<String> expectedChecks = table.asList(String.class);
+        List<String> alertsChecks = databaseConnection.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
             assertThat(result).matches(index);
         }
-        List<String> checks = new ArrayList<>();
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> e : data) {
-            checks.add(e.get("check name"));
+        for (String result : alertsChecks) {
+            assertThat(expectedChecks).contains(result);
         }
-        for (String result : databaseConnection.getSepaBatchAlertCheckNameFromDb(filename)) {
-            assertThat(checks).contains(result);
-        }
-        assertThat(checks.size()).isEqualTo(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size());
+        assertThat(expectedChecks.size()).isEqualTo(alertsChecks.size());
     }
 
-    @When("^I put the transaction's \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
-    public void iPutTheTransactionsFromIntoSMBDAcquisitionFolder(String filename, String localDirectory)
+    @When("^I put \"(.*)\" from SVN into \"(.*)\" on SMBD server$")
+    public void iPutFromSvnIntoOnSmbdServer(String filename, String uploadDir)
             throws IOException {
-        FileOperations fileOperations = new FileOperations();
-        fileOperations.createFolder(localDirectory);
+        uploadDir = SimpleSupport.setUploadDir(uploadDir);
+        Path localPath = Paths.get("TestFiles/SMBD");
         SvnClient svnClient = new SvnClient();
-        SshClient sshClient = new SshClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory);
-        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), filename, localDirectory, getNordeaSmbdAcquisitionFolder());
-        fileOperations.deleteFile(localDirectory + "/" + filename);
+        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
+        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnSmbdTestdataDirectory());
+        sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
     }
 
-    @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
-    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
-        SvnClient svnClient = new SvnClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory);
-        SshClient sshClient = new SshClient();
-        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), scriptname, localDirectory, getNordeaSmbdBinDirectory());
-        FileOperations fileOperations = new FileOperations();
-        fileOperations.deleteFile(localDirectory + "/" + scriptname);
-        fileOperations.deleteFile(localDirectory);
-    }
-
-    @When("^I start the \"(.*)\" script via command line, in the bin directory$")
-    public void iStartTheScriptViaCommandLineInTheBinDirectory(String scriptname) throws IOException {
-        SshClient sshClient = new SshClient();
-        sshClient.loginToRemoteServerAndRunScript(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), scriptname);
+    @When("I run remote script \"(.*)\" from \"(.*)\" on SMBD server$")
+    public void iRunRemoteScriptFromOnSMBDServer(String scriptName, String dir) throws IOException {
+        dir = SimpleSupport.setUploadDir(dir);
+        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
+        sshClient.loginToRemoteServerAndRunScript(scriptName, dir);
     }
 
     @Then("^Jobs are finished and I am able to see following detection in SMBD_detection DB table$")
@@ -485,11 +460,11 @@ public class StepDefs {
             throws SQLException {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        String desiredNumberOfResults = "1";
-        for (Map<String, String> e : data) {
+        int desiredNumberOfResults = 1;
+        for (Map<String, String> element : data) {
             assertThat(databaseConnection
-                    .getNumberOfDesiredSmbdDetections(e.get("CHECK_NAME"), e.get("VIEW_ID"), e.get("CHECK_TIME_PERIOD"),
-                            e.get("VALID"))).matches(desiredNumberOfResults);
+                    .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
+                            element.get("CHECK_TIME_PERIOD"), element.get("VALID"))).isEqualTo(desiredNumberOfResults);
         }
     }
 
@@ -518,9 +493,9 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         List<String> customerSourceUniqueIdList = new ArrayList<>();
         List<String> accountSourceUniqueIdList = new ArrayList<>();
-        for (Map<String, String> e : data) {
-            customerSourceUniqueIdList.add(e.get("CUSTOMER_SOURCE_UNIQUE_ID"));
-            accountSourceUniqueIdList.add(e.get("ACCOUNT_SOURCE_UNIQUE_ID"));
+        for (Map<String, String> element : data) {
+            customerSourceUniqueIdList.add(element.get("CUSTOMER_SOURCE_UNIQUE_ID"));
+            accountSourceUniqueIdList.add(element.get("ACCOUNT_SOURCE_UNIQUE_ID"));
         }
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String customer : customerSourceUniqueIdList) {
@@ -536,13 +511,64 @@ public class StepDefs {
     @Then("^I can see the following detection in Alert Score section:$")
     public void iCanSeeTheFollowingDetectionInAlertScoreSection(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        customersPage = CustomersPage.initCustomersPage();
-        for (Map<String, String> e : data) {
-            customersPage.alertScoreTabInsertFilterCriteria(e.get("Time Period"), e.get("Scenario Name"),
-                    e.get("Account ID"));
-            assertThat(customersPage.getFirstMatchingTimePeriod()).matches(e.get("Time Period"));
-            assertThat(customersPage.getFirstMatchingScenarioName()).matches(e.get("Scenario Name"));
-            assertThat(customersPage.getFirstMatchingAccountId()).matches(e.get("Account ID"));
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        for (Map<String, String> element : data) {
+            alertDetailsAmlPage.alertScoreTabInsertFilterCriteria(element.get("Time Period"),
+                    element.get("Scenario Name"), element.get("Account ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingTimePeriod()).matches(element.get("Time Period"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).matches(element.get("Scenario Name"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId()).matches(element.get("Account ID"));
         }
+    }
+
+    @When("^I click on view hyperlink in Contributing Transactions column next to detection details$")
+    public void iClickOnViewHyperlinkInContributingTransactionsColumnNextToDetectionDetails() {
+        alertDetailsAmlPage.clickOnTheFirstContributingTransactionsView();
+    }
+
+    @Then("^The Contributing Transactions section gets populated with following transactions:$")
+    public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactions(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> element : data) {
+            assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
+                    .matches(element.get("Transaction ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
+                    .matches(element.get("Linked As"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
+                    .matches(element.get("Unlink"));
+        }
+    }
+
+    @When("^I click on Link transactions to current alert icon$")
+    public void iClickOnLinkTransactionsToCurrentAlertIcon() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickFirstMatchingContributingTransactionsCheckbox();
+        alertDetailsAmlPage.clickLinkTransactionsToCurrentAlert();
+    }
+
+    @Then("^The transaction is described by initial values$")
+    public void theTransactionIsDescribedByInitialValues(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        for (Map<String, String> element : data) {
+            assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
+                    .matches(element.get("Transaction ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
+                    .matches(element.get("Linked As"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
+                    .matches(element.get("Unlink"));
+        }
+    }
+
+    @Then("^Linked As value is changed to \"(.*)\"$")
+    public void linkedAsValueIsChangedToEvidence(String linkedAs) {
+        assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
+                .matches(linkedAs);
+    }
+
+    @When("^I click on Unlink Transaction From Alert icon$")
+    public void iClickOnUnlinkTransactionFromAlertIcon() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
     }
 }

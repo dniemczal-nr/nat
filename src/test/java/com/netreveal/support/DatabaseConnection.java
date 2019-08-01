@@ -266,7 +266,7 @@ public class DatabaseConnection {
         return dbBatchName;
     }
 
-    public String getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
+    public int getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
                                                  String valid) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
@@ -284,9 +284,9 @@ public class DatabaseConnection {
                 + valid + "'"
                 + "and rownum = 1";
         ResultSet rset = stmt.executeQuery(strSelect);
-        String resultCount = null;
+        int resultCount = 0;
         while (rset.next()) {
-            resultCount = rset.getString("COUNT(*)");
+            resultCount = rset.getInt("COUNT(*)");
         }
         closeConnection();
         return resultCount;

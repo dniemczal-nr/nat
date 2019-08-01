@@ -6,9 +6,8 @@
 @EBE000320-496
 Feature: 12 Generate SEPA alerts versus ofac_name index
 
-
-  @12-1
   @ignore
+  @12-1
   @NetReveal
   @P2
   @Batch
@@ -19,7 +18,7 @@ Feature: 12 Generate SEPA alerts versus ofac_name index
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I have file "testsbox20000.xml" available in SVN testBox directory
-    When I copy files "testsbox20000.xml" and "testsbox20000.xml.flag" from SVN to server using temporary directory "batchSepa"
+    When I put "SEPA" batch named "testsbox20000.xml" from SVN dir "/testBox" with its corresponding flag file
     And I open menu item: "Group Work->All Screening Batches"
     And I search for batch "testsbox20000.xml" and data source: "SWIFT_MX_SEPA_IN"
     Then Searched batch has "20,000" alerts and "20,000" records assigned to it
@@ -32,10 +31,9 @@ Feature: 12 Generate SEPA alerts versus ofac_name index
   @SepaBatch
   @Functional
   Scenario: 12-2 Generate SEPA alerts versus ofac_name index using batch triggering 13 related checks
-    And I have file "testallchecks.xml" available in SVN
-    When I copy files "testallchecks.xml" and "testallchecks.xml.flag" from SVN to server using temporary directory "batchSepa"
+    Given I have file "testallchecks.xml" available in SVN
+    When I put "SEPA" batch named "testallchecks.xml" from SVN dir "" with its corresponding flag file
     Then In DB I find matches triggered by "testallchecks.xml" batch file against following checks using "ofac_name" index:
-      | check name                      |
       | PACS8_ULTMTDBTRNAME_OFAC        |
       | PACS8_DBTRADDRESS_OFAC          |
       | PACS8_CDTRADDRESS_OFAC          |
