@@ -4,6 +4,8 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
+import static com.util.Config.*;
+
 public class SimpleSupport {
 
     private User user;
@@ -86,4 +88,20 @@ public class SimpleSupport {
             }
         }
     }
+
+    public static String setUploadDir(String dir) {
+        switch (dir) {
+            case "SMBD acquisition folder":
+                return getNordeaSmbdAcquisitionFolder();
+            case "SMBD bin directory":
+                return getNordeaSmbdBinDirectory();
+            case "SWIFT":
+                return getNordeaQaBatchSwiftMessagesDirectory();
+            case "SEPA":
+                return getNordeaQaBatchSepaMessagesDirectory();
+            default:
+                throw new IllegalArgumentException();
+        }
+    }
+
 }
