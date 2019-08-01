@@ -93,25 +93,45 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "admin_fr":
-                loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
-                        Config.getUserDataAdminFrPassword());
+            case "aml_analyst":
+                loginPage.loginToNetReveal(Config.getUserDataAmlAnalystUsername(),
+                        Config.getUserDataAmlAnalystPassword());
                 break;
-            case "amlinquiry":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
-                        Config.getUserDataAmlInquiryPassword());
+            case "aml_officer":
+                loginPage.loginToNetReveal(Config.getUserDataAmlOfficerUsername(),
+                        Config.getUserDataAmlOfficerPassword());
                 break;
-            case "investigator_ch":
-                loginPage.loginToNetReveal(Config.getUserDataInvestigatorChUsername(),
-                        Config.getUserDataInvestigatorChPassword());
+            case "aml_governance":
+                loginPage.loginToNetReveal(Config.getUserDataAmlGovernanceUsername(),
+                        Config.getUserDataAmlGovernancePassword());
                 break;
-            case "supervisor_ch":
-                loginPage.loginToNetReveal(Config.getUserDataSupervisorChUsername(),
-                        Config.getUserDataSupervisorChPassword());
+            case "reviewer":
+                loginPage.loginToNetReveal(Config.getUserDataReviewerUsername(),
+                        Config.getUserDataReviewerPassword());
                 break;
-            case "sm_admin":
-                loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
-                        Config.getUserDataSmAdminPassword());
+            case "relationship_manager":
+                loginPage.loginToNetReveal(Config.getUserDataRelationshipManagerUsername(),
+                        Config.getUserDataRelationshipManagerPassword());
+                break;
+            case "assistant_relationship_manager":
+                loginPage.loginToNetReveal(Config.getUserDataAssistantRelationshipManagerUsername(),
+                        Config.getUserDataAssistantRelationshipManagerPassword());
+                break;
+            case "general_manager":
+                loginPage.loginToNetReveal(Config.getUserDataGeneralManagerUsername(),
+                        Config.getUserDataGeneralManagerPassword());
+                break;
+            case "aml_governance2":
+                loginPage.loginToNetReveal(Config.getUserDataAmlGovernance2Username(),
+                        Config.getUserDataAmlGovernance2Password());
+                break;
+            case "group_delegate":
+                loginPage.loginToNetReveal(Config.getUserDataGroupDelegateUsername(),
+                        Config.getUserDataGroupDelegatePassword());
+                break;
+            case "quality_assurance":
+                loginPage.loginToNetReveal(Config.getUserDataQualityAssuranceUsername(),
+                        Config.getUserDataQualityAssurancePassword());
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
@@ -394,7 +414,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-    
+
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
