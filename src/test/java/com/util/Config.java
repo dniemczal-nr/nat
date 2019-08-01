@@ -108,51 +108,84 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
-    public static String getUserDataAssistantRMUsername() {
-        return getProperty(sUserDataAssistantRMUsername, false);
+    public static String getUserDataAmlAnalystUsername() {
+        return getProperty(sUserDataAmlAnalystUsername, false);
     }
 
-    public static String getUserDataAssistantRMPassword() {
-        return getProperty(sUserDataAssistantRMPassword, false);
+    public static String getUserDataAmlOfficerUsername() {
+        return getProperty(sUserDataAmlOfficerUsername, false);
     }
 
-    public static String getUserDataAmlInquiryUsername() {
-        return getProperty(sUserDataAmlInquiryUsername, false);
+    public static String getUserDataAmlGovernanceUsername() {
+        return getProperty(sUserDataAmlGovernanceUsername, false);
     }
 
-    public static String getUserDataAmlInquiryPassword() {
-        return getProperty(sUserDataAmlInquiryPassword, false);
+    public static String getUserDataReviewerUsername() {
+        return getProperty(sUserDataReviewerUsername, false);
     }
 
-    public static String getUserDataInvestigatorChUsername() {
-        return getProperty(sUserDataInvestigatorChUsername, false);
+    public static String getUserDataRelationshipManagerUsername() {
+        return getProperty(sUserDataRelationshipManagerUsername, false);
     }
 
-    public static String getUserDataInvestigatorChPassword() {
-        return getProperty(sUserDataInvestigatorChPassword, false);
+    public static String getUserDataAssistantRelationshipManagerUsername() {
+        return getProperty(sUserDataAssistantRelationshipManagerUsername, false);
     }
 
-    public static String getUserDataSupervisorChUsername() {
-        return getProperty(sUserDataSupervisorChUsername, false);
+    public static String getUserDataGeneralManagerUsername() {
+        return getProperty(sUserDataGeneralManagerUsername, false);
     }
 
-    public static String getUserDataSupervisorChPassword() {
-        return getProperty(sUserDataSupervisorChPassword, false);
+    public static String getUserDataAmlGovernance2Username() {
+        return getProperty(sUserDataAmlGovernance2Username, false);
     }
 
-    public static String getUserDataSmAdminUsername() {
-        return getProperty(sUserDataSmAdminUsername, false);
+    public static String getUserDataGroupDelegateUsername() {
+        return getProperty(sUserDataGroupDelegateUsername, false);
     }
 
-    public static String getUserDataSmAdminPassword() {
-        return getProperty(sUserDataSmAdminPassword, false);
+    public static String getUserDataQualityAssuranceUsername() {
+        return getProperty(sUserDataQualityAssuranceUsername, false);
     }
 
-    public static String getUserDataAdminFrUsername() {
-        return getProperty(sUserDataAdminFrUsername, false);
+    public static String getUserDataAmlAnalystPassword() {
+        return getProperty(sUserDataAmlAnalystPassword, false);
     }
 
-    public static String getUserDataAdminFrPassword() {
-        return getProperty(sUserDataAdminFrPassword, false);
+    public static String getUserDataAmlOfficerPassword() {
+        return getProperty(sUserDataAmlOfficerPassword, false);
     }
+
+    public static String getUserDataAmlGovernancePassword() {
+        return getProperty(sUserDataAmlGovernancePassword, false);
+    }
+
+    public static String getUserDataReviewerPassword() {
+        return getProperty(sUserDataReviewerPassword, false);
+    }
+
+    public static String getUserDataRelationshipManagerPassword() {
+        return getProperty(sUserDataRelationshipManagerPassword, false);
+    }
+
+    public static String getUserDataAssistantRelationshipManagerPassword() {
+        return getProperty(sUserDataAssistantRelationshipManagerPassword, false);
+    }
+
+    public static String getUserDataGeneralManagerPassword() {
+        return getProperty(sUserDataGeneralManagerPassword, false);
+    }
+
+    public static String getUserDataAmlGovernance2Password() {
+        return getProperty(sUserDataAmlGovernance2Password, false);
+    }
+
+    public static String getUserDataGroupDelegatePassword() {
+        return getProperty(sUserDataGroupDelegatePassword, false);
+    }
+
+    public static String getUserDataQualityAssurancePassword() {
+        return getProperty(sUserDataQualityAssurancePassword, false);
+    }
+
 }
