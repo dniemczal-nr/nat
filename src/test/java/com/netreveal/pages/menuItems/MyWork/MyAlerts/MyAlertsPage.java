@@ -71,7 +71,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void clickSearch() {
-        if (utils.isElementPresent(By.id("Search"))) {
+        if (utils.isElementPresent(searchButton)) {
             searchButton.click();
         } else {
             rechercherButton.click();
@@ -79,8 +79,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void selectDescriptionToBeVisible() {
-        waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (!(descriptionCheckbox.isSelected())) {
@@ -102,8 +101,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void selectDescriptionToBeInvisible() {
-        waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (descriptionCheckbox.isSelected()) {
@@ -124,13 +122,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
-        Select orgUnitDropDown = new Select(organizationUnitDropDown);
         try {
             if (!organizationUnitDropDown.isDisplayed()) {
                 minMaxButton.click();
             }
             waits.waitForElementToBeClickable(organizationUnitDropDown);
-            orgUnitDropDown.selectByVisibleText(option);
+            new Select(organizationUnitDropDown).selectByVisibleText(option);
             return true;
         } catch (Exception e) {
             return false;
@@ -140,8 +137,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public void openAlertFromListWithRow(String row) {
         String path = "(//td[@class=\" ALERT_IDENTIFIER\"]/a)[" + row + "]";
         waits.waitForElementVisibility(By.xpath(path));
-        WebElement firstAlert = driver.findElement(By.xpath(path));
-        firstAlert.click();
+        driver.findElement(By.xpath(path)).click();
     }
 
     public void fillMyAlertsFields(MyCases myAlerts) {
@@ -150,9 +146,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void fillDateFromField(String date) {
-        if (utils.isElementPresent(By.id("EIM_MyAlertsSearch__EIM_SearchMyAlertCreatedBetween__FROM"))) {
-            waits.waitForElementToBeClickable(minMaxButton);
-            minMaxButton.click();
+        if (utils.isElementPresent(createdBetweenFrom)) {
+            waits.waitForElementToBeClickableAndClick(minMaxButton);
         }
         waits.waitForElementToBeClickable(createdBetweenFrom);
         createdBetweenFrom.clear();
@@ -164,7 +159,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public boolean isDescriptionVisible() {
-        return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
+        return utils.isElementPresent(descriptionLabel);
     }
 
     private void waitForProcessingToFinish() {

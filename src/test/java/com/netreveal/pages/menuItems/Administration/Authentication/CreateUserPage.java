@@ -3,7 +3,6 @@ package com.netreveal.pages.menuItems.Administration.Authentication;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.UserDetailPage;
 import com.netreveal.support.User;
-import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -31,11 +30,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "save")
     private WebElement saveButton;
 
-    private Waits waits = new Waits();
-
     public UserDetailPage saveCreatedUser() {
-        clickSaveButton();
-        return (UserDetailPage) new UserDetailPage().get();
+        waits.waitForElementToBeClickableAndClick(saveButton);
+        return new UserDetailPage().get();
     }
 
     public void fillUserFields(User user) {
@@ -45,9 +42,5 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         user.fillTextField(confirmPasswordField, user.getConfirmPassword());
         user.fillTextField(firstNameField, user.getFirstName());
         user.fillTextField(lastNameField, user.getLastName());
-    }
-
-    private void clickSaveButton() {
-        saveButton.click();
     }
 }

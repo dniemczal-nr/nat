@@ -54,8 +54,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     private WebElement organizationUnitDropDown2;
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
+        new Select(elementDropdown).selectByVisibleText(value);
     }
 
     public void chooseElementFromOrgUnit(String value) {
@@ -67,8 +66,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         description.sendKeys(createAlert.getDescription());
         selectElementByVisibleText(domainType, createAlert.getDomainType());
         selectElementByVisibleText(organizationUnitDropDown, createAlert.getOrgUnit());
-        waits.waitForElementToBeClickable(suiteButton);
-        suiteButton.click();
+        waits.waitForElementToBeClickableAndClick(suiteButton);
     }
 
     public void fillCreateAlertWorkflowFields(CreateAlert createAlert) {
@@ -79,8 +77,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         reportedBy.sendKeys(createAlert.getReportedBy());
         selectElementByVisibleText(subAlertCategory, createAlert.getSubAlertCategory());
         dueDate.sendKeys(createAlert.getDueDate());
-        waits.waitForElementToBeClickable(sauvegarderButton);
-        sauvegarderButton.click();
+        waits.waitForElementToBeClickableAndClick(sauvegarderButton);
     }
 
     public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
@@ -105,7 +102,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     }
 
     public void goToNextStep() {
-        suiteButton.click();
+        waits.waitForElementToBeClickableAndClick(suiteButton);
         waits.waitForElementVisibility(sauvegarderButton);
     }
 }

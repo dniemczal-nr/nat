@@ -3,11 +3,14 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
+    public static CommonNetRevealPage initCommonNetRevealPage() {
+        return (CommonNetRevealPage) new CommonNetRevealPage().get();
+    }
+
     private static final String sHeaderId = "main-content";
     private static final String sAlternativeHeaderId = "content";
 
@@ -29,10 +32,6 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public Utils utils = new Utils();
     public Waits waits = new Waits();
 
-    public static CommonNetRevealPage initCommonNetRevealPage() {
-        return (CommonNetRevealPage) new CommonNetRevealPage().get();
-    }
-
     public String getsHeaderId() {
         return sHeaderId;
     }
@@ -42,9 +41,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public WebElement getHeader() {
-        if (utils.isElementPresent(By.id(sHeaderId))) {
+        if (utils.isElementPresent(header)) {
             return header;
-        } else if (utils.isElementPresent(By.id(sAlternativeHeaderId))) {
+        } else if (utils.isElementPresent(alternativeHeader)) {
             return alternativeHeader;
         } else {
             return null;

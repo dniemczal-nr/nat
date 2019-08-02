@@ -11,32 +11,30 @@ Feature: Checking correct format date
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "amlinvestigator"
+    When I log into NetReveal as "investigator_ch"
     And I am on Main Menu
 
   Scenario: Checking if the date format is correct for transactions search
-    And I open menu item: "Back Office->Transactions"
+    When I open menu item: "Back Office->Transactions"
     And I am providing and submitting a search criteria on Transactions:
-      | field                | value                    |
-      | Transaction ID       | TXN-CAI001-PBK2-0001bis  |
+      | field                | value |
+      | Transaction ID       | T%    |
+      | Accounting Date From |       |
     Then I assert that Accounting Date from Transactions screen is in correct format
-    Then I assert that Value Date from Transactions screen is in correct format
     When I click on "1" transaction link on Transactions
     Then I assert that Accounting Date from Transaction Summary section is in correct format
-    Then I assert that Value Date from Transaction Summary section is in correct format
     And I am on Main Menu
     And I am logging out
 
   Scenario: Checking if the date format is correct for Search for Alerts
-    And I open menu item: "Travail de groupe->Toutes les alertes"
+    When I open menu item: "Travail de groupe->Toutes les alertes"
     And I am providing and submitting a search criteria on All Alerts:
-      | field       | value           |
-      | Alert ID    | A20180725001082 |
-      | Date From   |                 |
+      | field     | value |
+      | Alert ID  | A%    |
+      | Date From |       |
     Then I assert that Creation Date from All Alerts screen is in correct format
-    And I click on "1" alert link on All Alerts
-    When I select value: "Transactions" from "Entités" dropdown list on aml Alert Details Page
-    Then I assert that Accounting Date from Alert Entities for transaction: "TXN-CAI001-PBK2-0001bis" is in correct format
-    Then I assert that Value Date from Alert Entities for transaction: "TXN-CAI001-PBK2-0001bis" is in correct format
+    When I click on "1" alert link on All Alerts
+    And I select value: "Transactions" from "Entités" dropdown list on aml Alert Details Page
+    Then I assert that Accounting Date from Alert Entities for first transaction is in correct format
     And I am on Main Menu
     And I am logging out

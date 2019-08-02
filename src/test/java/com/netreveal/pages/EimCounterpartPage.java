@@ -80,12 +80,11 @@ public class EimCounterpartPage extends CommonNetRevealPage<EimCounterpartPage> 
     }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
+        new Select(elementDropdown).selectByVisibleText(value);
     }
 
     public void fillAllAlertsFields(AllAlerts allAlerts) {
-        supplementaryAttributesLabel.click();
+        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
     }
@@ -95,7 +94,7 @@ public class EimCounterpartPage extends CommonNetRevealPage<EimCounterpartPage> 
     }
 
     public void selectDescriptionToBeVisible() {
-        plusMinusColumns.click();
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         if (!(descriptionCheckbox.isSelected())) {
             descriptionCheckbox.click();
         }

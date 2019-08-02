@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.AlertDetails;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -41,8 +42,20 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "AML__SMAlertManagement_v32tab")
     private WebElement managementTab;
 
-    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_AML__AssignedTo_RO_v32 \"]")
+    @FindBy(id = "AML__uAskFrontOffice(Assigned)_spanicon")
+    private WebElement frontOfficeSolicitation;
+
+    @FindBy(xpath = "//span[input[@name=\"ASSIGNED_TO\"]]")
     private WebElement assignedTo;
+
+    @FindBy(xpath = "//span[input[@name=\"LAST_UPDATED_BY\"]]")
+    private WebElement updatedBy;
+
+    @FindBy(xpath = "//span[input[@name=\"ASSIGNED_BY\"]]")
+    private WebElement assignedBy;
+
+    @FindBy(xpath = "//td[@class=\"cell_EIM_AlertUserNameResults\"]/a")
+    private WebElement firstUserResult;
 
     @FindBy(id = "AML__PeopleAndDates_RO_v32")
     private WebElement peopleAndDates;
@@ -66,8 +79,20 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
             + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a[1]")
     private WebElement firstAction;
 
-
     private WebElement processing;
+
+    public String getUpdatedByValue() {
+        return updatedBy.getText();
+    }
+
+    public String getAssignedToValue() {
+        return assignedTo.getText();
+    }
+
+    public String getAssignedByValue() {
+        return assignedBy.getText();
+    }
+
 
     public void selectAlertAction(String action) {
         switch (action) {
@@ -82,6 +107,17 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
                 break;
             case "Clôturer dans l’absence d’indice LCB":
                 closeAlertForSpecificAction(closeAlertNonSuspButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public void selectAlertAction(String action, AlertDetails alertDetails) {
+        switch (action) {
+            case "Solliciter Front Office":
+                assignToFrontOfficeSolicitation(alertDetails);
                 break;
             default:
                 System.out.println("Action not found");
@@ -122,21 +158,51 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
         saveButton.click();
     }
 
+    private void assignToFrontOfficeSolicitation(AlertDetails alertDetails) {
+        waits.waitForElementToBeClickable(firstAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(firstAction)
+                .pause(3000)
+                .moveToElement(frontOfficeSolicitation)
+                .click(frontOfficeSolicitation)
+                .build()
+                .perform();
+        waits.waitForElementVisibility(userSearch);
+        if (!alertDetails.getAssignedTo().equals("Supervisor CH")) {
+            userSearch.sendKeys("S%");
+        } else {
+            userSearch.sendKeys("A%");
+        }
+        searchButton.click();
+        waits.waitForElementVisibility(resultsTable);
+        firstUserResult.click();
+        waits.waitForElementVisibility(commentField);
+        commentField.sendKeys("Automatic Test " + Calendar.getInstance().getTime());
+        saveButton.click();
+    }
+
     public String getAlertStatus() {
         return alertStatus.getText();
     }
 
     public String getAssignedTo() {
         if (!assignedTo.isDisplayed()) {
-            peopleAndDates.click();
+            waits.waitForElementToBeClickableAndClick(peopleAndDates);
             waits.waitForElementVisibility(assignedTo);
         }
         return assignedTo.getText();
     }
 
     public void selectManagementOfTheAlertTab() {
-        if (utils.isElementPresent(By.id("AML__SMAlertManagement_v32tab"))) {
-            managementTab.click();
+        if (utils.isElementPresent(managementTab)) {
+            waits.waitForElementToBeClickableAndClick(managementTab);
+        }
+    }
+
+    public void openPeoplesAndDates() {
+        if (!assignedTo.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(peopleAndDates);
+            waits.waitForElementVisibility(assignedTo);
         }
     }
 
@@ -159,7 +225,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public WebElement selectAndClickDropdown(String dropdownName) {
+    public WebElement hoverOverDropdown(String dropdownName) {
         WebElement dropdown;
         switch (dropdownName) {
             case "Personnes":
@@ -174,14 +240,13 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
             default:
                 throw new NoSuchElementException("Incorrect dropdown name. Please try French name of dropdown.");
         }
-        dropdown.click();
+        new Actions(driver)
+                .moveToElement(dropdown)
+                .pause(1000)
+                .build().perform();
         return dropdown;
     }
 
-    /**
-     * @param dropdown
-     * @param value
-     */
     public void selectElementFromDropdown(WebElement dropdown, String value) {
         dropdown.findElement(By.xpath("//a[@title=\"" + value + "\"]/span")).click();
     }

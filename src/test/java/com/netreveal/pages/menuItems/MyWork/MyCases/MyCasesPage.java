@@ -47,7 +47,7 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     }
 
     public void clickSearch() {
-        if (utils.isElementPresent(By.id("Search"))) {
+        if (utils.isElementPresent(searchButton)) {
             searchButton.click();
         } else {
             rechercherButton.click();
@@ -74,9 +74,8 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
-        Select orgUnitDropDown = new Select(organizationUnitDropDown);
         try {
-            orgUnitDropDown.selectByVisibleText(option);
+            new Select(organizationUnitDropDown).selectByVisibleText(option);
             return true;
         } catch (Exception e) {
             return false;
@@ -86,8 +85,7 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     public void openAlertFromListWithRow(String row) {
         String path = "(//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a[" + row + "])";
         waits.waitForElementVisibility(By.xpath(path));
-        WebElement firstAlert = driver.findElement(By.xpath(path));
-        firstAlert.click();
+        driver.findElement(By.xpath(path)).click();
     }
 
     public void fillMyAlertsFields(MyCases myCases) {
@@ -96,6 +94,6 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     }
 
     public boolean isDescriptionVisible() {
-        return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
+        return utils.isElementPresent(descriptionLabel);
     }
 }

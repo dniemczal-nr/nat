@@ -1,6 +1,5 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -32,28 +31,22 @@ public class UserDetailPage extends CommonNetRevealPage<UserDetailPage> {
     @FindBy(css = "#save")
     private WebElement grantButton;
 
-    private Waits waits = new Waits();
-
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
+        new Select(elementDropdown).selectByVisibleText(value);
     }
 
     public void goToRolesTab() {
-        waits.waitForElementToBeClickable(rolesTab);
-        rolesTab.click();
+        waits.waitForElementToBeClickableAndClick(rolesTab);
     }
 
     public void grantRole(String role, String domain, String organization) {
         waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
-        waits.waitForElementToBeClickable(addNewRoleButton);
-        addNewRoleButton.click();
+        waits.waitForElementToBeClickableAndClick(addNewRoleButton);
         waits.waitForElementVisibility(roleDropdown);
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
-        waits.waitForElementToBeClickable(grantButton);
-        grantButton.click();
+        waits.waitForElementToBeClickableAndClick(grantButton);
         waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }
 }

@@ -115,6 +115,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
+    @FindBy(xpath = ("//div[text()=\"Description\"]"))
+    private WebElement description;
+
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextResultPage;
 
@@ -128,8 +131,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
     private WebElement scenarioNamePopupMessage;
 
-    @FindBy(xpath = "//td[@class=\" CREATION_TIMESTAMP\"]")
-    private WebElement creationDate;
+    @FindBy(xpath = "(//td[contains(concat(\" \",normalize-space(@class),\" \"),\"CREATION_TIMESTAMP\")])[1]")
+    private WebElement firstCreationDate;
 
     @FindBy(id = "EIM_AlertsSearch__CUSTOMER_SEGMENT_3")
     private WebElement actualActivity;
@@ -174,7 +177,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement multipleChoiceBox;
 
     public void clickSearch() {
-        if (utils.isElementPresent(By.id("Search"))) {
+        if (utils.isElementPresent(searchButton)) {
             searchButton.click();
         } else {
             rechercherButton.click();
@@ -190,8 +193,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
+        new Select(elementDropdown).selectByVisibleText(value);
     }
 
     /**
@@ -321,6 +323,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillSearchAlertIdField(String id) {
+        searchAlertId.clear();
         searchAlertId.sendKeys(id);
     }
 
@@ -329,8 +332,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectDescriptionToBeVisible() {
-        waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (!(descriptionCheckbox.isSelected())) {
@@ -352,8 +354,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectDescriptionToBeInvisible() {
-        waits.waitForElementToBeClickable(plusMinusColumns);
-        plusMinusColumns.click();
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(descriptionCheckbox);
             if (descriptionCheckbox.isSelected()) {
@@ -374,7 +375,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isDescriptionVisible() {
-        return utils.isElementPresent(By.xpath("//div[text()=\"Description\"]"));
+        return utils.isElementPresent(description);
     }
 
     public void selectStatus(String status) {
@@ -402,13 +403,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         int row = 1;
         while (!found) {
             while (row <= 20 && !found) {
-                String path = "(//tr/td[contains(text(),'" + status
-                        + "')]/preceding-sibling::"
+                String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::"
                         + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
-                waits.waitForElementVisibility(By.xpath(path));
-                WebElement firstAlertInProvidedStatus = driver.findElement(By.xpath(path));
-                firstAlertInProvidedStatus.click();
-                if (utils.isElementPresent(By.xpath("//div[@class=\"warning\"]")) && warning.isDisplayed()) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)
                             .moveToElement(backButton)
                             .click()
@@ -434,9 +432,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
-        Select orgUnitDropDown = new Select(organizationUnitDropDown);
         try {
-            orgUnitDropDown.selectByVisibleText(option);
+            new Select(organizationUnitDropDown).selectByVisibleText(option);
             return true;
         } catch (Exception e) {
             return false;
@@ -478,11 +475,29 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waitForProcessingToFinish();
     }
 
-    public String getCreationDate() {
-        return creationDate.getText();
+    public String getFirstCreationDate() {
+        boolean found = false;
+        WebElement element = null;
+        if (utils.isElementPresent(processingField)) {
+            waitForProcessingToFinish();
+        }
+        while (!found) {
+            waits.waitForElementVisibility(firstCreationDate);
+            for (int x = 1; x < 20; x++) {
+                element = driver.findElement(By.xpath("(//td[contains(concat(\" \",normalize-space(@class),"
+                        + "\" \"),\"CREATION_TIMESTAMP\")])[" + x + "]"));
+                if (!element.getText().equals("")) {
+                    found = true;
+                    break;
+                } else {
+                    nextResultPage.click();
+                }
+            }
+        }
+        return element.getText();
     }
 
-    public void expandSupplementaryAttributesLabel() {
+    private void expandSupplementaryAttributesLabel() {
         if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
         }

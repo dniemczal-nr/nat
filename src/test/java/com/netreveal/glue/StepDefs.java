@@ -21,7 +21,6 @@ import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
-import com.netreveal.support.Waits;
 import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -203,8 +202,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAllAlertsFields(simpleSupport
-                .getAllAlerts(), list);
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
 
@@ -370,6 +368,12 @@ public class StepDefs {
     public void iSelectActionType(String action) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
         amlAlertDetailsPage.selectAlertAction(action);
+    }
+
+    @When("^I select action type: \"(.*)\" to save$")
+    public void iSelectActionTypeToSave(String action) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.selectAlertAction(action, simpleSupport.getAlertDetails());
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Alerts Page$")
@@ -638,7 +642,7 @@ public class StepDefs {
     @Then("^I assert that Accounting Date from Transactions screen is in correct format$")
     public void iAssertThatAccountingDateFromTransactionsScreenIsInCorrectFormat() {
         transactionsPage = TransactionsPage.initTransactionsPage();
-        assertThat(transactionsPage.utils.checkDateFormat(transactionsPage.getAccountingDate())).isTrue();
+        assertThat(transactionsPage.utils.checkDateFormat(transactionsPage.getFirstAccountingDate())).isTrue();
     }
 
     @Then("^I assert that Value Date from Transactions screen is in correct format$")
@@ -660,24 +664,21 @@ public class StepDefs {
     @Then("^I assert that Creation Date from All Alerts screen is in correct format$")
     public void iAssertThatCreationDateFromAllAlertsScreenIsInCorrectFormat() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        Waits waits = new Waits();
-        waits.waitForElementVisibility(By.xpath("//td[@class=\" CREATION_TIMESTAMP\"]"));
-        assertThat(allAlertsPage.utils.checkDateFormat(allAlertsPage.getCreationDate())).isTrue();
+        assertThat(allAlertsPage.utils.checkDateFormat(allAlertsPage.getFirstCreationDate())).isTrue();
     }
 
-    @Then("^I assert that Accounting Date from Alert Entities for transaction: \"([^\"]*)\" is in correct format$")
-    public void iAssertThatAccountingDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
+    @Then("^I assert that Accounting Date from Alert Entities for first transaction is in correct format$")
+    public void iAssertThatAccountingDateFromAlertEntitiesForFirstTransactionIsInCorrectFormat() {
         alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
-        alertEntitiesPage.waitForTransactionToBeDisplayed(transactionId);
+        alertEntitiesPage.waitForTransactionToBeDisplayed();
         assertThat(alertEntitiesPage.utils.checkDateFormat(
-                alertEntitiesPage.getAccountingDateByTransactionId(transactionId))).isTrue();
+                alertEntitiesPage.getFirstAccountingOriginDate())).isTrue();
     }
 
     @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list on aml Alert Details Page$")
     public void iSelectValueFromDropdownListOnAmlAlertDetailsPage(String value, String dropdownName) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        alertEntitiesPage = AlertEntitiesPage.initAlertEntitiesPage();
-        amlAlertDetailsPage.selectElementFromDropdown(amlAlertDetailsPage.selectAndClickDropdown(dropdownName), value);
+        amlAlertDetailsPage.selectElementFromDropdown(amlAlertDetailsPage.hoverOverDropdown(dropdownName), value);
     }
 
     @When("^I click on \"(.*)\" transaction link on Transactions")
@@ -763,5 +764,53 @@ public class StepDefs {
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCaseDetailsPage(String option) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @When("^I open Alert Management tab on the Alert details screen$")
+    public void iOpenAlertManagementTabOnTheAlertDetailsScreen() {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.selectManagementOfTheAlertTab();
+        amlAlertDetailsPage.openPeoplesAndDates();
+    }
+
+    @Then("^I save value of \"(.*)\" field on Alert details screen$")
+    public void iSaveValueOfFieldOnAlertDetailsScreen(String userValueType) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        simpleSupport = new SimpleSupport();
+        switch (userValueType) {
+            case "Assigné à":
+                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getAssignedToValue());
+                break;
+            case "Mis à jour par":
+                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getUpdatedByValue());
+                break;
+            case "Assigné par":
+                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getAssignedByValue());
+                break;
+            default:
+                break;
+        }
+    }
+
+    @Then("^I assert that \"(.*)\" user haven't change$")
+    public void iAssertThatUserHaventChange(String userValueType) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.selectManagementOfTheAlertTab();
+        switch (userValueType) {
+            case "Assigné à":
+                assertThat(amlAlertDetailsPage.getAssignedToValue()
+                        .equals(simpleSupport.getAlertDetails().getAssignedTo())).isTrue();
+                break;
+            case "Mis à jour par":
+                assertThat(amlAlertDetailsPage.getUpdatedByValue()
+                        .equals(simpleSupport.getAlertDetails().getUpdatedBy())).isTrue();
+                break;
+            case "Assigné par":
+                assertThat(amlAlertDetailsPage.getAssignedByValue()
+                        .equals(simpleSupport.getAlertDetails().getAssignedBy())).isTrue();
+                break;
+            default:
+                break;
+        }
     }
 }

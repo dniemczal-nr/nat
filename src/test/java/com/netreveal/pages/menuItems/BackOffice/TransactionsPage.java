@@ -93,8 +93,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(id = "EIM_TransactionsSearchResultsEIM_MatchTxnLinkToCase3_spanicon")
     private WebElement matchTxnLinkToCase;
 
-    @FindBy(xpath = "//td[@class=\" ORIGINATION_DATE\"]")
-    private WebElement accountingDate;
+    @FindBy(xpath = "(//td[@class=\" ORIGINATION_DATE\"])[1]")
+    private WebElement firstAccountingDate;
 
     @FindBy(xpath = "//td[@class=\" VALUE_DATE\"]")
     private WebElement valueDate;
@@ -118,7 +118,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     private WebElement firstPageSelector;
 
     public void clickSearch() {
-        if (utils.isElementPresent(By.id("Search"))) {
+        if (utils.isElementPresent(searchButton)) {
             searchButton.click();
         } else {
             rechercherButton.click();
@@ -135,8 +135,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     public void checkAlertFromListWithRow(String row) {
         String path = "(//td[@class=\" check\"]/input)[" + row + "]";
         waits.waitForElementVisibility(By.xpath(path));
-        WebElement alert = driver.findElement(By.xpath(path));
-        alert.click();
+        driver.findElement(By.xpath(path)).click();
     }
 
     public void clickLinkTransactionToCase() {
@@ -144,17 +143,16 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
-        Select orgUnitDropDown = new Select(organizationUnitDropdown);
         try {
-            orgUnitDropDown.selectByVisibleText(option);
+            new Select(organizationUnitDropdown).selectByVisibleText(option);
             return true;
         } catch (Exception e) {
             return false;
         }
     }
 
-    public String getAccountingDate() {
-        return accountingDate.getText();
+    public String getFirstAccountingDate() {
+        return firstAccountingDate.getText();
     }
 
     public String getValueDate() {
@@ -164,13 +162,11 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     public void openTransactionFromListWithRow(String row) {
         String path = "(//td[contains(concat(' ',normalize-space(@class),' '),'SOURCE_TXN_NUM')]/a[" + row + "])";
         waits.waitForElementVisibility(By.xpath(path));
-        WebElement firstAlert = driver.findElement(By.xpath(path));
-        firstAlert.click();
+        driver.findElement(By.xpath(path)).click();
     }
 
     private List<String> getCountryList(WebElement field) {
-        Select dropdown = new Select(field);
-        List list = dropdown.getOptions();
+        List list = new Select(field).getOptions();
         List<String> countries = new ArrayList<>();
         for (int i = 0; i <= list.size() - 1; i++) {
             WebElement element = (WebElement) list.get(i);
@@ -185,8 +181,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public Boolean checkIfDropdownsHaveCorrectCountryValues(DataTable dataTable) {
         if (!countryOfOriginatorsBank.isDisplayed()) {
-            waits.waitForElementToBeClickable(otherAttributes);
-            otherAttributes.click();
+            waits.waitForElementToBeClickableAndClick(otherAttributes);
             waits.waitForElementToBeClickable(countryOfOriginatorsBank);
         }
         List<String> originatorsBankList = getCountryList(countryOfOriginatorsBank);

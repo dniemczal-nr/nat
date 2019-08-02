@@ -30,22 +30,23 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
   Scenario: Shared option is not available on the Manual Alert Details screen
     When I open menu item: "Travail de groupe->Toutes les alertes"
     And I am providing and submitting a search criteria on All Alerts:
-    | field         | value    |
-    | Type/Sub-Type |          |
-    | Alert Source  | MANUELLE |
+      | field         | value      |
+      | Type/Sub-Type |            |
+      | Alert Source  | MANUELLE   |
+      | Date From     | 02/01/2019 |
     And I click on "1" alert link on All Alerts
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Alert Details Manual Page
     And I am on Main Menu
     And I am logging out
-    
+
   Scenario: Shared option is not available on the Create Alert screen
     When I open menu item: "Mon travail->Mes alertes->Créer une nouvelle alerte"
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page "1"
     When I am providing and submitting a search criteria on Create Alert:
-    | field             | value                          |
-    | Description       | AutoTest                       |
-    | Type/Sub-Type     | AML                            |
-    | Organization Unit | Hong Kong - Gestion de Fortune |
+      | field             | value                          |
+      | Description       | AutoTest                       |
+      | Type/Sub-Type     | AML                            |
+      | Organization Unit | Hong Kong - Gestion de Fortune |
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Alert Page "2"
     And I am on Main Menu
     And I am logging out
@@ -65,8 +66,8 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
   Scenario: Shared option is not available on the Cases screen
     When I open menu item: "Back Office->Transactions"
     And I am providing and submitting a search criteria on Transactions:
-    | field                | value      |
-    | Accounting Date From | 01/05/2009 |
+      | field                | value      |
+      | Accounting Date From | 01/05/2009 |
     And I check "1" alert on Transactions and click Link selected Transactions to an existing case
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Search Case Page
     And I am on Main Menu
@@ -75,8 +76,8 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
   Scenario: Shared option is not available on the Case Details screen
     When I open menu item: "Mon travail->Mes dossiers->Mes dossiers"
     And I am providing and submitting a search criteria on My Cases:
-    | field               | value      |
-    | Create Between From | 01/05/2009 |
+      | field               | value      |
+      | Create Between From | 01/05/2009 |
     And I click on "1" alert link on My Cases
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Case Details Page
     And I am on Main Menu

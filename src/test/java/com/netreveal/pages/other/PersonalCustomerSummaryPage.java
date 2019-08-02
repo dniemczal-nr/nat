@@ -38,21 +38,18 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     private WebElement customerTransactionsSearchPersonalSearchFrom;
 
     public void searchTransaction(String transactionId) {
-        waits.waitForElementVisibility(customerTransactionsTab);
-        customerTransactionsTab.click();
-        waits.waitForElementVisibility(customerTransactionListPersonalTab);
-        customerTransactionListPersonalTab.click();
+        waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
+        waits.waitForElementToBeClickableAndClick(customerTransactionListPersonalTab);
         waits.waitForElementVisibility(customerTransactionSearchPersonalTransactionId);
-        customerTransactionSearchPersonalTransactionId.sendKeys(transactionId);
         customerTransactionsSearchPersonalSearchFrom.clear();
-        searchButton.click();
+        customerTransactionSearchPersonalTransactionId.sendKeys(transactionId);
+        waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
     public void openTransactionFromListWithRow(String row) {
         String path = "(//td[@class=\"cell_EIM_CustomerTransListPersonal_sourceTxnNum\"]/a)[" + row + "]";
         waits.waitForElementVisibility(By.xpath(path));
-        WebElement firstAlert = driver.findElement(By.xpath(path));
-        firstAlert.click();
+        driver.findElement(By.xpath(path)).click();
     }
 
     public String getAmountValue() {
