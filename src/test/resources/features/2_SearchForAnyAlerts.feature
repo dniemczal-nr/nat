@@ -16,5 +16,5 @@ Feature: 2 Search for any alerts
   @P1
   Scenario: 2-1 Search for any alerts on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
-    And I am searching default alerts
+    And I search for alerts using default search parameters
     Then I see at least: "2" rows in Matching Alerts section

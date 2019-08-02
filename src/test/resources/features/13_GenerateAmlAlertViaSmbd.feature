@@ -27,20 +27,20 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
       | CB01d Transactions to or from countries known for corruption | EBE000320-535_UQ_ACCT_CB01d_01 | Weekly            | 1     |
     When I search for the customer: "EBE000320-535_RF_CUST_CB01d_01" and I click on the value in Name column to go to EIM: Customer screen
     And I open the Alerts tab
-    And I click on the Alert Identifier value with description "CB01c" to open alert displayed on the list
+    And I click on the Alert Identifier value with description "CB01e" to open alert displayed on the list
     Then I can see the following detection in Alert Score section:
       | Time Period | Scenario Name                                                | Account ID                     |
       | Weekly      | CB01d Transactions to or from countries known for corruption | EBE000320-535_RF_ACCT_CB01d_01 |
     When I click on view hyperlink in Contributing Transactions column next to detection details
     Then The Contributing Transactions section gets populated with following transactions:
       | Transaction ID                           | Linked As | Unlink |
-      | EBE000320-535-TX20160930000000-CB01d-1.1 |           |        |
+      | EBE000320-535-TX20161007000000-CB01d-1.1 |           |        |
     When I click on Link transactions to current alert icon
     Then Linked As value is changed to "Evidence"
     When I click on Unlink Transaction From Alert icon
     Then The transaction is described by initial values
       | Transaction ID                           | Linked As | Unlink |
-      | EBE000320-535-TX20160930000000-CB01d-1.1 |           |        |
+      | EBE000320-535-TX20161007000000-CB01d-1.1 |           |        |
 
   @13-2
   @NetReveal
@@ -64,8 +64,8 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     When I click on view hyperlink in Contributing Transactions column next to detection details
     Then The Contributing Transactions section gets populated with following transactions:
       | Transaction ID                          | Linked As | Unlink |
-      | EBE000320-535-TX20160930000000-CB04-1.2 | Automatic |        |
+      | EBE000320-535-TX20161007000000-CB04-1.2 | Automatic |        |
     When I click on Link transactions to current alert icon
     Then The transaction is described by initial values
       | Transaction ID                          | Linked As | Unlink |
-      | EBE000320-535-TX20160930000000-CB04-1.2 | Automatic |        |
+      | EBE000320-535-TX20161007000000-CB04-1.2 | Automatic |        |

@@ -137,7 +137,7 @@ public class StepDefs {
         sendTestMessagePage.clickOnSend();
     }
 
-    @Then("^The Action completed successfully message si displayed$")
+    @Then("^The Action completed successfully message is displayed$")
     public void theActionCompletedSuccessfullyMessageIsDisplayed() {
         assertThat(sendTestMessagePage.getSuccessMessage())
                 .contains("Action completed successfully");
@@ -149,8 +149,8 @@ public class StepDefs {
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
     }
 
-    @When("^I am searching default alerts$")
-    public void iAmSearchingDefaultAlerts() {
+    @When("^I search for alerts using default search parameters$")
+    public void iSearchForAlertsUsingDefaultSearchParameters() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSearch();
     }
