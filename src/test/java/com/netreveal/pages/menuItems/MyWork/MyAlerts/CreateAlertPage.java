@@ -2,9 +2,13 @@ package com.netreveal.pages.menuItems.MyWork.MyAlerts;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CreateAlert;
+import cucumber.api.DataTable;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     public static CreateAlertPage initCreateAlertPage() {
@@ -64,20 +68,46 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     public void fillCreateAlertFirstFields(CreateAlert createAlert) {
         waits.waitForElementVisibility(description);
         description.sendKeys(createAlert.getDescription());
-        selectElementByVisibleText(domainType, createAlert.getDomainType());
-        selectElementByVisibleText(organizationUnitDropDown, createAlert.getOrgUnit());
-        waits.waitForElementToBeClickableAndClick(suiteButton);
+        if (!createAlert.getDomainType().equals("")) {
+            selectElementByVisibleText(domainType, createAlert.getDomainType());
+        }
+        if (!createAlert.getOrgUnit().equals("")) {
+            selectElementByVisibleText(organizationUnitDropDown, createAlert.getOrgUnit());
+        }
+        if (utils.isElementPresent(suiteButton)) {
+            waits.waitForElementToBeClickableAndClick(suiteButton);
+        } else {
+            waits.waitForElementToBeClickableAndClick(continueButton);
+        }
     }
 
+    /**
+     * @param createAlert
+     */
     public void fillCreateAlertWorkflowFields(CreateAlert createAlert) {
-        waits.waitForElementVisibility(alertCategory);
-        selectElementByVisibleText(alertCategory, createAlert.getAlertCategory());
-        score.sendKeys(createAlert.getScore());
-        selectElementByVisibleText(alertReason, createAlert.getAlertReason());
-        reportedBy.sendKeys(createAlert.getReportedBy());
-        selectElementByVisibleText(subAlertCategory, createAlert.getSubAlertCategory());
-        dueDate.sendKeys(createAlert.getDueDate());
-        waits.waitForElementToBeClickableAndClick(sauvegarderButton);
+        if (!createAlert.getAlertCategory().equals("")) {
+            selectElementByVisibleText(alertCategory, createAlert.getAlertCategory());
+        }
+        if (!createAlert.getScore().equals("")) {
+            score.sendKeys(createAlert.getScore());
+        }
+        if (!createAlert.getAlertReason().equals("")) {
+            selectElementByVisibleText(alertReason, createAlert.getAlertReason());
+        }
+        if (!createAlert.getReportedBy().equals("")) {
+            reportedBy.sendKeys(createAlert.getReportedBy());
+        }
+        if (!createAlert.getSubAlertCategory().equals("")) {
+            selectElementByVisibleText(subAlertCategory, createAlert.getSubAlertCategory());
+        }
+        if (!createAlert.getDueDate().equals("")) {
+            dueDate.sendKeys(createAlert.getDueDate());
+        }
+        if (utils.isElementPresent(sauvegarderButton)) {
+            waits.waitForElementToBeClickableAndClick(sauvegarderButton);
+        } else {
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
     }
 
     public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
@@ -104,5 +134,31 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     public void goToNextStep() {
         waits.waitForElementToBeClickableAndClick(suiteButton);
         waits.waitForElementVisibility(sauvegarderButton);
+    }
+
+
+    private List<String> getAlertReasonList(WebElement field) {
+        List list = new Select(field).getOptions();
+        List<String> reasons = new ArrayList<>();
+        for (int i = 0; i <= list.size() - 1; i++) {
+            WebElement element = (WebElement) list.get(i);
+            reasons.add(element.getText());
+        }
+        return reasons;
+    }
+
+    private Boolean isAlertReasonCorrect(List<String> alertReasonList, String value) {
+        return alertReasonList.contains(value);
+    }
+
+    public boolean verifyAlertReason(DataTable dataTable) {
+        List<String> alertReasonList = getAlertReasonList(alertReason);
+        List<String> list = dataTable.asList(String.class);
+        for (String element : list) {
+            if (!isAlertReasonCorrect(alertReasonList, element)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

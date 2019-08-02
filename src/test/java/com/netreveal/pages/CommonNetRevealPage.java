@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import com.netreveal.support.World;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -10,6 +11,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
+
 
     private static final String sHeaderId = "main-content";
     private static final String sAlternativeHeaderId = "content";
@@ -29,6 +31,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//input[@class=\"nw-search-box-input pi-text-box\"]")
     private WebElement ftsSearchTextBox;
 
+    public World world = World.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
 

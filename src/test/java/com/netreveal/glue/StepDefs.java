@@ -113,8 +113,16 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
                         Config.getUserDataSmAdminPassword());
                 break;
+            case "investigateur n1":
+                loginPage.loginToNetReveal(Config.getUserDataInvestigatorN1EnUsername(),
+                        Config.getUserDataInvestigatorN1EnPassword());
+                break;
+            case "investigateur n2":
+                loginPage.loginToNetReveal(Config.getUserDataInvestigatorN2EnUsername(),
+                        Config.getUserDataInvestigatorN2EnPassword());
+                break;
             default:
-                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
+                System.out.println("Enter the correct user type: [admin, Investigateur N1, [...]] " + userType);
                 break;
         }
     }
@@ -258,10 +266,20 @@ public class StepDefs {
 
     @When("^I am providing and submitting a search criteria on Create Alert:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
+    }
+
+
+    @When("^I am providing and submitting a search criteria on Create Alert second page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlertSecondPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateAlert(list);
+        createAlertPage.fillCreateAlertWorkflowFields(simpleSupport.getCreateAlert());
     }
 
     @Then("^I see successfully created Manual Alert with alert ID, status and description$")
@@ -589,11 +607,14 @@ public class StepDefs {
         assertThat(organizationUnitOptionList.size() == createAlertPage.getOrgUnitCount(page)).isTrue();
     }
 
+    /**
+     * @param id - Searched Alert Id, if set to "saved" will get this parameter from world.getValue("alertId")
+     */
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
     public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField(id);
+        allAlertsPage.fillTypeSubType("");
         allAlertsPage.clickSearch();
     }
 
@@ -752,11 +773,16 @@ public class StepDefs {
 
     @Then("^I assert that menu item: \"(.*)\" is \"(.*)\"$")
     public void iAssertThatMenuItemIs(String menuItem, String isVisible) {
-        if (isVisible.startsWith("visible")) {
+        if (isVisible.toLowerCase().startsWith("visible")) {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
         } else {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
         }
+    }
+
+    @Then("^I assert that menu items are:$")
+    public void iAssertThatMenuItemsAre(DataTable dataTable) {
+        assertThat(mainMenuPage.areMenuItemsPresent(dataTable)).isTrue();
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
@@ -812,5 +838,29 @@ public class StepDefs {
             default:
                 break;
         }
+    }
+
+    @When("^I click create new alert button on All Alerts page$")
+    public void iClickCreateNewAlertButtonOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickCreateNewAlert();
+    }
+
+    @Then("^I verify the list of Alert reasons$")
+    public void iVerifyTheListOfAlertReasons(DataTable dataTable) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.verifyAlertReason(dataTable)).isTrue();
+    }
+
+    @When("^I save Alert ID from alert details page$")
+    public void iSaveAlertIDFromAlertDetailsPage() {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.saveAlertId();
+    }
+
+    @Then("^I assert that the alert with ID \"(.*)\" is in the list with status \"(.*)\"$")
+    public void iAssertThatTheAlertWithIDIsInTheListWithStatus(String alertId, String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.theAlertStatusIs(alertId, status)).isTrue();
     }
 }

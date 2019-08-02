@@ -60,6 +60,10 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "AML__PeopleAndDates_RO_v32")
     private WebElement peopleAndDates;
 
+    @FindBy(xpath = "//label[@for=\"AML__ManualAlertDetails_v32__AML__AlertIdentifier_RO_v32\"]"
+            + "/parent::span/following-sibling::span")
+    private WebElement alertId;
+
     @FindBy(id = "AML__uCloseAlertwithSC(Assigned)_spanicon")
     private WebElement closeWithClarificationButton;
 
@@ -249,5 +253,10 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     public void selectElementFromDropdown(WebElement dropdown, String value) {
         dropdown.findElement(By.xpath("//a[@title=\"" + value + "\"]/span")).click();
+    }
+
+    public void saveAlertId() {
+        waits.waitForElementVisibility(alertId);
+        world.putValue("alertId", alertId.getText());
     }
 }

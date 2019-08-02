@@ -39,6 +39,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__DOMAIN_ID")
     private WebElement typeSubTypeDropDown;
 
+    @FindBy(id = "WLM_AlertsSearch__DOMAIN_ID")
+    private WebElement typeSubTypeDropDownSelect;
+
     @FindBy(id = "EIM_AlertsSearch__SOURCE_SYSTEM")
     private WebElement alertSourceDropDown;
 
@@ -51,11 +54,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(id = "WLM_AlertsSearch_SupplementaryAttr_Static")
+    private WebElement supplementaryAttributes;
+
     @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
     private WebElement dateFrom;
 
+    @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
+    private WebElement createdBetween;
+
     @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertId")
     private WebElement searchAlertId;
+
+    @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_AlertID")
+    private WebElement searchAlertIdWlm;
 
     @FindBy(xpath = "//th[contains(concat(\" \",normalize-space(@class),\" \"),\"AGE_IN_DAYS\")]"
             + "/div[@class=\"DataTables_sort_wrapper\"]")
@@ -106,6 +118,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "(//td[contains(concat(\" \",normalize-space(@class),\" \"),\"CREATION_TIMESTAMP\")])[1]")
     private WebElement firstCreationDate;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon")
+    private WebElement createNewAlertButton;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -163,13 +178,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillDateFromField(String date) {
-        dateFrom.clear();
-        dateFrom.sendKeys(date);
+        if (utils.isElementPresent(dateFrom)) {
+            dateFrom.clear();
+            dateFrom.sendKeys(date);
+        } else if (utils.isElementPresent(createdBetween)) {
+            createdBetween.clear();
+            createdBetween.sendKeys(date);
+        }
     }
 
     public void fillSearchAlertIdField(String id) {
-        searchAlertId.clear();
-        searchAlertId.sendKeys(id);
+        System.out.println(world.getValue("alertId"));
+        if (!utils.isElementPresent(searchAlertId)) {
+            searchAlertId = searchAlertIdWlm;
+        }
+        if (id.toLowerCase().equals("saved")) {
+            searchAlertId.clear();
+            searchAlertId.sendKeys(world.getValue("alertId"));
+        } else {
+            searchAlertId.clear();
+            searchAlertId.sendKeys(id);
+        }
     }
 
     public Boolean checkOpenForColumn(String name) {
@@ -345,6 +374,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
         }
+    }
+
+    public void clickCreateNewAlert() {
+        waits.waitForElementToBeClickableAndClick(createNewAlertButton);
+    }
+
+    public void fillTypeSubType(String type) {
+        if (!typeSubTypeDropDownSelect.isDisplayed()) {
+            supplementaryAttributes.click();
+        }
+        waits.waitForElementVisibility(typeSubTypeDropDownSelect);
+        selectElementByVisibleText(typeSubTypeDropDownSelect, type);
+    }
+
+    public boolean theAlertStatusIs(String alertId, String status) {
+        if (alertId.toLowerCase().equals("saved")) {
+            alertId = world.getValue("alertId");
+        }
+        return utils.isElementPresent(By.xpath("//a[contains(text(),\"" + alertId + "\")]"
+                + "/parent::td"
+                + "/following-sibling::td[@class=\" STATUS_CODE\" and contains(text(),\"" + status + "\")]"));
     }
 }
 

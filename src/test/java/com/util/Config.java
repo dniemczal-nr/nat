@@ -147,4 +147,20 @@ public class Config {
     public static String getUserDataAdminFrPassword() {
         return getProperty(sUserDataAdminFrPassword, false);
     }
+
+    public static String getUserDataInvestigatorN1EnUsername() {
+        return getProperty(sUserDataInvestigatorN1EnUsername, false);
+    }
+
+    public static String getUserDataInvestigatorN1EnPassword() {
+        return getProperty(sUserDataInvestigatorN1EnPassword, false);
+    }
+
+    public static String getUserDataInvestigatorN2EnUsername() {
+        return getProperty(sUserDataInvestigatorN2EnUsername, false);
+    }
+
+    public static String getUserDataInvestigatorN2EnPassword() {
+        return getProperty(sUserDataInvestigatorN2EnPassword, false);
+    }
 }
