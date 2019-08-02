@@ -1,11 +1,10 @@
-#mvn clean verify -Dtags="@FTS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@SanityFTS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealSanity
-@P1
-@NoWLM
-@FTS
+#@SanityFTS
+#@Sanity
+
+# CFG-10011 - The requested screen does not exist. Screen name = fts_search_results, screenId = -1.
+# No FTS in BGL
 
 Feature: NetReveal Free Text Search Verification
 

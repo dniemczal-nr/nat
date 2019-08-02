@@ -1,8 +1,7 @@
-#mvn clean verify -Dtags="@MainMenu" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@SanityMainMenu" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@SanityMainMenu
 @Sanity
-@P1
-@MainMenu
 
 Feature: NetReveal Menu Items test
 
@@ -17,18 +16,16 @@ Feature: NetReveal Menu Items test
     And I am on Main Menu
     And I am logging out
     Examples:
-      | page                                     | title                   |
-      | My Work->Home                            | BGL - Homepage          |
-      | My Work->My Alerts->My Active Alerts     | BGL - EIM: My Alerts    |
-      | My Work->My Alerts->Create Level 1 Alert | BGL - EIM: Create Alert |
-      | My Work->My Alerts->Create Level 2 Alert | BGL - EIM: Create Alert |
-
-  #    | My Work->My Alerts->Create Alert                             | EIM: Create Alert                        |
-  #    | My Work->Get Next Alert                                      |                                          |
-  #    | My Work->My Cases->My Cases                                  | EIM: My Cases                            |
-  #    | My Work->My Cases->Create Case                               | EIM: Create Case                         |
-  #    | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups                     |
-  #    | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group                  |
+      | page                                         | title                   |
+      | My Work->Home                                | Homepage                |
+      | My Work->My Alerts->My Active Alerts         | EIM: My Alerts          |
+      | My Work->My Alerts->Create Level 1 Alert     | EIM: Create Alert       |
+      | My Work->My Alerts->Create Level 2 Alert     | EIM: Create Alert       |
+      | My Work->Get Next Alert                      |                         |
+      | My Work->My Cases->My Active Cases           | EIM: My Cases           |
+   #   | My Work->My Cases->Create Case                               | EIM: Create Case                         |
+      | My Work->My Minor Groups->My Minor Groups    | EIM: My Minor Groups    |
+      | My Work->My Minor Groups->Create Minor Group | EIM: Create Minor Group |
   #    | My Work->My Tasks->Daily View                                | EIM: My Tasks                            |
   #    | My Work->My Tasks->Weekly View                               | EIM: My Tasks                            |
   #    | My Work->My Tasks->Overdue                                   | EIM: My Tasks                            |
