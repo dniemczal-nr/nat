@@ -54,7 +54,7 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CaseDetailsPage caseDetailsPage;
-    private CloseAlertPage closeAlertPage;
+    private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
@@ -1032,17 +1032,24 @@ public class StepDefs {
 
     @Then("^I assert that there are following options available on Reason Dropdown:$")
     public void iAssertThatThereAreFollowingOptionsAvailableOnReasonDropdown(DataTable dataTable) {
-        closeAlertPage = CloseAlertPage.initAlertDetailsManualPage();
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initAlertDetailsManualPage();
         List<String> options = dataTable.asList(String.class);
         for (String option : options ) {
-            assertThat(closeAlertPage.isOptionVisibleOnReasonDropdown(option)).isTrue();
+            assertThat(selectReasonAndCommentPage.isOptionVisibleOnReasonDropdown(option)).isTrue();
         }
     }
 
-    @Then("^I provide reason and comment and click save button to close the alert$")
-    public void iProvideReasonAndCommentAndClickSaveButtonToCloseTheAlert() {
-        closeAlertPage = CloseAlertPage.initAlertDetailsManualPage();
-        closeAlertPage.provideReasonAndComment("");
-        closeAlertPage.clickSaveButton();
+    @When("^I click Escalate button from Key Actions$")
+    public void iClickEscalateButtonFromKeyActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickEscalataAlertKeyActionButton();
+    }
+
+    @Then("^I provide reason and comment and click save button:$")
+    public void iProvideReasonAndCommentAndClickSaveButton(DataTable dataTable) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initAlertDetailsManualPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        selectReasonAndCommentPage.provideReasonAndComment(map.get("Reason"), map.get("Comment"));
+        selectReasonAndCommentPage.clickSaveButton();
     }
 }

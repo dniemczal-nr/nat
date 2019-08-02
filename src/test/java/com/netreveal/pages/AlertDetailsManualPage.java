@@ -77,6 +77,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_uClose_spanicon")
     private WebElement closeAlertKeyActionButton;
 
+    @FindBy(id = "F_AML_uEscalate(InProgress)_spanicon")
+    private WebElement escalateAlertKeyActionButton;
+
     public boolean verifyAlertCreatedSuccessfully() {
         return alertId.getText().startsWith("A") && successLabel.isDisplayed();
     }
@@ -260,5 +263,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickCloseAlertKeyActionButton() {
         waits.waitForElementToBeClickableAndClick(closeAlertKeyActionButton);
+    }
+
+    public void clickEscalataAlertKeyActionButton() {
+        waits.waitForElementToBeClickableAndClick(escalateAlertKeyActionButton);
     }
 }

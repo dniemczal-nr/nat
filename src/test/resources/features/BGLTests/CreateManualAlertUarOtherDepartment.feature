@@ -4,13 +4,13 @@
 @BGL
 @P0
 
-Feature: Create Manual Alert (UAR – Other Department) C.1
+Feature: Create Manual Alert (UAR – Other Department)
   Description: Smoke Tests P0
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Create Manual Alert (UAR – Other Department) C.1 - Assert Alert Category Options
+  Scenario: C.1 - Manual Alert Creation - Assert Alert Category Options
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -21,7 +21,7 @@ Feature: Create Manual Alert (UAR – Other Department) C.1
       | Type/Sub-Type | UAR - Other Department |
     Then I assert that there are 12 options on the Alert Category drop down list BGL Create Alert Page
 
-  Scenario: Create Manual Alert (UAR – Other Department) C.1
+  Scenario: C.1 - Manual Alert Creation
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"

@@ -5,9 +5,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-public class CloseAlertPage extends CommonNetRevealPage<CloseAlertPage> {
-    public static CloseAlertPage initAlertDetailsManualPage() {
-        return new CloseAlertPage().get();
+public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReasonAndCommentPage> {
+    public static SelectReasonAndCommentPage initAlertDetailsManualPage() {
+        return new SelectReasonAndCommentPage().get();
     }
 
     // EIM_SelectReasonAndComment_Edit ---------------------------------------------------------------------------------
@@ -29,9 +29,9 @@ public class CloseAlertPage extends CommonNetRevealPage<CloseAlertPage> {
         }
     }
 
-    public void provideReasonAndComment(String comment) {
+    public void provideReasonAndComment(String reason, String comment) {
         waits.waitForElementVisibility(reasonDropdown);
-        new Select(reasonDropdown).selectByVisibleText("Other");
+        new Select(reasonDropdown).selectByVisibleText(reason);
         waits.waitForElementVisibility(commentTextarea);
         commentTextarea.sendKeys("AutoTest - " + comment);
     }

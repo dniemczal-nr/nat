@@ -4,13 +4,13 @@
 @BGL
 @P0
 
-Feature: Create Manual Alert (CA Non Sensitive) D.1
+Feature: Create Manual Alert (CA Non Sensitive)
   Description: Smoke Tests P0
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Create Manual Alert (CA Non Sensitive) D.1
+  Scenario: D.1 - Manual Alert Creation
     When I log into NetReveal as "l1_analyst_rpb"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 1 Alert"

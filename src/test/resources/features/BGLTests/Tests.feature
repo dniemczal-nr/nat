@@ -16,29 +16,34 @@ Feature: BGL Tests
   #  Then I am logging out
   #  And I am on the NetReveal LoginPage
 
-  Scenario: Close an alert (CA - Non sensitive) A.3
+
+  Scenario: Close automated alert linked to a case @ level 2 B.3
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "My Active Alerts" tab
     And I select the first alert from My Active Alerts
     Then I am on Alert Details Page and I complete Analysis section
-    And I click close button from Key Actions
-    Then I provide reason and comment and click save button to close the alert
+    And I click Escalate button from Key Actions
+    Then I provide reason and comment and click save button:
+      | Reason  | Deemed suspicious by Level 1 |
+      | Comment | AutoTest                     |
     Then I assert that the alert properties are correct:
-      | status     | Closed              |
-      | assignedTo | Demo L1 Analyst RPB |
+      | status     | Escalated            |
+      | assignedTo | Tech L2 Investigator |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Analysis            |
       | Comment     | AutoTest            |
       | PerformedBy | Demo L1 Analyst RPB |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Close               |
-      | Comment     | AutoTest            |
-      | PerformedBy | Demo L1 Analyst RPB |
-      | Reason      | Other               |
+      | Action      | Escalate                     |
+      | Comment     | AutoTest                     |
+      | PerformedBy | Demo L1 Analyst RPB          |
+      | Reason      | Deemed suspicious by Level 1 |
     Then I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Not Visible |
+
+
 
 
 
