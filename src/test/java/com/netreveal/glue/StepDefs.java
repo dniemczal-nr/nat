@@ -167,7 +167,19 @@ public class StepDefs {
     @When("^I am not able to create a manual alert")
     public void iAmNotAbleToCreateManualAlert() {
         homePage = HomePage.initHomePage();
-        assertThat(homePage.isCreateNewAlertOptionPresent("ISP")).isFalse();
+        assertThat(homePage.isCreateNewAlertOptionPresent()).isFalse();
+    }
+
+    @When("^I am not able to edit an alert")
+    public void iAmNotAbleToEditAlert() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isEditAlertOptionPresent()).isFalse();
+    }
+
+    @When("^I assign one of alerts to me")
+    public void iAssignOneOfAlertsToMe() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignToMe();
     }
 
     @When("^I am logging out")
@@ -311,6 +323,12 @@ public class StepDefs {
 
     @Then("^I see successfully created Manual Alert with alert ID, status and description$")
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+    }
+
+    @Then("^I see successfully assigned Manual Alert with alert ID, status and description$")
+    public void iSeeSuccessfullyAssignedManualAlertWithAlertIDStatusAndDescription() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
     }
@@ -598,16 +616,6 @@ public class StepDefs {
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListTransactionsPage(String option) {
         transactionsPage = TransactionsPage.initTransactionsPage();
         assertThat(transactionsPage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
-    @Then("^I assert that the \"(.*)\" option is \"(.*)\" on the label Create New Alert drop down list on Home Page$")
-    public void iAssertThatTheOptionIsOnTheLabelCreateNewAlertDropDownListOnHomePage(String option, String isVisible) {
-        homePage = HomePage.initHomePage();
-        if (isVisible.startsWith("visible")) {
-            assertThat(homePage.isCreateNewAlertOptionPresent(option)).isTrue();
-        } else {
-            assertThat(homePage.isCreateNewAlertOptionPresent(option)).isFalse();
-        }
     }
 
     @When("^I enter the test description on Create Alert Page$")

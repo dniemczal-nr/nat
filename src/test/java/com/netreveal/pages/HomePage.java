@@ -8,32 +8,34 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return new HomePage().get();
     }
 
-    @FindBy(id = "EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20")
-    private WebElement button20CreateNewAlert;
-
-    @FindBy(id = "EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button10")
-    private WebElement button10CreateNewAlert;
-
-    @FindBy(linkText = "Create Alert")
+    @FindBy(id = "menu-item.my_work.path:menu-item.my_alerts.path:menu-item.create_alert.path")
     private WebElement linkCreateAlert;
 
-    public boolean isCreateNewAlertOptionPresent(String option) {
+    @FindBy(xpath = "//*[@class = ' ALERT_IDENTIFIER']//*[contains(@href, '/netreveal/screen/view.do?')]")
+    private WebElement editAlertHyperlink;
+
+    public boolean isCreateNewAlertOptionPresent() {
         try {
-            switch (option) {
-                case "ISP":
-                    linkCreateAlert.isEnabled();
-                    return true;
-                case "AML":
-                    button10CreateNewAlert.isEnabled();
-                    return true;
-                case "AML - Activité suspecte":
-                    button20CreateNewAlert.isEnabled();
-                    return true;
-                default:
-                    return false;
+            if (linkCreateAlert.isEnabled()) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isEditAlertOptionPresent() {
+        try {
+            if (editAlertHyperlink.isEnabled()) {
+                return true;
+            } else {
+                return false;
             }
         } catch (Exception e) {
             return false;
         }
     }
 }
+

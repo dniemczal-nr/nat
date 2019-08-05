@@ -8,7 +8,7 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 
-Feature: Create an Alert Workflow QA.
+Feature: Create an Alert - Workflow QA.
 
   Background:
     Given I open NetReveal Environment
