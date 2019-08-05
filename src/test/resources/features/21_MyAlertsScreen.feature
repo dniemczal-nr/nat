@@ -28,11 +28,12 @@ Feature: 21 Alert Details Screen
   Scenario Outline: 21-7 Verify that logged user with <User> role cannot perform <Action> mass action on alerts
     When I log into NetReveal as "<User>"
     And I am on Main Menu
-    And I open menu item: "Group Work->My Alerts"
-    Then On My Alerts screen I don't see <Action> button in Matching Alerts section
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+#    Then On My Alerts screen I don't see <Action> button in Matching Alerts section
 
     Examples:
-      | User                                          | Action      |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | User  | Action      |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | admin | Key Actions |
