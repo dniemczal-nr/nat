@@ -60,4 +60,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementToBeClickable(firstMatchingAlertIdentifier);
         firstMatchingAlertIdentifier.click();
     }
+
+    public void alertTabInsertFilterCriteria(String description) {
+        waits.waitForElementVisibility(descriptionFilter);
+        descriptionFilter.clear();
+        descriptionFilter.sendKeys(description);
+        waits.waitForElementInvisibility(allAlertsTableProcessing);
+    }
 }

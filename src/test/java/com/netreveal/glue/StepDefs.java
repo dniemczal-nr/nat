@@ -486,6 +486,13 @@ public class StepDefs {
         customersPage.clickOnTheFirstAlert();
     }
 
+    @When("^I click on the Alert Identifier value with description \"(.*)\" to open alert displayed on the list$")
+    public void iClickOnTheAlertIdentifierValueWithDescriptionToOpenAlertDisplayedOnTheList(String description) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.alertTabInsertFilterCriteria(description);
+        customersPage.clickOnTheFirstAlert();
+    }
+
     @Given("^I have the information about a Transaction made on Account of a Customer in the DB$")
     public void iHaveTheInformationAboutATransactionMadeOnAccountOfACustomerInTheDb(DataTable table)
             throws SQLException {
