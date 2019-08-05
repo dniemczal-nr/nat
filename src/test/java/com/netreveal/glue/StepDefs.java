@@ -480,6 +480,12 @@ public class StepDefs {
         customersPage.openAlertsTab();
     }
 
+    @When("^I click on the first Alert Identifier$")
+    public void iClickOnTheFirstAlertIdentifier() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickOnTheFirstAlert();
+    }
+
     @When("^I click on the Alert Identifier value with description \"(.*)\" to open alert displayed on the list$")
     public void iClickOnTheAlertIdentifierValueWithDescriptionToOpenAlertDisplayedOnTheList(String description) {
         customersPage = CustomersPage.initCustomersPage();
