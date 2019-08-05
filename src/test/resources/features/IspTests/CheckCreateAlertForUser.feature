@@ -1,22 +1,47 @@
 #mvn clean verify -Dtags="@NetRevealIsp" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetRevealIspAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CreateAlertForUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CreateAlertForUserWithoutPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspAlerts
 
-Feature: Create Alert Workflow QA.
+Feature: Create an Alert Workflow QA.
 
   Background:
     Given I open NetReveal Environment
 
-  @CreateAlert
-  Scenario Outline: Check if specified user can create an alert.
+  @CreateAlertForUserWithPermission
+  Scenario Outline: Check if specified user is allowed to create an alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I am logging out
-    Then I am on the NetReveal LoginPage
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    And I choose "<group>", fill "<description>" and "<score>"
+    And I see successfully created Manual Alert with alert ID, status and description
+    Then I am logging out
 
     Examples:
-      | user  |
-      | admin |
+      | user                           | group | description          | score |
+      | admin                          | AML2  | An alert description | 1     |
+      | aml_analyst                    | AML2  | An alert description | 1     |
+      | aml_officer                    | AML2  | An alert description | 1     |
+      | relationship_manager           | AML2  | An alert description | 1     |
+      | assistant_relationship_manager | AML2  | An alert description | 1     |
+      | general_manager                | AML2  | An alert description | 1     |
+
+  @CreateAlertForUserWithoutPermission
+  Scenario Outline: Check if specified user is not allowed to create an alert
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I am not able to create a manual alert
+    Then I am logging out
+
+    Examples:
+      | user              |
+      | aml_governance    |
+      | reviewer          |
+      | aml_governance2   |
+      | group_delegate    |
+      | quality_assurance |

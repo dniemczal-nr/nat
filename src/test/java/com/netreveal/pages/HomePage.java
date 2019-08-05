@@ -14,9 +14,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button10")
     private WebElement button10CreateNewAlert;
 
+    @FindBy(linkText = "Create Alert")
+    private WebElement linkCreateAlert;
+
     public boolean isCreateNewAlertOptionPresent(String option) {
         try {
             switch (option) {
+                case "ISP":
+                    linkCreateAlert.isEnabled();
+                    return true;
                 case "AML":
                     button10CreateNewAlert.isEnabled();
                     return true;

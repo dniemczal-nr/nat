@@ -1,5 +1,8 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.Alert.CreateAlertStepOnePage;
+import com.netreveal.pages.Alert.CreateAlertStepTwoPage;
+import com.netreveal.pages.Alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
@@ -60,6 +63,9 @@ public class StepDefs {
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
+    private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
+    private CreateAlertStepOnePage createAlertStepOnePage;
+    private CreateAlertStepTwoPage createAlertStepTwoPage;
     private MyActiveCasesPage myActiveCasesPage;
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
@@ -143,6 +149,25 @@ public class StepDefs {
     public void iAmOnMainMenu() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
+    }
+
+    @When("^I choose \"(.*)\", fill \"(.*)\" and \"(.*)\"")
+    public void iFillAllNecessaryDetailsForNewAlert(String group, String description, String score) {
+        searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        searchEimUserToAssignAlertPage.chooseUserGroup(group);
+        searchEimUserToAssignAlertPage.chooseUser();
+        createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
+        createAlertStepOnePage.fillAlertDescription(description);
+        createAlertStepOnePage.nextPage();
+        createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
+        createAlertStepTwoPage.fillScore(score);
+        createAlertStepTwoPage.nextPage();
+    }
+
+    @When("^I am not able to create a manual alert")
+    public void iAmNotAbleToCreateManualAlert() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isCreateNewAlertOptionPresent("ISP")).isFalse();
     }
 
     @When("^I am logging out")
