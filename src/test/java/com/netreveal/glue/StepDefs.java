@@ -9,6 +9,7 @@ import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllScreeningBatchesPage;
 import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
+import com.netreveal.pages.menuItems.MyWork.MyActiveAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.*;
@@ -52,7 +53,7 @@ public class StepDefs {
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
-
+    private MyActiveAlertsPage myActiveAlertsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -382,10 +383,9 @@ public class StepDefs {
         }
     }
 
-
     @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
     public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename,
-                                                                          String dir) throws IOException {
+                                                                     String dir) throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
         SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
@@ -396,7 +396,6 @@ public class StepDefs {
         sshClient.uploadFileToTheServer(filename + ".flag", localPath.toString(), uploadDir);
         sshClient.waitForFilesToBeProcessed(filename, uploadDir);
     }
-
 
     @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
     public void iSearchForBatchAndDataSource(String filename, String dataSource) throws SQLException {
@@ -570,5 +569,19 @@ public class StepDefs {
     public void iClickOnUnlinkTransactionFromAlertIcon() {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
+    }
+
+    @Then("^On My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
+    public void onMyAlertsScreenIDonTSeeActionButtonInMatchingAlertsSection(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementLocatedByPartialLinkNameIsPresent(actionButton)).isTrue();
+    }
+
+    @When("^I switch view to \"(.*)\"$")
+    public void iSwitchViewTo(String viewName) throws InterruptedException {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        System.out.println(myActiveAlertsPage.getActualViewName());
+        //myActiveAlertsPage.changeView(viewName);
+        //assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 }
