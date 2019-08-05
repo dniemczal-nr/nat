@@ -16,7 +16,7 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
     @FindBy(id = "Search")
     private WebElement search;
 
-    @FindBy(linkText = "Katarzyna Moszumanska")
+    @FindBy(linkText = "ISP AML Analyst")
     private WebElement firstUserOnList;
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {

@@ -20,16 +20,17 @@ Feature: Create an Alert Workflow QA.
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I choose "<group>", fill "<description>" and "<score>"
     And I see successfully created Manual Alert with alert ID, status and description
+    And I am on Main Menu
     Then I am logging out
 
     Examples:
-      | user                           | group | description          | score |
-      | admin                          | AML2  | An alert description | 1     |
-      | aml_analyst                    | AML2  | An alert description | 1     |
-      | aml_officer                    | AML2  | An alert description | 1     |
-      | relationship_manager           | AML2  | An alert description | 1     |
-      | assistant_relationship_manager | AML2  | An alert description | 1     |
-      | general_manager                | AML2  | An alert description | 1     |
+      | user                           | group          | description          | score |
+      | admin                          | 0108685_YAGNA1 | An alert description | 1     |
+      | aml_analyst                    | 0108685_YAGNA1 | An alert description | 1     |
+      | aml_officer                    | 0108685_YAGNA1 | An alert description | 1     |
+      | relationship_manager           | 0108685_YAGNA1 | An alert description | 1     |
+      | assistant_relationship_manager | 0108685_YAGNA1 | An alert description | 1     |
+      | general_manager                | 0108685_YAGNA1 | An alert description | 1     |
 
   @CreateAlertForUserWithoutPermission
   Scenario Outline: Check if specified user is not allowed to create an alert
