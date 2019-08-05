@@ -12,10 +12,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
     private WebElement customerNameField;
 
-    @FindBy(xpath = "//td[@class=\" CUSTOMER_NAME\"][1]")
+    @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
     private WebElement firstMatchingCustomerName;
 
-    @FindBy(xpath = "//td[@class=\" ALERT_IDENTIFIER\"][1]")
+    @FindBy(xpath = "//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a")
     private WebElement firstMatchingAlertIdentifier;
 
     @FindBy(id = "Search_spanicon")
@@ -26,28 +26,6 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(id = "EIM_SubjectDetAlertsHeadAlertstab")
     private WebElement alertsTab;
-
-    @FindBy(xpath = "//td[@class=\" REASON_TIME_PERIOD\"][1]")
-    private WebElement firstMatchingTimePeriod;
-
-    @FindBy(xpath = "//td[@class=\" REASON_NAME\"][1]")
-    private WebElement firstMatchingScenarioName;
-
-    @FindBy(xpath = "//td[@class=\" ACCOUNT_SOURCE_REF_ID\"][1]")
-    private WebElement firstMatchingAccountId;
-
-    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_AML_"
-            + "SMAlertDetDetailsReasonTimePeriod_filterCell_0")
-    private WebElement timePeriodFilter;
-
-    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_AML_SMAlertDetDetailsScenarioName_filterCell_0")
-    private WebElement scenarioNameFilter;
-
-    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_EIM_AlertAccountsrcID_filterCell_0")
-    private WebElement accountIdFilter;
-
-    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_processing")
-    private WebElement alertDetailsTableProcessing;
 
     @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_EIM_AlertShortDescription_filterCell_0")
     private WebElement descriptionFilter;
@@ -78,21 +56,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         alertsTab.click();
     }
 
-    public void alertScoreTabInsertFilterCriteria(String timePeriod, String scenarioName, String accountId) {
-        waits.waitForElementVisibility(timePeriodFilter);
-        timePeriodFilter.clear();
-        timePeriodFilter.sendKeys(timePeriod);
-        waits.waitForElementInvisibility(alertDetailsTableProcessing);
-        scenarioNameFilter.clear();
-        scenarioNameFilter.sendKeys(scenarioName);
-        waits.waitForElementInvisibility(alertDetailsTableProcessing);
-        accountIdFilter.clear();
-        accountIdFilter.sendKeys(accountId);
-        waits.waitForElementInvisibility(alertDetailsTableProcessing);
-    }
-
     public void alertTabInsertFilterCriteria(String description) {
         waits.waitForElementVisibility(descriptionFilter);
+        descriptionFilter.clear();
         descriptionFilter.sendKeys(description);
         waits.waitForElementInvisibility(allAlertsTableProcessing);
     }
@@ -100,17 +66,5 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public void clickOnTheFirstAlert() {
         waits.waitForElementToBeClickable(firstMatchingAlertIdentifier);
         firstMatchingAlertIdentifier.click();
-    }
-
-    public String getFirstMatchingTimePeriod() {
-        return firstMatchingTimePeriod.getText();
-    }
-
-    public String getFirstMatchingScenarioName() {
-        return firstMatchingScenarioName.getText();
-    }
-
-    public String getFirstMatchingAccountId() {
-        return firstMatchingAccountId.getText();
     }
 }

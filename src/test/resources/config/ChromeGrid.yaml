@@ -22,6 +22,6 @@ jiraResultTransition:
 jiraUsername:
 jiraPassword:
 maximise:
-resolution:
+resolution: 1920x1080
 proxy:
 maxRetryCount: 2
