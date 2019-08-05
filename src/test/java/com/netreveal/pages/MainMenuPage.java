@@ -99,9 +99,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
      */
     public boolean isMenuItemPresent(String menuItem) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuItem.split("->")));
-        if (menuPath.size() == 1
-                && utils.isElementPresent(By.xpath("//li[a[contains(text(),\"" + menuItem + "\")]]"))) {
-            WebElement menuElement = driver.findElement(By.xpath("//li[a[contains(text(),\"" + menuItem + "\")]]"));
+        if (menuPath.size() == 1 && utils.isElementPresent(By.xpath("//li[a[text()=\"" + menuItem + "\"]]"))) {
+            WebElement menuElement = driver.findElement(By.xpath("//li[a[text()=\"" + menuItem + "\"]]"));
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
             waits.waitForElementToBeClickable(menuElement);
             return true;
@@ -111,17 +110,17 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
                     waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
                     WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
                     if (utils.isElementPresent(
-                            By.xpath("//li[a[contains(text(),\"" + menuPath.get(i + 1) + "\")]]/a"))) {
+                            By.xpath("//li[a[text()=\"" + menuPath.get(i + 1) + "\")]]/a"))) {
                         utils.clickActionForElement(menuElement, menuPath.get(i + 1));
                     } else {
                         return false;
                     }
                 } else if (!utils.isElementPresent(By.linkText(menuPath.get(i)))) {
                     return false;
-                } else if (utils.isElementPresent(By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
-                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"))) {
+                } else if (utils.isElementPresent(By.xpath("//li[a[text()=\"" + menuPath.get(i - 1) + "\")]]"
+                        + "//li[a[text()=\"" + menuPath.get(i) + "\")]]/a"))) {
                     By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
-                            + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                            + "//li[a[text()=\"" + menuPath.get(i) + "\")]]/a"));
                     waits.waitForElementToBeClickable(submenuItem);
                     WebElement menuElement = driver.findElement(submenuItem);
                     if (i == menuPath.size() - 1) {
@@ -137,29 +136,22 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return false;
     }
 
-    /**
-     */
     public boolean areMenuItemsPresent(DataTable dataTable) {
-        boolean isCorrect = false;
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> aList : list) {
             String menuItem = aList.get("menuItem");
             String status = aList.get("status");
             System.out.println("checking that: " + menuItem + " is: " + status);
             if (status.toLowerCase().equals("visible")) {
-                if (isMenuItemPresent(menuItem)) {
-                    isCorrect = true;
-                } else {
+                if (!isMenuItemPresent(menuItem)) {
                     return false;
                 }
             } else {
-                if (!isMenuItemPresent(menuItem)) {
-                    isCorrect = true;
-                } else {
+                if (isMenuItemPresent(menuItem)) {
                     return false;
                 }
             }
         }
-        return isCorrect;
+        return true;
     }
 }

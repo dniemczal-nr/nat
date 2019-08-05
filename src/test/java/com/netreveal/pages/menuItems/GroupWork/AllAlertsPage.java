@@ -33,9 +33,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
     private WebElement alertsSearchResultsTable;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
-    private WebElement alertSearchResultsTableProcessing;
-
     @FindBy(id = "EIM_AlertsSearch__DOMAIN_ID")
     private WebElement typeSubTypeDropDown;
 

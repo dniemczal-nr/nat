@@ -121,6 +121,22 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataInvestigatorN2EnUsername(),
                         Config.getUserDataInvestigatorN2EnPassword());
                 break;
+            case "administrateur utilisateur":
+                loginPage.loginToNetReveal(Config.getUserDataAdministrateurUtilisateurUsername(),
+                        Config.getUserDataAdministrateurUtilisateurPassword());
+                break;
+            case "auditeur":
+                loginPage.loginToNetReveal(Config.getUserDataAuditeurUsername(),
+                        Config.getUserDataAuditeurPassword());
+                break;
+            case "administrateur it":
+                loginPage.loginToNetReveal(Config.getUserDataAdministrateurItUsername(),
+                        Config.getUserDataAdministrateurItPassword());
+                break;
+            case "administrateur sf":
+                loginPage.loginToNetReveal(Config.getUserDataAdministrateurSfUsername(),
+                        Config.getUserDataAdministrateurSfPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, Investigateur N1, [...]] " + userType);
                 break;

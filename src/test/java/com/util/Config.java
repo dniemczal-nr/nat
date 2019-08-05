@@ -163,4 +163,36 @@ public class Config {
     public static String getUserDataInvestigatorN2EnPassword() {
         return getProperty(sUserDataInvestigatorN2EnPassword, false);
     }
+
+    public static String getUserDataAdministrateurUtilisateurUsername() {
+        return getProperty(sUserDataAdministrateurUtilisateurUsername, false);
+    }
+
+    public static String getUserDataAdministrateurUtilisateurPassword() {
+        return getProperty(sUserDataAdministrateurUtilisateurPassword, false);
+    }
+
+    public static String getUserDataAuditeurUsername() {
+        return getProperty(sUserDataAuditeurUsername, false);
+    }
+
+    public static String getUserDataAuditeurPassword() {
+        return getProperty(sUserDataAuditeurPassword, false);
+    }
+
+    public static String getUserDataAdministrateurItUsername() {
+        return getProperty(sUserDataAdministrateurItUsername, false);
+    }
+
+    public static String getUserDataAdministrateurItPassword() {
+        return getProperty(sUserDataAdministrateurItPassword, false);
+    }
+
+    public static String getUserDataAdministrateurSfUsername() {
+        return getProperty(sUserDataAdministrateurSfUsername, false);
+    }
+
+    public static String getUserDataAdministrateurSfPassword() {
+        return getProperty(sUserDataAdministrateurSfPassword, false);
+    }
 }
