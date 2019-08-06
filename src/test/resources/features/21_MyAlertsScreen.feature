@@ -4,7 +4,6 @@
 @Workflows
 @Permissions
 @MyAlertsScreen
-@EBE000320-625
 
 Feature: 21 Alert Details Screen
 
@@ -20,6 +19,7 @@ Feature: 21 Alert Details Screen
   @Negative
   @LinkAlertToNewCase
   @MyAlertsScreenGeneric
+  @EBE000320-625
 
   Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> action on alert (Generic view)
     When I log into NetReveal as "<User>"
@@ -42,6 +42,7 @@ Feature: 21 Alert Details Screen
   @Negative
   @LinkAlertToExistingCase
   @MyAlertsScreenGeneric
+  @EBE000320-625
 
   Scenario Outline: 21-2 Verify that logged user with <User> role cannot perform <Action> action on alert (Generic view)
     When I log into NetReveal as "<User>"
@@ -64,6 +65,7 @@ Feature: 21 Alert Details Screen
   @Negative
   @LinkAlertToCurrentCase
   @MyAlertsScreenGeneric
+  @EBE000320-625
 
   Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> action on alert (Generic view)
     When I log into NetReveal as "<User>"
@@ -78,6 +80,36 @@ Feature: 21 Alert Details Screen
       | admin | Link to the current Case |
 
   @ignore
+  @21-7
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Negative
+  @MassActionRelease
+  @MassActionEscalate
+  @MassActionRequestBlock
+  @MassActionRequestTransactionInformation
+  @MassActionBlock
+  @ChangingStatus
+  @MyAlertsScreenGeneric
+  @EBE000320-622
+
+  Scenario Outline: 21-7 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Generic View)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch view to "Generic"
+    Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
+
+    Examples:
+      | User  | Action      |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | admin | Key Actions |
+
+  @ignore
   @21-8
   @NetReveal
   @P2
@@ -86,6 +118,7 @@ Feature: 21 Alert Details Screen
   @Negative
   @LinkAlertToNewCase
   @MyAlertsScreenWLM
+  @EBE000320-625
 
   Scenario Outline: 21-8 Verify that logged user with <User> role cannot perform <Action> action on alert (Watch List Manager view)
     When I log into NetReveal as "<User>"
@@ -108,6 +141,7 @@ Feature: 21 Alert Details Screen
   @Negative
   @LinkAlertToExistingCase
   @MyAlertsScreenWLM
+  @EBE000320-625
 
   Scenario Outline: 21-9 Verify that logged user with <User> role cannot perform <Action> action on alert (Watch List Manager view)
     When I log into NetReveal as "<User>"
@@ -130,6 +164,7 @@ Feature: 21 Alert Details Screen
   @Negative
   @LinkAlertToCurrentCase
   @MyAlertsScreenWLM
+  @EBE000320-625
 
   Scenario Outline: 21-10 Verify that logged user with <User> role cannot perform <Action> action on alert (Watch List Manager view)
     When I log into NetReveal as "<User>"
@@ -142,3 +177,33 @@ Feature: 21 Alert Details Screen
       | User  | Action                   |
 #      | WLM Real-Time L1 Supervisor | Link to the current Case |
       | admin | Link to the current Case |
+
+  @ignore
+  @21-14
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Negative
+  @MassActionRelease
+  @MassActionEscalate
+  @MassActionRequestBlock
+  @MassActionRequestTransactionInformation
+  @MassActionBlock
+  @ChangingStatus
+  @MyAlertsScreenWLM
+  @EBE000320-622
+
+  Scenario Outline: 21-14 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Watch List Manager view)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch view to "Watch List Manager"
+    Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
+
+    Examples:
+      | User  | Action      |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | admin | Key Actions |
