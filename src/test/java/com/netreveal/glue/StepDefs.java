@@ -137,6 +137,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdministrateurSfUsername(),
                         Config.getUserDataAdministrateurSfPassword());
                 break;
+            case "administrateur si":
+                loginPage.loginToNetReveal(Config.getUserDataAdministrateurSiUsername(),
+                        Config.getUserDataAdministrateurSiPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, Investigateur N1, [...]] " + userType);
                 break;

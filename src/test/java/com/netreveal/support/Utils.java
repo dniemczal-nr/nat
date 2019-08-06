@@ -82,11 +82,18 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void clickActionForElement(WebElement element, String menuElementToWaitFor) {
+    public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
+    }
+
+    public void hoverActionForElement(WebElement element, WebElement menuElementToWaitFor) {
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
+        waits.waitForElementToBeClickable(menuElementToWaitFor);
     }
 
     public void callScreen(String menuOption) {
@@ -95,7 +102,7 @@ public class Utils extends BasePage<Utils> {
             if (i == 0) {
                 waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
                 WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                clickActionForElement(menuElement, menuPath.get(i + 1));
+                hoverActionForElement(menuElement, menuPath.get(i + 1));
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
                         + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
@@ -106,7 +113,7 @@ public class Utils extends BasePage<Utils> {
                     waits.waitForElementToBeClickable(menuElement);
                     menuElement.click();
                 } else {
-                    clickActionForElement(menuElement, menuPath.get(i + 1));
+                    hoverActionForElement(menuElement, menuPath.get(i + 1));
                 }
             }
         }

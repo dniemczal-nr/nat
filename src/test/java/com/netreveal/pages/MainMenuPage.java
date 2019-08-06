@@ -10,10 +10,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -95,45 +92,35 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
-    /**
-     */
     public boolean isMenuItemPresent(String menuItem) {
-        List<String> menuPath = new ArrayList<String>(Arrays.asList(menuItem.split("->")));
-        if (menuPath.size() == 1 && utils.isElementPresent(By.xpath("//li[a[text()=\"" + menuItem + "\"]]"))) {
-            WebElement menuElement = driver.findElement(By.xpath("//li[a[text()=\"" + menuItem + "\"]]"));
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-            waits.waitForElementToBeClickable(menuElement);
-            return true;
-        } else if (menuPath.size() > 1) {
-            for (int i = 0; i <= menuPath.size() - 1; i++) {
-                if (i == 0 && utils.isElementPresent(By.linkText(menuPath.get(i)))) {
-                    waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
-                    WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                    if (utils.isElementPresent(
-                            By.xpath("//li[a[text()=\"" + menuPath.get(i + 1) + "\")]]/a"))) {
-                        utils.clickActionForElement(menuElement, menuPath.get(i + 1));
-                    } else {
-                        return false;
-                    }
-                } else if (!utils.isElementPresent(By.linkText(menuPath.get(i)))) {
-                    return false;
-                } else if (utils.isElementPresent(By.xpath("//li[a[text()=\"" + menuPath.get(i - 1) + "\")]]"
-                        + "//li[a[text()=\"" + menuPath.get(i) + "\")]]/a"))) {
-                    By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
-                            + "//li[a[text()=\"" + menuPath.get(i) + "\")]]/a"));
-                    waits.waitForElementToBeClickable(submenuItem);
-                    WebElement menuElement = driver.findElement(submenuItem);
-                    if (i == menuPath.size() - 1) {
-                        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-                        waits.waitForElementToBeClickable(menuElement);
-                        return true;
-                    } else {
-                        utils.clickActionForElement(menuElement, menuPath.get(i + 1));
-                    }
-                }
-            }
+        List<String> menuPath = Arrays.asList(menuItem.split("->"));
+        Deque<String> stack = new ArrayDeque<>(menuPath);
+        String parentText = stack.pop();
+        By parentPath = By.xpath("//li[a[text()=\"" + parentText + "\"]]");
+        if (!utils.isElementPresent(parentPath)) {
+            return false;
         }
-        return false;
+        WebElement parent = driver.findElement(parentPath);
+        return findChild(parent, stack);
+    }
+
+    private boolean findChild(WebElement currentElement, Deque<String> stack) {
+        if (stack.size() == 0) {
+            if (!utils.isElementPresent(currentElement)) {
+                return false;
+            }
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", currentElement);
+            waits.waitForElementToBeClickable(currentElement);
+            return true;
+        }
+        String nextElementText = stack.pop();
+        By nextElementPath = By.xpath(".//li[a[text()=\"" + nextElementText + "\"]]");
+        if (!utils.isElementPresent(nextElementPath)) {
+            return false;
+        }
+        WebElement nextElement = currentElement.findElement(nextElementPath);
+        utils.hoverActionForElement(currentElement, nextElement);
+        return findChild(nextElement, stack);
     }
 
     public boolean areMenuItemsPresent(DataTable dataTable) {

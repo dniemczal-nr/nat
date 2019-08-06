@@ -168,7 +168,6 @@ Feature: Profile access
       | Watchlist Manager   | visible |
       | Administration      | visible |
       | Command And Control | visible |
-
 #    todo
 #    Configuration - która?
 #    Export Configuration - która?

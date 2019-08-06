@@ -195,4 +195,12 @@ public class Config {
     public static String getUserDataAdministrateurSfPassword() {
         return getProperty(sUserDataAdministrateurSfPassword, false);
     }
+
+    public static String getUserDataAdministrateurSiUsername() {
+        return getProperty(sUserDataAdministrateurSiUsername, false);
+    }
+
+    public static String getUserDataAdministrateurSiPassword() {
+        return getProperty(sUserDataAdministrateurSiPassword, false);
+    }
 }

@@ -45,6 +45,8 @@ public class Constants {
     public static final String sUserDataAdministrateurItPassword = "userDataAdministrateurItPassword";
     public static final String sUserDataAdministrateurSfUsername = "userDataAdministrateurSfUsername";
     public static final String sUserDataAdministrateurSfPassword = "userDataAdministrateurSfPassword";
+    public static final String sUserDataAdministrateurSiUsername = "userDataAdministrateurSiUsername";
+    public static final String sUserDataAdministrateurSiPassword = "userDataAdministrateurSiPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 }
