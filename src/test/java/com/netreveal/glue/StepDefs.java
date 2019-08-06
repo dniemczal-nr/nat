@@ -593,6 +593,6 @@ public class StepDefs {
     @Then("^On My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
     public void onMyAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementLocatedByIdIsPresent(actionButton)).isFalse();
     }
 }

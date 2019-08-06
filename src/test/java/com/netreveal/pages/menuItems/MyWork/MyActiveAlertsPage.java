@@ -79,7 +79,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return buttonId;
     }
 
-    public boolean checkIfElementIsPresent(String actionButtonName) {
+    public boolean checkIfElementLocatedByIdIsPresent(String actionButtonName) {
         boolean isDisplayed = false;
         List <WebElement> listOfElements = driver.findElements(new By.ById(actionButtonsIds(actionButtonName)));
         if (listOfElements.size() != 0) {
