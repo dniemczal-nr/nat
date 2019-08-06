@@ -29,15 +29,6 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             + "spanicon")
     private WebElement watchListManagerViewButton;
 
-    public boolean checkIfElementLocatedByPartialLinkTextIsPresent(String actionLinkName) {
-        List<WebElement> listOfLinks = driver.findElements(By.partialLinkText(actionLinkName));
-        boolean isDisplayed = false;
-        if (listOfLinks.size() != 0) {
-            isDisplayed = true;
-        }
-        return isDisplayed;
-    }
-
     public String getActualViewName() {
         return viewButton.getText();
     }
@@ -60,7 +51,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         }
     }
 
-    private String actionButtonsIds(String actionButtonName) {
+    private String actionButtonsIdsGeneric(String actionButtonName) {
         String buttonId = null;
         String linkToANewCaseButtonId = "EIM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert5_spanicon";
         String linkToAnExistingCaseButtonId = "EIM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_17_spanicon";
@@ -79,11 +70,41 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return buttonId;
     }
 
-    public boolean checkIfElementLocatedByIdIsPresent(String actionButtonName) {
+    private String actionButtonsIdsWLM(String actionButtonName) {
+        String buttonId = null;
+        String linkToANewCaseButtonId = "WLM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert50_spanicon";
+        String linkToAnExistingCaseButtonId = "WLM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_170_spanicon";
+        String linkToTheCurrentCaseButtonId = "WLM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon";
+        switch (actionButtonName) {
+            case "Link to a new Case":
+                buttonId = linkToANewCaseButtonId;
+                break;
+            case "Link to an existing Case":
+                buttonId = linkToAnExistingCaseButtonId;
+                break;
+            case "Link to the current Case":
+                buttonId = linkToTheCurrentCaseButtonId;
+                break;
+        }
+        return buttonId;
+    }
+
+    public boolean checkIfElementLocatedByIdIsPresent(String viewName, String actionButtonName) {
         boolean isDisplayed = false;
-        List <WebElement> listOfElements = driver.findElements(new By.ById(actionButtonsIds(actionButtonName)));
-        if (listOfElements.size() != 0) {
-            isDisplayed = true;
+        List<WebElement> listOfElements;
+        switch (viewName) {
+            case "Generic":
+                listOfElements = driver.findElements(new By.ById(actionButtonsIdsGeneric(actionButtonName)));
+                if (listOfElements.size() != 0) {
+                    isDisplayed = true;
+                }
+                break;
+            case "Watch List Manager":
+                listOfElements = driver.findElements(new By.ById(actionButtonsIdsWLM(actionButtonName)));
+                if (listOfElements.size() != 0) {
+                    isDisplayed = true;
+                }
+                break;
         }
         return isDisplayed;
     }

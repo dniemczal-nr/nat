@@ -4,13 +4,80 @@
 @Workflows
 @Permissions
 @AllAlertsScreen
-@EBE000320-622
-@EBE000320-623
 
-Feature: 21 Alert Details Screen
+Feature: 22 All Alerts Screen
 
   Background:
     Given I open NetReveal Environment
+
+#  @ignore
+#  @22-1
+#  @NetReveal
+#  @P2
+#  @TssLevel
+#  @WorkflowLevel1
+#  @Negative
+#  @LinkAlertToNewCase
+#  @MyAlertsScreenGeneric
+#  @EBE000320-625
+#
+#  Scenario Outline: 22-1 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+#    Then On "Generic" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+#
+#    Examples:
+#      | User  | Actions            |
+##      | WLM Real-Time L1 Supervisor | Key Actions |
+#      | admin | Link to a new Case |
+#
+#  @ignore
+#  @22-2
+#  @NetReveal
+#  @P2
+#  @TssLevel
+#  @WorkflowLevel1
+#  @Negative
+#  @LinkAlertToExistingCase
+#  @MyAlertsScreenGeneric
+#  @EBE000320-625
+#
+#  Scenario Outline: 22-2 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Generic"
+#    Then On "Generic" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+#
+#    Examples:
+#      | User  | Actions                  |
+##      | WLM Real-Time L1 Supervisor | Key Actions |
+#      | admin | Link to an existing Case |
+#
+#  @ignore
+#  @22-3
+#  @NetReveal
+#  @P2
+#  @TssLevel
+#  @WorkflowLevel1
+#  @Negative
+#  @LinkAlertToCurrentCase
+#  @MyAlertsScreenGeneric
+#  @EBE000320-625
+#
+#  Scenario Outline: 22-3 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Generic"
+#    Then On "Generic" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+#
+#    Examples:
+#      | User  | Actions                  |
+##      | WLM Real-Time L1 Supervisor | Key Actions |
+#      | admin | Link to the current Case |
 
   @ignore
   @22-7
@@ -26,6 +93,7 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
     And I am providing and submitting a search criteria on All Alerts:
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
@@ -43,33 +111,137 @@ Feature: 21 Alert Details Screen
     And The alerts are still in status "<Status>"
 
     Examples:
-      | User                        | Status           |
-      | WLM Real-Time L1 Supervisor | New              |
-      | WLM Real-Time L1 Supervisor | Review Requested |
+      | User  | Status           |
+#      | WLM Real-Time L1 Supervisor | New              |
+#      | WLM Real-Time L1 Supervisor | Review Requested |
+      | admin | New              |
+      | admin | Review Requested |
 
+#  @ignore
+#  @22-8
+#  @NetReveal
+#  @P2
+#  @TssLevel
+#  @WorkflowLevel1
+#  @Negative
+#  @MassActionRelease
+#  @MassActionEscalate
+#  @MassActionRequestBlock
+#  @MassActionRequestTransactionInformation
+#  @MassActionBlock
+#  @ChangingStatus
+#  @MyAlertsScreenGeneric
+#  @EBE000320-622
+#
+#  Scenario Outline: 22-8 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Generic view)
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Generic"
+#    Then On the screen I don't see "<Actions>" link in Matching Alerts section
+#
+#    Examples:
+#      | User                                          | Actions     |
+##      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
+##      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
+##      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+#      | admin                                         | Key Actions |
+#
+#  @ignore
+#  @22-9
+#  @NetReveal
+#  @P2
+#  @TssLevel
+#  @WorkflowLevel1
+#  @Negative
+#  @LinkAlertToNewCase
+#  @MyAlertsScreenWLM
+#  @EBE000320-625
+#
+#  Scenario Outline: 22-9 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Watch List Manager"
+#    Then On "Watch List Manager" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+#
+#    Examples:
+#      | User  | Actions            |
+##      | WLM Real-Time L1 Supervisor | Key Actions |
+#      | admin | Link to a new Case |
+#
+#  @ignore
+#  @22-10
+#  @NetReveal
+#  @P2
+#  @TssLevel
+#  @WorkflowLevel1
+#  @Negative
+#  @LinkAlertToExistingCase
+#  @MyAlertsScreenWLM
+#  @EBE000320-625
+#
+#  Scenario Outline: 22-10 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Watch List Manager"
+#    Then On "Watch List Manager" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+#
+#    Examples:
+#      | User  | Actions                  |
+##      | WLM Real-Time L1 Supervisor | Key Actions |
+#      | admin | Link to an existing Case |
+#
+#  @ignore
+#  @22-11
+#  @NetReveal
+#  @P2
+#  @TssLevel
+#  @WorkflowLevel1
+#  @Negative
+#  @LinkAlertToCurrentCase
+#  @MyAlertsScreenWLM
+#  @EBE000320-625
+#
+#  Scenario Outline: 22-11 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Watch List Manager"
+#    Then On "Watch List Manager" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+#
+#    Examples:
+#      | User  | Actions                  |
+##      | WLM Real-Time L1 Supervisor | Key Actions |
+#      | admin | Link to the current Case |
 
-  @ignore
-  @22-8
-  @NetReveal
-  @P2
-  @TssLevel
-  @WorkflowLevel1
-  @Negative
-  @MassActionRelease
-  @MassActionEscalate
-  @MassActionRequestBlock
-  @MassActionRequestTransactionInformation
-  @MassActionBlock
-  @ChangingStatus
-
-  Scenario Outline: 22-8 Verify that logged user with <User> role cannot perform <Action> mass action on alerts
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    Then On All Alerts screen I don't see <Actions> button in Matching Alerts section
-
-    Examples:
-      | User                                          | Actions     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+#  @ignore
+#  @22-16
+#  @NetReveal
+#  @P2
+#  @TssLevel
+#  @WorkflowLevel1
+#  @Negative
+#  @MassActionRelease
+#  @MassActionEscalate
+#  @MassActionRequestBlock
+#  @MassActionRequestTransactionInformation
+#  @MassActionBlock
+#  @ChangingStatus
+#  @MyAlertsScreenWLM
+#  @EBE000320-622
+#
+#  Scenario Outline: 22-16 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Watch List Manager view)
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Watch List Manager"
+#    Then On the screen I don't see "<Actions>" link in Matching Alerts section
+#
+#    Examples:
+#      | User                                          | Actions     |
+##      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
+##      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
+##      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+#      | admin                                         | Key Actions |

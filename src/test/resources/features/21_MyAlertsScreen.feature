@@ -25,8 +25,8 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Generic"
-    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
+    And I switch My Active Alerts screen view to "Generic"
+    Then On "Generic" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
       | User  | Action             |
@@ -48,8 +48,8 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Generic"
-    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
+    And I switch My Active Alerts screen view to "Generic"
+    Then On "Generic" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
       | User  | Action                   |
@@ -71,8 +71,8 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Generic"
-    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
+    And I switch My Active Alerts screen view to "Generic"
+    Then On "Generic" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
       | User  | Action                   |
@@ -99,8 +99,8 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Generic"
-    Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
+    And I switch My Active Alerts screen view to "Generic"
+    Then On the screen I don't see "<Action>" link in Matching Alerts section
 
     Examples:
       | User  | Action      |
@@ -124,8 +124,8 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Watch List Manager"
-    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
+    And I switch My Active Alerts screen view to "Watch List Manager"
+    Then On "Watch List Manager" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
       | User  | Action             |
@@ -147,8 +147,8 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Watch List Manager"
-    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
+    And I switch My Active Alerts screen view to "Watch List Manager"
+    Then On "Watch List Manager" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
       | User  | Action                   |
@@ -170,8 +170,8 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Watch List Manager"
-    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
+    And I switch My Active Alerts screen view to "Watch List Manager"
+    Then On "Watch List Manager" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
       | User  | Action                   |
@@ -198,8 +198,8 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Watch List Manager"
-    Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
+    And I switch My Active Alerts screen view to "Watch List Manager"
+    Then On the screen I don't see "<Action>" link in Matching Alerts section
 
     Examples:
       | User  | Action      |

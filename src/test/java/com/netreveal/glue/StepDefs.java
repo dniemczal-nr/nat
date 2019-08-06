@@ -577,22 +577,35 @@ public class StepDefs {
         alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
     }
 
-    @Then("^On My Alerts screen I don't see \"(.*)\" link in Matching Alerts section$")
-    public void onMyAlertsScreenIDonTSeeActionLinkInMatchingAlertsSection(String actionLink) {
-        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementLocatedByPartialLinkTextIsPresent(actionLink)).isFalse();
-    }
-
-    @When("^I switch view to \"(.*)\"$")
-    public void iSwitchViewTo(String viewName) {
+    @When("^I switch My Active Alerts screen view to \"(.*)\"$")
+    public void iSwitchMyActiveAlertsScreenViewTo(String viewName) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.changeView(viewName);
         assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
-    @Then("^On My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
-    public void onMyAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String actionButton) {
+    @Then("^On \"(.*)\" My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
+    public void onMyAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementLocatedByIdIsPresent(actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementLocatedByIdIsPresent(viewName, actionButton)).isFalse();
+    }
+
+    @When("^I switch All Alerts screen view to \"(.*)\"$")
+    public void iSwitchAllAlertsScreenViewTo(String viewName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeView(viewName);
+        assertThat(allAlertsPage.getActualViewName()).containsMatch(viewName);
+    }
+
+    @Then("^On the screen I don't see \"(.*)\" link in Matching Alerts section$")
+    public void onTheScreenIDonTSeeLinkInMatchingAlertsSection(String actionLink)  {
+        Utils utils = new Utils();
+        assertThat(utils.checkIfElementLocatedByPartialLinkTextIsPresent(actionLink)).isFalse();
+    }
+
+    @Then("^On \"(.*)\" All Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
+    public void onGenericAllAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfElementLocatedByIdIsPresent(viewName, actionButton)).isFalse();
     }
 }

@@ -46,6 +46,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_spanicon")
+    private WebElement viewButton;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
+    private WebElement showPossibleViewsButton;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_ContextSwitch_Alert1_"
+            + "spanicon")
+    private WebElement genericViewButton;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_Item_ContextSwitch_Alert100"
+            + "_spanicon")
+    private WebElement watchListManagerViewButton;
+
     public void clickSearch() {
         searchButton.click();
     }
@@ -67,5 +81,85 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         supplementaryAttributesLabel.click();
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+    }
+
+    public String getActualViewName() {
+        return viewButton.getText();
+    }
+
+    public void changeView(String viewName) {
+        waits.waitForElementVisibility(viewButton);
+        if (!getActualViewName().contains(viewName)) {
+            showPossibleViewsButton.click();
+            switch (viewName) {
+                case "Generic":
+                    genericViewButton.click();
+                    break;
+                case "Watch List Manager":
+                    watchListManagerViewButton.click();
+                    break;
+                default:
+                    System.out.println("Available views: Generic, Watch List Manager");
+                    break;
+            }
+        }
+    }
+
+    private String actionButtonsIdsGeneric(String actionButtonName) {
+        String buttonId = null;
+        String linkToANewCaseButtonId = "EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35_spanicon";
+        String linkToAnExistingCaseButtonId = "EIM_AlertsSearchResultsEIM_MyAlert_LinkToExistingCase_27_spanicon";
+        String linkToTheCurrentCaseButtonId = "EIM_AlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon";
+        switch (actionButtonName) {
+            case "Link to a new Case":
+                buttonId = linkToANewCaseButtonId;
+                break;
+            case "Link to an existing Case":
+                buttonId = linkToAnExistingCaseButtonId;
+                break;
+            case "Link to the current Case":
+                buttonId = linkToTheCurrentCaseButtonId;
+                break;
+        }
+        return buttonId;
+    }
+
+    private String actionButtonsIdsWLM(String actionButtonName) {
+        String buttonId = null;
+        String linkToANewCaseButtonId = "WLM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_350_spanicon";
+        String linkToAnExistingCaseButtonId = "WLM_AlertsSearchResultsEIM_MyAlert_LinkToExistingCase_270_spanicon";
+        String linkToTheCurrentCaseButtonId = "WLM_AlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon";
+        switch (actionButtonName) {
+            case "Link to a new Case":
+                buttonId = linkToANewCaseButtonId;
+                break;
+            case "Link to an existing Case":
+                buttonId = linkToAnExistingCaseButtonId;
+                break;
+            case "Link to the current Case":
+                buttonId = linkToTheCurrentCaseButtonId;
+                break;
+        }
+        return buttonId;
+    }
+
+    public boolean checkIfElementLocatedByIdIsPresent(String viewName, String actionButtonName) {
+        boolean isDisplayed = false;
+        List<WebElement> listOfElements;
+        switch (viewName) {
+            case "Generic":
+                listOfElements = driver.findElements(new By.ById(actionButtonsIdsGeneric(actionButtonName)));
+                if (listOfElements.size() != 0) {
+                    isDisplayed = true;
+                }
+                break;
+            case "Watch List Manager":
+                listOfElements = driver.findElements(new By.ById(actionButtonsIdsWLM(actionButtonName)));
+                if (listOfElements.size() != 0) {
+                    isDisplayed = true;
+                }
+                break;
+        }
+        return isDisplayed;
     }
 }
