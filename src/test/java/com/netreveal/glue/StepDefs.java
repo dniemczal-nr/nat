@@ -23,6 +23,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -464,7 +465,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyCasesList(list);
         myCasesPage = MyCasesPage.initMyCasesPage();
-        myCasesPage.fillMyAlertsFields(simpleSupport.getMyCases());
+        myCasesPage.fillMyCaseFields(simpleSupport.getMyCases());
         myCasesPage.clickSearch();
     }
 
@@ -854,5 +855,17 @@ public class StepDefs {
     public void iNotAbleToCreateCase() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isCreateNewCaseOptionPresent()).isFalse();
+    }
+
+    @And("^I am searching \"([^\"]*)\" case$")
+    public void iAmSearchingCase(String arg0) throws Throwable {
+        // Write code here that turns the phrase above into concrete actions
+        throw new PendingException();
+    }
+
+    @And("^I Maximise search window$")
+    public void iMaximiseSearchWindow() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.maximiseSearchWindow();
     }
 }

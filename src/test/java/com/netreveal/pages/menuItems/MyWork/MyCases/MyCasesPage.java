@@ -96,4 +96,9 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     public boolean isDescriptionVisible() {
         return utils.isElementPresent(descriptionLabel);
     }
+
+    public void fillMyCaseFields(MyCases myCases) {
+        waits.waitForElementVisibility(createdBetweenFrom);
+        createdBetweenFrom.sendKeys(myCases.getCreateBetweenFrom());
+    }
 }

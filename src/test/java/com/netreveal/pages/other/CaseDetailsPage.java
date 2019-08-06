@@ -16,6 +16,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class, 'success')]")
     private WebElement successLabel;
 
+    @FindBy(xpath = "//*[@id=\"outerSectionEIM_CaseFilter_ISP\"]/ul/li[1]/a")
+    private WebElement maximiseButton;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public boolean isOrgUnitOptionPresent(String option) {
@@ -29,5 +32,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean verifyCaseCreatedSuccessfully() {
         return successLabel.getText().matches(succesLabelCorrect);
+    }
+
+    public void maximiseSearchWindow() {
+        waits.waitForElementToBeClickableAndClick(maximiseButton);
     }
 }
