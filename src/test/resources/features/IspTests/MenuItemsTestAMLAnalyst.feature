@@ -40,5 +40,3 @@ Feature: NetReveal Menu Items test
       | Back Office->Accounts                                                     | EIM: Search Accounts                          |
       | Back Office->Transactions                                                 | EIM: Search Transactions                      |
       | Back Office->Cards                                                        | EIM: Search Cards                             |
-
-
