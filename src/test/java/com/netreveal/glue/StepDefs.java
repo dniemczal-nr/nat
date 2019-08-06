@@ -52,6 +52,7 @@ public class StepDefs {
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
+    private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
 
 
     @Given("^I open NetReveal Environment$")
@@ -385,7 +386,7 @@ public class StepDefs {
 
     @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
     public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename,
-                                                                          String dir) throws IOException {
+                                                                     String dir) throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
         SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
@@ -576,5 +577,22 @@ public class StepDefs {
     public void iClickOnUnlinkTransactionFromAlertIcon() {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
+    }
+
+    @When("^I open the first not locked alert from the search results list$")
+    public void iOpenTheFirstNotLockedAlertFromTheSearchResultsList() {
+        allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
+    }
+
+    @Then("^On Alert Details screen I see \"([^\"]*)\" button in Key Actions section$")
+    public void onAlertDetailsScreenISeeButtonInKeyActionsSection(String button) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        switch (button) {
+            case "Escalate":
+                assertThat(alertDetailsWlmSwiftPage.getEscalateButtonText()).matches(button);
+                break;
+            default:
+                break;
+        }
     }
 }

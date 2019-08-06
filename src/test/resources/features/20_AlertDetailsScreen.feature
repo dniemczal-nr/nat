@@ -1,4 +1,5 @@
 #mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@20-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0623
 
 @20
 @Workflows
@@ -27,27 +28,29 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
       | field                  | value           |
+      | Type/Sub-Type          | WLM             |
+      | Alert Source           | Real Time       |
       | Created Between (From) | 01/01/2018      |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | WLM             |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I see "Escalate" button in Key Actions section
-    When I go to EIM: screen by clicking on "Escalate" button
-    And I select Get next alert Action on Save
-    And I go to EIM: E-Mail Report Send screen by clicking on Save on Action Comment Section
-    And I populate mandatory fields and Save changes
-    And I search for an alert I've changed the status for in DB
-    Then The alert is in status "<Status After>"
+#    When I go to EIM: screen by clicking on "Escalate" button
+#    And I select Get next alert Action on Save
+#    And I go to EIM: E-Mail Report Send screen by clicking on Save on Action Comment Section
+#    And I populate mandatory fields and Save changes
+#    And I search for an alert I've changed the status for in DB
+#    Then The alert is in status "<Status After>"
 
     Examples:
-      | User                                          | Status Before    | Status After |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Pending 2    |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Pending 2    |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Pending 2    |
-      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Pending 2    |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Pending 2    |
+      | User  | Status Before | Status After |
+      | admin | New           |              |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Pending 2    |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Pending 2    |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Pending 2    |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Pending 2    |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Pending 2    |
 
   @ignore
   @20-12

@@ -307,11 +307,17 @@ public class Utils extends BasePage<Utils> {
     }
 
     public boolean isElementPresent(By by) {
-        boolean isPresent = true;
-        if (driver.findElements(by).isEmpty()) {
-            isPresent = false;
+        return !driver.findElements(by).isEmpty();
+    }
+
+
+    public boolean isElementPresent(WebElement webElement) {
+        try {
+            webElement.getText();
+            return true;
+        } catch (Exception e) {
+            return false;
         }
-        return isPresent;
     }
 
     public void unzip(String source, String destination, String password) {
@@ -386,5 +392,10 @@ public class Utils extends BasePage<Utils> {
     public void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
+    }
+
+    public void moveToElement(WebElement element) {
+        Actions action = new Actions(driver);
+        action.moveToElement(element).pause(3000).perform();
     }
 }

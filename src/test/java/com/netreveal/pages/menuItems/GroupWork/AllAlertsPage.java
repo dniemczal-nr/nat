@@ -16,6 +16,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return new AllAlertsPage().get();
     }
 
+    private static final String sTableXpath = "//table[@id=\"EIM_AlertsSearchResults_interactiveListTable\"]//tbody";
+
     @FindBy(id = "main-content")
     private WebElement header;
 
@@ -46,6 +48,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
+    private WebElement viewDropDown;
+
+    @FindBy(xpath = "//*[@id=\"EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_"
+            + "ContextSwitch_Alert1_spanicon\"]")
+    private WebElement genericViewLabel;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
+    private WebElement createdBetweenFromTextbox;
+
+    @FindBy(id = "EIM_AlertsSearch__ACTIVE_FLAG")
+    private WebElement activeInactiveDropDown;
+
+    @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
+    private WebElement statusDropDown;
+
+    @FindBy(xpath = sTableXpath)
+    private WebElement table;
+
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
+    private WebElement nextPage;
+
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
+    private WebElement processingField;
+
     public void clickSearch() {
         searchButton.click();
     }
@@ -64,8 +91,56 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillAllAlertsFields(AllAlerts allAlerts) {
+        viewDropDown.click();
+        genericViewLabel.click();
         supplementaryAttributesLabel.click();
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+        allAlerts.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
+        selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
+        selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
+    }
+
+    private void waitForProcessingToFinish() {
+        try {
+            waits.waitForElementVisibility(processingField);
+            waits.waitForElementInvisibility(processingField);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void findUnlockedAlert() {
+        List<WebElement> tableRowsList = table.findElements(By.tagName("tr"));
+        int rowNum = 1;
+        int maxRowNum = table.findElements(By.xpath(sTableXpath + "//tr")).size();
+        boolean rowWithLockedAlertFound = true;
+
+        while (rowWithLockedAlertFound) {
+            for (WebElement tableRow : tableRowsList) {
+                if (rowNum > maxRowNum) {
+                    nextPage.click();
+                    waits.waitForElementVisibility(processingField);
+                    waitForProcessingToFinish();
+                    rowNum = 1;
+                } else {
+                    if (utils.isElementPresent(By.xpath("(" + sTableXpath + "//td[2]/img)[" + rowNum + "]"))) {
+                        rowNum++;
+                    } else {
+                        WebElement alertLink = driver.findElement(By.xpath("(" + sTableXpath + "//td[3]/a)["
+                                + rowNum + "]"));
+                        alertLink.click();
+                        rowWithLockedAlertFound = false;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    public void openUnlockedAlertFromAllAlertsScreen() {
+        if (utils.isElementPresent(processingField)) {
+            waitForProcessingToFinish();
+            findUnlockedAlert();
+        }
     }
 }
