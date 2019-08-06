@@ -23,6 +23,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -93,25 +94,45 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "admin_fr":
-                loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
-                        Config.getUserDataAdminFrPassword());
+            case "aml_analyst":
+                loginPage.loginToNetReveal(Config.getUserDataAmlAnalystUsername(),
+                        Config.getUserDataAmlAnalystPassword());
                 break;
-            case "amlinquiry":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
-                        Config.getUserDataAmlInquiryPassword());
+            case "aml_officer":
+                loginPage.loginToNetReveal(Config.getUserDataAmlOfficerUsername(),
+                        Config.getUserDataAmlOfficerPassword());
                 break;
-            case "investigator_ch":
-                loginPage.loginToNetReveal(Config.getUserDataInvestigatorChUsername(),
-                        Config.getUserDataInvestigatorChPassword());
+            case "aml_governance":
+                loginPage.loginToNetReveal(Config.getUserDataAmlGovernanceUsername(),
+                        Config.getUserDataAmlGovernancePassword());
                 break;
-            case "supervisor_ch":
-                loginPage.loginToNetReveal(Config.getUserDataSupervisorChUsername(),
-                        Config.getUserDataSupervisorChPassword());
+            case "reviewer":
+                loginPage.loginToNetReveal(Config.getUserDataReviewerUsername(),
+                        Config.getUserDataReviewerPassword());
                 break;
-            case "sm_admin":
-                loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
-                        Config.getUserDataSmAdminPassword());
+            case "relationship_manager":
+                loginPage.loginToNetReveal(Config.getUserDataRelationshipManagerUsername(),
+                        Config.getUserDataRelationshipManagerPassword());
+                break;
+            case "assistant_relationship_manager":
+                loginPage.loginToNetReveal(Config.getUserDataAssistantRelationshipManagerUsername(),
+                        Config.getUserDataAssistantRelationshipManagerPassword());
+                break;
+            case "general_manager":
+                loginPage.loginToNetReveal(Config.getUserDataGeneralManagerUsername(),
+                        Config.getUserDataGeneralManagerPassword());
+                break;
+            case "aml_governance2":
+                loginPage.loginToNetReveal(Config.getUserDataAmlGovernance2Username(),
+                        Config.getUserDataAmlGovernance2Password());
+                break;
+            case "group_delegate":
+                loginPage.loginToNetReveal(Config.getUserDataGroupDelegateUsername(),
+                        Config.getUserDataGroupDelegatePassword());
+                break;
+            case "quality_assurance":
+                loginPage.loginToNetReveal(Config.getUserDataQualityAssuranceUsername(),
+                        Config.getUserDataQualityAssurancePassword());
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
@@ -394,7 +415,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-    
+
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
@@ -812,5 +833,26 @@ public class StepDefs {
             default:
                 break;
         }
+    }
+
+    @And("^I create case with following data and save:$")
+    public void iCreateCaseWithFollowingData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
+    }
+
+    @Then("^I see successfully created Case$")
+    public void iSeeSuccessfullyCreatedCase() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.verifyCaseCreatedSuccessfully());
+    }
+
+    @Then("^I not able to create case$")
+    public void iNotAbleToCreateCase() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isCreateNewCaseOptionPresent()).isFalse();
     }
 }

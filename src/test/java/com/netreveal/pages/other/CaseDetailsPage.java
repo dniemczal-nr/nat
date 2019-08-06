@@ -13,6 +13,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML_CaseDetails_v32__ORGANIZATION_UNIT")
     private WebElement organizationUnitDropDown;
 
+    @FindBy(xpath = "//div[contains(@class, 'success')]")
+    private WebElement successLabel;
+
+    private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -20,5 +25,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public boolean verifyCaseCreatedSuccessfully() {
+        return successLabel.getText().matches(succesLabelCorrect);
     }
 }

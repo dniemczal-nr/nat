@@ -14,6 +14,10 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button10")
     private WebElement button10CreateNewAlert;
 
+    @FindBy(id = "menu-item.my_work.path:menu-item.my_cases.path:menu-item.create_case.path")
+    private WebElement buttonCrateCase;
+
+
     public boolean isCreateNewAlertOptionPresent(String option) {
         try {
             switch (option) {
@@ -25,6 +29,18 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     return true;
                 default:
                     return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isCreateNewCaseOptionPresent() {
+        try {
+            if (buttonCrateCase.isEnabled()) {
+                return true;
+            } else {
+                return false;
             }
         } catch (Exception e) {
             return false;
