@@ -584,7 +584,7 @@ public class StepDefs {
     }
 
     @When("^I switch view to \"(.*)\"$")
-    public void iSwitchViewTo(String viewName) throws InterruptedException {
+    public void iSwitchViewTo(String viewName) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.changeView(viewName);
         assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
