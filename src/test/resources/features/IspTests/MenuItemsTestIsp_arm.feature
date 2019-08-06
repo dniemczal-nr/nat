@@ -2,7 +2,6 @@
 
 @NetrevaelIsp
 @NetrevaelISP_BasePlatform
-  @Marta2
 
 Feature: NetReveal Menu Items test
 

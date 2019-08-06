@@ -2,6 +2,7 @@
 
 @NetrevaelIsp
 @NetrevaelISP_BasePlatform
+  @groupDel
 
 Feature: NetReveal Menu Items test
 
@@ -41,17 +42,4 @@ Feature: NetReveal Menu Items test
       | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations      |
       | Scenario Manager - Correspondent Banking->Scenario Manager                | Configurations                                |
       | Scenario Manager - Correspondent Banking->Shared List Management          | AML - Correspondent Banking Configurations    |
-      | Command And Control->Configuration                                        | Command And Control                           |
-      | Command And Control->Export Configuration                                 | Command And Control                           |
-      | Command And Control->Import Configuration                                 | Import Configuration                          |
       | Command And Control->Report Builder                                       | Report Builder                                |
-      | Administration->Operations->Lock Manager                                  | Lock Manager                                  |
-      | Administration->Queuing and Routing->Manage Queues                        | Manage Queues                                 |
-      | Administration->Queuing and Routing->Manage Subscribers                   | Manage Subscribers                            |
-      | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                                  |
-      | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                            |
-      | Administration->Queuing and Routing->Reload Configuration                 |                                               |
-      | Optimization->AML Optimization->Detection Analysis                        |AML Optimization : Detection Analysis          |
-      | Optimization->AML Optimization->Scenario Analysis                         |AML Optimization : Scenario Analysis           |
-      | Optimization->AML Optimization->Parameter Optimization                    |Parameter Optimization                         |
-      | Optimization->AML Optimization->Simulation                                |AML Optimization: Simulation                   |
