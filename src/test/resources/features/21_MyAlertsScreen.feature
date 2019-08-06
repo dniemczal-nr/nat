@@ -31,7 +31,7 @@ Feature: 21 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch view to "Generic"
-      Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
+    Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
 
     Examples:
       | User  | Action      |
@@ -87,13 +87,11 @@ Feature: 21 Alert Details Screen
     Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
-      | User  | Action             |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
-      | admin | Link to a new Case |
+      | User                        | Action             |
+#      | WLM Real-Time L1 Supervisor | Link to a new Case |
+      | admin                       | Link to a new Case |
 
-    @ignore
+  @ignore
   @21-8b
   @NetReveal
   @P2
@@ -112,9 +110,7 @@ Feature: 21 Alert Details Screen
 
     Examples:
       | User  | Action             |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+#      | WLM Real-Time L1 Supervisor | Link to a new Case |
       | admin | Link to a new Case |
 
   @ignore
@@ -135,13 +131,11 @@ Feature: 21 Alert Details Screen
     Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
-      | User  | Action             |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | User  | Action                   |
+#      | WLM Real-Time L1 Supervisor | Link to an existing Case |
       | admin | Link to an existing Case |
 
-    @ignore
+  @ignore
   @21-9b
   @NetReveal
   @P2
@@ -159,10 +153,8 @@ Feature: 21 Alert Details Screen
     Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
-      | User  | Action             |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | User  | Action                   |
+#      | WLM Real-Time L1 Supervisor | Link to an existing Case |
       | admin | Link to an existing Case |
 
   @ignore
@@ -184,9 +176,7 @@ Feature: 21 Alert Details Screen
 
     Examples:
       | User  | Action                   |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+#      | WLM Real-Time L1 Supervisor | Link to the current Case |
       | admin | Link to the current Case |
 
   @ignore
@@ -208,8 +198,5 @@ Feature: 21 Alert Details Screen
 
     Examples:
       | User  | Action                   |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+#      | WLM Real-Time L1 Supervisor | Link to the current Case |
       | admin | Link to the current Case |
-
