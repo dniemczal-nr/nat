@@ -29,8 +29,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             + "spanicon")
     private WebElement watchListManagerViewButton;
 
-    public boolean checkIfElementLocatedByPartialLinkTextIsPresent(String actionButtonName) {
-        List<WebElement> listOfLinks = driver.findElements(By.partialLinkText(actionButtonName));
+    public boolean checkIfElementLocatedByPartialLinkTextIsPresent(String actionLinkName) {
+        List<WebElement> listOfLinks = driver.findElements(By.partialLinkText(actionLinkName));
         boolean isDisplayed = false;
         if (listOfLinks.size() != 0) {
             isDisplayed = true;
@@ -58,5 +58,33 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                     break;
             }
         }
+    }
+
+    private String actionButtonsIds(String actionButtonName) {
+        String buttonId = null;
+        String linkToANewCaseButtonId = "EIM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert5_spanicon";
+        String linkToAnExistingCaseButtonId = "EIM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_17_spanicon";
+        String linkToTheCurrentCaseButtonId = "EIM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon";
+        switch (actionButtonName) {
+            case "Link to a new Case":
+                buttonId = linkToANewCaseButtonId;
+                break;
+            case "Link to an existing Case":
+                buttonId = linkToAnExistingCaseButtonId;
+                break;
+            case "Link to the current Case":
+                buttonId = linkToTheCurrentCaseButtonId;
+                break;
+        }
+        return buttonId;
+    }
+
+    public boolean checkIfElementIsPresent(String actionButtonName) {
+        boolean isDisplayed = false;
+        List <WebElement> listOfElements = driver.findElements(new By.ById(actionButtonsIds(actionButtonName)));
+        if (listOfElements.size() != 0) {
+            isDisplayed = true;
+        }
+        return isDisplayed;
     }
 }

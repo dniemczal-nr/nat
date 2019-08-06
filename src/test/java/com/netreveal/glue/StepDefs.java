@@ -577,10 +577,10 @@ public class StepDefs {
         alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
     }
 
-    @Then("^On My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
-    public void onMyAlertsScreenIDonTSeeActionButtonInMatchingAlertsSection(String actionButton) {
+    @Then("^On My Alerts screen I don't see \"(.*)\" link in Matching Alerts section$")
+    public void onMyAlertsScreenIDonTSeeActionLinkInMatchingAlertsSection(String actionLink) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementLocatedByPartialLinkTextIsPresent(actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementLocatedByPartialLinkTextIsPresent(actionLink)).isFalse();
     }
 
     @When("^I switch view to \"(.*)\"$")
@@ -588,5 +588,11 @@ public class StepDefs {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.changeView(viewName);
         assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
+    }
+
+    @Then("^On My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
+    public void onMyAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
     }
 }
