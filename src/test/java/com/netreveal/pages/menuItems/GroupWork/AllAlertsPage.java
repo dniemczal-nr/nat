@@ -349,5 +349,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void assignToMe() {
         waits.waitForElementToBeClickableAndClick(assignToMe);
     }
+
+    public boolean isAssignToMePresent() {
+        try {
+            if (assignToMe.isDisplayed()) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }
 

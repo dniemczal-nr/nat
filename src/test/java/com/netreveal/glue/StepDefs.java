@@ -182,6 +182,12 @@ public class StepDefs {
         allAlertsPage.assignToMe();
     }
 
+    @When("^I am not able to assign one of alerts to me")
+    public void iAmNotAbleToAssignOneOfAlertsToMe() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAssignToMePresent()).isFalse();
+    }
+
     @When("^I am logging out")
     public void iLogOut() {
         loginPage = mainMenuPage.clickOnLogout();
