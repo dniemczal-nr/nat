@@ -3,7 +3,6 @@ package com.netreveal.pages.Alert;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepOnePage> {
     public static CreateAlertStepOnePage initCreateAlertStepOnePage() {
@@ -22,16 +21,12 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
     @FindBy(id = "Continue")
     private WebElement save;
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        new Select(elementDropdown).selectByVisibleText(value);
-    }
-
     public void fillAlertDescription(String description) {
         waits.waitForElementVisibility(alertDescription);
         alertDescription.sendKeys(description);
     }
 
-    public void nextPage() {
+    public void clickNextPageButton() {
         waits.waitForElementToBeClickableAndClick(save);
     }
 }

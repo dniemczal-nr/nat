@@ -20,7 +20,7 @@ public class CreateAlertStepTwoPage extends CommonNetRevealPage<CreateAlertStepT
         score.sendKeys(s);
     }
 
-    public void nextPage() {
+    public void clickNextPageButton() {
         waits.waitForElementToBeClickableAndClick(save);
     }
 }

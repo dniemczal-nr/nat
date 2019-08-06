@@ -20,7 +20,7 @@ Feature: Assign an Alert - Workflow QA.
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts in status "<status>"
     And I assign one of alerts to me
-    And I see successfully assigned Manual Alert with alert ID, status and description
+    And I see successfully created or assigned Manual Alert with alert ID, status and description
     And I am on Main Menu
     Then I am logging out
 

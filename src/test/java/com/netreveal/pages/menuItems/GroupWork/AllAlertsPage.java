@@ -104,7 +104,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat(\" \",normalize-space(@class),\" \"),\"CREATION_TIMESTAMP\")])[1]")
     private WebElement firstCreationDate;
 
-    @FindBy(xpath = "//*[@id=\"hrefEIM_AlertsSearchResults_2__EIM_AlertAssignedTo_v32_2__EIM_AlertsSearchResults_2row3\"]")
+    @FindBy(xpath = "hrefEIM_AlertsSearchResults_2__EIM_AlertAssignedTo_v32_2__EIM_AlertsSearchResults_2row3")
     private WebElement assignToMe;
 
     @FindBy(id = "EIM_AlertsSearch_ISP__STATUS_ID")

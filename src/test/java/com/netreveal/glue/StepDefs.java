@@ -55,6 +55,8 @@ public class StepDefs {
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
     private CreateAlertPage createAlertPage;
+    private CreateAlertStepOnePage createAlertStepOnePage;
+    private CreateAlertStepTwoPage createAlertStepTwoPage;
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
@@ -63,20 +65,18 @@ public class StepDefs {
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
-    private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
-    private CreateAlertStepOnePage createAlertStepOnePage;
-    private CreateAlertStepTwoPage createAlertStepTwoPage;
     private MyActiveCasesPage myActiveCasesPage;
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private SearchCasePage searchCasePage;
+    private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
-    private TransactionsPage transactionsPage;
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
+    private TransactionsPage transactionsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
 
@@ -139,6 +139,14 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataQualityAssuranceUsername(),
                         Config.getUserDataQualityAssurancePassword());
                 break;
+            case "it_administrator_monitoring":
+                loginPage.loginToNetReveal(Config.getUserDataItAdministratorMonitoringUsername(),
+                        Config.getUserDataItAdministratorMonitoringPassword());
+                break;
+            case "it_administrator_dispositive":
+                loginPage.loginToNetReveal(Config.getUserDataItAdministratorDispositiveUsername(),
+                        Config.getUserDataItAdministratorDispositivePassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
@@ -151,23 +159,31 @@ public class StepDefs {
         mainMenuPage.goToMainMenuSection();
     }
 
-    @When("^I choose \"(.*)\", fill \"(.*)\" and \"(.*)\"")
-    public void iFillAllNecessaryDetailsForNewAlert(String group, String description, String score) {
+    @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
+    public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
         searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
         searchEimUserToAssignAlertPage.chooseUserGroup(group);
         searchEimUserToAssignAlertPage.chooseUser();
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
         createAlertStepOnePage.fillAlertDescription(description);
-        createAlertStepOnePage.nextPage();
+        createAlertStepOnePage.clickNextPageButton();
         createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
         createAlertStepTwoPage.fillScore(score);
-        createAlertStepTwoPage.nextPage();
+        createAlertStepTwoPage.clickNextPageButton();
     }
 
-    @When("^I am not able to create a manual alert")
-    public void iAmNotAbleToCreateManualAlert() {
-        homePage = HomePage.initHomePage();
-        assertThat(homePage.isCreateNewAlertOptionPresent()).isFalse();
+    @When("^I am \"(.*)\" able to create a manual alert")
+    public void iAmNotAbleToCreateManualAlert(Boolean isAble) {
+        try {
+            homePage = HomePage.initHomePage();
+            if (isAble) {
+                assertThat(homePage.isCreateNewAlertOptionPresent()).isTrue();
+            } else {
+                assertThat(homePage.isCreateNewAlertOptionPresent()).isFalse();
+            }
+        } catch (Exception e) {
+            assertThat(true).isFalse();
+        }
     }
 
     @When("^I am not able to edit an alert")
@@ -327,14 +343,8 @@ public class StepDefs {
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
     }
 
-    @Then("^I see successfully created Manual Alert with alert ID, status and description$")
+    @Then("^I see successfully created or assigned Manual Alert with alert ID, status and description$")
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
-    }
-
-    @Then("^I see successfully assigned Manual Alert with alert ID, status and description$")
-    public void iSeeSuccessfullyAssignedManualAlertWithAlertIDStatusAndDescription() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
     }
