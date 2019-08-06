@@ -12,65 +12,7 @@ Feature: 21 Alert Details Screen
     Given I open NetReveal Environment
 
   @ignore
-  @21-7a
-  @NetReveal
-  @P2
-  @TssLevel
-  @WorkflowLevel1
-  @Negative
-  @MassActionRelease
-  @MassActionEscalate
-  @MassActionRequestBlock
-  @MassActionRequestTransactionInformation
-  @MassActionBlock
-  @ChangingStatus
-  @MyAlertsScreenGeneric
-
-  Scenario Outline: 21-7a Verify that logged user with <User> role cannot perform <Action> mass action on alerts on Generic View
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Generic"
-    Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
-
-    Examples:
-      | User  | Action      |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
-      | admin | Key Actions |
-
-  @ignore
-  @21-7b
-  @NetReveal
-  @P2
-  @TssLevel
-  @WorkflowLevel1
-  @Negative
-  @MassActionRelease
-  @MassActionEscalate
-  @MassActionRequestBlock
-  @MassActionRequestTransactionInformation
-  @MassActionBlock
-  @ChangingStatus
-  @MyAlertsScreenWLM
-
-  Scenario Outline: 21-7b Verify that logged user with <User> role cannot perform <Action> mass action on alerts on Watch List Manager view
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Watch List Manager"
-    Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
-
-    Examples:
-      | User  | Action      |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
-      | admin | Key Actions |
-
-  @ignore
-  @21-8a
+  @21-1
   @NetReveal
   @P2
   @TssLevel
@@ -79,7 +21,7 @@ Feature: 21 Alert Details Screen
   @LinkAlertToNewCase
   @MyAlertsScreenGeneric
 
-  Scenario Outline: 21-8a Verify that logged user with <User> role cannot perform <Action> action on alert on Generic View
+  Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> action on alert on Generic View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -92,7 +34,80 @@ Feature: 21 Alert Details Screen
       | admin                       | Link to a new Case |
 
   @ignore
-  @21-8b
+  @21-2
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Negative
+  @LinkAlertToExistingCase
+  @MyAlertsScreenGeneric
+
+  Scenario Outline: 21-2 Verify that logged user with <User> role cannot perform <Action> action on alert on Generic View
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch view to "Generic"
+    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
+
+    Examples:
+      | User  | Action                   |
+#      | WLM Real-Time L1 Supervisor | Link to an existing Case |
+      | admin | Link to an existing Case |
+
+  @ignore
+  @21-3
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Negative
+  @LinkAlertToCurrentCase
+  @MyAlertsScreenGeneric
+
+  Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> action on alert on Generic View
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch view to "Generic"
+    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
+
+    Examples:
+      | User  | Action                   |
+#      | WLM Real-Time L1 Supervisor | Link to the current Case |
+      | admin | Link to the current Case |
+
+  @ignore
+  @21-7
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Negative
+  @MassActionRelease
+  @MassActionEscalate
+  @MassActionRequestBlock
+  @MassActionRequestTransactionInformation
+  @MassActionBlock
+  @ChangingStatus
+  @MyAlertsScreenGeneric
+
+  Scenario Outline: 21-7 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on Generic View
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch view to "Generic"
+    Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
+
+    Examples:
+      | User  | Action      |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | admin | Key Actions |
+
+  @ignore
+  @21-8
   @NetReveal
   @P2
   @TssLevel
@@ -101,7 +116,7 @@ Feature: 21 Alert Details Screen
   @LinkAlertToNewCase
   @MyAlertsScreenWLM
 
-  Scenario Outline: 21-8b Verify that logged user with <User> role cannot perform <Action> action on alert on Watch List Manager view
+  Scenario Outline: 21-8 Verify that logged user with <User> role cannot perform <Action> action on alert on Watch List Manager view
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -114,29 +129,7 @@ Feature: 21 Alert Details Screen
       | admin | Link to a new Case |
 
   @ignore
-  @21-9a
-  @NetReveal
-  @P2
-  @TssLevel
-  @WorkflowLevel1
-  @Negative
-  @LinkAlertToExistingCase
-  @MyAlertsScreenGeneric
-
-  Scenario Outline: 21-9a Verify that logged user with <User> role cannot perform <Action> action on alert on Generic View
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Generic"
-    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
-
-    Examples:
-      | User  | Action                   |
-#      | WLM Real-Time L1 Supervisor | Link to an existing Case |
-      | admin | Link to an existing Case |
-
-  @ignore
-  @21-9b
+  @21-9
   @NetReveal
   @P2
   @TssLevel
@@ -145,7 +138,7 @@ Feature: 21 Alert Details Screen
   @LinkAlertToExistingCase
   @MyAlertsScreenWLM
 
-  Scenario Outline: 21-9b Verify that logged user with <User> role cannot perform <Action> action on alert on Watch List Manager view
+  Scenario Outline: 21-9 Verify that logged user with <User> role cannot perform <Action> action on alert on Watch List Manager view
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -158,29 +151,7 @@ Feature: 21 Alert Details Screen
       | admin | Link to an existing Case |
 
   @ignore
-  @21-10a
-  @NetReveal
-  @P2
-  @TssLevel
-  @WorkflowLevel1
-  @Negative
-  @LinkAlertToCurrentCase
-  @MyAlertsScreenGeneric
-
-  Scenario Outline: 21-10a Verify that logged user with <User> role cannot perform <Action> action on alert on Generic View
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch view to "Generic"
-    Then On My Alerts screen I don't see "<Action>" button in Matching Alerts section
-
-    Examples:
-      | User  | Action                   |
-#      | WLM Real-Time L1 Supervisor | Link to the current Case |
-      | admin | Link to the current Case |
-
-  @ignore
-  @21-10b
+  @21-10
   @NetReveal
   @P2
   @TssLevel
@@ -189,7 +160,7 @@ Feature: 21 Alert Details Screen
   @LinkAlertToCurrentCase
   @MyAlertsScreenWLM
 
-  Scenario Outline: 21-10b Verify that logged user with <User> role cannot perform <Action> action on alert on Watch List Manager view
+  Scenario Outline: 21-10 Verify that logged user with <User> role cannot perform <Action> action on alert on Watch List Manager view
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -200,3 +171,32 @@ Feature: 21 Alert Details Screen
       | User  | Action                   |
 #      | WLM Real-Time L1 Supervisor | Link to the current Case |
       | admin | Link to the current Case |
+
+  @ignore
+  @21-14
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Negative
+  @MassActionRelease
+  @MassActionEscalate
+  @MassActionRequestBlock
+  @MassActionRequestTransactionInformation
+  @MassActionBlock
+  @ChangingStatus
+  @MyAlertsScreenWLM
+
+  Scenario Outline: 21-14 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on Watch List Manager view
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch view to "Watch List Manager"
+    Then On My Alerts screen I don't see "<Action>" link in Matching Alerts section
+
+    Examples:
+      | User  | Action      |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | admin | Key Actions |
