@@ -574,14 +574,13 @@ public class StepDefs {
     @Then("^On My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
     public void onMyAlertsScreenIDonTSeeActionButtonInMatchingAlertsSection(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementLocatedByPartialLinkNameIsPresent(actionButton)).isTrue();
+        assertThat(myActiveAlertsPage.checkIfElementLocatedByPartialLinkTextIsPresent(actionButton)).isFalse();
     }
 
     @When("^I switch view to \"(.*)\"$")
     public void iSwitchViewTo(String viewName) throws InterruptedException {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        System.out.println(myActiveAlertsPage.getActualViewName());
-        //myActiveAlertsPage.changeView(viewName);
-        //assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
+        myActiveAlertsPage.changeView(viewName);
+        assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 }
