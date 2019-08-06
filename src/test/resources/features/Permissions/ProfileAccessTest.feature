@@ -142,18 +142,18 @@ Feature: Profile access
     When I log into NetReveal as "Administrateur Utilisateur"
     And I am on Main Menu
     Then I assert that menu items are:
-      | menuItem                                                     | status      |
+      | menuItem                                                   | status      |
 #      | Customer data                                                | not visible | - needs to be defined
 #      | Account data                                                 | not visible | - needs to be defined
 #      | Alerts data                                                  | not visible | - needs to be defined
 #      | Cases data                                                   | not visible | - needs to be defined
-      | Administration > Queuing and Routing > Manage Queues         | not visible |
-      | Administration > Queuing and Routing > Manage Subscribers    | not visible |
-      | Administration > Queuing and Routing > Manage Workflow Rules | not visible |
-      | Administration > Queuing and Routing > Manage Expression     | not visible |
-      | Administration > Queuing and Routing > Reload Configuration  | not visible |
-      | Application Builder                                          | not visible |
-      | Workflow Configurator                                        | not visible |
+      | Administration->Queuing and Routing->Manage Queues         | not visible |
+      | Administration->Queuing and Routing->Manage Subscribers    | not visible |
+      | Administration->Queuing and Routing->Manage Workflow Rules | not visible |
+      | Administration->Queuing and Routing->Manage Expression     | not visible |
+      | Administration->Queuing and Routing->Reload Configuration  | not visible |
+      | Application Builder                                        | not visible |
+      | Workflow Configurator                                      | not visible |
     And I am on Main Menu
     And I am logging out
 
@@ -163,16 +163,16 @@ Feature: Profile access
     When I log into NetReveal as "Admin"
     And I am on Main Menu
     And I assert that menu items are:
-      | menuItem            | status  |
-      | Change Password     | visible |
-      | Watchlist Manager   | visible |
-      | Administration      | visible |
-      | Command And Control | visible |
+      | menuItem                                  | status  |
+      | Change Password                           | visible |
+      | Watchlist Manager                         | visible |
+      | Administration                            | visible |
+      | Command And Control                       | visible |
 #    todo
-#    Configuration - która?
-#    Export Configuration - która?
-#    Import Configuration - która?
-#    Reload Configuration - reloadować konfigurację w testach to trochę słabo (trzeba przegadać inny sposób
+      | Command And Control->Configuration        | visible |
+      | Command And Control->Export Configuration | visible |
+      | Command And Control->Import Configuration | visible |
+      | Command And Control->Reload Configuration | visible |
 #    Other Menus for IT Administration - Które???
     And I am on Main Menu
     And I am logging out
