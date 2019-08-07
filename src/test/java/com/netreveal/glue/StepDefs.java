@@ -23,7 +23,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -922,7 +921,7 @@ public class StepDefs {
     public void theAlertIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
-        world.putValue("alertId", alertDetailsManualPage.getAlertId());
+        world.putValue(World.Property.alertId, alertDetailsManualPage.getAlertId());
     }
 
     @When("^I fill the step2 fields with the following data:$")
@@ -972,7 +971,7 @@ public class StepDefs {
     @Then("^I assert that action is visible in audit log and has correct data:$")
     public void iAssertThatActionIsVisibleInAuditLogAndHasCorrectData(DataTable dataTable) throws Throwable {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.switchToAuditLogAndListActions();
+        alertDetailsManualPage.goToAuditLogAndListActions();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(alertDetailsManualPage.isActionCorrectlyVisibleInAuditLog(map)).isTrue();
     }
@@ -981,7 +980,7 @@ public class StepDefs {
     public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) throws Throwable {
         homePage = HomePage.initHomePage();
         Map<String, String> tabs = dataTable.asMap(String.class, String.class);
-        String alertId = world.getValue("alertId");
+        String alertId = world.getValue(World.Property.alertId);
         for (String tab : tabs.keySet()) {
             if (tabs.get(tab).equals("Visible")) {
                 assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isTrue();
@@ -997,34 +996,27 @@ public class StepDefs {
         homePage.switchToSectionTab(tabName);
     }
 
-    @When("^I select the newest alert from the list$")
-    public void iSelectTheNewestAlertFromTheList() throws Throwable {
-        homePage = HomePage.initHomePage();
-        homePage.selectTheNewestAlertOnNewAlertsL1Tab();
-
-    }
-
     @Then("^I am on Alert Details Page and I assign the alert to myself$")
     public void iAmOnAlertDetailsPageAndIAssignTheAlertToMyself() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.assigneAlertToMe();
+        alertDetailsManualPage.assignAlertToMe();
     }
 
     @Then("^I assert that the alert properties are correct:$")
-    public void iAssertThatTheAlertPropertiesAreCorrect(DataTable dataTable) {
+    public void iAssertThatTheAlertPropertiesAreCorrect(DataTable dataTable) throws Throwable {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
-        world.putValue("alertId", alertDetailsManualPage.getAlertId());
+        world.putValue(World.Property.alertId, alertDetailsManualPage.getAlertId());
     }
 
-    @And("^I select the first alert from My Active Alerts$")
+    @When("^I select the first alert from My Active Alerts$")
     public void iSelectTheFirstAlertFromMyActiveAlerts() throws Throwable {
         homePage = HomePage.initHomePage();
         homePage.selectTheFirstAlertOnMyActiveAlertsTab();
     }
 
-    @And("^I click close button from Key Actions$")
+    @When("^I click close button from Key Actions$")
     public void iClickCloseButtonFromKeyActions() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickCloseAlertKeyActionButton();
@@ -1034,7 +1026,7 @@ public class StepDefs {
     public void iAssertThatThereAreFollowingOptionsAvailableOnReasonDropdown(DataTable dataTable) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initAlertDetailsManualPage();
         List<String> options = dataTable.asList(String.class);
-        for (String option : options ) {
+        for (String option : options) {
             assertThat(selectReasonAndCommentPage.isOptionVisibleOnReasonDropdown(option)).isTrue();
         }
     }
@@ -1042,7 +1034,7 @@ public class StepDefs {
     @When("^I click Escalate button from Key Actions$")
     public void iClickEscalateButtonFromKeyActions() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickEscalataAlertKeyActionButton();
+        alertDetailsManualPage.clickEscalateAlertKeyActionButton();
     }
 
     @Then("^I provide reason and comment and click save button:$")
@@ -1052,4 +1044,48 @@ public class StepDefs {
         selectReasonAndCommentPage.provideReasonAndComment(map.get("Reason"), map.get("Comment"));
         selectReasonAndCommentPage.clickSaveButton();
     }
+
+    @When("^I select the newest alert from New Alerts L1$")
+    public void iSelectTheNewestAlertFromNewAlertsL1() throws Throwable {
+        homePage = HomePage.initHomePage();
+        homePage.selectTheNewestAlertFromNewAlertsL1Tab();
+    }
+
+    @When("^I select the first alert from New Escalated Alerts L2$")
+    public void iSelectTheFirstAlertFromNewEscalatedAlertsL2() throws Throwable {
+        homePage = HomePage.initHomePage();
+        homePage.selectTheFirstAlertFromNewEscalatedAlertsL2Tab();
+    }
+
+    @When("^I click Link Alert to New Case button from Key Actions$")
+    public void iClickLinkAlertToNewCaseButtonFromKeyActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        world.putValue(World.Property.alertId, alertDetailsManualPage.getAlertId());
+        alertDetailsManualPage.clickLinkToNewCaseButton();
+    }
+
+    @When("^I create a new case with the following data:$")
+    public void iCreateANewCaseWithTheFollowingData(DataTable dataTable) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(), world.getValue(World.Property.alertId));
+        createCasePage.clickContinueButton();
+        createCasePage.clickSaveButton();
+    }
+
+    @Then("^The case is created and I am on alert details page$")
+    public void theCaseIsCreatedAndIAmOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isSuccessLabelDisplayed()).isTrue();
+    }
+
+    @Then("^I assert that new case is displayed on My Active Cases tab$")
+    public void iAssertThatNewCaseIsDisplayedOnMyActiveCasesTab() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isCaseDisplayedOnMyActiveCasesTab(world.getValue(World.Property.alertId))).isTrue();
+    }
+
+
 }

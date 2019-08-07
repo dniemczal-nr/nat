@@ -24,6 +24,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AlertIdentifier_RO_v32')]")
     private WebElement alertId;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__TypeSubType_RO_v32')]")
+    private WebElement alertTypeSubtype;
+
     @FindBy(id = "AML__ManualAlertDetails_v32__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
@@ -44,6 +47,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60")
     private WebElement auditLogHyperlink;
+
+    @FindBy(id = "F_AML_uLinkToNewCase_spanicon")
+    private WebElement linkToNewCaseButton;
 
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
@@ -84,6 +90,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return alertId.getText().startsWith("A") && successLabel.isDisplayed();
     }
 
+    public boolean isSuccessLabelDisplayed() {
+        return successLabel.isDisplayed();
+    }
+
     public boolean isOrgUnitOptionPresent(String option) {
         Select orgUnitDropDown = new Select(organizationUnitDropDown);
         try {
@@ -120,7 +130,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(analysisTab);
     }
 
-    public void switchToAuditLogAndListActions() {
+    public void goToAuditLogAndListActions() {
         waits.waitForElementToBeClickableAndClick(auditLogHyperlink);
         waits.waitForElementVisibility(fromDateAudiLogInput);
         fromDateAudiLogInput.clear();
@@ -129,26 +139,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(searchButtonAuditLog);
     }
 
-    @Deprecated
-    public boolean isAlertCreationActionCorrectInAuditLog(Map<String, String> map) {
-        List<WebElement> logRows = auditLogTable.findElements(
-                By.xpath("tr[contains(@id, 'EIM_AlertAuditLogResultsrow')]"));
-        if (logRows.isEmpty()) {
-            return false;
-        }
-        for (WebElement row : logRows) {
-            if (!isRowOk(row, map)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     public boolean isActionCorrectlyVisibleInAuditLog(Map<String, String> data) throws Exception {
         List<WebElement> logRows = auditLogTable.findElements(
                 By.xpath("tr[contains(@id, 'EIM_AlertAuditLogResultsrow')]"));
         if (logRows.isEmpty()) {
-            throw new Exception("EXCEPTION: The log table contain no rows or couldn't find any!");
+            throw new Exception("Exception: The log table contain no rows or couldn't find any!");
         }
         for (WebElement row : logRows) {
             if (rowContainsCorrectData(row, data)) {
@@ -170,50 +165,43 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     case "Date":
                         rowIsCorrect = rowIsCorrect && row.findElement(
                                 By.xpath("td[@class='cell_EIM_AuditActionDate' and contains(text(), '"
-                                        + expectedData.get(key)
-                                        + "')]"))
+                                        + expectedData.get(key) + "')]"))
                                 .isDisplayed();
                         break;
                     case "Action":
                         rowIsCorrect = rowIsCorrect && row.findElement(
                                 By.xpath("td[@class='cell_EIM_AuditAction' and contains(text(), '"
-                                        + expectedData.get(key)
-                                        + "')]"))
+                                        + expectedData.get(key) + "')]"))
                                 .isDisplayed();
                         break;
                     case "Comment":
                         rowIsCorrect = rowIsCorrect && row.findElement(
                                 By.xpath("td[@class='cell_EIM_AuditComment']/textarea[contains(text(), '"
-                                        + expectedData.get(key)
-                                        + "')]"))
+                                        + expectedData.get(key) + "')]"))
                                 .isDisplayed();
                         break;
                     case "PerformedBy":
                         rowIsCorrect = rowIsCorrect && row.findElement(
                                 By.xpath("td[@class='cell_EIM_AuditPerformedBy' and contains(text(), '"
-                                        + expectedData.get(key)
-                                        + "')]"))
+                                        + expectedData.get(key) + "')]"))
                                 .isDisplayed();
                         break;
                     case "FromStatus":
                         rowIsCorrect = rowIsCorrect && row.findElement(
                                 By.xpath("td[@class='cell_EIM_AuditFromStatus' and contains(text(), '"
-                                        + expectedData.get(key)
-                                        + "')]"))
+                                        + expectedData.get(key) + "')]"))
                                 .isDisplayed();
                         break;
                     case "ToStatus":
                         rowIsCorrect = rowIsCorrect && row.findElement(
                                 By.xpath("td[@class='cell_EIM_AuditToStatus' and contains(text(), '"
-                                        + expectedData.get(key)
-                                        + "')]"))
+                                        + expectedData.get(key) + "')]"))
                                 .isDisplayed();
                         break;
                     case "Reason":
                         rowIsCorrect = rowIsCorrect && row.findElement(
                                 By.xpath("td[@class='cell_EIM_AuditReason' and contains(text(), '"
-                                        + expectedData.get(key)
-                                        + "')]"))
+                                        + expectedData.get(key) + "')]"))
                                 .isDisplayed();
                         break;
                     default:
@@ -229,16 +217,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return rowIsCorrect;
     }
 
-    @Deprecated
-    private boolean isRowOk(WebElement row, Map<String, String> map) {
-        return row.findElement(By.xpath("td[@class='cell_EIM_AuditActionDate']")).getText()
-                .contains(new SimpleSupport().getDateString(Calendar.getInstance().getTime()))
-                && row.findElement(By.xpath("td[@class='cell_EIM_AuditAction']")).getText()
-                .equals(map.get("Action"))
-                && row.findElement(By.xpath("td[@class='cell_EIM_AuditPerformedBy']")).getText()
-                .equals(map.get("PerformedBy"));
-    }
-
     public String getAlertId() {
         try {
             return alertId.getText();
@@ -249,23 +227,61 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void assigneAlertToMe() {
+    public void assignAlertToMe() {
         waits.waitForElementToBeClickableAndClick(assignToMeKeyActionButton);
+        waits.waitForElementVisibility(successLabel);
     }
 
-    public boolean verifyAlertProperties(Map<String, String> map) {
+    public boolean verifyAlertProperties(Map<String, String> expectedData) throws Exception {
         waits.waitForElementToBeClickableAndClick(alertManagmentTab);
-        waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+        boolean alertCorrect = true;
+        for (String key : expectedData.keySet()) {
+            switch (key) {
+                case "Status":
+                    alertCorrect = alertCorrect && verifyAlertStatus(expectedData.get(key));
+                    break;
+                case "Assigned To":
+                    alertCorrect = alertCorrect && verifyAlertAssignee(expectedData.get(key));
+                    break;
+                case "Type/Sub-type":
+                    alertCorrect = alertCorrect && verifyAlertTypeSubtype(expectedData.get(key));
+                    break;
+                default:
+                    throw new Exception("Exception: Property not recognised!");
+            }
+        }
+        return alertCorrect;
+    }
+
+    private boolean verifyAlertStatus(String expectedStatus) {
+        waits.waitForElementVisibility(alertStatus);
+        return alertStatus.getText().matches(expectedStatus);
+    }
+
+    private boolean verifyAlertAssignee(String expectedAssignee) {
+        try {
+            waits.waitForElementVisibility(alertAssignee, 2);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+        }
         waits.waitForElementVisibility(alertAssignee);
-        return alertStatus.getText().matches(map.get("status"))
-                && alertAssignee.getText().matches(map.get("assignedTo"));
+        return alertAssignee.getText().matches(expectedAssignee);
+    }
+
+    private boolean verifyAlertTypeSubtype(String expectedType) {
+        waits.waitForElementVisibility(alertTypeSubtype);
+        return alertTypeSubtype.getText().matches(expectedType);
     }
 
     public void clickCloseAlertKeyActionButton() {
         waits.waitForElementToBeClickableAndClick(closeAlertKeyActionButton);
     }
 
-    public void clickEscalataAlertKeyActionButton() {
+    public void clickEscalateAlertKeyActionButton() {
         waits.waitForElementToBeClickableAndClick(escalateAlertKeyActionButton);
+    }
+
+    public void clickLinkToNewCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkToNewCaseButton);
     }
 }

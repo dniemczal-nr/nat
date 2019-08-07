@@ -20,6 +20,8 @@ Feature: Create Manual Alert (UAR External Trigger)
     Then I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:
       | Questions CFI |
       | Other         |
+    Then I am on Main Menu
+    And I am logging out
 
   Scenario: B.1 - Manual Alert Creation
     When I log into NetReveal as "L2_Investigator"
@@ -44,3 +46,5 @@ Feature: Create Manual Alert (UAR External Trigger)
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts        | Not Visible |
       | New Escalated Alerts L2 | Visible     |
+    Then I am on Main Menu
+    And I am logging out

@@ -8,27 +8,38 @@ Feature: BGL Tests
   Background:
     Given I open NetReveal Environment
 
-  #Scenario: A test for NetReveal Login and Logout
-  #  When I log into NetReveal as "admin"
-  #  And I am on Main Menu
-  #  And I am logging out
-  #  Then I am on the NetReveal LoginPage
-  #  Then I am logging out
-  #  And I am on the NetReveal LoginPage
-
-
-  Scenario: Close automated alert linked to a case @ level 2 B.3
+  Scenario: B.2 - Assign to me
     When I log into NetReveal as "l1_analyst_rpb"
-    And At Home Page I switch to "My Active Alerts" tab
-    And I select the first alert from My Active Alerts
+    And At Home Page I switch to "New Alerts L1" tab
+    And I select the newest alert from New Alerts L1
+    Then I am on Alert Details Page and I assign the alert to myself
+    Then I assert that the alert properties are correct:
+      | Status      | Assigned            |
+      | Assigned To | Demo L1 Analyst RPB |
+    Then I assert that action is visible in audit log and has correct data:
+      | Action      | Assign to me        |
+      | PerformedBy | Demo L1 Analyst RPB |
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the alert is correctly displayed on Home Page Sections:
+      | My Active Alerts | Visible     |
+      | New Alerts L1    | Not Visible |
+    Then I am on Main Menu
+    And I am logging out
+
+  Scenario: B.3 - Escalate (B.2)
+    When I log into NetReveal as "l1_analyst_rpb"
+    And At Home Page I switch to "New Alerts L1" tab
+    And I select the newest alert from New Alerts L1
+    Then I am on Alert Details Page and I assign the alert to myself
     Then I am on Alert Details Page and I complete Analysis section
     And I click Escalate button from Key Actions
     Then I provide reason and comment and click save button:
       | Reason  | Deemed suspicious by Level 1 |
       | Comment | AutoTest                     |
     Then I assert that the alert properties are correct:
-      | status     | Escalated            |
-      | assignedTo | Tech L2 Investigator |
+      | Status      | Escalated            |
+      | Assigned To | Tech L2 Investigator |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Analysis            |
       | Comment     | AutoTest            |
@@ -42,23 +53,25 @@ Feature: BGL Tests
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Not Visible |
+    Then I am on Main Menu
+    And I am logging out
+
+  Scenario: B.4 - Link to New Case (B.2, B.3)
+    When I log into NetReveal as "l1_analyst_rpb"
+    And At Home Page I switch to "New Alerts L1" tab
+    And I select the newest alert from New Alerts L1
+    Then I am on Alert Details Page and I assign the alert to myself
+    Then I am on Alert Details Page and I complete Analysis section
+    And I click Escalate button from Key Actions
+    Then I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "l2_investigator"
+    And At Home Page I switch to "New Escalated Alerts L2" tab
+
+    Then I am on Main Menu
+    And I am logging out
 
 
+    
 
 
-
-
-
-    #Then I am on Alert Details Page and I assign the alert to myself
-    #Then I assert that the alert properties are correct:
-    #  | status     | In progress         |
-    #  | status     | Assigned            |
-    #  | assignedTo | Demo L1 Analyst RPB |
-    #Then I assert that action is visible in audit log and has correct data:
-    #  | Action      | Assign to me        |
-    #  | PerformedBy | Demo L1 Analyst RPB |
-    #Then I am on Main Menu
-    #And I open menu item: "My Work->Home"
-    #Then I assert that the alert is correctly displayed on Home Page Sections:
-    #  | My Active Alerts | Visible     |
-    #  | New Alerts L1    | Not Visible |

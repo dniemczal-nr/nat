@@ -35,3 +35,5 @@ Feature: Create Manual Alert (CA Non Sensitive)
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Not Visible |
       | New Alerts L1    | Visible     |
+    Then I am on Main Menu
+    And I am logging out

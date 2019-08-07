@@ -2,7 +2,6 @@
 
 @SanityLogin
 @Sanity
-@BGL
 
 Feature: NetReveal sanity tests
 

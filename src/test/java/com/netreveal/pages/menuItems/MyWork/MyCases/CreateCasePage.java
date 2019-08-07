@@ -26,8 +26,11 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(id = "AML__CreateCaseStep2_v32__ORGANIZATION_UNIT")
     private WebElement organizationUnitDropDown2;
 
-    @FindBy(id = "Suite_spanicon")
-    private WebElement suiteButton;
+    @FindBy(id = "Continue_spanicon")
+    private WebElement continueButton;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement saveButton;
 
     public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
         Select orgUnitDropDown = new Select(
@@ -45,11 +48,22 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     }
 
     public void fillCreateCaseFields(CreateCase createCase) {
+        fillCreateCaseFields(createCase,"");
+    }
+
+    public void fillCreateCaseFields(CreateCase createCase, String alertId) {
         waits.waitForElementVisibility(name);
-        name.sendKeys(createCase.getName());
+        name.sendKeys(createCase.getName() + alertId);
         description.sendKeys(createCase.getDescription());
         selectElementByVisibleText(domainType, createCase.getDomainType());
         selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
-        waits.waitForElementToBeClickableAndClick(suiteButton);
+    }
+
+    public void clickContinueButton() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickSaveButton() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

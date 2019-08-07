@@ -17,7 +17,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     private WebElement myActiveAlertsTab;
 
     @FindBy(id = "F_EIM_MyAlertsSearchResults_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AlertId_2_filterCell_0")
-    private WebElement myActieAlertsAlertIdInputSearch;
+    private WebElement myActiveAlertsAlertIdInputSearch;
 
     @FindBy(xpath = "//table[@id=\"F_EIM_MyAlertsSearchResults_interactiveListTable\"]/tbody")
     private WebElement myActiveAlertsTabBody;
@@ -34,7 +34,16 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageNewAlertsL1_listTable\"]/tbody")
     private WebElement newAlertsL1TabBody;
 
-    public void selectTheNewestAlertOnNewAlertsL1Tab() throws Exception {
+    @FindBy(id = "F_AML_HomePageActiveCasestab")
+    private WebElement myActiveCasesTab;
+
+    @FindBy(xpath = "//table[@id=\"F_AML_HomePageActiveCases_interactiveListTable\"]/tbody")
+    private WebElement myActiveCasesTabBody;
+
+    @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
+    private WebElement caseNameInputSearch;
+
+    public void selectTheNewestAlertFromNewAlertsL1Tab() throws Exception {
         waits.waitForElementVisibility(newAlertsL1TabBody);
         WebElement order1 = newAlertsL1TabBody.findElement(
                 By.xpath("tr/th[@class='cell_F_AML_HomePageAlertAgeInDays']/a"));
@@ -73,8 +82,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     private boolean isDisplayedOnMyActiveAlertsTab(String alertId, WebElement tabBody) {
-        waits.waitForElementVisibility(myActieAlertsAlertIdInputSearch);
-        myActieAlertsAlertIdInputSearch.sendKeys(alertId);
+        waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
+        myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
         driver.navigate().refresh();
         waits.waitForElementVisibility(tabBody);
         try {
@@ -131,6 +140,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "New Alerts L1":
                 waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
                 break;
+            case "New Escalated Alerts L2":
+                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
+                break;
+            case "My Active Cases":
+                waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
+                break;
             default:
                 throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
         }
@@ -145,8 +160,37 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         alerts.get(0).click();
     }
 
+    public void selectAlertFromMyActiveAlerts(String alertId) throws Exception {
+        waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
+        myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
+        selectTheFirstAlertOnMyActiveAlertsTab();
+    }
+
+    public void selectTheFirstAlertFromNewEscalatedAlertsL2Tab() throws Exception {
+        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+        List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(By.xpath("tr/td/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("ERROR: New Escalated Alerts L2 table contains no alerts "
+                    + "or the program couldn't find any!");
+        }
+        alerts.get(0).click();
+    }
+
+    public boolean isCaseDisplayedOnMyActiveCasesTab(String caseName) {
+        waits.waitForElementVisibility(caseNameInputSearch);
+        caseNameInputSearch.sendKeys(caseName);
+        waits.waitForElementVisibility(myActiveCasesTabBody);
+        try {
+            return myActiveCasesTabBody.findElement(
+                    By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+
     // old code below --------------------------------------------------------------------------------------------------
-    // can casue errors! validate and refactor before use!
+    // can cause errors! validate and refactor before use!
     @Deprecated
     public boolean isCreateNewAlertOptionPresent(String option) {
         WebElement button20CreateNewAlert = driver.findElement(
@@ -168,4 +212,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
+
+
 }

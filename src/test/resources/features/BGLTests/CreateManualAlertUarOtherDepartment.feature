@@ -20,6 +20,8 @@ Feature: Create Manual Alert (UAR – Other Department)
       | field         | value                  |
       | Type/Sub-Type | UAR - Other Department |
     Then I assert that there are 12 options on the Alert Category drop down list BGL Create Alert Page
+    Then I am on Main Menu
+    And I am logging out
 
   Scenario: C.1 - Manual Alert Creation
     When I log into NetReveal as "L2_Investigator"
@@ -45,3 +47,5 @@ Feature: Create Manual Alert (UAR – Other Department)
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts        | Not Visible |
       | New Escalated Alerts L2 | Visible     |
+    Then I am on Main Menu
+    And I am logging out

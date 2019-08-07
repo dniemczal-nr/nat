@@ -2,19 +2,31 @@ package com.netreveal.glue;
 
 import java.util.HashMap;
 
-
-// This class is used to share variables (String) between steps
-// The HashMap<String, String> container is created for every scenario
-// BE CAREFUL WITH USING IT! - trying to get non-existing value will cause nullPointerException!
-// MAKE SURE YOU PUT THE VALUE TO THE CONTAINER BEFORE YOU TRY TO GET IT SOMEWHERE ELSE
+/* This class allows you to share data between steps.
+* USE IT CAREFULLY! */
 public class World {
-    public HashMap<String, String> container;
+    private HashMap<Property, String> scenarioContainer;
 
-    public void putValue(String key, String value) {
-        container.put(key, value);
+    //List of parameters that can be saved in scenarioContainer
+    public enum Property {
+        alertId
     }
 
-    public String getValue(String key) {
-        return container.get(key);
+    // local share methods - data shared between steps in a single scenario
+
+    public void putValue(Property property, String value) {
+        scenarioContainer.put(property, value);
+    }
+
+    public String getValue(Property property) {
+        return scenarioContainer.get(property);
+    }
+
+    public void removeValue(Property property) {
+        scenarioContainer.remove(property);
+    }
+
+    public void newEmptyScenarioContainer() {
+        scenarioContainer = new HashMap<>();
     }
 }

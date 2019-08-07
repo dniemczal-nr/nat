@@ -6,8 +6,6 @@ import cucumber.api.java.Before;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
-import java.util.HashMap;
-
 import static com.frameworkium.core.ui.tests.BaseUITest.getWebDriver;
 
 public class Hooks {
@@ -19,7 +17,7 @@ public class Hooks {
 
     @Before
     public void before(Scenario scenario) {
-        world.container = new HashMap<>();
+        world.newEmptyScenarioContainer();
 
         System.out.println("------------------------------");
         System.out.println("Starting - " + scenario.getName());
