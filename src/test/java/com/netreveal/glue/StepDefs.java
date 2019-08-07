@@ -53,7 +53,8 @@ public class StepDefs {
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
-
+    private EimActionEscalatePage eimActionEscalatePage;
+    private SearchEimUser searchEimUser;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -69,7 +70,7 @@ public class StepDefs {
 
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
-        switch (userType.toLowerCase()) {
+        switch (userType) {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
@@ -77,6 +78,22 @@ public class StepDefs {
             case "amlinvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword());
+                break;
+            case "WLM Real-Time L1 Investigator (4-eyes ON)":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
+                        Config.getUserDataWlmRtL1Investigator4EyesOnPassword());
+                break;
+            case "WLM Real-Time L1 Investigator (4-eyes OFF)":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOffUsername(),
+                        Config.getUserDataWlmRtL1Investigator4EyesOffPassword());
+                break;
+            case "WLM Real-Time L1 Investigator 4-eyes Required":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesRequiredUsername(),
+                        Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword());
+                break;
+            case "WLM Real-Time L1 Supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
+                        Config.getUserDataWlmRtL1SupervisorPassword());
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, amlinvestigator]");
@@ -584,15 +601,94 @@ public class StepDefs {
         allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
     }
 
-    @Then("^On Alert Details screen I see \"([^\"]*)\" button in Key Actions section$")
+    @Then("^On Alert Details screen I see \"(.*)\" button in Key Actions section$")
     public void onAlertDetailsScreenISeeButtonInKeyActionsSection(String button) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.saveAlertsId();
+        alertDetailsWlmSwiftPage.saveAlertsStatus();
         switch (button) {
             case "Escalate":
                 assertThat(alertDetailsWlmSwiftPage.getEscalateButtonText()).matches(button);
                 break;
+            case "Release":
+                assertThat(alertDetailsWlmSwiftPage.getReleaseButtonText()).matches(button);
+                break;
+            case "Assign":
+                assertThat(alertDetailsWlmSwiftPage.getAssignButtonText()).matches(button);
+                break;
             default:
                 break;
         }
+    }
+
+    @When("^I go to EIM: screen by clicking on \"(.*)\" button$")
+    public void iGoToEIMScreenByClickingOnButton(String button) {
+        switch (button) {
+            case "Escalate":
+                alertDetailsWlmSwiftPage.clickEscalateButton();
+                break;
+            case "Release":
+                alertDetailsWlmSwiftPage.clickReleaseButton();
+                break;
+            default:
+                break;
+        }
+    }
+
+    @When("^I select Get next alert Action on Save and save changes$")
+    public void iSelectGetNextAlertActionOnSaveAndSaveChanges() {
+        eimActionEscalatePage = EimActionEscalatePage.initEimActionEscalatePage();
+        eimActionEscalatePage.selectGetNextAlert();
+    }
+
+    @Then("^The alert I've changed the status for is in status \"(.*)\"$")
+    public void theAlertIVeChangedTheStatusForIsInStatus(String status) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsWlmSwiftPage.useSavedAlertsId()))
+                .matches(status);
+    }
+
+    @When("^I go to Search EIM User screen by clicking on Assign button$")
+    public void iGoToSearchEIMUserScreenByClickingOnAssignButton() {
+        alertDetailsWlmSwiftPage.clickAssignButton();
+    }
+
+    @Then("^On Alert Details screen I don't see \"(.*)\" button in Key Actions section$")
+    public void onAlertDetailsScreenIDonTSeeButtonInKeyActionsSection(String button) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.checkIfElementLocatedByIdIsPresent(button)).isFalse();
+    }
+
+    @When("^I search for \"(.*)\" Name in Find User section$")
+    public void iSearchForNameInFindUserSection(String userName) {
+        searchEimUser = SearchEimUser.initSearchEimUser();
+        searchEimUser.searchByUserName(userName);
+    }
+
+    @When("^I select \"(.*)\" from search results list in Matching Users section$")
+    public void iSelectFromSearchResultsListInMatchingUsersSection(String userName) {
+        searchEimUser = SearchEimUser.initSearchEimUser();
+        searchEimUser.chooseUserToAssignAlert(userName);
+    }
+
+    @When("^I go back to Alert Details screen by clicking on Save on Action Comment Section$")
+    public void iGoBackToAllAlertsScreenByClickingSaveOnActionCommentSection() {
+        searchEimUser = SearchEimUser.initSearchEimUser();
+        searchEimUser.clickSaveButton();
+    }
+
+    @When("^I go to Alert Details tab$")
+    public void iGoToAlertDetailsTab() {
+        alertDetailsWlmSwiftPage.openAlertDetailsTab();
+    }
+
+    @Then("^I see that \"(.*)\" is displayed in Assigned To field$")
+    public void iSeeThatIsDisplayedInAssignedToField(String assignee) {
+        assertThat(alertDetailsWlmSwiftPage.getAssignedToValue().matches(assignee));
+    }
+
+    @Then("^The alert is still in status \"(.*)\"$")
+    public void theAlertIsStillInStatus(String status) {
+        assertThat(alertDetailsWlmSwiftPage.useSavedAlertsStatus()).matches(status);
     }
 }

@@ -27,30 +27,26 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                  | value           |
-      | Type/Sub-Type          | WLM             |
-      | Alert Source           | Real Time       |
-      | Created Between (From) | 01/01/2018      |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I see "Escalate" button in Key Actions section
-#    When I go to EIM: screen by clicking on "Escalate" button
-#    And I select Get next alert Action on Save
-#    And I go to EIM: E-Mail Report Send screen by clicking on Save on Action Comment Section
-#    And I populate mandatory fields and Save changes
-#    And I search for an alert I've changed the status for in DB
-#    Then The alert is in status "<Status After>"
+    When I go to EIM: screen by clicking on "Escalate" button
+    And I select Get next alert Action on Save and save changes
+    Then The alert I've changed the status for is in status "<Status After>"
 
     Examples:
-      | User  | Status Before | Status After |
-      | admin | New           |              |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Pending 2    |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Pending 2    |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Pending 2    |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Pending 2    |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Pending 2    |
+      | User                                          | Status Before    | Status After |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending      |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Pending      |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Pending      |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Pending      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Pending      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Pending      |
 
   @ignore
   @20-12
@@ -66,11 +62,12 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status>   |
-      | Type/Sub-Type          | WLM        |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I see "Assign" button in Key Actions section
     When I go to Search EIM User screen by clicking on Assign button
@@ -100,17 +97,17 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2018      |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-      | Type/Sub-Type          | WLM             |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I see "Release" button in Key Actions section
     When I go to EIM: screen by clicking on "Release" button
-    And I select Get next alert Action on Save
-    And I search for an alert I've changed the status for in DB
-    Then The alert is in status "<Status After>"
+    And I select Get next alert Action on Save and save changes
+    And The alert I've changed the status for is in status "<Status After>"
 
     Examples:
       | User                                          | Status Before    | Status After     |
@@ -138,11 +135,12 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status>   |
-      | Type/Sub-Type          | WLM        |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I don't see "<Button>" button in Key Actions section
 

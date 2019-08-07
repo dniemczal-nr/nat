@@ -321,4 +321,19 @@ public class DatabaseConnection {
         closeConnection();
         return dbAccount;
     }
+
+    public String getWLMRealTimeAlertStatusFromDb(String alertsID) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "select ws.name from alert_header ah, workflow_statuses ws "
+                + "where ah.alert_identifier = '" + alertsID + "' "
+                + "and ah.ww_status_id = ws.id";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbAlertStatus = null;
+        while (rset.next()) {
+            dbAlertStatus = rset.getString("NAME");
+        }
+        closeConnection();
+        return dbAlertStatus;
+    }
 }
