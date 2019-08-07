@@ -100,7 +100,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
@@ -119,7 +119,7 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) { // last menu option must be clicked
-                    ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
                     waits.waitForElementToBeClickable(menuElement);
                     menuElement.click();
                 } else {
@@ -307,11 +307,16 @@ public class Utils extends BasePage<Utils> {
     }
 
     public boolean isElementPresent(By by) {
-        boolean isPresent = true;
-        if (driver.findElements(by).isEmpty()) {
-            isPresent = false;
+        return !driver.findElements(by).isEmpty();
+    }
+
+    public boolean isElementPresent(WebElement webElement) {
+        try {
+            webElement.getText();
+            return true;
+        } catch (Exception e) {
+            return false;
         }
-        return isPresent;
     }
 
     public void unzip(String source, String destination, String password) {

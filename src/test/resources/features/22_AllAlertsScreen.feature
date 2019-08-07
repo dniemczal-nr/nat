@@ -100,8 +100,8 @@ Feature: 22 All Alerts Screen
       | Active/Inactive        | Active     |
       | Status                 | <Status>   |
       | Type/Sub-Type          | WLM        |
-    Then On All Alerts screen see Assign button in Matching Alerts section
-    When I select at least "2" unlocked alerts with Assign to me value in Assigned to column
+    Then On the screen I see "Assign" link in Matching Alerts section
+    When I select 2 unlocked alerts with Assign to me value in Assigned to column
     And I go to Search EIM User screen by clicking on mass Assign button
     And I search for "%admin%" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section

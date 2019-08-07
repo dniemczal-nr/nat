@@ -606,6 +606,19 @@ public class StepDefs {
     @Then("^On \"(.*)\" All Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
     public void onGenericAllAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.checkIfElementLocatedByIdIsPresent(viewName, actionButton)).isFalse();
+        assertThat(allAlertsPage.checkIfActionButtonIsPresent(viewName, actionButton)).isFalse();
+    }
+
+    @Then("^On the screen I see \"(.*)\" link in Matching Alerts section$")
+    public void onTheScreenISeeLinkInMatchingAlertsSection(String actionLink) {
+        Utils utils = new Utils();
+        assertThat(utils.checkIfElementLocatedByPartialLinkTextIsPresent(actionLink)).isTrue();
+    }
+
+    @When("^I select 2 unlocked alerts with Assign to me value in Assigned to column$")
+    public void iSelectUnlockedAlertsWithAssignToMeValueInAssignedToColumn() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
+
     }
 }
