@@ -108,14 +108,6 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
-    public static String getUserDataAssistantRMUsername() {
-        return getProperty(sUserDataAssistantRMUsername, false);
-    }
-
-    public static String getUserDataAssistantRMPassword() {
-        return getProperty(sUserDataAssistantRMPassword, false);
-    }
-
     public static String getUserDataAmlAnalystUsername() {
         return getProperty(sUserDataAmlAnalystUsername, false);
     }
@@ -154,6 +146,14 @@ public class Config {
 
     public static String getUserDataQualityAssuranceUsername() {
         return getProperty(sUserDataQualityAssuranceUsername, false);
+    }
+
+    public static String getUserDataItAdministratorMonitoringUsername() {
+        return getProperty(sUserDataItAdministratorMonitoringUsername, false);
+    }
+
+    public static String getUserDataItAdministratorDispositiveUsername() {
+        return getProperty(sUserDataItAdministratorDispositiveUsername, false);
     }
 
     public static String getUserDataAmlAnalystPassword() {
@@ -196,4 +196,11 @@ public class Config {
         return getProperty(sUserDataQualityAssurancePassword, false);
     }
 
+    public static String getUserDataItAdministratorMonitoringPassword() {
+        return getProperty(sUserDataItAdministratorMonitoringPassword, false);
+    }
+
+    public static String getUserDataItAdministratorDispositivePassword() {
+        return getProperty(sUserDataItAdministratorDispositivePassword, false);
+    }
 }

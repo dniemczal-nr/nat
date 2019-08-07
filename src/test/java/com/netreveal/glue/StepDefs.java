@@ -133,6 +133,14 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataQualityAssuranceUsername(),
                         Config.getUserDataQualityAssurancePassword());
                 break;
+            case "it_administrator_monitoring":
+                loginPage.loginToNetReveal(Config.getUserDataItAdministratorMonitoringUsername(),
+                        Config.getUserDataItAdministratorMonitoringPassword());
+                break;
+            case "it_administrator_dispositive":
+                loginPage.loginToNetReveal(Config.getUserDataItAdministratorDispositiveUsername(),
+                        Config.getUserDataItAdministratorDispositivePassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
