@@ -1007,13 +1007,14 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
-        world.putValue(World.Property.alertId, alertDetailsManualPage.getAlertId());
+        //world.putValue(World.Property.alertId, alertDetailsManualPage.getAlertId());
     }
 
     @When("^I select the first alert from My Active Alerts$")
     public void iSelectTheFirstAlertFromMyActiveAlerts() throws Throwable {
         homePage = HomePage.initHomePage();
-        homePage.selectTheFirstAlertOnMyActiveAlertsTab();
+        String alertId = homePage.selectTheFirstAlertOnMyActiveAlertsTab();
+        world.putValue(World.Property.alertId, alertId);
     }
 
     @When("^I click close button from Key Actions$")
@@ -1048,19 +1049,20 @@ public class StepDefs {
     @When("^I select the newest alert from New Alerts L1$")
     public void iSelectTheNewestAlertFromNewAlertsL1() throws Throwable {
         homePage = HomePage.initHomePage();
-        homePage.selectTheNewestAlertFromNewAlertsL1Tab();
+        String alertId = homePage.selectTheNewestAlertFromNewAlertsL1Tab();
+        world.putValue(World.Property.alertId, alertId);
     }
 
     @When("^I select the first alert from New Escalated Alerts L2$")
     public void iSelectTheFirstAlertFromNewEscalatedAlertsL2() throws Throwable {
         homePage = HomePage.initHomePage();
-        homePage.selectTheFirstAlertFromNewEscalatedAlertsL2Tab();
+        String alertId = homePage.selectTheFirstAlertFromNewEscalatedAlertsL2Tab();
+        world.putValue(World.Property.alertId, alertId);
     }
 
     @When("^I click Link Alert to New Case button from Key Actions$")
     public void iClickLinkAlertToNewCaseButtonFromKeyActions() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        world.putValue(World.Property.alertId, alertDetailsManualPage.getAlertId());
         alertDetailsManualPage.clickLinkToNewCaseButton();
     }
 
@@ -1071,6 +1073,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
         createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(), world.getValue(World.Property.alertId));
+        //createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(), "");
         createCasePage.clickContinueButton();
         createCasePage.clickSaveButton();
     }

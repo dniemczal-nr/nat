@@ -8,65 +8,74 @@ Feature: BGL Tests
   Background:
     Given I open NetReveal Environment
 
-  Scenario: B.2 - Assign to me
-    When I log into NetReveal as "l1_analyst_rpb"
-    And At Home Page I switch to "New Alerts L1" tab
-    And I select the newest alert from New Alerts L1
-    Then I am on Alert Details Page and I assign the alert to myself
-    Then I assert that the alert properties are correct:
-      | Status      | Assigned            |
-      | Assigned To | Demo L1 Analyst RPB |
-    Then I assert that action is visible in audit log and has correct data:
-      | Action      | Assign to me        |
-      | PerformedBy | Demo L1 Analyst RPB |
-    Then I am on Main Menu
-    And I open menu item: "My Work->Home"
-    Then I assert that the alert is correctly displayed on Home Page Sections:
-      | My Active Alerts | Visible     |
-      | New Alerts L1    | Not Visible |
-    Then I am on Main Menu
-    And I am logging out
+  #Scenario: B.2 - Assign to me
+  #  When I log into NetReveal as "l1_analyst_rpb"
+  #  And At Home Page I switch to "New Alerts L1" tab
+  #  And I select the newest alert from New Alerts L1
+  #  Then I am on Alert Details Page and I assign the alert to myself
+  #  Then I assert that the alert properties are correct:
+  #    | Status      | Assigned            |
+  #    | Assigned To | Demo L1 Analyst RPB |
+  #  Then I assert that action is visible in audit log and has correct data:
+  #    | Action      | Assign to me        |
+  #    | PerformedBy | Demo L1 Analyst RPB |
+  #  Then I am on Main Menu
+  #  And I open menu item: "My Work->Home"
+  #  Then I assert that the alert is correctly displayed on Home Page Sections:
+  #    | My Active Alerts | Visible     |
+  #    | New Alerts L1    | Not Visible |
+  #  Then I am on Main Menu
+  #  And I am logging out
 
-  Scenario: B.3 - Escalate (B.2)
-    When I log into NetReveal as "l1_analyst_rpb"
-    And At Home Page I switch to "New Alerts L1" tab
-    And I select the newest alert from New Alerts L1
-    Then I am on Alert Details Page and I assign the alert to myself
-    Then I am on Alert Details Page and I complete Analysis section
-    And I click Escalate button from Key Actions
-    Then I provide reason and comment and click save button:
-      | Reason  | Deemed suspicious by Level 1 |
-      | Comment | AutoTest                     |
-    Then I assert that the alert properties are correct:
-      | Status      | Escalated            |
-      | Assigned To | Tech L2 Investigator |
-    And I assert that action is visible in audit log and has correct data:
-      | Action      | Analysis            |
-      | Comment     | AutoTest            |
-      | PerformedBy | Demo L1 Analyst RPB |
-    And I assert that action is visible in audit log and has correct data:
-      | Action      | Escalate                     |
-      | Comment     | AutoTest                     |
-      | PerformedBy | Demo L1 Analyst RPB          |
-      | Reason      | Deemed suspicious by Level 1 |
-    Then I am on Main Menu
-    And I open menu item: "My Work->Home"
-    Then I assert that the alert is correctly displayed on Home Page Sections:
-      | My Active Alerts | Not Visible |
-    Then I am on Main Menu
-    And I am logging out
+  #Scenario: B.3 - Escalate (B.2)
+  #  When I log into NetReveal as "l1_analyst_rpb"
+  #  And At Home Page I switch to "New Alerts L1" tab
+  #  And I select the newest alert from New Alerts L1
+  #  Then I am on Alert Details Page and I assign the alert to myself
+  #  Then I am on Alert Details Page and I complete Analysis section
+  #  And I click Escalate button from Key Actions
+  #  Then I provide reason and comment and click save button:
+  #    | Reason  | Deemed suspicious by Level 1 |
+  #    | Comment | AutoTest                     |
+  #  Then I assert that the alert properties are correct:
+  #    | Status      | Escalated            |
+  #    | Assigned To | Tech L2 Investigator |
+  #  And I assert that action is visible in audit log and has correct data:
+  #    | Action      | Analysis            |
+  #    | Comment     | AutoTest            |
+  #    | PerformedBy | Demo L1 Analyst RPB |
+  #  And I assert that action is visible in audit log and has correct data:
+  #    | Action      | Escalate                     |
+  #    | Comment     | AutoTest                     |
+  #    | PerformedBy | Demo L1 Analyst RPB          |
+  #    | Reason      | Deemed suspicious by Level 1 |
+  #  Then I am on Main Menu
+  #  And I open menu item: "My Work->Home"
+  #  Then I assert that the alert is correctly displayed on Home Page Sections:
+  #    | My Active Alerts | Not Visible |
+  #  Then I am on Main Menu
+  #  And I am logging out
 
   Scenario: B.4 - Link to New Case (B.2, B.3)
-    When I log into NetReveal as "l1_analyst_rpb"
-    And At Home Page I switch to "New Alerts L1" tab
-    And I select the newest alert from New Alerts L1
-    Then I am on Alert Details Page and I assign the alert to myself
-    Then I am on Alert Details Page and I complete Analysis section
-    And I click Escalate button from Key Actions
-    Then I am on Main Menu
-    And I am logging out
+    #When I log into NetReveal as "l1_analyst_rpb"
+    #And At Home Page I switch to "New Alerts L1" tab
+    #And I select the newest alert from New Alerts L1
+    #Then I am on Alert Details Page and I assign the alert to myself
+    #Then I am on Alert Details Page and I complete Analysis section
+    #And I click Escalate button from Key Actions
+    #Then I am on Main Menu
+    #And I am logging out
     When I log into NetReveal as "l2_investigator"
     And At Home Page I switch to "New Escalated Alerts L2" tab
+    # should find and select the alert processed by l1_analyst but can't due to locks problem
+    And I select the first alert from New Escalated Alerts L2
+    And I click Link Alert to New Case button from Key Actions
+    Then I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTest            |
+      | Description       | AutoTest            |
+      | Type/Sub-Type     | AML - SA Compliance |
+      | Organization Unit | BNPP Fortis         |
 
     Then I am on Main Menu
     And I am logging out

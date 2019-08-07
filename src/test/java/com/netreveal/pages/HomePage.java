@@ -43,7 +43,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
     private WebElement caseNameInputSearch;
 
-    public void selectTheNewestAlertFromNewAlertsL1Tab() throws Exception {
+    public String selectTheNewestAlertFromNewAlertsL1Tab() throws Exception {
         waits.waitForElementVisibility(newAlertsL1TabBody);
         WebElement order1 = newAlertsL1TabBody.findElement(
                 By.xpath("tr/th[@class='cell_F_AML_HomePageAlertAgeInDays']/a"));
@@ -60,20 +60,22 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         if (alerts.isEmpty()) {
             throw new Exception("ERROR: New Alerts L1 table contains no alerts or the program couldn't find any!");
         }
+        String alertId = alerts.get(0).getText();
         alerts.get(0).click();
+        return alertId;
     }
 
     public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws InvalidArgumentException {
         switch (tab) {
             case "My Active Alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
-                return isDisplayedOnMyActiveAlertsTab(alertId, myActiveAlertsTabBody);
+                return isDisplayedOnMyActiveAlertsTab(alertId);
             case "New Escalated Alerts L2":
                 waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
-                return isDisplayedOnNewEscalatedAlertsL2Tab(alertId, newEscalatedAlertsL2TabBody);
+                return isDisplayedOnNewEscalatedAlertsL2Tab(alertId);
             case "New Alerts L1":
                 waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
-                return isDisplayedOnNewAlertL1Tab(alertId, newAlertsL1TabBody);
+                return isDisplayedOnNewAlertL1Tab(alertId);
             default:
                 throw new InvalidArgumentException("Exception in: "
                         + "I assert that the alert is correctly displayed on Home Page Sections"
@@ -81,31 +83,35 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
-    private boolean isDisplayedOnMyActiveAlertsTab(String alertId, WebElement tabBody) {
+    private boolean isDisplayedOnMyActiveAlertsTab(String alertId) {
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
         myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
         driver.navigate().refresh();
-        waits.waitForElementVisibility(tabBody);
+        waits.waitForElementVisibility(myActiveAlertsTabBody);
         try {
-            return tabBody.findElement(By.xpath("tr/td/a[contains(text(),'" + alertId + "')]")).isDisplayed();
+            return myActiveAlertsTabBody.findElement(
+                    By.xpath("tr/td/a[contains(text(),'" + alertId + "')]")).isDisplayed();
         } catch (Exception e) {
             return false;
         }
 
     }
 
-    private boolean isDisplayedOnNewEscalatedAlertsL2Tab(String alertId, WebElement tabBody) {
-        waits.waitForElementVisibility(tabBody);
-        WebElement order1 = tabBody.findElement(By.xpath("tr/th[@class='cell_F_AML_HomePageAlertAgeInDays']/a"));
+    private boolean isDisplayedOnNewEscalatedAlertsL2Tab(String alertId) {
+        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+        WebElement order1 = newEscalatedAlertsL2TabBody.findElement(
+                By.xpath("tr/th[@class='cell_F_AML_HomePageAlertAgeInDays']/a"));
         waits.waitForElementToBeClickableAndClick(order1);
-        WebElement order2 = tabBody.findElement(By.xpath("tr/th[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
+        WebElement order2 = newEscalatedAlertsL2TabBody.findElement(
+                By.xpath("tr/th[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
         waits.waitForElementToBeClickableAndClick(order2);
         waits.waitForElementToBeClickableAndClick(order2);
         WebElement sortButton = driver.findElement(By.id("sort2863_SortButton_spanicon"));
         waits.waitForElementToBeClickableAndClick(sortButton);
         driver.navigate().refresh();
         try {
-            WebElement alert = tabBody.findElement(By.xpath("tr/td/a[contains(text(),'" + alertId + "')]"));
+            WebElement alert = newEscalatedAlertsL2TabBody.findElement(
+                    By.xpath("tr/td/a[contains(text(),'" + alertId + "')]"));
             return alert.isDisplayed();
         } catch (Exception e) {
             return false;
@@ -113,18 +119,20 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     }
 
-    private boolean isDisplayedOnNewAlertL1Tab(String alertId, WebElement tabBody) {
-        waits.waitForElementVisibility(tabBody);
-        WebElement order1 = tabBody.findElement(By.xpath("tr/th[@class='cell_F_AML_HomePageAlertAgeInDays']/a"));
+    private boolean isDisplayedOnNewAlertL1Tab(String alertId) {
+        waits.waitForElementVisibility(newAlertsL1TabBody);
+        WebElement order1 = newAlertsL1TabBody.findElement(
+                By.xpath("tr/th[@class='cell_F_AML_HomePageAlertAgeInDays']/a"));
         waits.waitForElementToBeClickableAndClick(order1);
-        WebElement order2 = tabBody.findElement(By.xpath("tr/th[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
+        WebElement order2 = newAlertsL1TabBody.findElement(
+                By.xpath("tr/th[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
         waits.waitForElementToBeClickableAndClick(order2);
         waits.waitForElementToBeClickableAndClick(order2);
         WebElement sortButton = driver.findElement(By.id("sort2874_SortButton"));
         waits.waitForElementToBeClickableAndClick(sortButton);
         driver.navigate().refresh();
         try {
-            WebElement alert = tabBody.findElement(By.xpath("tr/td/a[contains(text(),'" + alertId + "')]"));
+            WebElement alert = newAlertsL1TabBody.findElement(By.xpath("tr/td/a[contains(text(),'" + alertId + "')]"));
             return alert.isDisplayed();
         } catch (Exception e) {
             return false;
@@ -151,29 +159,33 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
-    public void selectTheFirstAlertOnMyActiveAlertsTab() throws Exception {
+    public String selectTheFirstAlertOnMyActiveAlertsTab() throws Exception {
         waits.waitForElementVisibility(myActiveAlertsTabBody);
         List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a"));
         if (alerts.isEmpty()) {
             throw new Exception("ERROR: My Active Alerts table contains no alerts or the program couldn't find any!");
         }
+        String alertId = alerts.get(0).getText();
         alerts.get(0).click();
+        return alertId;
     }
 
-    public void selectAlertFromMyActiveAlerts(String alertId) throws Exception {
+    public String selectAlertFromMyActiveAlerts(String alertId) throws Exception {
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
         myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
-        selectTheFirstAlertOnMyActiveAlertsTab();
+        return selectTheFirstAlertOnMyActiveAlertsTab();
     }
 
-    public void selectTheFirstAlertFromNewEscalatedAlertsL2Tab() throws Exception {
+    public String selectTheFirstAlertFromNewEscalatedAlertsL2Tab() throws Exception {
         waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
         List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(By.xpath("tr/td/a"));
         if (alerts.isEmpty()) {
             throw new Exception("ERROR: New Escalated Alerts L2 table contains no alerts "
                     + "or the program couldn't find any!");
         }
+        String alertId = alerts.get(0).getText();
         alerts.get(0).click();
+        return alertId;
     }
 
     public boolean isCaseDisplayedOnMyActiveCasesTab(String caseName) {
