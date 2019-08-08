@@ -56,7 +56,7 @@ Feature: BGL Tests
   #  Then I am on Main Menu
   #  And I am logging out
 
-  Scenario: B.4 - Link to New Case (B.2, B.3)
+  Scenario: B.4 - Link to New Case
     #When I log into NetReveal as "l1_analyst_rpb"
     #And At Home Page I switch to "New Alerts L1" tab
     #And I select the newest alert from New Alerts L1
@@ -67,7 +67,7 @@ Feature: BGL Tests
     #And I am logging out
     When I log into NetReveal as "l2_investigator"
     And At Home Page I switch to "New Escalated Alerts L2" tab
-    # should find and select the alert processed by l1_analyst but can't due to locks problem
+    ### should find and select the alert processed by l1_analyst but can't due to locks problem
     And I select the first alert from New Escalated Alerts L2
     And I click Link Alert to New Case button from Key Actions
     Then I create a new case with the following data:
@@ -76,6 +76,25 @@ Feature: BGL Tests
       | Description       | AutoTest            |
       | Type/Sub-Type     | AML - SA Compliance |
       | Organization Unit | BNPP Fortis         |
+    Then The case is created and I am on alert details page
+    Then I assert that the alert properties are correct:
+      | Status      | Linked               |
+      | Assigned To | Demo L2 Investigator |
+    #  | Type/Sub-Type | CA - Non Sensitive   |
+    And I assert that action is visible in audit log and has correct data:
+      | Action      | Link to New Case          |
+      | PerformedBy | Demo L2 Investigator      |
+      | ToStatus    | Linked                    |
+      | Reason      | Linked to New Case (auto) |
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
+    #Then I assert that the alert is correctly displayed on Home Page Sections:
+    #  | My Active Alerts | Not Visible |
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And At Home Page I switch to "My Active Cases" tab
+    Then I assert that new case is displayed on My Active Cases tab
+
 
     Then I am on Main Menu
     And I am logging out

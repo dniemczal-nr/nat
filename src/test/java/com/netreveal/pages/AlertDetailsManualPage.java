@@ -212,7 +212,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             } catch (NoSuchElementException e) {
                 return false;
             }
-
         }
         return rowIsCorrect;
     }

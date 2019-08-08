@@ -9,7 +9,8 @@ public class World {
 
     //List of parameters that can be saved in scenarioContainer
     public enum Property {
-        alertId
+        alertId,
+        caseId
     }
 
     // local share methods - data shared between steps in a single scenario

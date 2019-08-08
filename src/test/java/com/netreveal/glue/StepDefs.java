@@ -1073,7 +1073,6 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
         createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(), world.getValue(World.Property.alertId));
-        //createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(), "");
         createCasePage.clickContinueButton();
         createCasePage.clickSaveButton();
     }
