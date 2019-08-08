@@ -16,16 +16,16 @@ Feature: NetReveal Menu Items test
     And I am on Main Menu
     And I am logging out
     Examples:
-      | user                            | page                                                                      | title                                         |
-      | it_administrator_monitoring     | My Work->Home                                                             | EIM                                           |
-      | it_administrator_monitoring     | Services Manager->Error Log                                               | Services Manager Error Log                    |
-      | it_administrator_monitoring     | Services Manager->Operations->Monitoring Configuration                    | Operations Monitoring Details                 |
-      | it_administrator_monitoring     | Services Manager->Operations->Monitoring                                  |                                               |
-      | it_administrator_monitoring     | Services Manager->Acquisition Progress                                    | Acquisition Progress                          |
-      | it_administrator_monitoring     | Services Manager->Acquisition Results                                     | Acquisition Results                           |
-      | it_administrator_dispositive    | My Work->Home                                                             | EIM                                           |
-      | it_administrator_dispositive    | Services Manager->Error Log                                               | Services Manager Error Log                    |
-      | it_administrator_dispositive    | Services Manager->Operations->Monitoring Configuration                    | Operations Monitoring Details                 |
-      | it_administrator_dispositive    | Services Manager->Operations->Monitoring                                  |                                               |
-      | it_administrator_dispositive    | Services Manager->Acquisition Progress                                    | Acquisition Progress                          |
-      | it_administrator_dispositive    | Services Manager->Acquisition Results                                     | Acquisition Results                           |
+      | user                         | page                                                   | title                         |
+      | it_administrator_monitoring  | My Work->Home                                          | EIM                           |
+      | it_administrator_monitoring  | Services Manager->Error Log                            | Services Manager Error Log    |
+      | it_administrator_monitoring  | Services Manager->Operations->Monitoring Configuration | Operations Monitoring Details |
+      | it_administrator_monitoring  | Services Manager->Operations->Monitoring               |                               |
+      | it_administrator_monitoring  | Services Manager->Acquisition Progress                 | Acquisition Progress          |
+      | it_administrator_monitoring  | Services Manager->Acquisition Results                  | Acquisition Results           |
+      | it_administrator_dispositive | My Work->Home                                          | EIM                           |
+      | it_administrator_dispositive | Services Manager->Error Log                            | Services Manager Error Log    |
+      | it_administrator_dispositive | Services Manager->Operations->Monitoring Configuration | Operations Monitoring Details |
+      | it_administrator_dispositive | Services Manager->Operations->Monitoring               |                               |
+      | it_administrator_dispositive | Services Manager->Acquisition Progress                 | Acquisition Progress          |
+      | it_administrator_dispositive | Services Manager->Acquisition Results                  | Acquisition Results           |
