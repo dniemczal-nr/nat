@@ -5,8 +5,6 @@
 @Workflows
 @Permissions
 @AlertDetailsScreen
-@EBE000320-622
-@EBE000320-623
 
 Feature: 20 Alert Details Screen
 
@@ -22,6 +20,7 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionEscalate
   @ChangingStatus
+  @EBE000320-622
   Scenario Outline: 20-11 Verify that logged user with <User> role can Escalate an alert (<Status Before> -> <Status After>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -57,6 +56,7 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionAssign
   @NonChangingStatus
+  @EBE000320-623
   Scenario Outline: 20-12 Verify that logged user with <User> role can Assign an alert to another user (<Status> -> <Status>, Assigned)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -92,6 +92,7 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRelease
   @ChangingStatus
+  @EBE000320-622
   Scenario Outline: 20-13 Verify that logged user with <User> role can Release an alert (<Status Before> -> <Status After>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -118,7 +119,6 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
       | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Released         |
 
-
   @ignore
   @20-14
   @NetReveal
@@ -130,6 +130,7 @@ Feature: 20 Alert Details Screen
   @ActionRequestTransactionInformation
   @ActionBlock
   @ChangingStatus
+  @EBE000320-622
   Scenario Outline: 20-14 Verify that logged user with <User> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User>"
     And I am on Main Menu

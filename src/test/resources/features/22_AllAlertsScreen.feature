@@ -1,6 +1,8 @@
 #mvn clean verify -Dtags="@22" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @22
+@BasePlat
+@Screens
 @Workflows
 @Permissions
 @AllAlertsScreen
@@ -30,8 +32,7 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User                        | Actions            |
-      | WLM Real-Time L1 Supervisor | Key Actions        |
-      | admin                       | Link to a new Case |
+      | WLM Real-Time L1 Supervisor | Link to a new Case |
 
   @ignore
   @22-2
@@ -53,8 +54,7 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User                        | Actions                  |
-      | WLM Real-Time L1 Supervisor | Key Actions              |
-      | admin                       | Link to an existing Case |
+      | WLM Real-Time L1 Supervisor | Link to an existing Case |
 
   @ignore
   @22-3
@@ -76,8 +76,7 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User                        | Actions                  |
-      | WLM Real-Time L1 Supervisor | Key Actions              |
-      | admin                       | Link to the current Case |
+      | WLM Real-Time L1 Supervisor | Link to the current Case |
 
   @ignore
   @22-7
@@ -146,7 +145,6 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
-      | admin                                         | Key Actions |
 
   @ignore
   @22-9
@@ -168,8 +166,7 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User                        | Actions            |
-      | WLM Real-Time L1 Supervisor | Key Actions        |
-      | admin                       | Link to a new Case |
+      | WLM Real-Time L1 Supervisor | Link to a new Case |
 
   @ignore
   @22-10
@@ -191,8 +188,7 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User                        | Actions                  |
-      | WLM Real-Time L1 Supervisor | Key Actions              |
-      | admin                       | Link to an existing Case |
+      | WLM Real-Time L1 Supervisor | Link to an existing Case |
 
   @ignore
   @22-11
@@ -214,8 +210,7 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User                        | Actions                  |
-      | WLM Real-Time L1 Supervisor | Key Actions              |
-      | admin                       | Link to the current Case |
+      | WLM Real-Time L1 Supervisor | Link to the current Case |
 
   @ignore
   @22-15
@@ -255,7 +250,6 @@ Feature: 22 All Alerts Screen
       | User                        | Status           |
       | WLM Real-Time L1 Supervisor | New              |
       | WLM Real-Time L1 Supervisor | Review Requested |
-      | admin                       | New              |
 
   @ignore
   @22-16
@@ -285,4 +279,3 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
-      | admin                                         | Key Actions |

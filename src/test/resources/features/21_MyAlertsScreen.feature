@@ -1,6 +1,8 @@
 #mvn clean verify -Dtags="@21" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @21
+@BasePlat
+@Screens
 @Workflows
 @Permissions
 @MyAlertsScreen
@@ -31,7 +33,6 @@ Feature: 21 Alert Details Screen
     Examples:
       | User                        | Action             |
       | WLM Real-Time L1 Supervisor | Link to a new Case |
-      | admin                       | Link to a new Case |
 
   @ignore
   @21-2
@@ -54,7 +55,6 @@ Feature: 21 Alert Details Screen
     Examples:
       | User                        | Action                   |
       | WLM Real-Time L1 Supervisor | Link to an existing Case |
-      | admin                       | Link to an existing Case |
 
   @ignore
   @21-3
@@ -67,7 +67,7 @@ Feature: 21 Alert Details Screen
   @MyAlertsScreenGeneric
   @EBE000320-625
 
-  Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> action on alert (Generic view)
+  Scenario Outline: 21-3 Verify that logged user with <User> role cannot perform <Action> action on alert (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -77,7 +77,6 @@ Feature: 21 Alert Details Screen
     Examples:
       | User                        | Action                   |
       | WLM Real-Time L1 Supervisor | Link to the current Case |
-      | admin                       | Link to the current Case |
 
   @ignore
   @21-7
@@ -107,7 +106,6 @@ Feature: 21 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
-      | admin                                         | Key Actions |
 
   @ignore
   @21-8
@@ -130,7 +128,6 @@ Feature: 21 Alert Details Screen
     Examples:
       | User                        | Action             |
       | WLM Real-Time L1 Supervisor | Link to a new Case |
-      | admin                       | Link to a new Case |
 
   @ignore
   @21-9
@@ -153,7 +150,6 @@ Feature: 21 Alert Details Screen
     Examples:
       | User                        | Action                   |
       | WLM Real-Time L1 Supervisor | Link to an existing Case |
-      | admin                       | Link to an existing Case |
 
   @ignore
   @21-10
@@ -176,7 +172,6 @@ Feature: 21 Alert Details Screen
     Examples:
       | User                        | Action                   |
       | WLM Real-Time L1 Supervisor | Link to the current Case |
-      | admin                       | Link to the current Case |
 
   @ignore
   @21-14
@@ -206,4 +201,3 @@ Feature: 21 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
-      | admin                                         | Key Actions |

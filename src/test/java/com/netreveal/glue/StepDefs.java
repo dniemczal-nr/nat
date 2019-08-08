@@ -687,7 +687,16 @@ public class StepDefs {
     @When("^I select 2 unlocked alerts without \"(.*)\" value in Assigned to column$")
     public void iSelectUnlockedAlertsWithoutAssignToMeValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.checkUnlockedAlerts(assigneeName);
+        switch (allAlertsPage.getActualViewName()) {
+            case "View: Generic":
+                allAlertsPage.checkUnlockedAlertsGenericView(assigneeName);
+                break;
+            case "View: Watch List Manager":
+                allAlertsPage.checkUnlockedAlertsWlmView(assigneeName);
+                break;
+            default:
+                break;
+        }
     }
 
     @Then("^I note down selected Alert's IDs$")
@@ -726,19 +735,42 @@ public class StepDefs {
         searchEimUser.clickSaveButton();
     }
 
+    @When("^I go back to Alert Details screen by clicking on Save on Action Comment Section$")
+    public void iGoBackToAlertDetailsScreenByClickingSaveOnActionCommentSection() {
+        searchEimUser = SearchEimUser.initSearchEimUser();
+        searchEimUser.clickSaveButton();
+    }
+
     @Then("^Previously assigned alerts are assigned to \"(.*)\" in Assigned to column and they are in status \"(.*)\"$")
     public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreStillInStatus(
             String userName, String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
-        System.out.println(allAlertsPage.getAssignedAlert1Assignee());
-        System.out.println(allAlertsPage.getAssignedAlert1Status());
-        System.out.println(allAlertsPage.getAssignedAlert2Assignee());
-        System.out.println(allAlertsPage.getAssignedAlert2Status());
-        assertThat(allAlertsPage.getAssignedAlert1Assignee()).matches(userName);
-        assertThat(allAlertsPage.getAssignedAlert1Status()).matches(status);
-        assertThat(allAlertsPage.getAssignedAlert2Assignee()).matches(userName);
-        assertThat(allAlertsPage.getAssignedAlert2Status()).matches(status);
+        switch (allAlertsPage.getActualViewName()) {
+            case "View: Generic":
+                System.out.println(allAlertsPage.getAssignedAlert1AssigneeGenericView());
+                System.out.println(allAlertsPage.getAssignedAlert1StatusGenericView());
+                System.out.println(allAlertsPage.getAssignedAlert2AssigneeGenericView());
+                System.out.println(allAlertsPage.getAssignedAlert2StatusGenericView());
+                assertThat(allAlertsPage.getAssignedAlert1AssigneeGenericView()).matches(userName);
+                assertThat(allAlertsPage.getAssignedAlert1StatusGenericView()).matches(status);
+                assertThat(allAlertsPage.getAssignedAlert2AssigneeGenericView()).matches(userName);
+                assertThat(allAlertsPage.getAssignedAlert2StatusGenericView()).matches(status);
+                break;
+            case "View: Watch List Manager":
+                System.out.println(allAlertsPage.getAssignedAlert1AssigneeWlmView());
+                System.out.println(allAlertsPage.getAssignedAlert1StatusWlmView());
+                System.out.println(allAlertsPage.getAssignedAlert2AssigneeWlmView());
+                System.out.println(allAlertsPage.getAssignedAlert2StatusWlmView());
+                assertThat(allAlertsPage.getAssignedAlert1AssigneeWlmView()).matches(userName);
+                assertThat(allAlertsPage.getAssignedAlert1StatusWlmView()).matches(status);
+                assertThat(allAlertsPage.getAssignedAlert2AssigneeWlmView()).matches(userName);
+                assertThat(allAlertsPage.getAssignedAlert2StatusWlmView()).matches(status);
+                break;
+            default:
+                break;
+        }
+
     }
 
     @When("^I select Get next alert Action on Save and save changes$")
