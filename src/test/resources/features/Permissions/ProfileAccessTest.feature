@@ -168,11 +168,11 @@ Feature: Profile access
       | Watchlist Manager                         | visible |
       | Administration                            | visible |
       | Command And Control                       | visible |
-#    todo
       | Command And Control->Configuration        | visible |
       | Command And Control->Export Configuration | visible |
       | Command And Control->Import Configuration | visible |
       | Command And Control->Reload Configuration | visible |
+#    todo
 #    Other Menus for IT Administration - Które???
     And I am on Main Menu
     And I am logging out
