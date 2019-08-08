@@ -13,7 +13,9 @@ public class World {
         caseId
     }
 
-    // local share methods - data shared between steps in a single scenario
+    public void newEmptyScenarioContainer() {
+        scenarioContainer = new HashMap<>();
+    }
 
     public void putValue(Property property, String value) {
         scenarioContainer.put(property, value);
@@ -27,7 +29,4 @@ public class World {
         scenarioContainer.remove(property);
     }
 
-    public void newEmptyScenarioContainer() {
-        scenarioContainer = new HashMap<>();
-    }
 }

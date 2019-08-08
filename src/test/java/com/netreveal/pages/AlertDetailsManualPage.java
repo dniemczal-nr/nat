@@ -46,7 +46,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement caseFlagsSubsectionsExpander;
 
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60")
-    private WebElement auditLogHyperlink;
+    private WebElement auditLogLink;
 
     @FindBy(id = "F_AML_uLinkToNewCase_spanicon")
     private WebElement linkToNewCaseButton;
@@ -59,7 +59,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement fromDateAudiLogInput;
 
     @FindBy(id = "Search_spanicon")
-    private WebElement searchButtonAuditLog;
+    private WebElement searchAuditLogButton;
 
     @FindBy(xpath = "//table[@id=\"EIM_AlertAuditLogResults_listTable\"]/tbody")
     private WebElement auditLogTable;
@@ -131,12 +131,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void goToAuditLogAndListActions() {
-        waits.waitForElementToBeClickableAndClick(auditLogHyperlink);
+        waits.waitForElementToBeClickableAndClick(auditLogLink);
         waits.waitForElementVisibility(fromDateAudiLogInput);
         fromDateAudiLogInput.clear();
         fromDateAudiLogInput.sendKeys(new SimpleSupport().getDateString(
                 Calendar.getInstance().getTime()));
-        waits.waitForElementToBeClickableAndClick(searchButtonAuditLog);
+        waits.waitForElementToBeClickableAndClick(searchAuditLogButton);
     }
 
     public boolean isActionCorrectlyVisibleInAuditLog(Map<String, String> data) throws Exception {
@@ -259,7 +259,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     private boolean verifyAlertAssignee(String expectedAssignee) {
         try {
-            waits.waitForElementVisibility(alertAssignee, 2);
+            waits.waitForElementVisibility(alertAssignee, 1);
         } catch (Exception e) {
             waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
         }

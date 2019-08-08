@@ -53,7 +53,6 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CaseDetailsPage caseDetailsPage;
-    private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
@@ -73,6 +72,7 @@ public class StepDefs {
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private SearchCasePage searchCasePage;
+    private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
@@ -1007,7 +1007,6 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
-        //world.putValue(World.Property.alertId, alertDetailsManualPage.getAlertId());
     }
 
     @When("^I select the first alert from My Active Alerts$")

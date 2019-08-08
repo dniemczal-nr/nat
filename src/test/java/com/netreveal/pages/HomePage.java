@@ -94,7 +94,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         } catch (Exception e) {
             return false;
         }
-
     }
 
     private boolean isDisplayedOnNewEscalatedAlertsL2Tab(String alertId) {
@@ -116,7 +115,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         } catch (Exception e) {
             return false;
         }
-
     }
 
     private boolean isDisplayedOnNewAlertL1Tab(String alertId) {
@@ -137,7 +135,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         } catch (Exception e) {
             return false;
         }
-
     }
 
     public void switchToSectionTab(String tabName) throws InvalidArgumentException {
