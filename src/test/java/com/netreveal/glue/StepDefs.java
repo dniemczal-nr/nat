@@ -53,7 +53,9 @@ public class StepDefs {
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
+    private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private MyActiveAlertsPage myActiveAlertsPage;
+    private SearchEimUser searchEimUser;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -598,9 +600,9 @@ public class StepDefs {
     }
 
     @Then("^On the screen I don't see \"(.*)\" link in Matching Alerts section$")
-    public void onTheScreenIDonTSeeLinkInMatchingAlertsSection(String actionLink)  {
+    public void onTheScreenIDonTSeeLinkInMatchingAlertsSection(String actionLink) {
         Utils utils = new Utils();
-        assertThat(utils.checkIfElementLocatedByPartialLinkTextIsPresent(actionLink)).isFalse();
+        assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
     }
 
     @Then("^On \"(.*)\" All Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
@@ -612,13 +614,65 @@ public class StepDefs {
     @Then("^On the screen I see \"(.*)\" link in Matching Alerts section$")
     public void onTheScreenISeeLinkInMatchingAlertsSection(String actionLink) {
         Utils utils = new Utils();
-        assertThat(utils.checkIfElementLocatedByPartialLinkTextIsPresent(actionLink)).isTrue();
+        assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
     }
 
-    @When("^I select 2 unlocked alerts with Assign to me value in Assigned to column$")
-    public void iSelectUnlockedAlertsWithAssignToMeValueInAssignedToColumn() {
+    @When("^I select 2 unlocked alerts with \"(.*)\" value in Assigned to column$")
+    public void iSelectUnlockedAlertsWithAssignToMeValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
+        allAlertsPage.checkUnlockedAlerts(assigneeName);
+    }
 
+    @Then("^I note down selected Alert's IDs$")
+    public void iNoteDownSelectedAlertSIDs() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.saveCheckedAlertsId();
+    }
+
+    @When("^I click on \"(.*)\" mass action link$")
+    public void iClickOnMassActionLink(String actionLinkName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.massAssignClick(actionLinkName);
+    }
+
+    @When("^I search for \"(.*)\" Name in Find User section$")
+    public void iSearchForNameInFindUserSection(String userName) {
+        searchEimUser = SearchEimUser.initSearchEimUser();
+        searchEimUser.searchByUserName(userName);
+    }
+
+    @When("^I select \"(.*)\" from search results list in Matching Users section$")
+    public void iSelectFromSearchResultsListInMatchingUsersSection(String userName) {
+        searchEimUser = SearchEimUser.initSearchEimUser();
+        searchEimUser.chooseUserToAssignAlert(userName);
+    }
+
+    @When("^I populate mandatory fields on Action Comment Section$")
+    public void iPopulateMandatoryFieldsOnActionCommentSection() {
+        searchEimUser = SearchEimUser.initSearchEimUser();
+        searchEimUser.insertMandatoryComment();
+    }
+
+    @When("^I go back to All Alerts screen by clicking Save on Action Comment Section$")
+    public void iGoBackToAllAlertsScreenByClickingSaveOnActionCommentSection() {
+        searchEimUser = SearchEimUser.initSearchEimUser();
+        searchEimUser.clickSaveButton();
+    }
+
+    @Then("^Previously assigned alerts are assigned to \"(.*)\" in Assigned to column and they are in status \"(.*)\"$")
+    public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreStillInStatus(
+            String userName, String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.waitForProcessingToFinish();
+
+        System.out.println(allAlertsPage.getAssignedAlert1Assignee());
+        System.out.println(allAlertsPage.getAssignedAlert1Status());
+        System.out.println(allAlertsPage.getAssignedAlert2Assignee());
+        System.out.println(allAlertsPage.getAssignedAlert2Status());
+
+        assertThat(allAlertsPage.getAssignedAlert1Assignee()).matches(userName);
+        assertThat(allAlertsPage.getAssignedAlert1Status()).matches(status);
+        assertThat(allAlertsPage.getAssignedAlert2Assignee()).matches(userName);
+        assertThat(allAlertsPage.getAssignedAlert2Status()).matches(status);
     }
 }

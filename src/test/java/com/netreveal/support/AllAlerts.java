@@ -17,8 +17,6 @@ public class AllAlerts {
             case "Alert Source":
                 alertSource = value;
                 break;
-            default:
-                break;
             case "Created Between (From)":
                 createdBetweenFrom = value;
                 break;
@@ -27,6 +25,8 @@ public class AllAlerts {
                 break;
             case "Status":
                 status = value;
+                break;
+            default:
                 break;
         }
     }

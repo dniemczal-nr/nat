@@ -393,8 +393,13 @@ public class Utils extends BasePage<Utils> {
         dropdown.selectByVisibleText(value);
     }
 
-    public boolean checkIfElementLocatedByPartialLinkTextIsPresent(String actionLinkName) {
-        List<WebElement> listOfLinks = driver.findElements(By.partialLinkText(actionLinkName));
+    public void moveToElement(WebElement element) {
+        Actions action = new Actions(driver);
+        action.moveToElement(element).pause(3000).perform();
+    }
+
+    public boolean checkIfElementLocatedByLinkTextIsPresent(String actionLinkName) {
+        List<WebElement> listOfLinks = driver.findElements(By.linkText(actionLinkName));
         boolean isDisplayed = false;
         if (listOfLinks.size() != 0) {
             isDisplayed = true;

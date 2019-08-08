@@ -108,6 +108,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         supplementaryAttributesLabel.click();
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+        allAlerts.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
+        selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
+        selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
     }
 
     public String getActualViewName() {
@@ -147,6 +150,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Link to the current Case":
                 buttonId = linkToTheCurrentCaseButtonId;
                 break;
+            default:
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case");
         }
         return buttonId;
     }
@@ -166,6 +172,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Link to the current Case":
                 buttonId = linkToTheCurrentCaseButtonId;
                 break;
+            default:
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case");
         }
         return buttonId;
     }
@@ -186,11 +195,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     isDisplayed = true;
                 }
                 break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
         }
         return isDisplayed;
     }
 
-    private void waitForProcessingToFinish() {
+    public void waitForProcessingToFinish() {
         try {
             waits.waitForElementVisibility(processingField);
             waits.waitForElementInvisibility(processingField);
@@ -203,7 +214,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         int rowNum = 1;
         int maxRowNum = table.findElements(By.xpath(sTableXpath + "//tr")).size();
         boolean rowWithLockedAlertFound = true;
-
         while (rowWithLockedAlertFound) {
             for (WebElement tableRow : tableRowsList) {
                 if (rowNum > maxRowNum) {
@@ -233,12 +243,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    private void selectTwoUnlockedAlerts() throws InterruptedException {
+    public void checkUnlockedAlerts(String assigneeName) {
+        if (utils.isElementPresent(processingField)) {
+            waitForProcessingToFinish();
+            findTwoUnlockedAlertsWithGivenAssignee(assigneeName);
+        }
+    }
+
+
+    private void findTwoUnlockedAlertsWithGivenAssignee(String assigneeName) {
         List<WebElement> tableRowsList = table.findElements(By.tagName("tr"));
         int rowNum = 1;
         int maxRowNum = table.findElements(By.xpath(sTableXpath + "//tr")).size();
         boolean rowWithLockedAlertFound = true;
 
+        WebElement checkBox1 = null;
         while (rowWithLockedAlertFound) {
             for (WebElement tableRow : tableRowsList) {
                 if (rowNum > maxRowNum) {
@@ -247,26 +266,147 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waitForProcessingToFinish();
                     rowNum = 1;
                 } else {
-
-                    WebElement assignedToColumn = driver.findElement(By.xpath("(" + sTableXpath + "//td[7]/a)[" + rowNum + "]"));
-                    if (utils.isElementPresent(By.xpath("(" + sTableXpath + "//td[2]/img)[" + rowNum + "]")) ||
-                            assignedToColumn.getText().contains("Assign to me")) {
-                        rowNum++;
-                    } else {
-
-
-                        WebElement checkBox = driver.findElement(By.xpath("(" + sTableXpath + "//td[1])["
+                    if (!utils.isElementPresent(By.xpath("(" + sTableXpath + "//td[2]/img)[" + rowNum + "]"))
+                            && !driver.findElement(By.xpath("(" + sTableXpath + "//td[7]/a)[" + rowNum + "]"))
+                            .getText().matches(assigneeName)) {
+                        checkBox1 = driver.findElement(By.xpath("(" + sTableXpath + "//td[1])["
                                 + rowNum + "]"));
-                        checkBox.click();
-
-                        Thread.sleep(30_000);
-
-
+                        checkBox1.click();
                         rowWithLockedAlertFound = false;
+
                         break;
+                    } else {
+                        rowNum++;
                     }
                 }
             }
         }
+    }
+
+    public List<WebElement> listOfStoredSelectedAlertsIds() {
+        return driver.findElements(By.xpath("//tr[contains(@class,\"DTTT_selected selected\")]"));
+    }
+
+    public void massAssignClick(String actionLinkName) {
+        WebElement action = driver.findElement(By.linkText(actionLinkName));
+        waits.waitForElementToBeClickable(action);
+        action.click();
+    }
+
+    public void saveCheckedAlertsId() {
+        String checkedAlertRow1 = listOfStoredSelectedAlertsIds().get(0).getText();
+        String checkedAlertRow2 = listOfStoredSelectedAlertsIds().get(1).getText();
+        String[] parts1 = checkedAlertRow1.split(" ");
+        String checkedAlertId1 = parts1[0];
+        System.out.println(checkedAlertId1);
+        String[] parts2 = checkedAlertRow2.split(" ");
+        String checkedAlertId2 = parts2[0];
+        System.out.println(checkedAlertId2);
+        world.putValue("checkedAlertId1", checkedAlertId1);
+        world.putValue("checkedAlertId2", checkedAlertId2);
+    }
+
+    public String getAssignedAlertsId1() {
+        return world.getValue("checkedAlertId1");
+    }
+
+    public String getAssignedAlertsId2() {
+        return world.getValue("checkedAlertId2");
+    }
+
+    public String getAssignedAlert1Assignee() {
+        List<WebElement> tableRowsList = table.findElements(By.tagName("tr"));
+        int rowNum = 1;
+        int maxRowNum = table.findElements(By.xpath(sTableXpath + "//tr")).size();
+        String assignedTo = null;
+        for (WebElement tableRow : tableRowsList) {
+            if (rowNum > maxRowNum) {
+                nextPage.click();
+                waits.waitForElementVisibility(processingField);
+                waitForProcessingToFinish();
+                rowNum = 1;
+            } else {
+                if (!utils.checkIfElementLocatedByLinkTextIsPresent(getAssignedAlertsId1())) {
+                    rowNum++;
+                } else {
+                    assignedTo = driver.findElement(By.xpath("(" + sTableXpath + "//td[7])["
+                            + rowNum + "]")).getText();
+                    break;
+                }
+            }
+        }
+        return assignedTo;
+    }
+
+    public String getAssignedAlert1Status() {
+        List<WebElement> tableRowsList = table.findElements(By.tagName("tr"));
+        int rowNum = 1;
+        int maxRowNum = table.findElements(By.xpath(sTableXpath + "//tr")).size();
+        String status = null;
+        for (WebElement tableRow : tableRowsList) {
+            if (rowNum > maxRowNum) {
+                nextPage.click();
+                waits.waitForElementVisibility(processingField);
+                waitForProcessingToFinish();
+                rowNum = 1;
+            } else {
+                if (!utils.checkIfElementLocatedByLinkTextIsPresent(getAssignedAlertsId1())) {
+                    rowNum++;
+                } else {
+                    status = driver.findElement(By.xpath("(" + sTableXpath + "//td[12])["
+                            + rowNum + "]")).getText();
+                    break;
+                }
+            }
+        }
+        return status;
+    }
+
+    public String getAssignedAlert2Assignee() {
+        List<WebElement> tableRowsList = table.findElements(By.tagName("tr"));
+        int rowNum = 1;
+        int maxRowNum = table.findElements(By.xpath(sTableXpath + "//tr")).size();
+        String assignedTo = null;
+        for (WebElement tableRow : tableRowsList) {
+            if (rowNum > maxRowNum) {
+                nextPage.click();
+                waits.waitForElementVisibility(processingField);
+                waitForProcessingToFinish();
+                rowNum = 1;
+            } else {
+                if (!utils.checkIfElementLocatedByLinkTextIsPresent(getAssignedAlertsId2())) {
+                    rowNum++;
+                } else {
+                    assignedTo = driver.findElement(By.xpath("(" + sTableXpath + "//td[7])["
+                            + rowNum + "]")).getText();
+                    break;
+                }
+            }
+        }
+        return assignedTo;
+    }
+
+    public String getAssignedAlert2Status() {
+        List<WebElement> tableRowsList = table.findElements(By.tagName("tr"));
+        int rowNum = 1;
+        int maxRowNum = table.findElements(By.xpath(sTableXpath + "//tr")).size();
+        String status = null;
+        for (WebElement tableRow : tableRowsList) {
+            if (rowNum > maxRowNum) {
+                nextPage.click();
+                waits.waitForElementVisibility(processingField);
+                waitForProcessingToFinish();
+                rowNum = 1;
+            } else {
+                if (!utils.checkIfElementLocatedByLinkTextIsPresent(getAssignedAlertsId2())) {
+                    rowNum++;
+                } else {
+                    status = driver.findElement(By.xpath("(" + sTableXpath + "//td[12])["
+                            + rowNum + "]")).getText();
+                    break;
+                }
+            }
+        }
+        return status;
     }
 }

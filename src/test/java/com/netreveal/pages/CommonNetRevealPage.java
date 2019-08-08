@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import com.netreveal.support.World;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -29,6 +30,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public Utils utils = new Utils();
 
     public Waits waits = new Waits();
+
+    public World world = World.getInstance();
 
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();

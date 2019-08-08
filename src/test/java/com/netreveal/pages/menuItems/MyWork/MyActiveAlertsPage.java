@@ -66,6 +66,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Link to the current Case":
                 buttonId = linkToTheCurrentCaseButtonId;
                 break;
+            default:
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case");
         }
         return buttonId;
     }
@@ -85,6 +88,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Link to the current Case":
                 buttonId = linkToTheCurrentCaseButtonId;
                 break;
+            default:
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case");
         }
         return buttonId;
     }
@@ -105,6 +111,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                     isDisplayed = true;
                 }
                 break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
         }
         return isDisplayed;
     }
