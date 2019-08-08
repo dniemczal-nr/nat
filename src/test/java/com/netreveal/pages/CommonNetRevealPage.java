@@ -27,11 +27,11 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(name = "FTS_SEARCH_TEXT")
     private WebElement ftsSearchTextBox;
 
+    public World world = World.getInstance();
+
     public Utils utils = new Utils();
 
     public Waits waits = new Waits();
-
-    public World world = World.getInstance();
 
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();

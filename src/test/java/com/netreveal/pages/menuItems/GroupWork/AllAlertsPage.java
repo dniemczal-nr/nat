@@ -34,17 +34,29 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__DOMAIN_ID")
     private WebElement typeSubTypeDropDown;
 
+    @FindBy(id = "WLM_AlertsSearch__DOMAIN_ID")
+    private WebElement typeSubTypeDropDownWLM;
+
     @FindBy(id = "EIM_AlertsSearch__SOURCE_SYSTEM")
     private WebElement alertSourceDropDown;
 
+    @FindBy(id = "WLM_AlertsSearch__SOURCE_SYSTEM")
+    private WebElement alertSourceDropDownWLM;
+
     @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
+
+    @FindBy(id = "WLM_AlertsSearch__ORGUNIT_ID")
+    private WebElement organizationUnitDropDownWLM;
 
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
     private WebElement scenarioTextbox;
 
     @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
     private WebElement supplementaryAttributesLabel;
+
+    @FindBy(id = "WLM_AlertsSearch_SupplementaryAttr_Static")
+    private WebElement getSupplementaryAttributesLabelWLM;
 
     @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_spanicon")
     private WebElement viewButton;
@@ -70,11 +82,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
     private WebElement createdBetweenFromTextbox;
 
+    @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
+    private WebElement createdBetweenFromTextboxWLM;
+
     @FindBy(id = "EIM_AlertsSearch__ACTIVE_FLAG")
     private WebElement activeInactiveDropDown;
 
+    @FindBy(id = "WLM_AlertsSearch__ACTIVE_FLAG")
+    private WebElement activeInactiveDropDownWLM;
+
     @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
     private WebElement statusDropDown;
+
+    @FindBy(id = "WLM_AlertsSearch__STATUS_ID")
+    private WebElement statusDropDownWLM;
 
     @FindBy(xpath = sTableXpath)
     private WebElement table;
@@ -111,6 +132,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         allAlerts.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
         selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
+    }
+
+    public void fillAllAlertsFieldsWLM(AllAlerts allAlerts) {
+        getSupplementaryAttributesLabelWLM.click();
+        selectElementByVisibleText(typeSubTypeDropDownWLM, allAlerts.getTypeSubType());
+        selectElementByVisibleText(alertSourceDropDownWLM, allAlerts.getAlertSource());
+        allAlerts.fillTextField(createdBetweenFromTextboxWLM, allAlerts.getCreatedBetweenFrom());
+        selectElementByVisibleText(activeInactiveDropDownWLM, allAlerts.getActiveInactive());
+        selectElementByVisibleText(statusDropDownWLM, allAlerts.getStatus());
     }
 
     public String getActualViewName() {
@@ -314,11 +344,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         world.putValue("checkedAlertId2", checkedAlertId2);
     }
 
-    public String getAssignedAlertsId1() {
+    private String getAssignedAlertsId1() {
         return world.getValue("checkedAlertId1");
     }
 
-    public String getAssignedAlertsId2() {
+    private String getAssignedAlertsId2() {
         return world.getValue("checkedAlertId2");
     }
 

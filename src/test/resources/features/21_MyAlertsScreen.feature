@@ -29,9 +29,9 @@ Feature: 21 Alert Details Screen
     Then On "Generic" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
-      | User  | Action             |
-#      | WLM Real-Time L1 Supervisor | Link to a new Case |
-      | admin | Link to a new Case |
+      | User                        | Action             |
+      | WLM Real-Time L1 Supervisor | Link to a new Case |
+      | admin                       | Link to a new Case |
 
   @ignore
   @21-2
@@ -52,9 +52,9 @@ Feature: 21 Alert Details Screen
     Then On "Generic" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
-      | User  | Action                   |
-#      | WLM Real-Time L1 Supervisor | Link to an existing Case |
-      | admin | Link to an existing Case |
+      | User                        | Action                   |
+      | WLM Real-Time L1 Supervisor | Link to an existing Case |
+      | admin                       | Link to an existing Case |
 
   @ignore
   @21-3
@@ -75,9 +75,9 @@ Feature: 21 Alert Details Screen
     Then On "Generic" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
-      | User  | Action                   |
-#      | WLM Real-Time L1 Supervisor | Link to the current Case |
-      | admin | Link to the current Case |
+      | User                        | Action                   |
+      | WLM Real-Time L1 Supervisor | Link to the current Case |
+      | admin                       | Link to the current Case |
 
   @ignore
   @21-7
@@ -103,11 +103,11 @@ Feature: 21 Alert Details Screen
     Then On the screen I don't see "<Action>" link in Matching Alerts section
 
     Examples:
-      | User  | Action      |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
-      | admin | Key Actions |
+      | User                                          | Action      |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | admin                                         | Key Actions |
 
   @ignore
   @21-8
@@ -128,9 +128,9 @@ Feature: 21 Alert Details Screen
     Then On "Watch List Manager" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
-      | User  | Action             |
-#      | WLM Real-Time L1 Supervisor | Link to a new Case |
-      | admin | Link to a new Case |
+      | User                        | Action             |
+      | WLM Real-Time L1 Supervisor | Link to a new Case |
+      | admin                       | Link to a new Case |
 
   @ignore
   @21-9
@@ -151,9 +151,9 @@ Feature: 21 Alert Details Screen
     Then On "Watch List Manager" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
-      | User  | Action                   |
-#      | WLM Real-Time L1 Supervisor | Link to an existing Case |
-      | admin | Link to an existing Case |
+      | User                        | Action                   |
+      | WLM Real-Time L1 Supervisor | Link to an existing Case |
+      | admin                       | Link to an existing Case |
 
   @ignore
   @21-10
@@ -174,9 +174,9 @@ Feature: 21 Alert Details Screen
     Then On "Watch List Manager" My Alerts screen I don't see "<Action>" button in Matching Alerts section
 
     Examples:
-      | User  | Action                   |
-#      | WLM Real-Time L1 Supervisor | Link to the current Case |
-      | admin | Link to the current Case |
+      | User                        | Action                   |
+      | WLM Real-Time L1 Supervisor | Link to the current Case |
+      | admin                       | Link to the current Case |
 
   @ignore
   @21-14
@@ -202,8 +202,8 @@ Feature: 21 Alert Details Screen
     Then On the screen I don't see "<Action>" link in Matching Alerts section
 
     Examples:
-      | User  | Action      |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
-      | admin | Key Actions |
+      | User                                          | Action      |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | admin                                         | Key Actions |

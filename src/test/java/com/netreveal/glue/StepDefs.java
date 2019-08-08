@@ -54,8 +54,9 @@ public class StepDefs {
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
-    private MyActiveAlertsPage myActiveAlertsPage;
+    private EimActionEscalatePage eimActionEscalatePage;
     private SearchEimUser searchEimUser;
+    private MyActiveAlertsPage myActiveAlertsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -71,7 +72,7 @@ public class StepDefs {
 
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
-        switch (userType.toLowerCase()) {
+        switch (userType) {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
@@ -79,6 +80,22 @@ public class StepDefs {
             case "amlinvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword());
+                break;
+            case "WLM Real-Time L1 Investigator (4-eyes ON)":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
+                        Config.getUserDataWlmRtL1Investigator4EyesOnPassword());
+                break;
+            case "WLM Real-Time L1 Investigator (4-eyes OFF)":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOffUsername(),
+                        Config.getUserDataWlmRtL1Investigator4EyesOffPassword());
+                break;
+            case "WLM Real-Time L1 Investigator 4-eyes Required":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesRequiredUsername(),
+                        Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword());
+                break;
+            case "WLM Real-Time L1 Supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
+                        Config.getUserDataWlmRtL1SupervisorPassword());
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, amlinvestigator]");
@@ -170,6 +187,16 @@ public class StepDefs {
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I am providing and submitting a search criteria on WLM All Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnWlmAllAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAllAlertsFieldsWLM(simpleSupport.getAllAlerts());
         allAlertsPage.clickSearch();
     }
 
@@ -579,6 +606,11 @@ public class StepDefs {
         alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
     }
 
+    @When("^I open the first not locked alert from the search results list$")
+    public void iOpenTheFirstNotLockedAlertFromTheSearchResultsList() {
+        allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
+    }
+
     @When("^I switch My Active Alerts screen view to \"(.*)\"$")
     public void iSwitchMyActiveAlertsScreenViewTo(String viewName) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
@@ -599,7 +631,42 @@ public class StepDefs {
         assertThat(allAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
+    @Then("^On Alert Details screen I see \"(.*)\" button in Key Actions section$")
+    public void onAlertDetailsScreenISeeButtonInKeyActionsSection(String button) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.saveAlertsId();
+        alertDetailsWlmSwiftPage.saveAlertsStatus();
+        switch (button) {
+            case "Escalate":
+                assertThat(alertDetailsWlmSwiftPage.getEscalateButtonText()).matches(button);
+                break;
+            case "Release":
+                assertThat(alertDetailsWlmSwiftPage.getReleaseButtonText()).matches(button);
+                break;
+            case "Assign":
+                assertThat(alertDetailsWlmSwiftPage.getAssignButtonText()).matches(button);
+                break;
+            default:
+                break;
+        }
+    }
+
+    @When("^I go to EIM: screen by clicking on \"(.*)\" button$")
+    public void iGoToEIMScreenByClickingOnButton(String button) {
+        switch (button) {
+            case "Escalate":
+                alertDetailsWlmSwiftPage.clickEscalateButton();
+                break;
+            case "Release":
+                alertDetailsWlmSwiftPage.clickReleaseButton();
+                break;
+            default:
+                break;
+        }
+    }
+
     @Then("^On the screen I don't see \"(.*)\" link in Matching Alerts section$")
+
     public void onTheScreenIDonTSeeLinkInMatchingAlertsSection(String actionLink) {
         Utils utils = new Utils();
         assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
@@ -664,15 +731,52 @@ public class StepDefs {
             String userName, String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
-
         System.out.println(allAlertsPage.getAssignedAlert1Assignee());
         System.out.println(allAlertsPage.getAssignedAlert1Status());
         System.out.println(allAlertsPage.getAssignedAlert2Assignee());
         System.out.println(allAlertsPage.getAssignedAlert2Status());
-
         assertThat(allAlertsPage.getAssignedAlert1Assignee()).matches(userName);
         assertThat(allAlertsPage.getAssignedAlert1Status()).matches(status);
         assertThat(allAlertsPage.getAssignedAlert2Assignee()).matches(userName);
         assertThat(allAlertsPage.getAssignedAlert2Status()).matches(status);
+    }
+
+    @When("^I select Get next alert Action on Save and save changes$")
+    public void iSelectGetNextAlertActionOnSaveAndSaveChanges() {
+        eimActionEscalatePage = EimActionEscalatePage.initEimActionEscalatePage();
+        eimActionEscalatePage.selectGetNextAlert();
+    }
+
+    @Then("^The alert I've changed the status for is in status \"(.*)\"$")
+    public void theAlertIVeChangedTheStatusForIsInStatus(String status) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsWlmSwiftPage.useSavedAlertsId()))
+                .matches(status);
+    }
+
+    @When("^I go to Search EIM User screen by clicking on Assign button$")
+    public void iGoToSearchEIMUserScreenByClickingOnAssignButton() {
+        alertDetailsWlmSwiftPage.clickAssignButton();
+    }
+
+    @Then("^On Alert Details screen I don't see \"(.*)\" button in Key Actions section$")
+    public void onAlertDetailsScreenIDonTSeeButtonInKeyActionsSection(String button) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.checkIfElementLocatedByIdIsPresent(button)).isFalse();
+    }
+
+    @When("^I go to Alert Details tab$")
+    public void iGoToAlertDetailsTab() {
+        alertDetailsWlmSwiftPage.openAlertDetailsTab();
+    }
+
+    @Then("^I see that \"(.*)\" is displayed in Assigned To field$")
+    public void iSeeThatIsDisplayedInAssignedToField(String assignee) {
+        assertThat(alertDetailsWlmSwiftPage.getAssignedToValue().matches(assignee));
+    }
+
+    @Then("^The alert is still in status \"(.*)\"$")
+    public void theAlertIsStillInStatus(String status) {
+        assertThat(alertDetailsWlmSwiftPage.useSavedAlertsStatus()).matches(status);
     }
 }
