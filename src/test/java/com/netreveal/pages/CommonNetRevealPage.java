@@ -11,8 +11,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
-
-
+    
     private static final String sHeaderId = "main-content";
     private static final String sAlternativeHeaderId = "content";
 

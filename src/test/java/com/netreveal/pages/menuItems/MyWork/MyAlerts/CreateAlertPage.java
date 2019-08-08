@@ -136,12 +136,11 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         waits.waitForElementVisibility(sauvegarderButton);
     }
 
-
     private List<String> getAlertReasonList(WebElement field) {
         List list = new Select(field).getOptions();
         List<String> reasons = new ArrayList<>();
-        for (int i = 0; i <= list.size() - 1; i++) {
-            WebElement element = (WebElement) list.get(i);
+        for (Object aList : list) {
+            WebElement element = (WebElement) aList;
             reasons.add(element.getText());
         }
         return reasons;
