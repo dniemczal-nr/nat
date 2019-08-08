@@ -257,6 +257,6 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     public void saveAlertId() {
         waits.waitForElementVisibility(alertId);
-        world.putValue("alertId", alertId.getText());
+        commonDataContainer.putValue("alertId", alertId.getText());
     }
 }

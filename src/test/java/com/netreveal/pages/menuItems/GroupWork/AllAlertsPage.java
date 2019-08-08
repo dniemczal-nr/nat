@@ -185,13 +185,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillSearchAlertIdField(String id) {
-        System.out.println(world.getValue("alertId"));
+        System.out.println(commonDataContainer.getValue("alertId"));
         if (!utils.isElementPresent(searchAlertId)) {
             searchAlertId = searchAlertIdWlm;
         }
         if (id.toLowerCase().equals("saved")) {
             searchAlertId.clear();
-            searchAlertId.sendKeys(world.getValue("alertId"));
+            searchAlertId.sendKeys(commonDataContainer.getValue("alertId"));
         } else {
             searchAlertId.clear();
             searchAlertId.sendKeys(id);
@@ -387,7 +387,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean theAlertStatusIs(String alertId, String status) {
         if (alertId.toLowerCase().equals("saved")) {
-            alertId = world.getValue("alertId");
+            alertId = commonDataContainer.getValue("alertId");
         }
         return utils.isElementPresent(By.xpath("//a[contains(text(),\"" + alertId + "\")]"
                 + "/parent::td"
