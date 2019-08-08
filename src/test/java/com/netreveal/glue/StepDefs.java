@@ -617,8 +617,8 @@ public class StepDefs {
         assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
     }
 
-    @When("^I select 2 unlocked alerts with \"(.*)\" value in Assigned to column$")
-    public void iSelectUnlockedAlertsWithAssignToMeValueInAssignedToColumn(String assigneeName) {
+    @When("^I select 2 unlocked alerts without \"(.*)\" value in Assigned to column$")
+    public void iSelectUnlockedAlertsWithoutAssignToMeValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.checkUnlockedAlerts(assigneeName);
     }

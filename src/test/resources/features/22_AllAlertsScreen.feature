@@ -102,7 +102,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | WLM        |
       | Alert Source           | Batch      |
     Then On the screen I see "Assign" link in Matching Alerts section
-    When I select 2 unlocked alerts with "Assign to me" value in Assigned to column
+    When I select 2 unlocked alerts without "admin" value in Assigned to column
     Then I note down selected Alert's IDs
     When I click on "Assign" mass action link
     And I search for "admin lastname" Name in Find User section
