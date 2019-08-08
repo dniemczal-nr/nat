@@ -147,4 +147,60 @@ public class Config {
     public static String getUserDataAdminFrPassword() {
         return getProperty(sUserDataAdminFrPassword, false);
     }
+
+    public static String getUserDataInvestigatorN1EnUsername() {
+        return getProperty(sUserDataInvestigatorN1EnUsername, false);
+    }
+
+    public static String getUserDataInvestigatorN1EnPassword() {
+        return getProperty(sUserDataInvestigatorN1EnPassword, false);
+    }
+
+    public static String getUserDataInvestigatorN2EnUsername() {
+        return getProperty(sUserDataInvestigatorN2EnUsername, false);
+    }
+
+    public static String getUserDataInvestigatorN2EnPassword() {
+        return getProperty(sUserDataInvestigatorN2EnPassword, false);
+    }
+
+    public static String getUserDataAdministrateurUtilisateurUsername() {
+        return getProperty(sUserDataAdministrateurUtilisateurUsername, false);
+    }
+
+    public static String getUserDataAdministrateurUtilisateurPassword() {
+        return getProperty(sUserDataAdministrateurUtilisateurPassword, false);
+    }
+
+    public static String getUserDataAuditeurUsername() {
+        return getProperty(sUserDataAuditeurUsername, false);
+    }
+
+    public static String getUserDataAuditeurPassword() {
+        return getProperty(sUserDataAuditeurPassword, false);
+    }
+
+    public static String getUserDataAdministrateurItUsername() {
+        return getProperty(sUserDataAdministrateurItUsername, false);
+    }
+
+    public static String getUserDataAdministrateurItPassword() {
+        return getProperty(sUserDataAdministrateurItPassword, false);
+    }
+
+    public static String getUserDataAdministrateurSfUsername() {
+        return getProperty(sUserDataAdministrateurSfUsername, false);
+    }
+
+    public static String getUserDataAdministrateurSfPassword() {
+        return getProperty(sUserDataAdministrateurSfPassword, false);
+    }
+
+    public static String getUserDataAdministrateurSiUsername() {
+        return getProperty(sUserDataAdministrateurSiUsername, false);
+    }
+
+    public static String getUserDataAdministrateurSiPassword() {
+        return getProperty(sUserDataAdministrateurSiPassword, false);
+    }
 }

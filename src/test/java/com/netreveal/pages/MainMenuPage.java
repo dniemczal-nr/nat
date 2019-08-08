@@ -3,9 +3,14 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import cucumber.api.DataTable;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.*;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -88,25 +93,52 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public boolean isMenuItemPresent(String menuItem) {
-        try {
-            switch (menuItem) {
-                case "Scenario Manager - AML Suspicious Activity":
-                    scenarioManagerAmlSuspiciousActivity.isEnabled();
-                    return true;
-                case "Shared List Management":
-                    scenarioManagerSharedListManagement.isEnabled();
-                    return true;
-                case "Scenario Manager":
-                    scenarioManagerScenarioManager.isEnabled();
-                    return true;
-                case "Refresh - AML Suspicious Activity":
-                    scenarioManagerRefreshAmlSuspiciousActivity.isEnabled();
-                    return true;
-                default:
-                    return false;
-            }
-        } catch (Exception e) {
+        List<String> menuPath = Arrays.asList(menuItem.split("->"));
+        Deque<String> stack = new ArrayDeque<>(menuPath);
+        String parentText = stack.pop();
+        By parentPath = By.xpath("//li[a[text()=\"" + parentText + "\"]]");
+        if (!utils.isElementPresent(parentPath)) {
             return false;
         }
+        WebElement parent = driver.findElement(parentPath);
+        return findChild(parent, stack);
+    }
+
+    private boolean findChild(WebElement currentElement, Deque<String> stack) {
+        if (stack.size() == 0) {
+            if (!utils.isElementPresent(currentElement)) {
+                return false;
+            }
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", currentElement);
+            waits.waitForElementToBeClickable(currentElement);
+            return true;
+        }
+        String nextElementText = stack.pop();
+        By nextElementPath = By.xpath(".//li[a[text()=\"" + nextElementText + "\"]]");
+        if (!utils.isElementPresent(nextElementPath)) {
+            return false;
+        }
+        WebElement nextElement = currentElement.findElement(nextElementPath);
+        utils.hoverActionForElement(currentElement, nextElement);
+        return findChild(nextElement, stack);
+    }
+
+    public boolean areMenuItemsPresent(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> aList : list) {
+            String menuItem = aList.get("menuItem");
+            String status = aList.get("status");
+            System.out.println("checking that: " + menuItem + " is: " + status);
+            if (status.toLowerCase().equals("visible")) {
+                if (!isMenuItemPresent(menuItem)) {
+                    return false;
+                }
+            } else {
+                if (isMenuItemPresent(menuItem)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }
