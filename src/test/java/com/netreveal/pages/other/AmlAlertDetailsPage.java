@@ -7,7 +7,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.Arrays;
 import java.util.Calendar;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage> {
@@ -33,7 +35,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement commentField;
 
-    @FindBy(id = "Sauvegarder_spanicon")
+    @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
     private WebElement saveButton;
 
     @FindBy(xpath = "//span[@class=\"pairRight fieldspan_AML__Status_RO_v32 \"]")
@@ -78,6 +80,24 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Content40_dd_icon")
     private WebElement contentDropdown;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32__AML__AlertDescription_Edit_v32")
+    private WebElement description;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32__AL_DOM_REP_REASON_CODE_PARENT")
+    private WebElement alertCategory;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32__AML__DueDate_Edit_v32")
+    private WebElement dueDate;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32__ORGUNIT_ID")
+    private WebElement orgUnit;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32__AL_DOM_REP_REASON_CODE")
+    private WebElement subCategory;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32__AML__AlertReportedBy_Edit_v32")
+    private WebElement reportedBy;
 
     @FindBy(xpath = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]"
             + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a[1]")
@@ -252,11 +272,30 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     }
 
     public void selectElementFromDropdown(WebElement dropdown, String value) {
-        dropdown.findElement(By.xpath("//a[@title=\"" + value + "\"]/span")).click();
+        dropdown.findElement(By.xpath(".//a[@title=\"" + value + "\"]/span")).click();
     }
 
     public void saveAlertId() {
         waits.waitForElementVisibility(alertId);
-        commonDataContainer.putValue("alertId", alertId.getText());
+        scenarioDataContainer.putValue("alertId", alertId.getText());
+    }
+
+    public boolean isAccessToAlertActionsForbidden() {
+        String actionButtons = "//form[@name=\"EIM_AlertKeyActionForm\"]"
+                + "//div[@class=\"collapsibleButtons full\"]/a";
+        String disabledActions = "//div[@class=\"collapsibleButtons full\"]"
+                + "/a[@class=\"disabledButton textbutton left\"]";
+        return driver.findElements(By.xpath(actionButtons)).size()
+                == driver.findElements(By.xpath(disabledActions)).size();
+    }
+
+    public boolean isAccessToAlertModificationForbidden() {
+        List<WebElement> list = Arrays.asList(description, alertCategory, dueDate, orgUnit, subCategory, reportedBy);
+        for (WebElement element : list) {
+            if (element.isEnabled()) {
+                return false;
+            }
+        }
+        return true;
     }
 }
