@@ -160,7 +160,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(myActiveAlertsTabBody);
         List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a"));
         if (alerts.isEmpty()) {
-            throw new Exception("ERROR: My Active Alerts table contains no alerts or the program couldn't find any!");
+            throw new Exception("Exception: "
+                    + "My Active Alerts table contains no alerts or the program couldn't find any!");
         }
         String alertId = alerts.get(0).getText();
         alerts.get(0).click();

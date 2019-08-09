@@ -1003,14 +1003,14 @@ public class StepDefs {
     }
 
     @Then("^I assert that the alert properties are correct:$")
-    public void iAssertThatTheAlertPropertiesAreCorrect(DataTable dataTable) throws Throwable {
+    public void iAssertThatTheAlertPropertiesAreCorrect(DataTable dataTable) throws Exception {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
     }
 
     @When("^I select the first alert from My Active Alerts$")
-    public void iSelectTheFirstAlertFromMyActiveAlerts() throws Throwable {
+    public void iSelectTheFirstAlertFromMyActiveAlerts() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = homePage.selectTheFirstAlertOnMyActiveAlertsTab();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);

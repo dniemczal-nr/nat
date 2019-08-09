@@ -235,14 +235,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(alertManagmentTab);
         boolean alertCorrect = true;
         for (String key : expectedData.keySet()) {
-            switch (key) {
-                case "Status":
+            switch (key.toLowerCase()) {
+                case "status":
                     alertCorrect = alertCorrect && verifyAlertStatus(expectedData.get(key));
                     break;
-                case "Assigned To":
+                case "assigned to":
                     alertCorrect = alertCorrect && verifyAlertAssignee(expectedData.get(key));
                     break;
-                case "Type/Sub-type":
+                case "type/sub-type":
                     alertCorrect = alertCorrect && verifyAlertTypeSubtype(expectedData.get(key));
                     break;
                 default:
