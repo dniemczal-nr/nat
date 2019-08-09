@@ -28,5 +28,4 @@ public class ScenarioDataContainer {
     public void removeValue(Property property) {
         scenarioContainer.remove(property);
     }
-
 }

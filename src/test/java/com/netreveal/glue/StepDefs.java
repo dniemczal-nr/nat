@@ -969,7 +969,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that action is visible in audit log and has correct data:$")
-    public void iAssertThatActionIsVisibleInAuditLogAndHasCorrectData(DataTable dataTable) throws Throwable {
+    public void iAssertThatActionIsVisibleInAuditLogAndHasCorrectData(DataTable dataTable) throws Exception {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.goToAuditLogAndListActions();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
@@ -977,12 +977,12 @@ public class StepDefs {
     }
 
     @Then("^I assert that the alert is correctly displayed on Home Page Sections:$")
-    public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) throws Throwable {
+    public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) {
         homePage = HomePage.initHomePage();
         Map<String, String> tabs = dataTable.asMap(String.class, String.class);
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         for (String tab : tabs.keySet()) {
-            if (tabs.get(tab).equals("Visible")) {
+            if (tabs.get(tab).toLowerCase().equals("visible")) {
                 assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isTrue();
             } else {
                 assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isFalse();
@@ -990,8 +990,8 @@ public class StepDefs {
         }
     }
 
-    @When("^At Home Page I switch to \"([^\"]*)\" tab$")
-    public void atHomePageISwitchToTab(String tabName) throws Throwable {
+    @When("^At Home Page I switch to \"(.*)\" tab$")
+    public void atHomePageISwitchToTab(String tabName) {
         homePage = HomePage.initHomePage();
         homePage.switchToSectionTab(tabName);
     }
@@ -1024,7 +1024,7 @@ public class StepDefs {
 
     @Then("^I assert that there are following options available on Reason Dropdown:$")
     public void iAssertThatThereAreFollowingOptionsAvailableOnReasonDropdown(DataTable dataTable) {
-        selectReasonAndCommentPage = SelectReasonAndCommentPage.initAlertDetailsManualPage();
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         List<String> options = dataTable.asList(String.class);
         for (String option : options) {
             assertThat(selectReasonAndCommentPage.isOptionVisibleOnReasonDropdown(option)).isTrue();
@@ -1039,21 +1039,21 @@ public class StepDefs {
 
     @Then("^I provide reason and comment and click save button:$")
     public void iProvideReasonAndCommentAndClickSaveButton(DataTable dataTable) {
-        selectReasonAndCommentPage = SelectReasonAndCommentPage.initAlertDetailsManualPage();
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         selectReasonAndCommentPage.provideReasonAndComment(map.get("Reason"), map.get("Comment"));
         selectReasonAndCommentPage.clickSaveButton();
     }
 
     @When("^I select the newest alert from New Alerts L1$")
-    public void iSelectTheNewestAlertFromNewAlertsL1() throws Throwable {
+    public void iSelectTheNewestAlertFromNewAlertsL1() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = homePage.selectTheNewestAlertFromNewAlertsL1Tab();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
     @When("^I select the first alert from New Escalated Alerts L2$")
-    public void iSelectTheFirstAlertFromNewEscalatedAlertsL2() throws Throwable {
+    public void iSelectTheFirstAlertFromNewEscalatedAlertsL2() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = homePage.selectTheFirstAlertFromNewEscalatedAlertsL2Tab();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);

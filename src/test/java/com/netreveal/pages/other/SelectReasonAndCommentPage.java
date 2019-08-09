@@ -6,7 +6,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReasonAndCommentPage> {
-    public static SelectReasonAndCommentPage initAlertDetailsManualPage() {
+    public static SelectReasonAndCommentPage initSelectReasonAndCommentPage() {
         return new SelectReasonAndCommentPage().get();
     }
 
