@@ -39,12 +39,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
     private WebElement alertAssignee;
 
-    @FindBy(id = "AML__iAlertDetails_ManualAlert_FlagsAndTypes")
-    private WebElement flagsAndTypesSubsectionExpander;
-
-    @FindBy(id = "F_AML_Case_Flags")
-    private WebElement caseFlagsSubsectionsExpander;
-
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60")
     private WebElement auditLogLink;
 
@@ -105,15 +99,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean verifyNewAlertProperties(Map<String, String> map) {
-        expandAlertDetailsSubsections();
+        waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
         waits.waitForElementVisibility(alertAssignee);
         return alertStatus.getText().equals(map.get("status"))
                 && alertAssignee.getText().equals(map.get("assignedTo"));
-    }
-
-    private void expandAlertDetailsSubsections() {
-        waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
-        //waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
     }
 
     public void putNoteIntoAnalysisTextarea(String analysisNote) {

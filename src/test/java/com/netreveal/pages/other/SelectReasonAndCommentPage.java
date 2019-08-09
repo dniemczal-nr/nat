@@ -10,7 +10,6 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
         return new SelectReasonAndCommentPage().get();
     }
 
-    // EIM_SelectReasonAndComment_Edit ---------------------------------------------------------------------------------
     @FindBy(id = "EIM_ReasonAndCommentEdit__REASON_CODE")
     private WebElement reasonDropdown;
 
@@ -21,12 +20,7 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     private WebElement saveButton;
 
     public boolean isOptionVisibleOnReasonDropdown(String option) {
-        try {
-            new Select(reasonDropdown).selectByVisibleText(option);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        return utils.isOptionVisibleOnDropdown(reasonDropdown, option);
     }
 
     public void provideReasonAndComment(String reason, String comment) {
