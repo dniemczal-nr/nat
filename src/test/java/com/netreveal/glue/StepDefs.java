@@ -628,8 +628,8 @@ public class StepDefs {
     }
 
     /**
-     * @param id - Searched Alert Id, if set to "saved" will get this parameter
-     *          from commonDataContainer.getValue("alertId")
+     * @param id - Searched Alert Id,
+     *          if set to "saved" will get this parameter from commonDataContainer.getValue("alertId")
      */
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
     public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) {
