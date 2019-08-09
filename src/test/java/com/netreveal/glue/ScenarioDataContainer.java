@@ -4,7 +4,7 @@ import java.util.HashMap;
 
 /* This class allows you to share data between steps.
 * USE IT CAREFULLY! */
-public class World {
+public class ScenarioDataContainer {
     private HashMap<Property, String> scenarioContainer;
 
     //List of parameters that can be saved in scenarioContainer

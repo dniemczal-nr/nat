@@ -39,10 +39,10 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
-    private World world;
+    private ScenarioDataContainer scenarioDataContainer;
 
-    public StepDefs(World world) {
-        this.world = world;
+    public StepDefs(ScenarioDataContainer scenarioDataContainer) {
+        this.scenarioDataContainer = scenarioDataContainer;
     }
 
     private AccountsPage accountsPage;
@@ -921,7 +921,7 @@ public class StepDefs {
     public void theAlertIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
-        world.putValue(World.Property.alertId, alertDetailsManualPage.getAlertId());
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
     }
 
     @When("^I fill the step2 fields with the following data:$")
@@ -980,7 +980,7 @@ public class StepDefs {
     public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) throws Throwable {
         homePage = HomePage.initHomePage();
         Map<String, String> tabs = dataTable.asMap(String.class, String.class);
-        String alertId = world.getValue(World.Property.alertId);
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         for (String tab : tabs.keySet()) {
             if (tabs.get(tab).equals("Visible")) {
                 assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isTrue();
@@ -1013,7 +1013,7 @@ public class StepDefs {
     public void iSelectTheFirstAlertFromMyActiveAlerts() throws Throwable {
         homePage = HomePage.initHomePage();
         String alertId = homePage.selectTheFirstAlertOnMyActiveAlertsTab();
-        world.putValue(World.Property.alertId, alertId);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
     @When("^I click close button from Key Actions$")
@@ -1049,14 +1049,14 @@ public class StepDefs {
     public void iSelectTheNewestAlertFromNewAlertsL1() throws Throwable {
         homePage = HomePage.initHomePage();
         String alertId = homePage.selectTheNewestAlertFromNewAlertsL1Tab();
-        world.putValue(World.Property.alertId, alertId);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
     @When("^I select the first alert from New Escalated Alerts L2$")
     public void iSelectTheFirstAlertFromNewEscalatedAlertsL2() throws Throwable {
         homePage = HomePage.initHomePage();
         String alertId = homePage.selectTheFirstAlertFromNewEscalatedAlertsL2Tab();
-        world.putValue(World.Property.alertId, alertId);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
     @When("^I click Link Alert to New Case button from Key Actions$")
@@ -1071,7 +1071,8 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
-        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(), world.getValue(World.Property.alertId));
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(),
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
         createCasePage.clickContinueButton();
         createCasePage.clickSaveButton();
     }
@@ -1085,7 +1086,8 @@ public class StepDefs {
     @Then("^I assert that new case is displayed on My Active Cases tab$")
     public void iAssertThatNewCaseIsDisplayedOnMyActiveCasesTab() {
         homePage = HomePage.initHomePage();
-        assertThat(homePage.isCaseDisplayedOnMyActiveCasesTab(world.getValue(World.Property.alertId))).isTrue();
+        assertThat(homePage.isCaseDisplayedOnMyActiveCasesTab(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId))).isTrue();
     }
 
 
