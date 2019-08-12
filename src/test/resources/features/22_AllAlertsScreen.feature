@@ -20,7 +20,7 @@ Feature: 22 All Alerts Screen
   @WorkflowLevel1
   @Negative
   @LinkAlertToNewCase
-  @MyAlertsScreenGeneric
+  @AllAlertsScreenGeneric
   @EBE000320-625
 
   Scenario Outline: 22-1 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
@@ -42,7 +42,7 @@ Feature: 22 All Alerts Screen
   @WorkflowLevel1
   @Negative
   @LinkAlertToExistingCase
-  @MyAlertsScreenGeneric
+  @AllAlertsScreenGeneric
   @EBE000320-625
 
   Scenario Outline: 22-2 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
@@ -64,7 +64,7 @@ Feature: 22 All Alerts Screen
   @WorkflowLevel1
   @Negative
   @LinkAlertToCurrentCase
-  @MyAlertsScreenGeneric
+  @AllAlertsScreenGeneric
   @EBE000320-625
 
   Scenario Outline: 22-3 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
@@ -90,7 +90,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @EBE000320-623
 
-  Scenario Outline: 22-7 Verify that logged user with <User> role cannot perform Assign mass action on alerts in status <Status> (Generic view)
+  Scenario Outline: 22-7 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status> (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -130,7 +130,7 @@ Feature: 22 All Alerts Screen
   @MassActionRequestTransactionInformation
   @MassActionBlock
   @ChangingStatus
-  @MyAlertsScreenGeneric
+  @AllAlertsScreenGeneric
   @EBE000320-622
 
   Scenario Outline: 22-8 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Generic view)
@@ -150,11 +150,9 @@ Feature: 22 All Alerts Screen
   @22-9
   @NetReveal
   @P2
-  @TssLevel
-  @WorkflowLevel1
   @Negative
   @LinkAlertToNewCase
-  @MyAlertsScreenWLM
+  @AllAlertsScreenWLM
   @EBE000320-625
 
   Scenario Outline: 22-9 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
@@ -173,10 +171,9 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @P2
   @TssLevel
-  @WorkflowLevel1
   @Negative
   @LinkAlertToExistingCase
-  @MyAlertsScreenWLM
+  @AllAlertsScreenWLM
   @EBE000320-625
 
   Scenario Outline: 22-10 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
@@ -195,10 +192,9 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @P2
   @TssLevel
-  @WorkflowLevel1
   @Negative
   @LinkAlertToCurrentCase
-  @MyAlertsScreenWLM
+  @AllAlertsScreenWLM
   @EBE000320-625
 
   Scenario Outline: 22-11 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
@@ -224,7 +220,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenWLM
   @EBE000320-623
 
-  Scenario Outline: 22-15 Verify that logged user with <User> role cannot perform Assign mass action on alerts in status <Status> (Watch List Manager view)
+  Scenario Outline: 22-15 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status> (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -264,7 +260,7 @@ Feature: 22 All Alerts Screen
   @MassActionRequestTransactionInformation
   @MassActionBlock
   @ChangingStatus
-  @MyAlertsScreenWLM
+  @AllAlertsScreenWLM
   @EBE000320-622
 
   Scenario Outline: 22-16 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Watch List Manager view)
@@ -279,3 +275,31 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+
+  @ignore
+  @22-17
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Negative
+  @MassActionAddNote
+  @NonChangingStatus
+  @AllAlertsScreenWLM
+  @AllAlertsScreenGeneric
+  @EBE000320-623
+  Scenario Outline: 22-17 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    Then On "<View>" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+
+    Examples:
+      | User                                          | Actions  | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note | Watch List Manager |

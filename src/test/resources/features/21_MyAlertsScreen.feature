@@ -17,7 +17,6 @@ Feature: 21 Alert Details Screen
   @NetReveal
   @P2
   @TssLevel
-  @WorkflowLevel1
   @Negative
   @LinkAlertToNewCase
   @MyAlertsScreenGeneric
@@ -39,7 +38,6 @@ Feature: 21 Alert Details Screen
   @NetReveal
   @P2
   @TssLevel
-  @WorkflowLevel1
   @Negative
   @LinkAlertToExistingCase
   @MyAlertsScreenGeneric
@@ -61,7 +59,6 @@ Feature: 21 Alert Details Screen
   @NetReveal
   @P2
   @TssLevel
-  @WorkflowLevel1
   @Negative
   @LinkAlertToCurrentCase
   @MyAlertsScreenGeneric
@@ -112,7 +109,6 @@ Feature: 21 Alert Details Screen
   @NetReveal
   @P2
   @TssLevel
-  @WorkflowLevel1
   @Negative
   @LinkAlertToNewCase
   @MyAlertsScreenWLM
@@ -134,7 +130,6 @@ Feature: 21 Alert Details Screen
   @NetReveal
   @P2
   @TssLevel
-  @WorkflowLevel1
   @Negative
   @LinkAlertToExistingCase
   @MyAlertsScreenWLM
@@ -156,7 +151,6 @@ Feature: 21 Alert Details Screen
   @NetReveal
   @P2
   @TssLevel
-  @WorkflowLevel1
   @Negative
   @LinkAlertToCurrentCase
   @MyAlertsScreenWLM
@@ -201,3 +195,31 @@ Feature: 21 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+
+  @ignore
+  @21-15
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Negative
+  @MassActionAddNote
+  @NonChangingStatus
+  @MyAlertsScreenWLM
+  @MyAlertsScreenGeneric
+  @EBE000320-623
+  Scenario Outline: 21-15 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch My Active Alerts screen view to "<View>"
+    Then On "<View>" My Alerts screen I don't see "<Actions>" button in Matching Alerts section
+
+    Examples:
+      | User                                          | Actions  | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note | Watch List Manager |

@@ -56,6 +56,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         String linkToANewCaseButtonId = "EIM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert5_spanicon";
         String linkToAnExistingCaseButtonId = "EIM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_17_spanicon";
         String linkToTheCurrentCaseButtonId = "EIM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon";
+        String addNoteButtonId = "EIM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon";
         switch (actionButtonName) {
             case "Link to a new Case":
                 buttonId = linkToANewCaseButtonId;
@@ -66,9 +67,12 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Link to the current Case":
                 buttonId = linkToTheCurrentCaseButtonId;
                 break;
+            case "Add Note":
+                buttonId = addNoteButtonId;
+                break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case");
+                        + "Link to the current Case, Add Note");
         }
         return buttonId;
     }
@@ -78,6 +82,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         String linkToANewCaseButtonId = "WLM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert50_spanicon";
         String linkToAnExistingCaseButtonId = "WLM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_170_spanicon";
         String linkToTheCurrentCaseButtonId = "WLM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon";
+        String addNoteButtonId = "NORD_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon";
         switch (actionButtonName) {
             case "Link to a new Case":
                 buttonId = linkToANewCaseButtonId;
@@ -88,9 +93,12 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Link to the current Case":
                 buttonId = linkToTheCurrentCaseButtonId;
                 break;
+            case "Add Note":
+                buttonId = addNoteButtonId;
+                break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case");
+                        + "Link to the current Case, Add Note");
         }
         return buttonId;
     }

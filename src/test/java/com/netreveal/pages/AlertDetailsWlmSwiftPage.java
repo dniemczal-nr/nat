@@ -41,6 +41,23 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
     @FindBy(xpath = "//div[@id=\"sectionContent-section3447\"]//tr[2]/td[1]/span[2]")
     private WebElement alertsStatus;
 
+    @FindBy(id = "WLM_AlertNotes_EimInt_v46tab")
+    private WebElement notesTab;
+
+    @FindBy(id = "WLM_AlertNotes_EimInt_v46WLM_Alert_AddNoteBtn_EimInt_v4610_spanicon")
+    private WebElement addNoteIcon;
+
+    @FindBy(id = "WLM__Alert_AddNote_EimInt_v46__WLM__Alert_AddNote_Note")
+    private WebElement addNotePopupText;
+
+    @FindBy(id = "WLM__Alert_AddNote_EimInt_v46WLM__Alert_AddNote_Save_EimInt_v4610_spanicon")
+    private WebElement saveNoteButton;
+
+    @FindBy(xpath = sNotesTableXpath)
+    private WebElement notesTable;
+
+    private static final String sNotesTableXpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody";
+
     public String getKeyActionStatus() {
         waits.waitForElementVisibility(keyActionStatus);
         return keyActionStatus.getText();
@@ -129,6 +146,10 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
         String requestBlockButtonId = "WLM__uRTAlertRequestBlock(New)_EimInt_spanicon";
         String requestTransactionInformationButtonId = "WLM__uRTAlertRequestTxnInfo(New)_EimInt_spanicon";
         String blockButtonId = "WLM__uRTAlertBlock(ReviewRequested)_EimInt_spanicon";
+        String assignButtonId = "WLM__uRTAlertAssign_EimInt_spanicon";
+        String escalateButtonId = "WLMNORD__uRTAlertEscalate(ReviewRequested)_spanicon";
+        String releaseButtonId = "WLM__uRTAlertRelease(ReviewRequested)_EimInt_spanicon";
+        String addNoteButtonId = "WLM_AlertNotes_EimInt_v46WLM_Alert_AddNoteBtn_EimInt_v4610_spanicon";
         switch (actionButtonName) {
             case "Request Block":
                 buttonId = requestBlockButtonId;
@@ -138,6 +159,18 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
                 break;
             case "Block":
                 buttonId = blockButtonId;
+                break;
+            case "Assign":
+                buttonId = assignButtonId;
+                break;
+            case "Escalate":
+                buttonId = escalateButtonId;
+                break;
+            case "Release":
+                buttonId = releaseButtonId;
+                break;
+            case "Add Note":
+                buttonId = addNoteButtonId;
                 break;
             default:
                 break;
@@ -163,5 +196,39 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
         waits.waitForElementVisibility(assignedTo);
         return assignedTo.getText();
     }
+
+    public void goToNotesTab() {
+        notesTab.click();
+        waits.waitForElementVisibility(new By.ById("topButtons-WLM_AlertNotes_EimInt_v46"));
+    }
+
+    public void addNote() {
+        addNoteIcon.click();
+        waits.waitForElementVisibility(addNotePopupText);
+        addNotePopupText.sendKeys("Test");
+        saveNoteButton.click();
+    }
+
+    public String findProvidedNotesText() {
+        List<WebElement> tableRowsList = notesTable.findElements(By.tagName("tr"));
+        int rowNum = 1;
+        WebElement noteTextColumn = notesTable.findElement(By.xpath("(" + sNotesTableXpath + "/tr/td[3])[" + rowNum
+                + "]"));
+        boolean rowWithoutProvidedText = true;
+        waits.waitForElementVisibility(new By.ById("topButtons-WLM_AlertNotes_EimInt_v46"));
+        while (rowWithoutProvidedText) {
+            for (WebElement tableRow : tableRowsList) {
+                if (!noteTextColumn.getText().contains("Test")) {
+                    rowNum++;
+                } else {
+                    rowWithoutProvidedText = false;
+                    break;
+                }
+            }
+        }
+        return noteTextColumn.getText();
+    }
+
 }
+
 

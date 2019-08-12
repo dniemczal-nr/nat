@@ -45,7 +45,6 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Pending      |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Pending      |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Pending      |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Pending      |
 
   @ignore
   @20-12
@@ -117,7 +116,6 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Released         |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Released         |
 
   @ignore
   @20-14
@@ -129,7 +127,11 @@ Feature: 20 Alert Details Screen
   @ActionRequestBlock
   @ActionRequestTransactionInformation
   @ActionBlock
+  @ActionRelease
+  @ActionEscalate
+  @ActionAssign
   @ChangingStatus
+  @NonChangingStatus
   @EBE000320-622
   Scenario Outline: 20-14 Verify that logged user with <User> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User>"
@@ -150,9 +152,50 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Request Block                   |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Request Transaction Information |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Block                           |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Assign                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Assign                          |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Request Block                   |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Request Transaction Information |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Block                           |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Assign                          |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Assign                          |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Request Block                   |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Request Transaction Information |
       | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Block                           |
+      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Assign                          |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Assign                          |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Escalate                        |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Release                         |
+
+  @ignore
+  @20-15
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Positive
+  @ActionAddNote
+  @NonChangingStatus
+  @EBE000320-623
+  Scenario Outline: 20-15 Verify that logged user with <User> role can Add Note to an alert
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | New                    |
+    And I open the first not locked alert from the search results list
+    And I go to Notes tab
+    Then I can see the "Add Note" icon
+    When I click on Add a note to alert icon, populate the text field on Add Note pop-up and save changes
+    Then A record is added in the Notes tab
+
+    Examples:
+      | User                                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
+#      | WLM Real-Time L1 Investigator 4-eyes Required |

@@ -666,7 +666,6 @@ public class StepDefs {
     }
 
     @Then("^On the screen I don't see \"(.*)\" link in Matching Alerts section$")
-
     public void onTheScreenIDonTSeeLinkInMatchingAlertsSection(String actionLink) {
         Utils utils = new Utils();
         assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
@@ -810,5 +809,26 @@ public class StepDefs {
     @Then("^The alert is still in status \"(.*)\"$")
     public void theAlertIsStillInStatus(String status) {
         assertThat(alertDetailsWlmSwiftPage.useSavedAlertsStatus()).matches(status);
+    }
+
+    @When("^I go to Notes tab$")
+    public void iGoToNotesTab() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.goToNotesTab();
+    }
+
+    @Then("^I can see the \"(.*)\" icon$")
+    public void iCanSeeTheIcon(String icon) {
+        assertThat(alertDetailsWlmSwiftPage.checkIfElementLocatedByIdIsPresent(icon)).isTrue();
+    }
+
+    @When("^I click on Add a note to alert icon, populate the text field on Add Note pop-up and save changes$")
+    public void iClickOnAddANoteToAlertIconPopulateTheTextFieldOnAddNotePopUpAndSaveChanges() {
+        alertDetailsWlmSwiftPage.addNote();
+    }
+
+    @Then("^A record is added in the Notes tab$")
+    public void aRecordIsAddedInTheNotesTab() {
+        assertThat(alertDetailsWlmSwiftPage.findProvidedNotesText().contains("Test"));
     }
 }
