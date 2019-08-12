@@ -39,6 +39,12 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
+    private ScenarioDataContainer scenarioDataContainer;
+
+    public StepDefs(ScenarioDataContainer scenarioDataContainer) {
+        this.scenarioDataContainer = scenarioDataContainer;
+    }
+
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AlertEntitiesPage alertEntitiesPage;
@@ -66,6 +72,7 @@ public class StepDefs {
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private SearchCasePage searchCasePage;
+    private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
@@ -914,6 +921,7 @@ public class StepDefs {
     public void theAlertIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
     }
 
     @When("^I fill the step2 fields with the following data:$")
@@ -949,6 +957,138 @@ public class StepDefs {
     public void iAssertThatNewAlertPropertiesAreCorrect(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
+        assertThat(alertDetailsManualPage.verifyNewAlertProperties(map)).isTrue();
+    }
+
+    @Then("^I am on Alert Details Page and I complete Analysis section$")
+    public void iAmOnAlertDetailsPageAndICompleteAnalysisSection() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.switchToAnalysisTab();
+        alertDetailsManualPage.putNoteIntoAnalysisTextarea("AutoTest");
+        alertDetailsManualPage.saveAnalysisNote();
+    }
+
+    @Then("^I assert that action is visible in audit log and has correct data:$")
+    public void iAssertThatActionIsVisibleInAuditLogAndHasCorrectData(DataTable dataTable) throws Exception {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.goToAuditLogAndListActions();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        assertThat(alertDetailsManualPage.isActionCorrectlyVisibleInAuditLog(map)).isTrue();
+    }
+
+    @Then("^I assert that the alert is correctly displayed on Home Page Sections:$")
+    public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) {
+        homePage = HomePage.initHomePage();
+        Map<String, String> tabs = dataTable.asMap(String.class, String.class);
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        for (String tab : tabs.keySet()) {
+            if (tabs.get(tab).toLowerCase().equals("visible")) {
+                assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isTrue();
+            } else {
+                assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isFalse();
+            }
+        }
+    }
+
+    @When("^At Home Page I switch to \"(.*)\" tab$")
+    public void atHomePageISwitchToTab(String tabName) {
+        homePage = HomePage.initHomePage();
+        homePage.switchToSectionTab(tabName);
+    }
+
+    @Then("^I am on Alert Details Page and I assign the alert to myself$")
+    public void iAmOnAlertDetailsPageAndIAssignTheAlertToMyself() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.assignAlertToMe();
+    }
+
+    @Then("^I assert that the alert properties are correct:$")
+    public void iAssertThatTheAlertPropertiesAreCorrect(DataTable dataTable) throws Exception {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(alertDetailsManualPage.verifyAlertProperties(map)).isTrue();
     }
+
+    @When("^I select the first alert from My Active Alerts$")
+    public void iSelectTheFirstAlertFromMyActiveAlerts() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = homePage.selectTheFirstAlertOnMyActiveAlertsTab();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+    }
+
+    @When("^I click close button from Key Actions$")
+    public void iClickCloseButtonFromKeyActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickCloseAlertKeyActionButton();
+    }
+
+    @Then("^I assert that there are following options available on Reason Dropdown:$")
+    public void iAssertThatThereAreFollowingOptionsAvailableOnReasonDropdown(DataTable dataTable) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        List<String> options = dataTable.asList(String.class);
+        for (String option : options) {
+            assertThat(selectReasonAndCommentPage.isOptionVisibleOnReasonDropdown(option)).isTrue();
+        }
+    }
+
+    @When("^I click Escalate button from Key Actions$")
+    public void iClickEscalateButtonFromKeyActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickEscalateAlertKeyActionButton();
+    }
+
+    @Then("^I provide reason and comment and click save button:$")
+    public void iProvideReasonAndCommentAndClickSaveButton(DataTable dataTable) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        selectReasonAndCommentPage.provideReasonAndComment(map.get("Reason"), map.get("Comment"));
+        selectReasonAndCommentPage.clickSaveButton();
+    }
+
+    @When("^I select the newest alert from New Alerts L1$")
+    public void iSelectTheNewestAlertFromNewAlertsL1() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = homePage.selectTheNewestAlertFromNewAlertsL1Tab();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+    }
+
+    @When("^I select the first alert from New Escalated Alerts L2$")
+    public void iSelectTheFirstAlertFromNewEscalatedAlertsL2() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = homePage.selectTheFirstAlertFromNewEscalatedAlertsL2Tab();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+    }
+
+    @When("^I click Link Alert to New Case button from Key Actions$")
+    public void iClickLinkAlertToNewCaseButtonFromKeyActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkToNewCaseButton();
+    }
+
+    @When("^I create a new case with the following data:$")
+    public void iCreateANewCaseWithTheFollowingData(DataTable dataTable) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(),
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+        createCasePage.clickContinueButton();
+        createCasePage.clickSaveButton();
+    }
+
+    @Then("^The case is created and I am on alert details page$")
+    public void theCaseIsCreatedAndIAmOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isSuccessLabelDisplayed()).isTrue();
+    }
+
+    @Then("^I assert that new case is displayed on My Active Cases tab$")
+    public void iAssertThatNewCaseIsDisplayedOnMyActiveCasesTab() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isCaseDisplayedOnMyActiveCasesTab(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId))).isTrue();
+    }
+
+
 }

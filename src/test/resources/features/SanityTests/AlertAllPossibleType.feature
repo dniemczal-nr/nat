@@ -1,11 +1,8 @@
-#mvn clean verify -Dtags="@NetRevealCai" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@SanityAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealCai
-@NetRevealSanity
-@P1
-@NoWLM
-@Alerts
+@SanityAlerts
+@Sanity
+
 
 Feature: NetReveal sanity tests - selected type of alerts visible for user
 
@@ -25,6 +22,6 @@ Feature: NetReveal sanity tests - selected type of alerts visible for user
     And I am logging out
 
     Examples:
-      | Type/Sub-Type             | Alert Source |
-      | AML                       |              |
-      | AML - Suspicious Activity |              |
+      | Type/Sub-Type          | Alert Source |
+      | CA - Non Sensitive     |              |
+      | UAR - Other Department |              |

@@ -9,9 +9,16 @@ import org.openqa.selenium.TakesScreenshot;
 import static com.frameworkium.core.ui.tests.BaseUITest.getWebDriver;
 
 public class Hooks {
+    private ScenarioDataContainer scenarioDataContainer;
+
+    public Hooks(ScenarioDataContainer scenarioDataContainer) {
+        this.scenarioDataContainer = scenarioDataContainer;
+    }
 
     @Before
     public void before(Scenario scenario) {
+        scenarioDataContainer.newEmptyScenarioContainer();
+
         System.out.println("------------------------------");
         System.out.println("Starting - " + scenario.getName());
         System.out.println("------------------------------");

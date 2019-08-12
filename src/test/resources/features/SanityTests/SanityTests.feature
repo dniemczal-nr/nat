@@ -1,11 +1,7 @@
-#mvn clean verify -Dtags="@SanityTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@SanityLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SanityTest
-@NetReveal
-@NetRevealCai
-@NetRevealSanity
-@P1
-@NoWLM
+@SanityLogin
+@Sanity
 
 Feature: NetReveal sanity tests
 

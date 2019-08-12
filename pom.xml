@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>1.27.0-Version</version>
+    <version>1.31.0-Version</version>
     <name>NetReveal BEAST</name>
     <description>NetReveal BAE End-to-end Automation System Tests</description>
     <scm>
@@ -56,6 +56,12 @@
         <dependency>
             <groupId>info.cukes</groupId>
             <artifactId>cucumber-testng</artifactId>
+            <version>${info-cukes.version}</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/info.cukes/cucumber-picocontainer -->
+        <dependency>
+            <groupId>info.cukes</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
             <version>${info-cukes.version}</version>
         </dependency>
         <dependency>
@@ -216,7 +222,10 @@
                     <outputXML>true</outputXML>
                     <failOnWarning>true</failOnWarning>
                     <ignoreNonCompile>true</ignoreNonCompile>
-                    <usedDependencies>io.qameta.allure:allure-cucumber-jvm</usedDependencies>
+                    <usedDependencies>
+                        <dependency>io.qameta.allure:allure-cucumber-jvm</dependency>
+                        <dependency>info.cukes:cucumber-picocontainer</dependency>
+                    </usedDependencies>
                 </configuration>
             </plugin>
 

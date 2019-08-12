@@ -83,7 +83,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
@@ -102,7 +102,7 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) {  // last menu option must be clicked
-                    ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
                     waits.waitForElementToBeClickable(menuElement);
                     menuElement.click();
                 } else {
@@ -361,6 +361,15 @@ public class Utils extends BasePage<Utils> {
     public void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
+    }
+
+    public boolean isOptionVisibleOnDropdown(WebElement elementDropdown, String option) {
+        try {
+            new Select(elementDropdown).selectByVisibleText(option);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private List<Integer> splitDate(String date) {
