@@ -197,5 +197,5 @@ Feature: 20 Alert Details Screen
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-#      | WLM Real-Time L1 Investigator 4-eyes Required |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
+      | WLM Real-Time L1 Investigator 4-eyes Required |
