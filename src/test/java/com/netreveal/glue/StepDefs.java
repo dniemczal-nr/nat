@@ -633,6 +633,7 @@ public class StepDefs {
      */
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
     public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField(id);
         allAlertsPage.fillTypeSubType("");
@@ -874,13 +875,13 @@ public class StepDefs {
     }
 
     @When("^I save Alert ID from alert details page$")
-    public void iSaveAlertIDFromAlertDetailsPage() {
+    public void iSaveAlertIdFromAlertDetailsPage() {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
         amlAlertDetailsPage.saveAlertId();
     }
 
     @Then("^I assert that the alert with ID \"(.*)\" is in the list with status \"(.*)\"$")
-    public void iAssertThatTheAlertWithIDIsInTheListWithStatus(String alertId, String status) {
+    public void iAssertThatTheAlertWithIdIsInTheListWithStatus(String alertId, String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.theAlertStatusIs(alertId, status)).isTrue();
     }
