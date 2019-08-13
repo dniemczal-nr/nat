@@ -79,14 +79,14 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                         By.xpath(".//div[contains(@id,\"sectionContent-section\")]/form[2]/table/tbody/tr/td"));
                 waits.waitForElementVisibility(buttons);
             } catch (Exception e) {
-                System.out.println("continue");
+                //System.out.println("continue");
                 continue;
             }
             try {
-                System.out.println("--------- alert id :" + alertId);
+                //System.out.println("--------- alert id :" + alertId);
                 alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             } catch (Exception e) {
-                System.out.println("cant find alert");
+                //System.out.println("cant find alert");
             }
             try {
                 alertIsVisible = alert.isDisplayed();
@@ -94,12 +94,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     break;
                 }
             } catch (Exception e) {
-                System.out.println("alert visible " + alertIsVisible);
+                //System.out.println("alert visible " + alertIsVisible);
             }
             try {
                 nextButton = contextDiv.findElement(By.xpath(".//a[contains(@title,'Go To Next Page')]"));
             } catch (Exception e) {
-                System.out.println("cant find next button !!!");
+                //System.out.println("cant find next button !!!");
                 break;
             }
             try {
