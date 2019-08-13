@@ -1045,10 +1045,10 @@ public class StepDefs {
         selectReasonAndCommentPage.clickSaveButton();
     }
 
-    @When("^I select the newest alert from New Alerts L1$")
-    public void iSelectTheNewestAlertFromNewAlertsL1() throws Exception {
+    @When("^I select the first alert from New Alerts L1$")
+    public void iSelectTheFirstAlertFromNewAlertsL1() throws Exception {
         homePage = HomePage.initHomePage();
-        String alertId = homePage.selectTheNewestAlertFromNewAlertsL1Tab();
+        String alertId = homePage.selectTheFirstAlertFromNewAlertsL1Tab();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
@@ -1090,5 +1090,10 @@ public class StepDefs {
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId))).isTrue();
     }
 
-
+    @When("^I search for and select the alert on New Escalated Alerts L2$")
+    public void iSearchForAndSelectTheAlertOnNewEscalatedAlertsL2() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
+    }
 }
