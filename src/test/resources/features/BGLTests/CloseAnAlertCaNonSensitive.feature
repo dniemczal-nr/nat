@@ -14,7 +14,7 @@ Feature: Close an alert (CA - Non sensitive)
   Scenario: A.2 - Assign to me
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
-    And I select the newest alert from New Alerts L1
+    And I select the first alert from New Alerts L1
     Then I am on Alert Details Page and I assign the alert to myself
     Then I assert that the alert properties are correct:
     #  | status     | In progress         |
