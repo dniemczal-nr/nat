@@ -566,8 +566,6 @@ Feature: Profile access
     When I log into NetReveal as "Auditeur"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-
-    #todo
     And I open first available case
-    Then I assert that access to case data is forbidden
-    And I assert that modification of case fields is forbidden
+    Then I assert that access to Case data is forbidden
+    And I assert that modification of Case fields is forbidden
