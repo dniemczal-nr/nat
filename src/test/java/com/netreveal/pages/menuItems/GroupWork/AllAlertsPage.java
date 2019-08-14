@@ -226,25 +226,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean checkIfActionButtonIsPresent(String viewName, String actionButtonName) {
-        boolean isDisplayed = false;
         List<WebElement> listOfElements;
+        listOfElements = null;
         switch (viewName) {
             case "Generic":
-                listOfElements = driver.findElements(new By.ById(actionButtonsIdsGeneric(actionButtonName)));
-                if (listOfElements.size() != 0) {
-                    isDisplayed = true;
-                }
+                listOfElements = driver.findElements(By.id(actionButtonsIdsGeneric(actionButtonName)));
                 break;
             case "Watch List Manager":
-                listOfElements = driver.findElements(new By.ById(actionButtonsIdsWLM(actionButtonName)));
-                if (listOfElements.size() != 0) {
-                    isDisplayed = true;
-                }
+                listOfElements = driver.findElements(By.id(actionButtonsIdsWLM(actionButtonName)));
                 break;
             default:
                 System.out.println("Available views: Generic, Watch List Manager");
         }
-        return isDisplayed;
+        return !listOfElements.isEmpty();
     }
 
     public void waitForProcessingToFinish() {
@@ -305,24 +299,23 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void checkUnlockedAlertsGenericView(String assigneeName) {
         if (utils.isElementPresent(genericProcessingField)) {
             waitForProcessingToFinish();
-            findTwoUnlockedAlertsWithGivenAssigneeGenericView(assigneeName);
+            findUnlockedNotCheckedNotAssignedToGivenAssigneeAlertGenericView(assigneeName);
         }
     }
 
     public void checkUnlockedAlertsWlmView(String assigneeName) {
         if (utils.isElementPresent(wlmProcessingField)) {
             waitForProcessingToFinish();
-            findTwoUnlockedAlertsWithGivenAssigneeWlmView(assigneeName);
+            findUnlockedNotCheckedNotAssignedToGivenAssigneeAlertWlmView(assigneeName);
         }
     }
 
-    private void findTwoUnlockedAlertsWithGivenAssigneeGenericView(String assigneeName) {
+    private void findUnlockedNotCheckedNotAssignedToGivenAssigneeAlertGenericView(String assigneeName) {
         List<WebElement> tableRowsList = genericViewTable.findElements(By.tagName("tr"));
         int rowNum = 1;
         int maxRowNum = genericViewTable.findElements(By.xpath(sGenericTableXpath + "//tr")).size();
         boolean rowWithLockedAlertFound = true;
-        WebElement checkBox1 = null;
-        WebElement checkBox2 = null;
+        WebElement checkBox = null;
         while (rowWithLockedAlertFound) {
             for (WebElement tableRow : tableRowsList) {
                 if (rowNum > maxRowNum) {
@@ -333,37 +326,26 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 } else {
                     if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2]/img)[" + rowNum + "]"))
                             | driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[7])[" + rowNum + "]"))
-                            .getText().contains(assigneeName)) {
+                            .getText().contains(assigneeName) | utils.isElementPresent(By
+                            .xpath("//tr[contains(@class,\"DTTT_selected selected\")][" + rowNum + "]"))) {
                         rowNum++;
                     } else {
-                        checkBox1 = driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[1])["
+                        checkBox = driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[1])["
                                 + rowNum + "]"));
-                        checkBox1.click();
-                        rowNum++;
-                        if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2]/img)[" + rowNum + "]"))
-                                | driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[7])[" + rowNum + "]"))
-                                .getText().contains(assigneeName)) {
-                            rowNum++;
-                        } else {
-                            checkBox2 = driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[1])["
-                                    + rowNum + "]"));
-                            checkBox2.click();
-                            rowWithLockedAlertFound = false;
-                            break;
-                        }
+                        checkBox.click();
+                        rowWithLockedAlertFound = false;
+                        break;
                     }
                 }
             }
         }
     }
 
-    private void findTwoUnlockedAlertsWithGivenAssigneeWlmView(String assigneeName) {
+    private void findUnlockedNotCheckedNotAssignedToGivenAssigneeAlertWlmView(String assigneeName) {
         List<WebElement> tableRowsList = wlmViewTable.findElements(By.tagName("tr"));
         int rowNum = 1;
         int maxRowNum = wlmViewTable.findElements(By.xpath(sWlmTableXpath + "//tr")).size();
         boolean rowWithLockedAlertFound = true;
-        WebElement checkBox1 = null;
-        WebElement checkBox2 = null;
         while (rowWithLockedAlertFound) {
             for (WebElement tableRow : tableRowsList) {
                 if (rowNum > maxRowNum) {
@@ -374,30 +356,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 } else {
                     if (utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[2]/img)[" + rowNum + "]"))
                             | driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[7])[" + rowNum + "]"))
-                            .getText().contains(assigneeName)) {
+                            .getText().contains(assigneeName) | utils.isElementPresent(By
+                            .xpath("//tr[contains(@class,\"DTTT_selected selected\")][" + rowNum + "]"))) {
                         rowNum++;
                     } else {
-                        checkBox1 = driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[1])["
+                        WebElement checkBox = driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[1])["
                                 + rowNum + "]"));
-                        checkBox1.click();
-                        rowNum++;
-                        if (utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[2]/img)[" + rowNum + "]"))
-                                | driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[7])[" + rowNum + "]"))
-                                .getText().contains(assigneeName)) {
-                            rowNum++;
-                        } else {
-                            checkBox2 = driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[1])["
-                                    + rowNum + "]"));
-                            checkBox2.click();
-                            rowWithLockedAlertFound = false;
-                            break;
-                        }
+                        checkBox.click();
+                        rowWithLockedAlertFound = false;
+                        break;
                     }
                 }
             }
         }
     }
-
 
     private List<WebElement> listOfRowsWithCheckedAlerts() {
         return driver.findElements(By.xpath("//tr[contains(@class,\"DTTT_selected selected\")]"));
