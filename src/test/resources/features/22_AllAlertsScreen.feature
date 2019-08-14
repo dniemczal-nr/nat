@@ -237,7 +237,7 @@ Feature: 22 All Alerts Screen
     Examples:
       | User                        | Status           |
       | WLM Real-Time L1 Supervisor | New              |
-#      | WLM Real-Time L1 Supervisor | Review Requested |
+      | WLM Real-Time L1 Supervisor | Review Requested |
 
   @ignore
   @22-16

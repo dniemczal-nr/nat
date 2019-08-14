@@ -213,20 +213,22 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
     public String findProvidedNotesText() {
         List<WebElement> tableRowsList = notesTable.findElements(By.tagName("tr"));
         int rowNum = 1;
-        WebElement noteTextColumn = notesTable.findElement(By.xpath("(" + sNotesTableXpath + "/tr/td[3])[" + rowNum
-                + "]"));
         boolean rowWithoutProvidedText = true;
         waits.waitForElementVisibility(By.id("topButtons-WLM_AlertNotes_EimInt_v46"));
+        String noteTextColumn = null;
         while (rowWithoutProvidedText) {
             for (WebElement tableRow : tableRowsList) {
-                if (!noteTextColumn.getText().contains("Test")) {
+                if (!driver.findElement(By.xpath("(" + sNotesTableXpath + "/tr/td[3])[" + rowNum
+                        + "]")).getText().contains("Test")) {
                     rowNum++;
                 } else {
+                    noteTextColumn = notesTable.findElement(By.xpath("(" + sNotesTableXpath + "/tr/td[3])[" + rowNum
+                            + "]")).getText();
                     rowWithoutProvidedText = false;
                     break;
                 }
             }
         }
-        return noteTextColumn.getText();
+        return noteTextColumn;
     }
 }
