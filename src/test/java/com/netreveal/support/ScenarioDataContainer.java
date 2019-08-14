@@ -2,17 +2,17 @@ package com.netreveal.support;
 
 import java.util.HashMap;
 
-public class World {
-    private static World instance;
+public class ScenarioDataContainer {
+    private static ScenarioDataContainer instance;
 
-    public static World getInstance() {
+    public static ScenarioDataContainer getInstance() {
         if (instance == null) {
-            instance = new World();
+            instance = new ScenarioDataContainer();
         }
         return instance;
     }
 
-    private World() {
+    private ScenarioDataContainer() {
     }
 
     private HashMap<String, String> container = new HashMap<>();

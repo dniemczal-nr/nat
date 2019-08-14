@@ -4,10 +4,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class SearchEimUser extends CommonNetRevealPage<SearchEimUser> {
-
-    public static SearchEimUser initSearchEimUser() {
-        return new SearchEimUser().get();
+public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
+    public static SearchEimUserPage initSearchEimUser() {
+        return new SearchEimUserPage().get();
     }
 
     @FindBy(id = "EIM_searchEIMUser__EIM_searchEIMUser_userName")

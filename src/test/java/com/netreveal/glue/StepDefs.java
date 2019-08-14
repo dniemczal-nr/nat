@@ -55,7 +55,7 @@ public class StepDefs {
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private EimActionEscalatePage eimActionEscalatePage;
-    private SearchEimUser searchEimUser;
+    private SearchEimUserPage searchEimUserPage;
     private MyActiveAlertsPage myActiveAlertsPage;
 
     @Given("^I open NetReveal Environment$")
@@ -712,32 +712,32 @@ public class StepDefs {
 
     @When("^I search for \"(.*)\" Name in Find User section$")
     public void iSearchForNameInFindUserSection(String userName) {
-        searchEimUser = SearchEimUser.initSearchEimUser();
-        searchEimUser.searchByUserName(userName);
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.searchByUserName(userName);
     }
 
     @When("^I select \"(.*)\" from search results list in Matching Users section$")
     public void iSelectFromSearchResultsListInMatchingUsersSection(String userName) {
-        searchEimUser = SearchEimUser.initSearchEimUser();
-        searchEimUser.chooseUserToAssignAlert(userName);
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.chooseUserToAssignAlert(userName);
     }
 
     @When("^I populate mandatory fields on Action Comment Section$")
     public void iPopulateMandatoryFieldsOnActionCommentSection() {
-        searchEimUser = SearchEimUser.initSearchEimUser();
-        searchEimUser.insertMandatoryComment();
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.insertMandatoryComment();
     }
 
     @When("^I go back to All Alerts screen by clicking Save on Action Comment Section$")
     public void iGoBackToAllAlertsScreenByClickingSaveOnActionCommentSection() {
-        searchEimUser = SearchEimUser.initSearchEimUser();
-        searchEimUser.clickSaveButton();
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.clickSaveButton();
     }
 
     @When("^I go back to Alert Details screen by clicking on Save on Action Comment Section$")
     public void iGoBackToAlertDetailsScreenByClickingSaveOnActionCommentSection() {
-        searchEimUser = SearchEimUser.initSearchEimUser();
-        searchEimUser.clickSaveButton();
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.clickSaveButton();
     }
 
     @Then("^Previously assigned alerts are assigned to \"(.*)\" in Assigned to column and they are in status \"(.*)\"$")
@@ -769,7 +769,6 @@ public class StepDefs {
             default:
                 break;
         }
-
     }
 
     @When("^I select Get next alert Action on Save and save changes$")
@@ -830,5 +829,18 @@ public class StepDefs {
     @Then("^A record is added in the Notes tab$")
     public void aRecordIsAddedInTheNotesTab() {
         assertThat(alertDetailsWlmSwiftPage.findProvidedNotesText().contains("Test"));
+    }
+
+    @When("^I select Assign to me option for an unlocked alert$")
+    public void iSelectAssignToMeOptionForAnUnlockedAlert() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignAnAlertToMe();
+    }
+
+    @Then("^I can see logged user's \"(.*)\" in Assigned To field on Alert Details tab$")
+    public void iCanSeeLoggedUserSAndInAssignedToFieldOnAlertDetailsTab(String name) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.openAlertDetailsTab();
+        assertThat(alertDetailsWlmSwiftPage.getAssignedToValue().contains(name));
     }
 }

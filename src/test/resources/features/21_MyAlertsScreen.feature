@@ -21,7 +21,6 @@ Feature: 21 Alert Details Screen
   @LinkAlertToNewCase
   @MyAlertsScreenGeneric
   @EBE000320-625
-
   Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> action on alert (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -42,7 +41,6 @@ Feature: 21 Alert Details Screen
   @LinkAlertToExistingCase
   @MyAlertsScreenGeneric
   @EBE000320-625
-
   Scenario Outline: 21-2 Verify that logged user with <User> role cannot perform <Action> action on alert (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -63,7 +61,6 @@ Feature: 21 Alert Details Screen
   @LinkAlertToCurrentCase
   @MyAlertsScreenGeneric
   @EBE000320-625
-
   Scenario Outline: 21-3 Verify that logged user with <User> role cannot perform <Action> action on alert (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -90,7 +87,6 @@ Feature: 21 Alert Details Screen
   @ChangingStatus
   @MyAlertsScreenGeneric
   @EBE000320-622
-
   Scenario Outline: 21-7 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Generic View)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -113,7 +109,6 @@ Feature: 21 Alert Details Screen
   @LinkAlertToNewCase
   @MyAlertsScreenWLM
   @EBE000320-625
-
   Scenario Outline: 21-8 Verify that logged user with <User> role cannot perform <Action> action on alert (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -134,7 +129,6 @@ Feature: 21 Alert Details Screen
   @LinkAlertToExistingCase
   @MyAlertsScreenWLM
   @EBE000320-625
-
   Scenario Outline: 21-9 Verify that logged user with <User> role cannot perform <Action> action on alert (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -155,7 +149,6 @@ Feature: 21 Alert Details Screen
   @LinkAlertToCurrentCase
   @MyAlertsScreenWLM
   @EBE000320-625
-
   Scenario Outline: 21-10 Verify that logged user with <User> role cannot perform <Action> action on alert (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -182,7 +175,6 @@ Feature: 21 Alert Details Screen
   @ChangingStatus
   @MyAlertsScreenWLM
   @EBE000320-622
-
   Scenario Outline: 21-14 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu

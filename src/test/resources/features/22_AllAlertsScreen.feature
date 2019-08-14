@@ -22,7 +22,6 @@ Feature: 22 All Alerts Screen
   @LinkAlertToNewCase
   @AllAlertsScreenGeneric
   @EBE000320-625
-
   Scenario Outline: 22-1 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -44,7 +43,6 @@ Feature: 22 All Alerts Screen
   @LinkAlertToExistingCase
   @AllAlertsScreenGeneric
   @EBE000320-625
-
   Scenario Outline: 22-2 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -66,7 +64,6 @@ Feature: 22 All Alerts Screen
   @LinkAlertToCurrentCase
   @AllAlertsScreenGeneric
   @EBE000320-625
-
   Scenario Outline: 22-3 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -89,7 +86,6 @@ Feature: 22 All Alerts Screen
   @NonChangingStatus
   @AllAlertsScreenGeneric
   @EBE000320-623
-
   Scenario Outline: 22-7 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status> (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -132,7 +128,6 @@ Feature: 22 All Alerts Screen
   @ChangingStatus
   @AllAlertsScreenGeneric
   @EBE000320-622
-
   Scenario Outline: 22-8 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Generic view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -154,7 +149,6 @@ Feature: 22 All Alerts Screen
   @LinkAlertToNewCase
   @AllAlertsScreenWLM
   @EBE000320-625
-
   Scenario Outline: 22-9 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -175,7 +169,6 @@ Feature: 22 All Alerts Screen
   @LinkAlertToExistingCase
   @AllAlertsScreenWLM
   @EBE000320-625
-
   Scenario Outline: 22-10 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -196,7 +189,6 @@ Feature: 22 All Alerts Screen
   @LinkAlertToCurrentCase
   @AllAlertsScreenWLM
   @EBE000320-625
-
   Scenario Outline: 22-11 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -219,7 +211,6 @@ Feature: 22 All Alerts Screen
   @NonChangingStatus
   @AllAlertsScreenWLM
   @EBE000320-623
-
   Scenario Outline: 22-15 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status> (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -262,7 +253,6 @@ Feature: 22 All Alerts Screen
   @ChangingStatus
   @AllAlertsScreenWLM
   @EBE000320-622
-
   Scenario Outline: 22-16 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Watch List Manager view)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -303,3 +293,67 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | Add Note | Watch List Manager |
+
+  @ignore
+  @22-18
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Positive
+  @ActionAssignToMe
+  @NonChangingStatus
+  @AllAlertsScreenGeneric
+  @EBE000320-623
+  Scenario Outline: 22-18 Verify that logged user with <User> role can perform Assign to me action on alerts (Generic view)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | New                    |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+    And I select Assign to me option for an unlocked alert
+    Then I can see logged user's "<Name>" in Assigned To field on Alert Details tab
+
+    Examples:
+      | User                                          | Name                                 |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | A L1_ON                              |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             |
+      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required |
+
+  @ignore
+  @22-19
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Positive
+  @ActionAssignToMe
+  @NonChangingStatus
+  @AllAlertsScreenWLM
+  @EBE000320-623
+  Scenario Outline: 22-19 Verify that logged user with <User> role can perform Assign to me action on alerts (Watch List Manager view)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I am providing and submitting a search criteria on WLM All Alerts:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | New                    |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+    And I select Assign to me option for an unlocked alert
+    Then I can see logged user's "<Name>" in Assigned To field on Alert Details tab
+
+    Examples:
+      | User                                          | Name                                 |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | A L1_ON                              |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             |
+      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required |

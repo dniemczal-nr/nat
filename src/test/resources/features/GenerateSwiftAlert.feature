@@ -25,7 +25,7 @@ Feature: Verification of the batch and real-time SWIFT processing
     When I open menu item: "Group Work->Transaction Worklist"
     And I search for an alert with the Transaction Reference: "<transaction reference>"
     Then Searched alert "<transaction reference>" is displayed in Selected Transactions section
-    When I click on the hyperlink of the newest batch alert cgitontaining "<transaction reference>"
+    When I click on the hyperlink of the newest batch alert containing "<transaction reference>"
     Then I see a match in the All Matches section with "<check name>" in Check Name column
     And I see that "<match text>" is highlighted in yellow in the match's entry
 

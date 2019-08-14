@@ -126,19 +126,19 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
     }
 
     public void saveAlertsId() {
-        world.putValue("alertID", getAlertsId());
+        scenarioDataContainer.putValue("alertID", getAlertsId());
     }
 
     public String useSavedAlertsId() {
-        return world.getValue("alertID");
+        return scenarioDataContainer.getValue("alertID");
     }
 
     public void saveAlertsStatus() {
-        world.putValue("alertStatus", getAlertsStatus());
+        scenarioDataContainer.putValue("alertStatus", getAlertsStatus());
     }
 
     public String useSavedAlertsStatus() {
-        return world.getValue("alertStatus");
+        return scenarioDataContainer.getValue("alertStatus");
     }
 
     private String actionButtonsIds(String actionButtonName) {
@@ -189,6 +189,7 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
     }
 
     public void openAlertDetailsTab() {
+        waits.waitForElementVisibility(alertDetailsTab);
         alertDetailsTab.click();
     }
 
@@ -228,7 +229,4 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
         }
         return noteTextColumn.getText();
     }
-
 }
-
-
