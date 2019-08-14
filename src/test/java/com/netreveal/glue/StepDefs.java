@@ -689,8 +689,10 @@ public class StepDefs {
         switch (allAlertsPage.getActualViewName()) {
             case "View: Generic":
                 allAlertsPage.checkUnlockedAlertsGenericView(assigneeName);
+                allAlertsPage.checkUnlockedAlertsGenericView(assigneeName);
                 break;
             case "View: Watch List Manager":
+                allAlertsPage.checkUnlockedAlertsWlmView(assigneeName);
                 allAlertsPage.checkUnlockedAlertsWlmView(assigneeName);
                 break;
             default:
@@ -828,7 +830,7 @@ public class StepDefs {
 
     @Then("^A record is added in the Notes tab$")
     public void aRecordIsAddedInTheNotesTab() {
-        assertThat(alertDetailsWlmSwiftPage.findProvidedNotesText().contains("Test"));
+        assertThat(alertDetailsWlmSwiftPage.findProvidedNotesText()).contains("Test");
     }
 
     @When("^I select Assign to me option for an unlocked alert$")

@@ -216,7 +216,7 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
         WebElement noteTextColumn = notesTable.findElement(By.xpath("(" + sNotesTableXpath + "/tr/td[3])[" + rowNum
                 + "]"));
         boolean rowWithoutProvidedText = true;
-        waits.waitForElementVisibility(new By.ById("topButtons-WLM_AlertNotes_EimInt_v46"));
+        waits.waitForElementVisibility(By.id("topButtons-WLM_AlertNotes_EimInt_v46"));
         while (rowWithoutProvidedText) {
             for (WebElement tableRow : tableRowsList) {
                 if (!noteTextColumn.getText().contains("Test")) {

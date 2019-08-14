@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@21" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @21
+@WLM
 @BasePlat
 @Screens
 @Workflows
