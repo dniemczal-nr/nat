@@ -909,15 +909,20 @@ public class StepDefs {
     @When("^I open first available case$")
     public void iOpenFirstAvailableCase() {
         allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillDateFromField("01/05/2009");
+        allCasesPage.clickSearch();
+        allCasesPage.openFirstAvailableCase();
     }
 
     @Then("^I assert that access to case data is forbidden$")
     public void iAssertThatAccessToCaseDataIsForbidden() {
-        allCasesPage = AllCasesPage.initAllCasesPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAccessToCaseActionsForbidden()).isTrue();
     }
 
     @Then("^I assert that modification of case fields is forbidden$")
     public void iAssertThatModificationOfCaseFieldsIsForbidden() {
-        allCasesPage = AllCasesPage.initAllCasesPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAccessToCaseModificationForbidden()).isTrue();
     }
 }
