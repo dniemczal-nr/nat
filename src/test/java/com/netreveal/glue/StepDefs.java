@@ -432,7 +432,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-    
+
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
@@ -629,7 +629,7 @@ public class StepDefs {
 
     /**
      * @param id - Searched Alert Id,
-     *          if set to "saved" will get this parameter from commonDataContainer.getValue("alertId")
+     *           if set to "saved" will get this parameter from scenarioDataContainer.getValue("alertId")
      */
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
     public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) {
@@ -884,5 +884,45 @@ public class StepDefs {
     public void iAssertThatTheAlertWithIdIsInTheListWithStatus(String alertId, String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.theAlertStatusIs(alertId, status)).isTrue();
+    }
+
+    @When("^I open first available alert$")
+    public void iOpenFirstAvailableAlert() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.clickSearch();
+        allAlertsPage.openFirstAvailableAlert();
+    }
+
+    @Then("^I assert that access to Alert actions is forbidden$")
+    public void iAssertThatAccessToAlertActionsIsForbidden() {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        assertThat(amlAlertDetailsPage.isAccessToAlertActionsForbidden()).isTrue();
+    }
+
+    @Then("^I assert that modification of alert fields is forbidden$")
+    public void iAssertThatModificationOfAlertFieldsIsForbidden() {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        assertThat(amlAlertDetailsPage.isAccessToAlertModificationForbidden()).isTrue();
+    }
+
+    @When("^I open first available case$")
+    public void iOpenFirstAvailableCase() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillDateFromField("01/05/2009");
+        allCasesPage.clickSearch();
+        allCasesPage.openFirstAvailableCase();
+    }
+
+    @Then("^I assert that access to case data is forbidden$")
+    public void iAssertThatAccessToCaseDataIsForbidden() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAccessToCaseActionsForbidden()).isTrue();
+    }
+
+    @Then("^I assert that modification of case fields is forbidden$")
+    public void iAssertThatModificationOfCaseFieldsIsForbidden() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAccessToCaseModificationForbidden()).isTrue();
     }
 }

@@ -550,3 +550,22 @@ Feature: Profile access
       | Administration->Queuing and Routing->Reload Configuration          | not visible |
     And I am on Main Menu
     And I am logging out
+
+  @TC_AUDIT_02
+  Scenario: TC_AUDIT_02
+    When I log into NetReveal as "Auditeur"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I open first available alert
+    Then I assert that access to Alert actions is forbidden
+    And I assert that modification of alert fields is forbidden
+
+
+  @TC_AUDIT_03
+  Scenario: TC_AUDIT_03
+    When I log into NetReveal as "Auditeur"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I open first available case
+    Then I assert that access to Case data is forbidden
+    And I assert that modification of Case fields is forbidden

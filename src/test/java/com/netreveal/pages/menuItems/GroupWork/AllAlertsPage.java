@@ -185,13 +185,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillSearchAlertIdField(String id) {
-        System.out.println(commonDataContainer.getValue("alertId"));
+        System.out.println(scenarioDataContainer.getValue("alertId"));
         if (!utils.isElementPresent(searchAlertId)) {
             searchAlertId = searchAlertIdWlm;
         }
         if (id.toLowerCase().equals("saved")) {
             searchAlertId.clear();
-            searchAlertId.sendKeys(commonDataContainer.getValue("alertId"));
+            searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
         } else {
             searchAlertId.clear();
             searchAlertId.sendKeys(id);
@@ -276,6 +276,40 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             while (row <= 20 && !found) {
                 String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::"
                         + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                if (utils.isElementPresent(warning) && warning.isDisplayed()) {
+                    new Actions(driver).pause(2000)
+                            .moveToElement(backButton)
+                            .click()
+                            .build()
+                            .perform();
+                    row++;
+                } else {
+                    found = true;
+                }
+            }
+            if (!found) {
+                nextResultPage.click();
+                row = 1;
+            }
+        }
+    }
+
+    public void openFirstAlert() {
+        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'ALERT_IDENTIFIER')]/a)[1]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    /**
+     */
+    public void openFirstAvailableAlert() {
+        boolean found = false;
+        int row = 1;
+        while (!found) {
+            while (row <= 20 && !found) {
+                String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
+                        + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)
@@ -387,7 +421,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean theAlertStatusIs(String alertId, String status) {
         if (alertId.toLowerCase().equals("saved")) {
-            alertId = commonDataContainer.getValue("alertId");
+            alertId = scenarioDataContainer.getValue("alertId");
         }
         return utils.isElementPresent(By.xpath("//a[contains(text(),\"" + alertId + "\")]"
                 + "/parent::td"
