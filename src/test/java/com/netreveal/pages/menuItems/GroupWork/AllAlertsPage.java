@@ -617,7 +617,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waitForProcessingToFinish();
                     rowNum = 1;
                 } else {
-                    if (!utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[7]/a)[" + rowNum + "]"))) {
+                    if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2]/img)[" + rowNum + "]"))
+                            | !utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[7]/a)[" + rowNum
+                            + "]"))) {
                         rowNum++;
                     } else {
                         WebElement assignToMeLink = driver.findElement(By.xpath("(" + sGenericTableXpath
@@ -644,15 +646,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waitForProcessingToFinish();
                     rowNum = 1;
                 } else {
-                    if (!utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[7]/a)[" + rowNum + "]"))) {
+                    if (utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[2]/img)[" + rowNum + "]"))
+                            | !utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[7]/a)[" + rowNum + "]"))) {
                         rowNum++;
-                        System.out.println("Went to the next row");
                     } else {
                         WebElement assignToMeLink = driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[7]/a)["
                                 + rowNum + "]"));
-                        System.out.println("Found Assign to me link");
                         assignToMeLink.click();
-                        System.out.println("Clicked on Assign to me link");
                         rowWithLockedAlertFound = false;
                         break;
                     }
@@ -672,9 +672,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "View: Watch List Manager":
                 if (utils.isElementPresent(wlmProcessingField)) {
                     waitForProcessingToFinish();
-                    System.out.println("Processing finished");
                     findUnlockedAlertWithAssignToMeWlm();
-                    System.out.println("Found an alert");
                 }
                 break;
             default:
