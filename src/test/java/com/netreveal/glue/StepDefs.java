@@ -746,20 +746,12 @@ public class StepDefs {
         allAlertsPage.waitForProcessingToFinish();
         switch (allAlertsPage.getActualViewName()) {
             case "View: Generic":
-                System.out.println(allAlertsPage.getAssignedAlert1AssigneeGenericView());
-                System.out.println(allAlertsPage.getAssignedAlert1StatusGenericView());
-                System.out.println(allAlertsPage.getAssignedAlert2AssigneeGenericView());
-                System.out.println(allAlertsPage.getAssignedAlert2StatusGenericView());
                 assertThat(allAlertsPage.getAssignedAlert1AssigneeGenericView()).matches(userName);
                 assertThat(allAlertsPage.getAssignedAlert1StatusGenericView()).matches(status);
                 assertThat(allAlertsPage.getAssignedAlert2AssigneeGenericView()).matches(userName);
                 assertThat(allAlertsPage.getAssignedAlert2StatusGenericView()).matches(status);
                 break;
             case "View: Watch List Manager":
-                System.out.println(allAlertsPage.getAssignedAlert1AssigneeWlmView());
-                System.out.println(allAlertsPage.getAssignedAlert1StatusWlmView());
-                System.out.println(allAlertsPage.getAssignedAlert2AssigneeWlmView());
-                System.out.println(allAlertsPage.getAssignedAlert2StatusWlmView());
                 assertThat(allAlertsPage.getAssignedAlert1AssigneeWlmView()).matches(userName);
                 assertThat(allAlertsPage.getAssignedAlert1StatusWlmView()).matches(status);
                 assertThat(allAlertsPage.getAssignedAlert2AssigneeWlmView()).matches(userName);

@@ -388,10 +388,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String checkedAlertRow2 = listOfCheckedRows().get(1).getText();
         String[] parts1 = checkedAlertRow1.split(" ");
         String checkedAlertId1 = parts1[0];
-        System.out.println(checkedAlertId1);
         String[] parts2 = checkedAlertRow2.split(" ");
         String checkedAlertId2 = parts2[0];
-        System.out.println(checkedAlertId2);
         scenarioDataContainer.putValue("checkedAlertId1", checkedAlertId1);
         scenarioDataContainer.putValue("checkedAlertId2", checkedAlertId2);
     }
