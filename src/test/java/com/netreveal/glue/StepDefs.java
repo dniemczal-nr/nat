@@ -628,7 +628,6 @@ public class StepDefs {
     public void iSwitchAllAlertsScreenViewTo(String viewName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeView(viewName);
-        assertThat(allAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
     @Then("^On Alert Details screen I see \"(.*)\" button in Key Actions section$")
@@ -688,12 +687,10 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         switch (allAlertsPage.getActualViewName()) {
             case "View: Generic":
-                allAlertsPage.checkUnlockedAlertsGenericView(assigneeName);
-                allAlertsPage.checkUnlockedAlertsGenericView(assigneeName);
+                allAlertsPage.check2AlertsUnlockedNotAssignedToGivenAssigneeGenericView(assigneeName);
                 break;
             case "View: Watch List Manager":
-                allAlertsPage.checkUnlockedAlertsWlmView(assigneeName);
-                allAlertsPage.checkUnlockedAlertsWlmView(assigneeName);
+                allAlertsPage.check2AlertsUnlockedNotAssignedToGivenAssigneeWlmView(assigneeName);
                 break;
             default:
                 break;
