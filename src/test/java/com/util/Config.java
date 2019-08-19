@@ -156,6 +156,38 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
+    public static String getUserDataWlmRtL1Investigator4EyesOnUsername() {
+        return getProperty(sUserDataWlmRtL1Investigator4EyesOnUsername, false);
+    }
+
+    public static String getUserDataWlmRtL1Investigator4EyesOnPassword() {
+        return getProperty(sUserDataWlmRtL1Investigator4EyesOnPassword, false);
+    }
+
+    public static String getUserDataWlmRtL1Investigator4EyesOffUsername() {
+        return getProperty(sUserDataWlmRtL1Investigator4EyesOffUsername, false);
+    }
+
+    public static String getUserDataWlmRtL1Investigator4EyesOffPassword() {
+        return getProperty(sUserDataWlmRtL1Investigator4EyesOffPassword, false);
+    }
+
+    public static String getUserDataWlmRtL1Investigator4EyesRequiredUsername() {
+        return getProperty(sUserDataWlmRtL1Investigator4EyesRequiredUsername, false);
+    }
+
+    public static String getUserDataWlmRtL1Investigator4EyesRequiredPassword() {
+        return getProperty(sUserDataWlmRtL1Investigator4EyesRequiredPassword, false);
+    }
+
+    public static String getUserDataWlmRtL1SupervisorUsername() {
+        return getProperty(sUserDataWlmRtL1SupervisorUsername, false);
+    }
+
+    public static String getUserDataWlmRtL1SupervisorPassword() {
+        return getProperty(sUserDataWlmRtL1SupervisorPassword, false);
+    }
+
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
     }

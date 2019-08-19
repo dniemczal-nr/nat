@@ -1,11 +1,11 @@
 #mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@20-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0623
 
 @20
+@WLM
 @Workflows
 @Permissions
 @AlertDetailsScreen
-@EBE000320-622
-@EBE000320-623
 
 Feature: 20 Alert Details Screen
 
@@ -21,24 +21,23 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionEscalate
   @ChangingStatus
+  @EBE000320-622
   Scenario Outline: 20-11 Verify that logged user with <User> role can Escalate an alert (<Status Before> -> <Status After>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2018      |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-      | Type/Sub-Type          | WLM             |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I see "Escalate" button in Key Actions section
     When I go to EIM: screen by clicking on "Escalate" button
-    And I select Get next alert Action on Save
-    And I go to EIM: E-Mail Report Send screen by clicking on Save on Action Comment Section
-    And I populate mandatory fields and Save changes
-    And I search for an alert I've changed the status for in DB
-    Then The alert is in status "<Status After>"
+    And I select Get next alert Action on Save and save changes
+    Then The alert I've changed the status for is in status "<Status After>"
 
     Examples:
       | User                                          | Status Before    | Status After |
@@ -47,7 +46,6 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Pending 2    |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Pending 2    |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Pending 2    |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Pending 2    |
 
   @ignore
   @20-12
@@ -58,16 +56,18 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionAssign
   @NonChangingStatus
+  @EBE000320-623
   Scenario Outline: 20-12 Verify that logged user with <User> role can Assign an alert to another user (<Status> -> <Status>, Assigned)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status>   |
-      | Type/Sub-Type          | WLM        |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I see "Assign" button in Key Actions section
     When I go to Search EIM User screen by clicking on Assign button
@@ -92,22 +92,23 @@ Feature: 20 Alert Details Screen
   @Positive
   @ActionRelease
   @ChangingStatus
+  @EBE000320-622
   Scenario Outline: 20-13 Verify that logged user with <User> role can Release an alert (<Status Before> -> <Status After>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2018      |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-      | Type/Sub-Type          | WLM             |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I see "Release" button in Key Actions section
     When I go to EIM: screen by clicking on "Release" button
-    And I select Get next alert Action on Save
-    And I search for an alert I've changed the status for in DB
-    Then The alert is in status "<Status After>"
+    And I select Get next alert Action on Save and save changes
+    And The alert I've changed the status for is in status "<Status After>"
 
     Examples:
       | User                                          | Status Before    | Status After     |
@@ -116,8 +117,6 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Released         |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Released         |
-
 
   @ignore
   @20-14
@@ -129,17 +128,23 @@ Feature: 20 Alert Details Screen
   @ActionRequestBlock
   @ActionRequestTransactionInformation
   @ActionBlock
+  @ActionRelease
+  @ActionEscalate
+  @ActionAssign
   @ChangingStatus
+  @NonChangingStatus
+  @EBE000320-622
   Scenario Outline: 20-14 Verify that logged user with <User> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status>   |
-      | Type/Sub-Type          | WLM        |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I don't see "<Button>" button in Key Actions section
 
@@ -148,9 +153,50 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Request Block                   |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Request Transaction Information |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Block                           |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Assign                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Assign                          |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Request Block                   |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Request Transaction Information |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Block                           |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Assign                          |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Assign                          |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Request Block                   |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Request Transaction Information |
       | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Block                           |
+      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Assign                          |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Assign                          |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Escalate                        |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Release                         |
+
+  @ignore
+  @20-15
+  @NetReveal
+  @P2
+  @TssLevel
+  @WorkflowLevel1
+  @Positive
+  @ActionAddNote
+  @NonChangingStatus
+  @EBE000320-623
+  Scenario Outline: 20-15 Verify that logged user with <User> role can Add Note to an alert
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | New                    |
+    And I open the first not locked alert from the search results list
+    And I go to Notes tab
+    Then I can see the "Add Note" icon
+    When I click on Add a note to alert icon, populate the text field on Add Note pop-up and save changes
+    Then A record is added in the Notes tab
+
+    Examples:
+      | User                                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
+      | WLM Real-Time L1 Investigator 4-eyes Required |

@@ -1,6 +1,7 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
@@ -25,6 +26,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     @FindBy(name = "FTS_SEARCH_TEXT")
     private WebElement ftsSearchTextBox;
+
+    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     public Utils utils = new Utils();
 
