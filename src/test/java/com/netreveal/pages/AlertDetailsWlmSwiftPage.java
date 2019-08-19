@@ -32,14 +32,23 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
     @FindBy(id = "WLM_AlertDetailsSWIFT_EimInt_v46tab")
     private WebElement alertDetailsTab;
 
+    @FindBy(xpath = "//div[@id=\"sectionContent-section3373\"]//tr[1]/td[1]/span[2]")
+    private WebElement alertsIdQa;
+
+    @FindBy(xpath = "//div[@id=\"sectionContent-section3373\"]//tr[7]/td[1]/span[2]")
+    private WebElement assignedToQa;
+
+    @FindBy(xpath = "//div[@id=\"sectionContent-section3373\"]//tr[2]/td[1]/span[2]")
+    private WebElement alertsStatusQa;
+
     @FindBy(xpath = "//div[@id=\"sectionContent-section3447\"]//tr[1]/td[1]/span[2]")
-    private WebElement alertsID;
+    private WebElement alertsIdDev;
 
     @FindBy(xpath = "//div[@id=\"sectionContent-section3447\"]//tr[7]/td[1]/span[2]")
-    private WebElement assignedTo;
+    private WebElement assignedToDev;
 
     @FindBy(xpath = "//div[@id=\"sectionContent-section3447\"]//tr[2]/td[1]/span[2]")
-    private WebElement alertsStatus;
+    private WebElement alertsStatusDev;
 
     @FindBy(id = "WLM_AlertNotes_EimInt_v46tab")
     private WebElement notesTab;
@@ -53,10 +62,23 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
     @FindBy(id = "WLM__Alert_AddNote_EimInt_v46WLM__Alert_AddNote_Save_EimInt_v4610_spanicon")
     private WebElement saveNoteButton;
 
+    @FindBy(id = "load")
+    private WebElement processingField;
+
     @FindBy(xpath = sNotesTableXpath)
     private WebElement notesTable;
 
     private static final String sNotesTableXpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody";
+
+    public void waitForProcessingToFinish() {
+        try {
+            if (utils.isElementPresent(processingField)) {
+                waits.waitForElementInvisibility(processingField);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
 
     public String getKeyActionStatus() {
         waits.waitForElementVisibility(keyActionStatus);
@@ -114,15 +136,23 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
     }
 
     private String getAlertsId() {
-        waits.waitForElementVisibility(alertDetailsTab);
-        alertDetailsTab.click();
-        waits.waitForElementVisibility(alertsID);
-        return alertsID.getText();
+        if (utils.isElementPresent(By.id("sectionContent-section3373"))) {
+            waits.waitForElementVisibility(alertsIdQa);
+            return alertsIdQa.getText();
+        } else {
+            waits.waitForElementVisibility(alertsIdDev);
+            return alertsIdDev.getText();
+        }
     }
 
     private String getAlertsStatus() {
-        waits.waitForElementVisibility(alertsStatus);
-        return alertsStatus.getText();
+        if (utils.isElementPresent(By.id("sectionContent-section3373"))) {
+            waits.waitForElementVisibility(alertsStatusQa);
+            return alertsStatusQa.getText();
+        } else {
+            waits.waitForElementVisibility(alertsStatusDev);
+            return alertsStatusDev.getText();
+        }
     }
 
     public void saveAlertsId() {
@@ -191,11 +221,19 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
     public void openAlertDetailsTab() {
         waits.waitForElementVisibility(alertDetailsTab);
         alertDetailsTab.click();
+        waitForProcessingToFinish();
     }
 
+
     public String getAssignedToValue() {
-        waits.waitForElementVisibility(assignedTo);
-        return assignedTo.getText();
+        if (utils.isElementPresent(By.id("sectionContent-section3373"))) {
+            waits.waitForElementVisibility(assignedToQa);
+            return assignedToQa.getText();
+        } else {
+            waits.waitForElementVisibility(assignedToDev);
+            return assignedToDev.getText();
+        }
+
     }
 
     public void goToNotesTab() {

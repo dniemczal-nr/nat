@@ -634,6 +634,7 @@ public class StepDefs {
     @Then("^On Alert Details screen I see \"(.*)\" button in Key Actions section$")
     public void onAlertDetailsScreenISeeButtonInKeyActionsSection(String button) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.openAlertDetailsTab();
         alertDetailsWlmSwiftPage.saveAlertsId();
         alertDetailsWlmSwiftPage.saveAlertsStatus();
         switch (button) {
