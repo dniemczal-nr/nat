@@ -439,7 +439,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waitForProcessingToFinish();
                 rowNum = 1;
             } else {
-                if (!driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[3]/a)[" + rowNum + "]"))
+                if (!driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[3]/a)[" + rowNum + "]"))
                         .getText().equals(getAssignedAlertsId1())) {
                     rowNum++;
                 } else {
@@ -489,7 +489,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waitForProcessingToFinish();
                 rowNum = 1;
             } else {
-                if (!driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[3]/a)[" + rowNum + "]"))
+                if (!driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[3]/a)[" + rowNum + "]"))
                         .getText().equals(getAssignedAlertsId1())) {
                     rowNum++;
                 } else {
@@ -539,7 +539,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waitForProcessingToFinish();
                 rowNum = 1;
             } else {
-                if (!driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[3]/a)[" + rowNum + "]"))
+                if (!driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[3]/a)[" + rowNum + "]"))
                         .getText().equals(getAssignedAlertsId2())) {
                     rowNum++;
                 } else {
@@ -589,7 +589,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waitForProcessingToFinish();
                 rowNum = 1;
             } else {
-                if (!driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[3]/a)[" + rowNum + "]"))
+                if (!driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[3]/a)[" + rowNum + "]"))
                         .getText().equals(getAssignedAlertsId2())) {
                     rowNum++;
                 } else {
