@@ -89,11 +89,11 @@ Feature: 20 Alert Details Screen
     Then The alert I've changed the status for is in status "<Status After>"
     Examples:
       | User                                          | Status Before    | Status After |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending      |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Pending      |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Pending      |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Pending      |
-      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Pending      |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Pending 2    |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Pending 2    |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Pending 2    |
+      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Pending 2    |
 
   @ignore
   @20-12
