@@ -44,11 +44,23 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_next")
     private WebElement nextPage;
 
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_spanicon")
+    private WebElement toolbarMyCases;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button20_spanicon")
+    private WebElement toolbarCreateNewCase;
+
     private static final String sGenericTableXpath = "//table[@id=\"EIM_MyAlertsSearchResults_interactiveListTable\"]"
             + "//tbody";
 
     private static final String sWlmTableXpath = "//table[@id=\"NORD_WLM_MyAlertsSearchResults_interactiveListTable\"]"
             + "//tbody";
+
+    private static final String toolbarMyCasesId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_"
+            + "spanicon";
+
+    private static final String toolbarCreateNewCaseId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_"
+            + "button20_spanicon";
 
     public String getActualViewName() {
         return viewButton.getText();
@@ -91,6 +103,12 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Add Note":
                 buttonId = addNoteButtonId;
                 break;
+            case "My Cases":
+                buttonId = toolbarMyCasesId;
+                break;
+            case "Create New Case":
+                buttonId = toolbarCreateNewCaseId;
+                break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
                         + "Link to the current Case, Add Note");
@@ -116,6 +134,12 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 break;
             case "Add Note":
                 buttonId = addNoteButtonId;
+                break;
+            case "My Cases":
+                buttonId = toolbarMyCasesId;
+                break;
+            case "Create New Case":
+                buttonId = toolbarCreateNewCaseId;
                 break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
