@@ -292,6 +292,10 @@ Feature: 21 Alert Details Screen
     Then On "Generic" My Alerts screen I don't see "<Button>" button in Matching Alerts section
 
     Examples:
-      | User                                      | Button          |
-      | WLM Real-Time L1 Investigator (4-eyes ON) | My Cases        |
-      | WLM Real-Time L1 Investigator (4-eyes ON) | Create New Case |
+      | User                                          | Button          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | My Cases        |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | My Cases        |
+      | WLM Real-Time L1 Investigator 4-eyes Required | My Cases        |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create New Case |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create New Case |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Create New Case |
