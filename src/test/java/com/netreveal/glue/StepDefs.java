@@ -699,7 +699,7 @@ public class StepDefs {
     }
 
     @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column$")
-    public void iSelectAnUnlockedAlertsWithoutValueInAssignedToColumn(String assigneeName) {
+    public void iSelectAnUnlockedAlertWithoutValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         switch (allAlertsPage.getActualViewName()) {
             case "View: Generic":
