@@ -242,23 +242,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void waitForProcessingToFinish() {
-        switch (getActualViewName()) {
-            case "View: Generic":
-                try {
+        try {
+            switch (getActualViewName()) {
+                case "View: Generic":
                     waits.waitForElementVisibility(genericProcessingField);
                     waits.waitForElementInvisibility(genericProcessingField);
-                } catch (Exception ignored) {
-                }
-                break;
-            case "View: Watch List Manager":
-                try {
+                    break;
+                case "View: Watch List Manager":
                     waits.waitForElementVisibility(wlmProcessingField);
                     waits.waitForElementInvisibility(wlmProcessingField);
-                } catch (Exception ignored) {
-                }
-                break;
-            default:
-                break;
+                    break;
+                default:
+                    break;
+            }
+        } catch (Exception ignored) {
         }
     }
 
@@ -308,6 +305,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(wlmProcessingField)) {
             waitForProcessingToFinish();
             findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeWlmView(assigneeName);
+            findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeWlmView(assigneeName);
+        }
+    }
+
+    public void checkAlertUnlockedNotAssignedToGivenAssigneeGenericView(String assigneeName) {
+        if (utils.isElementPresent(genericProcessingField)) {
+            waitForProcessingToFinish();
+            findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeGenericView(assigneeName);
+        }
+    }
+
+    public void checkAlertUnlockedNotAssignedToGivenAssigneeWlmView(String assigneeName) {
+        if (utils.isElementPresent(wlmProcessingField)) {
+            waitForProcessingToFinish();
             findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeWlmView(assigneeName);
         }
     }

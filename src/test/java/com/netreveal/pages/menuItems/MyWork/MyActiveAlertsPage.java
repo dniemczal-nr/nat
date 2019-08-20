@@ -29,6 +29,27 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             + "spanicon")
     private WebElement watchListManagerViewButton;
 
+    @FindBy(xpath = sGenericTableXpath)
+    private WebElement genericViewTable;
+
+    @FindBy(xpath = sWlmTableXpath)
+    private WebElement wlmViewTable;
+
+    @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable")
+    private WebElement genericProcessingField;
+
+    @FindBy(id = "NORD_WLM_MyAlertsSearchResults_interactiveListTable")
+    private WebElement wlmProcessingField;
+
+    @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_next")
+    private WebElement nextPage;
+
+    private static final String sGenericTableXpath = "//table[@id=\"EIM_MyAlertsSearchResults_interactiveListTable\"]"
+            + "//tbody";
+
+    private static final String sWlmTableXpath = "//table[@id=\"NORD_WLM_MyAlertsSearchResults_interactiveListTable\"]"
+            + "//tbody";
+
     public String getActualViewName() {
         return viewButton.getText();
     }
@@ -123,5 +144,60 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 System.out.println("Available views: Generic, Watch List Manager");
         }
         return isDisplayed;
+    }
+
+    public void waitForProcessingToFinish() {
+        try {
+            switch (getActualViewName()) {
+                case "View: Generic":
+                    waits.waitForElementVisibility(genericProcessingField);
+                    waits.waitForElementInvisibility(genericProcessingField);
+                    break;
+                case "View: Watch List Manager":
+                    waits.waitForElementVisibility(wlmProcessingField);
+                    waits.waitForElementInvisibility(wlmProcessingField);
+                    break;
+                default:
+                    break;
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    private int numberOfAlertsWithGivenStatus(String status) {
+        List<WebElement> listOfAlerts = driver.findElements(By
+                .xpath("//td[contains(text(),\"" + status + "\")]"));
+        boolean noAlertsFound = true;
+        while (noAlertsFound) {
+            if (listOfAlerts.isEmpty()) {
+                if (!utils.isElementPresent(By.xpath("//a[@class='fg-button ui-button ui-state-default "
+                        + "next ui-state-disabled']"))) {
+                    nextPage.click();
+                    waitForProcessingToFinish();
+                } else {
+                    break;
+                }
+            } else {
+                noAlertsFound = false;
+            }
+        }
+        return driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).size();
+    }
+
+    public int getNumberOfAlertsWithGivenStatus(String viewName, String status) {
+        int numberOfAlerts = 0;
+        switch (viewName) {
+            case "Generic":
+                waits.waitForElementVisibility(genericViewTable);
+                numberOfAlerts = numberOfAlertsWithGivenStatus(status);
+                break;
+            case "Watch List Manager":
+                waits.waitForElementVisibility(wlmViewTable);
+                numberOfAlerts = numberOfAlertsWithGivenStatus(status);
+                break;
+            default:
+                break;
+        }
+        return numberOfAlerts;
     }
 }
