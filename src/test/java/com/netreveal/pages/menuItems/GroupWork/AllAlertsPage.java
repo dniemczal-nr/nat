@@ -275,11 +275,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waitForProcessingToFinish();
                     rowNum = 1;
                 } else {
-                    if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2]/img)[" + rowNum + "]"))) {
+                    if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2])[" + rowNum + "]/img"))) {
                         rowNum++;
                     } else {
-                        WebElement alertLink = driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[3]/a)["
-                                + rowNum + "]"));
+                        WebElement alertLink = driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[3])["
+                                + rowNum + "]/a"));
                         alertLink.click();
                         rowWithLockedAlertFound = false;
                         break;
@@ -326,7 +326,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waitForProcessingToFinish();
                     rowNum = 1;
                 } else {
-                    if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2]/img)[" + rowNum + "]"))
+                    if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2])[" + rowNum + "]/img"))
                             | driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[7])[" + rowNum + "]"))
                             .getText().contains(assigneeName) | !driver.findElements(By
                             .xpath("//tr[" + rowNum + "][contains(@class,\"DTTT_selected selected\")]")).isEmpty()) {
@@ -356,7 +356,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waitForProcessingToFinish();
                     rowNum = 1;
                 } else {
-                    if (utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[2]/img)[" + rowNum + "]"))
+                    if (utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[2])[" + rowNum + "]/img"))
                             | driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[7])[" + rowNum + "]"))
                             .getText().contains(assigneeName) | !driver.findElements(By
                             .xpath("//tr[" + rowNum + "][contains(@class,\"DTTT_selected selected\")]")).isEmpty()) {
@@ -615,13 +615,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waitForProcessingToFinish();
                     rowNum = 1;
                 } else {
-                    if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2]/img)[" + rowNum + "]"))
-                            | !utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[7]/a)[" + rowNum
-                            + "]"))) {
+                    if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2])[" + rowNum + "]/img"))
+                            | !utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[7])[" + rowNum
+                            + "]/a"))) {
                         rowNum++;
                     } else {
                         WebElement assignToMeLink = driver.findElement(By.xpath("(" + sGenericTableXpath
-                                + "//td[7]/a)[" + rowNum + "]"));
+                                + "//td[7])[" + rowNum + "]/a"));
                         assignToMeLink.click();
                         rowWithLockedAlertFound = false;
                         break;
@@ -644,12 +644,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waitForProcessingToFinish();
                     rowNum = 1;
                 } else {
-                    if (utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[2]/img)[" + rowNum + "]"))
-                            | !utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[7]/a)[" + rowNum + "]"))) {
+                    if (utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[2])[" + rowNum + "]/img"))
+                            | !utils.isElementPresent(By.xpath("(" + sWlmTableXpath + "//td[7])[" + rowNum + "]/a"))) {
                         rowNum++;
                     } else {
-                        WebElement assignToMeLink = driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[7]/a)["
-                                + rowNum + "]"));
+                        WebElement assignToMeLink = driver.findElement(By.xpath("(" + sWlmTableXpath + "//td[7])["
+                                + rowNum + "]/a"));
                         assignToMeLink.click();
                         rowWithLockedAlertFound = false;
                         break;
