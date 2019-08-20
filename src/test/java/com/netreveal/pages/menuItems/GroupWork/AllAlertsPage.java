@@ -313,14 +313,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (utils.isElementPresent(genericProcessingField)) {
             waitForProcessingToFinish();
             findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeGenericView(assigneeName);
-            findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeGenericView(assigneeName);
         }
     }
 
     public void checkAlertUnlockedNotAssignedToGivenAssigneeWlmView(String assigneeName) {
         if (utils.isElementPresent(wlmProcessingField)) {
             waitForProcessingToFinish();
-            findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeWlmView(assigneeName);
             findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeWlmView(assigneeName);
         }
     }
