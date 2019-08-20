@@ -12,6 +12,55 @@ Feature: 20 Alert Details Screen
   Background:
     Given I open NetReveal Environment
 
+
+  Scenario Outline: 20-1 Verify that logged user can't see My Cases button in Alert Details screen toolbar
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I am providing and submitting a search criteria on WLM All Alerts:
+      | field                  | value           |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Alert Source           | <Alert Source>  |
+      | Created Between (From) | 01/01/2018      |
+      | Active/Inactive        | Active          |
+      | Data Source            | <Data Source>   |
+    And I open the first not locked alert from the search results list
+    Then On Alert Details screen I don't see "My Cases button" on toolbar
+    And On Alert Details screen I don't see "Create New Case button" on toolbar
+    Examples:
+      | User                                      | Alert Source | Type/Sub-Type          | Data Source |
+      | WLM Real-Time L1 Investigator (4-eyes ON) | Real Time    | Filtering Transactions | SWIFT       |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time     | WLM           | SWIFT_MX_SEPA_IN |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time     | WLM           | Subject          |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Batch         | WLM           | SWIFT            |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Batch         | WLM           | SWIFT_MX_SEPA_IN |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Batch         | WLM           | Subject          |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Single Lookup | WLM           | SWIFT            |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Single Lookup | WLM           | SWIFT_MX_SEPA_IN |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Single Lookup | WLM           | Subject          |
+#
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Real Time     | WLM           | SWIFT            |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Real Time     | WLM           | SWIFT_MX_SEPA_IN |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Real Time     | WLM           | Subject          |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Batch         | WLM           | SWIFT            |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Batch         | WLM           | SWIFT_MX_SEPA_IN |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Batch         | WLM           | Subject          |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Single Lookup | WLM           | SWIFT            |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Single Lookup | WLM           | SWIFT_MX_SEPA_IN |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Single Lookup | WLM           | Subject          |
+#
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Real Time     | WLM           | SWIFT            |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Real Time     | WLM           | SWIFT_MX_SEPA_IN |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Real Time     | WLM           | Subject          |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Batch         | WLM           | SWIFT            |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Batch         | WLM           | SWIFT_MX_SEPA_IN |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Batch         | WLM           | Subject          |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Single Lookup | WLM           | SWIFT            |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Single Lookup | WLM           | SWIFT_MX_SEPA_IN |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Single Lookup | WLM           | Subject          |
+
+
   @ignore
   @20-11
   @NetReveal
@@ -38,7 +87,6 @@ Feature: 20 Alert Details Screen
     When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
     Then The alert I've changed the status for is in status "<Status After>"
-
     Examples:
       | User                                          | Status Before    | Status After |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending      |

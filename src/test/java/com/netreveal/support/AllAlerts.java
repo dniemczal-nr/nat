@@ -2,12 +2,15 @@ package com.netreveal.support;
 
 import org.openqa.selenium.WebElement;
 
+import java.util.Optional;
+
 public class AllAlerts {
     private String typeSubType;
     private String alertSource;
     private String createdBetweenFrom;
     private String activeInactive;
     private String status;
+    private String dataSource;
 
     void setValues(String field, String value) {
         switch (field) {
@@ -25,6 +28,9 @@ public class AllAlerts {
                 break;
             case "Status":
                 status = value;
+                break;
+            case "Data Source":
+                dataSource = value;
                 break;
             default:
                 break;
@@ -48,7 +54,11 @@ public class AllAlerts {
     }
 
     public String getStatus() {
-        return status;
+        return Optional.ofNullable(status).orElse("");
+    }
+
+    public String getDataSource() {
+        return dataSource;
     }
 
     public void fillTextField(WebElement field, String text) {

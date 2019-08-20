@@ -6,7 +6,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
-public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWlmSwiftPage> {
+public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSwiftPage> {
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
     }
@@ -55,6 +55,13 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
 
     @FindBy(xpath = sNotesTableXpath)
     private WebElement notesTable;
+
+    @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1684_button20")
+    private WebElement toolbarCreateNewCaseButton;
+
+    @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1683_button50_spanicon")
+    private WebElement toolbarMyCases;
+
 
     private static final String sNotesTableXpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody";
 
@@ -231,4 +238,22 @@ public class AlertDetailsWlmSwiftPage extends CommonNetRevealPage<AlertDetailsWl
         }
         return noteTextColumn;
     }
+
+    @Override
+    public boolean isButtonOnToolbarVisible(String buttonName) {
+        boolean isVisible;
+        switch (buttonName) {
+            case "Create New Case":
+                isVisible = toolbarCreateNewCaseButton.isDisplayed();
+                break;
+            case "My Cases":
+                isVisible = toolbarCreateNewCaseButton.isDisplayed();
+                break;
+            default:
+                System.out.println("Toolbar button not found");
+                throw new IllegalArgumentException();
+        }
+        return isVisible;
+    }
+
 }

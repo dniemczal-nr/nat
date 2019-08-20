@@ -90,6 +90,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "WLM_AlertsSearch__STATUS_ID")
     private WebElement statusDropDownWLM;
 
+    @FindBy(id = "WLM_AlertsSearch__AT_DATASOURCE_ID")
+    private WebElement dataSourceDropDownWLM;
+
     @FindBy(xpath = sGenericTableXpath)
     private WebElement genericViewTable;
 
@@ -149,6 +152,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         allAlerts.fillTextField(createdBetweenFromTextboxWLM, allAlerts.getCreatedBetweenFrom());
         selectElementByVisibleText(activeInactiveDropDownWLM, allAlerts.getActiveInactive());
         selectElementByVisibleText(statusDropDownWLM, allAlerts.getStatus());
+        selectElementByVisibleText(dataSourceDropDownWLM, allAlerts.getDataSource());
     }
 
     public String getActualViewName() {

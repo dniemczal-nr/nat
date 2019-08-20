@@ -57,6 +57,7 @@ public class StepDefs {
     private EimActionEscalatePage eimActionEscalatePage;
     private SearchEimUserPage searchEimUserPage;
     private MyActiveAlertsPage myActiveAlertsPage;
+    private AlertDetailsPage alertDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -609,6 +610,14 @@ public class StepDefs {
     @When("^I open the first not locked alert from the search results list$")
     public void iOpenTheFirstNotLockedAlertFromTheSearchResultsList() {
         allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
+        switch (allAlertsPage.getFooter().getText()) {
+            case "WLM__RTAlertDetails_Swift_EimInt_v46":
+                alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+                break;
+            default:
+                System.out.println("Can't find alert details page implementation ");
+                throw new IllegalStateException();
+        }
     }
 
     @When("^I switch My Active Alerts screen view to \"(.*)\"$")
@@ -844,5 +853,10 @@ public class StepDefs {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetailsWlmSwiftPage.openAlertDetailsTab();
         assertThat(alertDetailsWlmSwiftPage.getAssignedToValue().contains(name));
+    }
+
+    @Then("^On Alert Details screen I don't see \"(.*)\" on toolbar$")
+    public void onAlertDetailsScreenIDonTSeeOnToolbar(String buttonName) {
+        assertThat(alertDetailsPage.isButtonOnToolbarVisible(buttonName)).isFalse();
     }
 }
