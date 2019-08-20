@@ -834,4 +834,12 @@ public class StepDefs {
         alertDetailsWlmSwiftPage.openAlertDetailsTab();
         assertThat(alertDetailsWlmSwiftPage.getAssignedToValue().contains(name));
     }
+
+    @Then("^On \"(.*)\" My Alerts screen I see TSS alert in status \"(.*)\"$")
+    public void onMyAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        System.out.println("Number of alerts found: " + myActiveAlertsPage
+                .getNumberOfAlertsWithGivenStatus(viewName, status));
+        assertThat(myActiveAlertsPage.getNumberOfAlertsWithGivenStatus(viewName, status)).isAtLeast(1);
+    }
 }
