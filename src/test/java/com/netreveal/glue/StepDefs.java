@@ -684,7 +684,7 @@ public class StepDefs {
     }
 
     @When("^I select 2 unlocked alerts without \"(.*)\" value in Assigned to column$")
-    public void iSelectUnlockedAlertsWithoutAssignToMeValueInAssignedToColumn(String assigneeName) {
+    public void iSelectUnlockedAlertsWithoutValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         switch (allAlertsPage.getActualViewName()) {
             case "View: Generic":
@@ -692,6 +692,21 @@ public class StepDefs {
                 break;
             case "View: Watch List Manager":
                 allAlertsPage.check2AlertsUnlockedNotAssignedToGivenAssigneeWlmView(assigneeName);
+                break;
+            default:
+                break;
+        }
+    }
+
+    @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column$")
+    public void iSelectAnUnlockedAlertsWithoutValueInAssignedToColumn(String assigneeName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        switch (allAlertsPage.getActualViewName()) {
+            case "View: Generic":
+                allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssigneeGenericView(assigneeName);
+                break;
+            case "View: Watch List Manager":
+                allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssigneeWlmView(assigneeName);
                 break;
             default:
                 break;
