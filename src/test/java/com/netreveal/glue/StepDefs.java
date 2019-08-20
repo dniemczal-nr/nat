@@ -172,11 +172,11 @@ public class StepDefs {
         createAlertStepTwoPage.clickNextPageButton();
     }
 
-    @When("^I am \"(.*)\" able to create a manual alert")
-    public void iAmNotAbleToCreateManualAlert(Boolean isAble) {
+    @When("^I \"(.*)\" able to create a manual alert on the home page")
+    public void iAmAbleToCreateManualAlert(String ableToDoSo) {
         try {
             homePage = HomePage.initHomePage();
-            if (isAble) {
+            if (ableToDoSo.equals("am")) {
                 assertThat(homePage.isCreateNewAlertOptionPresent()).isTrue();
             } else {
                 assertThat(homePage.isCreateNewAlertOptionPresent()).isFalse();
@@ -186,19 +186,27 @@ public class StepDefs {
         }
     }
 
-    @When("^I am not able to edit an alert")
-    public void iAmNotAbleToEditAlert() {
-        homePage = HomePage.initHomePage();
-        assertThat(homePage.isEditAlertOptionPresent()).isFalse();
+    @When("^I \"(.*)\" able to edit an alert on All Alerts screen")
+    public void iAmNotAbleToEditAlert(String ableToDoSo) {
+        try {
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            if (ableToDoSo.equals("am")) {
+                assertThat(allAlertsPage.isEditAlertOptionPresent()).isTrue();
+            } else {
+                assertThat(allAlertsPage.isEditAlertOptionPresent()).isFalse();
+            }
+        } catch (Exception e) {
+            assertThat(true).isFalse();
+        }
     }
 
-    @When("^I assign one of alerts to me")
-    public void iAssignOneOfAlertsToMe() {
+    @When("^I assign one of alerts to me on All Alerts screen")
+    public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignToMe();
     }
 
-    @When("^I am not able to assign one of alerts to me")
+    @When("^I am not able to assign one of alerts to me on All Alerts screen")
     public void iAmNotAbleToAssignOneOfAlertsToMe() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAssignToMePresent()).isFalse();
@@ -789,7 +797,8 @@ public class StepDefs {
                 .isEqualTo(personalCustomerSummaryPage.getAmountValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getCurrency())
                 .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
-        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency().replaceAll("\\s", ""))
+        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency()
+                .replaceAll("\\s", ""))
                 .isEqualTo(personalCustomerSummaryPage.getAmountInOperationCurrencyValue());
     }
 

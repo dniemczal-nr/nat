@@ -4,6 +4,7 @@
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspAlerts
+@NetRevealIspAlertsCreate
 
 Feature: Create an Alert - Workflow QA.
 
@@ -33,7 +34,7 @@ Feature: Create an Alert - Workflow QA.
   Scenario Outline: Check if specified user is not allowed to create an alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I am "false" able to create a manual alert
+    And I "am not" able to create a manual alert on the home page
     Then I am logging out
 
     Examples:

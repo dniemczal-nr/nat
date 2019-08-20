@@ -9,13 +9,13 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
         return new CreateAlertStepOnePage().get();
     }
 
-    @FindBy(id = "EIM_ChangeAlertType__EIM_DescriptionCreateAlert")
+    @FindBy(name = "ALERT_TEXT")
     private WebElement alertDescription;
 
-    @FindBy(id = "EIM_ChangeAlertType__DOMAIN_ID")
+    @FindBy(name = "DOMAIN_ID")
     private WebElement typeSubtype;
 
-    @FindBy(id = "EIM_ChangeAlertType__ORGUNIT_ID")
+    @FindBy(name = "ORGUNIT_ID")
     private WebElement organizationUnit;
 
     @FindBy(id = "Continue")

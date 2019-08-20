@@ -11,9 +11,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "menu-item.my_work.path:menu-item.my_alerts.path:menu-item.create_alert.path")
     private WebElement linkCreateAlert;
 
-    @FindBy(xpath = "//*[@class = ' ALERT_IDENTIFIER']//*[contains(@href, '/netreveal/screen/view.do?')]")
-    private WebElement editAlertHyperlink;
-
     public boolean isCreateNewAlertOptionPresent() {
         try {
             if (linkCreateAlert.isEnabled()) {
@@ -26,16 +23,4 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
-    public boolean isEditAlertOptionPresent() {
-        try {
-            if (editAlertHyperlink.isEnabled()) {
-                return true;
-            } else {
-                return false;
-            }
-        } catch (Exception e) {
-            return false;
-        }
-    }
 }
-
