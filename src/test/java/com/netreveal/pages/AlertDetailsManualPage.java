@@ -55,13 +55,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
 
-    @FindBy(id = "EIM_AlertAuditLogs__EIM_AlertAuditLogs__FROM")
+    @FindBy(id = "F_EIM_AlertAuditLogs__EIM_AlertAuditLogs__FROM")
     private WebElement fromDateAudiLogInput;
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchAuditLogButton;
 
-    @FindBy(xpath = "//table[@id=\"EIM_AlertAuditLogResults_listTable\"]/tbody")
+    @FindBy(xpath = "//table[@id=\"F_EIM_AlertAuditLogResults_listTable\"]/tbody")
     private WebElement auditLogTable;
 
     // AML__iAlertDetails_SM_v45 ---------------------------------------------------------------------------------------
@@ -227,7 +227,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean verifyAlertProperties(Map<String, String> expectedData) throws Exception {
-        waits.waitForElementToBeClickableAndClick(alertManagmentTab);
+        if (utils.isElementPresent(alertManagmentTab)) {
+            waits.waitForElementToBeClickableAndClick(alertManagmentTab);
+        }
         boolean alertCorrect = true;
         for (String key : expectedData.keySet()) {
             switch (key.toLowerCase()) {

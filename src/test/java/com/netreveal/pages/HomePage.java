@@ -212,6 +212,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
+
     public String selectTheNewestAlertFromNewEscalatedAlertsL2Tab() {
         waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
         WebElement order1 = newEscalatedAlertsL2TabBody.findElement(
