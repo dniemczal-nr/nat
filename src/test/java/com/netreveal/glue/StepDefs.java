@@ -1096,4 +1096,28 @@ public class StepDefs {
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
     }
+
+    @When("^I select the newest alert from New Escalated Alerts$")
+    public void iSelectTheNewestAlertFromNewEscalatedAlerts() {
+        String alertId = homePage.selectTheNewestAlertFromNewEscalatedAlertsL2Tab();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+    }
+
+    @Then("^I return to alert details page from audit log$")
+    public void iReturnToAlertDetailsPageFromAuditLog() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.returnToAlertDetailsPageFromAuditLog();
+    }
+
+    @Then("^I click on case name link and go to case details page$")
+    public void iClickOnCaseNameLinkAndGoToCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickNewCaseNameLink();
+    }
+
+    @Then("^I assert that New Case properties are correct:$")
+    public void iAssertThatNewCasePropertiesAreCorrect(DataTable dataTable) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+    }
 }
