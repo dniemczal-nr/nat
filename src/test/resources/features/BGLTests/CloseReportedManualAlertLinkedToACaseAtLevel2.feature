@@ -54,7 +54,6 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     When I log into NetReveal as "L2_Investigator"
     And At Home Page I switch to "New Escalated Alerts L2" tab
     And I search for and select the alert on New Escalated Alerts L2
-    #And I select the first alert from New Escalated Alerts L2
     And I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field             | value                                                               |
