@@ -1120,4 +1120,10 @@ public class StepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
     }
+
+    @Then("^I search for and select the case on My Active Cases tab$")
+    public void iSearchForAndSelectTheCaseOnMyActiveCasesTab() {
+        homePage = HomePage.initHomePage();
+        homePage.iSearchForAndSelectTheCaseOnMyActiveCasesTab(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+    }
 }

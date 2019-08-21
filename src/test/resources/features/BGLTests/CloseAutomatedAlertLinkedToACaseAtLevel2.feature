@@ -102,7 +102,20 @@ Feature: Close automated alert linked to a case @ level 2
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab
     Then I assert that new case is displayed on My Active Cases tab
-    ### todo: more validation here
+    Then I search for and select the case on My Active Cases tab
+    Then I assert that New Case properties are correct:
+      | Reason        | Further Investigation on Case |
+      | Status        | Under Investigation           |
+      | Type/Sub-Type | AML - SA Compliance           |
     Then I am on Main Menu
     And I am logging out
+
+  Scenario: B.51 - 4 Eye
+    When I log into NetReveal as "l1_analyst_rpb"
+    And At Home Page I switch to "My Active Cases" tab
+    And I search for and select the case on My Active Cases tab
+
+
+
+
 

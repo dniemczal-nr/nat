@@ -234,6 +234,14 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return alertId;
     }
 
+    public void iSearchForAndSelectTheCaseOnMyActiveCasesTab(String caseName) {
+        waits.waitForElementVisibility(caseNameInputSearch);
+        caseNameInputSearch.sendKeys(caseName);
+        waits.waitForElementVisibility(myActiveCasesTabBody);
+        waits.waitForElementToBeClickableAndClick(myActiveCasesTabBody.findElement(
+                By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")));
+    }
+
     // old code below --------------------------------------------------------------------------------------------------
     // can cause errors! validate and refactor before use!
     @Deprecated
@@ -257,7 +265,5 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
-
-
 
 }

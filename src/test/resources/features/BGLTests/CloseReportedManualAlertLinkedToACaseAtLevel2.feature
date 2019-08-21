@@ -61,25 +61,29 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
       | Description       | AutoTest - Link Manual Alert to New Case (UAR External Trigger) D.3 |
       | Type/Sub-Type     | AML - SA Compliance                                                 |
       | Organization Unit | BNPP Fortis                                                         |
-    #Then The case is created and I am on alert details page
-    #Then I assert that the alert properties are correct:
-     # | Status        | Linked               |
-     # | Assigned To   | Demo L2 Investigator |
-     # | Type/sub-type | External Triggers    |
-    #Then I assert that action is visible in audit log and has correct data:
-     # | Action      | Link to New Case     |
-     # | PerformedBy | Demo L2 Investigator |
-   # Then I return to alert details page from audit log
-    #Then I click on case name link and go to case details page
-    #Then I assert that New Case properties are correct:
-    #  | Reason        | Further Investigation on Case |
-    #  | Status        | Under Investigation           |
-     # | Type/Sub-Type | AML - SA Compliance           |
-  #  Then I am on Main Menu
-   # Then I open menu item: "My Work->Home"
-    #Then I assert that the alert is correctly displayed on Home Page Sections:
-    #  | My Active Cases         | Visible     |
-    #  | New Escalated Alerts L2 | Not Visible |
+    Then The case is created and I am on alert details page
+    Then I assert that the alert properties are correct:
+      | Status        | Linked               |
+      | Assigned To   | Demo L2 Investigator |
+      | Type/sub-type | External Triggers    |
+    Then I assert that action is visible in audit log and has correct data:
+      | Action      | Link to New Case     |
+      | PerformedBy | Demo L2 Investigator |
+    Then I am on Main Menu
+    Then I open menu item: "My Work->Home"
+    Then I assert that the alert is correctly displayed on Home Page Sections:
+      | New Escalated Alerts L2 | Not Visible |
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And At Home Page I switch to "My Active Cases" tab
+    Then I assert that new case is displayed on My Active Cases tab
+    Then I search for and select the case on My Active Cases tab
+    Then I assert that New Case properties are correct:
+      | Reason        | Further Investigation on Case |
+      | Status        | Under Investigation           |
+      | Type/Sub-Type | AML - SA Compliance           |
+
+
     Then I am on Main Menu
     And I am logging out
 
