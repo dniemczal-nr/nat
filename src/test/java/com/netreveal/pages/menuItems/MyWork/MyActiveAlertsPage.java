@@ -44,6 +44,66 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_next")
     private WebElement nextPage;
 
+    @FindBy(id = "EIM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert5_spanicon")
+    private WebElement linkToANewCaseButtonGeneric;
+
+    @FindBy(id = "EIM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_17_spanicon")
+    private WebElement linkToAnExistingCaseButtonGeneric;
+
+    @FindBy(id = "EIM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon")
+    private WebElement linkToTheCurrentCaseButtonGeneric;
+
+    @FindBy(id = "EIM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon")
+    private WebElement addNoteButtonGeneric;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_Email_33_spanicon")
+    private WebElement sendEmailButtonGeneric;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon")
+    private WebElement sendNotificationButtonGeneric;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_CreateNewTask_34_spanicon")
+    private WebElement createNewTaskButtonGeneric;
+
+    @FindBy(id = "WLM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert50_spanicon")
+    private WebElement linkToANewCaseButtonWlm;
+
+    @FindBy(id = "WLM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_170_spanicon")
+    private WebElement linkToAnExistingCaseButtonWlm;
+
+    @FindBy(id = "WLM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon")
+    private WebElement linkToTheCurrentCaseButtonWlm;
+
+    @FindBy(id = "NORD_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon")
+    private WebElement addNoteButtonWlm;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_Email_330_spanicon")
+    private WebElement sendEmailButtonWlm;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_620_spanicon")
+    private WebElement sendNotificationButtonWlm;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_CreateNewTask_340_spanicon")
+    private WebElement createNewTaskButtonWlm;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_spanicon")
+    private WebElement myCasesButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button20_spanicon")
+    private WebElement createNewCaseButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon")
+    private WebElement myAlertsButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon")
+    private WebElement myTasksButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon")
+    private WebElement myNotificationsButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon")
+    private WebElement createNewAlertButtonToolbar;
+
     private static final String sGenericTableXpath = "//table[@id=\"EIM_MyAlertsSearchResults_interactiveListTable\"]"
             + "//tbody";
 
@@ -72,130 +132,110 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         }
     }
 
-    public boolean checkIfElementLocatedByIdIsPresent(String viewName, String actionButtonName) {
-        List<WebElement> listOfElements;
+    public boolean checkIfElementIsPresent(String viewName, String actionButtonName) {
+        boolean isPresent;
         switch (viewName) {
             case "Generic":
-                listOfElements = driver.findElements(By.id(actionButtonsIdsGeneric(actionButtonName)));
+                isPresent = checkIfElementIsPresentGenericView(actionButtonName);
                 break;
             case "Watch List Manager":
-                listOfElements = driver.findElements(By.id(actionButtonsIdsWLM(actionButtonName)));
+                isPresent = checkIfElementIsPresentWlmView(actionButtonName);
                 break;
             default:
-                listOfElements = driver.findElements(By.id(actionButtonsIdsToolbar(actionButtonName)));
+                isPresent = checkIfElementIsPresentToolbar(actionButtonName);
                 break;
         }
-        return !listOfElements.isEmpty();
+        return isPresent;
     }
 
-    private String actionButtonsIdsGeneric(String actionButtonName) {
-        String buttonId = null;
-        String linkToANewCaseButtonId = "EIM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert5_spanicon";
-        String linkToAnExistingCaseButtonId = "EIM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_17_spanicon";
-        String linkToTheCurrentCaseButtonId = "EIM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon";
-        String addNoteButtonId = "EIM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon";
-        String sendEmailButtonId = "EIM_AlertsSearchResultsEIM_MyAlert_Email_33_spanicon";
-        String sendNotificationButtonId = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon";
-        String createNewTaskButtonId = "EIM_AlertsSearchResultsEIM_CreateNewTask_34_spanicon";
+    private boolean checkIfElementIsPresentGenericView(String actionButtonName) {
+        boolean isPresent = false;
         switch (actionButtonName) {
             case "Link to a new Case":
-                buttonId = linkToANewCaseButtonId;
+                isPresent = utils.isElementPresent(linkToANewCaseButtonGeneric);
                 break;
             case "Link to an existing Case":
-                buttonId = linkToAnExistingCaseButtonId;
+                isPresent = utils.isElementPresent(linkToAnExistingCaseButtonGeneric);
                 break;
             case "Link to the current Case":
-                buttonId = linkToTheCurrentCaseButtonId;
+                isPresent = utils.isElementPresent(linkToTheCurrentCaseButtonGeneric);
                 break;
             case "Add Note":
-                buttonId = addNoteButtonId;
+                isPresent = utils.isElementPresent(addNoteButtonGeneric);
                 break;
             case "Send Email":
-                buttonId = sendEmailButtonId;
+                isPresent = utils.isElementPresent(sendEmailButtonGeneric);
                 break;
             case "Send Notification":
-                buttonId = sendNotificationButtonId;
+                isPresent = utils.isElementPresent(sendNotificationButtonGeneric);
                 break;
             case "Create new Task":
-                buttonId = createNewTaskButtonId;
+                isPresent = utils.isElementPresent(createNewTaskButtonGeneric);
                 break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
                         + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
         }
-        return buttonId;
+        return isPresent;
     }
 
-    private String actionButtonsIdsWLM(String actionButtonName) {
-        String buttonId = null;
-        String linkToANewCaseButtonId = "WLM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert50_spanicon";
-        String linkToAnExistingCaseButtonId = "WLM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_170_spanicon";
-        String linkToTheCurrentCaseButtonId = "WLM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon";
-        String addNoteButtonId = "NORD_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon";
-        String sendEmailButtonId = "EIM_AlertsSearchResultsEIM_MyAlert_Email_330_spanicon";
-        String sendNotificationButtonId = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_620_spanicon";
-        String createNewTaskButtonId = "EIM_AlertsSearchResultsEIM_CreateNewTask_340_spanicon";
+    private boolean checkIfElementIsPresentWlmView(String actionButtonName) {
+        boolean isPresent = false;
         switch (actionButtonName) {
             case "Link to a new Case":
-                buttonId = linkToANewCaseButtonId;
+                isPresent = utils.isElementPresent(linkToANewCaseButtonWlm);
                 break;
             case "Link to an existing Case":
-                buttonId = linkToAnExistingCaseButtonId;
+                isPresent = utils.isElementPresent(linkToAnExistingCaseButtonWlm);
                 break;
             case "Link to the current Case":
-                buttonId = linkToTheCurrentCaseButtonId;
+                isPresent = utils.isElementPresent(linkToTheCurrentCaseButtonWlm);
                 break;
             case "Add Note":
-                buttonId = addNoteButtonId;
+                isPresent = utils.isElementPresent(addNoteButtonWlm);
                 break;
             case "Send Email":
-                buttonId = sendEmailButtonId;
+                isPresent = utils.isElementPresent(sendEmailButtonWlm);
                 break;
             case "Send Notification":
-                buttonId = sendNotificationButtonId;
+                isPresent = utils.isElementPresent(sendNotificationButtonWlm);
                 break;
             case "Create new Task":
-                buttonId = createNewTaskButtonId;
+                isPresent = utils.isElementPresent(createNewTaskButtonWlm);
                 break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
                         + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
         }
-        return buttonId;
+        return isPresent;
     }
 
-    private String actionButtonsIdsToolbar(String actionButtonName) {
-        String buttonId = null;
-        String myCasesButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_spanicon";
-        String createNewCaseButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button20_spanicon";
-        String myAlertsButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon";
-        String myTasksButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon";
-        String myNotificationsButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon";
-        String createNewAlertButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon";
+    private boolean checkIfElementIsPresentToolbar(String actionButtonName) {
+        boolean isPresent = false;
         switch (actionButtonName) {
             case "My Cases":
-                buttonId = myCasesButtonId;
+                isPresent = utils.isElementPresent(myCasesButtonToolbar);
                 break;
             case "My Alerts":
-                buttonId = myAlertsButtonId;
+                isPresent = utils.isElementPresent(myAlertsButtonToolbar);
                 break;
             case "My Tasks":
-                buttonId = myTasksButtonId;
+                isPresent = utils.isElementPresent(myTasksButtonToolbar);
                 break;
             case "My Notifications":
-                buttonId = myNotificationsButtonId;
+                isPresent = utils.isElementPresent(myNotificationsButtonToolbar);
                 break;
             case "Create New Case":
-                buttonId = createNewCaseButtonId;
+                isPresent = utils.isElementPresent(createNewCaseButtonToolbar);
                 break;
             case "Create New Alert":
-                buttonId = createNewAlertButtonId;
+                isPresent = utils.isElementPresent(createNewAlertButtonToolbar);
                 break;
             default:
                 System.out.println("Available buttons: My Cases, My Alerts, My Tasks, My Notifications, "
                         + "Create New Case, Create New Alert");
         }
-        return buttonId;
+        return isPresent;
     }
 
     private void waitForProcessingToFinish() {

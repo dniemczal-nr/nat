@@ -621,13 +621,13 @@ public class StepDefs {
     @Then("^On \"(.*)\" My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
     public void onMyAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementLocatedByIdIsPresent(viewName, actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
     }
 
     @Then("^On My Alerts screen I don't see \"(.*)\" button in Toolbar section$")
     public void onMyAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementLocatedByIdIsPresent(" ", actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
     }
 
     @When("^I switch All Alerts screen view to \"(.*)\"$")
@@ -680,13 +680,13 @@ public class StepDefs {
     @Then("^On \"(.*)\" All Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
     public void onAllAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.checkIfActionButtonIsPresent(viewName, actionButton)).isFalse();
+        assertThat(allAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
     }
 
     @Then("^On All Alerts screen I don't see \"(.*)\" button in Toolbar section$")
     public void onAllAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.checkIfActionButtonIsPresent(" ", actionButton)).isFalse();
+        assertThat(allAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
     }
 
     @Then("^On the screen I see \"(.*)\" link in Matching Alerts section$")
