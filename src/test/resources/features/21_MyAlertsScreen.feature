@@ -245,7 +245,6 @@ Feature: 21 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
 
-
   @ignore
   @21-15
   @NetReveal
@@ -260,7 +259,7 @@ Feature: 21 Alert Details Screen
   @NonChangingStatus
   @MyAlertsScreenWLM
   @MyAlertsScreenGeneric
-  @EBE000320-623
+  @EBE000320-625
   Scenario Outline: 21-15 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
