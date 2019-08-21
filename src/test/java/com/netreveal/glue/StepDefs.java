@@ -624,6 +624,12 @@ public class StepDefs {
         assertThat(myActiveAlertsPage.checkIfElementLocatedByIdIsPresent(viewName, actionButton)).isFalse();
     }
 
+    @Then("^On My Alerts screen I don't see \"(.*)\" button in Toolbar section$")
+    public void onMyAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementLocatedByIdIsPresent(" ", actionButton)).isFalse();
+    }
+
     @When("^I switch All Alerts screen view to \"(.*)\"$")
     public void iSwitchAllAlertsScreenViewTo(String viewName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -672,9 +678,15 @@ public class StepDefs {
     }
 
     @Then("^On \"(.*)\" All Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
-    public void onGenericAllAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
+    public void onAllAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.checkIfActionButtonIsPresent(viewName, actionButton)).isFalse();
+    }
+
+    @Then("^On All Alerts screen I don't see \"(.*)\" button in Toolbar section$")
+    public void onAllAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfActionButtonIsPresent(" ", actionButton)).isFalse();
     }
 
     @Then("^On the screen I see \"(.*)\" link in Matching Alerts section$")
@@ -854,8 +866,6 @@ public class StepDefs {
     @Then("^On \"(.*)\" My Alerts screen I see TSS alert in status \"(.*)\"$")
     public void onMyAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        System.out.println("Number of alerts found: " + myActiveAlertsPage
-                .getNumberOfAlertsWithGivenStatus(viewName, status));
         assertThat(myActiveAlertsPage.getNumberOfAlertsWithGivenStatus(viewName, status)).isAtLeast(1);
     }
 }

@@ -44,23 +44,11 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_next")
     private WebElement nextPage;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_spanicon")
-    private WebElement toolbarMyCases;
-
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button20_spanicon")
-    private WebElement toolbarCreateNewCase;
-
     private static final String sGenericTableXpath = "//table[@id=\"EIM_MyAlertsSearchResults_interactiveListTable\"]"
             + "//tbody";
 
     private static final String sWlmTableXpath = "//table[@id=\"NORD_WLM_MyAlertsSearchResults_interactiveListTable\"]"
             + "//tbody";
-
-    private static final String toolbarMyCasesId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_"
-            + "spanicon";
-
-    private static final String toolbarCreateNewCaseId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_"
-            + "button20_spanicon";
 
     public String getActualViewName() {
         return viewButton.getText();
@@ -82,6 +70,22 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                     break;
             }
         }
+    }
+
+    public boolean checkIfElementLocatedByIdIsPresent(String viewName, String actionButtonName) {
+        List<WebElement> listOfElements;
+        switch (viewName) {
+            case "Generic":
+                listOfElements = driver.findElements(By.id(actionButtonsIdsGeneric(actionButtonName)));
+                break;
+            case "Watch List Manager":
+                listOfElements = driver.findElements(By.id(actionButtonsIdsWLM(actionButtonName)));
+                break;
+            default:
+                listOfElements = driver.findElements(By.id(actionButtonsIdsToolbar(actionButtonName)));
+                break;
+        }
+        return !listOfElements.isEmpty();
     }
 
     private String actionButtonsIdsGeneric(String actionButtonName) {
@@ -106,12 +110,6 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Add Note":
                 buttonId = addNoteButtonId;
                 break;
-            case "My Cases":
-                buttonId = toolbarMyCasesId;
-                break;
-            case "Create New Case":
-                buttonId = toolbarCreateNewCaseId;
-                break;
             case "Send Email":
                 buttonId = sendEmailButtonId;
                 break;
@@ -122,9 +120,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 buttonId = createNewTaskButtonId;
                 break;
             default:
-                System.out.println("Available buttons: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case, Add Note, My Cases, Create New Case, Send Email, Send "
-                        + "Notification, Create new Task");
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
         }
         return buttonId;
     }
@@ -151,12 +148,6 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Add Note":
                 buttonId = addNoteButtonId;
                 break;
-            case "My Cases":
-                buttonId = toolbarMyCasesId;
-                break;
-            case "Create New Case":
-                buttonId = toolbarCreateNewCaseId;
-                break;
             case "Send Email":
                 buttonId = sendEmailButtonId;
                 break;
@@ -167,36 +158,47 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 buttonId = createNewTaskButtonId;
                 break;
             default:
-                System.out.println("Available buttons: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case, Add Note, My Cases, Create New Case, Send Email, Send "
-                        + "Notification, Create new Task");
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
         }
         return buttonId;
     }
 
-    public boolean checkIfElementLocatedByIdIsPresent(String viewName, String actionButtonName) {
-        boolean isDisplayed = false;
-        List<WebElement> listOfElements;
-        switch (viewName) {
-            case "Generic":
-                listOfElements = driver.findElements(new By.ById(actionButtonsIdsGeneric(actionButtonName)));
-                if (listOfElements.size() != 0) {
-                    isDisplayed = true;
-                }
+    private String actionButtonsIdsToolbar(String actionButtonName) {
+        String buttonId = null;
+        String myCasesButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_spanicon";
+        String createNewCaseButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button20_spanicon";
+        String myAlertsButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon";
+        String myTasksButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon";
+        String myNotificationsButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon";
+        String createNewAlertButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon";
+        switch (actionButtonName) {
+            case "My Cases":
+                buttonId = myCasesButtonId;
                 break;
-            case "Watch List Manager":
-                listOfElements = driver.findElements(new By.ById(actionButtonsIdsWLM(actionButtonName)));
-                if (listOfElements.size() != 0) {
-                    isDisplayed = true;
-                }
+            case "My Alerts":
+                buttonId = myAlertsButtonId;
+                break;
+            case "My Tasks":
+                buttonId = myTasksButtonId;
+                break;
+            case "My Notifications":
+                buttonId = myNotificationsButtonId;
+                break;
+            case "Create New Case":
+                buttonId = createNewCaseButtonId;
+                break;
+            case "Create New Alert":
+                buttonId = createNewAlertButtonId;
                 break;
             default:
-                System.out.println("Available views: Generic, Watch List Manager");
+                System.out.println("Available buttons: My Cases, My Alerts, My Tasks, My Notifications, "
+                        + "Create New Case, Create New Alert");
         }
-        return isDisplayed;
+        return buttonId;
     }
 
-    public void waitForProcessingToFinish() {
+    private void waitForProcessingToFinish() {
         try {
             switch (getActualViewName()) {
                 case "View: Generic":

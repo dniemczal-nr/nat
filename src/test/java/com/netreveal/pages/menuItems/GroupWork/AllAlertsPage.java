@@ -173,6 +173,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public boolean checkIfActionButtonIsPresent(String viewName, String actionButtonName) {
+        List<WebElement> listOfElements;
+        switch (viewName) {
+            case "Generic":
+                listOfElements = driver.findElements(By.id(actionButtonsIdsGeneric(actionButtonName)));
+                break;
+            case "Watch List Manager":
+                listOfElements = driver.findElements(By.id(actionButtonsIdsWLM(actionButtonName)));
+                break;
+            default:
+                listOfElements = driver.findElements(By.id(actionButtonsIdsToolbar(actionButtonName)));
+        }
+        return !listOfElements.isEmpty();
+    }
+
     private String actionButtonsIdsGeneric(String actionButtonName) {
         String buttonId = null;
         String linkToANewCaseButtonId = "EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35_spanicon";
@@ -225,20 +240,38 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return buttonId;
     }
 
-    public boolean checkIfActionButtonIsPresent(String viewName, String actionButtonName) {
-        List<WebElement> listOfElements;
-        listOfElements = null;
-        switch (viewName) {
-            case "Generic":
-                listOfElements = driver.findElements(By.id(actionButtonsIdsGeneric(actionButtonName)));
+    private String actionButtonsIdsToolbar(String actionButtonName) {
+        String buttonId = null;
+        String myCasesButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_spanicon";
+        String createNewCaseButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button20_spanicon";
+        String myAlertsButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon";
+        String myTasksButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon";
+        String myNotificationsButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon";
+        String createNewAlertButtonId = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon";
+        switch (actionButtonName) {
+            case "My Cases":
+                buttonId = myCasesButtonId;
                 break;
-            case "Watch List Manager":
-                listOfElements = driver.findElements(By.id(actionButtonsIdsWLM(actionButtonName)));
+            case "My Alerts":
+                buttonId = myAlertsButtonId;
+                break;
+            case "My Tasks":
+                buttonId = myTasksButtonId;
+                break;
+            case "My Notifications":
+                buttonId = myNotificationsButtonId;
+                break;
+            case "Create New Case":
+                buttonId = createNewCaseButtonId;
+                break;
+            case "Create New Alert":
+                buttonId = createNewAlertButtonId;
                 break;
             default:
-                System.out.println("Available views: Generic, Watch List Manager");
+                System.out.println("Available buttons: My Cases, My Alerts, My Tasks, My Notifications, "
+                        + "Create New Case, Create New Alert");
         }
-        return !listOfElements.isEmpty();
+        return buttonId;
     }
 
     public void waitForProcessingToFinish() {
