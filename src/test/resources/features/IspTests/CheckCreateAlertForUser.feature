@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CreateAlertForUserWithoutPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CreateAlertForUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -17,7 +17,7 @@ Feature: Create an Alert - Workflow QA.
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I choose group: "0108685_YAGNA1", fill description: "An alert description" and score: "1"
-    And I see successfully created or assigned Manual Alert with alert ID, status and description
+    And I see successfully created or assigned Manual Alert with alert ID, status: "Assigned" and description on Manual Alert Details screen
     And I am on Main Menu
     Then I am logging out
 

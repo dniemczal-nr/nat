@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.*;
 import com.netreveal.pages.Alert.CreateAlertStepOnePage;
 import com.netreveal.pages.Alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.Alert.SearchEimUserToAssignAlertPage;
-import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
@@ -351,10 +351,12 @@ public class StepDefs {
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
     }
 
-    @Then("^I see successfully created or assigned Manual Alert with alert ID, status and description$")
-    public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
+    @Then("^I see successfully created or assigned Manual Alert with alert ID, status: \"(.*)\" and description on "
+            + "Manual Alert Details screen$")
+    public void iSeeSuccessfullyCreatedOrAssignedManualAlertWithAlertIDStatusAndDescription(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+        assertThat(alertDetailsManualPage.isThereStatus(status)).isTrue();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
     }
 
     @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")

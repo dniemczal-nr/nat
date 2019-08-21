@@ -12,14 +12,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__ManualAlertDetails_v32__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
-    private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
+    @FindBy(id = "EIM_AlertKeyActiontab")
+    private WebElement alertStatus;
+
+    private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
 
-    public boolean verifyAlertCreatedSuccessfully() {
-        return successLabel.getText().matches(succesLabelCorrect);
+    public boolean isThereSuccessLabel() {
+        System.out.println("mnx debug: " + " isThereSuccessLabel: " + successLabel.getText()
+                .contains(succesLabelCorrect));
+        return successLabel.getText().contains(succesLabelCorrect);
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
@@ -30,5 +35,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public boolean isThereStatus(String status) {
+        return alertStatus.getText().contains(status);
     }
 }
