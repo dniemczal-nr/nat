@@ -305,6 +305,7 @@ Feature: 21 Alert Details Screen
   @MyAlertsScreenToolbar
   @MyCasesButton
   @CreateNewCaseButton
+  @EBE000320-623
   @EBE000320-625
   Scenario Outline: 21-16 Verify that logged user with <User> role can't see <Button> button in EIM:My Alerts screen toolbar
     When I log into NetReveal as "<User>"
