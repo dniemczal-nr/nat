@@ -90,6 +90,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         String linkToAnExistingCaseButtonId = "EIM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_17_spanicon";
         String linkToTheCurrentCaseButtonId = "EIM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon";
         String addNoteButtonId = "EIM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon";
+        String sendEmailButtonId = "EIM_AlertsSearchResultsEIM_MyAlert_Email_33_spanicon";
+        String sendNotificationButtonId = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon";
+        String createNewTaskButtonId = "EIM_AlertsSearchResultsEIM_CreateNewTask_34_spanicon";
         switch (actionButtonName) {
             case "Link to a new Case":
                 buttonId = linkToANewCaseButtonId;
@@ -109,9 +112,19 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Create New Case":
                 buttonId = toolbarCreateNewCaseId;
                 break;
+            case "Send Email":
+                buttonId = sendEmailButtonId;
+                break;
+            case "Send Notification":
+                buttonId = sendNotificationButtonId;
+                break;
+            case "Create new Task":
+                buttonId = createNewTaskButtonId;
+                break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case, Add Note");
+                        + "Link to the current Case, Add Note, My Cases, Create New Case, Send Email, Send "
+                        + "Notification, Create new Task");
         }
         return buttonId;
     }
@@ -122,6 +135,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         String linkToAnExistingCaseButtonId = "WLM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_170_spanicon";
         String linkToTheCurrentCaseButtonId = "WLM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon";
         String addNoteButtonId = "NORD_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon";
+        String sendEmailButtonId = "EIM_AlertsSearchResultsEIM_MyAlert_Email_330_spanicon";
+        String sendNotificationButtonId = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_620_spanicon";
+        String createNewTaskButtonId = "EIM_AlertsSearchResultsEIM_CreateNewTask_340_spanicon";
         switch (actionButtonName) {
             case "Link to a new Case":
                 buttonId = linkToANewCaseButtonId;
@@ -141,9 +157,19 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Create New Case":
                 buttonId = toolbarCreateNewCaseId;
                 break;
+            case "Send Email":
+                buttonId = sendEmailButtonId;
+                break;
+            case "Send Notification":
+                buttonId = sendNotificationButtonId;
+                break;
+            case "Create new Task":
+                buttonId = createNewTaskButtonId;
+                break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case, Add Note");
+                        + "Link to the current Case, Add Note, My Cases, Create New Case, Send Email, Send "
+                        + "Notification, Create new Task");
         }
         return buttonId;
     }
