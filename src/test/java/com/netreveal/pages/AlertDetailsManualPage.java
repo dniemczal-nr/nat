@@ -45,6 +45,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_uLinkToNewCase_spanicon")
     private WebElement linkToNewCaseButton;
 
+    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Summary0_spanicon")
+    private WebElement linkToAlertDetailsPageFromAuditLog;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__CaseName_RO_v32 ')]/a")
+    private WebElement linkToCaseName;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -271,5 +277,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickLinkToNewCaseButton() {
         waits.waitForElementToBeClickableAndClick(linkToNewCaseButton);
+    }
+
+    public void returnToAlertDetailsPageFromAuditLog() {
+        waits.waitForElementToBeClickableAndClick(linkToAlertDetailsPageFromAuditLog);
+    }
+
+    public void clickNewCaseNameLink() {
+        waits.waitForElementToBeClickableAndClick(linkToCaseName);
     }
 }

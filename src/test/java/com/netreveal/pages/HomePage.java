@@ -212,7 +212,26 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
-
+    public String selectTheNewestAlertFromNewEscalatedAlertsL2Tab() {
+        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+        WebElement order1 = newEscalatedAlertsL2TabBody.findElement(
+                By.xpath("tr/th[@class='cell_F_AML_HomePageAlertAgeInDays']/a"));
+        waits.waitForElementToBeClickableAndClick(order1);
+        WebElement order2 = newEscalatedAlertsL2TabBody.findElement(
+                By.xpath("tr/th[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
+        waits.waitForElementToBeClickableAndClick(order2);
+        waits.waitForElementToBeClickableAndClick(order2);
+        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+        WebElement sortButton = driver.findElement(By.id("sort2862_SortButton"));
+        waits.waitForElementToBeClickableAndClick(sortButton);
+        driver.navigate().refresh();
+        WebElement firstAlert = newEscalatedAlertsL2TabBody.findElement(
+                By.xpath("tr[@id=\"F_AML_HomePageNewEscalatedAlertsL2row0\"]"
+                        + "/td[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
+        String alertId = firstAlert.getText();
+        waits.waitForElementToBeClickableAndClick(firstAlert);
+        return alertId;
+    }
 
     // old code below --------------------------------------------------------------------------------------------------
     // can cause errors! validate and refactor before use!
@@ -237,6 +256,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
+
 
 
 }
