@@ -29,7 +29,6 @@ Feature: 22 All Alerts Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
     Then On "Generic" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
-
     Examples:
       | User                        | Actions            |
       | WLM Real-Time L1 Supervisor | Link to a new Case |
@@ -87,11 +86,11 @@ Feature: 22 All Alerts Screen
   @NonChangingStatus
   @AllAlertsScreenGeneric
   @EBE000320-623
-  Scenario Outline: 22-7 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status> (Generic view)
+  Scenario Outline: 22-7 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
+    And I switch All Alerts screen view to "<View>"
     And I am providing and submitting a search criteria on All Alerts:
       | field                  | value                  |
       | Created Between (From) | 01/01/2018             |
@@ -110,9 +109,11 @@ Feature: 22 All Alerts Screen
     Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status>"
 
     Examples:
-      | User                        | Status           |
-      | WLM Real-Time L1 Supervisor | New              |
-      | WLM Real-Time L1 Supervisor | Review Requested |
+      | User                        | Status           | View               |
+      | WLM Real-Time L1 Supervisor | New              | Generic            |
+      | WLM Real-Time L1 Supervisor | Review Requested | Generic            |
+      | WLM Real-Time L1 Supervisor | New              | Watch List Manager |
+      | WLM Real-Time L1 Supervisor | Review Requested | Watch List Manager |
 
   @ignore
   @22-8
@@ -202,44 +203,6 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Supervisor | Link to the current Case |
 
   @ignore
-  @22-15
-  @NetReveal
-  @P2
-  @TssLevel
-  @WorkflowLevel1
-  @Positive
-  @MMassActionAssign
-  @NonChangingStatus
-  @AllAlertsScreenWLM
-  @EBE000320-623
-  Scenario Outline: 22-15 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status> (Watch List Manager view)
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I am providing and submitting a search criteria on WLM All Alerts:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Alert Source           | Real Time              |
-    Then On the screen I see "Assign" link in Matching Alerts section
-    When I select 2 unlocked alerts without "admin" value in Assigned to column
-    Then I note down selected Alert's IDs
-    When I click on "Assign" mass action link
-    And I search for "admin lastname" Name in Find User section
-    And I select "admin lastname" from search results list in Matching Users section
-    And I populate mandatory fields on Action Comment Section
-    And I go back to All Alerts screen by clicking Save on Action Comment Section
-    Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status>"
-
-    Examples:
-      | User                        | Status           |
-      | WLM Real-Time L1 Supervisor | New              |
-      | WLM Real-Time L1 Supervisor | Review Requested |
-
-  @ignore
   @22-16
   @NetReveal
   @P2
@@ -310,7 +273,7 @@ Feature: 22 All Alerts Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
+    And I switch All Alerts screen view to "<View>"
     And I am providing and submitting a search criteria on All Alerts:
       | field                  | value                  |
       | Created Between (From) | 01/01/2018             |
@@ -322,39 +285,10 @@ Feature: 22 All Alerts Screen
     Then I can see logged user's "<Name>" in Assigned To field on Alert Details tab
 
     Examples:
-      | User                                          | Name                                 |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | A L1_ON                              |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             |
-      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required |
-
-  @ignore
-  @22-19
-  @NetReveal
-  @P2
-  @TssLevel
-  @WorkflowLevel1
-  @Positive
-  @ActionAssignToMe
-  @NonChangingStatus
-  @AllAlertsScreenWLM
-  @EBE000320-623
-  Scenario Outline: 22-19 Verify that logged user with <User> role can perform Assign to me action on alerts (Watch List Manager view)
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I am providing and submitting a search criteria on WLM All Alerts:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2018             |
-      | Active/Inactive        | Active                 |
-      | Status                 | New                    |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Alert Source           | Real Time              |
-    And I select Assign to me option for an unlocked alert
-    Then I can see logged user's "<Name>" in Assigned To field on Alert Details tab
-
-    Examples:
-      | User                                          | Name                                 |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | A L1_ON                              |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             |
-      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required |
+      | User                                          | Name                                 | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | A L1_ON                              | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | A L1_ON                              | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required | Watch List Manager |

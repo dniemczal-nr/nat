@@ -58,7 +58,7 @@ public class AllAlerts {
     }
 
     public String getDataSource() {
-        return dataSource;
+        return Optional.ofNullable(dataSource).orElse("");
     }
 
     public void fillTextField(WebElement field, String text) {
