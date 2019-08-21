@@ -122,7 +122,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 buttonId = createNewTaskButtonId;
                 break;
             default:
-                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                System.out.println("Available buttons: Link to a new Case, Link to an existing Case, "
                         + "Link to the current Case, Add Note, My Cases, Create New Case, Send Email, Send "
                         + "Notification, Create new Task");
         }
@@ -167,7 +167,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 buttonId = createNewTaskButtonId;
                 break;
             default:
-                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                System.out.println("Available buttons: Link to a new Case, Link to an existing Case, "
                         + "Link to the current Case, Add Note, My Cases, Create New Case, Send Email, Send "
                         + "Notification, Create new Task");
         }
