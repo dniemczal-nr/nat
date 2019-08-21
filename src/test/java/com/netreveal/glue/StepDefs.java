@@ -672,7 +672,7 @@ public class StepDefs {
     }
 
     @When("^I select 2 unlocked alerts without \"(.*)\" value in Assigned to column$")
-    public void iSelectUnlockedAlertsWithoutAssignToMeValueInAssignedToColumn(String assigneeName) {
+    public void iSelectUnlockedAlertsWithoutValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         switch (allAlertsPage.getActualViewName()) {
             case "View: Generic":
@@ -680,6 +680,21 @@ public class StepDefs {
                 break;
             case "View: Watch List Manager":
                 allAlertsPage.check2AlertsUnlockedNotAssignedToGivenAssigneeWlmView(assigneeName);
+                break;
+            default:
+                break;
+        }
+    }
+
+    @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column$")
+    public void iSelectAnUnlockedAlertWithoutValueInAssignedToColumn(String assigneeName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        switch (allAlertsPage.getActualViewName()) {
+            case "View: Generic":
+                allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssigneeGenericView(assigneeName);
+                break;
+            case "View: Watch List Manager":
+                allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssigneeWlmView(assigneeName);
                 break;
             default:
                 break;
@@ -811,7 +826,6 @@ public class StepDefs {
         assertThat(alertDetailsPage.findProvidedNotesText(note)).isTrue();
     }
 
-
     @When("^I select Assign to me option for an unlocked alert$")
     public void iSelectAssignToMeOptionForAnUnlockedAlert() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -839,4 +853,12 @@ public class StepDefs {
         alertDetailsPage.saveAlertsId();
     }
 
+
+    @Then("^On \"(.*)\" My Alerts screen I see TSS alert in status \"(.*)\"$")
+    public void onMyAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        System.out.println("Number of alerts found: " + myActiveAlertsPage
+                .getNumberOfAlertsWithGivenStatus(viewName, status));
+        assertThat(myActiveAlertsPage.getNumberOfAlertsWithGivenStatus(viewName, status)).isAtLeast(1);
+    }
 }

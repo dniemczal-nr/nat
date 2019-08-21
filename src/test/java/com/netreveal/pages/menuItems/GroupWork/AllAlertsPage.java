@@ -382,6 +382,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void checkAlertUnlockedNotAssignedToGivenAssigneeGenericView(String assigneeName) {
+        if (utils.isElementPresent(genericProcessingField)) {
+            waitForProcessingToFinish();
+            findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeGenericView(assigneeName);
+        }
+    }
+
+    public void checkAlertUnlockedNotAssignedToGivenAssigneeWlmView(String assigneeName) {
+        if (utils.isElementPresent(wlmProcessingField)) {
+            waitForProcessingToFinish();
+            findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeWlmView(assigneeName);
+        }
+    }
+
     private void findAlertUnlockedNotCheckedNotAssignedToGivenAssigneeGenericView(String assigneeName) {
         List<WebElement> tableRowsList = genericViewTable.findElements(By.tagName("tr"));
         int rowNum = 1;
