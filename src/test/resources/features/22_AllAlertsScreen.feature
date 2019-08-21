@@ -221,7 +221,7 @@ Feature: 22 All Alerts Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
+    And I switch All Alerts screen view to "Watch List Manager"git pu
     Then On the screen I don't see "<Actions>" link in Matching Alerts section
 
     Examples:
