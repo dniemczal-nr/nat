@@ -85,6 +85,7 @@ Feature: 22 All Alerts Screen
   @MMassActionAssign
   @NonChangingStatus
   @AllAlertsScreenGeneric
+  @AllAlertsScreenWLM
   @EBE000320-623
   Scenario Outline: 22-7 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status>
     When I log into NetReveal as "<User>"
@@ -268,8 +269,9 @@ Feature: 22 All Alerts Screen
   @ActionAssignToMe
   @NonChangingStatus
   @AllAlertsScreenGeneric
+  @AllAlertsScreenWLM
   @EBE000320-623
-  Scenario Outline: 22-18 Verify that logged user with <User> role can perform Assign to me action on alerts (Generic view)
+  Scenario Outline: 22-18 Verify that logged user with <User> role can perform Assign to me action on alerts
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

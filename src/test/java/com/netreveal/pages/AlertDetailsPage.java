@@ -5,6 +5,23 @@ import org.openqa.selenium.support.FindBy;
 
 public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends CommonNetRevealPage<T> {
 
+    public static AlertDetailsPage initAlertDetailsPage() {
+        CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        AlertDetailsPage alertDetailsPage;
+        switch (commonNetRevealPage.getFooter().getText()) {
+            case "WLM__RTAlertDetails_Swift_EimInt_v46":
+                alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+                break;
+            case "AML__iAlertDetails_SM_v45":
+                alertDetailsPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+                break;
+            default:
+                System.out.println("Can't find alert details page implementation ");
+                throw new IllegalStateException();
+        }
+        return alertDetailsPage;
+    }
+    
     @FindBy(id = "load")
     private WebElement processingField;
 

@@ -611,17 +611,7 @@ public class StepDefs {
     @When("^I open the first not locked alert from the search results list$")
     public void iOpenTheFirstNotLockedAlertFromTheSearchResultsList() {
         allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
-        switch (allAlertsPage.getFooter().getText()) {
-            case "WLM__RTAlertDetails_Swift_EimInt_v46":
-                alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-                break;
-            case "AML__iAlertDetails_SM_v45":
-                alertDetailsPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
-                break;
-            default:
-                System.out.println("Can't find alert details page implementation ");
-                throw new IllegalStateException();
-        }
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
     @When("^I switch My Active Alerts screen view to \"(.*)\"$")
@@ -821,7 +811,7 @@ public class StepDefs {
         alertDetailsPage.addNote(note);
     }
 
-    @Then("^A record \"([^\"]*)\" is added in the Notes tab$")
+    @Then("^A record \"(.*)\" is added in the Notes tab$")
     public void aRecordIsAddedInTheNotesTab(String note) {
         assertThat(alertDetailsPage.findProvidedNotesText(note)).isTrue();
     }
@@ -830,6 +820,7 @@ public class StepDefs {
     public void iSelectAssignToMeOptionForAnUnlockedAlert() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignAnAlertToMe();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
     @Then("^I can see logged user's \"(.*)\" in Assigned To field on Alert Details tab$")
