@@ -17,7 +17,7 @@ Feature: 22 All Alerts Screen
   @22-1
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @LinkAlertToNewCase
@@ -38,7 +38,7 @@ Feature: 22 All Alerts Screen
   @22-2
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @LinkAlertToExistingCase
@@ -59,7 +59,7 @@ Feature: 22 All Alerts Screen
   @22-3
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @LinkAlertToCurrentCase
@@ -80,7 +80,7 @@ Feature: 22 All Alerts Screen
   @22-7
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @MMassActionAssign
@@ -118,7 +118,7 @@ Feature: 22 All Alerts Screen
   @22-8
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @MassActionRelease
@@ -165,7 +165,7 @@ Feature: 22 All Alerts Screen
   @22-10
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Negative
   @LinkAlertToExistingCase
   @AllAlertsScreenWLM
@@ -185,7 +185,7 @@ Feature: 22 All Alerts Screen
   @22-11
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Negative
   @LinkAlertToCurrentCase
   @AllAlertsScreenWLM
@@ -205,7 +205,7 @@ Feature: 22 All Alerts Screen
   @22-15
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @MMassActionAssign
@@ -243,7 +243,7 @@ Feature: 22 All Alerts Screen
   @22-16
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @MassActionRelease
@@ -271,7 +271,7 @@ Feature: 22 All Alerts Screen
   @22-17
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @MassActionAddNote
@@ -299,7 +299,7 @@ Feature: 22 All Alerts Screen
   @22-18
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionAssignToMe
@@ -331,7 +331,7 @@ Feature: 22 All Alerts Screen
   @22-19
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionAssignToMe

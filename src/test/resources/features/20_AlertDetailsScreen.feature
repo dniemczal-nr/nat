@@ -16,7 +16,7 @@ Feature: 20 Alert Details Screen
   @20-11
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionEscalate
@@ -51,7 +51,7 @@ Feature: 20 Alert Details Screen
   @20-12
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionAssign
@@ -87,7 +87,7 @@ Feature: 20 Alert Details Screen
   @20-13
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionRelease
@@ -122,7 +122,7 @@ Feature: 20 Alert Details Screen
   @20-14
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @ActionRequestBlock
@@ -172,7 +172,7 @@ Feature: 20 Alert Details Screen
   @20-15
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionAddNote

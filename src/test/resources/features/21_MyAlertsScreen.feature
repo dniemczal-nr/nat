@@ -17,39 +17,16 @@ Feature: 21 Alert Details Screen
   @21-1
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
+  @Visibility
   @Negative
-  @LinkAlertToNewCase
+  @MassActionLinkAlertToNewCase
+  @MassActionLinkAlertToExistingCase
+  @MassActionLinkAlertToCurrentCase
   @MyAlertsScreenGeneric
   @MyAlertsScreenWlm
   @EBE000320-625
-  Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> action on alert on <View> View
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch My Active Alerts screen view to "<View>"
-    Then On "<View>" My Alerts screen I don't see "<Action>" button in Matching Alerts section
-
-    Examples:
-      | User                                          | Action             | View               |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to a new Case | Generic            |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Link to a new Case | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case | Watch List Manager |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to a new Case | Watch List Manager |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Link to a new Case | Watch List Manager |
-
-  @ignore
-  @21-2
-  @NetReveal
-  @P2
-  @TssLevel
-  @Negative
-  @LinkAlertToExistingCase
-  @MyAlertsScreenGeneric
-  @MyAlertsScreenWlm
-  @EBE000320-625
-  Scenario Outline: 21-2 Verify that logged user with <User> role cannot perform <Action> action on alert on <View> View
+  Scenario Outline: 21-1 Verify that logged user with <User> role cannot perform <Action> mass action on alert on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -58,32 +35,18 @@ Feature: 21 Alert Details Screen
 
     Examples:
       | User                                          | Action                   | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to a new Case       | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Link to a new Case       | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to a new Case       | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Link to a new Case       | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to an existing Case | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to an existing Case | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to an existing Case | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to an existing Case | Watch List Manager |
-
-  @ignore
-  @21-3
-  @NetReveal
-  @P2
-  @TssLevel
-  @Negative
-  @LinkAlertToCurrentCase
-  @MyAlertsScreenGeneric
-  @MyAlertsScreenWlm
-  @EBE000320-625
-  Scenario Outline: 21-3 Verify that logged user with <User> role cannot perform <Action> action on alert on <View> View
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch My Active Alerts screen view to "<View>"
-    Then On "<View>" My Alerts screen I don't see "<Action>" button in Matching Alerts section
-
-    Examples:
-      | User                                          | Action                   | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to the current Case | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to the current Case | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Generic            |
@@ -95,9 +58,11 @@ Feature: 21 Alert Details Screen
   @21-4
   @NetReveal
   @P2
-  @TssLevel
-  @Positive
+  @TssLevel1
   @Visibility
+  @Positive
+  @New
+  @ReviewRequested
   @MyAlertsScreenGeneric
   @MyAlertsScreenWLM
   @EBE000320-625
@@ -151,7 +116,7 @@ Feature: 21 Alert Details Screen
   @21-7
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @MassActionRelease
@@ -183,7 +148,7 @@ Feature: 21 Alert Details Screen
   @21-15
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @MassActionAddNote
@@ -193,6 +158,7 @@ Feature: 21 Alert Details Screen
   @NonChangingStatus
   @MyAlertsScreenWLM
   @MyAlertsScreenGeneric
+  @EBE000320-623
   @EBE000320-625
   Scenario Outline: 21-15 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
     When I log into NetReveal as "<User>"
@@ -232,7 +198,7 @@ Feature: 21 Alert Details Screen
   @21-16
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Visibility
   @Negative
