@@ -852,4 +852,19 @@ public class StepDefs {
                 .getNumberOfAlertsWithGivenStatus(viewName, status));
         assertThat(myActiveAlertsPage.getNumberOfAlertsWithGivenStatus(viewName, status)).isAtLeast(1);
     }
+
+    @Then("^I can see Related Alerts tab$")
+    public void iCanSeeRelatedAlertsTab() {
+        assertThat(alertDetailsPage.isTabVisible("Related Alerts")).isTrue();
+    }
+
+    @When("^I go to Related Alerts tab$")
+    public void iGoToRelatedAlertsTab() {
+        alertDetailsPage.openTab("Related Alerts");
+    }
+
+    @Then("^I can see related alerts in the related alerts tab$")
+    public void iCanSeeRelatedAlertsInTheRelatedAlertsTab() {
+        assertThat(alertDetailsPage.getRelatedAlerts().size() > 1).isTrue();
+    }
 }
