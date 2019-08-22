@@ -855,7 +855,7 @@ public class StepDefs {
 
     @Then("^I can see Related Alerts tab$")
     public void iCanSeeRelatedAlertsTab() {
-        assertThat(alertDetailsPage.isTabVisible("Related Alerts")).isTrue();
+        assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isTrue();
     }
 
     @When("^I go to Related Alerts tab$")
@@ -866,5 +866,10 @@ public class StepDefs {
     @Then("^I can see related alerts in the related alerts tab$")
     public void iCanSeeRelatedAlertsInTheRelatedAlertsTab() {
         assertThat(alertDetailsPage.getRelatedAlerts().size() > 1).isTrue();
+    }
+
+    @Then("^I can't see Related Alerts tab$")
+    public void iCanTSeeRelatedAlertsTab() {
+        assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isFalse();
     }
 }

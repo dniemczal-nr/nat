@@ -276,3 +276,38 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    |
       | WLM Real-Time L1 Investigator 4-eyes Required |
+
+
+  @ignore
+  @20-16
+  @NetReveal
+  @P2
+  @Permissions
+  @AlertDetailsScreen
+  @Visibility
+  @Negative
+  @RelatedAlertsTab
+  @TssLevel1
+  @Functional
+  Scenario Outline: 20-16 Verify that logged user with <User> role can't see the Related Alerts section
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Message ID             | EBE000320-625x#20-2    |
+    And I open the first not locked alert from the search results list
+    Then I can't see Related Alerts tab
+    And I am on Main Menu
+    And I am logging out
+
+    Examples:
+      | User                                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
+      | WLM Real-Time L1 Investigator 4-eyes Required |

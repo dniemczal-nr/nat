@@ -292,7 +292,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     @Override
-    public boolean isTabVisible(String tabName) {
+    public boolean isTabPresent(String tabName) {
         boolean isVisible;
         switch (tabName) {
             case "Notes Tab":
