@@ -90,6 +90,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "WLM_AlertsSearch__STATUS_ID")
     private WebElement statusDropDownWLM;
 
+    @FindBy(id = "WLM_AlertsSearch__AT_DATASOURCE_ID")
+    private WebElement dataSourceDropDownWLM;
+
     @FindBy(xpath = sGenericTableXpath)
     private WebElement genericViewTable;
 
@@ -209,9 +212,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         allAlerts.fillTextField(createdBetweenFromTextboxWLM, allAlerts.getCreatedBetweenFrom());
         selectElementByVisibleText(activeInactiveDropDownWLM, allAlerts.getActiveInactive());
         selectElementByVisibleText(statusDropDownWLM, allAlerts.getStatus());
+        selectElementByVisibleText(dataSourceDropDownWLM, allAlerts.getDataSource());
     }
 
     public String getActualViewName() {
+        waits.waitForElementVisibility(viewButton);
         return viewButton.getText();
     }
 
@@ -357,23 +362,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    private void findUnlockedAlert() {
-        List<WebElement> tableRowsList = genericViewTable.findElements(By.tagName("tr"));
+    private void findUnlockedAlert(String viewName) {
+        String tableXpath = getTableXpathByView(viewName);
+        WebElement alertsTable = getAlertsTableByView(viewName);
+        List<WebElement> tableRowsList = alertsTable.findElements(By.tagName("tr"));
         int rowNum = 1;
-        int maxRowNum = genericViewTable.findElements(By.xpath(sGenericTableXpath + "//tr")).size();
+        int maxRowNum = alertsTable.findElements(By.xpath(tableXpath + "//tr")).size();
         boolean rowWithLockedAlertFound = true;
         while (rowWithLockedAlertFound) {
             for (WebElement tableRow : tableRowsList) {
                 if (rowNum > maxRowNum) {
-                    nextPage.click();
-                    waits.waitForElementVisibility(genericProcessingField);
+                    getNextPageButtonByView(viewName).click();
+                    waits.waitForElementVisibility(getProcessingFieldByView(viewName));
                     waitForProcessingToFinish();
                     rowNum = 1;
                 } else {
-                    if (utils.isElementPresent(By.xpath("(" + sGenericTableXpath + "//td[2])[" + rowNum + "]/img"))) {
+                    if (utils.isElementPresent(By.xpath("(" + tableXpath + "//td[2])[" + rowNum + "]/img"))) {
                         rowNum++;
                     } else {
-                        WebElement alertLink = driver.findElement(By.xpath("(" + sGenericTableXpath + "//td[3])["
+                        WebElement alertLink = driver.findElement(By.xpath("(" + tableXpath + "//td[3])["
                                 + rowNum + "]/a"));
                         alertLink.click();
                         rowWithLockedAlertFound = false;
@@ -384,11 +391,77 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void openUnlockedAlertFromAllAlertsScreen() {
-        if (utils.isElementPresent(genericProcessingField)) {
-            waitForProcessingToFinish();
-            findUnlockedAlert();
+    private String getTableXpathByView(String viewName) {
+        String xPath = "";
+        switch (viewName) {
+            case "View: Generic":
+                xPath = sGenericTableXpath;
+                break;
+            case "View: Watch List Manager":
+                xPath = sWlmTableXpath;
+                break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
+                break;
         }
+        return xPath;
+    }
+
+    private WebElement getAlertsTableByView(String viewName) {
+        WebElement alertsTable;
+        switch (viewName) {
+            case "View: Generic":
+                alertsTable = genericViewTable;
+                break;
+            case "View: Watch List Manager":
+                alertsTable = wlmViewTable;
+                break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
+                alertsTable = genericViewTable;
+                break;
+        }
+        return alertsTable;
+    }
+
+    private WebElement getProcessingFieldByView(String viewName) {
+        WebElement processingField;
+        switch (viewName) {
+            case "View: Generic":
+                processingField = genericProcessingField;
+                break;
+            case "View: Watch List Manager":
+                processingField = wlmProcessingField;
+                break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
+                processingField = genericProcessingField;
+                break;
+        }
+        return processingField;
+    }
+
+    private WebElement getNextPageButtonByView(String viewName) {
+        WebElement nextPageButton;
+        switch (viewName) {
+            case "View: Generic":
+                nextPageButton = nextPage;
+                break;
+            case "View: Watch List Manager":
+                nextPageButton = wlmNextPage;
+                break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
+                nextPageButton = nextPage;
+                break;
+        }
+        return nextPageButton;
+    }
+
+    public void openUnlockedAlertFromAllAlertsScreen() {
+        waitForProcessingToFinish();
+        System.out.println("Opening all alerts on view\n" + getActualViewName());
+        findUnlockedAlert(getActualViewName());
     }
 
     public void check2AlertsUnlockedNotAssignedToGivenAssigneeGenericView(String assigneeName) {

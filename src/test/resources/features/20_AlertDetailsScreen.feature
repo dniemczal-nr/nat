@@ -3,7 +3,6 @@
 
 @20
 @WLM
-@Workflows
 @Permissions
 @AlertDetailsScreen
 
@@ -12,10 +11,42 @@ Feature: 20 Alert Details Screen
   Background:
     Given I open NetReveal Environment
 
+  @Visibility
+  @Screens
+  @Negative
+  @AlertDetailsScreenToolbar
+  @MyCasesButton
+  @CreateNewCaseButton
+  @WlmRtSwift
+  @TssLevel1
+  @Functional
+  @20-1
+  Scenario Outline: 20-1 Verify that logged user can't see My Cases button in Alert Details screen toolbar
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                  | value           |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Alert Source           | <Alert Source>  |
+      | Created Between (From) | 01/01/2018      |
+      | Active/Inactive        | Active          |
+      | Data Source            | <Data Source>   |
+    And I open the first not locked alert from the search results list
+    Then On Alert Details screen I don't see "My Cases button" on toolbar
+    And On Alert Details screen I don't see "Create New Case button" on toolbar
+    Examples:
+      | User                                          | Alert Source | Type/Sub-Type          | Data Source |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Real Time    | Filtering Transactions | SWIFT       |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Real Time    | Filtering Transactions | SWIFT       |
+
   @ignore
   @20-11
   @NetReveal
   @P2
+  @Workflows
   @TssLevel1
   @WorkflowLevel1
   @Positive
@@ -34,11 +65,12 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list
+    And I go to Alert Details tab
+    And I note down opened alertID
     Then On Alert Details screen I see "Escalate" button in Key Actions section
     When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
     Then The alert I've changed the status for is in status "<Status After>"
-
     Examples:
       | User                                          | Status Before    | Status After |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
@@ -51,6 +83,7 @@ Feature: 20 Alert Details Screen
   @20-12
   @NetReveal
   @P2
+  @Workflows
   @TssLevel1
   @WorkflowLevel1
   @Positive
@@ -69,6 +102,8 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
+    And I go to Alert Details tab
+    And I note down opened alert status
     Then On Alert Details screen I see "Assign" button in Key Actions section
     When I go to Search EIM User screen by clicking on Assign button
     And I search for "%admin%" Name in Find User section
@@ -87,6 +122,7 @@ Feature: 20 Alert Details Screen
   @20-13
   @NetReveal
   @P2
+  @Workflows
   @TssLevel1
   @WorkflowLevel1
   @Positive
@@ -105,6 +141,8 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
     And I open the first not locked alert from the search results list
+    And I go to Alert Details tab
+    And I note down opened alertID
     Then On Alert Details screen I see "Release" button in Key Actions section
     When I go to EIM: screen by clicking on "Release" button
     And I select Get next alert Action on Save and save changes
@@ -122,6 +160,7 @@ Feature: 20 Alert Details Screen
   @20-14
   @NetReveal
   @P2
+  @Workflows
   @TssLevel1
   @WorkflowLevel1
   @Negative
@@ -172,6 +211,7 @@ Feature: 20 Alert Details Screen
   @20-15
   @NetReveal
   @P2
+  @Workflows
   @TssLevel1
   @WorkflowLevel1
   @Positive
@@ -191,9 +231,9 @@ Feature: 20 Alert Details Screen
       | Status                 | New                    |
     And I open the first not locked alert from the search results list
     And I go to Notes tab
-    Then I can see the "Add Note" icon
-    When I click on Add a note to alert icon, populate the text field on Add Note pop-up and save changes
-    Then A record is added in the Notes tab
+    Then I can see the Add Note icon
+    When I click on Add a note to alert icon, populate the text field with "Test" value on Add Note pop-up and save changes
+    Then A record "Test" is added in the Notes tab
 
     Examples:
       | User                                          |

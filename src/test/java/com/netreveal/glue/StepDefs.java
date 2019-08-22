@@ -37,7 +37,7 @@ import static com.util.Config.*;
 public class StepDefs {
     private AccountsPage accountsPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
-    private AlertDetailsManualPage alertDetailsManualPage;
+    private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AllAlertsPage allAlertsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateAlertPage createAlertPage;
@@ -57,6 +57,7 @@ public class StepDefs {
     private EimActionEscalatePage eimActionEscalatePage;
     private SearchEimUserPage searchEimUserPage;
     private MyActiveAlertsPage myActiveAlertsPage;
+    private AlertDetailsPage alertDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -186,17 +187,18 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
-        allAlertsPage.clickSearch();
-    }
-
-    @When("^I am providing and submitting a search criteria on WLM All Alerts:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnWlmAllAlerts(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setAllAlerts(list);
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAllAlertsFieldsWLM(simpleSupport.getAllAlerts());
+        switch (allAlertsPage.getActualViewName()) {
+            case "View: Generic":
+                allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+                break;
+            case "View: Watch List Manager":
+                allAlertsPage.fillAllAlertsFieldsWLM(simpleSupport.getAllAlerts());
+                break;
+            default:
+                System.out.println("Could't find view name, using generic view");
+                allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+                break;
+        }
         allAlertsPage.clickSearch();
     }
 
@@ -268,8 +270,8 @@ public class StepDefs {
 
     @Then("^I see successfully created Manual Alert with alert ID, status and description$")
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsAmlManualPage.verifyAlertCreatedSuccessfully());
     }
 
     @When("^I select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
@@ -609,6 +611,7 @@ public class StepDefs {
     @When("^I open the first not locked alert from the search results list$")
     public void iOpenTheFirstNotLockedAlertFromTheSearchResultsList() {
         allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
     @When("^I switch My Active Alerts screen view to \"(.*)\"$")
@@ -638,37 +641,12 @@ public class StepDefs {
 
     @Then("^On Alert Details screen I see \"(.*)\" button in Key Actions section$")
     public void onAlertDetailsScreenISeeButtonInKeyActionsSection(String button) {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        alertDetailsWlmSwiftPage.openAlertDetailsTab();
-        alertDetailsWlmSwiftPage.saveAlertsId();
-        alertDetailsWlmSwiftPage.saveAlertsStatus();
-        switch (button) {
-            case "Escalate":
-                assertThat(alertDetailsWlmSwiftPage.getEscalateButtonText()).matches(button);
-                break;
-            case "Release":
-                assertThat(alertDetailsWlmSwiftPage.getReleaseButtonText()).matches(button);
-                break;
-            case "Assign":
-                assertThat(alertDetailsWlmSwiftPage.getAssignButtonText()).matches(button);
-                break;
-            default:
-                break;
-        }
+        assertThat(alertDetailsPage.isKeyActionButtonDisplayed(button)).isTrue();
     }
 
     @When("^I go to EIM: screen by clicking on \"(.*)\" button$")
     public void iGoToEIMScreenByClickingOnButton(String button) {
-        switch (button) {
-            case "Escalate":
-                alertDetailsWlmSwiftPage.clickEscalateButton();
-                break;
-            case "Release":
-                alertDetailsWlmSwiftPage.clickReleaseButton();
-                break;
-            default:
-                break;
-        }
+        alertDetailsPage.clickKeyActionButton(button);
     }
 
     @Then("^On the screen I don't see \"(.*)\" link in Matching Alerts section$")
@@ -799,69 +777,85 @@ public class StepDefs {
     @Then("^The alert I've changed the status for is in status \"(.*)\"$")
     public void theAlertIVeChangedTheStatusForIsInStatus(String status) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsWlmSwiftPage.useSavedAlertsId()))
+        assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsPage
+                .scenarioDataContainer.getValue("alertID")))
                 .matches(status);
     }
 
     @When("^I go to Search EIM User screen by clicking on Assign button$")
     public void iGoToSearchEIMUserScreenByClickingOnAssignButton() {
-        alertDetailsWlmSwiftPage.clickAssignButton();
+        alertDetailsPage.clickAssignButton();
     }
 
     @Then("^On Alert Details screen I don't see \"(.*)\" button in Key Actions section$")
     public void onAlertDetailsScreenIDonTSeeButtonInKeyActionsSection(String button) {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        assertThat(alertDetailsWlmSwiftPage.checkIfElementLocatedByIdIsPresent(button)).isFalse();
+        assertThat(alertDetailsPage.isKeyActionButtonDisplayed(button)).isFalse();
     }
 
     @When("^I go to Alert Details tab$")
     public void iGoToAlertDetailsTab() {
-        alertDetailsWlmSwiftPage.openAlertDetailsTab();
+        alertDetailsPage.openTab("Alert Details");
     }
 
     @Then("^I see that \"(.*)\" is displayed in Assigned To field$")
     public void iSeeThatIsDisplayedInAssignedToField(String assignee) {
-        assertThat(alertDetailsWlmSwiftPage.getAssignedToValue().matches(assignee));
+        assertThat(alertDetailsPage.getAssignedToValue().matches(assignee));
     }
 
     @Then("^The alert is still in status \"(.*)\"$")
     public void theAlertIsStillInStatus(String status) {
-        assertThat(alertDetailsWlmSwiftPage.useSavedAlertsStatus()).matches(status);
+        assertThat(alertDetailsPage.scenarioDataContainer.getValue("alertStatus")).matches(status);
     }
 
     @When("^I go to Notes tab$")
     public void iGoToNotesTab() {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        alertDetailsWlmSwiftPage.goToNotesTab();
+        alertDetailsPage.openTab("Notes");
     }
 
-    @Then("^I can see the \"(.*)\" icon$")
-    public void iCanSeeTheIcon(String icon) {
-        assertThat(alertDetailsWlmSwiftPage.checkIfElementLocatedByIdIsPresent(icon)).isTrue();
+    @Then("^I can see the Add Note icon$")
+    public void iCanSeeTheIcon() {
+        assertThat(alertDetailsPage.isAddNoteIconVisible()).isTrue();
     }
 
-    @When("^I click on Add a note to alert icon, populate the text field on Add Note pop-up and save changes$")
-    public void iClickOnAddANoteToAlertIconPopulateTheTextFieldOnAddNotePopUpAndSaveChanges() {
-        alertDetailsWlmSwiftPage.addNote();
+    @When("^I click on Add a note to alert icon, populate the text field with \"(.*)\" "
+            + "value on Add Note pop-up and save changes$")
+    public void iClickOnAddANoteToAlertIconPopulateTheTextFieldWithValueOnAddNotePopUpAndSaveChanges(String note) {
+        alertDetailsPage.addNote(note);
     }
 
-    @Then("^A record is added in the Notes tab$")
-    public void aRecordIsAddedInTheNotesTab() {
-        assertThat(alertDetailsWlmSwiftPage.findProvidedNotesText()).contains("Test");
+    @Then("^A record \"(.*)\" is added in the Notes tab$")
+    public void aRecordIsAddedInTheNotesTab(String note) {
+        assertThat(alertDetailsPage.findProvidedNotesText(note)).isTrue();
     }
 
     @When("^I select Assign to me option for an unlocked alert$")
     public void iSelectAssignToMeOptionForAnUnlockedAlert() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignAnAlertToMe();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
     @Then("^I can see logged user's \"(.*)\" in Assigned To field on Alert Details tab$")
     public void iCanSeeLoggedUserSAndInAssignedToFieldOnAlertDetailsTab(String name) {
-        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        alertDetailsWlmSwiftPage.openAlertDetailsTab();
-        assertThat(alertDetailsWlmSwiftPage.getAssignedToValue().contains(name));
+        alertDetailsPage.openTab("Alert Details");
+        assertThat(alertDetailsPage.getAssignedToValue().contains(name));
     }
+
+    @Then("^On Alert Details screen I don't see \"(.*)\" on toolbar$")
+    public void onAlertDetailsScreenIDonTSeeOnToolbar(String buttonName) {
+        assertThat(alertDetailsPage.isButtonOnToolbarVisible(buttonName)).isFalse();
+    }
+
+    @When("^I note down opened alert status$")
+    public void iNoteDownOpenedAlertStatus() {
+        alertDetailsPage.saveAlertsStatus();
+    }
+
+    @When("^I note down opened alertID$")
+    public void iNoteDownOpenedAlertID() {
+        alertDetailsPage.saveAlertsId();
+    }
+
 
     @Then("^On \"(.*)\" My Alerts screen I see TSS alert in status \"(.*)\"$")
     public void onMyAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
