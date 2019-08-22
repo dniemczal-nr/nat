@@ -786,4 +786,41 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 break;
         }
     }
+
+    private int numberOfAlertsWithGivenStatus(String status) {
+        List<WebElement> listOfAlerts = driver.findElements(By
+                .xpath("//td[contains(text(),\"" + status + "\")]"));
+        boolean noAlertsFound = true;
+        while (noAlertsFound) {
+            if (listOfAlerts.isEmpty()) {
+                if (!utils.isElementPresent(By.xpath("//a[@class='fg-button ui-button ui-state-default "
+                        + "next ui-state-disabled']"))) {
+                    nextPage.click();
+                    waitForProcessingToFinish();
+                } else {
+                    break;
+                }
+            } else {
+                noAlertsFound = false;
+            }
+        }
+        return driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).size();
+    }
+
+    public int getNumberOfAlertsWithGivenStatus(String viewName, String status) {
+        int numberOfAlerts = 0;
+        switch (viewName) {
+            case "Generic":
+                waits.waitForElementVisibility(genericViewTable);
+                numberOfAlerts = numberOfAlertsWithGivenStatus(status);
+                break;
+            case "Watch List Manager":
+                waits.waitForElementVisibility(wlmViewTable);
+                numberOfAlerts = numberOfAlertsWithGivenStatus(status);
+                break;
+            default:
+                break;
+        }
+        return numberOfAlerts;
+    }
 }

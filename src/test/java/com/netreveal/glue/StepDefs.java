@@ -868,4 +868,10 @@ public class StepDefs {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.getNumberOfAlertsWithGivenStatus(viewName, status)).isAtLeast(1);
     }
+
+    @Then("^On \"(.*)\" All Alerts screen I see TSS alert in status \"(.*)\"$")
+    public void onAllAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getNumberOfAlertsWithGivenStatus(viewName, status)).isAtLeast(1);
+    }
 }
