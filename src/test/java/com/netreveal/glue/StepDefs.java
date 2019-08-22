@@ -856,7 +856,6 @@ public class StepDefs {
         alertDetailsPage.saveAlertsId();
     }
 
-
     @Then("^On \"(.*)\" My Alerts screen I see TSS alert in status \"(.*)\"$")
     public void onMyAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();

@@ -3,8 +3,6 @@
 @21
 @WLM
 @BasePlat
-@Screens
-@Workflows
 @Permissions
 @MyAlertsScreen
 
@@ -17,6 +15,7 @@ Feature: 21 Alert Details Screen
   @21-1
   @NetReveal
   @P2
+  @Screens
   @TssLevel1
   @Visibility
   @Negative
@@ -58,6 +57,7 @@ Feature: 21 Alert Details Screen
   @21-4
   @NetReveal
   @P2
+  @Screens
   @TssLevel1
   @Visibility
   @Positive
@@ -116,6 +116,7 @@ Feature: 21 Alert Details Screen
   @21-7
   @NetReveal
   @P2
+  @Workflows
   @TssLevel1
   @WorkflowLevel1
   @Negative
