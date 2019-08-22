@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.MyCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+//import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -33,7 +34,7 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
 
-    @FindBy(id = "Search")
+    @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
     @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
@@ -41,6 +42,15 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
 
     @FindBy(id = "EIM_CaseFilter__EIM_SearchMyCaseCreatedOn__FROM")
     private WebElement createdBetweenFrom;
+
+    @FindBy(id = "EIM_CaseFilter_ISP__EIM_SearchCaseIncludeName")
+    private WebElement caseName;
+
+    @FindBy(xpath = "//*[@id=\"back\"]/img")
+    private WebElement backButton;
+
+    @FindBy(id = "AML_CaseDetails_v32tab")
+    private WebElement caseDetails;
 
     public Boolean checkOpenForColumn(String name) {
         return ageInDaysColumn.getText().equals(name);
@@ -97,8 +107,16 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
         return utils.isElementPresent(descriptionLabel);
     }
 
-    public void fillMyCaseFields(MyCases myCases) {
-        waits.waitForElementVisibility(createdBetweenFrom);
-        createdBetweenFrom.sendKeys(myCases.getCreateBetweenFrom());
+
+    public void fillMyCasesFields(MyCases myCases) {
+        waits.waitForElementVisibility(caseName);
+        caseName.sendKeys(myCases.getName());
+        searchButton.click();
+    }
+
+    public void openCaseInStatus(String status) {
+        String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::"
+                + "td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 }

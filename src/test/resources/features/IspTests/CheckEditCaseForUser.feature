@@ -20,6 +20,10 @@ Feature: Create Case Per User
     And I am providing and submitting a search criteria on My Cases:
       | field     | value   |
       | Case name | %BEAST% |
+    And I am clicking Case Name to see Case Details in status "Under Investigation"
+#    And I select value: "Other" from "Category" dropdown list on aml Case Details Page
+    And I am on Main Menu
+    Then I am logging out
 
     Examples:
       | user  |

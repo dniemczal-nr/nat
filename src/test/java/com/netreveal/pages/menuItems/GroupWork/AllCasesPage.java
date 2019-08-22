@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -13,12 +14,55 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(id = "EIM_SearchCase_1__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
+    @FindBy(id = "EIM_SearchOtherAttributes")
+    private WebElement supplementaryAttributesLabel;
+
+    @FindBy(id = "EIM_SearchCase_ISP__STATUS_ID")
+    private WebElement caseStatus;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
+    @FindBy(id = "clear_spanicon")
+    private WebElement clearButton;
+
+    @FindBy(id = "EIM_ListCaseSearchResults_ISP_interactiveListTable_next")
+    private WebElement nextResultPage;
+
+    @FindBy(id = "EIM_buttonSection_14EIM_Toolbar_Item_1685_button70_spanicon")
+    private WebElement myTasks;
+
+    @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
+    private WebElement assignToMe;
+
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
             return true;
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    public void openSupplementaryAttributesSection() {
+        supplementaryAttributesLabel.click();
+    }
+
+    public void selectStatus(String status) {
+        String path = "//select[@id=\"EIM_SearchCase_ISP__STATUS_ID\"]/option[contains(text(),\"" + status + "\")]";
+        waits.waitForElementToBeClickable(By.xpath(path));
+        utils.selectElementByVisibleText(caseStatus, status);
+    }
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void assignToMeCase() {
+        if (utils.isElementPresent(assignToMe)) {
+            waits.waitForElementToBeClickableAndClick(assignToMe);
+            System.out.println(" OLA DEBUG:  waits.waitForElementToBeClickableAndClick(assignToMe);");
         }
     }
 }

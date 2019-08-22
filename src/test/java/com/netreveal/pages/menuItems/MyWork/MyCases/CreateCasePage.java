@@ -35,6 +35,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
+    @FindBy(id = "AML_CaseDetails_v32__AML__CaseDescription_SpellCheck_Edit_v32")
+    private WebElement caseDetailsDescription;
+
     public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
         Select orgUnitDropDown = new Select(
                 (screenNumber.equals("1")) ? organizationUnitDropDown : organizationUnitDropDown2);

@@ -23,7 +23,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -465,8 +464,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyCasesList(list);
         myCasesPage = MyCasesPage.initMyCasesPage();
-        myCasesPage.fillMyCaseFields(simpleSupport.getMyCases());
-        myCasesPage.clickSearch();
+        myCasesPage.fillMyCasesFields(simpleSupport.getMyCases());
     }
 
     @When("^I click on \"(.*)\" alert link on My Cases$")
@@ -836,8 +834,14 @@ public class StepDefs {
         }
     }
 
+    @And("^I Maximise search window$")
+    public void iMaximiseSearchWindow() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.maximiseSearchWindow();
+    }
+
     @And("^I create case with following data and save:$")
-    public void iCreateCaseWithFollowingData(DataTable dataTable) {
+    public void iCreateCaseWithFollowingDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
@@ -857,15 +861,36 @@ public class StepDefs {
         assertThat(homePage.isCreateNewCaseOptionPresent()).isFalse();
     }
 
-    @And("^I am searching \"([^\"]*)\" case$")
-    public void iAmSearchingCase(String arg0) throws Throwable {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+    @And("^I am clicking Case Name to see Case Details in status \"([^\"]*)\"$")
+    public void iAmClickingCaseNameToSeeCaseDetails(String status) {
+        myCasesPage.openCaseInStatus(status);
     }
 
-    @And("^I Maximise search window$")
-    public void iMaximiseSearchWindow() {
+
+    @And("^I select value: \"([^\"]*)\" from \"([^\"]*)\" dropdown list on aml Case Details Page$")
+    public void iSelectValueFromDropdownListOnAmlCaseDetailsPage(String value, String dropdownName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.maximiseSearchWindow();
+        dropdownName = "//*[@id=\"sectionContent-section3208\"]/form/table/tbody/tr[4]/td[1]/span[1]/label";
+        caseDetailsPage.selectElementFromDropdown(caseDetailsPage.hoverOverDropdown(dropdownName), value);
+    }
+
+    @And("^I am searching for all Cases in status \"([^\"]*)\"$")
+    public void iAmSearchingForAllCasesInStatus(String status)  {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.openSupplementaryAttributesSection();
+        allCasesPage.selectStatus(status);
+        allCasesPage.clickSearch();
+    }
+
+    @And("^I Assign To Me Case")
+    public void iAssignToMeCaseInStatus() {
+        allCasesPage.assignToMeCase();
+    }
+
+    @And("^I assert that Case is Assigned to: \"([^\"]*)\"$")
+    public void iAssertThatCaseIsAssignedTo(String assign) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.openCaseManagementSection();
+        assertThat(caseDetailsPage.getAssignedToValue().equals(assign)).isTrue();
     }
 }
