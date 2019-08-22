@@ -747,7 +747,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         switch (getActualViewName()) {
             case "View: Generic":
                 if (utils.isElementPresent(genericProcessingField)) {
-                    System.out.println("Assigning to user");
                     waitForProcessingToFinish();
                     findUnlockedAlertWithAssignToMeGeneric();
                 }
