@@ -11,6 +11,7 @@ public class AllAlerts {
     private String activeInactive;
     private String status;
     private String dataSource;
+    private String messageId;
 
     void setValues(String field, String value) {
         switch (field) {
@@ -31,6 +32,9 @@ public class AllAlerts {
                 break;
             case "Data Source":
                 dataSource = value;
+                break;
+            case "Message ID":
+                messageId = value;
                 break;
             default:
                 break;
@@ -59,6 +63,10 @@ public class AllAlerts {
 
     public String getDataSource() {
         return Optional.ofNullable(dataSource).orElse("");
+    }
+
+    public String getMessageId() {
+        return Optional.ofNullable(messageId).orElse("");
     }
 
     public void fillTextField(WebElement field, String text) {

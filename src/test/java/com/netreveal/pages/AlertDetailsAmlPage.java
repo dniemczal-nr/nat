@@ -1,8 +1,11 @@
 package com.netreveal.pages;
 
+import org.apache.commons.lang.NotImplementedException;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.List;
 
 public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
@@ -288,4 +291,22 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return found;
     }
 
+    @Override
+    public boolean isTabVisible(String tabName) {
+        boolean isVisible;
+        switch (tabName) {
+            case "Notes Tab":
+                isVisible = utils.isElementPresent(notesTab);
+                break;
+            default:
+                System.out.println("Tab name not found");
+                throw new IllegalArgumentException();
+        }
+        return isVisible;
+    }
+
+    @Override
+    public List<WebElement> getRelatedAlerts() {
+        throw new NotImplementedException("Related alerts for AML are not used for now");
+    }
 }

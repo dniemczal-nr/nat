@@ -111,6 +111,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_processing")
     private WebElement wlmProcessingField;
 
+    @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_WLM_MessageIDSearch_filterCell_0")
+    private WebElement messageIdTextBoxWLM;
+
     private static final String sGenericTableXpath = "//table[@id=\"EIM_AlertsSearchResults_interactiveListTable\"]"
             + "//tbody";
 
@@ -153,6 +156,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         selectElementByVisibleText(activeInactiveDropDownWLM, allAlerts.getActiveInactive());
         selectElementByVisibleText(statusDropDownWLM, allAlerts.getStatus());
         selectElementByVisibleText(dataSourceDropDownWLM, allAlerts.getDataSource());
+        allAlerts.fillTextField(messageIdTextBoxWLM, allAlerts.getMessageId());
     }
 
     public String getActualViewName() {
@@ -362,7 +366,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void openUnlockedAlertFromAllAlertsScreen() {
         waitForProcessingToFinish();
-        System.out.println("Opening all alerts on view\n" + getActualViewName());
         findUnlockedAlert(getActualViewName());
     }
 
