@@ -21,7 +21,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         }
         return alertDetailsPage;
     }
-    
+
     @FindBy(id = "load")
     private WebElement processingField;
 
@@ -34,6 +34,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public abstract boolean isKeyActionButtonDisplayed(String buttonText);
 
     public abstract boolean isAddNoteIconVisible();
+
+    public abstract boolean isElementPresent(String actionButtonName);
 
     public abstract boolean findProvidedNotesText(String text);
 

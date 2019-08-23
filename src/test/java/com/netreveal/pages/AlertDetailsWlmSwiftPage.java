@@ -66,7 +66,15 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
 
+    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Outcome2_spanicon")
+    private WebElement outcomeButton;
+
+    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Exclude_EimInt_v461_spanicon")
+    private WebElement excludeButton;
+
     private static final String sNotesTableXpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody";
+
+    private static final String sKeyActionsSectionXpath = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt";
 
     public String getKeyActionStatus() {
         waits.waitForElementVisibility(keyActionStatus);
@@ -97,8 +105,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public boolean isKeyActionButtonDisplayed(String buttonText) {
         waits.waitForElementVisibility(keyActionSection);
         try {
-            return utils.isElementPresent(keyActionSection.findElement(
-                    By.xpath("//span[text()='" + buttonText + "']")));
+            return utils.isElementPresent(By.xpath("(" + sKeyActionsSectionXpath + "//span[text()='" + buttonText
+                    + "']"));
         } catch (Exception e) {
             return false;
         }
@@ -173,5 +181,24 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @Override
     public boolean isAddNoteIconVisible() {
         return utils.isElementPresent(addNoteIcon);
+    }
+
+    @Override
+    public boolean isElementPresent(String actionButtonName) {
+        boolean isPresent = false;
+        switch (actionButtonName) {
+            case "Outcome":
+                isPresent = utils.isElementPresent(outcomeButton);
+                break;
+            case "Exclude":
+                isPresent = utils.isElementPresent(excludeButton);
+                break;
+            case "Add Note":
+                isPresent = utils.isElementPresent(addNoteIcon);
+                break;
+            default:
+                System.out.println("Available buttons: Outcome, Exclude, Add Note");
+        }
+        return isPresent;
     }
 }

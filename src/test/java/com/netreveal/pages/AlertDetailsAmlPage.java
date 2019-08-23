@@ -102,6 +102,11 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(id = "AML__Notes_v32_listTable")
     private WebElement notesTable;
 
+    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
+    private WebElement tasksButton;
+
+    public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
+
     public String getFirstMatchingTimePeriod() {
         return firstMatchingTimePeriod.getText();
     }
@@ -237,8 +242,8 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     public boolean isKeyActionButtonDisplayed(String buttonText) {
         waits.waitForElementVisibility(keyActionSection);
         try {
-            return utils.isElementPresent(keyActionSection.findElement(
-                    By.xpath("//span[text()='" + buttonText + "']")));
+            return utils.isElementPresent(By.xpath("(" + sKeyActionsSectionXpath + "//span[text()='" + buttonText
+                    + "']"));
         } catch (Exception e) {
             return false;
         }
@@ -288,4 +293,16 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return found;
     }
 
+    @Override
+    public boolean isElementPresent(String actionButtonName) {
+        boolean isPresent = false;
+        switch (actionButtonName) {
+            case "Outcome":
+                isPresent = utils.isElementPresent(tasksButton);
+                break;
+            default:
+                System.out.println("Available buttons: Outcome");
+        }
+        return isPresent;
+    }
 }

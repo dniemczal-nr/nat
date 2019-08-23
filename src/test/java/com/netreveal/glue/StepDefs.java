@@ -859,12 +859,17 @@ public class StepDefs {
     @Then("^On \"(.*)\" My Alerts screen I see TSS alert in status \"(.*)\"$")
     public void onMyAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.getNumberOfAlertsWithGivenStatus(viewName, status)).isAtLeast(1);
+        assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(viewName, status)).isTrue();
     }
 
     @Then("^On \"(.*)\" All Alerts screen I see TSS alert in status \"(.*)\"$")
     public void onAllAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.getNumberOfAlertsWithGivenStatus(viewName, status)).isAtLeast(1);
+        assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(viewName, status)).isTrue();
+    }
+
+    @Then("^On Alert Details screen I don't see \"(.*)\" button$")
+    public void onAlertDetailsScreenIDonTSeeButton(String buttonName) {
+        assertThat(alertDetailsPage.isElementPresent(buttonName)).isFalse();
     }
 }
