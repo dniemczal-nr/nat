@@ -24,13 +24,6 @@ Feature: 16 Queuing and Routing menu item
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I can open menu item: "Administration->Queuing and Routing"
-    And I can open menu item: "Administration"
     Examples:
       | User                                          |
       | WLM Real-Time L1 Supervisor                   |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-
-

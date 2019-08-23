@@ -15,7 +15,6 @@ import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -894,9 +893,8 @@ public class StepDefs {
         assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isFalse();
     }
 
-    @And("^I can open menu item: \"(.*)\"$")
+    @Then("^I can open menu item: \"(.*)\"$")
     public void iCanOpenMenuItem(String menuItem) {
         assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
     }
-
 }

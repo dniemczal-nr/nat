@@ -149,7 +149,7 @@ Feature: 22 All Alerts Screen
   @TssLevel1
   @Workflows
   @WorkflowLevel1
-  @Visibilityø
+  @Visibility
   @Negative
   @MassActionRelease
   @MassActionEscalate
