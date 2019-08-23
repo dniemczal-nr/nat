@@ -242,17 +242,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public boolean checkIfElementIsPresent(String viewName, String element) {
+    public boolean checkIfElementIsPresent(String viewName, String actionButtonName) {
         boolean isPresent;
         switch (viewName) {
             case "Generic":
-                isPresent = checkIfElementIsPresentGenericView(element);
+                isPresent = checkIfElementIsPresentGenericView(actionButtonName);
                 break;
             case "Watch List Manager":
-                isPresent = checkIfElementIsPresentWlmView(element);
+                isPresent = checkIfElementIsPresentWlmView(actionButtonName);
                 break;
             default:
-                isPresent = checkIfElementIsPresentToolbar(element);
+                isPresent = checkIfElementIsPresentToolbar(actionButtonName);
                 break;
         }
         return isPresent;
@@ -864,10 +864,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private boolean checkIfAnyAlertWithGivenStatusIsPresent(String status) {
-        List<WebElement> listOfAlerts = driver.findElements(By
-                .xpath("//td[contains(text(),\"" + status + "\")]"));
         boolean isPresent = true;
-        while (listOfAlerts.isEmpty()) {
+        while (driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).isEmpty()) {
             if (!utils.isElementPresent(By.xpath("//a[@class='fg-button ui-button ui-state-default "
                     + "next ui-state-disabled']"))) {
                 nextPage.click();

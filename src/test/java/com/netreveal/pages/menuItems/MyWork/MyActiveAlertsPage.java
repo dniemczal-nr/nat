@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.List;
-
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
     public static MyActiveAlertsPage initMyActiveAlertsPage() {
         return new MyActiveAlertsPage().get();
@@ -257,10 +255,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     private boolean checkIfAnyAlertWithGivenStatusIsPresent(String status) {
-        List<WebElement> listOfAlerts = driver.findElements(By
-                .xpath("//td[contains(text(),\"" + status + "\")]"));
         boolean isPresent = true;
-        while (listOfAlerts.isEmpty()) {
+        while (driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).isEmpty()) {
             if (!utils.isElementPresent(By.xpath("//a[@class='fg-button ui-button ui-state-default "
                     + "next ui-state-disabled']"))) {
                 nextPage.click();
