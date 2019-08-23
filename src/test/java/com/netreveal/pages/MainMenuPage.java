@@ -3,8 +3,14 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -47,6 +53,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
     private WebElement mainMenuHeader;
 
+    @FindBy(id = "")
+    private WebElement menuItems;
+
     public static MainMenuPage initMainMenuPage() {
         return new MainMenuPage().get();
     }
@@ -75,5 +84,21 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public CommonNetRevealPage goToPage(String pageName) {
         utils.callScreen(pageName);
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
+    }
+
+    public boolean isMenuItemPresent(String menuItem) {
+        try {
+            List<String> menuPath = new ArrayList<>(Arrays.asList(menuItem.split("->")));
+            if (menuPath.size() == 1) {
+                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(0)));
+                waits.waitForElementToBeClickable(menuElement, 5);
+                menuElement.click();
+            } else {
+                utils.callScreen(menuItem, 5);
+            }
+        } catch (Exception ignore) {
+            return false;
+        }
+        return true;
     }
 }
