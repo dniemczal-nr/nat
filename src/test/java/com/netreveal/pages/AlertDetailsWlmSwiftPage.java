@@ -199,9 +199,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     @Override
-    public boolean isElementPresent(String actionButtonName) {
+    public boolean isElementPresent(String element) {
         boolean isPresent = false;
-        switch (actionButtonName) {
+        switch (element) {
             case "Outcome":
                 isPresent = utils.isElementPresent(outcomeButton);
                 break;

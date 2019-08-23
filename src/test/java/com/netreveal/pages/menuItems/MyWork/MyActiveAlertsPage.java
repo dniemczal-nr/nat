@@ -132,25 +132,25 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         }
     }
 
-    public boolean checkIfElementIsPresent(String viewName, String actionButtonName) {
+    public boolean checkIfElementIsPresent(String viewName, String element) {
         boolean isPresent;
         switch (viewName) {
             case "Generic":
-                isPresent = checkIfElementIsPresentGenericView(actionButtonName);
+                isPresent = checkIfElementIsPresentGenericView(element);
                 break;
             case "Watch List Manager":
-                isPresent = checkIfElementIsPresentWlmView(actionButtonName);
+                isPresent = checkIfElementIsPresentWlmView(element);
                 break;
             default:
-                isPresent = checkIfElementIsPresentToolbar(actionButtonName);
+                isPresent = checkIfElementIsPresentToolbar(element);
                 break;
         }
         return isPresent;
     }
 
-    private boolean checkIfElementIsPresentGenericView(String actionButtonName) {
+    private boolean checkIfElementIsPresentGenericView(String element) {
         boolean isPresent = false;
-        switch (actionButtonName) {
+        switch (element) {
             case "Link to a new Case":
                 isPresent = utils.isElementPresent(linkToANewCaseButtonGeneric);
                 break;
@@ -179,9 +179,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return isPresent;
     }
 
-    private boolean checkIfElementIsPresentWlmView(String actionButtonName) {
+    private boolean checkIfElementIsPresentWlmView(String element) {
         boolean isPresent = false;
-        switch (actionButtonName) {
+        switch (element) {
             case "Link to a new Case":
                 isPresent = utils.isElementPresent(linkToANewCaseButtonWlm);
                 break;
@@ -210,9 +210,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return isPresent;
     }
 
-    private boolean checkIfElementIsPresentToolbar(String actionButtonName) {
+    private boolean checkIfElementIsPresentToolbar(String element) {
         boolean isPresent = false;
-        switch (actionButtonName) {
+        switch (element) {
             case "My Cases":
                 isPresent = utils.isElementPresent(myCasesButtonToolbar);
                 break;
