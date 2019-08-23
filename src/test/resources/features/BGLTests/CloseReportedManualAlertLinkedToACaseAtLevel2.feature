@@ -9,8 +9,9 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
 
   Background:
     Given I open NetReveal Environment
-@D1
-  Scenario: D.1 - Manual Alert Creation - Assert Alert Category Options
+
+@D
+  Scenario: D123  Manual creation - > Link To Case -> SAR Sign Off -> Assign to Me -> File
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -18,17 +19,8 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     And I select first customer from the list
     Then I assert that there are 2 options on the Alert Category drop down list BGL Create Alert Page
     Then I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:
-      | Questions CFI |
-      | Other         |
-    Then I am on Main Menu
-    And I am logging out
-  @D23
-  Scenario: D.2 - Manual Alert Creation
-    When I log into NetReveal as "L2_Investigator"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
-    And I select first customer from the list
+    | Questions CFI |
+    | Other         |
     And I fill the step2 fields with the following data:
       | field       | value                                                     |
       | Description | AutoTest - Create Manual Alert (UAR External Trigger) D.2 |
@@ -48,9 +40,6 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
       | New Escalated Alerts L2 | Visible     |
     Then I am on Main Menu
     And I am logging out
-
-  @D23
-  Scenario: D.3  Link to New Case
     When I log into NetReveal as "L2_Investigator"
     And At Home Page I switch to "New Escalated Alerts L2" tab
     And I search for and select the alert on New Escalated Alerts L2
@@ -82,17 +71,33 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
       | Reason        | Further Investigation on Case |
       | Status        | Under Investigation           |
       | Type/Sub-Type | AML - SA Compliance           |
-
-
     Then I am on Main Menu
     And I am logging out
+    When I log into NetReveal as "L2_Investigator"
+    And At Home Page I switch to "My Active Cases" tab
+    Then I search for and select the case on My Active Cases tab
+    Then I am on case details page and I complete "Investigation" section
+    And I am on case details page and I complete "SAR" section
+    And I am on case details page and select "SAR Sign Off" button
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the case is correctly displayed on Home Page Sections:
+      | My Active Cases  | Not Visible |
+      | SAR Review Cases | Visible     |
+    And At Home Page I switch to "SAR Review Cases" tab
+    Then I search for and select the case on SAR Review Cases tab
+    Then I assert that New Case properties are correct:
+      | Reason        | Further Investigation on Case |
+      | Status        | SAR Review                    |
+      | Type/Sub-Type | AML - SA Compliance           |
+    Then I select the alert from current alerts section on case details page
+    Then I assert that the alert properties are correct:
+      | Status        | Linked               |
+      | Assigned To   | Tech L3 Investigator |
+      | Type/sub-type | External Triggers    |
 
-  #@D4
-  #Scenario: D.4 - SAR Sign-off
-   # When I log into NetReveal as "L2_Investigator"
-    #And At Home Page I switch to "My Active Cases" tab
-    #we take first not blocked (active) case from my active cases list
-  # And I select first active case from My Active Cases tab
+  Then I am on Main Menu
+    And I am logging out
 
 
 

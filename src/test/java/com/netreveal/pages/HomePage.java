@@ -43,11 +43,32 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCasestab")
     private WebElement myActiveCasesTab;
 
+    @FindBy(id = "F_AML_HomePage4EyeCasestab")
+    private WebElement fourEyesCasesTab;
+
+    @FindBy(id = "F_AML_HomePageSARCasestab")
+    private WebElement sarReviewCasetab;
+
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageActiveCases_interactiveListTable\"]/tbody")
     private WebElement myActiveCasesTabBody;
 
+    @FindBy(xpath = "//table[@id=\"F_AML_HomePage4EyeCases_interactiveListTable\"]/tbody")
+    private WebElement fourEyesCasesTabBody;
+
+    @FindBy(xpath = "//table[@id=\"F_AML_HomePageSARCases_interactiveListTable\"]/tbody")
+    private WebElement sarReviewCasesTabBody;
+
+    @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_info")
+    private WebElement sarReviewCasesTabBodyInfo;
+
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
-    private WebElement caseNameInputSearch;
+    private WebElement caseNameMyActiveCasesInputSearch;
+
+    @FindBy(id = "F_AML_HomePage4EyeCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
+    private WebElement caseNameFourEyesCasesInputSearch;
+
+    @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
+    private WebElement caseNameSarReviewCasesInputSearch;
 
     //@FindBy(id = "load")
     //private WebElement loadBlock;
@@ -140,6 +161,25 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
+    public boolean isCaseDisplayedCorrectly(String caseName, String tab) throws InvalidArgumentException {
+        switch (tab.toLowerCase()) {
+            case "my active cases":
+                waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
+                waits.waitForElementVisibility(myActiveCasesTabBody);
+                return isCaseDisplayedOnMyActiveCasesTab(caseName);
+            case "4 eye cases":
+                waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
+                return isCaseDisplayedOnFourEyesCaseTab(caseName);
+            case "sar review cases":
+                waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
+                return isCaseDisplayedOnSarReviewCaseTab(caseName);
+            default:
+                throw new InvalidArgumentException("Exception in: "
+                        + "I assert that the case is correctly displayed on Home Page Sections"
+                        + "\nTab name " + tab + " not recognized!");
+        }
+    }
+
     private boolean isDisplayedOnMyActiveAlertsTab(String alertId) {
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
         myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
@@ -152,6 +192,10 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
+    /**
+     * method that click on section tab on homepage
+     * @param  tabName Description Webelement on homepage
+     */
     public void switchToSectionTab(String tabName) throws InvalidArgumentException {
         switch (tabName) {
             case "My Active Alerts":
@@ -165,6 +209,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 break;
             case "My Active Cases":
                 waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
+                break;
+            case "SAR Review Cases":
+                waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
+                break;
+            case "4Eye Cases":
+                waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
                 break;
             default:
                 throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
@@ -202,11 +252,36 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public boolean isCaseDisplayedOnMyActiveCasesTab(String caseName) {
-        waits.waitForElementVisibility(caseNameInputSearch);
-        caseNameInputSearch.sendKeys(caseName);
+        waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
+        caseNameMyActiveCasesInputSearch.sendKeys(caseName);
         waits.waitForElementVisibility(myActiveCasesTabBody);
         try {
             return myActiveCasesTabBody.findElement(
+                    By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isCaseDisplayedOnFourEyesCaseTab(String caseName) {
+        waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
+        caseNameFourEyesCasesInputSearch.sendKeys(caseName);
+        waits.waitForElementVisibility(fourEyesCasesTabBody);
+        try {
+            return fourEyesCasesTabBody.findElement(
+                    By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isCaseDisplayedOnSarReviewCaseTab(String caseName) {
+        waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
+        caseNameSarReviewCasesInputSearch.sendKeys(caseName);
+        waits.waitForElementVisibility(sarReviewCasesTabBody);
+        waits.waitForElementVisibility(sarReviewCasesTabBodyInfo);
+        try {
+            return sarReviewCasesTabBody.findElement(
                     By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")).isDisplayed();
         } catch (Exception e) {
             return false;
@@ -235,11 +310,31 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public void iSearchForAndSelectTheCaseOnMyActiveCasesTab(String caseName) {
-        waits.waitForElementVisibility(caseNameInputSearch);
-        caseNameInputSearch.sendKeys(caseName);
+        waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
+        caseNameMyActiveCasesInputSearch.clear();
+        caseNameMyActiveCasesInputSearch.sendKeys(caseName);
         waits.waitForElementVisibility(myActiveCasesTabBody);
         waits.waitForElementToBeClickableAndClick(myActiveCasesTabBody.findElement(
                 By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")));
+    }
+
+    public void iSearchForAndSelectTheCaseOnSarReviewCasesTab(String caseName) {
+        waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
+        caseNameSarReviewCasesInputSearch.clear();
+        caseNameSarReviewCasesInputSearch.sendKeys(caseName);
+        waits.waitForElementVisibility(sarReviewCasesTabBody);
+        waits.waitForElementVisibility(sarReviewCasesTabBodyInfo);
+        waits.waitForElementToBeClickableAndClick(sarReviewCasesTabBody.findElement(
+                By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")));
+    }
+
+    public void iSearchForAndSelectTheCaseOnfourEyeCasesTab(String caseName) {
+        waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
+        caseNameFourEyesCasesInputSearch.clear();
+        caseNameFourEyesCasesInputSearch.sendKeys(caseName);
+        waits.waitForElementVisibility(fourEyesCasesTabBody);
+        waits.waitForElementToBeClickableAndClick(fourEyesCasesTabBody.findElement(
+                By.xpath("tr/td/a[contains(text(),'" + "Test" + caseName + "')]")));
     }
 
     // old code below --------------------------------------------------------------------------------------------------

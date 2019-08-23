@@ -13,6 +13,8 @@ public class ScenarioDataContainer {
         caseId
     }
 
+    public static String alertId;
+
     public void newEmptyScenarioContainer() {
         scenarioContainer = new HashMap<>();
     }

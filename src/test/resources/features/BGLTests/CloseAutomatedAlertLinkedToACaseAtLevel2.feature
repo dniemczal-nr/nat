@@ -61,7 +61,7 @@ Feature: Close automated alert linked to a case @ level 2
       | My Active Alerts | Not Visible |
     Then I am on Main Menu
     And I am logging out
-
+@B4
   Scenario: B.4 - Link to New Case (B.2, B.3)
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -111,9 +111,16 @@ Feature: Close automated alert linked to a case @ level 2
     And I am logging out
 
   Scenario: B.51 - 4 Eye
-    When I log into NetReveal as "l1_analyst_rpb"
-    And At Home Page I switch to "My Active Cases" tab
-    And I search for and select the case on My Active Cases tab
+   When I log into NetReveal as "l1_analyst_rpb"
+   And At Home Page I switch to "My Active Cases" tab
+  And I search for and select the case on My Active Cases tab
+   # Then I am on Case Details Page and I complete Investigation section
+   # Then I see and click 4Eye button from Key Actions
+   #
+   # Then I am on Case Details Page and I complete Reason section
+    Then I am on Main Menu
+    And I am logging out
+
 
 
 

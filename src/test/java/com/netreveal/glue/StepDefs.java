@@ -922,6 +922,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
+        System.out.println(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId) + "****************");
     }
 
     @When("^I fill the step2 fields with the following data:$")
@@ -981,11 +982,26 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         Map<String, String> tabs = dataTable.asMap(String.class, String.class);
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        System.out.println(alertId + "*********************************************************");
         for (String tab : tabs.keySet()) {
             if (tabs.get(tab).toLowerCase().equals("visible")) {
                 assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isTrue();
             } else {
                 assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isFalse();
+            }
+        }
+    }
+
+    @Then("^I assert that the case is correctly displayed on Home Page Sections:$")
+    public void iAssertThatTheCaseIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) {
+        homePage = HomePage.initHomePage();
+        Map<String, String> tabs = dataTable.asMap(String.class, String.class);
+        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        for (String tab : tabs.keySet()) {
+            if (tabs.get(tab).toLowerCase().equals("visible")) {
+                assertThat(homePage.isCaseDisplayedCorrectly(caseName, tab)).isTrue();
+            } else {
+                assertThat(homePage.isCaseDisplayedCorrectly(caseName, tab)).isFalse();
             }
         }
     }
@@ -1119,11 +1135,45 @@ public class StepDefs {
     public void iAssertThatNewCasePropertiesAreCorrect(DataTable dataTable) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
+        try {
+            assertThat(caseDetailsPage.verifyCaseProperties(map)).isTrue();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Then("^I search for and select the case on My Active Cases tab$")
     public void iSearchForAndSelectTheCaseOnMyActiveCasesTab() {
         homePage = HomePage.initHomePage();
-        homePage.iSearchForAndSelectTheCaseOnMyActiveCasesTab(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.iSearchForAndSelectTheCaseOnMyActiveCasesTab(caseName);
+    }
+
+    @Then("^I am on case details page and I complete \"(.*)\" section$")
+    public void iAmOnCaseDetailsPageAndICompleteSection(String sectionName)  {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iAmOnCaseDetailsPageAndICompleteSection(sectionName);
+
+    }
+
+    @Then("^I am on case details page and select \"(.*)\" button$")
+    public void iAmOnCaseDetailsPageAndSelectButton(String buttonName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iAmOnCaseDetailsPageAndSelectButton(buttonName);
+
+    }
+
+    @Then("^I search for and select the case on SAR Review Cases tab$")
+    public void iSearchForAndSelectTheCaseOnSARReviewCasesTab() {
+        homePage = HomePage.initHomePage();
+        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.iSearchForAndSelectTheCaseOnSarReviewCasesTab(caseName);
+    }
+
+    @Then("^I select the alert from current alerts section on case details page$")
+    public void iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        caseDetailsPage.iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(alertId);
     }
 }
