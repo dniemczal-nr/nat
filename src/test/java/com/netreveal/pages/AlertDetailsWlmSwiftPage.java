@@ -190,7 +190,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     @Override
-    public boolean isTabVisible(String tabName) {
+    public boolean isTabPresent(String tabName) {
         boolean isVisible;
         switch (tabName) {
             case "Related Alerts":

@@ -35,7 +35,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract boolean isKeyActionButtonDisplayed(String buttonText);
 
-    public abstract boolean isTabVisible(String tabName);
+    public abstract boolean isTabPresent(String tabName);
 
     public abstract boolean isAddNoteIconVisible();
 
