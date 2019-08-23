@@ -3,6 +3,8 @@ package com.netreveal.pages;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends CommonNetRevealPage<T> {
 
     public static AlertDetailsPage initAlertDetailsPage() {
@@ -33,11 +35,15 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract boolean isKeyActionButtonDisplayed(String buttonText);
 
+    public abstract boolean isTabPresent(String tabName);
+
     public abstract boolean isAddNoteIconVisible();
 
     public abstract boolean isElementPresent(String actionButtonName);
 
     public abstract boolean findProvidedNotesText(String text);
+
+    public abstract List<WebElement> getRelatedAlerts();
 
     public abstract String getKeyActionStatus();
 

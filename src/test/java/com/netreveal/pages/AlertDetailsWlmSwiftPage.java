@@ -4,6 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSwiftPage> {
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
@@ -72,7 +74,16 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Exclude_EimInt_v461_spanicon")
     private WebElement excludeButton;
 
+    @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46tab")
+    private WebElement relatedAlertsTab;
+
+    @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable")
+    private WebElement relatedAlertsTable;
+
     private static final String sNotesTableXpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody";
+
+    private static final String sRelatedAlertsXpath = "//*[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_"
+            + "v46_interactiveListTable\"]//tbody";
 
     private static final String sKeyActionsSectionXpath = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt";
 
@@ -166,6 +177,10 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 waits.waitForElementVisibility(alertDetailsTab);
                 alertDetailsTab.click();
                 break;
+            case "Related Alerts":
+                waits.waitForElementVisibility(relatedAlertsTab);
+                relatedAlertsTab.click();
+                break;
             default:
                 throw new IllegalArgumentException();
         }
@@ -200,5 +215,25 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 System.out.println("Available buttons: Outcome, Exclude, Add Note");
         }
         return isPresent;
+    }
+
+    @Override
+    public boolean isTabPresent(String tabName) {
+        boolean isVisible;
+        switch (tabName) {
+            case "Related Alerts":
+                isVisible = utils.isElementPresent(relatedAlertsTab);
+                break;
+            default:
+                System.out.println("Tab name not found");
+                throw new IllegalArgumentException();
+        }
+        return isVisible;
+    }
+
+    @Override
+    public List<WebElement> getRelatedAlerts() {
+        waits.waitForElementVisibility(By.xpath(sRelatedAlertsXpath));
+        return relatedAlertsTable.findElements(By.tagName("tr"));
     }
 }

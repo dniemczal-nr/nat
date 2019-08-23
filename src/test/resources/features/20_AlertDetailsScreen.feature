@@ -11,7 +11,10 @@ Feature: 20 Alert Details Screen
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @20-1
+  @NetReveal
+  @P2
   @Visibility
   @Screens
   @Negative
@@ -41,6 +44,38 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Real Time    | Filtering Transactions | SWIFT       |
       | WLM Real-Time L1 Investigator 4-eyes Required | Real Time    | Filtering Transactions | SWIFT       |
+
+  @ignore
+  @20-2
+  @NetReveal
+  @P2
+  @Screens
+  @Functional
+  @Visibility
+  @Positive
+  @TssLevel1
+  @EBE000320-625
+  Scenario Outline: 20-2 Verify that logged user with <User> role can see the Related Alerts section
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Message ID             | EBE000320-625#20-2     |
+    And I open the first not locked alert from the search results list
+    Then I can see Related Alerts tab
+    When I go to Related Alerts tab
+    Then I can see related alerts in the related alerts tab
+    And I am on Main Menu
+    And I am logging out
+    Examples:
+      | User                        |
+      | WLM Real-Time L1 Supervisor |
 
   @20-9
   @Visibility
@@ -75,7 +110,6 @@ Feature: 20 Alert Details Screen
   @NetReveal
   @P2
   @Workflows
-  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionEscalate
@@ -99,6 +133,7 @@ Feature: 20 Alert Details Screen
     When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
     Then The alert I've changed the status for is in status "<Status After>"
+
     Examples:
       | User                                          | Status Before    | Status After |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
@@ -111,8 +146,8 @@ Feature: 20 Alert Details Screen
   @20-12
   @NetReveal
   @P2
+  @TssLevel
   @Workflows
-  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionAssign
@@ -151,7 +186,7 @@ Feature: 20 Alert Details Screen
   @NetReveal
   @P2
   @Workflows
-  @TssLevel1
+  @TssLevel
   @WorkflowLevel1
   @Positive
   @ActionRelease
@@ -188,8 +223,8 @@ Feature: 20 Alert Details Screen
   @20-14
   @NetReveal
   @P2
+  @TssLevel
   @Workflows
-  @TssLevel1
   @WorkflowLevel1
   @Negative
   @ActionRequestBlock
@@ -239,8 +274,8 @@ Feature: 20 Alert Details Screen
   @20-15
   @NetReveal
   @P2
+  @TssLevel
   @Workflows
-  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionAddNote
@@ -262,6 +297,40 @@ Feature: 20 Alert Details Screen
     Then I can see the Add Note icon
     When I click on Add a note to alert icon, populate the text field with "Test" value on Add Note pop-up and save changes
     Then A record "Test" is added in the Notes tab
+
+    Examples:
+      | User                                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
+      | WLM Real-Time L1 Investigator 4-eyes Required |
+
+  @ignore
+  @20-16
+  @NetReveal
+  @P2
+  @Permissions
+  @AlertDetailsScreen
+  @Visibility
+  @Negative
+  @RelatedAlertsTab
+  @TssLevel1
+  @Functional
+  Scenario Outline: 20-16 Verify that logged user with <User> role can't see the Related Alerts section
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Message ID             | EBE000320-625x#20-2    |
+    And I open the first not locked alert from the search results list
+    Then I can't see Related Alerts tab
+    And I am on Main Menu
+    And I am logging out
 
     Examples:
       | User                                          |

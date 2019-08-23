@@ -872,4 +872,24 @@ public class StepDefs {
     public void onAlertDetailsScreenIDonTSeeButton(String buttonName) {
         assertThat(alertDetailsPage.isElementPresent(buttonName)).isFalse();
     }
+
+    @Then("^I can see Related Alerts tab$")
+    public void iCanSeeRelatedAlertsTab() {
+        assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isTrue();
+    }
+
+    @When("^I go to Related Alerts tab$")
+    public void iGoToRelatedAlertsTab() {
+        alertDetailsPage.openTab("Related Alerts");
+    }
+
+    @Then("^I can see related alerts in the related alerts tab$")
+    public void iCanSeeRelatedAlertsInTheRelatedAlertsTab() {
+        assertThat(alertDetailsPage.getRelatedAlerts().size() > 1).isTrue();
+    }
+
+    @Then("^I can't see Related Alerts tab$")
+    public void iCanTSeeRelatedAlertsTab() {
+        assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isFalse();
+    }
 }
