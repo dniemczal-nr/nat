@@ -3,8 +3,6 @@
 @22
 @WLM
 @BasePlat
-@Screens
-@Workflows
 @Permissions
 @AllAlertsScreen
 
@@ -17,69 +15,96 @@ Feature: 22 All Alerts Screen
   @22-1
   @NetReveal
   @P2
-  @TssLevel
+  @Screens
+  @TssLevel1
   @WorkflowLevel1
+  @Visibility
   @Negative
-  @LinkAlertToNewCase
-  @AllAlertsScreenGeneric
+  @MassActionLinkAlertToNewCase
+  @MassActionLinkAlertToExistingCase
+  @MassActionLinkAlertToCurrentCase
   @EBE000320-625
-  Scenario Outline: 22-1 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
+  Scenario Outline: 22-1 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
-    Then On "Generic" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+    And I switch All Alerts screen view to "<View>"
+    Then On "<View>" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+
     Examples:
-      | User                        | Actions            |
-      | WLM Real-Time L1 Supervisor | Link to a new Case |
+      | User                                          | Actions                  | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to a new Case       | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Link to a new Case       | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to a new Case       | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Link to a new Case       | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to an existing Case | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Link to an existing Case | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to an existing Case | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Link to an existing Case | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to the current Case | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to the current Case | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to the current Case | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to the current Case | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
 
   @ignore
-  @22-2
+  @22-4
   @NetReveal
   @P2
-  @TssLevel
-  @WorkflowLevel1
-  @Negative
-  @LinkAlertToExistingCase
+  @Screens
+  @TssLevel1
+  @Visibility
+  @Positive
+  @New
+  @ReviewRequested
   @AllAlertsScreenGeneric
+  @AllAlertsScreenWLM
   @EBE000320-625
-  Scenario Outline: 22-2 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
+  Scenario Outline: 22-4 Verify that logged <User> can see TSS alerts in status <Status> on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
-    Then On "Generic" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+    And I switch All Alerts screen view to "<View>"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Status                 | <Status>               |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+    Then On "<View>" All Alerts screen I see TSS alert in status "<Status>"
 
     Examples:
-      | User                        | Actions                  |
-      | WLM Real-Time L1 Supervisor | Link to an existing Case |
-
-  @ignore
-  @22-3
-  @NetReveal
-  @P2
-  @TssLevel
-  @WorkflowLevel1
-  @Negative
-  @LinkAlertToCurrentCase
-  @AllAlertsScreenGeneric
-  @EBE000320-625
-  Scenario Outline: 22-3 Verify that logged user with <User> role cannot perform <Action> action on alerts (Generic view)
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
-    Then On "Generic" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
-
-    Examples:
-      | User                        | Actions                  |
-      | WLM Real-Time L1 Supervisor | Link to the current Case |
+      | User                                          | Status           | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Generic            |
+      | WLM Real-Time L1 Supervisor                   | New              | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Generic            |
+      | WLM Real-Time L1 Supervisor                   | Review Requested | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Watch List Manager |
+      | WLM Real-Time L1 Supervisor                   | New              | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Watch List Manager |
+      | WLM Real-Time L1 Supervisor                   | Review Requested | Watch List Manager |
 
   @ignore
   @22-7
   @NetReveal
   @P2
-  @TssLevel
+  @Screens
+  @Workflows
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @MMassActionAssign
@@ -87,7 +112,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
   @EBE000320-623
-  Scenario Outline: 22-7 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status>
+  Scenario Outline: 22-7 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status> on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -120,8 +145,11 @@ Feature: 22 All Alerts Screen
   @22-8
   @NetReveal
   @P2
-  @TssLevel
+  @Screens
+  @TssLevel1
+  @Workflows
   @WorkflowLevel1
+  @Visibilityø
   @Negative
   @MassActionRelease
   @MassActionEscalate
@@ -130,118 +158,66 @@ Feature: 22 All Alerts Screen
   @MassActionBlock
   @ChangingStatus
   @AllAlertsScreenGeneric
+  @AllAlertsScreenWLM
   @EBE000320-622
-  Scenario Outline: 22-8 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Generic view)
+  Scenario Outline: 22-8 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
+    And I switch All Alerts screen view to "<View>"
     Then On the screen I don't see "<Actions>" link in Matching Alerts section
 
     Examples:
-      | User                                          | Actions     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | User                                          | Actions     | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
 
   @ignore
-  @22-9
+  @22-12
   @NetReveal
   @P2
-  @Negative
-  @LinkAlertToNewCase
-  @AllAlertsScreenWLM
-  @EBE000320-625
-  Scenario Outline: 22-9 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    Then On "Watch List Manager" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
-
-    Examples:
-      | User                        | Actions            |
-      | WLM Real-Time L1 Supervisor | Link to a new Case |
-
-  @ignore
-  @22-10
-  @NetReveal
-  @P2
-  @TssLevel
-  @Negative
-  @LinkAlertToExistingCase
-  @AllAlertsScreenWLM
-  @EBE000320-625
-  Scenario Outline: 22-10 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    Then On "Watch List Manager" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
-
-    Examples:
-      | User                        | Actions                  |
-      | WLM Real-Time L1 Supervisor | Link to an existing Case |
-
-  @ignore
-  @22-11
-  @NetReveal
-  @P2
-  @TssLevel
-  @Negative
-  @LinkAlertToCurrentCase
-  @AllAlertsScreenWLM
-  @EBE000320-625
-  Scenario Outline: 22-11 Verify that logged user with <User> role cannot perform <Action> action on alerts (Watch List Manager view)
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    Then On "Watch List Manager" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
-
-    Examples:
-      | User                        | Actions                  |
-      | WLM Real-Time L1 Supervisor | Link to the current Case |
-
-  @ignore
-  @22-16
-  @NetReveal
-  @P2
-  @TssLevel
+  @Screens
+  @TssLevel1
   @WorkflowLevel1
+  @Visibility
   @Negative
-  @MassActionRelease
-  @MassActionEscalate
-  @MassActionRequestBlock
-  @MassActionRequestTransactionInformation
-  @MassActionBlock
-  @ChangingStatus
-  @AllAlertsScreenWLM
-  @EBE000320-622
-  Scenario Outline: 22-16 Verify that logged user with <User> role cannot perform <Action> mass action on alerts (Watch List Manager view)
+  @AllAlertsScreenToolbar
+  @MyCasesButton
+  @CreateNewCaseButton
+  @EBE000320-623
+  @EBE000320-625
+  Scenario Outline: 22-12 Verify that logged user with <User> role can't see <Button> button in EIM: Search Alerts screen toolbar
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    Then On the screen I don't see "<Actions>" link in Matching Alerts section
+    Then On All Alerts screen I don't see "<Button>" button in Toolbar section
 
     Examples:
-      | User                                          | Actions     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions |
+      | User                                          | Button          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | My Cases        |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | My Cases        |
+      | WLM Real-Time L1 Investigator 4-eyes Required | My Cases        |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create New Case |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create New Case |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Create New Case |
 
   @ignore
   @22-17
   @NetReveal
   @P2
-  @TssLevel
+  @Workflows
+  @Screens
+  @TssLevel1
   @WorkflowLevel1
   @Negative
   @MassActionAddNote
   @NonChangingStatus
-  @AllAlertsScreenWLM
   @AllAlertsScreenGeneric
+  @AllAlertsScreenWLM
   @EBE000320-623
   Scenario Outline: 22-17 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
     When I log into NetReveal as "<User>"
@@ -251,19 +227,38 @@ Feature: 22 All Alerts Screen
     Then On "<View>" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
 
     Examples:
-      | User                                          | Actions  | View               |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note | Generic            |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note | Watch List Manager |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note | Watch List Manager |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note | Watch List Manager |
+      | User                                          | Actions           | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Notification | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Notification | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Notification | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Notification | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Notification | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Notification | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create new Task   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create new Task   | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Create new Task   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create new Task   | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create new Task   | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Create new Task   | Watch List Manager |
 
   @ignore
   @22-18
   @NetReveal
   @P2
-  @TssLevel
+  @Workflows
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionAssignToMe
@@ -271,7 +266,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
   @EBE000320-623
-  Scenario Outline: 22-18 Verify that logged user with <User> role can perform Assign to me action on alerts
+  Scenario Outline: 22-18 Verify that logged user with <User> role can perform Assign to me action on alerts on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

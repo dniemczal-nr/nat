@@ -77,11 +77,42 @@ Feature: 20 Alert Details Screen
       | User                        |
       | WLM Real-Time L1 Supervisor |
 
+  @20-9
+  @Visibility
+  @Screens
+  @TssLevel1
+  @Negative
+  @ActionOutcome
+  @WlmRtSwift
+  @AllMatchesTab
+  @Functional
+  @EBE000320-625
+  Scenario Outline: 20-9 Verify that logged <User> can't see <Button> button in All Matches section
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                  | value           |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Alert Source           | <Alert Source>  |
+      | Created Between (From) | 01/01/2018      |
+      | Active/Inactive        | Active          |
+      | Data Source            | <Data Source>   |
+    And I open the first not locked alert from the search results list
+    Then On Alert Details screen I don't see "<Button>" button
+    Examples:
+      | User                                          | Alert Source | Type/Sub-Type          | Data Source | Button  |
+      | WLM Real-Time L1 Supervisor                   | Real Time    | Filtering Transactions | SWIFT       | Outcome |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       | Exclude |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Real Time    | Filtering Transactions | SWIFT       | Exclude |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Real Time    | Filtering Transactions | SWIFT       | Exclude |
+
   @ignore
   @20-11
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Workflows
   @WorkflowLevel1
   @Positive
@@ -119,7 +150,7 @@ Feature: 20 Alert Details Screen
   @20-12
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Workflows
   @WorkflowLevel1
   @Positive
@@ -159,7 +190,7 @@ Feature: 20 Alert Details Screen
   @NetReveal
   @P2
   @Workflows
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionRelease
@@ -196,7 +227,7 @@ Feature: 20 Alert Details Screen
   @20-14
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Workflows
   @WorkflowLevel1
   @Negative
@@ -247,7 +278,7 @@ Feature: 20 Alert Details Screen
   @20-15
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Workflows
   @WorkflowLevel1
   @Positive
@@ -276,7 +307,6 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    |
       | WLM Real-Time L1 Investigator 4-eyes Required |
-
 
   @ignore
   @20-16

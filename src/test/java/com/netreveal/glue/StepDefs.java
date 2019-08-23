@@ -624,7 +624,13 @@ public class StepDefs {
     @Then("^On \"(.*)\" My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
     public void onMyAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementLocatedByIdIsPresent(viewName, actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
+    }
+
+    @Then("^On My Alerts screen I don't see \"(.*)\" button in Toolbar section$")
+    public void onMyAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
     }
 
     @When("^I switch All Alerts screen view to \"(.*)\"$")
@@ -650,9 +656,15 @@ public class StepDefs {
     }
 
     @Then("^On \"(.*)\" All Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
-    public void onGenericAllAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
+    public void onAllAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.checkIfActionButtonIsPresent(viewName, actionButton)).isFalse();
+        assertThat(allAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
+    }
+
+    @Then("^On All Alerts screen I don't see \"(.*)\" button in Toolbar section$")
+    public void onAllAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
     }
 
     @Then("^On the screen I see \"(.*)\" link in Matching Alerts section$")
@@ -844,13 +856,21 @@ public class StepDefs {
         alertDetailsPage.saveAlertsId();
     }
 
-
     @Then("^On \"(.*)\" My Alerts screen I see TSS alert in status \"(.*)\"$")
     public void onMyAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        System.out.println("Number of alerts found: " + myActiveAlertsPage
-                .getNumberOfAlertsWithGivenStatus(viewName, status));
-        assertThat(myActiveAlertsPage.getNumberOfAlertsWithGivenStatus(viewName, status)).isAtLeast(1);
+        assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(viewName, status)).isTrue();
+    }
+
+    @Then("^On \"(.*)\" All Alerts screen I see TSS alert in status \"(.*)\"$")
+    public void onAllAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(viewName, status)).isTrue();
+    }
+
+    @Then("^On Alert Details screen I don't see \"(.*)\" button$")
+    public void onAlertDetailsScreenIDonTSeeButton(String buttonName) {
+        assertThat(alertDetailsPage.isElementPresent(buttonName)).isFalse();
     }
 
     @Then("^I can see Related Alerts tab$")
