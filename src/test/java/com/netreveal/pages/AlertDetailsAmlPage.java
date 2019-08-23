@@ -308,6 +308,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         }
         return isPresent;
     }
+
     @Override
     public boolean isTabPresent(String tabName) {
         boolean isVisible;

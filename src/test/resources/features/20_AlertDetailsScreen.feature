@@ -80,11 +80,11 @@ Feature: 20 Alert Details Screen
   @20-9
   @Visibility
   @Screens
+  @TssLevel1
   @Negative
   @ActionOutcome
   @WlmRtSwift
   @AllMatchesTab
-  @TssLevel1
   @Functional
   @EBE000320-625
   Scenario Outline: 20-9 Verify that logged <User> can't see <Button> button in All Matches section
@@ -109,6 +109,7 @@ Feature: 20 Alert Details Screen
   @20-11
   @NetReveal
   @P2
+  @TssLevel
   @Workflows
   @WorkflowLevel1
   @Positive
