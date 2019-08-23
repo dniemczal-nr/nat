@@ -62,7 +62,14 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void assignToMeCase() {
         if (utils.isElementPresent(assignToMe)) {
             waits.waitForElementToBeClickableAndClick(assignToMe);
-            System.out.println(" OLA DEBUG:  waits.waitForElementToBeClickableAndClick(assignToMe);");
+        } else {
+            while (utils.isElementPresent(nextResultPage)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+                if (utils.isElementPresent(assignToMe)) {
+                    waits.waitForElementToBeClickableAndClick(assignToMe);
+                    break;
+                }
+            }
         }
     }
 }

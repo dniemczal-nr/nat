@@ -875,7 +875,7 @@ public class StepDefs {
     }
 
     @And("^I am searching for all Cases in status \"([^\"]*)\"$")
-    public void iAmSearchingForAllCasesInStatus(String status)  {
+    public void iAmSearchingForAllCasesInStatus(String status) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.openSupplementaryAttributesSection();
         allCasesPage.selectStatus(status);
@@ -887,10 +887,24 @@ public class StepDefs {
         allCasesPage.assignToMeCase();
     }
 
-    @And("^I assert that Case is Assigned to: \"([^\"]*)\"$")
-    public void iAssertThatCaseIsAssignedTo(String assign) {
+    @And("^I assert that Case is Assigned to \"([^\"]*)\" or \"([^\"]*)\" or \"([^\"]*)\" depending on \"([^\"]*)\"$")
+    public void iAssertThatCaseIsAssignedToOrOrDependingOn(String adminAssign, String analystAssign,
+                                                           String officerAssign, String userType) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openCaseManagementSection();
-        assertThat(caseDetailsPage.getAssignedToValue().equals(assign)).isTrue();
+        switch (userType.toLowerCase()) {
+            case "admin":
+                assertThat(caseDetailsPage.getAssignedToValue().equals(adminAssign)).isTrue();
+                break;
+            case "aml_analyst":
+                assertThat(caseDetailsPage.getAssignedToValue().equals(analystAssign)).isTrue();
+                break;
+            case "aml_officer":
+                assertThat(caseDetailsPage.getAssignedToValue().equals(officerAssign)).isTrue();
+                break;
+            default:
+                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
+                break;
+        }
     }
 }
