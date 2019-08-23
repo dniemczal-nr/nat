@@ -111,6 +111,66 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_processing")
     private WebElement wlmProcessingField;
 
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35_spanicon")
+    private WebElement linkToANewCaseButtonGeneric;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_LinkToExistingCase_27_spanicon")
+    private WebElement linkToAnExistingCaseButtonGeneric;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon")
+    private WebElement linkToTheCurrentCaseButtonGeneric;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon")
+    private WebElement addNoteButtonGeneric;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_Email_33_spanicon")
+    private WebElement sendEmailButtonGeneric;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon")
+    private WebElement sendNotificationButtonGeneric;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_CreateNewTask_34_spanicon")
+    private WebElement createNewTaskButtonGeneric;
+
+    @FindBy(id = "WLM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_350_spanicon")
+    private WebElement linkToANewCaseButtonWlm;
+
+    @FindBy(id = "WLM_AlertsSearchResultsEIM_MyAlert_LinkToExistingCase_270_spanicon")
+    private WebElement linkToAnExistingCaseButtonWlm;
+
+    @FindBy(id = "WLM_AlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon")
+    private WebElement linkToTheCurrentCaseButtonWlm;
+
+    @FindBy(id = "NORDWLM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon")
+    private WebElement addNoteButtonWlm;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon")
+    private WebElement sendNotificationButtonWlm;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_Email_33_spanicon")
+    private WebElement sendEmailButtonWlm;
+
+    @FindBy(id = "EIM_AlertsSearchResultsEIM_CreateNewTask_34_spanicon")
+    private WebElement createNewTaskButtonWlm;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_spanicon")
+    private WebElement myCasesButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button20_spanicon")
+    private WebElement createNewCaseButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon")
+    private WebElement myAlertsButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon")
+    private WebElement myTasksButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon")
+    private WebElement myNotificationsButtonToolbar;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon")
+    private WebElement createNewAlertButtonToolbar;
+
     @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_WLM_MessageIDSearch_filterCell_0")
     private WebElement messageIdTextBoxWLM;
 
@@ -182,72 +242,110 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    private String actionButtonsIdsGeneric(String actionButtonName) {
-        String buttonId = null;
-        String linkToANewCaseButtonId = "EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35_spanicon";
-        String linkToAnExistingCaseButtonId = "EIM_AlertsSearchResultsEIM_MyAlert_LinkToExistingCase_27_spanicon";
-        String linkToTheCurrentCaseButtonId = "EIM_AlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon";
-        String addNoteButtonId = "EIM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon";
-        switch (actionButtonName) {
-            case "Link to a new Case":
-                buttonId = linkToANewCaseButtonId;
-                break;
-            case "Link to an existing Case":
-                buttonId = linkToAnExistingCaseButtonId;
-                break;
-            case "Link to the current Case":
-                buttonId = linkToTheCurrentCaseButtonId;
-                break;
-            case "Add Note":
-                buttonId = addNoteButtonId;
-                break;
-            default:
-                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case, Add Note");
-        }
-        return buttonId;
-    }
-
-    private String actionButtonsIdsWLM(String actionButtonName) {
-        String buttonId = null;
-        String linkToANewCaseButtonId = "WLM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_350_spanicon";
-        String linkToAnExistingCaseButtonId = "WLM_AlertsSearchResultsEIM_MyAlert_LinkToExistingCase_270_spanicon";
-        String linkToTheCurrentCaseButtonId = "WLM_AlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon";
-        String addNoteButtonId = "NORDWLM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon";
-        switch (actionButtonName) {
-            case "Link to a new Case":
-                buttonId = linkToANewCaseButtonId;
-                break;
-            case "Link to an existing Case":
-                buttonId = linkToAnExistingCaseButtonId;
-                break;
-            case "Link to the current Case":
-                buttonId = linkToTheCurrentCaseButtonId;
-                break;
-            case "Add Note":
-                buttonId = addNoteButtonId;
-                break;
-            default:
-                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case, Add Note");
-        }
-        return buttonId;
-    }
-
-    public boolean checkIfActionButtonIsPresent(String viewName, String actionButtonName) {
-        List<WebElement> listOfElements;
-        listOfElements = null;
+    public boolean checkIfElementIsPresent(String viewName, String actionButtonName) {
+        boolean isPresent;
         switch (viewName) {
             case "Generic":
-                listOfElements = driver.findElements(By.id(actionButtonsIdsGeneric(actionButtonName)));
+                isPresent = checkIfElementIsPresentGenericView(actionButtonName);
                 break;
             case "Watch List Manager":
-                listOfElements = driver.findElements(By.id(actionButtonsIdsWLM(actionButtonName)));
+                isPresent = checkIfElementIsPresentWlmView(actionButtonName);
                 break;
             default:
-                System.out.println("Available views: Generic, Watch List Manager");
+                isPresent = checkIfElementIsPresentToolbar(actionButtonName);
+                break;
         }
-        return !listOfElements.isEmpty();
+        return isPresent;
+    }
+
+    private boolean checkIfElementIsPresentGenericView(String element) {
+        boolean isPresent = false;
+        switch (element) {
+            case "Link to a new Case":
+                isPresent = utils.isElementPresent(linkToANewCaseButtonGeneric);
+                break;
+            case "Link to an existing Case":
+                isPresent = utils.isElementPresent(linkToAnExistingCaseButtonGeneric);
+                break;
+            case "Link to the current Case":
+                isPresent = utils.isElementPresent(linkToTheCurrentCaseButtonGeneric);
+                break;
+            case "Add Note":
+                isPresent = utils.isElementPresent(addNoteButtonGeneric);
+                break;
+            case "Send Email":
+                isPresent = utils.isElementPresent(sendEmailButtonGeneric);
+                break;
+            case "Send Notification":
+                isPresent = utils.isElementPresent(sendNotificationButtonGeneric);
+                break;
+            case "Create new Task":
+                isPresent = utils.isElementPresent(createNewTaskButtonGeneric);
+                break;
+            default:
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
+        }
+        return isPresent;
+    }
+
+    private boolean checkIfElementIsPresentWlmView(String element) {
+        boolean isPresent = false;
+        switch (element) {
+            case "Link to a new Case":
+                isPresent = utils.isElementPresent(linkToANewCaseButtonWlm);
+                break;
+            case "Link to an existing Case":
+                isPresent = utils.isElementPresent(linkToAnExistingCaseButtonWlm);
+                break;
+            case "Link to the current Case":
+                isPresent = utils.isElementPresent(linkToTheCurrentCaseButtonWlm);
+                break;
+            case "Add Note":
+                isPresent = utils.isElementPresent(addNoteButtonWlm);
+                break;
+            case "Send Email":
+                isPresent = utils.isElementPresent(sendEmailButtonWlm);
+                break;
+            case "Send Notification":
+                isPresent = utils.isElementPresent(sendNotificationButtonWlm);
+                break;
+            case "Create new Task":
+                isPresent = utils.isElementPresent(createNewTaskButtonWlm);
+                break;
+            default:
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
+        }
+        return isPresent;
+    }
+
+    private boolean checkIfElementIsPresentToolbar(String element) {
+        boolean isPresent = false;
+        switch (element) {
+            case "My Cases":
+                isPresent = utils.isElementPresent(myCasesButtonToolbar);
+                break;
+            case "My Alerts":
+                isPresent = utils.isElementPresent(myAlertsButtonToolbar);
+                break;
+            case "My Tasks":
+                isPresent = utils.isElementPresent(myTasksButtonToolbar);
+                break;
+            case "My Notifications":
+                isPresent = utils.isElementPresent(myNotificationsButtonToolbar);
+                break;
+            case "Create New Case":
+                isPresent = utils.isElementPresent(createNewCaseButtonToolbar);
+                break;
+            case "Create New Alert":
+                isPresent = utils.isElementPresent(createNewAlertButtonToolbar);
+                break;
+            default:
+                System.out.println("Available buttons: My Cases, My Alerts, My Tasks, My Notifications, "
+                        + "Create New Case, Create New Alert");
+        }
+        return isPresent;
     }
 
     public void waitForProcessingToFinish() {
@@ -763,5 +861,37 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             default:
                 break;
         }
+    }
+
+    private boolean checkIfAnyAlertWithGivenStatusIsPresent(String status) {
+        boolean isPresent = true;
+        while (driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).isEmpty()) {
+            if (!utils.isElementPresent(By.xpath("//a[@class='fg-button ui-button ui-state-default "
+                    + "next ui-state-disabled']"))) {
+                nextPage.click();
+                waitForProcessingToFinish();
+            } else {
+                isPresent = false;
+                break;
+            }
+        }
+        return isPresent;
+    }
+
+    public boolean isAnyAlertWithGivenStatusPresent(String viewName, String status) {
+        boolean isPresent = false;
+        switch (viewName) {
+            case "Generic":
+                waits.waitForElementVisibility(genericViewTable);
+                isPresent = checkIfAnyAlertWithGivenStatusIsPresent(status);
+                break;
+            case "Watch List Manager":
+                waits.waitForElementVisibility(wlmViewTable);
+                isPresent = checkIfAnyAlertWithGivenStatusIsPresent(status);
+                break;
+            default:
+                break;
+        }
+        return isPresent;
     }
 }

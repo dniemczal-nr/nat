@@ -39,6 +39,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract boolean isAddNoteIconVisible();
 
+    public abstract boolean isElementPresent(String element);
+
     public abstract boolean findProvidedNotesText(String text);
 
     public abstract List<WebElement> getRelatedAlerts();

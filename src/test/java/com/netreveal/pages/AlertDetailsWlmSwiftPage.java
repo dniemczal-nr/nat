@@ -68,6 +68,12 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
 
+    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Outcome2_spanicon")
+    private WebElement outcomeButton;
+
+    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Exclude_EimInt_v461_spanicon")
+    private WebElement excludeButton;
+
     @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46tab")
     private WebElement relatedAlertsTab;
 
@@ -75,8 +81,11 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     private WebElement relatedAlertsTable;
 
     private static final String sNotesTableXpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody";
+
     private static final String sRelatedAlertsXpath = "//*[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_"
             + "v46_interactiveListTable\"]//tbody";
+
+    private static final String sKeyActionsSectionXpath = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt";
 
     public String getKeyActionStatus() {
         waits.waitForElementVisibility(keyActionStatus);
@@ -107,8 +116,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public boolean isKeyActionButtonDisplayed(String buttonText) {
         waits.waitForElementVisibility(keyActionSection);
         try {
-            return utils.isElementPresent(keyActionSection.findElement(
-                    By.xpath("//span[text()='" + buttonText + "']")));
+            return utils.isElementPresent(By.xpath("(" + sKeyActionsSectionXpath + "//span[text()='" + buttonText
+                    + "']"));
         } catch (Exception e) {
             return false;
         }
@@ -190,6 +199,25 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     @Override
+    public boolean isElementPresent(String element) {
+        boolean isPresent = false;
+        switch (element) {
+            case "Outcome":
+                isPresent = utils.isElementPresent(outcomeButton);
+                break;
+            case "Exclude":
+                isPresent = utils.isElementPresent(excludeButton);
+                break;
+            case "Add Note":
+                isPresent = utils.isElementPresent(addNoteIcon);
+                break;
+            default:
+                System.out.println("Available buttons: Outcome, Exclude, Add Note");
+        }
+        return isPresent;
+    }
+
+    @Override
     public boolean isTabPresent(String tabName) {
         boolean isVisible;
         switch (tabName) {
@@ -208,5 +236,4 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         waits.waitForElementVisibility(By.xpath(sRelatedAlertsXpath));
         return relatedAlertsTable.findElements(By.tagName("tr"));
     }
-
 }
