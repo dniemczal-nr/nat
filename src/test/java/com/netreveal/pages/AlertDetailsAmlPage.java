@@ -300,11 +300,11 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     public boolean isElementPresent(String element) {
         boolean isPresent = false;
         switch (element) {
-            case "Outcome":
+            case "Tasks":
                 isPresent = utils.isElementPresent(tasksButton);
                 break;
             default:
-                System.out.println("Available buttons: Outcome");
+                System.out.println("Available buttons: Tasks");
         }
         return isPresent;
     }

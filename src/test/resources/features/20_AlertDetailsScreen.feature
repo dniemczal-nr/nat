@@ -102,14 +102,17 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I don't see "<Button>" button
     Examples:
-      | User                        | Alert Source | Type/Sub-Type          | Data Source | Button  |
-      | WLM Real-Time L1 Supervisor | Real Time    | Filtering Transactions | SWIFT       | Outcome |
+      | User                                          | Alert Source | Type/Sub-Type          | Data Source | Button  |
+      | WLM Real-Time L1 Supervisor                   | Real Time    | Filtering Transactions | SWIFT       | Outcome |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       | Exclude |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Real Time    | Filtering Transactions | SWIFT       | Exclude |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Real Time    | Filtering Transactions | SWIFT       | Exclude |
 
   @ignore
   @20-11
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Workflows
   @WorkflowLevel1
   @Positive
@@ -147,7 +150,7 @@ Feature: 20 Alert Details Screen
   @20-12
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Workflows
   @WorkflowLevel1
   @Positive
@@ -187,7 +190,7 @@ Feature: 20 Alert Details Screen
   @NetReveal
   @P2
   @Workflows
-  @TssLevel
+  @TssLevel1
   @WorkflowLevel1
   @Positive
   @ActionRelease
@@ -224,7 +227,7 @@ Feature: 20 Alert Details Screen
   @20-14
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Workflows
   @WorkflowLevel1
   @Negative
@@ -275,7 +278,7 @@ Feature: 20 Alert Details Screen
   @20-15
   @NetReveal
   @P2
-  @TssLevel
+  @TssLevel1
   @Workflows
   @WorkflowLevel1
   @Positive
