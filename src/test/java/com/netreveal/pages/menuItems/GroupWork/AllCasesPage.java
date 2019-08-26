@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.MyCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -34,6 +35,15 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
     private WebElement assignToMe;
+
+    @FindBy(id = "AML_CaseDetails_v32AML__CaseSummary_Update_v3210_spanicon")
+    private WebElement buttonUpdateCaseDetails;
+
+    @FindBy(xpath = "//*[contains(text(),'BEAST-TEST TC03.001')]")
+    private WebElement caseNameButton;
+
+    @FindBy(id = "EIM_SearchCase_ISP__EIM_SearchCaseNameIncludes_3")
+    private WebElement caseName;
 
 
     public boolean isOrgUnitOptionPresent(String option) {
@@ -71,5 +81,27 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                 }
             }
         }
+    }
+
+    public boolean isAssignToMeOptionPresent() {
+        waits.waitForElementToBeClickableAndClick(assignToMe);
+        try {
+            if (buttonUpdateCaseDetails.isEnabled()) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void clickOnCaseName() {
+        waits.waitForElementToBeClickableAndClick(caseNameButton);
+    }
+
+    public void fillMyCasesFields(MyCases myCases) {
+        waits.waitForElementVisibility(caseName);
+        caseName.sendKeys(myCases.getName());
     }
 }

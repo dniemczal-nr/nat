@@ -134,6 +134,14 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataQualityAssuranceUsername(),
                         Config.getUserDataQualityAssurancePassword());
                 break;
+            case "it_administrator_monitoring":
+                loginPage.loginToNetReveal(Config.getUserDataItAdministratorMonitoringUsername(),
+                        Config.getUserDataItAdministratorMonitoringPassword());
+                break;
+            case "it_administrator_dispositive":
+                loginPage.loginToNetReveal(Config.getUserDataItAdministratorDispositiveUsername(),
+                        Config.getUserDataItAdministratorDispositivePassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
@@ -458,13 +466,13 @@ public class StepDefs {
         assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @When("^I am providing and submitting a search criteria on My Cases:$")
+    @When("^I am providing a search criteria on My Cases:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyCasesList(list);
-        myCasesPage = MyCasesPage.initMyCasesPage();
-        myCasesPage.fillMyCasesFields(simpleSupport.getMyCases());
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillMyCasesFields(simpleSupport.getMyCases());
     }
 
     @When("^I click on \"(.*)\" alert link on My Cases$")
@@ -861,7 +869,7 @@ public class StepDefs {
         assertThat(homePage.isCreateNewCaseOptionPresent()).isFalse();
     }
 
-    @And("^I am clicking Case Name to see Case Details in status \"([^\"]*)\"$")
+    @And("^I am clicking Case Name to see Case Details")
     public void iAmClickingCaseNameToSeeCaseDetails(String status) {
         myCasesPage.openCaseInStatus(status);
     }
@@ -906,5 +914,55 @@ public class StepDefs {
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
         }
+    }
+
+    @Then("^I not able to access all cases as business group$")
+    public void iNotAbleToAccesAllCases() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isAllCasesOptionPresent()).isFalse();
+    }
+
+    @Then("^I not able to access all cases as it group$")
+    public void iNotAbleToAccessAllCasesAsItGroup() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isGroupWorkOptionPresent()).isFalse();
+    }
+
+    @Then("^I not able to assign cases to me$")
+    public void iNotAbleToAccessAllCasesAsOtherGroup() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isAssignToMeOptionPresent()).isFalse();
+    }
+
+    @And("^I an clicking on Propose as Suspicious button$")
+    public void iAnClickingOnProposeAsSuspiciousButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickOnProposeAsSuspiciousButton();
+    }
+
+
+    @And("^I am clicking on Case Name to see Case Details$")
+    public void iAmClickingOnCaseNameToSeeCaseDetails() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickOnCaseName();
+    }
+
+
+    @And("^I enter the comment on Action Comment Section$")
+    public void iEnterTheCommentOnActionCommentSection() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillCommentField();
+    }
+
+    @And("^I select key action type: \"([^\"]*)\"$")
+    public void iSelectKeyActionType(String action) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectCaseAction(action);
+    }
+
+    @And("^The Case status should be: \"([^\"]*)\"$")
+    public void theCaseStatusShouldBe(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrectStatusPresent(status)).isTrue();
     }
 }

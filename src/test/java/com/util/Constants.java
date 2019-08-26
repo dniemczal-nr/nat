@@ -36,6 +36,9 @@ public class Constants {
     public static final String sUserDataAmlGovernance2Username = "userDataAmlGovernance2Username";
     public static final String sUserDataGroupDelegateUsername = "userDataGroupDelegateUsername";
     public static final String sUserDataQualityAssuranceUsername = "userDataQualityAssuranceUsername";
+    public static final String sUserDataItAdministratorMonitoringUsername = "userDataItAdministratorMonitoringUsername";
+    public static final String sUserDataItAdministratorDispositiveUsername
+            = "userDataItAdministratorDispositiveUsername";
 
     public static final String sUserDataAmlAnalystPassword = "userDataAmlAnalystPassword";
     public static final String sUserDataAmlOfficerPassword = "userDataAmlOfficerPassword";
@@ -48,5 +51,8 @@ public class Constants {
     public static final String sUserDataAmlGovernance2Password = "userDataAmlGovernance2Password";
     public static final String sUserDataGroupDelegatePassword = "userDataGroupDelegatePassword";
     public static final String sUserDataQualityAssurancePassword = "userDataQualityAssurancePassword";
+    public static final String sUserDataItAdministratorMonitoringPassword = "userDataItAdministratorMonitoringPassword";
+    public static final String sUserDataItAdministratorDispositivePassword
+            = "userDataItAdministratorDispositivePassword";
 
 }

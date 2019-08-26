@@ -47,6 +47,30 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML__CaseDetails_CaseManagement_RO_v32")
     private WebElement caseManagementLabel;
 
+    @FindBy(xpath = "//*[@id=\"sectionContent-section2556\"]/form/div[2]/div")
+    private WebElement backgroundButton;
+
+    @FindBy(id = "AML__uProposeAsSuspicious2_spanicon")
+    private WebElement proposeAsSuspiciousButton;
+
+    @FindBy(id = "AML__uProposeAsNotSuspicious_spanicon")
+    private WebElement proposeAsNotSuspiciousButton;
+
+    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
+    private WebElement comment;
+
+    @FindBy(xpath = "//*[@id=\"EIM__uAssignCase_spanicon\"]")
+    private WebElement firstAction;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//*[contains(text(),'Proposed as Not Suspicious')]")
+    private WebElement keyActionProposedAsNotSuspicious;
+
+    @FindBy(xpath = "//*[contains(text(),'Proposed as Suspicious')]")
+    private WebElement keyActionProposedAsSuspicious;
+
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -105,5 +129,65 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void openCaseManagementSection() {
         caseManagementLabel.click();
+    }
+
+    public void clickOnProposeAsSuspiciousButton() {
+        waits.waitForElementToBeClickableAndClick(proposeAsSuspiciousButton);
+    }
+
+    public void fillCommentField() {
+        comment.sendKeys("BEAST comment");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void selectCaseAction(String action) {
+        switch (action) {
+            case "Propose as Suspicious":
+                keyAction(proposeAsSuspiciousButton);
+                break;
+            case "Propose as Not Suspicious":
+                keyAction(proposeAsNotSuspiciousButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    private void keyAction(WebElement action) {
+        waits.waitForElementToBeClickable(firstAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(firstAction)
+                .pause(3000)
+                .moveToElement(action)
+                .click(action)
+                .build()
+                .perform();
+    }
+
+    public boolean isCorrectStatusPresent(String status) {
+        try {
+            switch (status) {
+                case "Propose as Suspicious":
+                    System.out.println(keyActionProposedAsSuspicious.getText());
+                    if (keyActionProposedAsSuspicious.getText() == "Proposed as Suspicious %") {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                case "propose As Not Suspicious":
+                    System.out.println(keyActionProposedAsNotSuspicious.getText());
+                    if (keyActionProposedAsNotSuspicious.getText() == "Proposed as Not Suspicious %") {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                default:
+                    System.out.println("Action not found");
+                    return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

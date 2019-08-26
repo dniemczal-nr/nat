@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
+import static com.util.Constants.sUserDataItAdministratorMonitoringPassword;
 
 public class Config {
 
@@ -186,6 +187,22 @@ public class Config {
 
     public static String getUserDataQualityAssurancePassword() {
         return getProperty(sUserDataQualityAssurancePassword, false);
+    }
+
+    public static String getUserDataItAdministratorMonitoringUsername() {
+        return getProperty(sUserDataItAdministratorMonitoringUsername, false);
+    }
+
+    public static String getUserDataItAdministratorMonitoringPassword() {
+        return getProperty(sUserDataItAdministratorMonitoringPassword, false);
+    }
+
+    public static String getUserDataItAdministratorDispositiveUsername() {
+        return getProperty(sUserDataItAdministratorDispositiveUsername, false);
+    }
+
+    public static String getUserDataItAdministratorDispositivePassword() {
+        return getProperty(sUserDataItAdministratorDispositivePassword, false);
     }
 
 }
