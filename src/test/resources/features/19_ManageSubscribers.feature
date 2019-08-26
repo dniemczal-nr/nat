@@ -36,7 +36,6 @@ Feature: 19 Manage Subscribers
       | User1                       | User2            | Queue                            |
       | WLM Real-Time L1 Supervisor | wlm investigator | TF Real time Investigation Queue |
 
-
   @ignore
   @19-2
   @NetReveal
