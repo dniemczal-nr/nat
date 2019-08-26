@@ -85,7 +85,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     private static final String sRelatedAlertsXpath = "//*[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_"
             + "v46_interactiveListTable\"]//tbody";
 
-    private static final String sKeyActionsSectionXpath = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt";
+    private static final String sKeyActionsSectionXpath = "//*[@id=\"outerSection"
+            + "WLM_RTAlertDetails_KeyActions_EimInt\"]";
 
     public String getKeyActionStatus() {
         waits.waitForElementVisibility(keyActionStatus);
@@ -116,8 +117,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public boolean isKeyActionButtonDisplayed(String buttonText) {
         waits.waitForElementVisibility(keyActionSection);
         try {
-            return utils.isElementPresent(By.xpath("(" + sKeyActionsSectionXpath + "//span[text()='" + buttonText
-                    + "']"));
+            return utils.isElementPresent(keyActionSection.findElement(By.linkText(buttonText)));
         } catch (Exception e) {
             return false;
         }
@@ -190,7 +190,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @Override
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(keyActionSection);
-        keyActionSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
+        keyActionSection.findElement(By.linkText(buttonText)).click();
     }
 
     @Override
