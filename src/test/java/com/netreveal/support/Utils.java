@@ -107,6 +107,13 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
+    private void clickActionForElement(WebElement element, String menuElementToWaitFor, int timeout) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
+        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor), timeout);
+    }
+
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
@@ -125,6 +132,29 @@ public class Utils extends BasePage<Utils> {
                     menuElement.click();
                 } else {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
+                }
+            }
+        }
+    }
+
+    public void callScreen(String menuOption, int timeout) {
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
+        for (int i = 0; i <= menuPath.size() - 1; i++) {
+            if (i == 0) {
+                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)), timeout);
+                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
+                clickActionForElement(menuElement, menuPath.get(i + 1), timeout);
+            } else {
+                By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
+                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                waits.waitForElementToBeClickable(submenuItem, timeout);
+                WebElement menuElement = driver.findElement(submenuItem);
+                if (i == menuPath.size() - 1) { // last menu option must be clicked
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    waits.waitForElementToBeClickable(menuElement, timeout);
+                    menuElement.click();
+                } else {
+                    clickActionForElement(menuElement, menuPath.get(i + 1), timeout);
                 }
             }
         }

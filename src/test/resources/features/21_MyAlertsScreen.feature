@@ -31,7 +31,8 @@ Feature: 21 Alert Details Screen
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
     Then On "<View>" My Alerts screen I don't see "<Action>" button in Matching Alerts section
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Action                   | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
@@ -92,7 +93,8 @@ Feature: 21 Alert Details Screen
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
     Then On "<View>" My Alerts screen I see TSS alert in status "<Status>"
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Status           | View               | Name                                 |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Generic            | A L1_ON                              |
@@ -135,7 +137,8 @@ Feature: 21 Alert Details Screen
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
     Then On the screen I don't see "<Action>" link in Matching Alerts section
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Action      | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
@@ -167,7 +170,8 @@ Feature: 21 Alert Details Screen
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
     Then On "<View>" My Alerts screen I don't see "<Actions>" button in Matching Alerts section
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Actions           | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
@@ -206,14 +210,14 @@ Feature: 21 Alert Details Screen
   @MyAlertsScreenToolbar
   @MyCasesButton
   @CreateNewCaseButton
-  @EBE000320-623
   @EBE000320-625
   Scenario Outline: 21-16 Verify that logged user with <User> role can't see <Button> button in EIM:My Alerts screen toolbar
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     Then On My Alerts screen I don't see "<Button>" button in Toolbar section
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Button          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | My Cases        |
