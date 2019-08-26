@@ -21,6 +21,7 @@ Feature: 19 Manage Subscribers
   @Positive
   @ManageSubscribers
   @Subscribe
+  @EBE000320-625
   Scenario Outline: 19-1 Verify that logged <User1> can search and subscribe <User2> in WLM Investigator Group to queue <Queue>
     When I log into NetReveal as "<User1>"
     And I am on Main Menu
@@ -46,6 +47,7 @@ Feature: 19 Manage Subscribers
   @Positive
   @ManageSubscribers
   @Unsubscribe
+  @EBE000320-625
   Scenario Outline: 19-2 Verify that logged <User1> can search and unsubscribe <User2> in WLM Investigator Group to queue <Queue>
     When I log into NetReveal as "<User1>"
     And I am on Main Menu
