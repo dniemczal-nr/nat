@@ -1,11 +1,15 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.Calendar;
+import java.util.List;
 import java.util.Map;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
@@ -31,7 +35,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_NarrativeSAR__EIM_CaseSARNarrative_3")
     private WebElement sarNarrativeTextArea;
 
-    @FindBy(id = "EIM_Narrative_3EIM_UpdateNarrative10_spanicon")
+    @FindBy(id = "EIM_Narrative_3EIM_UpdateNarrative10")
     private WebElement investigationSaveButton;
 
     @FindBy(id = "EIM_NarrativeSAREIM_UpdateSARNarrative1_spanicon")
@@ -64,6 +68,25 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_EIM_CaseEntitiesAlerts_AlertID_filterCell_0")
     private WebElement alertIdSarReviewCasesInputSearch;
 
+    @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6_spanicon")
+    private WebElement auditLogLink;
+
+    @FindBy(id = "F_EIM_uAssignToMe(SARReview)_spanicon")
+    private WebElement assignToMeButton;
+
+    // EIM_Case_AuditLog ----------------------------------------------------------------------------------------------
+
+    @FindBy(id = "EIM_SearchAuditLog_1__EIM_SearchAuditLog_PerformedBetween_1__FROM")
+    private WebElement fromDateAudiLogInput;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchAuditLogButton;
+
+    @FindBy(xpath = "//table[@id=\"F_EIM_AuditLog_listTable\"]/tbody")
+    private WebElement auditLogTable;
+
+    @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon")
+    private WebElement caseDetailsReturnFromCaseAuditLogLink;
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
@@ -74,18 +97,24 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
     }
 
+    /**
+     * method that complete sections on CaseDetailsPages
+     * @param  sectionName Description Webelement on homepage
+     */
     public void iAmOnCaseDetailsPageAndICompleteSection(String sectionName) {
         waits.waitForElementVisibility(caseDetailsPageScreen);
         switch (sectionName.toLowerCase()) {
             case "investigation":
                 waits.waitForElementToBeClickableAndClick(investigationSectionButton);
                 waits.waitForElementVisibility(investigationTextArea);
-                investigationTextArea.sendKeys("Investigation section - test narrative");
+                String textInvestigation = "Investigation section - test narrative";
+                investigationTextArea.sendKeys(textInvestigation);
                 waits.waitForElementToBeClickableAndClick(investigationSaveButton);
                 break;
             case "sar":
                 waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
-                sarNarrativeTextArea.sendKeys("Sar section - test narrative");
+                String textSar = "Sar section - test narrative";
+                sarNarrativeTextArea.sendKeys(textSar);
                 waits.waitForElementToBeClickableAndClick(sarSaveButton);
                 break;
             case "notes":
@@ -107,6 +136,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 break;
             case "request for info":
                 waits.waitForElementToBeClickableAndClick(requestForInfoButton);
+                break;
+            case "assign to me":
+                waits.waitForElementToBeClickableAndClick(assignToMeButton);
                 break;
             default:
                 break;
@@ -154,7 +186,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return caseTypeSubtype.getText().matches(expectedType);
     }
 
-
     public void iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(String alertId) {
         waits.waitForElementVisibility(alertIdSarReviewCasesInputSearch);
         alertIdSarReviewCasesInputSearch.clear();
@@ -162,6 +193,96 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(alertIdCasesTabBody);
         waits.waitForElementToBeClickableAndClick(alertIdCasesTabBody.findElement(
                 By.xpath("tr/td/a[contains(text(),'" + alertId + "')]")));
+    }
+
+    public void goToAuditLogAndListActions() {
+        waits.waitForElementToBeClickableAndClick(auditLogLink);
+        waits.waitForElementVisibility(fromDateAudiLogInput);
+        fromDateAudiLogInput.clear();
+        fromDateAudiLogInput.sendKeys(new SimpleSupport().getDateString(
+                Calendar.getInstance().getTime()));
+        waits.waitForElementToBeClickableAndClick(searchAuditLogButton);
+    }
+
+    public boolean isActionCorrectlyVisibleInAuditLog(Map<String, String> data) throws Exception {
+        List<WebElement> logRows = auditLogTable.findElements(
+                By.xpath("tr[contains(@id, 'EIM_AuditLogrow')]"));
+        if (logRows.isEmpty()) {
+            throw new Exception("Exception: The log table contain no rows or couldn't find any!");
+        }
+        for (WebElement row : logRows) {
+            if (rowContainsCorrectData(row, data)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean rowContainsCorrectData(WebElement row, Map<String, String> expectedData) throws Exception {
+        if (expectedData.isEmpty()) {
+            throw new Exception("Exception: Expected Data is empty!");
+        }
+        waits.waitForElementVisibility(row);
+        boolean rowIsCorrect = true;
+        for (String key : expectedData.keySet()) {
+            try {
+                switch (key) {
+                    case "Date":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditLog_Date' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "Action":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditLog_Action' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "Comment":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditLog_CommentText']/textarea[contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "PerformedBy":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditLog_PerformedBy' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "FromStatus":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditLog_FromStatus' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "ToStatus":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditLog_ToStatus' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "Reason":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditLog_Reason' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    default:
+                        throw new Exception("Exception: Expected data field not recognised!"
+                                + "\nAvailable fields are:"
+                                + " Date, Action, Comment, PerformedBy, FromStatus, ToStatus, Reason");
+                }
+            } catch (NoSuchElementException e) {
+                return false;
+            }
+        }
+        return rowIsCorrect;
+    }
+
+    public void returnFromAuditLogToCaseDetailsPage() {
+        waits.waitForElementToBeClickableAndClick(caseDetailsReturnFromCaseAuditLogLink);
     }
 }
 

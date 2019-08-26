@@ -253,6 +253,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public boolean isCaseDisplayedOnMyActiveCasesTab(String caseName) {
         waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
+        caseNameMyActiveCasesInputSearch.clear();
         caseNameMyActiveCasesInputSearch.sendKeys(caseName);
         waits.waitForElementVisibility(myActiveCasesTabBody);
         try {
@@ -265,6 +266,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public boolean isCaseDisplayedOnFourEyesCaseTab(String caseName) {
         waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
+        caseNameFourEyesCasesInputSearch.clear();
         caseNameFourEyesCasesInputSearch.sendKeys(caseName);
         waits.waitForElementVisibility(fourEyesCasesTabBody);
         try {
@@ -277,6 +279,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public boolean isCaseDisplayedOnSarReviewCaseTab(String caseName) {
         waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
+        caseNameSarReviewCasesInputSearch.clear();
         caseNameSarReviewCasesInputSearch.sendKeys(caseName);
         waits.waitForElementVisibility(sarReviewCasesTabBody);
         waits.waitForElementVisibility(sarReviewCasesTabBodyInfo);

@@ -922,7 +922,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
-        System.out.println(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId) + "****************");
+        ScenarioDataContainer.alertId = alertDetailsManualPage.getAlertId();
     }
 
     @When("^I fill the step2 fields with the following data:$")
@@ -977,12 +977,20 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.isActionCorrectlyVisibleInAuditLog(map)).isTrue();
     }
 
+    @Then("^I assert that action is visible in case audit log and has correct data:$")
+    public void iAssertThatActionIsVisibleInCaseAuditLogAndHasCorrectData(DataTable dataTable) throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.goToAuditLogAndListActions();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        assertThat(caseDetailsPage.isActionCorrectlyVisibleInAuditLog(map)).isTrue();
+        caseDetailsPage.returnFromAuditLogToCaseDetailsPage();
+    }
+
     @Then("^I assert that the alert is correctly displayed on Home Page Sections:$")
     public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) {
         homePage = HomePage.initHomePage();
         Map<String, String> tabs = dataTable.asMap(String.class, String.class);
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
-        System.out.println(alertId + "*********************************************************");
         for (String tab : tabs.keySet()) {
             if (tabs.get(tab).toLowerCase().equals("visible")) {
                 assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isTrue();
@@ -1109,6 +1117,7 @@ public class StepDefs {
     @When("^I search for and select the alert on New Escalated Alerts L2$")
     public void iSearchForAndSelectTheAlertOnNewEscalatedAlertsL2() throws Exception {
         homePage = HomePage.initHomePage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, ScenarioDataContainer.alertId);
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
     }
@@ -1145,6 +1154,7 @@ public class StepDefs {
     @Then("^I search for and select the case on My Active Cases tab$")
     public void iSearchForAndSelectTheCaseOnMyActiveCasesTab() {
         homePage = HomePage.initHomePage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, ScenarioDataContainer.alertId);
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.iSearchForAndSelectTheCaseOnMyActiveCasesTab(caseName);
     }
@@ -1166,6 +1176,7 @@ public class StepDefs {
     @Then("^I search for and select the case on SAR Review Cases tab$")
     public void iSearchForAndSelectTheCaseOnSARReviewCasesTab() {
         homePage = HomePage.initHomePage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, ScenarioDataContainer.alertId);
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.iSearchForAndSelectTheCaseOnSarReviewCasesTab(caseName);
     }

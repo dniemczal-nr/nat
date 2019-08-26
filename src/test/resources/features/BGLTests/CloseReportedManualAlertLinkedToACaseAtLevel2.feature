@@ -10,8 +10,8 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
   Background:
     Given I open NetReveal Environment
 
-@D
-  Scenario: D123  Manual creation - > Link To Case -> SAR Sign Off -> Assign to Me -> File
+@D1234
+  Scenario:  Manual alert creation
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -38,9 +38,14 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts        | Not Visible |
       | New Escalated Alerts L2 | Visible     |
-    Then I am on Main Menu
-    And I am logging out
+  Then I am on Main Menu
+  And I am logging out
+
+  @D1234
+  Scenario: Link to new case
     When I log into NetReveal as "L2_Investigator"
+    When I am on Main Menu
+    And I open menu item: "My Work->Home"
     And At Home Page I switch to "New Escalated Alerts L2" tab
     And I search for and select the alert on New Escalated Alerts L2
     And I click Link Alert to New Case button from Key Actions
@@ -52,7 +57,7 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
       | Organization Unit | BNPP Fortis                                                         |
     Then The case is created and I am on alert details page
     Then I assert that the alert properties are correct:
-      | Status        | Linked               |
+     | Status        | Linked               |
       | Assigned To   | Demo L2 Investigator |
       | Type/sub-type | External Triggers    |
     Then I assert that action is visible in audit log and has correct data:
@@ -73,31 +78,78 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
       | Type/Sub-Type | AML - SA Compliance           |
     Then I am on Main Menu
     And I am logging out
+
+  @D1234
+  Scenario: SAR Sign Off
     When I log into NetReveal as "L2_Investigator"
+    When I am on Main Menu
+    And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab
     Then I search for and select the case on My Active Cases tab
     Then I am on case details page and I complete "Investigation" section
+    Then I assert that action is visible in case audit log and has correct data:
+      | Action | Update Case Investigation |
     And I am on case details page and I complete "SAR" section
+    Then I assert that action is visible in case audit log and has correct data:
+      | Action | Update SAR narrative |
     And I am on case details page and select "SAR Sign Off" button
-    Then I am on Main Menu
-    And I open menu item: "My Work->Home"
-    Then I assert that the case is correctly displayed on Home Page Sections:
-      | My Active Cases  | Not Visible |
-      | SAR Review Cases | Visible     |
-    And At Home Page I switch to "SAR Review Cases" tab
-    Then I search for and select the case on SAR Review Cases tab
     Then I assert that New Case properties are correct:
-      | Reason        | Further Investigation on Case |
-      | Status        | SAR Review                    |
-      | Type/Sub-Type | AML - SA Compliance           |
+      | Assigned To   | Tech L3 Investigator |
+      | Status        | SAR Review           |
+      | Type/Sub-Type | AML - SA Compliance  |
     Then I select the alert from current alerts section on case details page
     Then I assert that the alert properties are correct:
       | Status        | Linked               |
       | Assigned To   | Tech L3 Investigator |
       | Type/sub-type | External Triggers    |
-
+    Then I assert that action is visible in audit log and has correct data:
+      | Action      | SAR Sign Off    |
+      | PerformedBy | Demo L2 Investigator |
+    Then I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the case is correctly displayed on Home Page Sections:
+      | My Active Cases  | Not Visible |
+      | SAR Review Cases | Visible     |
   Then I am on Main Menu
-    And I am logging out
+  And I am logging out
+
+  @D1234
+  Scenario: Assign to me
+  When I log into NetReveal as "L3_Investigator"
+  And At Home Page I switch to "SAR Review Cases" tab
+  Then I search for and select the case on SAR Review Cases tab
+  And I am on case details page and select "Assign to me" button
+  Then I assert that action is visible in case audit log and has correct data:
+    | Action | Assign to me |
+  Then I assert that New Case properties are correct:
+     | Assigned To   | Demo L3 Investigator |
+     | Status        | SAR Review           |
+  Then I select the alert from current alerts section on case details page
+  Then I assert that the alert properties are correct:
+    | Status        | Linked               |
+    | Assigned To   | Demo L3 Investigator |
+  Then I am on Main Menu
+  And I open menu item: "My Work->Home"
+  Then I assert that the case is correctly displayed on Home Page Sections:
+    | My Active Cases  | Visible |
+    | SAR Review Cases | Visible |
+  Then I am on Main Menu
+  And I am logging out
+
+
+    Scenario: D.5 File
+      When I log into NetReveal as "L3_Investigator"
+      And At Home Page I switch to "My Active Cases" tab
+      And I search for and select the case on My Active Cases tab
+      Then I
+      Then I am on case details page and I see last and update "Investigation" section
+      Then I am on case details page and I see and update "Sar" section
+
+
+
+
+
+
 
 
 
