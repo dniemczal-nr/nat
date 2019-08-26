@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
     @FindBy(id = "menu-item.group_work.path:menu-item.all_alerts.path")
