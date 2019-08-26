@@ -53,9 +53,6 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
     private WebElement mainMenuHeader;
 
-    @FindBy(id = "")
-    private WebElement menuItems;
-
     public static MainMenuPage initMainMenuPage() {
         return new MainMenuPage().get();
     }
