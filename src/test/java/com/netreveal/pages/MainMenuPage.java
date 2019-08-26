@@ -90,13 +90,11 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         try {
             List<String> menuPath = new ArrayList<>(Arrays.asList(menuItem.split("->")));
             if (menuPath.size() == 1) {
-                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(0)));
-                waits.waitForElementToBeClickable(menuElement, 5);
-                menuElement.click();
+                driver.findElement(By.linkText(menuPath.get(0)));
             } else {
                 utils.callScreen(menuItem, 5);
             }
-        } catch (Exception ignore) {
+        } catch (Exception e) {
             return false;
         }
         return true;

@@ -897,4 +897,9 @@ public class StepDefs {
     public void iCanOpenMenuItem(String menuItem) {
         assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
     }
+
+    @Then("^I cannot open menu item: \"(.*)\"$")
+    public void iCannotOpenMenuItem(String menuItem) {
+        assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
+    }
 }

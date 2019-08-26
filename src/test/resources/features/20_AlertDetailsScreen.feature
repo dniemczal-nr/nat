@@ -24,6 +24,7 @@ Feature: 20 Alert Details Screen
   @WlmRtSwift
   @TssLevel1
   @Functional
+  @EBE000320-625
   Scenario Outline: 20-1 Verify that logged user can't see My Cases button in Alert Details screen toolbar
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -87,6 +88,7 @@ Feature: 20 Alert Details Screen
   @AllMatchesTab
   @Functional
   @EBE000320-625
+  @EBE000320-624
   Scenario Outline: 20-9 Verify that logged <User> can't see <Button> button in All Matches section
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -319,6 +321,7 @@ Feature: 20 Alert Details Screen
   @RelatedAlertsTab
   @TssLevel1
   @Functional
+  @EBE000320-625
   Scenario Outline: 20-16 Verify that logged user with <User> role can't see the Related Alerts section
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -330,7 +333,7 @@ Feature: 20 Alert Details Screen
       | Alert Source           | Real Time              |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
-      | Message ID             | EBE000320-625x#20-2    |
+      | Message ID             | EBE000320-625#20-2     |
     And I open the first not locked alert from the search results list
     Then I can't see Related Alerts tab
     And I am on Main Menu
