@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.CreateUserPage;
+import com.netreveal.pages.menuItems.Administration.ManageSubscribersPage;
 import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
@@ -58,6 +59,7 @@ public class StepDefs {
     private SearchEimUserPage searchEimUserPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private AlertDetailsPage alertDetailsPage;
+    private ManageSubscribersPage manageSubscribersPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -891,5 +893,42 @@ public class StepDefs {
     @Then("^I can't see Related Alerts tab$")
     public void iCanTSeeRelatedAlertsTab() {
         assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isFalse();
+    }
+
+    @When("^I search for \"(.*)\" Name and \"(.*)\" in Search for Users section$")
+    public void iSearchForNameAndInSearchForUsersSection(String userName, String userGroup) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.searchForUser(userName, userGroup);
+    }
+
+    @Then("^I see that \"(.*)\" is now visible in Subscribed Queues section$")
+    public void iSeeThatIsNowVisibleInSubscribedQueuesSection(String queueName) {
+        assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isTrue();
+    }
+
+    @Then("^I see that \"(.*)\" is now visible in Candidate Queues section$")
+    public void iSeeThatIsNowVisibleInCandidateQueuesSection(String queueName) {
+        assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isTrue();
+    }
+
+    @When("^I choose \"(.*)\" from Candidate Queues section and click Subscribe button$")
+    public void iChooseFromCandidateQueuesSectionAndClickSubscribeButton(String queueName) {
+        manageSubscribersPage.subscribeUserToQueue(queueName);
+    }
+
+    @When("^I choose \"(.*)\" from Subscribed Queues section and click Unsubscribe button$")
+    public void iChooseFromSubscribedQueuesSectionAndClickUnsubscribeButton(String queueName) {
+        manageSubscribersPage.unsubscribeUserToQueue(queueName);
+    }
+
+    @Then("^I make sure \"(.*)\" is not already subscribed$")
+    public void iMakeSureIsNotAlreadySubscribed(String queueName) {
+        assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isFalse();
+
+    }
+
+    @Then("^I make sure \"(.*)\" is not already unsubscribed$")
+    public void iMakeSureIsNotAlreadyUnsubscribed(String queueName) {
+        assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isFalse();
     }
 }
