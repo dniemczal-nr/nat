@@ -1,0 +1,61 @@
+#mvn clean verify -Dtags="@19" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@19
+@WLM
+@Permissions
+@AlertDetailsScreen
+@BasePlat
+
+Feature: 19 Manage Subscribers
+
+  Background:
+    Given I open NetReveal Environment
+
+  @ignore
+  @19-1
+  @NetReveal
+  @P2
+  @Visibility
+  @TssLevel1
+  @Screens
+  @Positive
+  @ManageSubscribers
+  @Subscribe
+  Scenario Outline: 19-1 Verify that logged <User1> can search and subscribe <User2> in WLM Investigator Group to queue <Queue>
+    When I log into NetReveal as "<User1>"
+    And I am on Main Menu
+    And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
+    And I search for "<User2>" Name and "WLM Investigation Group" in Search for Users section
+    And I select "<User2>" from search results list in Matching Users section
+    Then I make sure "<Queue>" is not already subscribed
+    When I choose "<Queue>" from Candidate Queues section and click Subscribe button
+    Then I see that "<Queue>" is now visible in Subscribed Queues section
+
+    Examples:
+      | User1                       | User2            | Queue                            |
+      | WLM Real-Time L1 Supervisor | wlm investigator | TF Real time Investigation Queue |
+
+
+  @ignore
+  @19-2
+  @NetReveal
+  @P2
+  @Visibility
+  @TssLevel1
+  @Screens
+  @Positive
+  @ManageSubscribers
+  @Unsubscribe
+  Scenario Outline: 19-2 Verify that logged <User1> can search and unsubscribe <User2> in WLM Investigator Group to queue <Queue>
+    When I log into NetReveal as "<User1>"
+    And I am on Main Menu
+    And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
+    And I search for "<User2>" Name and "WLM Investigation Group" in Search for Users section
+    And I select "<User2>" from search results list in Matching Users section
+    Then I make sure "<Queue>" is not already unsubscribed
+    When I choose "<Queue>" from Subscribed Queues section and click Unsubscribe button
+    Then I see that "<Queue>" is now visible in Candidate Queues section
+
+    Examples:
+      | User1                       | User2            | Queue                            |
+      | WLM Real-Time L1 Supervisor | wlm investigator | TF Real time Investigation Queue |
