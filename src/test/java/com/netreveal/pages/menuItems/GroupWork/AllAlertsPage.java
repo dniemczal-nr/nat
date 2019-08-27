@@ -238,9 +238,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             showPossibleViewsButton.click();
             switch (viewName) {
                 case "Generic":
+                    waits.waitForElementToBeClickable(genericViewButton);
                     genericViewButton.click();
                     break;
                 case "Watch List Manager":
+                    waits.waitForElementToBeClickable(watchListManagerViewButton);
                     watchListManagerViewButton.click();
                     break;
                 default:
