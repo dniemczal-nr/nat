@@ -218,6 +218,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
   @EBE000320-623
+  @EBE000320-625
   Scenario Outline: 22-17 Verify that logged user with <User> role cannot perform <Actions> mass action on alerts on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
