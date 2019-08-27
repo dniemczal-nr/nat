@@ -1172,13 +1172,6 @@ public class StepDefs {
         }
     }
 
-    @Then("^I am on case details page and I update \"(.*)\" section$")
-    public void iAmOnCaseDetailsPageAndIUpdateSection(String sectionName) {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.iAmOnCaseDetailsPageAndIUpdateSection(sectionName);
-
-    }
-
     @Then("^I am on case details page and select \"(.*)\" button$")
     public void iAmOnCaseDetailsPageAndSelectButton(String buttonName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

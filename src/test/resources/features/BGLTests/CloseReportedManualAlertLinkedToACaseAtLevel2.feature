@@ -113,7 +113,7 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     Then I am on case details page and I complete "Investigation" section
     Then I assert that action is visible in case audit log and has correct data:
       | Action | Update Case Narrative |
-      #| Comment | Investigation section - test narrative |
+      # | Comment | Investigation-->test narrative|
     And I am on case details page and I complete "SAR" section
     Then I assert that action is visible in case audit log and has correct data:
       | Action  | Update SAR narrative |
@@ -225,18 +225,19 @@ Scenario: D.4 Assign to me
     And I am on case details page and select "Assign to me" button
     Then I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "L3_Investigator"
+    Then I log into NetReveal as "L3_Investigator"
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
     And I assert that content of "Investigation" section is visible
-    #And I am on case details page and I update "Investigation" section
-    #Then I assert that action is visible in case audit log and has correct data:
-     # | Action  | Update Case Investigation                                |
+    Then I am on case details page and I complete "Investigation" section
+    Then I assert that action is visible in case audit log and has correct data:
+      | Action | Update Case Narrative |
+    # | Comment | Investigation-->test narrative-->this section has been updated |
     And I assert that content of "SAR" section is visible
-    #And I am on case details page and I update "SAR" section
-    #Then I assert that action is visible in case audit log and has correct data:
-     # | Action  | Update SAR narrative                           |
-      #| Comment | Sar section - test narrative<<<<< Updated >>>> |
+    And I am on case details page and I complete "SAR" section
+    Then I assert that action is visible in case audit log and has correct data:
+      | Action  | Update SAR narrative                                 |
+     # | Comment | SAR-->test narrative-->this section has been updated |
     And I am on case details page and select "File" button
     Then I assert that action is visible in case audit log and has correct data:
       | Action | File |
@@ -294,16 +295,16 @@ Scenario: D.4 Assign to me
       Then I log into NetReveal as "L3_Investigator"
       And At Home Page I switch to "My Active Cases" tab
       And I search for and select the case on My Active Cases tab
-      #And I am on case details page and I update "Investigation" section|
-      #And I am on case details page and I update "SAR" section
+      Then I am on case details page and I complete "Investigation" section
+      And I am on case details page and I complete "SAR" section
       And I am on case details page and select "File" button
       Then I am on Main Menu
       And I am logging out
       When I log into NetReveal as "L2_Investigator"
       And At Home Page I switch to "My Active Cases" tab
       And I search for and select the case on My Active Cases tab
-      #And I assert that content of "Investigation" section is visible
-      #And I assert that content of "SAR" section is visible
+      And I assert that content of "Investigation" section is visible
+      And I assert that content of "SAR" section is visible
       And I am on case details page and select "Close" button
       Then I assert that action is visible in case audit log and has correct data:
         | Action | Close |

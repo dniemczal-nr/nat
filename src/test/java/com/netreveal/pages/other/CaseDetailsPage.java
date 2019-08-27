@@ -104,28 +104,35 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     /**
-     * method that complete sections on CaseDetailsPages
+     * method that complete/update sections on CaseDetailsPages
      *
      * @param sectionName Description Webelement on homepage
      */
     public String iAmOnCaseDetailsPageAndICompleteSection(String sectionName) {
         waits.waitForElementVisibility(caseDetailsPageScreen);
-        String note = "test narrative";
+        String note = "";
         switch (sectionName.toLowerCase()) {
             case "investigation":
                 waits.waitForElementToBeClickableAndClick(investigationSectionButton);
                 waits.waitForElementVisibility(investigationTextArea);
-                note = sectionName + "-->" + note;
-                investigationTextArea.sendKeys(note);
+                if (investigationTextArea.getText().isEmpty()) {
+                    investigationTextArea.sendKeys(sectionName + "-->test narrative");
+                } else {
+                    investigationTextArea.sendKeys("-->this section has been updated");
+                }
                 waits.waitForElementToBeClickableAndClick(investigationSaveButton);
-
+                note = getInvestigationNote();
                 break;
             case "sar":
                 waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
                 waits.waitForElementVisibility(sarNarrativeTextArea);
-                note = sectionName + "-->" + note;
-                sarNarrativeTextArea.sendKeys(note);
+                if (sarNarrativeTextArea.getText().isEmpty()) {
+                    sarNarrativeTextArea.sendKeys(sectionName + "-->test narrative");
+                } else {
+                    sarNarrativeTextArea.sendKeys("-->this section has been updated");
+                }
                 waits.waitForElementToBeClickableAndClick(sarSaveButton);
+                note = getSarNote();
                 break;
             default:
                 note = "";
@@ -133,35 +140,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
         return note;
     }
-
-    /**
-     * method that updates sections on CaseDetailsPages
-     *
-     * @param sectionName Description Webelement on homepage
-     */
-    public void iAmOnCaseDetailsPageAndIUpdateSection(String sectionName) {
-        waits.waitForElementVisibility(caseDetailsPageScreen);
-        switch (sectionName.toLowerCase()) {
-            case "investigation":
-                waits.waitForElementToBeClickableAndClick(investigationSectionButton);
-                waits.waitForElementVisibility(investigationTextArea);
-                String note = getInvestigationNote() + "<<<<< Updated >>>>";
-                investigationTextArea.clear();
-                investigationTextArea.sendKeys(note);
-                waits.waitForElementToBeClickableAndClick(investigationSaveButton);
-                break;
-            case "sar":
-                waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
-                waits.waitForElementVisibility(sarNarrativeTextArea);
-                String noteSar = getSarNote() + "<<<<< Updated >>>>";
-                sarNarrativeTextArea.sendKeys(noteSar);
-                waits.waitForElementToBeClickableAndClick(sarSaveButton);
-                break;
-            default:
-                break;
-        }
-    }
-
 
     /**
      * method that select buttons on CaseDetailsPages
