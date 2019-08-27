@@ -922,7 +922,6 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
-        ScenarioDataContainer.alertId = alertDetailsManualPage.getAlertId();
     }
 
     @When("^I fill the step2 fields with the following data:$")
@@ -1117,7 +1116,6 @@ public class StepDefs {
     @When("^I search for and select the alert on New Escalated Alerts L2$")
     public void iSearchForAndSelectTheAlertOnNewEscalatedAlertsL2() throws Exception {
         homePage = HomePage.initHomePage();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, ScenarioDataContainer.alertId);
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
     }
@@ -1154,15 +1152,30 @@ public class StepDefs {
     @Then("^I search for and select the case on My Active Cases tab$")
     public void iSearchForAndSelectTheCaseOnMyActiveCasesTab() {
         homePage = HomePage.initHomePage();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, ScenarioDataContainer.alertId);
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.iSearchForAndSelectTheCaseOnMyActiveCasesTab(caseName);
     }
 
     @Then("^I am on case details page and I complete \"(.*)\" section$")
-    public void iAmOnCaseDetailsPageAndICompleteSection(String sectionName)  {
+    public void iAmOnCaseDetailsPageAndICompleteSection(String sectionName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.iAmOnCaseDetailsPageAndICompleteSection(sectionName);
+        String note = caseDetailsPage.iAmOnCaseDetailsPageAndICompleteSection(sectionName);
+        switch (sectionName.toLowerCase()) {
+            case "investigation":
+                scenarioDataContainer.putValue(ScenarioDataContainer.Property.investigationNote, note);
+                break;
+            case "sar":
+                scenarioDataContainer.putValue(ScenarioDataContainer.Property.sarNote, note);
+                break;
+            default:
+                break;
+        }
+    }
+
+    @Then("^I am on case details page and I update \"(.*)\" section$")
+    public void iAmOnCaseDetailsPageAndIUpdateSection(String sectionName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iAmOnCaseDetailsPageAndIUpdateSection(sectionName);
 
     }
 
@@ -1176,7 +1189,6 @@ public class StepDefs {
     @Then("^I search for and select the case on SAR Review Cases tab$")
     public void iSearchForAndSelectTheCaseOnSARReviewCasesTab() {
         homePage = HomePage.initHomePage();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, ScenarioDataContainer.alertId);
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.iSearchForAndSelectTheCaseOnSarReviewCasesTab(caseName);
     }
@@ -1187,4 +1199,5 @@ public class StepDefs {
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         caseDetailsPage.iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(alertId);
     }
+
 }

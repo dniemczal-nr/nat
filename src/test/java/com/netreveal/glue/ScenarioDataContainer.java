@@ -10,11 +10,9 @@ public class ScenarioDataContainer {
     //List of parameters that can be saved in scenarioContainer
     public enum Property {
         alertId,
-        textInvestigation,
-        textSar
+        investigationNote,
+        sarNote,
     }
-
-    public static String alertId;
 
     public void newEmptyScenarioContainer() {
         scenarioContainer = new HashMap<>();

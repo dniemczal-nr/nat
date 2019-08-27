@@ -282,7 +282,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         caseNameSarReviewCasesInputSearch.clear();
         caseNameSarReviewCasesInputSearch.sendKeys(caseName);
         waits.waitForElementVisibility(sarReviewCasesTabBody);
-        waits.waitForElementVisibility(sarReviewCasesTabBodyInfo);
         try {
             return sarReviewCasesTabBody.findElement(
                     By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")).isDisplayed();

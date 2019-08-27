@@ -74,6 +74,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "F_EIM_uAssignToMe(SARReview)_spanicon")
     private WebElement assignToMeButton;
 
+    @FindBy(id = "F_EIM_uFile_spanicon")
+    private WebElement fileButton;
+
+    @FindBy(id = "F_EIM_uClose_spanicon")
+    private WebElement closeButton;
+
     // EIM_Case_AuditLog ----------------------------------------------------------------------------------------------
 
     @FindBy(id = "EIM_SearchAuditLog_1__EIM_SearchAuditLog_PerformedBetween_1__FROM")
@@ -99,32 +105,69 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     /**
      * method that complete sections on CaseDetailsPages
-     * @param  sectionName Description Webelement on homepage
+     *
+     * @param sectionName Description Webelement on homepage
      */
-    public void iAmOnCaseDetailsPageAndICompleteSection(String sectionName) {
+    public String iAmOnCaseDetailsPageAndICompleteSection(String sectionName) {
+        waits.waitForElementVisibility(caseDetailsPageScreen);
+        String note = "test narrative";
+        switch (sectionName.toLowerCase()) {
+            case "investigation":
+                waits.waitForElementToBeClickableAndClick(investigationSectionButton);
+                waits.waitForElementVisibility(investigationTextArea);
+                note = sectionName + note;
+                investigationTextArea.sendKeys(note);
+                waits.waitForElementToBeClickableAndClick(investigationSaveButton);
+
+                break;
+            case "sar":
+                waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
+                waits.waitForElementVisibility(sarNarrativeTextArea);
+                note = sectionName + note;
+                sarNarrativeTextArea.sendKeys(note);
+                waits.waitForElementToBeClickableAndClick(sarSaveButton);
+
+                break;
+            default:
+                note = "";
+                break;
+        } return note;
+    }
+
+    /**
+     * method that updates sections on CaseDetailsPages
+     *
+     * @param sectionName Description Webelement on homepage
+     */
+    public void iAmOnCaseDetailsPageAndIUpdateSection(String sectionName) {
         waits.waitForElementVisibility(caseDetailsPageScreen);
         switch (sectionName.toLowerCase()) {
             case "investigation":
                 waits.waitForElementToBeClickableAndClick(investigationSectionButton);
                 waits.waitForElementVisibility(investigationTextArea);
-                String textInvestigation = "Investigation section - test narrative";
-                investigationTextArea.sendKeys(textInvestigation);
+                String note = getInvestigationNote() + "<<<<< Updated >>>>";
+                investigationTextArea.clear();
+                investigationTextArea.sendKeys(note);
                 waits.waitForElementToBeClickableAndClick(investigationSaveButton);
                 break;
             case "sar":
                 waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
-                String textSar = "Sar section - test narrative";
-                sarNarrativeTextArea.sendKeys(textSar);
+                waits.waitForElementVisibility(sarNarrativeTextArea);
+                String noteSar = getSarNote() + "<<<<< Updated >>>>";
+                sarNarrativeTextArea.sendKeys(noteSar);
                 waits.waitForElementToBeClickableAndClick(sarSaveButton);
-                break;
-            case "notes":
-                // select and complete sections
                 break;
             default:
                 break;
         }
     }
 
+
+    /**
+     * method that select buttons on CaseDetailsPages
+     *
+     * @param buttonName Description button Webelement on homepage
+     */
     public void iAmOnCaseDetailsPageAndSelectButton(String buttonName) {
         waits.waitForElementVisibility(caseDetailsPageScreen);
         switch (buttonName.toLowerCase()) {
@@ -139,6 +182,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 break;
             case "assign to me":
                 waits.waitForElementToBeClickableAndClick(assignToMeButton);
+                break;
+            case "file":
+                waits.waitForElementToBeClickableAndClick(fileButton);
+                break;
+            case "close":
+                waits.waitForElementToBeClickableAndClick(closeButton);
                 break;
             default:
                 break;
@@ -284,6 +333,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void returnFromAuditLogToCaseDetailsPage() {
         waits.waitForElementToBeClickableAndClick(caseDetailsReturnFromCaseAuditLogLink);
     }
+
+    public String getInvestigationNote() {
+        return investigationTextArea.getText();
+    }
+
+    public String getSarNote() {
+        return sarNarrativeTextArea.getText();
+    }
+
 }
 
 
