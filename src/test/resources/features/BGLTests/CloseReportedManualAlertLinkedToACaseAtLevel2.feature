@@ -112,12 +112,12 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     Then I search for and select the case on My Active Cases tab
     Then I am on case details page and I complete "Investigation" section
     Then I assert that action is visible in case audit log and has correct data:
-      | Action  | Update Case Narrative                  |
+      | Action | Update Case Narrative |
       #| Comment | Investigation section - test narrative |
     And I am on case details page and I complete "SAR" section
     Then I assert that action is visible in case audit log and has correct data:
-      | Action  | Update SAR narrative         |
-      | Comment | Sar section - test narrative |
+      | Action  | Update SAR narrative |
+      | Comment | SAR-->test narrative |
     And I am on case details page and select "SAR Sign Off" button
     Then I assert that New Case properties are correct:
       | Assigned To   | Tech L3 Investigator |

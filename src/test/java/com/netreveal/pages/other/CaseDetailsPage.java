@@ -115,7 +115,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "investigation":
                 waits.waitForElementToBeClickableAndClick(investigationSectionButton);
                 waits.waitForElementVisibility(investigationTextArea);
-                note = sectionName + note;
+                note = sectionName + "-->" + note;
                 investigationTextArea.sendKeys(note);
                 waits.waitForElementToBeClickableAndClick(investigationSaveButton);
 
@@ -123,10 +123,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "sar":
                 waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
                 waits.waitForElementVisibility(sarNarrativeTextArea);
-                note = sectionName + note;
+                note = sectionName + "-->" + note;
                 sarNarrativeTextArea.sendKeys(note);
                 waits.waitForElementToBeClickableAndClick(sarSaveButton);
-
                 break;
             default:
                 note = "";
