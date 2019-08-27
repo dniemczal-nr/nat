@@ -180,24 +180,24 @@ Feature: 21 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Watch List Manager |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Generic            |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Watch List Manager |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Watch List Manager |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Watch List Manager |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Notification | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Notification | Generic            |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Send Notification | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Notification | Watch List Manager |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Notification | Watch List Manager |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Send Notification | Watch List Manager |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create new Task   | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create new Task   | Generic            |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Create new Task   | Generic            |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create new Task   | Watch List Manager |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create new Task   | Watch List Manager |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Create new Task   | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Notification | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Notification | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Notification | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Notification | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Notification | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Notification | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create new Task   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create new Task   | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Create new Task   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create new Task   | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create new Task   | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Create new Task   | Watch List Manager |
 
   @ignore
   @21-16
