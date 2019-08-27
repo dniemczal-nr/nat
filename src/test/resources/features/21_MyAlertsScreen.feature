@@ -88,7 +88,8 @@ Feature: 21 Alert Details Screen
     Then I go back to All Alerts screen by clicking Save on Action Comment Section
     When I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "<User>"
+    When I open NetReveal Environment
+    And I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
@@ -173,13 +174,31 @@ Feature: 21 Alert Details Screen
     And I am on Main Menu
     And I am logging out
     Examples:
-      | User                                          | Actions           | View               |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Generic            |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Watch List Manager |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Watch List Manager |
+      | User                                          | Actions  | View               |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Add Note | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Email        | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Email        | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Email        | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Notification | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Notification | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Notification | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Send Notification | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Send Notification | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Send Notification | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create new Task   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create new Task   | Generic            |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Create new Task   | Generic            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Create new Task   | Watch List Manager |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create new Task   | Watch List Manager |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Create new Task   | Watch List Manager |
 
   @ignore
   @21-16
