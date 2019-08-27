@@ -1156,6 +1156,13 @@ public class StepDefs {
         homePage.iSearchForAndSelectTheCaseOnMyActiveCasesTab(caseName);
     }
 
+    @Then("^I search for and select the case on 4Eye Cases tab$")
+    public void iSearchForAndSelectTheCaseOnEyeCasesTab() {
+        homePage = HomePage.initHomePage();
+        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.iSearchForAndSelectTheCaseOnfourEyeCasesTab(caseName);
+    }
+
     @Then("^I am on case details page and I complete \"(.*)\" section$")
     public void iAmOnCaseDetailsPageAndICompleteSection(String sectionName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -1210,4 +1217,13 @@ public class StepDefs {
                 break;
         }
     }
+
+    @Then("^I am on action comment section and select reason \"(.*)\" and complete comment$")
+    public void iAmOnActionCommentSectionAndSelectReasonAndCompleteComment(String reason) {
+        SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        String comment = "new comment";
+        selectReasonAndCommentPage.provideReasonAndComment(reason, comment);
+        selectReasonAndCommentPage.clickSaveButton();
+    }
+
 }

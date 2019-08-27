@@ -71,13 +71,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6_spanicon")
     private WebElement auditLogLink;
 
-    @FindBy(id = "F_EIM_uAssignToMe(SARReview)_spanicon")
+    @FindBy(xpath = "//span[contains(text(), 'Assign to me')]")
     private WebElement assignToMeButton;
 
     @FindBy(id = "F_EIM_uFile_spanicon")
     private WebElement fileButton;
 
-    @FindBy(id = "F_EIM_uClose_spanicon")
+    @FindBy(xpath = "//span[contains(text(), 'Close')]")
     private WebElement closeButton;
 
     // EIM_Case_AuditLog ----------------------------------------------------------------------------------------------
@@ -167,6 +167,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "close":
                 waits.waitForElementToBeClickableAndClick(closeButton);
                 break;
+
             default:
                 break;
         }
