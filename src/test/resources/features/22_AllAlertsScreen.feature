@@ -136,9 +136,9 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User                        | Status           | View               |
-#      | WLM Real-Time L1 Supervisor | New              | Generic            |
-#      | WLM Real-Time L1 Supervisor | Review Requested | Generic            |
-#      | WLM Real-Time L1 Supervisor | New              | Watch List Manager |
+      | WLM Real-Time L1 Supervisor | New              | Generic            |
+      | WLM Real-Time L1 Supervisor | Review Requested | Generic            |
+      | WLM Real-Time L1 Supervisor | New              | Watch List Manager |
       | WLM Real-Time L1 Supervisor | Review Requested | Watch List Manager |
 
   @ignore
