@@ -136,9 +136,9 @@ Feature: 22 All Alerts Screen
 
     Examples:
       | User                        | Status           | View               |
-      | WLM Real-Time L1 Supervisor | New              | Generic            |
-      | WLM Real-Time L1 Supervisor | Review Requested | Generic            |
-      | WLM Real-Time L1 Supervisor | New              | Watch List Manager |
+#      | WLM Real-Time L1 Supervisor | New              | Generic            |
+#      | WLM Real-Time L1 Supervisor | Review Requested | Generic            |
+#      | WLM Real-Time L1 Supervisor | New              | Watch List Manager |
       | WLM Real-Time L1 Supervisor | Review Requested | Watch List Manager |
 
   @ignore
@@ -188,7 +188,6 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenToolbar
   @MyCasesButton
   @CreateNewCaseButton
-  @EBE000320-623
   @EBE000320-625
   Scenario Outline: 22-12 Verify that logged user with <User> role can't see <Button> button in EIM: Search Alerts screen toolbar
     When I log into NetReveal as "<User>"

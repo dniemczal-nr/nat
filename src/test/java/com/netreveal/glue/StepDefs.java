@@ -924,7 +924,6 @@ public class StepDefs {
     @Then("^I make sure \"(.*)\" is not already subscribed$")
     public void iMakeSureIsNotAlreadySubscribed(String queueName) {
         assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isFalse();
-
     }
 
     @Then("^I make sure \"(.*)\" is not already unsubscribed$")
