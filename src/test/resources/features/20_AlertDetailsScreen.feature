@@ -24,6 +24,7 @@ Feature: 20 Alert Details Screen
   @WlmRtSwift
   @TssLevel1
   @Functional
+  @EBE000320-625
   Scenario Outline: 20-1 Verify that logged user can't see My Cases button in Alert Details screen toolbar
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -39,6 +40,8 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I don't see "My Cases button" on toolbar
     And On Alert Details screen I don't see "Create New Case button" on toolbar
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Alert Source | Type/Sub-Type          | Data Source |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       |
@@ -87,6 +90,7 @@ Feature: 20 Alert Details Screen
   @AllMatchesTab
   @Functional
   @EBE000320-625
+  @EBE000320-624
   Scenario Outline: 20-9 Verify that logged <User> can't see <Button> button in All Matches section
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -101,6 +105,8 @@ Feature: 20 Alert Details Screen
       | Data Source            | <Data Source>   |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I don't see "<Button>" button
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Alert Source | Type/Sub-Type          | Data Source | Button  |
       | WLM Real-Time L1 Supervisor                   | Real Time    | Filtering Transactions | SWIFT       | Outcome |
@@ -138,7 +144,8 @@ Feature: 20 Alert Details Screen
     When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
     Then The alert I've changed the status for is in status "<Status After>"
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Status Before    | Status After |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
@@ -180,7 +187,8 @@ Feature: 20 Alert Details Screen
     And I go to Alert Details tab
     Then I see that "admin lastname" is displayed in Assigned To field
     And The alert is still in status "<Status>"
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                        | Status           |
       | WLM Real-Time L1 Supervisor | New              |
@@ -215,7 +223,8 @@ Feature: 20 Alert Details Screen
     When I go to EIM: screen by clicking on "Release" button
     And I select Get next alert Action on Save and save changes
     And The alert I've changed the status for is in status "<Status After>"
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Status Before    | Status After     |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
@@ -254,7 +263,8 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
     Then On Alert Details screen I don't see "<Button>" button in Key Actions section
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          | Status           | Button                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Request Block                   |
@@ -302,7 +312,8 @@ Feature: 20 Alert Details Screen
     Then I can see the Add Note icon
     When I click on Add a note to alert icon, populate the text field with "Test" value on Add Note pop-up and save changes
     Then A record "Test" is added in the Notes tab
-
+    And I am on Main Menu
+    And I am logging out
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -320,6 +331,7 @@ Feature: 20 Alert Details Screen
   @RelatedAlertsTab
   @TssLevel1
   @Functional
+  @EBE000320-625
   Scenario Outline: 20-16 Verify that logged user with <User> role can't see the Related Alerts section
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -331,7 +343,7 @@ Feature: 20 Alert Details Screen
       | Alert Source           | Real Time              |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
-      | Message ID             | EBE000320-625x#20-2    |
+      | Message ID             | EBE000320-625#20-2     |
     And I open the first not locked alert from the search results list
     Then I can't see Related Alerts tab
     And I am on Main Menu

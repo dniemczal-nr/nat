@@ -895,6 +895,16 @@ public class StepDefs {
         assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isFalse();
     }
 
+    @Then("^I can open menu item: \"(.*)\"$")
+    public void iCanOpenMenuItem(String menuItem) {
+        assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
+    }
+
+    @Then("^I cannot open menu item: \"(.*)\"$")
+    public void iCannotOpenMenuItem(String menuItem) {
+        assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
+    }
+
     @When("^I search for \"(.*)\" Name and \"(.*)\" in Search for Users section$")
     public void iSearchForNameAndInSearchForUsersSection(String userName, String userGroup) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
