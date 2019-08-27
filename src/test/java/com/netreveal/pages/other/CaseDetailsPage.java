@@ -130,7 +130,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             default:
                 note = "";
                 break;
-        } return note;
+        }
+        return note;
     }
 
     /**
@@ -341,6 +342,17 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return sarNarrativeTextArea.getText();
     }
 
+    public boolean isInvestigationNotesMatches(String investigationNote) {
+        waits.waitForElementToBeClickableAndClick(investigationSectionButton);
+        waits.waitForElementVisibility(investigationTextArea);
+        return investigationNote.matches(getInvestigationNote());
+    }
+
+    public boolean isSarNotesMatches(String sarNote) {
+        waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
+        waits.waitForElementVisibility(sarNarrativeTextArea);
+        return sarNote.matches(getSarNote());
+    }
 }
 
 

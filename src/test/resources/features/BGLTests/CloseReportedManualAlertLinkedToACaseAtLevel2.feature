@@ -214,8 +214,8 @@ Scenario: D.4 Assign to me
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab
     Then I search for and select the case on My Active Cases tab
-    #Then I am on case details page and I complete "Investigation" section
-    #And I am on case details page and I complete "SAR" section
+    Then I am on case details page and I complete "Investigation" section
+    And I am on case details page and I complete "SAR" section
     And I am on case details page and select "SAR Sign Off" button
     Then I am on Main Menu
     And I am logging out
@@ -228,11 +228,11 @@ Scenario: D.4 Assign to me
     When I log into NetReveal as "L3_Investigator"
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
-    #And I assert that content of "Investigation" section is visible
+    And I assert that content of "Investigation" section is visible
     #And I am on case details page and I update "Investigation" section
     #Then I assert that action is visible in case audit log and has correct data:
      # | Action  | Update Case Investigation                                |
-    #And I assert that content of "SAR" section is visible
+    And I assert that content of "SAR" section is visible
     #And I am on case details page and I update "SAR" section
     #Then I assert that action is visible in case audit log and has correct data:
      # | Action  | Update SAR narrative                           |
@@ -280,8 +280,8 @@ Scenario: D.4 Assign to me
       And I open menu item: "My Work->Home"
       And At Home Page I switch to "My Active Cases" tab
       Then I search for and select the case on My Active Cases tab
-      #Then I am on case details page and I complete "Investigation" section
-     # And I am on case details page and I complete "SAR" section
+      Then I am on case details page and I complete "Investigation" section
+      And I am on case details page and I complete "SAR" section
       And I am on case details page and select "SAR Sign Off" button
       Then I am on Main Menu
       And I am logging out

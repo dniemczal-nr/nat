@@ -1200,4 +1200,21 @@ public class StepDefs {
         caseDetailsPage.iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(alertId);
     }
 
+    @Then("^I assert that content of \"(.*)\" section is visible$")
+    public void iAssertThatContentOfSectionIsVisible(String sectionName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        switch (sectionName.toLowerCase()) {
+            case "investigation":
+                String investigationNote = scenarioDataContainer.getValue(
+                        ScenarioDataContainer.Property.investigationNote);
+                assertThat(caseDetailsPage.isInvestigationNotesMatches(investigationNote)).isTrue();
+                break;
+            case "sar":
+                String sarNote = scenarioDataContainer.getValue(ScenarioDataContainer.Property.sarNote);
+                assertThat(caseDetailsPage.isSarNotesMatches(sarNote)).isTrue();
+                break;
+            default:
+                break;
+        }
+    }
 }
