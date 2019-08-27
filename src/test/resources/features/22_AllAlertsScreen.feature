@@ -188,7 +188,6 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenToolbar
   @MyCasesButton
   @CreateNewCaseButton
-  @EBE000320-623
   @EBE000320-625
   Scenario Outline: 22-12 Verify that logged user with <User> role can't see <Button> button in EIM: Search Alerts screen toolbar
     When I log into NetReveal as "<User>"
@@ -219,7 +218,8 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
   @EBE000320-623
-  Scenario Outline: 22-17 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
+  @EBE000320-625
+  Scenario Outline: 22-17 Verify that logged user with <User> role cannot perform <Actions> mass action on alerts on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

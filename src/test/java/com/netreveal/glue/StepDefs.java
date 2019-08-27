@@ -934,11 +934,15 @@ public class StepDefs {
     @Then("^I make sure \"(.*)\" is not already subscribed$")
     public void iMakeSureIsNotAlreadySubscribed(String queueName) {
         assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isFalse();
-
     }
 
     @Then("^I make sure \"(.*)\" is not already unsubscribed$")
     public void iMakeSureIsNotAlreadyUnsubscribed(String queueName) {
         assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isFalse();
+    }
+
+    @When("^On My Active Alerts screen I set Created Between From date to \"(.*)\"$")
+    public void onMyActiveAlertsScreenISetCreatedBetweenFromDateTo(String date) {
+        myActiveAlertsPage.enterSearchCriteria(date);
     }
 }

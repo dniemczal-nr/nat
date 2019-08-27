@@ -102,6 +102,18 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon")
     private WebElement createNewAlertButtonToolbar;
 
+    @FindBy(className = "minMaxButton")
+    private WebElement minMaxButton;
+
+    @FindBy(id = "WLM_MyAlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
+    private WebElement createdBetweenFromWlm;
+
+    @FindBy(id = "EIM_MyAlertsSearch__EIM_SearchMyAlertCreatedBetween__FROM")
+    private WebElement createdBetweenFromGeneric;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
     private static final String sGenericTableXpath = "//table[@id=\"EIM_MyAlertsSearchResults_interactiveListTable\"]"
             + "//tbody";
 
@@ -284,5 +296,25 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 break;
         }
         return isPresent;
+    }
+
+    public void enterSearchCriteria(String date) {
+        waits.waitForElementToBeClickable(minMaxButton);
+        minMaxButton.click();
+        switch (getActualViewName()) {
+            case "View: Generic":
+                waits.waitForElementVisibility(createdBetweenFromGeneric);
+                createdBetweenFromGeneric.clear();
+                createdBetweenFromGeneric.sendKeys(date);
+                break;
+            case "View: Watch List Manager":
+                waits.waitForElementVisibility(createdBetweenFromWlm);
+                createdBetweenFromWlm.clear();
+                createdBetweenFromWlm.sendKeys(date);
+                break;
+            default:
+                break;
+        }
+        searchButton.click();
     }
 }

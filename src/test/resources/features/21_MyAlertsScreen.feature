@@ -88,31 +88,33 @@ Feature: 21 Alert Details Screen
     Then I go back to All Alerts screen by clicking Save on Action Comment Section
     When I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "<User>"
+    When I open NetReveal Environment
+    And I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
+    And On My Active Alerts screen I set Created Between From date to "01/01/2018"
     Then On "<View>" My Alerts screen I see TSS alert in status "<Status>"
     And I am on Main Menu
     And I am logging out
     Examples:
-      | User                                          | Status           | View               | Name                                 |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Generic            | A L1_ON                              |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Generic            | A L1_OFF                             |
-      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Generic            | A wlm_l1_investigator_4eyes_required |
-      | WLM Real-Time L1 Supervisor                   | New              | Generic            | A WLM Real-Time L1 Supervisor        |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Generic            | A L1_ON                              |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Generic            | A L1_OFF                             |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Generic            | A wlm_l1_investigator_4eyes_required |
-      | WLM Real-Time L1 Supervisor                   | Review Requested | Generic            | A WLM Real-Time L1 Supervisor        |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Watch List Manager | A L1_ON                              |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Watch List Manager | A L1_OFF                             |
-      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Watch List Manager | A wlm_l1_investigator_4eyes_required |
-      | WLM Real-Time L1 Supervisor                   | New              | Watch List Manager | A WLM Real-Time L1 Supervisor        |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Watch List Manager | A L1_ON                              |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Watch List Manager | A L1_OFF                             |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Watch List Manager | A wlm_l1_investigator_4eyes_required |
-      | WLM Real-Time L1 Supervisor                   | Review Requested | Watch List Manager | A WLM Real-Time L1 Supervisor        |
+      | User                                          | Status           | View               | Name                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Generic            | A L1_ON                       |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Generic            | A L1_OFF                      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Generic            | A L1_required                 |
+      | WLM Real-Time L1 Supervisor                   | New              | Generic            | A WLM Real-Time L1 Supervisor |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Generic            | A L1_ON                       |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Generic            | A L1_OFF                      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Generic            | A L1_required                 |
+      | WLM Real-Time L1 Supervisor                   | Review Requested | Generic            | A WLM Real-Time L1 Supervisor |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Watch List Manager | A L1_ON                       |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Watch List Manager | A L1_OFF                      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Watch List Manager | A L1_required                 |
+      | WLM Real-Time L1 Supervisor                   | New              | Watch List Manager | A WLM Real-Time L1 Supervisor |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Watch List Manager | A L1_ON                       |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Watch List Manager | A L1_OFF                      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Watch List Manager | A L1_required                 |
+      | WLM Real-Time L1 Supervisor                   | Review Requested | Watch List Manager | A WLM Real-Time L1 Supervisor |
 
   @ignore
   @21-7
@@ -164,7 +166,7 @@ Feature: 21 Alert Details Screen
   @MyAlertsScreenGeneric
   @EBE000320-623
   @EBE000320-625
-  Scenario Outline: 21-15 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
+  Scenario Outline: 21-15 Verify that logged user with <User> role cannot perform <Actions> mass action on alerts on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
