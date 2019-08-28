@@ -113,6 +113,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//td[@class='ALERT_IDENTIFIER sorting_1']//descendant::a[1]")
     private WebElement alertIdentifier;
 
+    @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
+    private WebElement assignToMee;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -351,6 +354,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void assignToMe() {
         waits.waitForElementToBeClickableAndClick(assignToMe);
+    }
+
+    public void assignToMeD() {
+        boolean found = false;
+        int row = 0;
+        String path = "";
     }
 
     public boolean isAssignToMePresent() {

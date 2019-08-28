@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.*;
 import com.netreveal.pages.Alert.CreateAlertStepOnePage;
 import com.netreveal.pages.Alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.Alert.SearchEimUserToAssignAlertPage;
+import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
@@ -23,6 +23,7 @@ import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.SqlQueries;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -74,6 +75,7 @@ public class StepDefs {
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
+    private SqlQueries sqlQueries;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private TransactionsPage transactionsPage;

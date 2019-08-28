@@ -11,6 +11,7 @@ Feature: Assign an Alert - Workflow QA.
   Background:
     Given I open NetReveal Environment
 
+  #Alert WF4 - Assign to me - accessed from EIM: Search Alerts
   @AssignToMeAlertForUserWithPermission
   Scenario Outline: Check if specified user is allowed to Assign an alert to himself on All Alerts screen
     When I log into NetReveal as "<user>"
@@ -28,6 +29,7 @@ Feature: Assign an Alert - Workflow QA.
       | aml_analyst |
       | aml_officer |
 
+  #Alert WF4 - Assign to me - accessed from EIM: Search Alerts
   @AssignToMeAlertForUserWithoutPermission
   Scenario Outline: Check if specified user is not allowed to Assign an alert to himself on All Alerts screen
     When I log into NetReveal as "<user>"
@@ -49,5 +51,5 @@ Feature: Assign an Alert - Workflow QA.
       | group_delegate                 |
       | quality_assurance              |
 
-#Alert WF5(Assign to me (Mass action) Accessed from Open AML Alerts) Add BATCH or DMLs that will prepare proper data before test.
+#Alert WF5 - Assign to me(Mass Action) - accessed from Open AML Alerts Section in the Alert Details
 #Alert WF6(Assign from the ‘Related Cases’ button) Add BATCH or DMLs that will prepare proper data before test.

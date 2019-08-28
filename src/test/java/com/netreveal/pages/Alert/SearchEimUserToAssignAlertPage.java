@@ -15,7 +15,7 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
     @FindBy(id = "Search")
     private WebElement search;
 
-    @FindBy(linkText = "ISP AML Analyst")
+    @FindBy(linkText = "admin lastname")
     private WebElement firstUserOnList;
 
     public void chooseUserGroup(String userGroup) {
@@ -26,4 +26,5 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
     public void chooseUser() {
         waits.waitForElementToBeClickableAndClick(firstUserOnList);
     }
+
 }

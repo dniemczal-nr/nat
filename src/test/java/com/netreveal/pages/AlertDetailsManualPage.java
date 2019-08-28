@@ -22,8 +22,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isThereSuccessLabel() {
-        System.out.println("mnx debug: " + " isThereSuccessLabel: " + successLabel.getText()
-                .contains(succesLabelCorrect));
         return successLabel.getText().contains(succesLabelCorrect);
     }
 
