@@ -1,5 +1,5 @@
 #mvn clean verify -Dtags="@CloseReportedManualAlertLinkedToACaseAtLevel2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#mvn clean verify -Dtags="@D2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @CloseReportedManualAlertLinkedToACaseAtLevel2
 @BGL
 @P0
@@ -289,7 +289,7 @@ Scenario: D.4 Assign to me
       Then I log into NetReveal as "L3_Investigator"
       And At Home Page I switch to "SAR Review Cases" tab
       Then I search for and select the case on SAR Review Cases tab
-      And I am on case details page and select "Assign to me"tton
+      And I am on case details page and select "Assign to me" button
       Then I am on Main Menu
       And I am logging out
       Then I log into NetReveal as "L3_Investigator"

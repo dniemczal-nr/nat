@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CloseAutomatedAlertLinkedToACaseAtLevel2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 
 @CloseAutomatedAlertLinkedToACaseAtLevel2
 @BGL
@@ -13,7 +13,7 @@ Feature: Close automated alert linked to a case @ level 2
 
   Background:
     Given I open NetReveal Environment
-
+@B2
   Scenario: B.2 - Assign to me
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -32,7 +32,7 @@ Feature: Close automated alert linked to a case @ level 2
       | New Alerts L1    | Not Visible |
     Then I am on Main Menu
     And I am logging out
-
+@B3
   Scenario: B.3 - Escalate (B.2)
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -275,8 +275,8 @@ Feature: Close automated alert linked to a case @ level 2
       | Assigned To | Demo L2 Senior Investigator |
       | Status      | Closed                      |
     Then I assert that action is visible in case audit log and has correct data:
-      | Action      | Closed               |
-      | PerformedBy | Demo L2 Investigator |
+      | Action      | Close               |
+      | PerformedBy | Demo L2 Senior Investigator |
       | Comment     | AutoTest - AutoTest  |
       | Reason      | Confirmed Irrelevant |
     Then I select the alert from current alerts section on case details page
@@ -287,7 +287,7 @@ Feature: Close automated alert linked to a case @ level 2
     And I open menu item: "My Work->Home"
     Then I assert that the case is correctly displayed on Home Page Sections:
       | My Active Cases | Not Visible |
-      | 4 Eyes Cases    | Not Visible |
+      | 4 Eye Cases    | Not Visible |
     Then I am on Main Menu
     And I am logging out
 
