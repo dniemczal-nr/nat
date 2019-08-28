@@ -11,18 +11,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return new AlertDetailsWlmSwiftPage().get();
     }
 
-    @FindBy(id = "WLMNORD__uRTAlertEscalate(New)_spanicon")
-    private WebElement escalateNewButton;
-
-    @FindBy(id = "WLMNORD__uRTAlertEscalate(ReviewRequested)_spanicon")
-    private WebElement escalateReviewRequestedButton;
-
-    @FindBy(id = "WLM__uRTAlertRequestReview(New)_EimInt_spanicon")
-    private WebElement releaseNewButton;
-
-    @FindBy(id = "WLM__uRTAlertRelease(ReviewRequested)_EimInt_spanicon")
-    private WebElement releaseReviewRequestedButton;
-
     @FindBy(id = "WLM__uRTAlertAssign_EimInt_spanicon")
     private WebElement assignButton;
 
@@ -77,31 +65,10 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46tab")
     private WebElement relatedAlertsTab;
 
-    @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable")
+    @FindBy(xpath = "//*[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable\"]//tbody")
     private WebElement relatedAlertsTable;
 
     private static final String sNotesTableXpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody";
-
-    private static final String sRelatedAlertsXpath = "//*[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_"
-            + "v46_interactiveListTable\"]//tbody";
-
-    private static final String sKeyActionsSectionXpath = "//*[@id=\"outerSection"
-            + "WLM_RTAlertDetails_KeyActions_EimInt\"]";
-
-    public String getKeyActionStatus() {
-        waits.waitForElementVisibility(keyActionStatus);
-        return keyActionStatus.getText();
-    }
-
-    public String getAssignButtonText() {
-        waits.waitForElementVisibility(assignButton);
-        return assignButton.getText();
-    }
-
-    public void clickAssignButton() {
-        waits.waitForElementVisibility(assignButton);
-        assignButton.click();
-    }
 
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
@@ -136,15 +103,14 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     public boolean findProvidedNotesText(String text) {
-        waits.waitForElementVisibility(By.xpath(sNotesTableXpath));
-        int rowNum = 2;
+        waits.waitForElementVisibility(notesTable);
         boolean found = false;
-        while (!found) {
-            if (notesTable.findElement(By.xpath(sNotesTableXpath + "/tr[" + rowNum + "]/td[3]"))
-                    .getText().contains(text)) {
+        int maxRows = notesTable.findElements(By.tagName("tr")).size();
+        for (int i = 2; i <= maxRows; i++) {
+            if (notesTable.findElement(By.xpath("./tr[" + i + "]/td[3]")).getText().contains(text)) {
                 found = true;
+                break;
             }
-            rowNum++;
         }
         return found;
     }
@@ -194,11 +160,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     @Override
-    public boolean isAddNoteIconVisible() {
-        return utils.isElementPresent(addNoteIcon);
-    }
-
-    @Override
     public boolean isElementPresent(String element) {
         boolean isPresent = false;
         switch (element) {
@@ -208,7 +169,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
             case "Exclude":
                 isPresent = utils.isElementPresent(excludeButton);
                 break;
-            case "Add Note":
+            case "Add Note Icon":
                 isPresent = utils.isElementPresent(addNoteIcon);
                 break;
             default:
@@ -233,7 +194,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     @Override
     public List<WebElement> getRelatedAlerts() {
-        waits.waitForElementVisibility(By.xpath(sRelatedAlertsXpath));
+        waits.waitForElementVisibility(relatedAlertsTable);
         return relatedAlertsTable.findElements(By.tagName("tr"));
     }
 }

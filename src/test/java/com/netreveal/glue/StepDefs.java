@@ -756,7 +756,7 @@ public class StepDefs {
 
     @When("^I go to Search EIM User screen by clicking on Assign button$")
     public void iGoToSearchEIMUserScreenByClickingOnAssignButton() {
-        alertDetailsPage.clickAssignButton();
+        alertDetailsPage.clickKeyActionButton("Assign");
     }
 
     @Then("^On Alert Details screen I don't see \"(.*)\" button in Key Actions section$")
@@ -786,7 +786,7 @@ public class StepDefs {
 
     @Then("^I can see the Add Note icon$")
     public void iCanSeeTheIcon() {
-        assertThat(alertDetailsPage.isAddNoteIconVisible()).isTrue();
+        assertThat(alertDetailsPage.isElementPresent("Add Note Icon")).isTrue();
     }
 
     @When("^I click on Add a note to alert icon, populate the text field with \"(.*)\" "
@@ -903,11 +903,17 @@ public class StepDefs {
 
     @Then("^I make sure \"(.*)\" is not already subscribed$")
     public void iMakeSureIsNotAlreadySubscribed(String queueName) {
+        if (manageSubscribersPage.isQueueSubscribed(queueName)) {
+            manageSubscribersPage.unsubscribeUserToQueue(queueName);
+        }
         assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isFalse();
     }
 
     @Then("^I make sure \"(.*)\" is not already unsubscribed$")
     public void iMakeSureIsNotAlreadyUnsubscribed(String queueName) {
+        if (manageSubscribersPage.isQueueInCandidateQueues(queueName)) {
+            manageSubscribersPage.subscribeUserToQueue(queueName);
+        }
         assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isFalse();
     }
 

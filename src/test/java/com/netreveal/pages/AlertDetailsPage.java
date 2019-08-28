@@ -29,15 +29,11 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract void addNote(String note);
 
-    public abstract void clickAssignButton();
-
     public abstract boolean isButtonOnToolbarVisible(String buttonName);
 
     public abstract boolean isKeyActionButtonDisplayed(String buttonText);
 
     public abstract boolean isTabPresent(String tabName);
-
-    public abstract boolean isAddNoteIconVisible();
 
     public abstract boolean isElementPresent(String element);
 
@@ -45,15 +41,11 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract List<WebElement> getRelatedAlerts();
 
-    public abstract String getKeyActionStatus();
-
     public abstract String getAlertsId();
 
     public abstract String getAlertsStatus();
 
     public abstract String getAssignedToValue();
-
-    public abstract String getAssignButtonText();
 
     public abstract void clickKeyActionButton(String buttonText);
 
