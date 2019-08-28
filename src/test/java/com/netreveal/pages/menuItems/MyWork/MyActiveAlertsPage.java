@@ -10,9 +10,6 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return new MyActiveAlertsPage().get();
     }
 
-    @FindBy(xpath = "//div[@id=\"WLM_AlertsSearchResultsWLM_MassActionWorkflows90_spanicon\"]")
-    private WebElement keyActionsButton;
-
     @FindBy(xpath = "//span[@id=\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_spanicon\"]")
     private WebElement viewButton;
 
@@ -258,19 +255,10 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     private void waitForProcessingToFinish() {
+        String viewName = getActualViewName();
         try {
-            switch (getActualViewName()) {
-                case "View: Generic":
-                    waits.waitForElementVisibility(genericProcessingField);
-                    waits.waitForElementInvisibility(genericProcessingField);
-                    break;
-                case "View: Watch List Manager":
-                    waits.waitForElementVisibility(wlmProcessingField);
-                    waits.waitForElementInvisibility(wlmProcessingField);
-                    break;
-                default:
-                    break;
-            }
+            waits.waitForElementVisibility(getProcessingFieldByView(viewName));
+            waits.waitForElementInvisibility(getProcessingFieldByView(viewName));
         } catch (Exception ignored) {
         }
     }
@@ -289,20 +277,10 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return isPresent;
     }
 
-    public boolean isAnyAlertWithGivenStatusPresent(String viewName, String status) {
-        boolean isPresent = false;
-        switch (viewName) {
-            case "Generic":
-                waits.waitForElementVisibility(genericViewTable);
-                isPresent = checkIfAnyAlertWithGivenStatusIsPresent(status);
-                break;
-            case "Watch List Manager":
-                waits.waitForElementVisibility(wlmViewTable);
-                isPresent = checkIfAnyAlertWithGivenStatusIsPresent(status);
-                break;
-            default:
-                break;
-        }
+    public boolean isAnyAlertWithGivenStatusPresent(String status) {
+        boolean isPresent;
+        waits.waitForElementVisibility(getAlertsTableByView(getActualViewName()));
+        isPresent = checkIfAnyAlertWithGivenStatusIsPresent(status);
         return isPresent;
     }
 

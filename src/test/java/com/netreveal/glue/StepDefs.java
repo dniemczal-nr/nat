@@ -750,9 +750,8 @@ public class StepDefs {
     @Then("^The alert I've changed the status for is in status \"(.*)\"$")
     public void theAlertIVeChangedTheStatusForIsInStatus(String status) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsPage
-                .scenarioDataContainer.getValue("alertID")))
-                .matches(status);
+        assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsPage.scenarioDataContainer
+                .getValue("alertID"))).matches(status);
     }
 
     @When("^I go to Search EIM User screen by clicking on Assign button$")
@@ -829,10 +828,10 @@ public class StepDefs {
         alertDetailsPage.saveAlertsId();
     }
 
-    @Then("^On \"(.*)\" My Alerts screen I see TSS alert in status \"(.*)\"$")
-    public void onMyAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
+    @Then("^On My Alerts screen I see TSS alert in status \"(.*)\"$")
+    public void onMyAlertsScreenISeeTSSAlertInStatus(String status) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(viewName, status)).isTrue();
+        assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
     }
 
     @Then("^On All Alerts screen I see TSS alert in status \"(.*)\"$")
@@ -914,6 +913,7 @@ public class StepDefs {
 
     @When("^On My Active Alerts screen I set Created Between From date to \"(.*)\"$")
     public void onMyActiveAlertsScreenISetCreatedBetweenFromDateTo(String date) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.enterSearchCriteria(date);
     }
 }
