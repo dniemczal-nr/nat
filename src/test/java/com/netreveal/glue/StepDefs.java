@@ -1183,7 +1183,6 @@ public class StepDefs {
     public void iAmOnCaseDetailsPageAndSelectButton(String buttonName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.iAmOnCaseDetailsPageAndSelectButton(buttonName);
-
     }
 
     @Then("^I search for and select the case on SAR Review Cases tab$")
@@ -1225,5 +1224,4 @@ public class StepDefs {
         selectReasonAndCommentPage.provideReasonAndComment(reason, comment);
         selectReasonAndCommentPage.clickSaveButton();
     }
-
 }

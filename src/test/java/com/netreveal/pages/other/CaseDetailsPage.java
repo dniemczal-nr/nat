@@ -167,7 +167,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "close":
                 waits.waitForElementToBeClickableAndClick(closeButton);
                 break;
-
             default:
                 break;
         }
@@ -227,8 +226,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(auditLogLink);
         waits.waitForElementVisibility(fromDateAudiLogInput);
         fromDateAudiLogInput.clear();
-        fromDateAudiLogInput.sendKeys(new SimpleSupport().getDateString(
-                Calendar.getInstance().getTime()));
+        fromDateAudiLogInput.sendKeys(new SimpleSupport()
+                .getDateString(Calendar.getInstance().getTime()));
         waits.waitForElementToBeClickableAndClick(searchAuditLogButton);
     }
 
@@ -333,5 +332,3 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return sarNote.matches(getSarNote());
     }
 }
-
-
