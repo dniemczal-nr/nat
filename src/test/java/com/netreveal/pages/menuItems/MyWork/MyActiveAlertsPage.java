@@ -280,10 +280,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     public boolean isAnyAlertWithGivenStatusPresent(String status) {
-        boolean isPresent;
         waits.waitForElementVisibility(getAlertsTableByView(getActualViewName()));
-        isPresent = checkIfAnyAlertWithGivenStatusIsPresent(status);
-        return isPresent;
+        return checkIfAnyAlertWithGivenStatusIsPresent(status);
     }
 
     public void enterSearchCriteria(String date) {
