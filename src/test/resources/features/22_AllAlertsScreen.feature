@@ -77,7 +77,7 @@ Feature: 22 All Alerts Screen
       | Status                 | <Status>               |
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
-    Then On "<View>" All Alerts screen I see TSS alert in status "<Status>"
+    Then On All Alerts screen I see TSS alert in status "<Status>"
 
     Examples:
       | User                                          | Status           | View               |

@@ -40,7 +40,10 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     private WebElement wlmProcessingField;
 
     @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_next")
-    private WebElement nextPage;
+    private WebElement nextPageGeneric;
+
+    @FindBy(id = "NORDWLM_MyAlertsSearchResults_interactiveListTable_next")
+    private WebElement nextPageWlm;
 
     @FindBy(id = "EIM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert5_spanicon")
     private WebElement linkToANewCaseButtonGeneric;
@@ -113,6 +116,12 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
+
+    @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next ui-state-disabled']")
+    private WebElement nextPageDisabled;
+
+    private static final String sNextPageDisabledXpath = "//a[@class='fg-button ui-button ui-state-default next "
+            + "ui-state-disabled']";
 
     private static final String sGenericTableXpath = "//table[@id=\"EIM_MyAlertsSearchResults_interactiveListTable\"]"
             + "//tbody";
@@ -269,9 +278,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     private boolean checkIfAnyAlertWithGivenStatusIsPresent(String status) {
         boolean isPresent = true;
         while (driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).isEmpty()) {
-            if (!utils.isElementPresent(By.xpath("//a[@class='fg-button ui-button ui-state-default "
-                    + "next ui-state-disabled']"))) {
-                nextPage.click();
+            if (!utils.isElementPresent(By.xpath(sNextPageDisabledXpath))) {
+                getNextPageButtonByView(getActualViewName()).click();
                 waitForProcessingToFinish();
             } else {
                 isPresent = false;
@@ -316,5 +324,72 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 break;
         }
         searchButton.click();
+    }
+
+    private WebElement getNextPageButtonByView(String viewName) {
+        WebElement nextPageButton;
+        switch (viewName) {
+            case "View: Generic":
+                nextPageButton = nextPageGeneric;
+                break;
+            case "View: Watch List Manager":
+                nextPageButton = nextPageWlm;
+                break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
+                nextPageButton = nextPageGeneric;
+                break;
+        }
+        return nextPageButton;
+    }
+
+    private String getTableXpathByView(String viewName) {
+        String xPath = "";
+        switch (viewName) {
+            case "View: Generic":
+                xPath = sGenericTableXpath;
+                break;
+            case "View: Watch List Manager":
+                xPath = sWlmTableXpath;
+                break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
+                break;
+        }
+        return xPath;
+    }
+
+    private WebElement getAlertsTableByView(String viewName) {
+        WebElement alertsTable;
+        switch (viewName) {
+            case "View: Generic":
+                alertsTable = genericViewTable;
+                break;
+            case "View: Watch List Manager":
+                alertsTable = wlmViewTable;
+                break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
+                alertsTable = genericViewTable;
+                break;
+        }
+        return alertsTable;
+    }
+
+    private WebElement getProcessingFieldByView(String viewName) {
+        WebElement processingField;
+        switch (viewName) {
+            case "View: Generic":
+                processingField = genericProcessingField;
+                break;
+            case "View: Watch List Manager":
+                processingField = wlmProcessingField;
+                break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
+                processingField = genericProcessingField;
+                break;
+        }
+        return processingField;
     }
 }

@@ -678,31 +678,13 @@ public class StepDefs {
     @When("^I select 2 unlocked alerts without \"(.*)\" value in Assigned to column$")
     public void iSelectUnlockedAlertsWithoutValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        switch (allAlertsPage.getActualViewName()) {
-            case "View: Generic":
-                allAlertsPage.check2AlertsUnlockedNotAssignedToGivenAssigneeGenericView(assigneeName);
-                break;
-            case "View: Watch List Manager":
-                allAlertsPage.check2AlertsUnlockedNotAssignedToGivenAssigneeWlmView(assigneeName);
-                break;
-            default:
-                break;
-        }
+        allAlertsPage.check2AlertsUnlockedNotAssignedToGivenAssignee(assigneeName);
     }
 
     @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column$")
     public void iSelectAnUnlockedAlertWithoutValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        switch (allAlertsPage.getActualViewName()) {
-            case "View: Generic":
-                allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssigneeGenericView(assigneeName);
-                break;
-            case "View: Watch List Manager":
-                allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssigneeWlmView(assigneeName);
-                break;
-            default:
-                break;
-        }
+        allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
     }
 
     @Then("^I note down selected Alert's IDs$")
@@ -752,22 +734,11 @@ public class StepDefs {
             String userName, String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
-        switch (allAlertsPage.getActualViewName()) {
-            case "View: Generic":
-                assertThat(allAlertsPage.getAssignedAlert1AssigneeGenericView()).matches(userName);
-                assertThat(allAlertsPage.getAssignedAlert1StatusGenericView()).matches(status);
-                assertThat(allAlertsPage.getAssignedAlert2AssigneeGenericView()).matches(userName);
-                assertThat(allAlertsPage.getAssignedAlert2StatusGenericView()).matches(status);
-                break;
-            case "View: Watch List Manager":
-                assertThat(allAlertsPage.getAssignedAlert1AssigneeWlmView()).matches(userName);
-                assertThat(allAlertsPage.getAssignedAlert1StatusWlmView()).matches(status);
-                assertThat(allAlertsPage.getAssignedAlert2AssigneeWlmView()).matches(userName);
-                assertThat(allAlertsPage.getAssignedAlert2StatusWlmView()).matches(status);
-                break;
-            default:
-                break;
-        }
+        assertThat(allAlertsPage.getAssignedAlert1Assignee()).matches(userName);
+        assertThat(allAlertsPage.getAssignedAlert1Status()).matches(status);
+        assertThat(allAlertsPage.getAssignedAlert2Assignee()).matches(userName);
+        assertThat(allAlertsPage.getAssignedAlert2Status()).matches(status);
+
     }
 
     @When("^I select Get next alert Action on Save and save changes$")
@@ -864,10 +835,10 @@ public class StepDefs {
         assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(viewName, status)).isTrue();
     }
 
-    @Then("^On \"(.*)\" All Alerts screen I see TSS alert in status \"(.*)\"$")
-    public void onAllAlertsScreenISeeTSSAlertInStatus(String viewName, String status) {
+    @Then("^On All Alerts screen I see TSS alert in status \"(.*)\"$")
+    public void onAllAlertsScreenISeeTSSAlertInStatus(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(viewName, status)).isTrue();
+        assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
     }
 
     @Then("^On Alert Details screen I don't see \"(.*)\" button$")
