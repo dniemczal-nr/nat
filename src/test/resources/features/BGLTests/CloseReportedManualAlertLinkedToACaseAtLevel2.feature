@@ -10,8 +10,8 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
   Background:
     Given I open NetReveal Environment
 
-  @D1
-  Scenario: D.1  Manual alert creation
+  @D1a
+  Scenario: D.1  Manual Alert Creation - Assert Alert Category Options
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -21,7 +21,17 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     Then I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:
     | Questions CFI |
     | Other         |
-    And I fill the step2 fields with the following data:
+    Then I am on Main Menu
+    And I am logging out
+
+  @D1b
+  Scenario: D.1  Manual Alert Creation
+    When I log into NetReveal as "L2_Investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "%"
+    And I select first customer from the list
+        And I fill the step2 fields with the following data:
       | field       | value                                                     |
       | Description | AutoTest - Create Manual Alert (UAR External Trigger) D.2 |
       | Score       | 8888                                                      |
