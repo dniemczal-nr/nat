@@ -356,12 +356,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(assignToMe);
     }
 
-    public void assignToMeD() {
-        boolean found = false;
-        int row = 0;
-        String path = "";
-    }
-
     public boolean isAssignToMePresent() {
         try {
             if (assignToMe.isDisplayed()) {
