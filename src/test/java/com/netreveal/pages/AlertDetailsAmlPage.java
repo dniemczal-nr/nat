@@ -96,9 +96,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
             + "/table/tbody/tr[2]/td[2]/span[2]")
     private WebElement assignedTo;
 
-    @FindBy(id = "AML__uAssignAlert_spanicon")
-    private WebElement assignButton;
-
     @FindBy(id = "AML__PeopleAndDates_RO_v32")
     private WebElement peopleAndDatesDivider;
 
@@ -197,12 +194,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     @Override
-    public String getKeyActionStatus() {
-        waits.waitForElementVisibility(keyActionStatus);
-        return keyActionStatus.getText();
-    }
-
-    @Override
     public void addNote(String note) {
         addNoteIcon.click();
         waits.waitForElementVisibility(addNotePopupText);
@@ -227,18 +218,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         openPeopleAndDatesSection();
         waits.waitForElementVisibility(assignedTo);
         return assignedTo.getText();
-    }
-
-    @Override
-    public void clickAssignButton() {
-        waits.waitForElementVisibility(assignButton);
-        assignButton.click();
-    }
-
-    @Override
-    public String getAssignButtonText() {
-        waits.waitForElementVisibility(assignButton);
-        return assignButton.getText();
     }
 
     @Override
@@ -276,11 +255,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     @Override
-    public boolean isAddNoteIconVisible() {
-        return utils.isElementPresent(addNoteIcon);
-    }
-
-    @Override
     public boolean findProvidedNotesText(String text) {
         String sNotesTableXpath = "//*[@id=\"AML__Notes_v32_listTable\"]";
         waits.waitForElementVisibility(By.xpath(sNotesTableXpath));
@@ -302,6 +276,9 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         switch (element) {
             case "Tasks":
                 isPresent = utils.isElementPresent(tasksButton);
+                break;
+            case "Add Note Icon":
+                isPresent = utils.isElementPresent(addNoteIcon);
                 break;
             default:
                 System.out.println("Available buttons: Tasks");

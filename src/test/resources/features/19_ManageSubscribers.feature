@@ -58,5 +58,5 @@ Feature: 19 Manage Subscribers
     Then I see that "<Queue>" is now visible in Candidate Queues section
 
     Examples:
-      | User1                       | User2            | Queue                            |
-      | WLM Real-Time L1 Supervisor | wlm investigator | TF Real time Investigation Queue |
+      | User1                       | User2          | Queue                            |
+      | WLM Real-Time L1 Supervisor | wlm supervisor | TF Real time Investigation Queue |

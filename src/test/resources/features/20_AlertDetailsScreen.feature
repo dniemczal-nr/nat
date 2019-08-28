@@ -343,7 +343,7 @@ Feature: 20 Alert Details Screen
       | Alert Source           | Real Time              |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
-      | Message ID             | EBE000320-625#20-2     |
+      | Message ID             | EBE000320-625#20-16    |
     And I open the first not locked alert from the search results list
     Then I can't see Related Alerts tab
     And I am on Main Menu
