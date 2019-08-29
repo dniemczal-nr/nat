@@ -62,11 +62,17 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML__uReopenFromNotSuspicious_spanicon")
     private WebElement reopenButtonStatusProposedAsNotSuspicious;
 
+    @FindBy(id = "EIM__uCloseCaseQA_spanicon")
+    private WebElement closeButton;
+
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement proposeAsCommentField;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit_1__EIM_Comment_4")
     private WebElement reopenCommentField;
+
+    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
+    private WebElement closeCommentField;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement comment;
@@ -85,6 +91,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//*[contains(text(),'Under Investigation')]")
     private WebElement keyActionUnderInvestigation;
+
+    @FindBy(xpath = "//*[contains(text(),'Stored as Not Suspicious')]")
+    private WebElement keyStoredAsNotSuspicious;
 
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -161,6 +170,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "Reopen":
                 reopenCommentField.sendKeys("BEAST comment");
                 break;
+            case "Close":
+                closeCommentField.sendKeys("BEAST comment");
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -168,6 +180,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
+    /**
+     *
+     */
     public void selectCaseAction(String action, String status) {
         switch (action) {
             case "Propose as Suspicious":
@@ -175,6 +190,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 break;
             case "Propose as Not Suspicious":
                 keyAction(proposeAsNotSuspiciousButton);
+                break;
+            case "Close":
+                keyAction(closeButton);
                 break;
             case "Reopen":
                 if (status.equals("Proposed as Suspicious")) {
@@ -217,6 +235,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     }
                 case "Under Investigation":
                     if (keyActionUnderInvestigation.getText().equals("Under Investigation: Key Actions")) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                case "Stored as Not Suspicious":
+                    if (keyStoredAsNotSuspicious.getText().equals("Stored as Not Suspicious: Key Actions")) {
                         return true;
                     } else {
                         return false;

@@ -18,7 +18,7 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Under Investigation"
     And I am clicking on Case Name to see Case Details
-    And I select key action type: "<action type>" depending on the "<action type>"
+    And I select key action type: "<action type>" depending on the status "<action type>"
     And I enter the comment on Action Comment Section for action "<action type>"
     And The Case status should be: "<action type>"
     And I am on Main Menu

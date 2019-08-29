@@ -947,7 +947,7 @@ public class StepDefs {
         allCasesPage.clickOnCaseName();
     }
 
-    @And("^^I select key action type: \"([^\"]*)\" depending on the \"([^\"]*)\"$")
+    @And("^^I select key action type: \"([^\"]*)\" depending on the status \"([^\"]*)\"$")
     public void iSelectKeyActionType(String action, String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectCaseAction(action, status);

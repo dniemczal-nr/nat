@@ -18,7 +18,7 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>"
     And I am clicking on Case Name to see Case Details
-    And I select key action type: "Reopen" depending on the "<status>"
+    And I select key action type: "Reopen" depending on the status "<status>"
     And I enter the comment on Action Comment Section for action "Reopen"
     And The Case status should be: "Under Investigation"
     And I am on Main Menu
