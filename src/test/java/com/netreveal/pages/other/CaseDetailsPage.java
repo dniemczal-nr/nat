@@ -246,7 +246,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                         return true;
                     }
                 case "Reopen":
-                    if (reopenButtonStatusProposedAsSuspicious.isEnabled()) {
+                    if (reopenButtonStatusProposedAsSuspicious.isEnabled()
+                            || reopenButtonStatusProposedAsNotSuspicious.isEnabled()) {
                         return false;
                     } else {
                         return true;
