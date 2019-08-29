@@ -56,6 +56,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML__uProposeAsNotSuspicious_spanicon")
     private WebElement proposeAsNotSuspiciousButton;
 
+    @FindBy(id = "AML__uReopenFromProposedAsSuspicious_spanicon")
+    private WebElement reopenButtonStatusProposedAsSuspicious;
+
+    @FindBy(id = "AML__uReopenFromNotSuspicious_spanicon")
+    private WebElement reopenButtonStatusProposedAsNotSuspicious;
+
+    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
+    private WebElement proposeAsCommentField;
+
+    @FindBy(id = "EIM_ReasonAndCommentEdit_1__EIM_Comment_4")
+    private WebElement reopenCommentField;
+
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement comment;
 
@@ -70,6 +82,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//*[contains(text(),'Proposed as Suspicious')]")
     private WebElement keyActionProposedAsSuspicious;
+
+    @FindBy(xpath = "//*[contains(text(),'Under Investigation')]")
+    private WebElement keyActionUnderInvestigation;
 
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -135,18 +150,38 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(proposeAsSuspiciousButton);
     }
 
-    public void fillCommentField() {
-        comment.sendKeys("BEAST comment");
+    public void fillCommentField(String action) {
+        switch (action) {
+            case "Propose as Suspicious":
+                proposeAsCommentField.sendKeys("BEAST comment");
+                break;
+            case "Propose as Not Suspicious":
+                proposeAsCommentField.sendKeys("BEAST comment");
+                break;
+            case "Reopen":
+                reopenCommentField.sendKeys("BEAST comment");
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public void selectCaseAction(String action) {
+    public void selectCaseAction(String action, String status) {
         switch (action) {
             case "Propose as Suspicious":
                 keyAction(proposeAsSuspiciousButton);
                 break;
             case "Propose as Not Suspicious":
                 keyAction(proposeAsNotSuspiciousButton);
+                break;
+            case "Reopen":
+                if (status.equals("Proposed as Suspicious")) {
+                    keyAction(reopenButtonStatusProposedAsSuspicious);
+                } else if (status.equals("Proposed as Not Suspicious")) {
+                    keyAction(reopenButtonStatusProposedAsNotSuspicious);
+                }
                 break;
             default:
                 System.out.println("Action not found");
@@ -169,15 +204,19 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         try {
             switch (status) {
                 case "Propose as Suspicious":
-                    System.out.println(keyActionProposedAsSuspicious.getText());
-                    if (keyActionProposedAsSuspicious.getText() == "Proposed as Suspicious %") {
+                    if (keyActionProposedAsSuspicious.getText().equals("Proposed as Suspicious: Key Actions")) {
                         return true;
                     } else {
                         return false;
                     }
-                case "propose As Not Suspicious":
-                    System.out.println(keyActionProposedAsNotSuspicious.getText());
-                    if (keyActionProposedAsNotSuspicious.getText() == "Proposed as Not Suspicious %") {
+                case "Propose as Not Suspicious":
+                    if (keyActionProposedAsNotSuspicious.getText().equals("Proposed as Not Suspicious: Key Actions")) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                case "Under Investigation":
+                    if (keyActionUnderInvestigation.getText().equals("Under Investigation: Key Actions")) {
                         return true;
                     } else {
                         return false;
@@ -188,6 +227,36 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             }
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    public boolean isCorrectButtonUnpresent(String action, String status) {
+        try {
+            switch (action) {
+                case "Propose as Suspicious":
+                    if (proposeAsSuspiciousButton.isEnabled()) {
+                        return false;
+                    } else {
+                        return true;
+                    }
+                case "Propose as Not Suspicious":
+                    if (proposeAsNotSuspiciousButton.isEnabled()) {
+                        return false;
+                    } else {
+                        return true;
+                    }
+                case "Reopen":
+                    if (reopenButtonStatusProposedAsSuspicious.isEnabled()) {
+                        return false;
+                    } else {
+                        return true;
+                    }
+                default:
+                    System.out.println("Action not found");
+                    return true;
+            }
+        } catch (Exception e) {
+            return true;
         }
     }
 }

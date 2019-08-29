@@ -947,22 +947,27 @@ public class StepDefs {
         allCasesPage.clickOnCaseName();
     }
 
-
-    @And("^I enter the comment on Action Comment Section$")
-    public void iEnterTheCommentOnActionCommentSection() {
+    @And("^^I select key action type: \"([^\"]*)\" depending on the \"([^\"]*)\"$")
+    public void iSelectKeyActionType(String action, String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillCommentField();
+        caseDetailsPage.selectCaseAction(action, status);
     }
 
-    @And("^I select key action type: \"([^\"]*)\"$")
-    public void iSelectKeyActionType(String action) {
+    @And("^^I enter the comment on Action Comment Section for action \"([^\"]*)\"$")
+    public void iEnterTheCommentOnActionCommentSection(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.selectCaseAction(action);
+        caseDetailsPage.fillCommentField(action);
     }
 
     @And("^The Case status should be: \"([^\"]*)\"$")
     public void theCaseStatusShouldBe(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @Then("^And I not able to select key action type: \"([^\"]*)\" depending on the \"([^\"]*)\"$")
+    public void andINotAbleToSelectKeyActionTypeDependingOnTheStatus(String action, String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrectButtonUnpresent(action, status)).isTrue();
     }
 }
