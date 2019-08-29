@@ -43,6 +43,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCasestab")
     private WebElement myActiveCasesTab;
 
+    @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_processing")
+    private WebElement myActiveCasesProcessing;
+
     @FindBy(id = "F_AML_HomePage4EyeCasestab")
     private WebElement fourEyesCasesTab;
 
@@ -186,7 +189,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(myActiveAlertsTabBody);
         try {
             return myActiveAlertsTabBody.findElement(
-                    By.xpath("tr/td/a[contains(text(),'" + alertId + "')]")).isDisplayed();
+                    By.xpath(".//a[contains(text(),'" + alertId + "')]")).isDisplayed();
         } catch (Exception e) {
             return false;
         }
@@ -258,7 +261,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(myActiveCasesTabBody);
         try {
             return myActiveCasesTabBody.findElement(
-                    By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")).isDisplayed();
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
         } catch (Exception e) {
             return false;
         }
@@ -271,7 +274,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(fourEyesCasesTabBody);
         try {
             return fourEyesCasesTabBody.findElement(
-                    By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")).isDisplayed();
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
         } catch (Exception e) {
             return false;
         }
@@ -284,7 +287,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(sarReviewCasesTabBody);
         try {
             return sarReviewCasesTabBody.findElement(
-                    By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")).isDisplayed();
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
         } catch (Exception e) {
             return false;
         }
@@ -315,9 +318,10 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
         caseNameMyActiveCasesInputSearch.clear();
         caseNameMyActiveCasesInputSearch.sendKeys(caseName);
+        waits.waitForElementInvisibility(myActiveCasesProcessing);
         waits.waitForElementVisibility(myActiveCasesTabBody);
         waits.waitForElementToBeClickableAndClick(myActiveCasesTabBody.findElement(
-                By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")));
+                By.xpath(".//a[contains(text(),'" + caseName + "')]")));
     }
 
     public void iSearchForAndSelectTheCaseOnSarReviewCasesTab(String caseName) {
@@ -325,9 +329,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         caseNameSarReviewCasesInputSearch.clear();
         caseNameSarReviewCasesInputSearch.sendKeys(caseName);
         waits.waitForElementVisibility(sarReviewCasesTabBody);
-        waits.waitForElementVisibility(sarReviewCasesTabBodyInfo);
         waits.waitForElementToBeClickableAndClick(sarReviewCasesTabBody.findElement(
-                By.xpath("tr/td/a[contains(text(),'" + caseName + "')]")));
+                By.xpath(".//a[contains(text(),'" + caseName + "')]")));
     }
 
     public void iSearchForAndSelectTheCaseOnfourEyeCasesTab(String caseName) {
@@ -336,7 +339,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         caseNameFourEyesCasesInputSearch.sendKeys(caseName);
         waits.waitForElementVisibility(fourEyesCasesTabBody);
         waits.waitForElementToBeClickableAndClick(fourEyesCasesTabBody.findElement(
-                By.xpath("tr/td/a[contains(text(),'" + "Test" + caseName + "')]")));
+                By.xpath(".//a[contains(text(),'" + caseName + "')]")));
     }
 
     // old code below --------------------------------------------------------------------------------------------------

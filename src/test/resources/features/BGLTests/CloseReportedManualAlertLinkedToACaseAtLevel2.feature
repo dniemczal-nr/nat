@@ -31,7 +31,7 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
-        And I fill the step2 fields with the following data:
+    And I fill the step2 fields with the following data:
       | field       | value                                                     |
       | Description | AutoTest - Create Manual Alert (UAR External Trigger) D.2 |
       | Score       | 8888                                                      |
@@ -42,6 +42,7 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
       | assignedTo | Tech L2 Investigator |
     Then I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert      |
+      | Comment     | Creating Alert       |
       | PerformedBy | Demo L2 Investigator |
     Then I am on Main Menu
     And I open menu item: "My Work->Home"
@@ -77,8 +78,10 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
       | Assigned To   | Demo L2 Investigator |
       | Type/sub-type | External Triggers    |
     Then I assert that action is visible in audit log and has correct data:
-      | Action      | Link to New Case     |
-      | PerformedBy | Demo L2 Investigator |
+      | Action      | Link to New Case          |
+      | PerformedBy | Demo L2 Investigator      |
+      | ToStatus    | Linked                    |
+      | Reason      | Linked to New Case (auto) |
     Then I am on Main Menu
     Then I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
@@ -122,7 +125,7 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     Then I search for and select the case on My Active Cases tab
     Then I am on case details page and I complete "Investigation" section
     Then I assert that action is visible in case audit log and has correct data:
-      | Action | Update Case Narrative |
+      | Action | Update Case Investigation  |
       # | Comment | Investigation-->test narrative|
     And I am on case details page and I complete "SAR" section
     Then I assert that action is visible in case audit log and has correct data:
@@ -241,13 +244,13 @@ Scenario: D.4 Assign to me
     And I assert that content of "Investigation" section is visible
     Then I am on case details page and I complete "Investigation" section
     Then I assert that action is visible in case audit log and has correct data:
-      | Action | Update Case Narrative |
+      | Action | Update Case Investigation |
     # | Comment | Investigation-->test narrative-->this section has been updated |
     And I assert that content of "SAR" section is visible
     And I am on case details page and I complete "SAR" section
     Then I assert that action is visible in case audit log and has correct data:
       | Action  | Update SAR narrative                                 |
-     # | Comment | SAR-->test narrative-->this section has been updated |
+     # | Comment | SAR-->test narrative-->updated |
     And I am on case details page and select "File" button
     Then I assert that action is visible in case audit log and has correct data:
       | Action | File |
@@ -267,7 +270,7 @@ Scenario: D.4 Assign to me
     And I am logging out
 
   @D6
-  Scenario: D.6 SAR Ready
+  Scenario: D.6 Close
       When I log into NetReveal as "L2_Investigator"
       And I am on Main Menu
       And I open menu item: "My Work->My Alerts->Create Level 2 Alert"

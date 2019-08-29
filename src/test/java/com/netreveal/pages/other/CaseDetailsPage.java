@@ -17,6 +17,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return new CaseDetailsPage().get();
     }
 
+    @FindBy(xpath = "//div[@class='success' and contains(text(),'CFG-20009')"
+            + " and contains(text(), 'Workflow action completed')]")
+    private WebElement successLabel;
+
     @FindBy(id = "AML_CaseDetails_v32__ORGANIZATION_UNIT")
     private WebElement organizationUnitDropDown;
 
@@ -116,22 +120,41 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 waits.waitForElementToBeClickableAndClick(investigationSectionButton);
                 waits.waitForElementVisibility(investigationTextArea);
                 if (investigationTextArea.getText().isEmpty()) {
-                    investigationTextArea.sendKeys(sectionName + "-->test narrative");
+                    investigationTextArea.sendKeys(sectionName + " test narrative");
                 } else {
-                    investigationTextArea.sendKeys("-->this section has been updated");
+                    investigationTextArea.clear();
+                    investigationTextArea.sendKeys(sectionName + " test narrative updated");
+                }
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
                 }
                 waits.waitForElementToBeClickableAndClick(investigationSaveButton);
+                waits.waitForElementVisibility(successLabel);
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
                 note = getInvestigationNote();
                 break;
             case "sar":
                 waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
                 waits.waitForElementVisibility(sarNarrativeTextArea);
                 if (sarNarrativeTextArea.getText().isEmpty()) {
-                    sarNarrativeTextArea.sendKeys(sectionName + "-->test narrative");
+                    sarNarrativeTextArea.sendKeys(sectionName + " test narrative");
                 } else {
-                    sarNarrativeTextArea.sendKeys("-->this section has been updated");
+                    sarNarrativeTextArea.clear();
+                    sarNarrativeTextArea.sendKeys(sectionName + " test narrative updated");
                 }
                 waits.waitForElementToBeClickableAndClick(sarSaveButton);
+                waits.waitForElementVisibility(successLabel);
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
                 note = getSarNote();
                 break;
             default:
