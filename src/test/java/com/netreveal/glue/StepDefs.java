@@ -327,22 +327,13 @@ public class StepDefs {
         assertThat(allAlertsPage.isDescriptionVisible()).isFalse();
     }
 
-    @Then("^I double-check if Customer Risk Rate column can be added to all alerts$")
-    public void iDoubleCheckIfCustomerRiskRateColumnCanBeAddedToAllAlerts() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectCustomerRiskRateToBeVisible();
-        assertThat(allAlertsPage.isCustomerRiskRateVisible()).isTrue();
-        allAlertsPage.selectCustomerRiskRateToBeInvisible();
-        assertThat(allAlertsPage.isCustomerRiskRateVisible()).isFalse();
-    }
-
-    @Then("^I double-check if \"(.*)\" column can be added to all alerts$")
+    @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
     public void iDoubleCheckIfColumnCanBeAddedToAllAlerts(String column) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectDescriptionToBeVisible();
-        assertThat(allAlertsPage.isDescriptionVisible()).isTrue();
-        allAlertsPage.selectDescriptionToBeInvisible();
-        assertThat(allAlertsPage.isDescriptionVisible()).isFalse();
+        allAlertsPage.selectColumnToBeVisible(column);
+        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+        allAlertsPage.selectColumnToBeInvisible(column);
+        assertThat(allAlertsPage.isColumnVisible(column)).isFalse();
     }
 
     @Then("^I double-check if Description column can be added to my alerts$")

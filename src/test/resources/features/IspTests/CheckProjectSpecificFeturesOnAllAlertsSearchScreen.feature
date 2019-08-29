@@ -12,6 +12,7 @@ Feature: Checking if it is possible to search based on main alert attributes usi
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 
+  @AlertReason
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
     When I am providing and submitting a search criteria on All Alerts:
       | field                  | value           |
@@ -22,8 +23,27 @@ Feature: Checking if it is possible to search based on main alert attributes usi
       | Status                 |                 |
       | Alert Reason           | <Alert Reason>  |
     Then I see at least: "2" rows in All Alerts section
-    And I double-check if Customer Risk Rate column can be added to all alerts
-    #And I double-check if Description column can be added to all alerts
     Examples:
       | Type/Sub-Type | Alert Source | Alert Reason     |
       | AML           | MANUAL       | Money Laundering |
+
+  @ColumnsOnResultSection
+  Scenario Outline: A test for NetReveal to test adding new columns to result section
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                  | value  |
+      | Type/Sub-Type          | AML    |
+      | Alert Source           | MANUAL |
+      | Created Between (From) |        |
+      | Active/Inactive        |        |
+      | Status                 |        |
+    Then I see at least: "2" rows in All Alerts section
+    And I double-check if the "<column>" column can be added and deleted from all alerts
+    Examples:
+      | column               |
+      | Customer Risk Rate   |
+      | Branch               |
+      | Relationship Manager |
+      | Case Status          |
+      | Case Reason          |
+      | PEP                  |
+      | RCA                  |

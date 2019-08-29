@@ -67,12 +67,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[text()=\"Description\"]/preceding-sibling::input")
     private WebElement descriptionCheckbox;
 
-    @FindBy(xpath = "//div[text()=\"Customer Risk Rate\"]")
-    private WebElement customerRiskRateLabel;
-
-    @FindBy(xpath = "//span[text()=\"Customer Risk Rate\"]/preceding-sibling::input")
-    private WebElement customerRiskRateCheckbox;
-
     @FindBy(xpath = "//div[@class=\"DTTT_collection_background\"]")
     private WebElement background;
 
@@ -93,9 +87,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = ("//div[text()=\"Description\"]"))
     private WebElement description;
-
-    @FindBy(xpath = ("//div[text()=\"Customer Risk Rate\"]"))
-    private WebElement customerRiskRate;
 
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextResultPage;
@@ -238,15 +229,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(description);
     }
 
-    public void selectCustomerRiskRateToBeVisible() {
+    /**
+     * @param column
+     */
+    public void selectColumnToBeVisible(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        WebElement customerRiskRateCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
-            waits.waitForElementToBeClickable(customerRiskRateCheckbox);
+            waits.waitForElementToBeClickable(By.xpath(checkboxPath));
             if (!(customerRiskRateCheckbox.isSelected())) {
                 customerRiskRateCheckbox.click();
             }
         } catch (Exception e) {
-            System.out.println("Could not find Customer Risk Rate Checkbox");
+            System.out.println("Could not find the checkbox for the column");
         }
         waits.waitForElementToBeClickable(customerRiskRateCheckbox);
         new Actions(driver).moveToElement(customerRiskRateCheckbox)
@@ -257,10 +253,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 .build()
                 .perform();
         waits.waitForElementInvisibility(customerRiskRateCheckbox);
+        String labelPath = "//div[text()=\"" + column + "\"]";
+        WebElement customerRiskRateLabel = driver.findElement(By.xpath(labelPath));
         waits.waitForElementVisibility(customerRiskRateLabel);
     }
 
-    public void selectCustomerRiskRateToBeInvisible() {
+    /**
+     * @param column
+     */
+    public void selectColumnToBeInvisible(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        WebElement customerRiskRateCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(customerRiskRateCheckbox);
@@ -268,7 +271,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 customerRiskRateCheckbox.click();
             }
         } catch (Exception e) {
-            System.out.println("Could not find Description Checkbox");
+            System.out.println("Could not find the checkbox for the column");
         }
         waits.waitForElementToBeClickable(customerRiskRateCheckbox);
         new Actions(driver).moveToElement(customerRiskRateCheckbox)
@@ -281,8 +284,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementInvisibility(customerRiskRateCheckbox);
     }
 
-    public boolean isCustomerRiskRateVisible() {
-        return utils.isElementPresent(customerRiskRate);
+    /**
+     * @param column
+     */
+    public boolean isColumnVisible(String column) {
+        String columnPath = "//div[text()=\"" + column + "\"]";
+        return utils.isElementPresent(By.xpath(columnPath));
     }
 
     public void selectStatus(String status) {
