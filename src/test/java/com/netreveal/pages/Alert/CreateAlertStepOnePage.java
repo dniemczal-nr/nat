@@ -9,16 +9,16 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
         return new CreateAlertStepOnePage().get();
     }
 
-    @FindBy(name = "ALERT_TEXT")
+    @FindBy(xpath = "//div[@id='EIM_ChangeAlertType_1__EIM_AlertDetails_1']//descendant::textarea[1]")
     private WebElement alertDescription;
 
-    @FindBy(name = "DOMAIN_ID")
+    @FindBy(xpath = "//td[@class='sectionDetailRow  row-2 col-0  first-col']//descendant::select[1]")
     private WebElement typeSubtype;
 
-    @FindBy(name = "ORGUNIT_ID")
+    @FindBy(xpath = "//td[@class='sectionDetailRow  row-2 col-1  ']//descendant::select[1][1]")
     private WebElement organizationUnit;
 
-    @FindBy(id = "Continue")
+    @FindBy(xpath = "//a[@class='textbutton right']//descendant::span[1]")
     private WebElement save;
 
     public void fillAlertDescription(String description) {

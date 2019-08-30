@@ -15,7 +15,7 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
     @FindBy(id = "Search")
     private WebElement search;
 
-    @FindBy(linkText = "admin lastname")
+    @FindBy(xpath = "//td[@class='cell_EIM_AlertUserNameResults']//descendant::a[1]")
     private WebElement firstUserOnList;
 
     public void chooseUserGroup(String userGroup) {

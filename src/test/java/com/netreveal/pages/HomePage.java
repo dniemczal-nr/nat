@@ -22,5 +22,4 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
-
 }

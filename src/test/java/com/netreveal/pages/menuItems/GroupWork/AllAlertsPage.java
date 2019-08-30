@@ -110,7 +110,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch_ISP__STATUS_ID")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//td[@class='ALERT_IDENTIFIER sorting_1']//descendant::a[1]")
+    @FindBy(xpath = "//td[@class=' ALERT_IDENTIFIER']//descendant::a[1]")
     private WebElement alertIdentifier;
 
     @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
@@ -380,4 +380,3 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 }
-

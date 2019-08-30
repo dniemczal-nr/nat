@@ -173,7 +173,7 @@ public class StepDefs {
     }
 
     @When("^I \"(.*)\" able to create a manual alert on the home page")
-    public void iAmAbleToCreateManualAlert(String ableToDoSo) {
+    public void iAbleToCreateManualAlertOnHomePage(String ableToDoSo) {
         try {
             homePage = HomePage.initHomePage();
             if (ableToDoSo.equals("am")) {
@@ -187,7 +187,7 @@ public class StepDefs {
     }
 
     @When("^I \"(.*)\" able to edit an alert on All Alerts screen")
-    public void iAmNotAbleToEditAlert(String ableToDoSo) {
+    public void iAbleToEditAlertOnAllAlertsScreen(String ableToDoSo) {
         try {
             allAlertsPage = AllAlertsPage.initAllAlertsPage();
             if (ableToDoSo.equals("am")) {
@@ -207,7 +207,7 @@ public class StepDefs {
     }
 
     @When("^I am not able to assign one of alerts to me on All Alerts screen")
-    public void iAmNotAbleToAssignOneOfAlertsToMe() {
+    public void iAmNotAbleToAssignOneOfAlertsToMeOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAssignToMePresent()).isFalse();
     }
@@ -353,7 +353,8 @@ public class StepDefs {
 
     @Then("^I see successfully created or assigned Manual Alert with alert ID, status: \"(.*)\" and description on "
             + "Manual Alert Details screen$")
-    public void iSeeSuccessfullyCreatedOrAssignedManualAlertWithAlertIDStatusAndDescription(String status) {
+    public void iSeeSuccessfullyCreatedOrAssignedManualAlertWithAlertIDStatusAndDescriptionOnManualAlertDetailsScreen(
+            String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereStatus(status)).isTrue();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
