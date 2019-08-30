@@ -23,6 +23,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1095,5 +1096,30 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
+    }
+
+    @When("^I select the first case from the all cases list$")
+    public void iSelectTheFirstCaseFromTheAllCasesList() throws Exception {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickTheFirstCaseFromTheList();
+    }
+
+    @When("^I am on Case Details page and select the first alert from Related Alerts tab$")
+    public void iAmOnCaseDetailsPageAndSelectTheFirstAlertFromRelatedAlertsTab() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectTheFirstRelatedAlert();
+    }
+
+    @Then("^I am on All Cases page$")
+    public void iAmOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isAllCasesTableVisible()).isTrue();
+    }
+
+    @And("^I am on Alert Details Page and I put some text into Analysis section$")
+    public void iAmOnAlertDetailsPageAndIPutSomeTextIntoAnalysisSection() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.switchToAnalysisTab();
+        alertDetailsManualPage.putNoteIntoAnalysisTextarea("AutoTest");
     }
 }
