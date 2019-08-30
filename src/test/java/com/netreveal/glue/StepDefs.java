@@ -40,6 +40,7 @@ import static com.util.Config.getLoginURL;
 
 public class StepDefs {
     private AccountsPage accountsPage;
+    private AccountDetailsPage accountDetailsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AlertEntitiesPage alertEntitiesPage;
     private AllAlertsPage allAlertsPage;
@@ -924,5 +925,39 @@ public class StepDefs {
     public void iAssertThatModificationOfCaseFieldsIsForbidden() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAccessToCaseModificationForbidden()).isTrue();
+    }
+
+    @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
+    public void iAssertThatTheScreenIdOfThePageContains(String title) {
+        Utils utils = new Utils();
+        if (!title.equals("")) {
+            assertThat(commonNetRevealPage.getFooter().getText().contains(title));
+        } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
+                || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
+            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+        } else {
+            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
+        }
+    }
+
+    @When("^I am providing and submitting a search criteria on Accounts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAccounts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAccounts(list);
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.fillAccountsFields(simpleSupport.getAccounts(), list);
+        accountsPage.clickSearch();
+    }
+
+    @When("^I click on \"(.*)\" account id link on Accounts")
+    public void iClickOnFirstAlertLinkOnAccounts(String row) {
+        accountsPage.openAccountFromListWithRow(row);
+    }
+
+    @When("^I select view full details on Account Details")
+    public void iSelectViewFullDetailsOnAccountDetailsScreen() {
+        accountDetailsPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailsPage.viewFullDetails();
     }
 }

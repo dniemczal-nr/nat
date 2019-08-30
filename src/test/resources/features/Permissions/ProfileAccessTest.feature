@@ -13,7 +13,6 @@ Feature: Profile access
   Background:
     Given I open NetReveal Environment
 
-
   @TC_ADMIN_IT_01
   Scenario: TC_ADMIN_IT_01
     When I log into NetReveal as "Administrateur IT"
