@@ -1122,4 +1122,24 @@ public class StepDefs {
         alertDetailsManualPage.switchToAnalysisTab();
         alertDetailsManualPage.putNoteIntoAnalysisTextarea("AutoTest");
     }
+
+    @And("^I get ID of the first alert from the list$")
+    public void iGetIDOfTheFirstAlertFromTheList() throws Exception {
+        homePage = HomePage.initHomePage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
+                homePage.getIdOfTheFirstAlertFromNewEscalatedAlertsL2());
+    }
+
+    @And("^I click Get Next Alert Button$")
+    public void iClickGetNextAlertButton() {
+        homePage = HomePage.initHomePage();
+        homePage.clickGetNextAlertButton();
+    }
+
+    @Then("^I am on Alert Details Page and I check the alert ID$")
+    public void iAmOnAlertDetailsPageAndICheckTheAlertID() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.getAlertId())
+                .matches(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+    }
 }

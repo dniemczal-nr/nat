@@ -55,6 +55,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2row0")
     private WebElement newEscalatedAlertRow0AsIndicator;
 
+    @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2F_AML_GetNextAlertL2_Btn9_spanicon")
+    private WebElement newEscalatedAlertsL2GetNextAlertButton;
 
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
@@ -213,6 +215,19 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
+    public String getIdOfTheFirstAlertFromNewEscalatedAlertsL2() throws Exception {
+        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+        List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(
+                By.xpath("//td[contains(@class,'cell_F_AML_HomePageAlertIdentifier')]/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("New Escalated Alerts L2 list is empty!");
+        }
+        return alerts.get(0).getText();
+    }
+
+    public void clickGetNextAlertButton() {
+        waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2GetNextAlertButton);
+    }
 
     // old code below --------------------------------------------------------------------------------------------------
     // can cause errors! validate and refactor before use!
@@ -237,6 +252,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
+
 
 
 }
