@@ -1,5 +1,8 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.Alert.CreateAlertStepOnePage;
+import com.netreveal.pages.Alert.CreateAlertStepTwoPage;
+import com.netreveal.pages.Alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
@@ -52,6 +55,8 @@ public class StepDefs {
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
     private CreateAlertPage createAlertPage;
+    private CreateAlertStepOnePage createAlertStepOnePage;
+    private CreateAlertStepTwoPage createAlertStepTwoPage;
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
@@ -66,11 +71,12 @@ public class StepDefs {
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private SearchCasePage searchCasePage;
+    private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
-    private TransactionsPage transactionsPage;
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
+    private TransactionsPage transactionsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
 
@@ -93,25 +99,53 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "admin_fr":
-                loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
-                        Config.getUserDataAdminFrPassword());
+            case "aml_analyst":
+                loginPage.loginToNetReveal(Config.getUserDataAmlAnalystUsername(),
+                        Config.getUserDataAmlAnalystPassword());
                 break;
-            case "amlinquiry":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
-                        Config.getUserDataAmlInquiryPassword());
+            case "aml_officer":
+                loginPage.loginToNetReveal(Config.getUserDataAmlOfficerUsername(),
+                        Config.getUserDataAmlOfficerPassword());
                 break;
-            case "investigator_ch":
-                loginPage.loginToNetReveal(Config.getUserDataInvestigatorChUsername(),
-                        Config.getUserDataInvestigatorChPassword());
+            case "aml_governance":
+                loginPage.loginToNetReveal(Config.getUserDataAmlGovernanceUsername(),
+                        Config.getUserDataAmlGovernancePassword());
                 break;
-            case "supervisor_ch":
-                loginPage.loginToNetReveal(Config.getUserDataSupervisorChUsername(),
-                        Config.getUserDataSupervisorChPassword());
+            case "reviewer":
+                loginPage.loginToNetReveal(Config.getUserDataReviewerUsername(),
+                        Config.getUserDataReviewerPassword());
                 break;
-            case "sm_admin":
-                loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
-                        Config.getUserDataSmAdminPassword());
+            case "relationship_manager":
+                loginPage.loginToNetReveal(Config.getUserDataRelationshipManagerUsername(),
+                        Config.getUserDataRelationshipManagerPassword());
+                break;
+            case "assistant_relationship_manager":
+                loginPage.loginToNetReveal(Config.getUserDataAssistantRelationshipManagerUsername(),
+                        Config.getUserDataAssistantRelationshipManagerPassword());
+                break;
+            case "general_manager":
+                loginPage.loginToNetReveal(Config.getUserDataGeneralManagerUsername(),
+                        Config.getUserDataGeneralManagerPassword());
+                break;
+            case "aml_governance2":
+                loginPage.loginToNetReveal(Config.getUserDataAmlGovernance2Username(),
+                        Config.getUserDataAmlGovernance2Password());
+                break;
+            case "group_delegate":
+                loginPage.loginToNetReveal(Config.getUserDataGroupDelegateUsername(),
+                        Config.getUserDataGroupDelegatePassword());
+                break;
+            case "quality_assurance":
+                loginPage.loginToNetReveal(Config.getUserDataQualityAssuranceUsername(),
+                        Config.getUserDataQualityAssurancePassword());
+                break;
+            case "it_administrator_monitoring":
+                loginPage.loginToNetReveal(Config.getUserDataItAdministratorMonitoringUsername(),
+                        Config.getUserDataItAdministratorMonitoringPassword());
+                break;
+            case "it_administrator_dispositive":
+                loginPage.loginToNetReveal(Config.getUserDataItAdministratorDispositiveUsername(),
+                        Config.getUserDataItAdministratorDispositivePassword());
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
@@ -123,6 +157,59 @@ public class StepDefs {
     public void iAmOnMainMenu() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
+    }
+
+    @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
+    public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
+        searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        searchEimUserToAssignAlertPage.chooseUserGroup(group);
+        searchEimUserToAssignAlertPage.chooseUser();
+        createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
+        createAlertStepOnePage.fillAlertDescription(description);
+        createAlertStepOnePage.clickNextPageButton();
+        createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
+        createAlertStepTwoPage.fillScore(score);
+        createAlertStepTwoPage.clickNextPageButton();
+    }
+
+    @When("^I \"(.*)\" able to create a manual alert on the home page")
+    public void iAbleToCreateManualAlertOnHomePage(String ableToDoSo) {
+        try {
+            homePage = HomePage.initHomePage();
+            if (ableToDoSo.equals("am")) {
+                assertThat(homePage.isCreateNewAlertOptionPresent()).isTrue();
+            } else {
+                assertThat(homePage.isCreateNewAlertOptionPresent()).isFalse();
+            }
+        } catch (Exception e) {
+            assertThat(true).isFalse();
+        }
+    }
+
+    @When("^I \"(.*)\" able to edit an alert on All Alerts screen")
+    public void iAbleToEditAlertOnAllAlertsScreen(String ableToDoSo) {
+        try {
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            if (ableToDoSo.equals("am")) {
+                assertThat(allAlertsPage.isEditAlertOptionPresent()).isTrue();
+            } else {
+                assertThat(allAlertsPage.isEditAlertOptionPresent()).isFalse();
+            }
+        } catch (Exception e) {
+            assertThat(true).isFalse();
+        }
+    }
+
+    @When("^I assign one of alerts to me on All Alerts screen")
+    public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignToMe();
+    }
+
+    @When("^I am not able to assign one of alerts to me on All Alerts screen")
+    public void iAmNotAbleToAssignOneOfAlertsToMeOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAssignToMePresent()).isFalse();
     }
 
     @When("^I am logging out")
@@ -264,10 +351,13 @@ public class StepDefs {
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
     }
 
-    @Then("^I see successfully created Manual Alert with alert ID, status and description$")
-    public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
+    @Then("^I see successfully created or assigned Manual Alert with alert ID, status: \"(.*)\" and description on "
+            + "Manual Alert Details screen$")
+    public void iSeeSuccessfullyCreatedOrAssignedManualAlertWithAlertIDStatusAndDescriptionOnManualAlertDetailsScreen(
+            String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+        assertThat(alertDetailsManualPage.isThereStatus(status)).isTrue();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
     }
 
     @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")
@@ -394,7 +484,7 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
-    
+
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
             + "Create Alert Page \"(.*)\"$")
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
@@ -555,16 +645,6 @@ public class StepDefs {
         assertThat(transactionsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is \"(.*)\" on the label Create New Alert drop down list on Home Page$")
-    public void iAssertThatTheOptionIsOnTheLabelCreateNewAlertDropDownListOnHomePage(String option, String isVisible) {
-        homePage = HomePage.initHomePage();
-        if (isVisible.startsWith("visible")) {
-            assertThat(homePage.isCreateNewAlertOptionPresent(option)).isTrue();
-        } else {
-            assertThat(homePage.isCreateNewAlertOptionPresent(option)).isFalse();
-        }
-    }
-
     @When("^I enter the test description on Create Alert Page$")
     public void iEnterTheTestDescriptionOnCreateAlertPage() {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
@@ -720,7 +800,8 @@ public class StepDefs {
                 .isEqualTo(personalCustomerSummaryPage.getAmountValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getCurrency())
                 .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
-        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency().replaceAll("\\s", ""))
+        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency()
+                .replaceAll("\\s", ""))
                 .isEqualTo(personalCustomerSummaryPage.getAmountInOperationCurrencyValue());
     }
 

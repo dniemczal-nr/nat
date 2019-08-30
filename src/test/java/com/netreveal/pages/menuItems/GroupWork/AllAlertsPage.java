@@ -48,13 +48,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
     private WebElement scenarioTextbox;
 
-    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
+    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes_1")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
+    @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertCreatedBetween_1__FROM")
     private WebElement dateFrom;
 
-    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertId")
+    @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertId_1")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//th[contains(concat(\" \",normalize-space(@class),\" \"),\"AGE_IN_DAYS\")]"
@@ -73,11 +73,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement descriptionLabel;
 
-    @FindBy(id = "EIM_AlertsSearch__ACTIVE_FLAG")
+    @FindBy(id = "EIM_AlertsSearch_ISP__ACTIVE_FLAG")
     private WebElement activeFlag;
-
-    @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
-    private WebElement alertStatus;
 
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
     private WebElement processingField;
@@ -106,6 +103,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "(//td[contains(concat(\" \",normalize-space(@class),\" \"),\"CREATION_TIMESTAMP\")])[1]")
     private WebElement firstCreationDate;
+
+    @FindBy(id = "hrefEIM_AlertsSearchResults_2__EIM_AlertAssignedTo_v32_2__EIM_AlertsSearchResults_2row3")
+    private WebElement assignToMe;
+
+    @FindBy(id = "EIM_AlertsSearch_ISP__STATUS_ID")
+    private WebElement alertStatus;
+
+    @FindBy(xpath = "//td[@class=' ALERT_IDENTIFIER']//descendant::a[1]")
+    private WebElement alertIdentifier;
+
+    @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
+    private WebElement assignToMee;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -224,13 +233,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\"" + status + "\")]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.selectElementByVisibleText(activeFlag, "Active");
-        if (!utils.isElementPresent(By.xpath(path))) {
-            utils.selectElementByVisibleText(activeFlag, "Inactive");
-        }
-        waits.waitForElementToBeClickable(By.xpath(path));
+        waits.waitForElementToBeClickable(alertStatus);
         utils.selectElementByVisibleText(alertStatus, status);
     }
 
@@ -346,5 +351,32 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             supplementaryAttributesLabel.click();
         }
     }
-}
 
+    public void assignToMe() {
+        waits.waitForElementToBeClickableAndClick(assignToMe);
+    }
+
+    public boolean isAssignToMePresent() {
+        try {
+            if (assignToMe.isDisplayed()) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isEditAlertOptionPresent() {
+        try {
+            if (alertIdentifier.isEnabled()) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+}

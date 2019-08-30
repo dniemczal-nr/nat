@@ -5,16 +5,17 @@ public class Constants {
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
+    public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
     //Todo
-    public static final String sDefaultAppHostname = "10.227.12.81";
+    public static final String sDefaultAppHostname = "10.227.6.185";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
-    public static final String sDBConnectionString = "DBConnectionString";
-    public static final String sDBUsername = "DBUsername";
-    public static final String sDBPassword = "DBPassword";
+    public static final String sDBConnectionString = "IspDbConnectionString";
+    public static final String sDBUsername = "IspDbUsername";
+    public static final String sDBPassword = "IspDbPassword";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
@@ -22,16 +23,36 @@ public class Constants {
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
-    public static final String sUserDataAmlInquiryUsername = "userDataAmlInquiryUsername";
-    public static final String sUserDataAmlInquiryPassword = "userDataAmlInquiryPassword";
-    public static final String sUserDataInvestigatorChUsername = "userDataInvestigatorChUsername";
-    public static final String sUserDataInvestigatorChPassword = "userDataInvestigatorChPassword";
-    public static final String sUserDataSupervisorChUsername = "userDataSupervisorChUsername";
-    public static final String sUserDataSupervisorChPassword = "userDataSupervisorChPassword";
-    public static final String sUserDataSmAdminUsername = "userDataSmAdminUsername";
-    public static final String sUserDataSmAdminPassword = "userDataSmAdminPassword";
-    public static final String sUserDataAdminFrUsername = "userDataAdminFrUsername";
-    public static final String sUserDataAdminFrPassword = "userDataAdminFrPassword";
 
-    public static final String sQueriesPath = "/com/netreveal/support/queries/";
+    //ISP
+    public static final String sUserDataAmlAnalystUsername = "userDataAmlAnalystUsername";
+    public static final String sUserDataAmlOfficerUsername = "userDataAmlOfficerUsername";
+    public static final String sUserDataAmlGovernanceUsername = "userDataAmlGovernanceUsername";
+    public static final String sUserDataReviewerUsername = "userDataReviewerUsername";
+    public static final String sUserDataRelationshipManagerUsername = "userDataRelationshipManagerUsername";
+    public static final String sUserDataAssistantRelationshipManagerUsername
+            = "userDataAssistantRelationshipManagerUsername";
+    public static final String sUserDataGeneralManagerUsername = "userDataGeneralManagerUsername";
+    public static final String sUserDataAmlGovernance2Username = "userDataAmlGovernance2Username";
+    public static final String sUserDataGroupDelegateUsername = "userDataGroupDelegateUsername";
+    public static final String sUserDataQualityAssuranceUsername = "userDataQualityAssuranceUsername";
+    public static final String sUserDataItAdministratorMonitoringUsername = "userDataItAdministratorMonitoringUsername";
+    public static final String sUserDataItAdministratorDispositiveUsername
+            = "userDataItAdministratorDispositiveUsername";
+
+    public static final String sUserDataAmlAnalystPassword = "userDataAmlAnalystPassword";
+    public static final String sUserDataAmlOfficerPassword = "userDataAmlOfficerPassword";
+    public static final String sUserDataAmlGovernancePassword = "userDataAmlGovernancePassword";
+    public static final String sUserDataReviewerPassword = "userDataReviewerPassword";
+    public static final String sUserDataRelationshipManagerPassword = "userDataRelationshipManagerPassword";
+    public static final String sUserDataAssistantRelationshipManagerPassword
+            = "userDataAssistantRelationshipManagerPassword";
+    public static final String sUserDataGeneralManagerPassword = "userDataGeneralManagerPassword";
+    public static final String sUserDataAmlGovernance2Password = "userDataAmlGovernance2Password";
+    public static final String sUserDataGroupDelegatePassword = "userDataGroupDelegatePassword";
+    public static final String sUserDataQualityAssurancePassword = "userDataQualityAssurancePassword";
+    public static final String sUserDataItAdministratorMonitoringPassword = "userDataItAdministratorMonitoringPassword";
+    public static final String sUserDataItAdministratorDispositivePassword
+            = "userDataItAdministratorDispositivePassword";
+
 }
