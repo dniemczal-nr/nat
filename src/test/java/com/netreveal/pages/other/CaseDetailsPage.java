@@ -7,7 +7,12 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.NoSuchElementException;
+
+import static java.util.concurrent.TimeUnit.*;
 
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
@@ -65,6 +70,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM__uCloseCaseQA_spanicon")
     private WebElement closeButton;
 
+    @FindBy(id = "AML__uStoreAsNotSuspicious_spanicon")
+    private WebElement storeAsNotSuspiciousButton;
+
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement proposeAsCommentField;
 
@@ -73,6 +81,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement closeCommentField;
+
+    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
+    private WebElement storeAsNotSuspiciousCommentField;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement comment;
@@ -94,6 +105,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//*[contains(text(),'Stored as Not Suspicious')]")
     private WebElement keyStoredAsNotSuspicious;
+
+    @FindBy(id = "main-content")
+    private WebElement mainContent;
 
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -159,6 +173,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(proposeAsSuspiciousButton);
     }
 
+    /**
+     *
+     */
     public void fillCommentField(String action) {
         switch (action) {
             case "Propose as Suspicious":
@@ -172,6 +189,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 break;
             case "Close":
                 closeCommentField.sendKeys("BEAST comment");
+                break;
+            case "Store as Not Suspicious":
+                storeAsNotSuspiciousCommentField.sendKeys("BEAST comment");
                 break;
             default:
                 System.out.println("Action not found");
@@ -193,6 +213,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 break;
             case "Close":
                 keyAction(closeButton);
+                break;
+            case "Store as Not Suspicious":
+                keyAction(storeAsNotSuspiciousButton);
                 break;
             case "Reopen":
                 if (status.equals("Proposed as Suspicious")) {
@@ -283,5 +306,17 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (Exception e) {
             return true;
         }
+    }
+
+    public void getCaseIdFromMainContent() throws IOException {
+        waits.waitForElementVisibility(mainContent);
+        String caseId = mainContent.getText().substring(37,47);
+        BufferedWriter writer = new BufferedWriter(new FileWriter("caseIdForTestCaseWithCrone"));
+        writer.write(caseId);
+        writer.close();
+    }
+
+    public void letSleep(int seconds) throws InterruptedException {
+        SECONDS.sleep(seconds);
     }
 }

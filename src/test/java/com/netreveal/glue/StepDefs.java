@@ -970,4 +970,29 @@ public class StepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCorrectButtonUnpresent(action, status)).isTrue();
     }
+
+    @And("^I am getting Case ID from main content$")
+    public void iAmGettingTextFromMainContent() throws IOException {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getCaseIdFromMainContent();
+    }
+
+    @And("^I am searching Case with correct ID$")
+    public void iAmSearchingCaseWithCorrectID() throws IOException {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isAppropriateCaseIdPresent()).isTrue();
+    }
+
+    @And("^I am sleeping (\\d+) seconds to let crone working$")
+    public void iAmSleepingSecondsToLetCroneWorking(int seconds) throws InterruptedException {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.letSleep(seconds);
+    }
+
+    @And("^I am searching for all Cases in status \"([^\"]*)\" without open Supplementary Attributes Section$")
+    public void iAmSearchingForAllCasesInStatusWithoutOpenSupplementaryAttributesSection(String status) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectStatus(status);
+        allCasesPage.clickSearch();
+    }
 }

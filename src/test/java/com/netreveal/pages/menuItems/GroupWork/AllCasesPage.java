@@ -1,11 +1,16 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.MyCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public static AllCasesPage initAllCasesPage() {
@@ -103,5 +108,25 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void fillMyCasesFields(MyCases myCases) {
         waits.waitForElementVisibility(caseName);
         caseName.sendKeys(myCases.getName());
+    }
+
+    private CaseDetailsPage caseDetailsPage;
+
+    public boolean isAppropriateCaseIdPresent() throws IOException {
+        String caseIdForTestCaseWithCrone = "caseIdForTestCaseWithCrone.txt";
+        BufferedReader reader = new BufferedReader(new FileReader(caseIdForTestCaseWithCrone));
+        String caseId = reader.readLine();
+        reader.close();
+        String path = "//*[contains(text(),'" + caseId + "')]";
+        waits.waitForElementVisibility(By.xpath(path));
+        try {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
