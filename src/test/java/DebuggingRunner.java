@@ -2,7 +2,10 @@ import com.frameworkium.core.ui.tests.BaseUITest;
 import cucumber.api.CucumberOptions;
 import cucumber.api.testng.CucumberFeatureWrapper;
 import cucumber.api.testng.TestNGCucumberRunner;
-import org.testng.annotations.*;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
 
 @Test
 @CucumberOptions(
@@ -10,9 +13,10 @@ import org.testng.annotations.*;
         features = {"src/test/resources/features"},
         plugin = {"com.frameworkium.bdd.CucumberZephyrListener"},
         monochrome = true,
-        tags = {"~@ignore"},
+        tags = {"@EditAlertForUserWithPermission"},
         // NB: change these to match your glue packages.
-        glue = {"com.tfl.glue", "org.seleniumhq.glue", "com.netreveal.glue"})
+        glue = {"com.tfl.glue", "org.seleniumhq.glue", "com.netreveal.glue"}
+)
 public class DebuggingRunner extends BaseUITest {
     private TestNGCucumberRunner testNGCucumberRunner;
 

@@ -77,6 +77,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement activeFlag;
 
     @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_processing")
+
     private WebElement processingField;
 
     @FindBy(id = "Rechercher_spanicon")
@@ -112,6 +113,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//td[@class='ALERT_IDENTIFIER sorting_1']//descendant::a[1]")
     private WebElement alertIdentifier;
+
+    @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
+    private WebElement assignToMee;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
