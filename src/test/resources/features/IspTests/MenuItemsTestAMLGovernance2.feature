@@ -1,9 +1,9 @@
-#mvn clean verify -Dtags="@NetrevaelIspBasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetrevealIspBasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
-@NetrevaelIsp
-@NetrevaelIspBasePlatform
+@NetrevealIsp
+@NetrevealIspBasePlatform
 @NetrevealIspMenuItems
 
 Feature: NetReveal Menu Items test
