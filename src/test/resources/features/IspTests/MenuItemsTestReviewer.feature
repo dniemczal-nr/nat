@@ -1,7 +1,10 @@
-#mvn clean verify -Dtags="@NetrevaelISP_BasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@NetrevaelIspBasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@NetReveal
+@NetRevealNonSanity
 @NetrevaelIsp
-@NetrevaelISP_BasePlatform
+@NetrevaelIspBasePlatform
+@NetrevealIspMenuItems
 
 Feature: NetReveal Menu Items test
 
@@ -51,7 +54,7 @@ Feature: NetReveal Menu Items test
       | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                               |
       | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                         |
       | Administration->Queuing and Routing->Reload Configuration                 |                                            |
-      | Optimization->AML Optimization->Detection Analysis                        |AML Optimization : Detection Analysis       |
-      | Optimization->AML Optimization->Scenario Analysis                         |AML Optimization : Scenario Analysis        |
-      | Optimization->AML Optimization->Parameter Optimization                    |Parameter Optimization                      |
-      | Optimization->AML Optimization->Simulation                                |AML Optimization: Simulation                |
+      | Optimization->AML Optimization->Detection Analysis                        | AML Optimization : Detection Analysis      |
+      | Optimization->AML Optimization->Scenario Analysis                         | AML Optimization : Scenario Analysis       |
+      | Optimization->AML Optimization->Parameter Optimization                    | Parameter Optimization                     |
+      | Optimization->AML Optimization->Simulation                                | AML Optimization: Simulation               |
