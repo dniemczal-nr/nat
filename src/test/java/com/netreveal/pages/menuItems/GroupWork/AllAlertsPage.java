@@ -111,7 +111,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch_ISP__STATUS_ID")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//td[@class='ALERT_IDENTIFIER sorting_1']//descendant::a[1]")
+    @FindBy(xpath = "//td[@class=' ALERT_IDENTIFIER']//descendant::a[1]")
     private WebElement alertIdentifier;
 
     @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
@@ -190,7 +190,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(descriptionCheckbox);
-            if (!(descriptionCheckbox.isSelected())) {
+            if (!descriptionCheckbox.isSelected()) {
                 descriptionCheckbox.click();
             }
         } catch (Exception e) {
@@ -233,53 +233,55 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(description);
     }
 
-    public void selectColumnToBeVisible(String column) {
+    public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
-        WebElement customerRiskRateCheckbox = driver.findElement(By.xpath(checkboxPath));
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(By.xpath(checkboxPath));
-            if (!(customerRiskRateCheckbox.isSelected())) {
-                customerRiskRateCheckbox.click();
+            if (!columnCheckbox.isSelected()) {
+                columnCheckbox.click();
             }
         } catch (Exception e) {
             System.out.println("Could not find the checkbox for the column");
         }
-        waits.waitForElementToBeClickable(customerRiskRateCheckbox);
-        new Actions(driver).moveToElement(customerRiskRateCheckbox)
+    }
+
+    public void clickColumnOnPlusMinusDropdown(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementToBeClickable(columnCheckbox);
+        new Actions(driver).moveToElement(columnCheckbox)
                 .moveByOffset(-300, 0)
                 .pause(1000)
                 .click()
                 .pause(2000)
                 .build()
                 .perform();
-        waits.waitForElementInvisibility(customerRiskRateCheckbox);
+        waits.waitForElementInvisibility(columnCheckbox);
+    }
+
+    public void selectColumnToBeVisible(String column) {
+        clickColumnIfNotSelectedOnPlusMinusDropdown(column);
+        clickColumnOnPlusMinusDropdown(column);
         String labelPath = "//div[text()=\"" + column + "\"]";
-        WebElement customerRiskRateLabel = driver.findElement(By.xpath(labelPath));
-        waits.waitForElementVisibility(customerRiskRateLabel);
+        WebElement columnLabel = driver.findElement(By.xpath(labelPath));
+        waits.waitForElementVisibility(columnLabel);
     }
 
     public void selectColumnToBeInvisible(String column) {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
-        WebElement customerRiskRateCheckbox = driver.findElement(By.xpath(checkboxPath));
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
-            waits.waitForElementToBeClickable(customerRiskRateCheckbox);
-            if (customerRiskRateCheckbox.isSelected()) {
-                customerRiskRateCheckbox.click();
+            waits.waitForElementToBeClickable(columnCheckbox);
+            if (columnCheckbox.isSelected()) {
+                columnCheckbox.click();
             }
         } catch (Exception e) {
             System.out.println("Could not find the checkbox for the column");
         }
-        waits.waitForElementToBeClickable(customerRiskRateCheckbox);
-        new Actions(driver).moveToElement(customerRiskRateCheckbox)
-                .moveByOffset(-300, 0)
-                .pause(1000)
-                .click()
-                .pause(2000)
-                .build()
-                .perform();
-        waits.waitForElementInvisibility(customerRiskRateCheckbox);
+        clickColumnOnPlusMinusDropdown(column);
     }
 
     public boolean isColumnVisible(String column) {

@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.*;
 import com.netreveal.pages.Alert.CreateAlertStepOnePage;
 import com.netreveal.pages.Alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.Alert.SearchEimUserToAssignAlertPage;
-import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
@@ -390,7 +390,7 @@ public class StepDefs {
     }
 
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
-    public void iDoubleCheckIfColumnCanBeAddedToAllAlerts(String column) {
+    public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromAllAlerts(String column) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectColumnToBeVisible(column);
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();

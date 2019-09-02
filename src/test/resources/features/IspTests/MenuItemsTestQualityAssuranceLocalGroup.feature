@@ -23,6 +23,7 @@ Feature: NetReveal Menu Items test
       | My Work->Home                                | EIM                          |
       | My Work->My Alerts->My Active Alerts         | EIM: My Alerts               |
       | My Work->My Cases->My Active Cases           | EIM: My Cases                |
+      | My Work->My Cases->Create Case               | EIM: Create Case             |
       | My Work->My Minor Groups->My Minor Groups    | EIM: My Minor Groups         |
       | My Work->My Minor Groups->Create Minor Group | EIM: Create Minor Group      |
       | My Work->My Tasks->Daily View                | EIM: My Tasks                |
@@ -44,4 +45,5 @@ Feature: NetReveal Menu Items test
       | Command And Control->Configuration           | Command And Control          |
       | Command And Control->Export Configuration    | Command And Control          |
       | Command And Control->Import Configuration    | Import Configuration         |
+      | Command And Control->Reload Configuration    |                              |
       | Command And Control->Report Builder          | Report Builder               |
