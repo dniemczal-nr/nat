@@ -73,7 +73,7 @@ Feature: Screen back office
     And I assert that the Country field on the Customer Exemptions screen is visible
 
   @TC_SCREENS_BACKOFFICE_03
-  Scenario: TC_SCREENS_BACKOFFICE_13
+  Scenario: TC_SCREENS_BACKOFFICE_03
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Clients->Clients"
@@ -84,3 +84,46 @@ Feature: Screen back office
       | Type personne | Personne Physique |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
+
+  @TC_SCREENS_BACKOFFICE_07
+  Scenario: TC_SCREENS_BACKOFFICE_07
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Clients"
+    Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
+    When I am providing and submitting a search criteria on Customers:
+      | field         | value           |
+      | Nom du client | %A%             |
+      | Type personne | Personne Morale |
+    And I click on "1" account id link on Customers
+    Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
+
+  @TC_SCREENS_BACKOFFICE_10
+  Scenario: TC_SCREENS_BACKOFFICE_10
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Clients"
+    Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
+    When I am providing and submitting a search criteria on Customers:
+      | field         | value             |
+      | Nom du client | %A%               |
+      | Type personne | Personne Physique |
+    And I click on "1" account id link on Customers
+    Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
+    When I select "Exemptions" tab on Personal Customer Summary screen
+    Then I assert that the screen ID of the page contains: "EIM_Customer_Exemptions"
+
+  @TC_SCREENS_BACKOFFICE_12
+  Scenario: TC_SCREENS_BACKOFFICE_12
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Clients"
+    Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
+    When I am providing and submitting a search criteria on Customers:
+      | field         | value           |
+      | Nom du client | %A%             |
+      | Type personne | Personne Morale |
+    And I click on "1" account id link on Customers
+    Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
+    When I select "Exemptions" tab on Personal Customer Summary screen
+    Then I assert that the screen ID of the page contains: "EIM_Customer_Exemptions"
