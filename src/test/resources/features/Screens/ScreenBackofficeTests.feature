@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TC_SCREENS_BACKOFFICE_34" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TC_SCREENS_BACKOFFICE_11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #
 #@NetReveal
 #@NetRevealSanity
@@ -6,7 +6,6 @@
 #@NoWLM
 #@MainMenu
 @Screen
-
 
 Feature: Screen back office
 
@@ -17,11 +16,11 @@ Feature: Screen back office
   Scenario: TC_SCREENS_BACKOFFICE_34
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Back Office->Accounts"
-    Then I assert that the title of the page contains: "EIM: Search Accounts"
+    And I open menu item: "Back Office->Comptes"
+    Then I assert that the title of the page contains: "EIM: Recherche Comptes"
     When I am providing and submitting a search criteria on Accounts:
-    | field          | value |
-    | Account Number | ACC%  |
+    | field            | value |
+    | Numéro de Compte | ACC%  |
     And I click on "1" account id link on Accounts
     Then I assert that the screen ID of the page contains: "EIM_Case_SubjectAccountDetails"
 
@@ -29,11 +28,11 @@ Feature: Screen back office
   Scenario: TC_SCREENS_BACKOFFICE_36
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Back Office->Accounts"
-    Then I assert that the title of the page contains: "EIM: Search Accounts"
+    And I open menu item: "Back Office->Comptes"
+    Then I assert that the title of the page contains: "EIM: Recherche Comptes"
     When I am providing and submitting a search criteria on Accounts:
-      | field          | value |
-      | Account Number | ACC%  |
+      | field            | value |
+      | Numéro de Compte | ACC%  |
     And I click on "1" account id link on Accounts
     Then I assert that the screen ID of the page contains: "EIM_Case_SubjectAccountDetails"
     When I select view full details on Account Details
@@ -43,16 +42,15 @@ Feature: Screen back office
   Scenario: TC_SCREENS_BACKOFFICE_11
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
-    Then I assert that the title of the page contains: "EIM: Search Subjects"
+    And I open menu item: "Back Office->Clients->Clients"
+    Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
      | field         | value             |
-     | Customer Name | %A%               |
-     | Customer Type | Personne Physique |
+     | Nom du client | %A%               |
+     | Type personne | Personne Physique |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
     When I select "Exemptions" tab on Personal Customer Summary screen
     Then I assert that the screen ID of the page contains: "EIM_Customer_Exemptions"
     And I assert that the "ListeExemptionPays_S18 (AML - Suspicious Activity)" option is visible on the Customer Exemptions Exempt List
-    And I assert that the Country field is visible on the Customer Exemptions screen
-    And I assert that the Reason field is not visible on the Customer Exemptions screen
+    And I assert that the Country field on the Customer Exemptions screen is visible

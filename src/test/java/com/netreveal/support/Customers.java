@@ -10,9 +10,11 @@ public class Customers {
             case "Customer Name":
             case "Nom du client":
                 customerName = value;
+                break;
             case "Customer Type":
             case "Type personne":
                 customerType = value;
+                break;
             default:
                 break;
         }

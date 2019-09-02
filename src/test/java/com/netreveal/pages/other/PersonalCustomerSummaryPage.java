@@ -41,6 +41,12 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     @FindBy(id = "EIM_CustExemptCustomer__SHARED_LIST_ID")
     private WebElement customerExemptList;
 
+    @FindBy(id = "EIM_CustExemptCustomer__COUNTRY_S18")
+    private WebElement customerCountry;
+
+    @FindBy(id = "EIM_CustExemptCustomer__EIM_CustExemptCustomerExpiryDate")
+    private WebElement newExpiryDate;
+
     public void searchTransaction(String transactionId) {
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
         waits.waitForElementToBeClickableAndClick(customerTransactionListPersonalTab);
@@ -84,5 +90,12 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public boolean isCountryFieldVisible() {
+        if (!utils.isElementPresent(customerCountry)) {
+            return false;
+        }
+        return true;
     }
 }

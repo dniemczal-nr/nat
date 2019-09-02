@@ -967,7 +967,7 @@ public class StepDefs {
     public void iAmProvidingAndSubmittingASearchCriteriaOnCustomers(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
-        simpleSupport.setAccounts(list);
+        simpleSupport.setCustomers(list);
         customersPage = CustomersPage.initCustomersPage();
         customersPage.fillAccountsFields(simpleSupport.getCustomers(), list);
         customersPage.clickSearch();
@@ -988,5 +988,10 @@ public class StepDefs {
     public void iAssertThatTheOptionIsVisibleOnCustomerExemptionsExemptList(String option) {
         personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
         assertThat(personalCustomerSummaryPage.isOrgUnitOptionPresentAndSelect(option)).isTrue();
+    }
+
+    @Then("^I assert that the Country field on the Customer Exemptions screen is visible$")
+    public void iAssertThatTheCountryFieldOnTheCustomerExemptionsScreenIsVisible() {
+        assertThat(personalCustomerSummaryPage.isCountryFieldVisible()).isTrue();
     }
 }
