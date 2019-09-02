@@ -2,7 +2,6 @@ package com.netreveal.pages.menuItems.BackOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Accounts;
-import com.netreveal.support.AllAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -67,7 +66,8 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     }
 
     public void openAccountFromListWithRow(String row) {
-        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a[" + row + "])";
+        String path =
+                "(//td[contains(concat(' ',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a[" + row + "])";
         waits.waitForElementVisibility(By.xpath(path));
         WebElement selectedAccount = driver.findElement(By.xpath(path));
         selectedAccount.click();
