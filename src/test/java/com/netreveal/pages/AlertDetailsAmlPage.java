@@ -1,9 +1,13 @@
 package com.netreveal.pages;
 
+import org.apache.commons.lang.NotImplementedException;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class AlertDetailsAmlPage  extends CommonNetRevealPage<AlertDetailsAmlPage> {
+import java.util.List;
+
+public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
         return new AlertDetailsAmlPage().get();
     }
@@ -54,6 +58,54 @@ public class AlertDetailsAmlPage  extends CommonNetRevealPage<AlertDetailsAmlPag
 
     @FindBy(xpath = "//td[contains(@class,\"check\")][1]")
     private WebElement firstMatchingContributingTransactionsCheckbox;
+
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
+    private WebElement toolbarCreateNewCaseButton;
+
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
+    private WebElement toolbarMyCases;
+
+    @FindBy(id = "EIM_AlertKeyActiontab")
+    private WebElement keyActionStatus;
+
+    @FindBy(id = "EIM_AlertKeyAction")
+    private WebElement keyActionSection;
+
+    @FindBy(id = "AML__Notes_v32tab")
+    private WebElement notesTab;
+
+    @FindBy(id = "AML__SMAlertManagement_v32tab")
+    private WebElement alertManagement;
+
+    @FindBy(id = "AML__Notes_v32AML__AddNote_v3210_spanicon")
+    private WebElement addNoteIcon;
+
+    @FindBy(id = "AML__AddNote_PopUp_v32__AML__Note_Edit_v32")
+    private WebElement addNotePopupText;
+
+    @FindBy(id = "AML__AddNote_PopUp_v32AML__AddNote_Save_v3220_spanicon")
+    private WebElement saveNoteButton;
+
+    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32\"]//form/table/tbody/tr[1]/td[1]/span[2]")
+    private WebElement alertsId;
+
+    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32\"]//form/table/tbody/tr[2]/td[1]/span[2]")
+    private WebElement alertsStatus;
+
+    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32__AML__PeopleAndDates_RO_v32\"]"
+            + "/table/tbody/tr[2]/td[2]/span[2]")
+    private WebElement assignedTo;
+
+    @FindBy(id = "AML__PeopleAndDates_RO_v32")
+    private WebElement peopleAndDatesDivider;
+
+    @FindBy(id = "AML__Notes_v32_listTable")
+    private WebElement notesTable;
+
+    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
+    private WebElement tasksButton;
+
+    public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 
     public String getFirstMatchingTimePeriod() {
         return firstMatchingTimePeriod.getText();
@@ -115,5 +167,141 @@ public class AlertDetailsAmlPage  extends CommonNetRevealPage<AlertDetailsAmlPag
     public void clickUnlinkTransactionFromAlertIcon() {
         waits.waitForElementToBeClickable(unlinkTransactionFromAlertIcon);
         unlinkTransactionFromAlertIcon.click();
+    }
+
+    private void openPeopleAndDatesSection() {
+        if (utils.isElementPresent(By.xpath("//*[@id=\"AML__PeopleAndDates_RO_v32\"]"
+                + "//img[(contains(@src, 'minus'))]"))) {
+            peopleAndDatesDivider.click();
+        }
+    }
+
+    @Override
+    public boolean isButtonOnToolbarVisible(String buttonName) {
+        boolean isVisible;
+        switch (buttonName) {
+            case "Create New Case button":
+                isVisible = utils.isElementPresent(toolbarCreateNewCaseButton);
+                break;
+            case "My Cases button":
+                isVisible = utils.isElementPresent(toolbarMyCases);
+                break;
+            default:
+                System.out.println("Toolbar button not found");
+                throw new IllegalArgumentException();
+        }
+        return isVisible;
+    }
+
+    @Override
+    public void addNote(String note) {
+        addNoteIcon.click();
+        waits.waitForElementVisibility(addNotePopupText);
+        addNotePopupText.sendKeys(note);
+        saveNoteButton.click();
+    }
+
+    @Override
+    public String getAlertsId() {
+        waits.waitForElementVisibility(alertsId);
+        return alertsId.getText();
+    }
+
+    @Override
+    public String getAlertsStatus() {
+        waits.waitForElementVisibility(alertsStatus);
+        return alertsStatus.getText();
+    }
+
+    @Override
+    public String getAssignedToValue() {
+        openPeopleAndDatesSection();
+        waits.waitForElementVisibility(assignedTo);
+        return assignedTo.getText();
+    }
+
+    @Override
+    public boolean isKeyActionButtonDisplayed(String buttonText) {
+        waits.waitForElementVisibility(keyActionSection);
+        try {
+            return utils.isElementPresent(By.xpath("(" + sKeyActionsSectionXpath + "//span[text()='" + buttonText
+                    + "']"));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    @Override
+    public void openTab(String tabName) {
+        switch (tabName) {
+            case "Notes":
+                waits.waitForElementVisibility(notesTab);
+                notesTab.click();
+                break;
+            case "Alert Management":
+                waits.waitForElementVisibility(alertManagement);
+                alertManagement.click();
+                break;
+            default:
+                throw new IllegalArgumentException();
+        }
+        waitForProcessingToFinish();
+    }
+
+    @Override
+    public void clickKeyActionButton(String buttonText) {
+        waits.waitForElementVisibility(keyActionSection);
+        keyActionSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
+    }
+
+    @Override
+    public boolean findProvidedNotesText(String text) {
+        String sNotesTableXpath = "//*[@id=\"AML__Notes_v32_listTable\"]";
+        waits.waitForElementVisibility(By.xpath(sNotesTableXpath));
+        int rowNum = 2;
+        boolean found = false;
+        while (!found) {
+            if (notesTable.findElement(By.xpath(sNotesTableXpath + "/tr[" + rowNum + "]/td[3]"))
+                    .getText().contains(text)) {
+                found = true;
+            }
+            rowNum++;
+        }
+        return found;
+    }
+
+    @Override
+    public boolean isElementPresent(String element) {
+        boolean isPresent = false;
+        switch (element) {
+            case "Tasks":
+                isPresent = utils.isElementPresent(tasksButton);
+                break;
+            case "Add Note Icon":
+                isPresent = utils.isElementPresent(addNoteIcon);
+                break;
+            default:
+                System.out.println("Available buttons: Tasks");
+        }
+        return isPresent;
+    }
+
+    @Override
+    public boolean isTabPresent(String tabName) {
+        boolean isVisible;
+        switch (tabName) {
+            case "Notes Tab":
+                isVisible = utils.isElementPresent(notesTab);
+                break;
+            default:
+                System.out.println("Tab name not found");
+                throw new IllegalArgumentException();
+        }
+        return isVisible;
+    }
+
+    @Override
+    public List<WebElement> getRelatedAlerts() {
+        throw new NotImplementedException("Related alerts for AML are not used for now");
     }
 }

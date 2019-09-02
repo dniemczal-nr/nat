@@ -42,6 +42,20 @@ public class Constants {
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
     public static final String sUserDataAmlInvestigatorUsername = "userDataAmlInvestigatorUsername";
     public static final String sUserDataAmlInvestigatorPassword = "userDataAmlInvestigatorPassword";
+    public static final String sUserDataWlmRtL1Investigator4EyesOnUsername
+            = "userDataWlmRtL1Investigator4EyesOnUsername";
+    public static final String sUserDataWlmRtL1Investigator4EyesOnPassword
+            = "userDataWlmRtL1Investigator4EyesOnPassword";
+    public static final String sUserDataWlmRtL1Investigator4EyesOffUsername
+            = "userDataWlmRtL1Investigator4EyesOffUsername";
+    public static final String sUserDataWlmRtL1Investigator4EyesOffPassword
+            = "userDataWlmRtL1Investigator4EyesOffPassword";
+    public static final String sUserDataWlmRtL1Investigator4EyesRequiredUsername
+            = "userDataWlmRtL1Investigator4EyesRequiredUsername";
+    public static final String sUserDataWlmRtL1Investigator4EyesRequiredPassword
+            = "userDataWlmRtL1Investigator4EyesRequiredPassword";
+    public static final String sUserDataWlmRtL1SupervisorUsername = "userDataWlmRtL1SupervisorUsername";
+    public static final String sUserDataWlmRtL1SupervisorPassword = "userDataWlmRtL1SupervisorPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 }
