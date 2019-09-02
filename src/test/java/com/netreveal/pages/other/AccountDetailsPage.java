@@ -17,6 +17,5 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void viewFullDetails() {
         waits.waitForElementToBeClickableAndClick(viewFullDetails);
-        //waits.waitForElementVisibility(canalDarrivee);
     }
 }

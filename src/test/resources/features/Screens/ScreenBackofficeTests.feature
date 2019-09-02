@@ -1,11 +1,11 @@
-#mvn clean verify -Dtags="@TC_SCREENS_BACKOFFICE_11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@Screens" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #
 #@NetReveal
 #@NetRevealSanity
 #@P1
 #@NoWLM
 #@MainMenu
-@Screen
+@Screens
 
 Feature: Screen back office
 

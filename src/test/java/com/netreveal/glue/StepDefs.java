@@ -40,8 +40,8 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
-    private AccountsPage accountsPage;
     private AccountDetailsPage accountDetailsPage;
+    private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AlertEntitiesPage alertEntitiesPage;
     private AllAlertsPage allAlertsPage;
