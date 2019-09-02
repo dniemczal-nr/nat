@@ -23,6 +23,8 @@ Feature: 1 Search for alerts of all possible types
       | Type/Sub-Type | <Type/Sub-Type> |
       | Alert Source  | <Alert Source>  |
     Then I see at least: "2" rows in Matching Alerts section
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | Type/Sub-Type          | Alert Source |

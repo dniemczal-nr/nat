@@ -18,3 +18,5 @@ Feature: 10 Send files from SVN via Send Test Message
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     Then The Action completed successfully message is displayed for all files from the SVN directory
+    And I am on Main Menu
+    And I log out

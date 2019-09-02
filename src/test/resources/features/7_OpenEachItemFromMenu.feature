@@ -19,6 +19,7 @@ Feature: 7 Open each item from menu
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu
     And I log out
+
     Examples:
       | page                                                                      | title                                             |
       | My Work->My Alerts->My Active Alerts                                      | EIM: My Alerts                                    |

@@ -30,6 +30,8 @@ Feature: 22 All Alerts Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
     Then On "<View>" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | User                                          | Actions                  | View               |
@@ -70,7 +72,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
@@ -78,6 +80,8 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
     Then On All Alerts screen I see TSS alert in status "<Status>"
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | User                                          | Status           | View               |
@@ -117,7 +121,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
@@ -133,6 +137,8 @@ Feature: 22 All Alerts Screen
     And I populate mandatory fields on Action Comment Section
     And I go back to All Alerts screen by clicking Save on Action Comment Section
     Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status>"
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | User                        | Status           | View               |
@@ -166,6 +172,8 @@ Feature: 22 All Alerts Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
     Then On the screen I don't see "<Actions>" link in Matching Alerts section
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | User                                          | Actions     | View               |
@@ -194,6 +202,8 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then On All Alerts screen I don't see "<Button>" button in Toolbar section
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | User                                          | Button          |
@@ -225,6 +235,8 @@ Feature: 22 All Alerts Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
     Then On "<View>" All Alerts screen I don't see "<Actions>" button in Matching Alerts section
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | User                                          | Actions           | View               |
@@ -271,7 +283,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
@@ -280,6 +292,8 @@ Feature: 22 All Alerts Screen
       | Alert Source           | Real Time              |
     And I select Assign to me option for an unlocked alert
     Then I can see logged user's "<Name>" in Assigned To field on Alert Details tab
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | User                                          | Name                                 | View               |

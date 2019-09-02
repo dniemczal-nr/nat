@@ -47,3 +47,5 @@ Feature: 12 Generate SEPA alerts versus ofac_name index
       | PACS8_ULTMTDBTRDETAILSNAME_OFAC |
       | PACS8_ULTMTCDTRNAME_OFAC        |
       | PACS8_DBTRNAME_OFAC             |
+    And I am on Main Menu
+    And I log out

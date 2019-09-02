@@ -41,6 +41,8 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     Then The transaction is described by initial values
       | Transaction ID                           | Linked As | Unlink |
       | EBE000320-535-TX20161007000000-CB01d-1.1 |           |        |
+    And I am on Main Menu
+    And I log out
 
   @13-2
   @NetReveal
@@ -69,3 +71,5 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     Then The transaction is described by initial values
       | Transaction ID                          | Linked As | Unlink |
       | EBE000320-535-TX20161007000000-CB04-1.2 | Automatic |        |
+    And I am on Main Menu
+    And I log out

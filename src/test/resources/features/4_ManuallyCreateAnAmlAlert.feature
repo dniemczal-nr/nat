@@ -71,3 +71,5 @@ Feature: 4 Manually create an AML alert
       | Alert Reason      | Money Laundering          |
       | Score             | 1                         |
     Then I see successfully created Manual Alert with alert ID, status and description
+    And I am on Main Menu
+    And I log out

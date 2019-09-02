@@ -18,3 +18,5 @@ Feature: 2 Search for any alerts
     When I open menu item: "Group Work->All Alerts"
     And I search for alerts using default search parameters
     Then I see at least: "2" rows in Matching Alerts section
+    And I am on Main Menu
+    And I log out

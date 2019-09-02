@@ -24,6 +24,9 @@ Feature: 5 Verify free text search
     When I search for "<name>" using free text search
     Then I see "<name>" as "<type>" on search results
     And I am able to open and close the show more section of the free text search
+    And I am on Main Menu
+    And I log out
+
     Examples:
       | name                      | type     |
       | AMERY MEDLOCK             | Customer |

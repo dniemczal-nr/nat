@@ -32,7 +32,7 @@ Feature: 21 Alert Details Screen
     And I switch My Active Alerts screen view to "<View>"
     Then On "<View>" My Alerts screen I don't see "<Action>" button in Matching Alerts section
     And I am on Main Menu
-    And I am logging out
+    And I log out
     Examples:
       | User                                          | Action                   | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
@@ -72,7 +72,7 @@ Feature: 21 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
@@ -87,7 +87,7 @@ Feature: 21 Alert Details Screen
     And I populate mandatory fields on Action Comment Section
     Then I go back to All Alerts screen by clicking Save on Action Comment Section
     When I am on Main Menu
-    And I am logging out
+    And I log out
     When I open NetReveal Environment
     And I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -96,7 +96,7 @@ Feature: 21 Alert Details Screen
     And On My Active Alerts screen I set Created Between From date to "01/01/2018"
     Then On My Alerts screen I see TSS alert in status "<Status>"
     And I am on Main Menu
-    And I am logging out
+    And I log out
     Examples:
       | User                                          | Status           | View               | Name                                 |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Generic            | A L1_ON                              |
@@ -140,7 +140,7 @@ Feature: 21 Alert Details Screen
     And I switch My Active Alerts screen view to "<View>"
     Then On the screen I don't see "<Action>" link in Matching Alerts section
     And I am on Main Menu
-    And I am logging out
+    And I log out
     Examples:
       | User                                          | Action      | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
@@ -173,7 +173,7 @@ Feature: 21 Alert Details Screen
     And I switch My Active Alerts screen view to "<View>"
     Then On "<View>" My Alerts screen I don't see "<Actions>" button in Matching Alerts section
     And I am on Main Menu
-    And I am logging out
+    And I log out
     Examples:
       | User                                          | Actions           | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
@@ -219,7 +219,7 @@ Feature: 21 Alert Details Screen
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     Then On My Alerts screen I don't see "<Button>" button in Toolbar section
     And I am on Main Menu
-    And I am logging out
+    And I log out
     Examples:
       | User                                          | Button          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | My Cases        |

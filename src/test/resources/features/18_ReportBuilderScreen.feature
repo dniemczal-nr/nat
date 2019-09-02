@@ -28,7 +28,8 @@ Feature: 18 Report Builder screen
     And I am on Main Menu
     And I can open menu item: "Command And Control->Report Builder"
     And I am on Main Menu
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Supervisor                   |
