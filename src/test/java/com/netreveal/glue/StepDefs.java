@@ -243,7 +243,6 @@ public class StepDefs {
 
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         commonNetRevealPage.checkPageHeaderEquals(title);
     }
 
@@ -923,7 +922,6 @@ public class StepDefs {
 
     @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
     public void iAssertThatTheScreenIdOfThePageContains(String title) {
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         commonNetRevealPage.checkPageFooterEquals(title);
     }
 
