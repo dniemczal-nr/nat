@@ -233,9 +233,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(description);
     }
 
-    /**
-     * @param column
-     */
     public void selectColumnToBeVisible(String column) {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement customerRiskRateCheckbox = driver.findElement(By.xpath(checkboxPath));
@@ -262,9 +259,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(customerRiskRateLabel);
     }
 
-    /**
-     * @param column
-     */
     public void selectColumnToBeInvisible(String column) {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement customerRiskRateCheckbox = driver.findElement(By.xpath(checkboxPath));
@@ -288,9 +282,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementInvisibility(customerRiskRateCheckbox);
     }
 
-    /**
-     * @param column
-     */
     public boolean isColumnVisible(String column) {
         String columnPath = "//div[text()=\"" + column + "\"]";
         return utils.isElementPresent(By.xpath(columnPath));
