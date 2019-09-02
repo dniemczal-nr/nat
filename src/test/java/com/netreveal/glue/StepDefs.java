@@ -27,7 +27,6 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.By;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -244,15 +243,8 @@ public class StepDefs {
 
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
-        Utils utils = new Utils();
-        if (!title.equals("")) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
-        } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
-                || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
-        } else {
-            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
-        }
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.checkPageHeaderEquals(title);
     }
 
     @When("^I search for \"(.*)\" using free text search$")
@@ -931,15 +923,8 @@ public class StepDefs {
 
     @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
     public void iAssertThatTheScreenIdOfThePageContains(String title) {
-        Utils utils = new Utils();
-        if (!title.equals("")) {
-            assertThat(commonNetRevealPage.getFooter().getText().contains(title));
-        } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
-                || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
-        } else {
-            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
-        }
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.checkPageFooterEquals(title);
     }
 
     @When("^I am providing and submitting a search criteria on Accounts:$")
