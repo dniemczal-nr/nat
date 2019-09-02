@@ -39,11 +39,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
     private WebElement alertAssignee;
 
+    @FindBy(xpath = "//div[@id=\"AML__ManualAlertDetails_v32__AML__PeopleAndDates_RO_v32\"]"
+            + "//span[contains(@class,'fieldspan_AML__AlertLastUpdatedOn_RO_v32')]")
+    private WebElement alertLastUpdatedOnDate;
+
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60")
     private WebElement auditLogLink;
 
     @FindBy(id = "F_AML_uLinkToNewCase_spanicon")
     private WebElement linkToNewCaseButton;
+
+    @FindBy(id = "F_AML_uReopen_spanicon")
+    private WebElement reopenActionButton;
 
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
@@ -271,5 +278,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickLinkToNewCaseButton() {
         waits.waitForElementToBeClickableAndClick(linkToNewCaseButton);
+    }
+
+    public String getLastUpdatedOnDate() {
+        try {
+            waits.waitForElementVisibility(alertLastUpdatedOnDate, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertLastUpdatedOnDate);
+        return alertLastUpdatedOnDate.getText();
+    }
+
+    public void clickReopenActionButton() {
+        waits.waitForElementToBeClickableAndClick(reopenActionButton);
     }
 }

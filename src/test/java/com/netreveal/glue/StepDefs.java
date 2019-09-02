@@ -689,6 +689,15 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am searching for an alert with ID on all alerts page$")
+    public void iAmSearchingForAlertWithIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String id = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField(id);
+        allAlertsPage.clickSearch();
+    }
+
     @Then("^I assert that Scenario Name popup on all alerts page contains more than \"(.*)\" characters$")
     public void iAssertThatScenarioNamePopupOnAllAlertsPageContainsMoreThanCharacters(String numberOfChars) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -1141,5 +1150,39 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.getAlertId())
                 .matches(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+    }
+
+    @When("^I search for and select the alert on Workload L1$")
+    public void iSearchForAndSelectTheAlertOnWorkloadL1() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.selectAlertFromWorkloadL1(alertId);
+    }
+
+    @And("^I select searched alert$")
+    public void iSelectSearchedAlert() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectSearchedAlertFromTheList(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+    }
+
+    @And("^I am on Alert Details Page and I check Last Updated On date$")
+    public void iAmOnAlertDetailsPageAndICheckLastUpdatedOnDate() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.date,
+                alertDetailsManualPage.getLastUpdatedOnDate());
+    }
+
+    @And("^I am on Alert Details Page and I click Reopen Action Button$")
+    public void iAmOnAlertDetailsPageAndIClickReopenActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickReopenActionButton();
+    }
+
+    @Then("^I assert that Last Updated On date is different$")
+    public void iAssertThatLastUpdatedOnDateIsDifferent() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.getLastUpdatedOnDate()).isNotEqualTo(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.date));
     }
 }

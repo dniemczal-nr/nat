@@ -2,103 +2,48 @@
 
 @Test
 
-Feature: BGL Tests
-  Description: For test purpose only!
+Feature: EBE000407-77
+  Description: Alert / Case aging not updated when performing the action "Reopen"
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: B.2 - Assign to me
+  Scenario: EBE000407-77 Check if Last Updated On updated on Reopen action
     When I log into NetReveal as "l1_analyst_rpb"
-    And At Home Page I switch to "New Alerts L1" tab
-    And I select the first alert from New Alerts L1
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    And I search for a customer using Customer ID: "%"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value              |
+      | Description   | AutoTest           |
+      | Type/Sub-Type | CA - Non Sensitive |
+      | Score         | 8888               |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
     Then I am on Alert Details Page and I assign the alert to myself
-    Then I assert that the alert properties are correct:
-      | Status      | Assigned            |
-      | Assigned To | Demo L1 Analyst RPB |
-    Then I assert that action is visible in audit log and has correct data:
-      | Action      | Assign to me        |
-      | PerformedBy | Demo L1 Analyst RPB |
+    Then I am on Alert Details Page and I complete Analysis section
+    And I click close button from Key Actions
+    Then I provide reason and comment and click save button:
+      | Reason  | Other    |
+      | Comment | AutoTest |
     Then I am on Main Menu
-    And I open menu item: "My Work->Home"
-    Then I assert that the alert is correctly displayed on Home Page Sections:
-      | My Active Alerts | Visible     |
-      | New Alerts L1    | Not Visible |
+    And I am logging out
+    When I log into NetReveal as "l1_supervisor_rpb"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert
+    And I am on Alert Details Page and I check Last Updated On date
+    And I am on Alert Details Page and I click Reopen Action Button
+    And I provide reason and comment and click save button:
+      | Reason  | Other    |
+      | Comment | AutoTest |
+    Then I assert that Last Updated On date is different
     Then I am on Main Menu
     And I am logging out
 
-  Scenario: B.3 - Escalate (B.2)
-    When I log into NetReveal as "l1_analyst_rpb"
-    And At Home Page I switch to "New Alerts L1" tab
-    And I select the first alert from New Alerts L1
-    Then I am on Alert Details Page and I assign the alert to myself
-    Then I am on Alert Details Page and I complete Analysis section
-    And I click Escalate button from Key Actions
-    Then I provide reason and comment and click save button:
-      | Reason  | Deemed suspicious by Level 1 |
-      | Comment | AutoTest                     |
-    Then I assert that the alert properties are correct:
-      | Status      | Escalated            |
-      | Assigned To | Tech L2 Investigator |
-    And I assert that action is visible in audit log and has correct data:
-      | Action      | Analysis            |
-      | Comment     | AutoTest            |
-      | PerformedBy | Demo L1 Analyst RPB |
-    And I assert that action is visible in audit log and has correct data:
-      | Action      | Escalate                     |
-      | Comment     | AutoTest                     |
-      | PerformedBy | Demo L1 Analyst RPB          |
-      | Reason      | Deemed suspicious by Level 1 |
-    Then I am on Main Menu
-    And I open menu item: "My Work->Home"
-    Then I assert that the alert is correctly displayed on Home Page Sections:
-      | My Active Alerts | Not Visible |
-    Then I am on Main Menu
-    And I am logging out
-
-  Scenario: B.4 - Link to New Case (B.2, B.3)
-    When I log into NetReveal as "l1_analyst_rpb"
-    And At Home Page I switch to "New Alerts L1" tab
-    And I select the first alert from New Alerts L1
-    Then I am on Alert Details Page and I assign the alert to myself
-    Then I am on Alert Details Page and I complete Analysis section
-    And I click Escalate button from Key Actions
-    Then I provide reason and comment and click save button:
-      | Reason  | Deemed suspicious by Level 1 |
-      | Comment | AutoTest                     |
-    Then I am on Main Menu
-    And I am logging out
-    When I log into NetReveal as "l2_investigator"
-    And At Home Page I switch to "New Escalated Alerts L2" tab
-    And I search for and select the alert on New Escalated Alerts L2
-    And I click Link Alert to New Case button from Key Actions
-    Then I create a new case with the following data:
-      | field             | value               |
-      | Name              | AutoTest            |
-      | Description       | AutoTest            |
-      | Type/Sub-Type     | AML - SA Compliance |
-      | Organization Unit | BNPP Fortis         |
-    Then The case is created and I am on alert details page
-    Then I assert that the alert properties are correct:
-      | Status      | Linked               |
-      | Assigned To | Demo L2 Investigator |
-      | Type/Sub-Type | CA - Non Sensitive   |
-    And I assert that action is visible in audit log and has correct data:
-      | Action      | Link to New Case          |
-      | PerformedBy | Demo L2 Investigator      |
-      | ToStatus    | Linked                    |
-      | Reason      | Linked to New Case (auto) |
-    Then I am on Main Menu
-    And I open menu item: "My Work->Home"
-    Then I assert that the alert is correctly displayed on Home Page Sections:
-      | New Escalated Alerts L2 | Not Visible |
-    Then I am on Main Menu
-    And I open menu item: "My Work->Home"
-    And At Home Page I switch to "My Active Cases" tab
-    Then I assert that new case is displayed on My Active Cases tab
-    ### todo: more validation here
-    Then I am on Main Menu
-    And I am logging out
+    #TODO: same thing for cases
 
 
     

@@ -49,14 +49,20 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
     private WebElement caseNameInputSearch;
 
-    //@FindBy(id = "load")
-    //private WebElement loadBlock;
-
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2row0")
     private WebElement newEscalatedAlertRow0AsIndicator;
 
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2F_AML_GetNextAlertL2_Btn9_spanicon")
     private WebElement newEscalatedAlertsL2GetNextAlertButton;
+
+    @FindBy(id = "F_EIM_WorkloadL1tab")
+    private WebElement workloadL1Tab;
+
+    @FindBy(xpath = "//table[@id=\"F_EIM_WorkloadL1_interactiveListTable\"]/tbody")
+    private WebElement workloadL1TabBody;
+
+    @FindBy(id = "F_EIM_WorkloadL1_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AlertId_2_2_3_filterCell_0")
+    private  WebElement workloadL1AlertIdInputSearch;
 
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
@@ -168,9 +174,31 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "My Active Cases":
                 waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
                 break;
+            case "Workload L1":
+                waits.waitForElementToBeClickableAndClick(workloadL1Tab);
+                break;
             default:
                 throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
         }
+    }
+
+    public String selectTheFirstAlertOnWorkloadL1Tab() throws Exception {
+        waits.waitForElementVisibility(workloadL1TabBody);
+        List<WebElement> alerts = workloadL1TabBody.findElements(
+                By.xpath(".//td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("Exception: "
+                    + "Workload L1 table contains no alerts or the program couldn't find any!");
+        }
+        String alertId = alerts.get(0).getText();
+        alerts.get(0).click();
+        return alertId;
+    }
+
+    public String selectAlertFromWorkloadL1(String alertId) throws Exception {
+        waits.waitForElementVisibility(workloadL1AlertIdInputSearch);
+        workloadL1AlertIdInputSearch.sendKeys(alertId);
+        return selectTheFirstAlertOnWorkloadL1Tab();
     }
 
     public String selectTheFirstAlertOnMyActiveAlertsTab() throws Exception {

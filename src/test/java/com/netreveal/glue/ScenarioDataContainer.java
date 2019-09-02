@@ -10,7 +10,8 @@ public class ScenarioDataContainer {
     //List of parameters that can be saved in scenarioContainer
     public enum Property {
         alertId,
-        caseId
+        caseId,
+        date
     }
 
     public void newEmptyScenarioContainer() {

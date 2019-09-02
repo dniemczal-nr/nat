@@ -123,6 +123,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return driver.findElements(By.xpath(listXpath));
     }
 
+    public void selectSearchedAlertFromTheList(String id) throws Exception {
+        waits.waitForElementVisibility(
+                By.xpath("//*[@id=\"EIM_AlertsSearchResults_interactiveListTable\"]/tbody"));
+        List<WebElement> alerts = alertsSearchResultsTable.findElements(
+                By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("Alert search result table contains no alerts!");
+        }
+        waits.waitForElementToBeClickableAndClick(alerts.get(0));
+    }
+
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         new Select(elementDropdown).selectByVisibleText(value);
     }
