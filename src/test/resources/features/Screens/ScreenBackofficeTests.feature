@@ -25,7 +25,6 @@ Feature: Screen back office
     And I click on "1" account id link on Accounts
     Then I assert that the screen ID of the page contains: "EIM_Case_SubjectAccountDetails"
 
-
   @TC_SCREENS_BACKOFFICE_36
   Scenario: TC_SCREENS_BACKOFFICE_36
     When I log into NetReveal as "admin"
@@ -39,3 +38,21 @@ Feature: Screen back office
     Then I assert that the screen ID of the page contains: "EIM_Case_SubjectAccountDetails"
     When I select view full details on Account Details
     Then I assert that the screen ID of the page contains: "EIM_Account_DetailsFullFacts"
+
+  @TC_SCREENS_BACKOFFICE_11
+  Scenario: TC_SCREENS_BACKOFFICE_11
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    Then I assert that the title of the page contains: "EIM: Search Subjects"
+    When I am providing and submitting a search criteria on Customers:
+     | field         | value             |
+     | Customer Name | %A%               |
+     | Customer Type | Personne Physique |
+    And I click on "1" account id link on Customers
+    Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
+    When I select "Exemptions" tab on Personal Customer Summary screen
+    Then I assert that the screen ID of the page contains: "EIM_Customer_Exemptions"
+    And I assert that the "ListeExemptionPays_S18 (AML - Suspicious Activity)" option is visible on the Customer Exemptions Exempt List
+    And I assert that the Country field is visible on the Customer Exemptions screen
+    And I assert that the Reason field is not visible on the Customer Exemptions screen

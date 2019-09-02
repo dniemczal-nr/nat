@@ -166,4 +166,19 @@ public class SimpleSupport {
             accounts.setValues(field, value);
         }
     }
+
+    private Customers customers;
+
+    public Customers getCustomers() {
+        return customers;
+    }
+
+    public void setCustomers(List<Map<String, String>> list) {
+        customers = new Customers();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            customers.setValues(field, value);
+        }
+    }
 }

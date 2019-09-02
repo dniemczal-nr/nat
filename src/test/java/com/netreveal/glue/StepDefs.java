@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.CustomersPage;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
@@ -56,6 +57,7 @@ public class StepDefs {
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
+    private CustomersPage customersPage;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
@@ -959,5 +961,32 @@ public class StepDefs {
     public void iSelectViewFullDetailsOnAccountDetailsScreen() {
         accountDetailsPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailsPage.viewFullDetails();
+    }
+
+    @When("^I am providing and submitting a search criteria on Customers:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCustomers(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAccounts(list);
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.fillAccountsFields(simpleSupport.getCustomers(), list);
+        customersPage.clickSearch();
+    }
+
+    @When("^I click on \"(.*)\" account id link on Customers")
+    public void iClickOnFirstAlertLinkOnCustomers(String row) {
+        customersPage.openCustomerFromListWithRow(row);
+    }
+
+    @When("^I select \"(.*)\" tab on Personal Customer Summary screen$")
+    public void iSelectTabOnPersonalCustomerSummaryScreen(String tab) {
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        personalCustomerSummaryPage.selectTab(tab);
+    }
+
+    @Then("^I assert that the \"(.*)\" option is visible on the Customer Exemptions Exempt List")
+    public void iAssertThatTheOptionIsVisibleOnCustomerExemptionsExemptList(String option) {
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        assertThat(personalCustomerSummaryPage.isOrgUnitOptionPresentAndSelect(option)).isTrue();
     }
 }
