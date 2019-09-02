@@ -151,4 +151,34 @@ public class SimpleSupport {
         alertDetails = new AlertDetails();
         alertDetails.setValues(type, value);
     }
+
+    private Accounts accounts;
+
+    public Accounts getAccounts() {
+        return accounts;
+    }
+
+    public void setAccounts(List<Map<String, String>> list) {
+        accounts = new Accounts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            accounts.setValues(field, value);
+        }
+    }
+
+    private Customers customers;
+
+    public Customers getCustomers() {
+        return customers;
+    }
+
+    public void setCustomers(List<Map<String, String>> list) {
+        customers = new Customers();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            customers.setValues(field, value);
+        }
+    }
 }

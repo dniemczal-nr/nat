@@ -135,10 +135,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return driver.findElements(By.xpath(listXpath));
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        new Select(elementDropdown).selectByVisibleText(value);
-    }
-
     /**
      * @param mapList
      */
@@ -151,11 +147,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 switch (field) {
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropDown);
-                        selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
+                        utils.selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
                         break;
                     case "Alert Source":
                         waits.waitForElementVisibility(alertSourceDropDown);
-                        selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+                        utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
                         break;
                     case "Alert ID":
                         waits.waitForElementVisibility(searchAlertId);
@@ -416,7 +412,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             supplementaryAttributes.click();
         }
         waits.waitForElementVisibility(typeSubTypeDropDownSelect);
-        selectElementByVisibleText(typeSubTypeDropDownSelect, type);
+        utils.selectElementByVisibleText(typeSubTypeDropDownSelect, type);
     }
 
     public boolean theAlertStatusIs(String alertId, String status) {

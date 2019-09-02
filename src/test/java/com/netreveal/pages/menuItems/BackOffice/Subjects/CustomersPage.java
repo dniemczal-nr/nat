@@ -1,0 +1,83 @@
+package com.netreveal.pages.menuItems.BackOffice.Subjects;
+
+import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Customers;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+import java.util.List;
+import java.util.Map;
+
+public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
+    public static CustomersPage initCustomersPage() {
+        return new CustomersPage().get();
+    }
+
+    @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
+    private WebElement customerName;
+
+    @FindBy(id = "Rechercher_spanicon")
+    private WebElement rechercherButton;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
+    @FindBy(id = "EIM_SearchCustomer__CUSTOMER_TYPE_CODE")
+    private WebElement customerType;
+
+    @FindBy(id = "EIM_SearchCustomer__ACTIVE_FLAG")
+    private WebElement activeFlag;
+
+    @FindBy(id = "EIM_OtherCustAttributesPartition")
+    private WebElement otherCustomerAttributesPartition;
+
+    /**
+     *
+     */
+    public void fillAccountsFields(Customers customers, List<Map<String, String>> mapList) {
+        openAdditionalAttributesSection();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Account Number":
+                    case "Nom du client":
+                        waits.waitForElementVisibility(customerName);
+                        customerName.sendKeys(customers.getCustomerName());
+                        break;
+                    case "Customer Type":
+                    case "Type personne":
+                        waits.waitForElementVisibility(customerType);
+                        utils.selectElementByVisibleText(customerType, customers.getCustomerType());
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    public void openAdditionalAttributesSection() {
+        if (!customerType.isDisplayed()) {
+            otherCustomerAttributesPartition.click();
+        }
+    }
+
+    public void clickSearch() {
+        if (utils.isElementPresent(searchButton)) {
+            searchButton.click();
+        } else {
+            rechercherButton.click();
+        }
+    }
+
+    public void openCustomerFromListWithRow(String row) {
+        String path =
+                "(//td[contains(concat(' ',normalize-space(@class),' '),' CUSTOMER_NAME')]/a[" + row + "])";
+        waits.waitForElementVisibility(By.xpath(path));
+        WebElement selectedAccount = driver.findElement(By.xpath(path));
+        selectedAccount.click();
+    }
+}

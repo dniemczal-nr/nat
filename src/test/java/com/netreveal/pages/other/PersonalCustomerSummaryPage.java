@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCustomerSummaryPage> {
     public static PersonalCustomerSummaryPage initPersonalCustomerSummaryPage() {
@@ -37,6 +38,15 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     @FindBy(id = "EIM_CustTransSearchPersonal__EIM_CustomerTransSearchPersonal_searchFrom__FROM")
     private WebElement customerTransactionsSearchPersonalSearchFrom;
 
+    @FindBy(id = "EIM_CustExemptCustomer__SHARED_LIST_ID")
+    private WebElement customerExemptList;
+
+    @FindBy(id = "EIM_CustExemptCustomer__COUNTRY_S18")
+    private WebElement customerCountry;
+
+    @FindBy(id = "EIM_CustExemptCustomer__EIM_CustExemptCustomerExpiryDate")
+    private WebElement newExpiryDate;
+
     public void searchTransaction(String transactionId) {
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
         waits.waitForElementToBeClickableAndClick(customerTransactionListPersonalTab);
@@ -65,5 +75,27 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     public String getAmountInOperationCurrencyValue() {
         waits.waitForElementVisibility(amountInOperationCurrencyValueFromTable);
         return amountInOperationCurrencyValueFromTable.getText().replaceAll("\\s", "");
+    }
+
+    public void selectTab(String tab) {
+        WebElement element = driver.findElement(
+                By.xpath("//ul[@class=\"tabs multipleTabs\"]//a[contains(text(),\"" + tab + "\")]"));
+        waits.waitForElementToBeClickableAndClick(element);
+    }
+
+    public boolean isOrgUnitOptionPresentAndSelect(String option) {
+        try {
+            new Select(customerExemptList).selectByVisibleText(option);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isCountryFieldVisible() {
+        if (!utils.isElementPresent(customerCountry)) {
+            return false;
+        }
+        return true;
     }
 }

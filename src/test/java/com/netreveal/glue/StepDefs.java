@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.CustomersPage;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
@@ -26,7 +27,6 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.By;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -39,6 +39,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
+    private AccountDetailsPage accountDetailsPage;
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private AlertEntitiesPage alertEntitiesPage;
@@ -55,6 +56,7 @@ public class StepDefs {
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
+    private CustomersPage customersPage;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
@@ -241,15 +243,7 @@ public class StepDefs {
 
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
-        Utils utils = new Utils();
-        if (!title.equals("")) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
-        } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
-                || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
-        } else {
-            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
-        }
+        commonNetRevealPage.checkPageHeaderEquals(title);
     }
 
     @When("^I search for \"(.*)\" using free text search$")
@@ -924,5 +918,63 @@ public class StepDefs {
     public void iAssertThatModificationOfCaseFieldsIsForbidden() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAccessToCaseModificationForbidden()).isTrue();
+    }
+
+    @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
+    public void iAssertThatTheScreenIdOfThePageContains(String title) {
+        commonNetRevealPage.checkPageFooterEquals(title);
+    }
+
+    @When("^I am providing and submitting a search criteria on Accounts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAccounts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAccounts(list);
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.fillAccountsFields(simpleSupport.getAccounts(), list);
+        accountsPage.clickSearch();
+    }
+
+    @When("^I click on \"(.*)\" account id link on Accounts")
+    public void iClickOnFirstAlertLinkOnAccounts(String row) {
+        accountsPage.openAccountFromListWithRow(row);
+    }
+
+    @When("^I select view full details on Account Details")
+    public void iSelectViewFullDetailsOnAccountDetailsScreen() {
+        accountDetailsPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailsPage.viewFullDetails();
+    }
+
+    @When("^I am providing and submitting a search criteria on Customers:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCustomers(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCustomers(list);
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.fillAccountsFields(simpleSupport.getCustomers(), list);
+        customersPage.clickSearch();
+    }
+
+    @When("^I click on \"(.*)\" account id link on Customers")
+    public void iClickOnFirstAlertLinkOnCustomers(String row) {
+        customersPage.openCustomerFromListWithRow(row);
+    }
+
+    @When("^I select \"(.*)\" tab on Personal Customer Summary screen$")
+    public void iSelectTabOnPersonalCustomerSummaryScreen(String tab) {
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        personalCustomerSummaryPage.selectTab(tab);
+    }
+
+    @Then("^I assert that the \"(.*)\" option is visible on the Customer Exemptions Exempt List")
+    public void iAssertThatTheOptionIsVisibleOnCustomerExemptionsExemptList(String option) {
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        assertThat(personalCustomerSummaryPage.isOrgUnitOptionPresentAndSelect(option)).isTrue();
+    }
+
+    @Then("^I assert that the Country field on the Customer Exemptions screen is visible$")
+    public void iAssertThatTheCountryFieldOnTheCustomerExemptionsScreenIsVisible() {
+        assertThat(personalCustomerSummaryPage.isCountryFieldVisible()).isTrue();
     }
 }
