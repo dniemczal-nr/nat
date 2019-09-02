@@ -1,6 +1,7 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
@@ -69,4 +70,6 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         getFtsSearchTextBox().sendKeys(name);
         getFtsSearchButton().click();
     }
+
+    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 }

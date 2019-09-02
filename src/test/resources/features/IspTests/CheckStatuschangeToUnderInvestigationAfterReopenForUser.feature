@@ -55,7 +55,7 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>"
     And I am clicking on Case Name to see Case Details
-    Then And I not able to select key action type: "Reopen" depending on the "<status>"
+    Then And I not able to select key action type: "Reopen"
     And I am on Main Menu
     Then I am logging out
 

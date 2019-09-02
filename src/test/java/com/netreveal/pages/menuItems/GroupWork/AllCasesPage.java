@@ -8,8 +8,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
@@ -113,11 +111,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private CaseDetailsPage caseDetailsPage;
 
     public boolean isAppropriateCaseIdPresent() throws IOException {
-        String caseIdForTestCaseWithCrone = "caseIdForTestCaseWithCrone.txt";
-        BufferedReader reader = new BufferedReader(new FileReader(caseIdForTestCaseWithCrone));
-        String caseId = reader.readLine();
-        reader.close();
-        String path = "//*[contains(text(),'" + caseId + "')]";
+        System.out.println(scenarioDataContainer.getValue("caseId"));
+        String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("caseId") + "')]";
         waits.waitForElementVisibility(By.xpath(path));
         try {
             if (utils.isElementPresent(By.xpath(path))) {

@@ -7,8 +7,6 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.util.NoSuchElementException;
 
@@ -67,11 +65,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML__uReopenFromNotSuspicious_spanicon")
     private WebElement reopenButtonStatusProposedAsNotSuspicious;
 
-    @FindBy(id = "EIM__uCloseCaseQA_spanicon")
-    private WebElement closeButton;
-
     @FindBy(id = "AML__uStoreAsNotSuspicious_spanicon")
     private WebElement storeAsNotSuspiciousButton;
+
+    @FindBy(id = "AML__uAML__uStoreAsNotSuspicious2_spanicon")
+    private WebElement storeAsNotSuspiciousButtonProposedAsSuspicious;
+
+    @FindBy(id = "EIM__uCloseCaseQA_spanicon")
+    private WebElement closeButton;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
     private WebElement proposeAsCommentField;
@@ -215,7 +216,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 keyAction(closeButton);
                 break;
             case "Store as Not Suspicious":
-                keyAction(storeAsNotSuspiciousButton);
+                if (status.equals("Proposed as Suspicious")) {
+                    keyAction(storeAsNotSuspiciousButtonProposedAsSuspicious);
+                } else if (status.equals("Proposed as Not Suspicious")) {
+                    keyAction(storeAsNotSuspiciousButton);
+                }
                 break;
             case "Reopen":
                 if (status.equals("Proposed as Suspicious")) {
@@ -277,7 +282,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
     }
 
-    public boolean isCorrectButtonUnpresent(String action, String status) {
+    public boolean isCorrectButtonUnpresent(String action) {
         try {
             switch (action) {
                 case "Propose as Suspicious":
@@ -299,6 +304,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     } else {
                         return true;
                     }
+                case "Store as Not Suspicious":
+                    if (storeAsNotSuspiciousButton.isEnabled()) {
+                        return false;
+                    } else {
+                        return true;
+                    }
                 default:
                     System.out.println("Action not found");
                     return true;
@@ -311,9 +322,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void getCaseIdFromMainContent() throws IOException {
         waits.waitForElementVisibility(mainContent);
         String caseId = mainContent.getText().substring(37,47);
-        BufferedWriter writer = new BufferedWriter(new FileWriter("caseIdForTestCaseWithCrone"));
-        writer.write(caseId);
-        writer.close();
+        scenarioDataContainer.putValue("caseId", caseId);
     }
 
     public void letSleep(int seconds) throws InterruptedException {

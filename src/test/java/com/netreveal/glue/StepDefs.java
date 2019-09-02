@@ -965,10 +965,10 @@ public class StepDefs {
         assertThat(caseDetailsPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    @Then("^And I not able to select key action type: \"([^\"]*)\" depending on the \"([^\"]*)\"$")
-    public void andINotAbleToSelectKeyActionTypeDependingOnTheStatus(String action, String status) {
+    @Then("^And I not able to select key action type: \"([^\"]*)\"$")
+    public void andINotAbleToSelectKeyActionTypeDependingOnTheStatus(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isCorrectButtonUnpresent(action, status)).isTrue();
+        assertThat(caseDetailsPage.isCorrectButtonUnpresent(action)).isTrue();
     }
 
     @And("^I am getting Case ID from main content$")

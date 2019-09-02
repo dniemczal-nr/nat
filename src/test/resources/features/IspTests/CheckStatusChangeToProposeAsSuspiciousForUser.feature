@@ -55,7 +55,7 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Under Investigation"
     And I am clicking on Case Name to see Case Details
-    Then And I not able to select key action type: "<action type>" depending on the "<action type>"
+    Then And I not able to select key action type: "<action type>"
     And I am on Main Menu
     Then I am logging out
 
