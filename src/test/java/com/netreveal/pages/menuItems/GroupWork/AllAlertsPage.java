@@ -94,10 +94,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "WLM_AlertsSearch__AT_DATASOURCE_ID")
     private WebElement dataSourceDropDownWLM;
 
-    @FindBy(xpath = sGenericTableXpath)
+    @FindBy(xpath = "//table[@id=\"NORD_EIM_AlertsSearchResult_interactiveListTable\"]//tbody")
     private WebElement genericViewTable;
 
-    @FindBy(xpath = sWlmTableXpath)
+    @FindBy(xpath = "//table[@id=\"NORDWLM_AlertsSearchResults_interactiveListTable\"]//tbody")
     private WebElement wlmViewTable;
 
     @FindBy(id = "NORD_EIM_AlertsSearchResult_interactiveListTable_previous")
@@ -186,12 +186,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default previous ui-state-disabled']")
     private WebElement previousPageDisabled;
-
-    private static final String sGenericTableXpath = "//table[@id=\"NORD_EIM_AlertsSearchResult"
-            + "_interactiveListTable\"]//tbody";
-
-    private static final String sWlmTableXpath = "//table[@id=\"NORDWLM_AlertsSearchResults_interactiveListTable\"]"
-            + "//tbody";
 
     public void clickSearch() {
         searchButton.click();
@@ -381,22 +375,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         } catch (Exception ignored) {
         }
-    }
-
-    private String getTableXpathByView(String viewName) {
-        String xPath = "";
-        switch (viewName) {
-            case "View: Generic":
-                xPath = sGenericTableXpath;
-                break;
-            case "View: Watch List Manager":
-                xPath = sWlmTableXpath;
-                break;
-            default:
-                System.out.println("Available views: Generic, Watch List Manager");
-                break;
-        }
-        return xPath;
     }
 
     private String getAlertStatusByView(String viewName) {
