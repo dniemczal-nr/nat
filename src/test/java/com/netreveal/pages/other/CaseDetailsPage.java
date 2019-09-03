@@ -121,41 +121,36 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 waits.waitForElementVisibility(investigationTextArea);
                 if (investigationTextArea.getText().isEmpty()) {
                     investigationTextArea.sendKeys(sectionName + " test narrative");
+                    waits.waitForElementToBeClickableAndClick(investigationSaveButton);
+                    waits.waitForElementVisibility(successLabel);
+                    note = getInvestigationNote();
                 } else {
-                    investigationTextArea.clear();
-                    investigationTextArea.sendKeys(sectionName + " test narrative updated");
+                    while (!note.equals(sectionName + " test narrative updated")) {
+                        investigationTextArea.clear();
+                        investigationTextArea.sendKeys(sectionName + " test narrative updated");
+                        waits.waitForElementToBeClickableAndClick(investigationSaveButton);
+                        waits.waitForElementVisibility(successLabel);
+                        note = getInvestigationNote();
+                    }
                 }
-                try {
-                    Thread.sleep(5000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                waits.waitForElementToBeClickableAndClick(investigationSaveButton);
-                waits.waitForElementVisibility(successLabel);
-                try {
-                    Thread.sleep(5000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                note = getInvestigationNote();
                 break;
             case "sar":
                 waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
                 waits.waitForElementVisibility(sarNarrativeTextArea);
                 if (sarNarrativeTextArea.getText().isEmpty()) {
                     sarNarrativeTextArea.sendKeys(sectionName + " test narrative");
+                    waits.waitForElementToBeClickableAndClick(sarSaveButton);
+                    waits.waitForElementVisibility(successLabel);
+                    note = getSarNote();
                 } else {
-                    sarNarrativeTextArea.clear();
-                    sarNarrativeTextArea.sendKeys(sectionName + " test narrative updated");
+                    while (!note.equals(sectionName + " test narrative updated")) {
+                        sarNarrativeTextArea.clear();
+                        sarNarrativeTextArea.sendKeys(sectionName + " test narrative updated");
+                        waits.waitForElementToBeClickableAndClick(sarSaveButton);
+                        waits.waitForElementVisibility(successLabel);
+                        note = getSarNote();
+                    }
                 }
-                waits.waitForElementToBeClickableAndClick(sarSaveButton);
-                waits.waitForElementVisibility(successLabel);
-                try {
-                    Thread.sleep(5000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                note = getSarNote();
                 break;
             default:
                 note = "";

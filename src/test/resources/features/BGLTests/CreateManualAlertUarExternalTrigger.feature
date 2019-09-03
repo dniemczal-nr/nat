@@ -17,10 +17,10 @@ Feature: Create Manual Alert (UAR External Trigger)
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
     Then I assert that there are 2 options on the Alert Category drop down list BGL Create Alert Page
-    Then I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:
+    And I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:
       | Questions CFI |
       | Other         |
-    Then I am on Main Menu
+    And I am on Main Menu
     And I am logging out
 
   Scenario: B.1 - Manual Alert Creation
@@ -38,13 +38,13 @@ Feature: Create Manual Alert (UAR External Trigger)
     And I assert that new alert properties are correct:
       | status     | Escalated            |
       | assignedTo | Tech L2 Investigator |
-    Then I assert that action is visible in audit log and has correct data:
+    And I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert      |
       | PerformedBy | Demo L2 Investigator |
-    Then I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts        | Not Visible |
       | New Escalated Alerts L2 | Visible     |
-    Then I am on Main Menu
+    And I am on Main Menu
     And I am logging out

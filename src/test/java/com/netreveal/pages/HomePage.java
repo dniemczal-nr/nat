@@ -98,12 +98,23 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             alert = null;
             nextButton = null;
             try {
-                waits.waitForElementInvisibility(load);
-                WebElement buttons = contextDiv.findElement(
-                        By.xpath(".//div[contains(@id,\"sectionContent-section\")]/form[2]/table/tbody/tr/td"));
-                waits.waitForElementVisibility(buttons);
+                waits.waitForElementVisibility(
+                        By.xpath("//div[@class=\"sectionContent\"]/div[@class='nodata']"), 4);
+                throw new Exception("The list contains no alerts!");
             } catch (Exception e) {
-                //System.out.println("continue");
+                //ignore
+            }
+
+            try {
+                waits.waitForElementInvisibility(load);
+                WebElement tableBody = contextDiv.findElement(By.xpath(".//tbody"));
+                waits.waitForElementVisibility(tableBody, 2);
+
+                //WebElement buttons = contextDiv.findElement(
+                //        By.xpath(".//div[contains(@id,\"sectionContent-section\")]/form[2]/table/tbody/tr/td"));
+                //waits.waitForElementVisibility(buttons, 2);
+            } catch (Exception e) {
+                System.out.println("continue");
                 continue;
             }
             try {
