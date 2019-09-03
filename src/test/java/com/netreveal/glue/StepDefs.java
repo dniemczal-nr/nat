@@ -95,7 +95,7 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "admin_fr":
+            case "adminfr":
                 loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
                         Config.getUserDataAdminFrPassword());
                 break;
@@ -976,5 +976,15 @@ public class StepDefs {
     @Then("^I assert that the Country field on the Customer Exemptions screen is visible$")
     public void iAssertThatTheCountryFieldOnTheCustomerExemptionsScreenIsVisible() {
         assertThat(personalCustomerSummaryPage.isCountryFieldVisible()).isTrue();
+    }
+
+    @Then("^I assert that the page Personal Customer Summary contains following tabs:$")
+    public void iAssertThatThePagePersonalCustomerSummaryContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> personalCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        for (Map<String, String> aList : personalCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(personalCustomerSummaryPage.isTabPresent(tab)).isTrue();
+        }
     }
 }
