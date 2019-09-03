@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TC_SCREENS_BACKOFFICE_13" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TC_SCREENS_BACKOFFICE_39" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #
 #@NetReveal
 #@NetRevealSanity
@@ -19,8 +19,8 @@ Feature: Screen back office
     And I open menu item: "Back Office->Comptes"
     Then I assert that the title of the page contains: "EIM: Recherche Comptes"
     When I am providing and submitting a search criteria on Accounts:
-    | field            | value |
-    | Numéro de Compte | ACC%  |
+      | field            | value |
+      | Numéro de Compte | ACC%  |
     And I click on "1" account id link on Accounts
     Then I assert that the screen ID of the page contains: "EIM_Case_SubjectAccountDetails"
 
@@ -45,9 +45,9 @@ Feature: Screen back office
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
-     | field         | value             |
-     | Nom du client | %A%               |
-     | Type personne | Personne Physique |
+      | field         | value             |
+      | Nom du client | %A%               |
+      | Type personne | Personne Physique |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
     When I select "Exemptions" tab on Personal Customer Summary screen
@@ -127,3 +127,85 @@ Feature: Screen back office
     Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
     When I select "Exemptions" tab on Personal Customer Summary screen
     Then I assert that the screen ID of the page contains: "EIM_Customer_Exemptions"
+
+  @TC_SCREENS_BACKOFFICE_06
+  Scenario: TC_SCREENS_BACKOFFICE_06
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Clients"
+    Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
+    When I am providing and submitting a search criteria on Customers:
+      | field         | value             |
+      | Nom du client | %A%               |
+      | Type personne | Personne Physique |
+    And I open first available Customer
+    Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
+    When I select view full details on Customers
+    Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerFullDetails"
+    #todo - waiting for netreveal bugfix
+    And I assert that the following fields are displayed on Full Customer Record section
+      | Nom patronymique            |
+      | Nº client                   |
+      | Prénoms                     |
+      | Nom marital                 |
+      | Nom usuel                   |
+      | Adresse                     |
+      | Résident/Nom résisident     |
+      | Pays de résidence           |
+      | Nationalité(s)              |
+      | Pays de naissance           |
+      | Sexe                        |
+      | Proffession/CSP             |
+      | Unité organisationelle      |
+      | Segment                     |
+      | Date d'éntrée en relation   |
+      | Client sous suveillance     |
+      | Actif sur liste d'éxemption |
+      | Gestionnaire du client      |
+      | Agence de gestion           |
+      | Code agence                 |
+      | Client frontalier (O/N)     |
+      | Revenu                      |
+      | Cote solvabilité            |
+      | Capacite juridique          |
+      | Status client               |
+      | Eligible espèces            |
+      | Prestation à risque         |
+      | Date de début de relation   |
+      | Date de fin de rélation     |
+
+  @TC_SCREENS_BACKOFFICE_39
+  Scenario: TC_SCREENS_BACKOFFICE_39
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    And I select button with Plus Minus label on Transactions page
+    Then I assert that following fields are displayed on transaction page Plus Minus dropdown
+      | Banque bénéficiaire       |
+      | Banque d'origine          |
+      | Canal de transaction      |
+      | Client bénéficiaire       |
+      | Client émetteur           |
+      | Date de transaction       |
+      | Date d’Affectation        |
+      | Date d’Origine            |
+      | Devise de Base            |
+      | Devise originale          |
+      | Débit/Crédit              |
+      | ID Appareil               |
+      | ID Branche                |
+      | ID carte                  |
+      | ID Compte                 |
+      | ID Transaction            |
+      | ID guichet                |
+      | Instrument                |
+      | Localisation              |
+      | Mention                   |
+      | Montant de la transaction |
+      | Montant d’Origine         |
+      | Nom de Contrepartie       |
+      | Périmètre                 |
+      | Statut de Transaction     |
+      | Système d'Origine         |
+      | Type de transaction       |
+      | Unité organisationelle    |
