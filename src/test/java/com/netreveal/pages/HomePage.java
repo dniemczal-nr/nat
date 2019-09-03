@@ -62,7 +62,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     private WebElement workloadL1TabBody;
 
     @FindBy(id = "F_EIM_WorkloadL1_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AlertId_2_2_3_filterCell_0")
-    private  WebElement workloadL1AlertIdInputSearch;
+    private WebElement workloadL1AlertIdInputSearch;
 
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
@@ -73,7 +73,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
-    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) {
+    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) throws Exception {
         WebElement load = driver.findElement(By.xpath("//*[@id=\"load\"]"));
         WebElement alert = null;
         WebElement nextButton = null;
@@ -81,13 +81,21 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         while (!alertIsVisible) {
             alert = null;
             nextButton = null;
+
+            try {
+                waits.waitForElementVisibility(
+                        By.xpath("//div[@class=\"sectionContent\"]/div[@class='nodata']"), 1);
+                throw new Exception("The list contains no alerts!");
+            } catch (Exception e) {
+                //ignore
+            }
+
             try {
                 waits.waitForElementInvisibility(load);
-                WebElement buttons = contextDiv.findElement(
-                        By.xpath(".//div[contains(@id,\"sectionContent-section\")]/form[2]/table/tbody/tr/td"));
-                waits.waitForElementVisibility(buttons);
+                WebElement tableBody = contextDiv.findElement(By.xpath(".//tbody"));
+                waits.waitForElementVisibility(tableBody, 2);
             } catch (Exception e) {
-                //System.out.println("continue");
+                System.out.println("continue");
                 continue;
             }
             try {
@@ -130,7 +138,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return alertId;
     }
 
-    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws InvalidArgumentException {
+    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws Exception {
         switch (tab.toLowerCase()) {
             case "my active alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
@@ -280,7 +288,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
-
 
 
 }
