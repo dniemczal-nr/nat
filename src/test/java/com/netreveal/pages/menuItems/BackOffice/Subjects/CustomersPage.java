@@ -80,4 +80,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         WebElement selectedAccount = driver.findElement(By.xpath(path));
         selectedAccount.click();
     }
+
+    public void selectTab(String tab) {
+        WebElement element = driver.findElement(
+                By.xpath("//ul[@class=\"tabs multipleTabs\"]//a[contains(text(),\"" + tab + "\")]"));
+        waits.waitForElementToBeClickableAndClick(element);
+    }
 }

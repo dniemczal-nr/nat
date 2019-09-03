@@ -977,4 +977,10 @@ public class StepDefs {
     public void iAssertThatTheCountryFieldOnTheCustomerExemptionsScreenIsVisible() {
         assertThat(personalCustomerSummaryPage.isCountryFieldVisible()).isTrue();
     }
+
+    @When("^I select \"([^\"]*)\" tab on Customer Search screen$")
+    public void iSelectTabOnCustomerSearchScreen(String tab) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectTab(tab);
+    }
 }
