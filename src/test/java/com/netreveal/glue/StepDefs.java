@@ -95,7 +95,7 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "admin_fr":
+            case "adminfr":
                 loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
                         Config.getUserDataAdminFrPassword());
                 break;
@@ -976,5 +976,33 @@ public class StepDefs {
     @Then("^I assert that the Country field on the Customer Exemptions screen is visible$")
     public void iAssertThatTheCountryFieldOnTheCustomerExemptionsScreenIsVisible() {
         assertThat(personalCustomerSummaryPage.isCountryFieldVisible()).isTrue();
+    }
+
+    @When("^I select view full details on Customers$")
+    public void iSelectViewFullDetailsOnCustomers() {
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        personalCustomerSummaryPage.openFullDetailsView();
+    }
+
+    @When("^I open first available Customer$")
+    public void iOpenFirstAvailableCustomer() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.openFirstAvailableCustomer();
+    }
+
+    @Then("^I assert that following fields are displayed on transaction page Plus Minus dropdown$")
+    public void iAssertThatFollowingFieldsAreDisplayedOnTransactionPagePlusMinusDropdown(DataTable dataTable) {
+        List<String> fieldsList = dataTable.asList(String.class);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        for (String field : fieldsList) {
+            assertThat(transactionsPage.isOptionOnPlusMinusDropdownPresent(field)).isTrue();
+        }
+        assertThat(fieldsList.size() == transactionsPage.getPlusMinusDropdownOptionsCount()).isTrue();
+    }
+
+    @When("^I select button with Plus Minus label on Transactions page$")
+    public void iSelectButtonWithPlusMinusLabelOnTransactionsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickButtonWithPlusMinusLabel();
     }
 }

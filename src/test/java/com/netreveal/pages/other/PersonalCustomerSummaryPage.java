@@ -47,6 +47,9 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     @FindBy(id = "EIM_CustExemptCustomer__EIM_CustExemptCustomerExpiryDate")
     private WebElement newExpiryDate;
 
+    @FindBy(id = "EIM_CustBioSummaryPersonalEIM_Sctn_BioSummary_viewFullPerDetails0_spanicon")
+    private WebElement viewFullDetails;
+
     public void searchTransaction(String transactionId) {
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
         waits.waitForElementToBeClickableAndClick(customerTransactionListPersonalTab);
@@ -97,5 +100,9 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
             return false;
         }
         return true;
+    }
+
+    public void openFullDetailsView() {
+        viewFullDetails.click();
     }
 }
