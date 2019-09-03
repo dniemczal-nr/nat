@@ -55,6 +55,15 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(id = "Save")
     private WebElement saveButton;
 
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__PRIORITY_FLAG")
+    private WebElement priorityFlagDropDown;
+
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__RAPAT_FLAG")
+    private WebElement rapatFlagDropDown;
+
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__TF_FLAG")
+    private WebElement tfFlagDropDown;
+
     public void searchForCustomerUsingId(String id) {
         waits.waitForElementVisibility(customerIDInputSearch);
         customerIDInputSearch.sendKeys(id);
@@ -75,6 +84,18 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         String domainType = alert.getDomainType();
         if (!domainType.isEmpty()) {
             utils.selectElementByVisibleText(domainTypeDropDown, domainType);
+        }
+        String priorityFlag = alert.getPriorityFlag();
+        if (!priorityFlag.isEmpty()) {
+            utils.selectElementByVisibleText(priorityFlagDropDown, priorityFlag);
+        }
+        String rapatFlag = alert.getRapatFlag();
+        if (!rapatFlag.isEmpty()) {
+            utils.selectElementByVisibleText(rapatFlagDropDown, rapatFlag);
+        }
+        String tfFlag = alert.getTfFlag();
+        if (!tfFlag.isEmpty()) {
+            utils.selectElementByVisibleText(tfFlagDropDown, tfFlag);
         }
     }
 
