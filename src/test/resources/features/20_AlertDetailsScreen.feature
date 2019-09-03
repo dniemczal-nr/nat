@@ -68,7 +68,6 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
       | Created Between (From) | 01/01/2018             |
-      | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-625#20-2     |
     And I open the first not locked alert from the search results list
     Then I can see Related Alerts tab
@@ -342,7 +341,6 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
       | Created Between (From) | 01/01/2018             |
-      | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-625#20-16    |
     And I open the first not locked alert from the search results list
     Then I can't see Related Alerts tab
