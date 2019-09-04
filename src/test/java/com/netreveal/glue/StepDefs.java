@@ -398,6 +398,22 @@ public class StepDefs {
         assertThat(allAlertsPage.isColumnVisible(column)).isFalse();
     }
 
+    @When("^I add the \"(.*)\" column to the result section on all alerts$")
+    public void iAddTheColumnToTheResultSectionOnAllAlerts(String column) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectColumnToBeVisible(column);
+        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
+    @Then("^I dynamically filter based on All Alerts:$")
+    public void iDynamicallyFilterBasedOnTheColumnOnFromAllAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.dynamicallyFilterBasedOnTheColumn(simpleSupport.getAllAlerts(), list);
+    }
+
     @Then("^I double-check if Description column can be added to my alerts$")
     public void iDoubleCheckIfDescriptionColumnCanBeAddedToMyAlerts() {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();

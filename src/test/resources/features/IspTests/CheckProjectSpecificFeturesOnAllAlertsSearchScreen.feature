@@ -5,6 +5,7 @@
 @NetrevealIsp
 @NetRevealIspAlerts
 @AllAlertsScreen
+@MP
 
 Feature: Checking if it is possible to search based on main alert attributes using All Alerts search screens.
 
@@ -17,17 +18,35 @@ Feature: Checking if it is possible to search based on main alert attributes usi
   @AlertReason
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
     When I am providing and submitting a search criteria on All Alerts:
-      | field                  | value           |
-      | Type/Sub-Type          | <Type/Sub-Type> |
-      | Alert Source           | <Alert Source>  |
-      | Created Between (From) |                 |
-      | Active/Inactive        |                 |
-      | Status                 |                 |
-      | Alert Reason           | <Alert Reason>  |
-    Then I see at least: "2" rows in All Alerts section
+      | field           | value           |
+      | Type/Sub-Type   | <Type/Sub-Type> |
+      | Alert Source    | <Alert Source>  |
+      | Date From       | <Date From>     |
+      | Active/Inactive |                 |
+      | Status          |                 |
+      | Alert Reason    | <Alert Reason>  |
+    And I add the "<column>" column to the result section on all alerts
+    Then I dynamically filter based on All Alerts:
+      | field                | value                  |
+      | Customer Risk Rate   | High                   |
+      | Branch               |                        |
+      | Relationship Manager |                        |
+      | Case Status          | Under Investigation    |
+      | Case Reason          | Irrelevant Regroupment |
+      | PEP                  |                        |
+      | RCA                  |                        |
+    And I see at least: "2" rows in All Alerts section
     Examples:
-      | Type/Sub-Type | Alert Source | Alert Reason     |
-      | AML           | MANUAL       | Money Laundering |
+      | Type/Sub-Type | Alert Source | Date From  | Alert Reason     |
+      | AML           | SM           | 06/12/2009 | Money Laundering |
+    Examples:
+      | Customer Risk Rate   |
+#      | Branch               |
+#      | Relationship Manager |
+#      | Case Status          |
+#      | Case Reason          |
+#      | PEP                  |
+#      | RCA                  |
 
   @ColumnsOnResultSection
   Scenario Outline: A test for NetReveal to test adding new columns to result section
