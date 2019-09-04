@@ -283,6 +283,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectColumnToBeVisible(String column) {
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         clickColumnIfNotSelectedOnPlusMinusDropdown(column);
         clickColumnOnPlusMinusDropdown(column);
         String labelPath = "//div[text()=\"" + column + "\"]";

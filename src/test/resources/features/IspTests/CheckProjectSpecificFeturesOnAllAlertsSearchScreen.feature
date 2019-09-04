@@ -12,6 +12,7 @@ Feature: Checking if it is possible to search based on main alert attributes usi
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "aml_analyst"
+    #When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 
@@ -25,22 +26,25 @@ Feature: Checking if it is possible to search based on main alert attributes usi
       | Active/Inactive |                 |
       | Status          |                 |
       | Alert Reason    | <Alert Reason>  |
-    And I add the "<column>" column to the result section on all alerts
-    Then I dynamically filter based on All Alerts:
-      | field                | value                  |
-      | Customer Risk Rate   | High                   |
-      | Branch               |                        |
-      | Relationship Manager |                        |
-      | Case Status          | Under Investigation    |
-      | Case Reason          | Irrelevant Regroupment |
-      | PEP                  |                        |
-      | RCA                  |                        |
-    And I see at least: "2" rows in All Alerts section
+    Then I see at least: "2" rows in All Alerts section
+    And   I double-check if the "<column>" column can be added and deleted from all alerts
+    #And I add the "<column2>" column to the result section on all alerts
+#    Then I dynamically filter based on All Alerts:
+#      | field                | value                  |
+#      | Customer Risk Rate   | High                   |
+#      | Branch               |                        |
+#      | Relationship Manager |                        |
+#      | Case Status          | Under Investigation    |
+#      | Case Reason          | Irrelevant Regroupment |
+#      | PEP                  |                        |
+#      | RCA                  |                        |
     Examples:
-      | Type/Sub-Type | Alert Source | Date From  | Alert Reason     |
-      | AML           | SM           | 06/12/2009 | Money Laundering |
-    Examples:
-      | Customer Risk Rate   |
+      | Type/Sub-Type | Alert Source | Date From  | Alert Reason     | column             |
+      | AML           | SM           | 06/12/2009 | Money Laundering | Customer Risk Rate |
+      | AML           | SM           | 18/12/2009 | Money Laundering | Branch             |
+#    Examples:
+#      | column2            |
+#      | Customer Risk Rate |
 #      | Branch               |
 #      | Relationship Manager |
 #      | Case Status          |
