@@ -6,7 +6,7 @@
 @P2
 @WLM
 @SWIFT
-Feature: Generate SWIFT alert
+Feature: 14 Generate Swift alerts
 
   Background:
     Given I open NetReveal Environment
