@@ -147,3 +147,22 @@ Feature: Screen back office
      | Informations associées  |
      | Liste des Comptes       |
      | Bénéficiaires effectifs |
+
+  @TC_SCREENS_BACKOFFICE_33
+  Scenario: TC_SCREENS_BACKOFFICE_33
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Comptes"
+    Then I assert that the title of the page contains: "EIM: Recherche Comptes"
+    When I am providing and submitting a search criteria on Accounts:
+      | field            | value |
+      | Numéro de Compte | ACC%  |
+    And I click on "1" account id link on Accounts
+    Then I assert that the screen ID of the page contains: "EIM_Case_SubjectAccountDetails"
+    And I assert that the page Personal Customer Summary contains following tabs:
+      | tab                     |
+      | Synthèse du client      |
+      | Synthèse des Comptes    |
+      | Informations associées  |
+      | Liste des Comptes       |
+      | Bénéficiaires effectifs |
