@@ -130,11 +130,11 @@ Feature: Screen back office
 
   @TC_SCREENS_BACKOFFICE_02
   Scenario: TC_SCREENS_BACKOFFICE_02
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_fr"
     And I am on Main Menu
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
-    When I select "Recherche Parties Connectées" tab on Customer Search screen
-    Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
-    When I select "Recherche de contreparties" tab on Customer Search screen
-    Then I assert that the screen ID of the page contains: "EIM_Counterparty_Search"
+    Then I assert that following sections are available on Customer Search screen:
+    |name of tab                  |screen ID                  |
+    |Recherche Parties Connectées |EIM_AccociatedParty_Search |
+    |Recherche de contreparties   |EIM_Counterparty_Search    |

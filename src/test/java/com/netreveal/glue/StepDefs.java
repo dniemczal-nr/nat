@@ -983,4 +983,16 @@ public class StepDefs {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.selectTab(tab);
     }
+
+    @Then("^I assert that following sections are available on Customer Search screen:$")
+    public void iAssertThatFollowingSectionsAreAvailableOnCustomerSearchScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        customersPage = CustomersPage.initCustomersPage();
+        for (Map<String, String> aList : list) {
+            String nameOfTab = aList.get("name of tab");
+            customersPage.selectTab(nameOfTab);
+            String screenID = aList.get("screen ID");
+            commonNetRevealPage.checkPageFooterEquals(screenID);
+        }
+    }
 }
