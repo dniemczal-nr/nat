@@ -2,6 +2,7 @@
 
 @EBE000407-118
 @BGL
+@JIRA
 
 Feature: EBE000407-118
   Description: The GET NEXT functionality at Level 2 does not work correctly.

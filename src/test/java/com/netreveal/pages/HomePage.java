@@ -83,9 +83,11 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             nextButton = null;
 
             try {
-                waits.waitForElementVisibility(
-                        By.xpath("//div[@class=\"sectionContent\"]/div[@class='nodata']"), 1);
-                throw new Exception("The list contains no alerts!");
+                //                waits.waitForElementVisibility(
+                //                        By.xpath("//div[@class=\"sectionContent\"]/div[@class='nodata']"), 1);
+                if (contextDiv.findElement(By.xpath(".//div[@class='nodata']")).isDisplayed()) {
+                    throw new Exception("The list contains no alerts!");
+                }
             } catch (Exception e) {
                 //ignore
             }

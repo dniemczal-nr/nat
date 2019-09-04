@@ -2,6 +2,7 @@
 
 @EBE000407-67
 @BGL
+@JIRA
 
 Feature: EBE000407-67
   Description: Steps to reproduce issue:

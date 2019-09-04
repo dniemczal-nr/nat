@@ -56,13 +56,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
 
-    @FindBy(id = "EIM_AlertAuditLogs__EIM_AlertAuditLogs__FROM")
+    @FindBy(id = "F_EIM_AlertAuditLogs__EIM_AlertAuditLogs__FROM")
     private WebElement fromDateAudiLogInput;
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchAuditLogButton;
 
-    @FindBy(xpath = "//table[@id=\"EIM_AlertAuditLogResults_listTable\"]/tbody")
+    @FindBy(xpath = "//table[@id=\"F_EIM_AlertAuditLogResults_listTable\"]/tbody")
     private WebElement auditLogTable;
 
     // AML__iAlertDetails_SM_v45 ---------------------------------------------------------------------------------------
@@ -75,7 +75,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__SMAlertAnalysisAML_AlertAnalysisSave2")
     private WebElement saveButtonAnalysisTab;
 
-    @FindBy(id = "F_AML_uAssignToMe(New)_spanicon")
+    //@FindBy(id = "F_AML_uAssignToMe(New)_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'F_AML_uAssignToMe') and contains(@id,'_spanicon') ]")
     private WebElement assignToMeKeyActionButton;
 
     @FindBy(id = "AML__SMAlertManagement_v32tab")

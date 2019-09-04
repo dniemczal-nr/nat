@@ -28,6 +28,7 @@ import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -690,7 +691,7 @@ public class StepDefs {
     }
 
     @When("^I am searching for an alert with ID on all alerts page$")
-    public void iAmSearchingForAlertWithIdOnAllAlertsPage() {
+    public void iAmSearchingForAlertWithIdOnAllAlertsPage() throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         String id = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         allAlertsPage.fillDateFromField("01/05/2009");
@@ -987,7 +988,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that the alert is correctly displayed on Home Page Sections:$")
-    public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) {
+    public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) throws Exception {
         homePage = HomePage.initHomePage();
         Map<String, String> tabs = dataTable.asMap(String.class, String.class);
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
@@ -1076,7 +1077,7 @@ public class StepDefs {
     }
 
     @When("^I create a new case with the following data:$")
-    public void iCreateANewCaseWithTheFollowingData(DataTable dataTable) {
+    public void iCreateANewCaseWithTheFollowingData(DataTable dataTable) throws Exception {
         createCasePage = CreateCasePage.initCreateCasePage();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
@@ -1094,7 +1095,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that new case is displayed on My Active Cases tab$")
-    public void iAssertThatNewCaseIsDisplayedOnMyActiveCasesTab() {
+    public void iAssertThatNewCaseIsDisplayedOnMyActiveCasesTab() throws Exception {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isCaseDisplayedOnMyActiveCasesTab(
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId))).isTrue();
@@ -1146,7 +1147,7 @@ public class StepDefs {
     }
 
     @Then("^I am on Alert Details Page and I check the alert ID$")
-    public void iAmOnAlertDetailsPageAndICheckTheAlertID() {
+    public void iAmOnAlertDetailsPageAndICheckTheAlertID() throws Exception {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.getAlertId())
                 .matches(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
@@ -1180,9 +1181,24 @@ public class StepDefs {
     }
 
     @Then("^I assert that Last Updated On date is different$")
-    public void iAssertThatLastUpdatedOnDateIsDifferent() {
+    public void iAssertThatLastUpdatedOnDateIsDifferent() throws Exception {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.getLastUpdatedOnDate()).isNotEqualTo(
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.date));
+    }
+
+    @And("^I list all alerts with TF flag option$")
+    public void iListAllAlertsWithTFFlagOption() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.listAllAlertsWithTfFlag();
+    }
+
+    @Then("^I assert that listed alerts have Priority Very High$")
+    public void iAssertThatListedAlertsHavePriorityVeryHigh() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<WebElement> priorities = allAlertsPage.getListOfPrioritiesOfListedAlerts();
+        for (WebElement p : priorities) {
+            assertThat(p.getText()).matches("Very High");
+        }
     }
 }

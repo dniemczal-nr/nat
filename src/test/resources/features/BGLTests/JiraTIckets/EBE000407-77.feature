@@ -2,6 +2,7 @@
 
 @EBE000407-77
 @BGL
+@JIRA
 
 Feature: EBE000407-77
   Description: Alert / Case aging not updated when performing the action "Reopen"

@@ -107,6 +107,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[@class=\" CREATION_TIMESTAMP\"])[1]")
     private WebElement firstCreationDate;
 
+    @FindBy(xpath = "//a[@id=\"F_EIM_AlertSearchFlagAttributes\"]/img")
+    private WebElement flagAttributesSubsectionExpander;
+
+    @FindBy(id = "EIM_AlertsSearch__TF_FLAG")
+    private WebElement tfFlagComboBox;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -343,6 +349,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
         }
+    }
+
+    public void listAllAlertsWithTfFlag() {
+        try {
+            waits.waitForElementVisibility(tfFlagComboBox, 2);
+            utils.selectElementByVisibleText(tfFlagComboBox, "Yes");
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagAttributesSubsectionExpander);
+            waits.waitForElementVisibility(tfFlagComboBox, 2);
+            utils.selectElementByVisibleText(tfFlagComboBox, "Yes");
+        }
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public List<WebElement> getListOfPrioritiesOfListedAlerts() {
+        waits.waitForElementInvisibility(processingField);
+        waits.waitForElementVisibility(alertsSearchResultsTable);
+        return alertsSearchResultsTable.findElements(
+                By.xpath(".//td[contains(@class,'PRIORITY_SORT')]/span"));
     }
 }
 
