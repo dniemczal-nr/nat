@@ -47,6 +47,21 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     @FindBy(id = "EIM_CustExemptCustomer__EIM_CustExemptCustomerExpiryDate")
     private WebElement newExpiryDate;
 
+    @FindBy(id = "EIM_CustBioSummaryPersonaltab")
+    private WebElement customerBioSummaryPersonalTab;
+
+    @FindBy(id = "EIM_AssocInfo_TreeViewtab")
+    private WebElement assocInfoTab;
+
+    @FindBy(id = "EIM_CustAccountSummaryPersonaltab")
+    private WebElement customerAccountSummaryPersonalTab;
+
+    @FindBy(id = "EIM_CustAccountListPersonaltab")
+    private WebElement customerAccountListPersonalTab;
+
+    @FindBy(id = "EIM_BO_Relationships_EimInt_v48tab")
+    private WebElement relationshipsEimIntTab;
+
     public void searchTransaction(String transactionId) {
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
         waits.waitForElementToBeClickableAndClick(customerTransactionListPersonalTab);
@@ -97,5 +112,22 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
             return false;
         }
         return true;
+    }
+
+    public boolean isTabPresent(String tab) {
+        switch (tab) {
+            case "Synthèse du client":
+                return utils.isElementPresent(customerBioSummaryPersonalTab);
+            case "Informations associées":
+                return utils.isElementPresent(assocInfoTab);
+            case "Synthèse des Comptes":
+                return utils.isElementPresent(customerAccountSummaryPersonalTab);
+            case "Liste des Comptes":
+                return utils.isElementPresent(customerAccountListPersonalTab);
+            case "Bénéficiaires effectifs":
+                return utils.isElementPresent(relationshipsEimIntTab);
+            default:
+                return false;
+        }
     }
 }
