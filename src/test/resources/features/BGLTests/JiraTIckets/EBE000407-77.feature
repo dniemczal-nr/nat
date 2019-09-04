@@ -10,7 +10,7 @@ Feature: EBE000407-77
   Background:
     Given I open NetReveal Environment
 
-  Scenario: EBE000407-77 Check if Last Updated On updated on Reopen action
+  Scenario: EBE000407-77 Check if Last Updated On date is updated after Reopen action (alert)
     When I log into NetReveal as "l1_analyst_rpb"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
