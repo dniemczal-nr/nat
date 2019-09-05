@@ -172,7 +172,7 @@ Feature: Screen back office
     And I am on Main Menu
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
-    Then I assert that following sections are available on Customer Search screen:
-    | name of tab                  | screen ID                  |
-    | Recherche Parties Connectées | EIM_AccociatedParty_Search |
-    | Recherche de contreparties   | EIM_Counterparty_Search    |
+    And I assert that following sections are available on Customer Search screen:
+     | name of tab                  | screen ID                  |
+     | Recherche Parties Connectées | EIM_AccociatedParty_Search |
+     | Recherche de contreparties   | EIM_Counterparty_Search    |
