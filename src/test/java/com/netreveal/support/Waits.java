@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.concurrent.TimeUnit;
+
 public class Waits extends BasePage<Waits> {
 
     public void waitForElementVisibility(WebElement locator) {
@@ -80,4 +82,7 @@ public class Waits extends BasePage<Waits> {
         driver.findElement(locator).click();
     }
 
+    public void waitFewSeconds(int numberOfSeconds) throws InterruptedException {
+        TimeUnit.SECONDS.sleep(numberOfSeconds);
+    }
 }

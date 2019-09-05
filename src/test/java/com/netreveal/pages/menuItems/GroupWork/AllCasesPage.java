@@ -7,8 +7,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.concurrent.TimeUnit;
-
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public static AllCasesPage initAllCasesPage() {
         return new AllCasesPage().get();
@@ -117,7 +115,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         try {
             for (int i = 0; i < 30; i++) {
                 waits.waitForElementToBeClickableAndClick(refreshButton);
-                TimeUnit.SECONDS.sleep(10);
+                waits.waitFewSeconds(10);
                 if (utils.isElementPresent(By.xpath(path))) {
                     return true;
                 }
