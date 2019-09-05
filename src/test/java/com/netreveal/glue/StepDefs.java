@@ -968,6 +968,12 @@ public class StepDefs {
         personalCustomerSummaryPage.selectTab(tab);
     }
 
+    @When("^I select \"(.*)\" tab on Corporate Customer Summary screen$")
+    public void iSelectTabOnCorporateCustomerSummaryScreen(String tab) {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.selectTab(tab);
+    }
+
     @Then("^I assert that the \"(.*)\" option is visible on the Customer Exemptions Exempt List")
     public void iAssertThatTheOptionIsVisibleOnCustomerExemptionsExemptList(String option) {
         personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
@@ -1014,6 +1020,16 @@ public class StepDefs {
         for (Map<String, String> aList : personalCustomerSummaryTabList) {
             String tab = aList.get("tab");
             assertThat(personalCustomerSummaryPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the page Corporate Customer Summary contains following tabs:$")
+    public void iAssertThatThePageCorporateCustomerSummaryContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> corporateCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        for (Map<String, String> aList : corporateCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(corporateCustomerSummaryPage.isTabPresent(tab)).isTrue();
         }
     }
 
