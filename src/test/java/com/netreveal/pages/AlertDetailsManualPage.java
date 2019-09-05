@@ -52,6 +52,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_uReopen_spanicon")
     private WebElement reopenActionButton;
 
+    @FindBy(id = "F_AML_uUnlinkAlert_spanicon")
+    private WebElement unlinkActionButton;
+
+    @FindBy(id = "F_AML_uLinkToExistingCase_spanicon")
+    private WebElement linkToExistingCaseActionButton;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -80,7 +86,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement assignToMeKeyActionButton;
 
     @FindBy(id = "AML__SMAlertManagement_v32tab")
-    private WebElement alertManagmentTab;
+    private WebElement alertManagementTab;
 
     @FindBy(id = "F_AML_uClose_spanicon")
     private WebElement closeAlertKeyActionButton;
@@ -217,7 +223,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         try {
             return alertId.getText();
         } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(alertManagmentTab);
+            waits.waitForElementToBeClickableAndClick(alertManagementTab);
             waits.waitForElementVisibility(alertId);
             return alertId.getText();
         }
@@ -228,8 +234,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(successLabel);
     }
 
+    private void changeToAlertManagementTab() {
+        try {
+            waits.waitForElementToBeClickable(alertManagementTab,3);
+            alertManagementTab.click();
+        } catch (Exception ignore) {
+            // ignore
+        }
+    }
+
     public boolean verifyAlertProperties(Map<String, String> expectedData) throws Exception {
-        waits.waitForElementToBeClickableAndClick(alertManagmentTab);
+        changeToAlertManagementTab();
         boolean alertCorrect = true;
         for (String key : expectedData.keySet()) {
             switch (key.toLowerCase()) {
@@ -293,5 +308,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickReopenActionButton() {
         waits.waitForElementToBeClickableAndClick(reopenActionButton);
+    }
+
+    public void clickUnlinkActionButton() {
+        waits.waitForElementToBeClickableAndClick(unlinkActionButton);
+    }
+
+    public void clickLinkToExistingCaseActionButton() {
+        waits.waitForElementToBeClickableAndClick(linkToExistingCaseActionButton);
     }
 }

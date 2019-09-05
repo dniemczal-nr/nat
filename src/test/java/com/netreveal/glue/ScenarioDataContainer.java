@@ -10,6 +10,8 @@ public class ScenarioDataContainer {
     //List of parameters that can be saved in scenarioContainer
     public enum Property {
         alertId,
+        alertIdA,
+        alertIdB,
         caseId,
         date
     }
@@ -23,6 +25,9 @@ public class ScenarioDataContainer {
     }
 
     public String getValue(Property property) throws Exception {
+        if (scenarioContainer.get(property) == null) {
+            return null;
+        }
         if (scenarioContainer.get(property) instanceof String) {
             return (String) scenarioContainer.get(property);
         } else {

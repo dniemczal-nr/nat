@@ -73,7 +73,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
-    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) throws Exception {
+    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) {
         WebElement load = driver.findElement(By.xpath("//*[@id=\"load\"]"));
         WebElement alert = null;
         WebElement nextButton = null;
@@ -81,43 +81,38 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         while (!alertIsVisible) {
             alert = null;
             nextButton = null;
-
             try {
-                //                waits.waitForElementVisibility(
-                //                        By.xpath("//div[@class=\"sectionContent\"]/div[@class='nodata']"), 1);
                 if (contextDiv.findElement(By.xpath(".//div[@class='nodata']")).isDisplayed()) {
                     throw new Exception("The list contains no alerts!");
                 }
-            } catch (Exception e) {
-                //ignore
+            } catch (Exception ignore) {
+                //ignore exception - the lins has alerts and search can proceed
             }
-
             try {
                 waits.waitForElementInvisibility(load);
                 WebElement tableBody = contextDiv.findElement(By.xpath(".//tbody"));
                 waits.waitForElementVisibility(tableBody, 2);
             } catch (Exception e) {
-                System.out.println("continue");
+                //indicate if elements are already loaded, if not start over
                 continue;
             }
             try {
-                //System.out.println("--------- alert id :" + alertId);
                 alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
-            } catch (Exception e) {
-                //System.out.println("cant find alert");
+            } catch (Exception ignore) {
+                //ignore exception - could not find alert on this particular page
             }
             try {
                 alertIsVisible = alert.isDisplayed();
                 if (alertIsVisible) {
                     break;
                 }
-            } catch (Exception e) {
-                //System.out.println("alert visible " + alertIsVisible);
+            } catch (Exception ignore) {
+                // ignore exception - alert wasn't found. Search can proceed
             }
             try {
                 nextButton = contextDiv.findElement(By.xpath(".//a[contains(@title,'Go To Next Page')]"));
             } catch (Exception e) {
-                //System.out.println("cant find next button !!!");
+                // Could not find NEXT button => This is the last page => Alert is not on the list
                 break;
             }
             try {
@@ -140,7 +135,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return alertId;
     }
 
-    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws Exception {
+    public boolean isAlertDisplayedCorrectly(String alertId, String tab) {
         switch (tab.toLowerCase()) {
             case "my active alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);

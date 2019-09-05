@@ -73,6 +73,7 @@ public class StepDefs {
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
+    private SearchCaseForLinkingToAlertPage searchCaseForLinkingToAlertPage;
     private SearchCasePage searchCasePage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SendTestMessagePage sendTestMessagePage;
@@ -1200,5 +1201,75 @@ public class StepDefs {
         for (WebElement p : priorities) {
             assertThat(p.getText()).matches("Very High");
         }
+    }
+
+    @Then("^I note alert ID as \"(.*)\"$")
+    public void iNoteAlertIDAs(String variableName) throws Exception {
+        switch (variableName.toLowerCase()) {
+            case "alert a":
+                scenarioDataContainer.putValue(
+                        ScenarioDataContainer.Property.alertIdA,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+                break;
+            case "alert b":
+                scenarioDataContainer.putValue(
+                        ScenarioDataContainer.Property.alertIdB,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+                break;
+            default:
+                throw new Exception("Parameter not recognised in function iNoteAlertIDAs()");
+        }
+    }
+
+    @And("^I am searching for \"(.*)\" with ID on all alerts page$")
+    public void iAmSearchingForWithIDOnAllAlertsPage(String alert) throws Exception {
+        switch (alert.toLowerCase()) {
+            case "alert a":
+                scenarioDataContainer.putValue(
+                        ScenarioDataContainer.Property.alertId,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdA));
+                break;
+            case "alert b":
+                scenarioDataContainer.putValue(
+                        ScenarioDataContainer.Property.alertIdB,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdB));
+                break;
+            default:
+                throw new Exception("Parameter not recognised in function iNoteAlertIDAs()");
+        }
+        iAmSearchingForAlertWithIdOnAllAlertsPage();
+    }
+
+    @Then("^I am on Alert Details Page and I click Unlink action button$")
+    public void iAmOnAlertDetailsPageAndIClickUnlinkActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickUnlinkActionButton();
+    }
+
+    @Then("^I am on Alert Details Page and I click Link to Existing Case Action button$")
+    public void iAmOnAlertDetailsPageAndIClickLinkToExistingCaseActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkToExistingCaseActionButton();
+    }
+
+    @Then("^I search for and choose case B$")
+    public void iSearchForAndChooseCaseB() throws Exception {
+        searchCaseForLinkingToAlertPage = SearchCaseForLinkingToAlertPage.initSearchCaseForLinkingToAlertPage();
+        searchCaseForLinkingToAlertPage.searchForAndSelectACaseByName(
+                "AutoTest" + scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdB));
+    }
+
+    @And("^I am on All Cases page and I search for and select case A$")
+    public void iAmOnAllCasesPageAndISearchForAndSelectCaseA() throws Exception {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.searchForACaseUsingCaseName(
+                "AutoTest" + scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdA));
+        allCasesPage.clickTheFirstCaseFromTheList();
+    }
+
+    @Then("^I am on Case Details page and I click 4EYE Action Button$")
+    public void iAmOnCaseDetailsPageAndIClick4EYEActionButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.click4EyeActionButton();
     }
 }

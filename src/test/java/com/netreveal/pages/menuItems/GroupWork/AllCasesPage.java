@@ -22,6 +22,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(id = "EIM_ListCaseSearchResults_1_interactiveListTable")
     private WebElement allCasesTable;
 
+    @FindBy(id = "EIM_SearchCase_1__EIM_SearchCaseNameIncludes_3")
+    private WebElement caseNameInputSearch;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
     public void clickTheFirstCaseFromTheList() throws Exception {
         waits.waitForElementInvisibility(processing);
         waits.waitForElementVisibility(allCasesTable);
@@ -44,5 +50,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public boolean isAllCasesTableVisible() {
         waits.waitForElementInvisibility(processing);
         return driver.findElement(By.id("EIM_ListCaseSearchResults_1_interactiveListTable")).isDisplayed();
+    }
+
+    public void searchForACaseUsingCaseName(String name) throws Exception {
+        waits.waitForElementVisibility(caseNameInputSearch);
+        caseNameInputSearch.sendKeys(name);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementInvisibility(processing);
     }
 }

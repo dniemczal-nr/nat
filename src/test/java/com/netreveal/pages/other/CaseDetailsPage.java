@@ -19,6 +19,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML_CaseDetails_v32__ORGANIZATION_UNIT")
     private WebElement organizationUnitDropDown;
 
+    @FindBy(id = "F_EIM_u4eye_spanicon")
+    private WebElement u4EyeActionButton;
+
     public void selectTheFirstRelatedAlert() {
         waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
         waits.waitForElementVisibility(
@@ -30,6 +33,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             //throw exception
         }
         waits.waitForElementToBeClickableAndClick(relatedAlerts.get(0));
+    }
+
+    public void click4EyeActionButton() {
+        waits.waitForElementToBeClickableAndClick(u4EyeActionButton);
     }
 
     public boolean isOrgUnitOptionPresent(String option) {
