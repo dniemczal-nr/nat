@@ -54,7 +54,7 @@ public class AllAlerts {
     }
 
     public String getActiveInactive() {
-        return activeInactive;
+        return Optional.ofNullable(activeInactive).orElse("");
     }
 
     public String getStatus() {

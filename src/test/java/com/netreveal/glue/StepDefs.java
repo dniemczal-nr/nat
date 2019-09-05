@@ -417,8 +417,7 @@ public class StepDefs {
     }
 
     @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
-    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename,
-                                                                     String dir) throws IOException {
+    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir) throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
         SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
@@ -675,15 +674,16 @@ public class StepDefs {
         assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
     }
 
-    @When("^I select 2 unlocked alerts without \"(.*)\" value in Assigned to column$")
-    public void iSelectUnlockedAlertsWithoutValueInAssignedToColumn(String assigneeName) {
+    @When("^I select \"(.*)\" unlocked alerts without \"(.*)\" value in Assigned to column$")
+    public void iSelectUnlockedAlertsWithoutValueInAssignedToColumn(int numberOfAlerts, String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.check2AlertsUnlockedNotAssignedToGivenAssignee(assigneeName);
+        allAlertsPage.checkAlertsUnlockedNotAssignedToGivenAssignee(assigneeName, numberOfAlerts);
     }
 
     @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column$")
     public void iSelectAnUnlockedAlertWithoutValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.waitForProcessingToFinish();
         allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
     }
 
@@ -734,11 +734,12 @@ public class StepDefs {
             String userName, String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
-        assertThat(allAlertsPage.getAssignedAlert1Assignee()).matches(userName);
-        assertThat(allAlertsPage.getAssignedAlert1Status()).matches(status);
-        assertThat(allAlertsPage.getAssignedAlert2Assignee()).matches(userName);
-        assertThat(allAlertsPage.getAssignedAlert2Status()).matches(status);
-
+        int numberOfAlerts = Integer.parseInt(allAlertsPage.scenarioDataContainer.getValue("numberOfAlerts"));
+        for (int i = 1; i <= numberOfAlerts; i++) {
+            String alertID = allAlertsPage.scenarioDataContainer.getValue("checkedAlertId" + Integer.toString(i));
+            assertThat(allAlertsPage.getAssignedAlertAssignee(alertID)).matches(userName);
+            assertThat(allAlertsPage.getAssignedAlertStatus(alertID)).matches(status);
+        }
     }
 
     @When("^I select Get next alert Action on Save and save changes$")

@@ -8,6 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.Collections;
 import java.util.List;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
@@ -72,6 +73,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
     private WebElement createdBetweenFromTextboxWLM;
 
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertId")
+    private WebElement genericAlertIdTextBox;
+
+    @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_AlertID")
+    private WebElement wlmAlertIdTextBox;
+
     @FindBy(id = "EIM_AlertsSearch__ACTIVE_FLAG")
     private WebElement activeInactiveDropDown;
 
@@ -87,23 +94,29 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "WLM_AlertsSearch__AT_DATASOURCE_ID")
     private WebElement dataSourceDropDownWLM;
 
-    @FindBy(xpath = sGenericTableXpath)
+    @FindBy(xpath = "//table[@id=\"NORD_EIM_AlertsSearchResult_interactiveListTable\"]//tbody")
     private WebElement genericViewTable;
 
-    @FindBy(xpath = sWlmTableXpath)
+    @FindBy(xpath = "//table[@id=\"NORDWLM_AlertsSearchResults_interactiveListTable\"]//tbody")
     private WebElement wlmViewTable;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
+    @FindBy(id = "NORD_EIM_AlertsSearchResult_interactiveListTable_previous")
+    private WebElement previousPageGeneric;
+
+    @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_previous")
+    private WebElement previousPageWlm;
+
+    @FindBy(id = "NORD_EIM_AlertsSearchResult_interactiveListTable_next")
     private WebElement nextPageGeneric;
 
     @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextPageWlm;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
-    private WebElement genericProcessingField;
-
     @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_processing")
-    private WebElement wlmProcessingField;
+    private WebElement processingFieldWlm;
+
+    @FindBy(id = "NORD_EIM_AlertsSearchResult_interactiveListTable_processing")
+    private WebElement processingFieldGeneric;
 
     @FindBy(id = "EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35_spanicon")
     private WebElement linkToANewCaseButtonGeneric;
@@ -171,11 +184,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next ui-state-disabled']")
     private WebElement nextPageDisabled;
 
-    private static final String sGenericTableXpath = "//table[@id=\"EIM_AlertsSearchResults_interactiveListTable\"]"
-            + "//tbody";
-
-    private static final String sWlmTableXpath = "//table[@id=\"NORDWLM_AlertsSearchResults_interactiveListTable\"]"
-            + "//tbody";
+    @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default previous ui-state-disabled']")
+    private WebElement previousPageDisabled;
 
     public void clickSearch() {
         searchButton.click();
@@ -349,62 +359,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void waitForProcessingToFinish() {
-        String viewName = getActualViewName();
         try {
-            waits.waitForElementVisibility(getProcessingFieldByView(viewName));
-            waits.waitForElementInvisibility(getProcessingFieldByView(viewName));
+            switch (getActualViewName()) {
+                case "View: Generic":
+                    waits.waitForElementVisibility(processingFieldGeneric);
+                    waits.waitForElementInvisibility(processingFieldGeneric);
+                    break;
+                case "View: Watch List Manager":
+                    waits.waitForElementVisibility(processingFieldWlm);
+                    waits.waitForElementInvisibility(processingFieldWlm);
+                    break;
+                default:
+                    break;
+            }
         } catch (Exception ignored) {
         }
-    }
-
-    private void findUnlockedAlert(String viewName) {
-        String tableXpath = getTableXpathByView(viewName);
-        WebElement alertsTable = getAlertsTableByView(viewName);
-        int rowNum = 1;
-        int maxRowNum = alertsTable.findElements(By.xpath(tableXpath + "//tr")).size();
-        while (!utils.isElementPresent(nextPageDisabled)) {
-            if (rowNum > maxRowNum) {
-                getNextPageButtonByView(viewName).click();
-                waits.waitForElementVisibility(getProcessingFieldByView(viewName));
-                waitForProcessingToFinish();
-                rowNum = 1;
-            } else {
-                if (utils.isElementPresent(By.xpath("(" + tableXpath + "//td[2])[" + rowNum + "]/img"))) {
-                    rowNum++;
-                } else {
-                    WebElement alertLink = driver.findElement(By.xpath("(" + tableXpath + "//td[3])["
-                            + rowNum + "]/a"));
-                    alertLink.click();
-                    break;
-                }
-            }
-        }
-    }
-
-    private String getTableXpathByView(String viewName) {
-        String xPath = "";
-        switch (viewName) {
-            case "View: Generic":
-                xPath = sGenericTableXpath;
-                break;
-            case "View: Watch List Manager":
-                xPath = sWlmTableXpath;
-                break;
-            default:
-                System.out.println("Available views: Generic, Watch List Manager");
-                break;
-        }
-        return xPath;
     }
 
     private String getAlertStatusByView(String viewName) {
         String xPath = "";
         switch (viewName) {
             case "View: Generic":
-                xPath = sGenericTableXpath + "//td[12]";
+                xPath = ".//td[12]";
                 break;
             case "View: Watch List Manager":
-                xPath = sWlmTableXpath + "//td[10]";
+                xPath = ".//td[10]";
                 break;
             default:
                 System.out.println("Available views: Generic, Watch List Manager");
@@ -430,23 +409,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return alertsTable;
     }
 
-    private WebElement getProcessingFieldByView(String viewName) {
-        WebElement processingField;
-        switch (viewName) {
-            case "View: Generic":
-                processingField = genericProcessingField;
-                break;
-            case "View: Watch List Manager":
-                processingField = wlmProcessingField;
-                break;
-            default:
-                System.out.println("Available views: Generic, Watch List Manager");
-                processingField = genericProcessingField;
-                break;
-        }
-        return processingField;
-    }
-
     private WebElement getNextPageButtonByView(String viewName) {
         WebElement nextPageButton;
         switch (viewName) {
@@ -464,56 +426,82 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return nextPageButton;
     }
 
+    private WebElement getPreviousPageButtonByView(String viewName) {
+        WebElement nextPageButton;
+        switch (viewName) {
+            case "View: Generic":
+                nextPageButton = previousPageGeneric;
+                break;
+            case "View: Watch List Manager":
+                nextPageButton = previousPageWlm;
+                break;
+            default:
+                System.out.println("Available views: Generic, Watch List Manager");
+                nextPageButton = nextPageGeneric;
+                break;
+        }
+        return nextPageButton;
+    }
+
     public void openUnlockedAlertFromAllAlertsScreen() {
         waitForProcessingToFinish();
         findUnlockedAlert(getActualViewName());
     }
 
-    public void check2AlertsUnlockedNotAssignedToGivenAssignee(String assigneeName) {
-        String viewName = getActualViewName();
-        if (utils.isElementPresent(getProcessingFieldByView(viewName))) {
-            waitForProcessingToFinish();
-            findAlertUnlockedNotCheckedNotAssignedToGivenAssignee(viewName, assigneeName);
-            findAlertUnlockedNotCheckedNotAssignedToGivenAssignee(viewName, assigneeName);
+    private void findUnlockedAlert(String viewName) {
+        WebElement alertsTable = getAlertsTableByView(viewName);
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (isAlertUnlocked(tableRows.get(i))) {
+                tableRows.get(i).findElement(By.xpath(".//td[3]/a")).click();
+                break;
+            }
+            if (i == tableRows.size() - 1) {
+                getNextPageButtonByView(viewName).click();
+                waitForProcessingToFinish();
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
+            }
+        }
+    }
+
+    private boolean isAlertUnlocked(WebElement row) {
+        return row.findElements(By.xpath(".//td[2]//img")).isEmpty();
+    }
+
+    private boolean isAlertChecked(int rowNum) {
+        return utils.isElementPresent(By.xpath("//tr[" + rowNum + "][contains(@class,\"DTTT_selected selected\")]"));
+    }
+
+    private boolean isAlertAssignedToGivenAssignee(WebElement row, String assigneeName) {
+        return row.findElement(By.xpath(".//td[7]")).getText().contains(assigneeName);
+    }
+
+    public void checkAlertsUnlockedNotAssignedToGivenAssignee(String assigneeName, int numberOfAlerts) {
+        waitForProcessingToFinish();
+        scenarioDataContainer.putValue("numberOfAlerts", Integer.toString(numberOfAlerts));
+        for (int i = 0; i < numberOfAlerts; i++) {
+            checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
         }
     }
 
     public void checkAlertUnlockedNotAssignedToGivenAssignee(String assigneeName) {
         String viewName = getActualViewName();
-        if (utils.isElementPresent(getProcessingFieldByView(viewName))) {
-            waitForProcessingToFinish();
-            findAlertUnlockedNotCheckedNotAssignedToGivenAssignee(viewName, assigneeName);
-        }
-    }
-
-    private void findAlertUnlockedNotCheckedNotAssignedToGivenAssignee(String viewName, String assigneeName) {
-        String tableXpath = getTableXpathByView(viewName);
         WebElement alertsTable = getAlertsTableByView(viewName);
-        int rowNum = 1;
-        int maxRowNum = alertsTable.findElements(By.xpath(tableXpath + "//tr"))
-                .size();
-        while (!utils.isElementPresent(nextPageDisabled)) {
-            if (rowNum > maxRowNum) {
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (isAlertUnlocked(tableRows.get(i)) & !isAlertAssignedToGivenAssignee(tableRows.get(i), assigneeName)
+                    & !isAlertChecked(i + 1)) {
+                tableRows.get(i).findElement(By.xpath(".//td[1]")).click();
+                break;
+            }
+            if (i == tableRows.size() - 1) {
                 getNextPageButtonByView(viewName).click();
-                waits.waitForElementVisibility(getProcessingFieldByView(viewName));
                 waitForProcessingToFinish();
-                rowNum = 1;
-            } else {
-                if (utils.isElementPresent(By.xpath("(" + tableXpath + "//td[2])[" + rowNum + "]/img"))
-                        | driver.findElement(By.xpath("(" + tableXpath + "//td[7])[" + rowNum + "]")).getText()
-                        .contains(assigneeName) | !driver.findElements(By.xpath("//tr[" + rowNum
-                        + "][contains(@class,\"DTTT_selected selected\")]")).isEmpty()) {
-                    rowNum++;
-                } else {
-                    driver.findElement(By.xpath("(" + tableXpath + "//td[1])[" + rowNum + "]")).click();
-                    break;
-                }
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
             }
         }
-    }
-
-    private List<WebElement> listOfCheckedRows() {
-        return driver.findElements(By.xpath("//tr[contains(@class,\"DTTT_selected selected\")]"));
     }
 
     public void massAssignClick(String actionLinkName) {
@@ -523,169 +511,96 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void saveCheckedAlertsId() {
-        String checkedAlertRow1 = listOfCheckedRows().get(0).getText();
-        String checkedAlertRow2 = listOfCheckedRows().get(1).getText();
-        String[] parts1 = checkedAlertRow1.split(" ");
-        String checkedAlertId1 = parts1[0];
-        String[] parts2 = checkedAlertRow2.split(" ");
-        String checkedAlertId2 = parts2[0];
-        scenarioDataContainer.putValue("checkedAlertId1", checkedAlertId1);
-        scenarioDataContainer.putValue("checkedAlertId2", checkedAlertId2);
-    }
-
-    private String getAssignedAlertsId1() {
-        return scenarioDataContainer.getValue("checkedAlertId1");
-    }
-
-    private String getAssignedAlertsId2() {
-        return scenarioDataContainer.getValue("checkedAlertId2");
-    }
-
-    public String getAssignedAlert1Assignee() {
-        String viewName = getActualViewName();
-        String tableXpath = getTableXpathByView(viewName);
-        WebElement alertsTable = getAlertsTableByView(viewName);
-        int rowNum = 1;
-        int maxRowNum = alertsTable.findElements(By.xpath(tableXpath + "//tr"))
-                .size();
-        String assignedTo = "";
-        while (!utils.isElementPresent(nextPageDisabled)) {
-            if (rowNum > maxRowNum) {
-                getNextPageButtonByView(viewName).click();
-                waits.waitForElementVisibility(getProcessingFieldByView(viewName));
+        int alerts = Integer.parseInt(scenarioDataContainer.getValue("numberOfAlerts"));
+        List<WebElement> checkedRows = listOfCheckedRows();
+        Collections.reverse(checkedRows);
+        while (alerts > 0) {
+            for (WebElement checkedRow : checkedRows) {
+                System.out.println(checkedRow.findElement(By.xpath(".//td[3]")).getText());
+                scenarioDataContainer.putValue("checkedAlertId" + alerts,
+                        checkedRow.findElement(By.xpath(".//td[3]")).getText());
+                alerts -= 1;
+            }
+            if (alerts > 0) {
+                getPreviousPageButtonByView(getActualViewName()).click();
                 waitForProcessingToFinish();
-                rowNum = 1;
-            } else {
-                if (!driver.findElement(By.xpath("(" + tableXpath + "//td[3]/a)[" + rowNum + "]")).getText()
-                        .equals(getAssignedAlertsId1())) {
-                    rowNum++;
-                } else {
-                    assignedTo = driver.findElement(By.xpath("(" + tableXpath + "//td[7])[" + rowNum + "]")).getText();
-                    break;
-                }
+                checkedRows = listOfCheckedRows();
+                Collections.reverse(checkedRows);
+            }
+        }
+    }
+
+    private List<WebElement> listOfCheckedRows() {
+        return driver.findElements(By.xpath("//tr[contains(@class,\"DTTT_selected selected\")]"));
+    }
+
+    public String getAssignedAlertAssignee(String alertId) {
+        String viewName = getActualViewName();
+        WebElement alertsTable = getAlertsTableByView(viewName);
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        String assignedTo = "";
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (tableRows.get(i).findElement(By.xpath(".//td[3]/a")).getText().contains(alertId)) {
+                assignedTo = tableRows.get(i).findElement(By.xpath(".//td[7]")).getText();
+                break;
+            } else if (i == tableRows.size() - 1) {
+                getNextPageButtonByView(viewName).click();
+                waitForProcessingToFinish();
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
             }
         }
         return assignedTo;
     }
 
-    public String getAssignedAlert1Status() {
+    public String getAssignedAlertStatus(String alertId) {
         String viewName = getActualViewName();
-        String tableXpath = getTableXpathByView(viewName);
         WebElement alertsTable = getAlertsTableByView(viewName);
-        int rowNum = 1;
-        int maxRowNum = alertsTable.findElements(By.xpath(tableXpath + "//tr"))
-                .size();
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         String status = "";
-        while (!utils.isElementPresent(nextPageDisabled)) {
-            if (rowNum > maxRowNum) {
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (tableRows.get(i).findElement(By.xpath(".//td[3]/a")).getText().contains(alertId)) {
+                status = tableRows.get(i).findElement(By.xpath(getAlertStatusByView(viewName))).getText();
+                break;
+            } else if (i == tableRows.size() - 1) {
                 getNextPageButtonByView(viewName).click();
-                waits.waitForElementVisibility(getProcessingFieldByView(viewName));
                 waitForProcessingToFinish();
-                rowNum = 1;
-            } else {
-                if (!driver.findElement(By.xpath("(" + tableXpath + "//td[3]/a)[" + rowNum + "]")).getText()
-                        .equals(getAssignedAlertsId1())) {
-                    rowNum++;
-                } else {
-                    status = driver.findElement(By.xpath("(" + getAlertStatusByView(viewName) + ")[" + rowNum + "]"))
-                            .getText();
-                    break;
-                }
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
             }
         }
         return status;
     }
 
-    public String getAssignedAlert2Assignee() {
-        String viewName = getActualViewName();
-        String tableXpath = getTableXpathByView(viewName);
-        WebElement alertsTable = getAlertsTableByView(viewName);
-        int rowNum = 1;
-        int maxRowNum = alertsTable.findElements(By.xpath(tableXpath + "//tr"))
-                .size();
-        String assignedTo = "";
-        while (!utils.isElementPresent(nextPageDisabled)) {
-            if (rowNum > maxRowNum) {
-                getNextPageButtonByView(viewName).click();
-                waits.waitForElementVisibility(getProcessingFieldByView(viewName));
-                waitForProcessingToFinish();
-                rowNum = 1;
-            } else {
-                if (!driver.findElement(By.xpath("(" + tableXpath + "//td[3]/a)[" + rowNum + "]")).getText()
-                        .equals(getAssignedAlertsId2())) {
-                    rowNum++;
-                } else {
-                    assignedTo = driver.findElement(By.xpath("(" + tableXpath + "//td[7])[" + rowNum + "]")).getText();
-                    break;
-                }
-            }
-        }
-        return assignedTo;
-    }
-
-    public String getAssignedAlert2Status() {
-        String viewName = getActualViewName();
-        String tableXpath = getTableXpathByView(viewName);
-        WebElement alertsTable = getAlertsTableByView(viewName);
-        int rowNum = 1;
-        int maxRowNum = alertsTable.findElements(By.xpath(tableXpath + "//tr"))
-                .size();
-        String status = "";
-        while (!utils.isElementPresent(nextPageDisabled)) {
-            if (rowNum > maxRowNum) {
-                getNextPageButtonByView(viewName).click();
-                waits.waitForElementVisibility(getProcessingFieldByView(viewName));
-                waitForProcessingToFinish();
-                rowNum = 1;
-            } else {
-                if (!driver.findElement(By.xpath("(" + tableXpath + "//td[3]/a)[" + rowNum + "]")).getText()
-                        .equals(getAssignedAlertsId2())) {
-                    rowNum++;
-                } else {
-                    status = driver.findElement(By.xpath("(" + getAlertStatusByView(viewName) + ")[" + rowNum + "]"))
-                            .getText();
-                    break;
-                }
-            }
-        }
-        return status;
+    public void assignAnAlertToMe() {
+        waitForProcessingToFinish();
+        findUnlockedAlertWithAssignToMe();
     }
 
     private void findUnlockedAlertWithAssignToMe() {
         String viewName = getActualViewName();
-        String tableXpath = getTableXpathByView(viewName);
         WebElement alertsTable = getAlertsTableByView(viewName);
-        int rowNum = 1;
-        int maxRowNum = alertsTable.findElements(By.xpath(tableXpath + "//tr"))
-                .size();
-        while (!utils.isElementPresent(nextPageDisabled)) {
-            if (rowNum > maxRowNum) {
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (isAlertUnlocked(tableRows.get(i)) & !isAlertAssigned(tableRows.get(i))) {
+                tableRows.get(i).findElement(By.xpath(".//td[7]/a")).click();
+                break;
+            }
+            if (i == tableRows.size() - 1) {
                 getNextPageButtonByView(viewName).click();
-                waits.waitForElementVisibility(getProcessingFieldByView(viewName));
                 waitForProcessingToFinish();
-                rowNum = 1;
-            } else {
-                if (utils.isElementPresent(By.xpath("(" + tableXpath + "//td[2])[" + rowNum + "]/img"))
-                        | !utils.isElementPresent(By.xpath("(" + tableXpath + "//td[7])[" + rowNum + "]/a"))) {
-                    rowNum++;
-                } else {
-                    WebElement assignToMeLink = driver.findElement(By.xpath("(" + tableXpath + "//td[7])[" + rowNum
-                            + "]/a"));
-                    assignToMeLink.click();
-                    break;
-                }
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
             }
         }
     }
 
-    public void assignAnAlertToMe() {
-        if (utils.isElementPresent(getProcessingFieldByView(getActualViewName()))) {
-            waitForProcessingToFinish();
-            findUnlockedAlertWithAssignToMe();
-        }
+    private boolean isAlertAssigned(WebElement row) {
+        return row.findElements(By.xpath(".//td[7]/a")).isEmpty();
     }
 
-    private boolean checkIfAnyAlertWithGivenStatusIsPresent(String status) {
+    public boolean isAnyAlertWithGivenStatusPresent(String status) {
+        waits.waitForElementVisibility(getAlertsTableByView(getActualViewName()));
         boolean isPresent = true;
         while (driver.findElements(By.xpath("//td[contains(text(),\"" + status + "\")]")).isEmpty()) {
             if (!utils.isElementPresent(nextPageDisabled)) {
@@ -697,10 +612,5 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         }
         return isPresent;
-    }
-
-    public boolean isAnyAlertWithGivenStatusPresent(String status) {
-        waits.waitForElementVisibility(getAlertsTableByView(getActualViewName()));
-        return checkIfAnyAlertWithGivenStatusIsPresent(status);
     }
 }
