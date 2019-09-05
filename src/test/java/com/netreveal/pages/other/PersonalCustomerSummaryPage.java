@@ -137,4 +137,9 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     public void openFullDetailsView() {
         viewFullDetails.click();
     }
+
+    public boolean isFieldVisible(String field) {
+        return driver.findElement(By.xpath("//form[@name=\"EIM_FullCustomerRecordPersonalForm\"]"
+                + "//label[contains(text(),\"" + field + "\")]")).isDisplayed();
+    }
 }

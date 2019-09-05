@@ -106,7 +106,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         while (!found) {
             while (row <= 20 && !found) {
                 String path =
-                        "(//td[contains(concat(' ',normalize-space(@class),' '),' CUSTOMER_NAME')])/a[" + row + "]";
+                        "(//td[contains(concat(' ',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)

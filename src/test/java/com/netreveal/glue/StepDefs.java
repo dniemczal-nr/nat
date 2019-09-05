@@ -49,6 +49,7 @@ public class StepDefs {
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CaseDetailsPage caseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
+    private CorporateCustomerSummaryPage corporateCustomerSummaryPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
@@ -1005,7 +1006,6 @@ public class StepDefs {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickButtonWithPlusMinusLabel();
     }
-}
 
     @Then("^I assert that the page Personal Customer Summary contains following tabs:$")
     public void iAssertThatThePagePersonalCustomerSummaryContainsFollowingTabs(DataTable dataTable) {
@@ -1043,5 +1043,31 @@ public class StepDefs {
             String screenID = aList.get("screen ID");
             commonNetRevealPage.checkPageFooterEquals(screenID);
         }
+    }
+
+    @Then("^I assert that the following fields are displayed on Full Customer Record section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCustomerRecordSection(DataTable dataTable)  {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(personalCustomerSummaryPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the following fields are displayed on Full Corporate Customer Record section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCorporateCustomerRecordSection(DataTable dataTable)  {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(corporateCustomerSummaryPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @When("^I select view full details on Corporate Customers Page$")
+    public void iSelectViewFullDetailsOnCorporateCustomersPage() {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.openFullDetailsView();
     }
 }
