@@ -325,7 +325,4 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         scenarioDataContainer.putValue("caseId", caseId);
     }
 
-    public void letSleep(int seconds) throws InterruptedException {
-        SECONDS.sleep(seconds);
-    }
 }

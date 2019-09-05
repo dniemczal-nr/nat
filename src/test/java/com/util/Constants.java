@@ -8,7 +8,7 @@ public class Constants {
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
     //Todo
-    public static final String sDefaultAppHostname = "10.227.12.182";
+    public static final String sDefaultAppHostname = "10.227.6.185";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
 

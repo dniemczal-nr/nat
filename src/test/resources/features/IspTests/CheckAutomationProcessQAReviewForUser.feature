@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckStatusChangeAfterQAReviewActionFoUserWithoutPermissionOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CheckStatusChangeAfterQAReviewActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -21,7 +21,6 @@ Feature: Change Case Status Per User
     And I select key action type: "Store as Not Suspicious" depending on the status "<status>"
     And I enter the comment on Action Comment Section for action "Store as Not Suspicious"
     And I am getting Case ID from main content
-    And I am sleeping 180 seconds to let crone working
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" without open Supplementary Attributes Section
@@ -32,9 +31,9 @@ Feature: Change Case Status Per User
     Examples:
       | user        | status                     |
       | admin       | Proposed as Not Suspicious |
-      | admin       | Proposed as Suspicious     |
-      | aml_officer | Proposed as Not Suspicious |
-      | aml_officer | Proposed as Suspicious     |
+#      | admin       | Proposed as Suspicious     |
+#      | aml_officer | Proposed as Not Suspicious |
+#      | aml_officer | Proposed as Suspicious     |
 
 
 

@@ -983,12 +983,6 @@ public class StepDefs {
         assertThat(allCasesPage.isAppropriateCaseIdPresent()).isTrue();
     }
 
-    @And("^I am sleeping (\\d+) seconds to let crone working$")
-    public void iAmSleepingSecondsToLetCroneWorking(int seconds) throws InterruptedException {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.letSleep(seconds);
-    }
-
     @And("^I am searching for all Cases in status \"([^\"]*)\" without open Supplementary Attributes Section$")
     public void iAmSearchingForAllCasesInStatusWithoutOpenSupplementaryAttributesSection(String status) {
         allCasesPage = AllCasesPage.initAllCasesPage();

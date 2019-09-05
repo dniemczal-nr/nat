@@ -1,14 +1,13 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.MyCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public static AllCasesPage initAllCasesPage() {
@@ -48,6 +47,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(id = "EIM_SearchCase_ISP__EIM_SearchCaseNameIncludes_3")
     private WebElement caseName;
 
+    @FindBy(xpath = "/html/body/div[3]/a[2]/img")
+    private WebElement refreshButton;
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
@@ -108,18 +109,20 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         caseName.sendKeys(myCases.getName());
     }
 
-    private CaseDetailsPage caseDetailsPage;
-
-    public boolean isAppropriateCaseIdPresent() throws IOException {
-        System.out.println(scenarioDataContainer.getValue("caseId"));
+    /*
+    Crone every 5 minutes
+     */
+    public boolean isAppropriateCaseIdPresent() {
         String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("caseId") + "')]";
-        waits.waitForElementVisibility(By.xpath(path));
         try {
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            } else {
-                return false;
+            for (int i = 0; i < 30; i++) {
+                waits.waitForElementToBeClickableAndClick(refreshButton);
+                TimeUnit.SECONDS.sleep(10);
+                if (utils.isElementPresent(By.xpath(path))) {
+                    return true;
+                }
             }
+            return false;
         } catch (Exception e) {
             return false;
         }
