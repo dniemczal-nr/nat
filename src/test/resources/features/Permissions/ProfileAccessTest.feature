@@ -559,7 +559,6 @@ Feature: Profile access
     Then I assert that access to Alert actions is forbidden
     And I assert that modification of alert fields is forbidden
 
-
   @TC_AUDIT_03
   Scenario: TC_AUDIT_03
     When I log into NetReveal as "Auditeur"

@@ -148,13 +148,31 @@ Feature: Screen back office
      | Liste des Comptes       |
      | Bénéficiaires effectifs |
 
+  @TC_SCREENS_BACKOFFICE_33
+  Scenario: TC_SCREENS_BACKOFFICE_33
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Comptes"
+    Then I assert that the title of the page contains: "EIM: Recherche Comptes"
+    When I am providing and submitting a search criteria on Accounts:
+      | field            | value |
+      | Numéro de Compte | ACC%  |
+    And I click on "1" account id link on Accounts
+    Then I assert that the screen ID of the page contains: "EIM_Case_SubjectAccountDetails"
+    And I assert that the page Subject Account Details contains following tabs:
+      | tab                |
+      | Résumé             |
+      | Clients            |
+      | Cartes             |
+      | Evènements récents |
+
   @TC_SCREENS_BACKOFFICE_02
   Scenario: TC_SCREENS_BACKOFFICE_02
     When I log into NetReveal as "adminfr"
     And I am on Main Menu
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
-    Then I assert that following sections are available on Customer Search screen:
-    |name of tab                  |screen ID                  |
-    |Recherche Parties Connectées |EIM_AccociatedParty_Search |
-    |Recherche de contreparties   |EIM_Counterparty_Search    |
+    And I assert that following sections are available on Customer Search screen:
+     | name of tab                  | screen ID                  |
+     | Recherche Parties Connectées | EIM_AccociatedParty_Search |
+     | Recherche de contreparties   | EIM_Counterparty_Search    |

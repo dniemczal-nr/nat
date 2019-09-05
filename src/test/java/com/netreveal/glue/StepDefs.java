@@ -988,7 +988,17 @@ public class StepDefs {
         }
     }
 
-    @When("^I select \"([^\"]*)\" tab on Customer Search screen$")
+    @Then("^I assert that the page Subject Account Details contains following tabs:$")
+    public void iAssertThatThePageSubjectAccountDetailsContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> personalCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        accountDetailsPage = AccountDetailsPage.initAccountDetailsPage();
+        for (Map<String, String> aList : personalCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(accountDetailsPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @When("^I select \"(.*)\" tab on Customer Search screen$")
     public void iSelectTabOnCustomerSearchScreen(String tab) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.selectTab(tab);
