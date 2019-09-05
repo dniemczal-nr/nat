@@ -115,8 +115,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                         By.xpath("//div[@class=\"sectionContent\"]/div[@class='nodata']"), 4);
                 throw new Exception("The list contains no alerts!");
             } catch (Exception e) {
+                //ignore
             }
-
             try {
                 waits.waitForElementInvisibility(load);
                 WebElement tableBody = contextDiv.findElement(By.xpath(".//tbody"));
@@ -128,6 +128,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             try {
                 alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             } catch (Exception e) {
+                //System.out.println("alert visible " + alertIsVisible);
             }
             try {
                 alertIsVisible = alert.isDisplayed();
@@ -135,6 +136,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     break;
                 }
             } catch (Exception e) {
+                //System.out.println("cant find next button !!!");
             }
             try {
                 nextButton = contextDiv.findElement(By.xpath(".//a[contains(@title,'Go To Next Page')]"));

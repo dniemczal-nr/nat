@@ -57,6 +57,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__TypeSubType_RO_v32 ')]")
     private WebElement caseTypeSubtype;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Priority_WithStyle_RO_v32  ')]")
+    private WebElement casePriority;
+
     @FindBy(xpath = "//a[@id=\"AML__CaseDetails_CaseManagement_RO_v32\"]/img")
     private WebElement caseManagementExpander;
 
@@ -203,6 +206,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 case "type/sub-type":
                     caseCorrect = caseCorrect && verifyCaseTypeSubtype(expectedData.get(key));
                     break;
+                case "priority":
+                    caseCorrect = caseCorrect && verifyCasePriority(expectedData.get(key));
+                    break;
                 default:
                     throw new Exception("Exception: Property not recognised!");
             }
@@ -228,6 +234,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private boolean verifyCaseTypeSubtype(String expectedType) {
         waits.waitForElementVisibility(caseTypeSubtype);
         return caseTypeSubtype.getText().matches(expectedType);
+    }
+
+    private boolean verifyCasePriority(String expectedType) {
+        waits.waitForElementVisibility(casePriority);
+        return casePriority.getText().matches(expectedType);
     }
 
     public void iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(String alertId) {

@@ -40,7 +40,6 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.netreveal.glue.ScenarioDataContainer.Property.customerId;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
@@ -918,9 +917,16 @@ public class StepDefs {
 
     @When("^I search for a customer using Pep's Customer ID")
     public void iSearchForACustomerUsingPepsCustomerId() {
-        String customerId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.customerId);
+        String pepCustomerId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.pepCustomerId);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
-        createAlertPage.searchForCustomerUsingId(customerId);
+        createAlertPage.searchForCustomerUsingId(pepCustomerId);
+    }
+
+    @When("^I search for a customer using non PEP's and non EoB customer Id")
+    public void iSearchForACustomerUsingNoPepAndNoEobCustomerId() {
+        String noPepCustomerId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.noPepAndNoEobCustomerId);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.searchForCustomerUsingId(noPepCustomerId);
     }
 
     @When("^I select first customer from the list$")
@@ -1169,6 +1175,17 @@ public class StepDefs {
         }
     }
 
+    @Then("^I assert that case properties are correct:$")
+    public void iAssertThatCasePropertiesAreCorrect(DataTable dataTable) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        try {
+            assertThat(caseDetailsPage.verifyCaseProperties(map)).isTrue();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     @Then("^I search for and select the case on My Active Cases tab$")
     public void iSearchForAndSelectTheCaseOnMyActiveCasesTab() {
         homePage = HomePage.initHomePage();
@@ -1239,7 +1256,7 @@ public class StepDefs {
 
     @Then("^I am on action comment section and select reason \"(.*)\" and complete comment$")
     public void iAmOnActionCommentSectionAndSelectReasonAndCompleteComment(String reason) {
-        SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         String comment = "new comment";
         selectReasonAndCommentPage.provideReasonAndComment(reason, comment);
         selectReasonAndCommentPage.clickSaveButton();
@@ -1249,18 +1266,29 @@ public class StepDefs {
     public void iFindInDatabaseInTableCustomersFirstPepsCustomerId() {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         try {
-            String customerId = databaseConnection.getCustomerWithPepFlagFromCustomersTable();
-            scenarioDataContainer.putValue(ScenarioDataContainer.Property.customerId, customerId);
+            String pepCustomerId = databaseConnection.getCustomerWithPepFlagFromCustomersTable();
+            scenarioDataContainer.putValue(ScenarioDataContainer.Property.pepCustomerId, pepCustomerId);
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
-    @And("^I am on Search Case Page and search for a matching case using caseName$")
-    public void iAmOnSearchCasePageAndSearchForAMatchingCaseUsingCaseName() {
-        SearchCasePage.initSearchCasePage();
+    @And("^I find in database in table customers first non PEP's and non EoB customer Id$")
+    public void iFindInDatabaseInTableCustomersFirstNonPEPSAndNonEoBCustomerId() {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        try {
+            String nonPepCustomerId = databaseConnection.getCustomerWithNoPepFlagAndNoEobFlagFromCustomersTable();
+            scenarioDataContainer.putValue(ScenarioDataContainer.Property.noPepAndNoEobCustomerId, nonPepCustomerId);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @And("^I am on Search Case Page and search and select matching case using caseName$")
+    public void iAmOnSearchCasePageAndSearchAndSelectMatchingCaseUsingCaseName() {
+        searchCasePage = SearchCasePage.initSearchCasePage();
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);
-        searchCasePage.searchCaseByCaseName(caseName);
-        searchCasePage.selectFirstCaseFromTheList();
+        System.out.println(caseName);
+        searchCasePage.searchCaseByCaseNameAndSelectTheCase(caseName);
     }
 }
