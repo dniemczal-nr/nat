@@ -45,6 +45,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_uLinkToNewCase_spanicon")
     private WebElement linkToNewCaseButton;
 
+    @FindBy(id = "F_AML_uLinkToExistingCase_spanicon")
+    private WebElement linkToExistingCaseButton;
+
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Summary0_spanicon")
     private WebElement linkToAlertDetailsPageFromAuditLog;
 
@@ -221,6 +224,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public String getCaseName() {
+        try {
+            return linkToCaseName.getText();
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertManagmentTab);
+            waits.waitForElementVisibility(linkToCaseName);
+            return linkToCaseName.getText();
+        }
+    }
+
+
     public void assignAlertToMe() {
         waits.waitForElementToBeClickableAndClick(assignToMeKeyActionButton);
         waits.waitForElementVisibility(successLabel);
@@ -287,5 +301,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickNewCaseNameLink() {
         waits.waitForElementToBeClickableAndClick(linkToCaseName);
+    }
+
+    public void clickLinkToExistingCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkToExistingCaseButton);
     }
 }

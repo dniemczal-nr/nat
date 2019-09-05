@@ -12,6 +12,8 @@ public class ScenarioDataContainer {
         alertId,
         investigationNote,
         sarNote,
+        customerId,
+        caseName,
     }
 
     public void newEmptyScenarioContainer() {

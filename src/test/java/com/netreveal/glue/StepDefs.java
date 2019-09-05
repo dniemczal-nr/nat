@@ -19,11 +19,13 @@ import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
+import com.netreveal.support.DatabaseConnection;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
 
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -32,11 +34,13 @@ import org.openqa.selenium.By;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.netreveal.glue.ScenarioDataContainer.Property.customerId;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
@@ -912,6 +916,13 @@ public class StepDefs {
         createAlertPage.searchForCustomerUsingId(customerId);
     }
 
+    @When("^I search for a customer using Pep's Customer ID")
+    public void iSearchForACustomerUsingPepsCustomerId() {
+        String customerId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.customerId);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.searchForCustomerUsingId(customerId);
+    }
+
     @When("^I select first customer from the list$")
     public void iSelectFirstCustomerFromTheList() {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
@@ -1089,6 +1100,12 @@ public class StepDefs {
         alertDetailsManualPage.clickLinkToNewCaseButton();
     }
 
+    @When("^I click Link Alert to Existing Case button from Key Actions$")
+    public void iClickLinkAlertToExistingCaseButtonFromKeyActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkToExistingCaseButton();
+    }
+
     @When("^I create a new case with the following data:$")
     public void iCreateANewCaseWithTheFollowingData(DataTable dataTable) {
         createCasePage = CreateCasePage.initCreateCasePage();
@@ -1105,6 +1122,8 @@ public class StepDefs {
     public void theCaseIsCreatedAndIAmOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isSuccessLabelDisplayed()).isTrue();
+        scenarioDataContainer.putValue(
+                ScenarioDataContainer.Property.caseName, alertDetailsManualPage.getCaseName());
     }
 
     @Then("^I assert that new case is displayed on My Active Cases tab$")
@@ -1224,5 +1243,24 @@ public class StepDefs {
         String comment = "new comment";
         selectReasonAndCommentPage.provideReasonAndComment(reason, comment);
         selectReasonAndCommentPage.clickSaveButton();
+    }
+
+    @When("^I find in database in table customers first PEP's customer Id$")
+    public void iFindInDatabaseInTableCustomersFirstPepsCustomerId() {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        try {
+            String customerId = databaseConnection.getCustomerWithPepFlagFromCustomersTable();
+            scenarioDataContainer.putValue(ScenarioDataContainer.Property.customerId, customerId);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @And("^I am on Search Case Page and search for a matching case using caseName$")
+    public void iAmOnSearchCasePageAndSearchForAMatchingCaseUsingCaseName() {
+        SearchCasePage.initSearchCasePage();
+        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);
+        searchCasePage.searchCaseByCaseName(caseName);
+        searchCasePage.selectFirstCaseFromTheList();
     }
 }
