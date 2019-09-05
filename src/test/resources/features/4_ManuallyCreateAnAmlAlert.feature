@@ -15,7 +15,7 @@ Feature: 4 Manually create an AML alert
   @NetReveal
   @P1
   @AMLSuspActivity
-  Scenario: 4-1 Manually create an AML - Susp Activity alert
+  Scenario: 4-1 Manually create an AML - Suspicious Activity alert
     When I open menu item: "My Work->My Alerts->Create Alert"
     Then I see multiple Organization Unit on Create Alert screen:
       | Nordea Bank Denmark                |

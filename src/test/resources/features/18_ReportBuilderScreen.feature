@@ -23,7 +23,7 @@ Feature: 18 Report Builder screen
   @NetReveal
   @P2
   @EBE000320-625
-  Scenario Outline: 18-1 Verify that logged user can access Report Builder screen
+  Scenario Outline: 18-1 Verify that logged <User> can access Report Builder screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I can open menu item: "Command And Control->Report Builder"

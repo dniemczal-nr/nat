@@ -17,7 +17,7 @@ Feature: 14 Generate Swift alerts
   @Batch
   @SwiftBatch
   @Functional
-  Scenario Outline: Generate SWIFT alert using batch
+  Scenario Outline: Generate SWIFT alert using <filename> via batch
     And I have file "<filename>" available in SVN
     When I put "SWIFT" batch named "<filename>" from SVN dir "" with its corresponding flag file
     Then I find matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
@@ -38,7 +38,7 @@ Feature: 14 Generate Swift alerts
   @SwiftRealTime
   @SendTestMessage
   @Functional
-  Scenario Outline: Generate SWIFT alert using Send Test Message
+  Scenario Outline: Generate SWIFT alert using <filename> via Send Test Message
     And I have file "<filename>" available in SVN
     When I open menu item: "Services Manager->Send Test Message"
     And I send this "<filename>" through NetReveal SVN

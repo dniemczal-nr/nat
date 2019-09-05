@@ -97,6 +97,7 @@ Feature: 21 Alert Details Screen
     Then On My Alerts screen I see TSS alert in status "<Status>"
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Status           | View               | Name                                 |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Generic            | A L1_ON                              |
@@ -141,6 +142,7 @@ Feature: 21 Alert Details Screen
     Then On the screen I don't see "<Action>" link in Matching Alerts section
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Action      | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
@@ -174,6 +176,7 @@ Feature: 21 Alert Details Screen
     Then On "<View>" My Alerts screen I don't see "<Actions>" button in Matching Alerts section
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Actions           | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
@@ -220,6 +223,7 @@ Feature: 21 Alert Details Screen
     Then On My Alerts screen I don't see "<Button>" button in Toolbar section
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Button          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | My Cases        |

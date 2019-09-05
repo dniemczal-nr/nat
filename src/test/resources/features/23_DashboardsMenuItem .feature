@@ -22,11 +22,12 @@ Feature: 23 Dashboards menu item
   @NetReveal
   @P2
   @EBE000320-625
-  Scenario Outline: 23-1 Verify if Dashboards menu item is visible
+  Scenario Outline: 23-1 Verify that logged <User> can see Dashboards menu item
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I can open menu item: "Dashboards"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Supervisor                   |

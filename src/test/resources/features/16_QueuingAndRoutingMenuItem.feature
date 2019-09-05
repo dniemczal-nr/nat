@@ -22,7 +22,7 @@ Feature: 16 Queuing and Routing menu item
   @Functional
   @P2
   @EBE000320-625
-  Scenario Outline: 16-1 Verify that logged user can see Queuing and Routing menu item
+  Scenario Outline: 16-1 Verify that logged <User> can see Queuing and Routing menu item
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I can open menu item: "Administration->Queuing and Routing"

@@ -28,6 +28,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "My Work->My Alerts->Create Alert"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -50,6 +51,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "Performance procedures"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -71,6 +73,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "Group Work->All E-Files"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -134,6 +137,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "Group Work->All Minor Groups"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -155,6 +159,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "My Work->My Minor Groups"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -176,6 +181,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "Command And Control"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -196,6 +202,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "Group Work->Disclosures: Home"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -217,6 +224,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "Group Work->All Disclosures"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -238,6 +246,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "My Work->My Disclosures"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -259,6 +268,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "Group Work->All Cases"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -280,6 +290,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "My Work->My Cases"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -301,6 +312,7 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I cannot open menu item: "Administration->Queuing and Routing"
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
