@@ -197,8 +197,7 @@ Feature: Screen back office
     Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
     When I select "Exemptions" tab on Personal Customer Summary screen
     Then I assert that the screen ID of the page contains: "EIM_Customer_Exemptions"
-
-
+    
   @TC_SCREENS_BACKOFFICE_11
   Scenario: TC_SCREENS_BACKOFFICE_11
     When I log into NetReveal as "adminfr"
