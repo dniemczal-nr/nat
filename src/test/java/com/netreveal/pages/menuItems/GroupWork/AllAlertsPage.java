@@ -283,12 +283,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectColumnToBeVisible(String column) {
-        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         clickColumnIfNotSelectedOnPlusMinusDropdown(column);
         clickColumnOnPlusMinusDropdown(column);
         String labelPath = "//div[text()=\"" + column + "\"]";
         WebElement columnLabel = driver.findElement(By.xpath(labelPath));
         waits.waitForElementVisibility(columnLabel);
+        if (utils.isElementPresent(processingField)) {
+            waits.waitForElementInvisibility(processingField, 10);
+        }
     }
 
     public void selectColumnToBeInvisible(String column) {
