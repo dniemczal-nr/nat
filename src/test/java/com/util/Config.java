@@ -63,15 +63,15 @@ public class Config {
     }
 
     public static String getDBConnectString() {
-        return getProperty(sDBConnectionString, true);
+        return getProperty(sDBConnectionString, false);
     }
 
     public static String getDBUserName() {
-        return getProperty(sDBUsername, true);
+        return getProperty(sDBUsername, false);
     }
 
     public static String getDBPassword() {
-        return getProperty(sDBPassword, true);
+        return getProperty(sDBPassword, false);
     }
 
     public static String getAppHostName() {

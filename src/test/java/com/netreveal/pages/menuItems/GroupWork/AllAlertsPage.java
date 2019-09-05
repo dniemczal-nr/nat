@@ -30,16 +30,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "back")
     private WebElement backButton;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable")
     private WebElement alertsSearchResultsTable;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_processing")
     private WebElement alertSearchResultsTableProcessing;
 
-    @FindBy(id = "EIM_AlertsSearch__DOMAIN_ID")
+    @FindBy(id = "EIM_AlertsSearch_ISP__DOMAIN_ID")
     private WebElement typeSubTypeDropDown;
 
-    @FindBy(id = "EIM_AlertsSearch__SOURCE_SYSTEM")
+    @FindBy(id = "EIM_AlertsSearch_ISP__SOURCE_SYSTEM")
     private WebElement alertSourceDropDown;
 
     @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
@@ -48,13 +48,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
     private WebElement scenarioTextbox;
 
-    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
+    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes_1")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
+    @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertCreatedBetween_1__FROM")
     private WebElement dateFrom;
 
-    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertId")
+    @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertId_1")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//th[contains(concat(\" \",normalize-space(@class),\" \"),\"AGE_IN_DAYS\")]"
@@ -73,13 +73,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement descriptionLabel;
 
-    @FindBy(id = "EIM_AlertsSearch__ACTIVE_FLAG")
+    @FindBy(id = "EIM_AlertsSearch_ISP__ACTIVE_FLAG")
     private WebElement activeFlag;
 
-    @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
-    private WebElement alertStatus;
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_processing")
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
     private WebElement processingField;
 
     @FindBy(id = "Rechercher_spanicon")
@@ -106,6 +104,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "(//td[contains(concat(\" \",normalize-space(@class),\" \"),\"CREATION_TIMESTAMP\")])[1]")
     private WebElement firstCreationDate;
+
+    @FindBy(id = "hrefEIM_AlertsSearchResults_2__EIM_AlertAssignedTo_v32_2__EIM_AlertsSearchResults_2row3")
+    private WebElement assignToMe;
+
+    @FindBy(id = "EIM_AlertsSearch_ISP__STATUS_ID")
+    private WebElement alertStatus;
+
+    @FindBy(xpath = "//td[@class=' ALERT_IDENTIFIER']//descendant::a[1]")
+    private WebElement alertIdentifier;
+
+    @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
+    private WebElement assignToMee;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -180,7 +190,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
             waits.waitForElementToBeClickable(descriptionCheckbox);
-            if (!(descriptionCheckbox.isSelected())) {
+            if (!descriptionCheckbox.isSelected()) {
                 descriptionCheckbox.click();
             }
         } catch (Exception e) {
@@ -223,14 +233,66 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(description);
     }
 
+    public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
+        try {
+            waits.waitForElementToBeClickable(By.xpath(checkboxPath));
+            if (!columnCheckbox.isSelected()) {
+                columnCheckbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Could not find the checkbox for the column");
+        }
+    }
+
+    public void clickColumnOnPlusMinusDropdown(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementToBeClickable(columnCheckbox);
+        new Actions(driver).moveToElement(columnCheckbox)
+                .moveByOffset(-300, 0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
+        waits.waitForElementInvisibility(columnCheckbox);
+    }
+
+    public void selectColumnToBeVisible(String column) {
+        clickColumnIfNotSelectedOnPlusMinusDropdown(column);
+        clickColumnOnPlusMinusDropdown(column);
+        String labelPath = "//div[text()=\"" + column + "\"]";
+        WebElement columnLabel = driver.findElement(By.xpath(labelPath));
+        waits.waitForElementVisibility(columnLabel);
+    }
+
+    public void selectColumnToBeInvisible(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
+        try {
+            waits.waitForElementToBeClickable(columnCheckbox);
+            if (columnCheckbox.isSelected()) {
+                columnCheckbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Could not find the checkbox for the column");
+        }
+        clickColumnOnPlusMinusDropdown(column);
+    }
+
+    public boolean isColumnVisible(String column) {
+        String columnPath = "//div[text()=\"" + column + "\"]";
+        return utils.isElementPresent(By.xpath(columnPath));
+    }
+
     public void selectStatus(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\"" + status + "\")]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.selectElementByVisibleText(activeFlag, "Active");
-        if (!utils.isElementPresent(By.xpath(path))) {
-            utils.selectElementByVisibleText(activeFlag, "Inactive");
-        }
-        waits.waitForElementToBeClickable(By.xpath(path));
+        waits.waitForElementToBeClickable(alertStatus);
         utils.selectElementByVisibleText(alertStatus, status);
     }
 
@@ -346,5 +408,32 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             supplementaryAttributesLabel.click();
         }
     }
-}
 
+    public void assignToMe() {
+        waits.waitForElementToBeClickableAndClick(assignToMe);
+    }
+
+    public boolean isAssignToMePresent() {
+        try {
+            if (assignToMe.isDisplayed()) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isEditAlertOptionPresent() {
+        try {
+            if (alertIdentifier.isEnabled()) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
+}

@@ -1,6 +1,9 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.Alert.CreateAlertStepOnePage;
+import com.netreveal.pages.Alert.CreateAlertStepTwoPage;
+import com.netreveal.pages.Alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
@@ -53,6 +56,8 @@ public class StepDefs {
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
     private CreateAlertPage createAlertPage;
+    private CreateAlertStepOnePage createAlertStepOnePage;
+    private CreateAlertStepTwoPage createAlertStepTwoPage;
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
@@ -67,11 +72,12 @@ public class StepDefs {
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private SearchCasePage searchCasePage;
+    private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
-    private TransactionsPage transactionsPage;
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
+    private TransactionsPage transactionsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
 
@@ -152,6 +158,59 @@ public class StepDefs {
     public void iAmOnMainMenu() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
+    }
+
+    @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
+    public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
+        searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        searchEimUserToAssignAlertPage.chooseUserGroup(group);
+        searchEimUserToAssignAlertPage.chooseUser();
+        createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
+        createAlertStepOnePage.fillAlertDescription(description);
+        createAlertStepOnePage.clickNextPageButton();
+        createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
+        createAlertStepTwoPage.fillScore(score);
+        createAlertStepTwoPage.clickNextPageButton();
+    }
+
+    @When("^I \"(.*)\" able to create a manual alert on the home page")
+    public void iAbleToCreateManualAlertOnHomePage(String ableToDoSo) {
+        try {
+            homePage = HomePage.initHomePage();
+            if (ableToDoSo.equals("am")) {
+                assertThat(homePage.isCreateNewAlertOptionPresent()).isTrue();
+            } else {
+                assertThat(homePage.isCreateNewAlertOptionPresent()).isFalse();
+            }
+        } catch (Exception e) {
+            assertThat(true).isFalse();
+        }
+    }
+
+    @When("^I \"(.*)\" able to edit an alert on All Alerts screen")
+    public void iAbleToEditAlertOnAllAlertsScreen(String ableToDoSo) {
+        try {
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            if (ableToDoSo.equals("am")) {
+                assertThat(allAlertsPage.isEditAlertOptionPresent()).isTrue();
+            } else {
+                assertThat(allAlertsPage.isEditAlertOptionPresent()).isFalse();
+            }
+        } catch (Exception e) {
+            assertThat(true).isFalse();
+        }
+    }
+
+    @When("^I assign one of alerts to me on All Alerts screen")
+    public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignToMe();
+    }
+
+    @When("^I am not able to assign one of alerts to me on All Alerts screen")
+    public void iAmNotAbleToAssignOneOfAlertsToMeOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAssignToMePresent()).isFalse();
     }
 
     @When("^I am logging out")
@@ -293,10 +352,13 @@ public class StepDefs {
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
     }
 
-    @Then("^I see successfully created Manual Alert with alert ID, status and description$")
-    public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
+    @Then("^I see successfully created or assigned Manual Alert with alert ID, status: \"(.*)\" and description on "
+            + "Manual Alert Details screen$")
+    public void iSeeSuccessfullyCreatedOrAssignedManualAlertWithAlertIDStatusAndDescriptionOnManualAlertDetailsScreen(
+            String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+        assertThat(alertDetailsManualPage.isThereStatus(status)).isTrue();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
     }
 
     @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")
@@ -326,6 +388,15 @@ public class StepDefs {
         assertThat(allAlertsPage.isDescriptionVisible()).isTrue();
         allAlertsPage.selectDescriptionToBeInvisible();
         assertThat(allAlertsPage.isDescriptionVisible()).isFalse();
+    }
+
+    @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
+    public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromAllAlerts(String column) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectColumnToBeVisible(column);
+        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+        allAlertsPage.selectColumnToBeInvisible(column);
+        assertThat(allAlertsPage.isColumnVisible(column)).isFalse();
     }
 
     @Then("^I double-check if Description column can be added to my alerts$")
@@ -583,16 +654,6 @@ public class StepDefs {
         assertThat(transactionsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is \"(.*)\" on the label Create New Alert drop down list on Home Page$")
-    public void iAssertThatTheOptionIsOnTheLabelCreateNewAlertDropDownListOnHomePage(String option, String isVisible) {
-        homePage = HomePage.initHomePage();
-        if (isVisible.startsWith("visible")) {
-            assertThat(homePage.isCreateNewAlertOptionPresent(option)).isTrue();
-        } else {
-            assertThat(homePage.isCreateNewAlertOptionPresent(option)).isFalse();
-        }
-    }
-
     @When("^I enter the test description on Create Alert Page$")
     public void iEnterTheTestDescriptionOnCreateAlertPage() {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
@@ -748,7 +809,8 @@ public class StepDefs {
                 .isEqualTo(personalCustomerSummaryPage.getAmountValue());
         assertThat(simpleSupport.getTransactionSummaryDetails().getCurrency())
                 .isEqualTo(personalCustomerSummaryPage.getCurrencyValue());
-        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency().replaceAll("\\s", ""))
+        assertThat(simpleSupport.getTransactionSummaryDetails().getAmountInOperationCurrency()
+                .replaceAll("\\s", ""))
                 .isEqualTo(personalCustomerSummaryPage.getAmountInOperationCurrencyValue());
     }
 
