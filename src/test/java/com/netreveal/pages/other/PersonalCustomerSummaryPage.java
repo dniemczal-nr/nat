@@ -62,6 +62,9 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     @FindBy(id = "EIM_BO_Relationships_EimInt_v48tab")
     private WebElement relationshipsEimIntTab;
 
+    @FindBy(id = "EIM_CustBioSummaryPersonalEIM_Sctn_BioSummary_viewFullPerDetails0_spanicon")
+    private WebElement viewFullDetails;
+
     public void searchTransaction(String transactionId) {
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
         waits.waitForElementToBeClickableAndClick(customerTransactionListPersonalTab);
@@ -129,5 +132,14 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
             default:
                 return false;
         }
+    }
+
+    public void openFullDetailsView() {
+        viewFullDetails.click();
+    }
+
+    public boolean isFieldVisible(String field) {
+        return driver.findElement(By.xpath("//form[@name=\"EIM_FullCustomerRecordPersonalForm\"]"
+                + "//label[contains(text(),\"" + field + "\")]")).isDisplayed();
     }
 }

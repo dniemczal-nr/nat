@@ -11,6 +11,9 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
         return new CorporateCustomerSummaryPage().get();
     }
 
+    @FindBy(id = "EIM_CustBioSummaryCorporateEIM_SctnBioSummary_1_viewFullCorpDetails0_spanicon")
+    private WebElement viewFullDetails;
+
     @FindBy(id = "EIM_CustTransHeadtab")
     private WebElement customerTransactionsTab;
 
@@ -129,5 +132,15 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
             default:
                 return false;
         }
+    }
+
+    public void openFullDetailsView() {
+        viewFullDetails.click();
+    }
+
+    public boolean isFieldVisible(String field) {
+        return driver.findElement(By.xpath("//form[@name=\"EIM_FullCustomerRecordCorporateForm\"]"
+                + "//label[contains(text(),\"" + field + "\")]")).isDisplayed();
+
     }
 }

@@ -985,6 +985,34 @@ public class StepDefs {
         assertThat(personalCustomerSummaryPage.isCountryFieldVisible()).isTrue();
     }
 
+    @When("^I select view full details on Customers$")
+    public void iSelectViewFullDetailsOnCustomers() {
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        personalCustomerSummaryPage.openFullDetailsView();
+    }
+
+    @When("^I open first available Customer$")
+    public void iOpenFirstAvailableCustomer() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.openFirstAvailableCustomer();
+    }
+
+    @Then("^I assert that following fields are displayed on transaction page Plus Minus dropdown$")
+    public void iAssertThatFollowingFieldsAreDisplayedOnTransactionPagePlusMinusDropdown(DataTable dataTable) {
+        List<String> fieldsList = dataTable.asList(String.class);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        for (String field : fieldsList) {
+            assertThat(transactionsPage.isOptionOnPlusMinusDropdownPresent(field)).isTrue();
+        }
+        assertThat(fieldsList.size() == transactionsPage.getPlusMinusDropdownOptionsCount()).isTrue();
+    }
+
+    @When("^I select button with Plus Minus label on Transactions page$")
+    public void iSelectButtonWithPlusMinusLabelOnTransactionsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickButtonWithPlusMinusLabel();
+    }
+
     @Then("^I assert that the page Personal Customer Summary contains following tabs:$")
     public void iAssertThatThePagePersonalCustomerSummaryContainsFollowingTabs(DataTable dataTable) {
         List<Map<String, String>> personalCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
@@ -1031,5 +1059,31 @@ public class StepDefs {
             String screenID = aList.get("screen ID");
             commonNetRevealPage.checkPageFooterEquals(screenID);
         }
+    }
+
+    @Then("^I assert that the following fields are displayed on Full Customer Record section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCustomerRecordSection(DataTable dataTable)  {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(personalCustomerSummaryPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the following fields are displayed on Full Corporate Customer Record section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCorporateCustomerRecordSection(DataTable dataTable)  {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(corporateCustomerSummaryPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @When("^I select view full details on Corporate Customers Page$")
+    public void iSelectViewFullDetailsOnCorporateCustomersPage() {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.openFullDetailsView();
     }
 }
