@@ -570,8 +570,8 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on case details page and I complete "SAR" section
     And I am on case details page and select "File" button
     Then I assert that action is visible in case audit log and has correct data:
-      | Action | Update Case Narrative |
-    # | Comment | Investigation test narrative updated |
+      | Action  | Update Case Narrative                |
+      | Comment | Investigation test narrative updated |
     And I assert that action is visible in case audit log and has correct data:
       | Action  | Update SAR narrative       |
       | Comment | SAR test narrative updated |

@@ -225,7 +225,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return caseAssignee.getText().matches(expectedStatus);
     }
 
-
     private boolean verifyCaseTypeSubtype(String expectedType) {
         waits.waitForElementVisibility(caseTypeSubtype);
         return caseTypeSubtype.getText().matches(expectedType);

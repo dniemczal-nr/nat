@@ -34,6 +34,6 @@ Feature: Create Manual Alert (CA Non Sensitive)
     #The next step will fail, because alert is assigned to L1 Analyst CB, not RPB
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Not Visible |
-      #| New Alerts L1    | Not Visible |
+      | New Alerts L1    | Visible     |
     And I am on Main Menu
     And I am logging out
