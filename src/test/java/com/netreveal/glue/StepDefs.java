@@ -417,7 +417,8 @@ public class StepDefs {
     }
 
     @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
-    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir) throws IOException {
+    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
+            throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
         SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());

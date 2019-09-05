@@ -2,7 +2,6 @@ package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
-import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -19,12 +18,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "Search")
     private WebElement searchButton;
-
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
-    private WebElement alertsSearchResultsTable;
-
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
-    private WebElement alertSearchResultsTableProcessing;
 
     @FindBy(id = "EIM_AlertsSearch__DOMAIN_ID")
     private WebElement typeSubTypeDropDown;
@@ -192,10 +185,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
-        String listXpath = SimpleSupport.getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
-        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        waits.waitForElementVisibility(By.xpath(listXpath));
-        return driver.findElements(By.xpath(listXpath));
+        WebElement alertsTable = getAlertsTableByView(getActualViewName());
+        waitForProcessingToFinish();
+        waits.waitForElementVisibility(alertsTable);
+        return alertsTable.findElements(By.xpath(".//tr"));
     }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
