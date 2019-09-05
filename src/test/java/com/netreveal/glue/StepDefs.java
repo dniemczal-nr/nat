@@ -1006,3 +1006,42 @@ public class StepDefs {
         transactionsPage.clickButtonWithPlusMinusLabel();
     }
 }
+
+    @Then("^I assert that the page Personal Customer Summary contains following tabs:$")
+    public void iAssertThatThePagePersonalCustomerSummaryContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> personalCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        for (Map<String, String> aList : personalCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(personalCustomerSummaryPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the page Subject Account Details contains following tabs:$")
+    public void iAssertThatThePageSubjectAccountDetailsContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> personalCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        accountDetailsPage = AccountDetailsPage.initAccountDetailsPage();
+        for (Map<String, String> aList : personalCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(accountDetailsPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @When("^I select \"(.*)\" tab on Customer Search screen$")
+    public void iSelectTabOnCustomerSearchScreen(String tab) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectTab(tab);
+    }
+
+    @Then("^I assert that following sections are available on Customer Search screen:$")
+    public void iAssertThatFollowingSectionsAreAvailableOnCustomerSearchScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        customersPage = CustomersPage.initCustomersPage();
+        for (Map<String, String> aList : list) {
+            String nameOfTab = aList.get("name of tab");
+            customersPage.selectTab(nameOfTab);
+            String screenID = aList.get("screen ID");
+            commonNetRevealPage.checkPageFooterEquals(screenID);
+        }
+    }
+}

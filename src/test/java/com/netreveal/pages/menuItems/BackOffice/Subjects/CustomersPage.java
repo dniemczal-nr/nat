@@ -91,6 +91,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         selectedAccount.click();
     }
 
+    public void selectTab(String tab) {
+        WebElement element = driver.findElement(
+                By.xpath("//ul[@class=\"tabs multipleTabs\"]//a[contains(text(),\"" + tab + "\")]"));
+        waits.waitForElementToBeClickableAndClick(element);
+    }
+
     /**
      *
      */
