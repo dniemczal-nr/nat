@@ -33,6 +33,7 @@ Feature: 21 Alert Details Screen
     Then On "<View>" My Alerts screen I don't see "<Action>" button in Matching Alerts section
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Action                   | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
