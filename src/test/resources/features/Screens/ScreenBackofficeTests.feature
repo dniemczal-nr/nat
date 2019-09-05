@@ -159,10 +159,9 @@ Feature: Screen back office
       | Numéro de Compte | ACC%  |
     And I click on "1" account id link on Accounts
     Then I assert that the screen ID of the page contains: "EIM_Case_SubjectAccountDetails"
-    And I assert that the page Personal Customer Summary contains following tabs:
-      | tab                     |
-      | Synthèse du client      |
-      | Synthèse des Comptes    |
-      | Informations associées  |
-      | Liste des Comptes       |
-      | Bénéficiaires effectifs |
+    And I assert that the page Subject Account Details contains following tabs:
+      | tab                |
+      | Résumé             |
+      | Clients            |
+      | Cartes             |
+      | Evènements récents |

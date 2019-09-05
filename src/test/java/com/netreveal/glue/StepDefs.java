@@ -987,4 +987,14 @@ public class StepDefs {
             assertThat(personalCustomerSummaryPage.isTabPresent(tab)).isTrue();
         }
     }
+
+    @Then("^I assert that the page Subject Account Details contains following tabs:$")
+    public void iAssertThatThePageSubjectAccountDetailsContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> personalCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        accountDetailsPage = AccountDetailsPage.initAccountDetailsPage();
+        for (Map<String, String> aList : personalCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(accountDetailsPage.isTabPresent(tab)).isTrue();
+        }
+    }
 }
