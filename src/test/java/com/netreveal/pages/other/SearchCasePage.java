@@ -25,7 +25,7 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     @FindBy(id = "F_AML__SearchCase_SearchResult_interactiveListTable")
     private WebElement caseListSearchResults;
 
-    @FindBy(xpath = "//tr/td[@class='SELECT_CASE sorting_1']/a")
+    @FindBy(xpath = "(//tr/td[@class='SELECT_CASE sorting_1']/a)[1]")
     private WebElement firstElementFromCaseListTab;
 
     public boolean isOrgUnitOptionPresent(String option) {

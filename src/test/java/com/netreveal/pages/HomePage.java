@@ -134,7 +134,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             try {
                 alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             } catch (Exception e) {
-                //System.out.println("alert visible " + alertIsVisible);
+                System.out.println("alert visible " + alertIsVisible);
             }
             try {
                 alertIsVisible = alert.isDisplayed();
@@ -142,7 +142,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     break;
                 }
             } catch (Exception e) {
-                //System.out.println("cant find next button !!!");
+                System.out.println("cant find next button !!!");
             }
             try {
                 nextButton = contextDiv.findElement(By.xpath(".//a[contains(@title,'Go To Next Page')]"));
