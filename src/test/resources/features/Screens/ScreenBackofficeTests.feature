@@ -332,3 +332,22 @@ Feature: Screen back office
      | name of tab                  | screen ID                  |
      | Recherche Parties Connectées | EIM_AccociatedParty_Search |
      | Recherche de contreparties   | EIM_Counterparty_Search    |
+
+  @TC_SCREENS_BACKOFFICE_22
+  Scenario: TC_SCREENS_BACKOFFICE_22
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Clients"
+    Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
+    When I am providing and submitting a search criteria on Customers:
+      | field         | value             |
+      | ID Client     | %1%               |
+      | Type personne | Personne Physique |
+    And I click on "1" account id link on Customers
+    Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
+    And I assert that the page Personal Customer Summary contains following tabs:
+      | tab                     |
+      | Liste des Cartes        |
+      | Liste des Comptes       |
+      | Evènements récents      |
+      | Bénéficiaires effectifs |

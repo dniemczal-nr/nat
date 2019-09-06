@@ -2,11 +2,15 @@ package com.netreveal.support;
 
 public class Customers {
 
+    private String customerId;
     private String customerName;
     private String customerType;
 
     void setValues(String field, String value) {
         switch (field) {
+            case "ID Client":
+                customerId = value;
+                break;
             case "Customer Name":
             case "Nom du client":
                 customerName = value;
@@ -26,5 +30,9 @@ public class Customers {
 
     public String getCustomerType() {
         return customerType;
+    }
+
+    public String getCustomerId() {
+        return customerId;
     }
 }
