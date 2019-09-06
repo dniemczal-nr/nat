@@ -42,6 +42,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_ListCustomersMatching_interactiveListTable_next")
     private WebElement nextResultPage;
 
+    @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerSourceRefId")
+    private WebElement searchCustomerSourceRefId;
+
     /**
      *
      */
@@ -52,6 +55,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
             String value = aList.get("value");
             if (value != null) {
                 switch (field) {
+                    case "ID Client":
+                        waits.waitForElementVisibility(searchCustomerSourceRefId);
+                        searchCustomerSourceRefId.sendKeys(customers.getCustomerId());
+                        break;
                     case "Account Number":
                     case "Nom du client":
                         waits.waitForElementVisibility(customerName);

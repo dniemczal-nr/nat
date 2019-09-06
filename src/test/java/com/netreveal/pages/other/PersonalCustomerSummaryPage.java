@@ -65,6 +65,12 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     @FindBy(id = "EIM_CustBioSummaryPersonalEIM_Sctn_BioSummary_viewFullPerDetails0_spanicon")
     private WebElement viewFullDetails;
 
+    @FindBy(id = "EIM_CustBioSummaryCardsPersonaltab")
+    private WebElement customerBioSummaryCardsPersonalTab;
+
+    @FindBy(id = "EIM_Section_CustomerRecentEventstab")
+    private WebElement customerRecentEventsTab;
+
     public void searchTransaction(String transactionId) {
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
         waits.waitForElementToBeClickableAndClick(customerTransactionListPersonalTab);
@@ -127,6 +133,10 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
                 return utils.isElementPresent(customerAccountSummaryPersonalTab);
             case "Liste des Comptes":
                 return utils.isElementPresent(customerAccountListPersonalTab);
+            case "Liste des Cartes":
+                return utils.isElementPresent(customerBioSummaryCardsPersonalTab);
+            case "Evènements récents":
+                return utils.isElementPresent(customerRecentEventsTab);
             case "Bénéficiaires effectifs":
                 return utils.isElementPresent(relationshipsEimIntTab);
             default:
