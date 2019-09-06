@@ -266,6 +266,18 @@ Feature: Screen back office
       | Evènements récents      |
       | Bénéficiaires effectifs |
 
+  @TC_SCREENS_BACKOFFICE_26
+  Scenario: TC_SCREENS_BACKOFFICE_26
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Parties Connectées"
+    Then I assert that the title of the page contains: "EIM Investigator: Recherche Parties Connectées"
+    And I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
+    And I assert that the page Accociated Party Search contains following elements:
+      | element                       |
+      | Matching Parties Connectées   |
+      | Search for Parties Connectées |
+
   @TC_SCREENS_BACKOFFICE_33
   Scenario: TC_SCREENS_BACKOFFICE_33
     When I log into NetReveal as "adminfr"
