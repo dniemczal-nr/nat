@@ -4,6 +4,7 @@ import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CustomersPage;
@@ -47,6 +48,7 @@ public class StepDefs {
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
+    private AssociatedPartiesPage associatedPartiesPage;
     private CaseDetailsPage caseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CorporateCustomerSummaryPage corporateCustomerSummaryPage;
@@ -1085,5 +1087,15 @@ public class StepDefs {
     public void iSelectViewFullDetailsOnCorporateCustomersPage() {
         corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
         corporateCustomerSummaryPage.openFullDetailsView();
+    }
+
+    @Then("^I assert that the page Accociated Party Search contains following elements:$")
+    public void iAssertThatThePageAccociatedPartySearchContainsFollowingElements(DataTable dataTable) {
+        List<Map<String, String>> associatedPartiesElementList = dataTable.asMaps(String.class, String.class);
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        for (Map<String, String> aList : associatedPartiesElementList) {
+            String element = aList.get("element");
+            assertThat(associatedPartiesPage.isElementPresent(element)).isTrue();
+        }
     }
 }
