@@ -1115,7 +1115,7 @@ public class StepDefs {
     }
 
     @When("^I am on Case Details page and select the first alert from Related Alerts tab$")
-    public void iAmOnCaseDetailsPageAndSelectTheFirstAlertFromRelatedAlertsTab() {
+    public void iAmOnCaseDetailsPageAndSelectTheFirstAlertFromRelatedAlertsTab() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectTheFirstRelatedAlert();
     }

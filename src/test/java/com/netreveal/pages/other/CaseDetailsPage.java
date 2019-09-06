@@ -57,7 +57,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//*[@id=\"F_EIM_AuditLog_listTable\"]/tbody")
     private WebElement auditLogTable;
 
-    public void selectTheFirstRelatedAlert() {
+    public void selectTheFirstRelatedAlert() throws Exception {
         waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
         waits.waitForElementVisibility(
                 By.xpath("//table[@id=\"EIM_CaseEntitiesRelatedAlerts_interactiveListTable\"]/tbody"));
@@ -65,7 +65,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 By.xpath("//table[@id=\"EIM_CaseEntitiesRelatedAlerts_interactiveListTable\"]/tbody"
                         + "//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
         if (relatedAlerts.isEmpty()) {
-            //throw exception
+            throw new Exception("List of Related Alerts contains no rows!");
         }
         waits.waitForElementToBeClickableAndClick(relatedAlerts.get(0));
     }
@@ -129,7 +129,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
         return false;
     }
-    
+
     private boolean rowContainsCorrectData(WebElement row, Map<String, String> expectedData) throws Exception {
         if (expectedData.isEmpty()) {
             throw new Exception("Exception: Expected Data is empty!");
