@@ -8,6 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Map;
@@ -131,62 +132,30 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     private boolean rowContainsCorrectData(WebElement row, Map<String, String> expectedData) throws Exception {
-        //todo: lw0: consider refactoring with no switch/case
         if (expectedData.isEmpty()) {
             throw new Exception("Exception: Expected Data is empty!");
         }
-
         waits.waitForElementVisibility(row);
         boolean rowIsCorrect = true;
+        List<String> dataFields = Arrays
+                .asList("Date", "Action", "Comment", "PerformedBy", "FromStatus", "ToStatus", "Reason");
         for (String key : expectedData.keySet()) {
+            if (!dataFields.contains(key)) {
+                throw new Exception("Exception: Expected data field not recognised!"
+                        + "\nAvailable fields are:\n"
+                        + Arrays.toString(dataFields.toArray()));
+            }
             try {
-                switch (key) {
-                    case "Date":
-                        rowIsCorrect = rowIsCorrect && row.findElement(
-                                By.xpath("td[@class='cell_EIM_AuditLog_Date' and contains(text(), '"
-                                        + expectedData.get(key) + "')]"))
-                                .isDisplayed();
-                        break;
-                    case "Action":
-                        rowIsCorrect = rowIsCorrect && row.findElement(
-                                By.xpath("td[@class='cell_EIM_AuditLog_Action' and contains(text(), '"
-                                        + expectedData.get(key) + "')]"))
-                                .isDisplayed();
-                        break;
-                    case "Comment":
-                        rowIsCorrect = rowIsCorrect && row.findElement(
-                                By.xpath("td[@class='cell_EIM_AuditLog_CommentText']/textarea[contains(text(), '"
-                                        + expectedData.get(key) + "')]"))
-                                .isDisplayed();
-                        break;
-                    case "PerformedBy":
-                        rowIsCorrect = rowIsCorrect && row.findElement(
-                                By.xpath("td[@class='cell_EIM_AuditLog_PerformedBy' and contains(text(), '"
-                                        + expectedData.get(key) + "')]"))
-                                .isDisplayed();
-                        break;
-                    case "FromStatus":
-                        rowIsCorrect = rowIsCorrect && row.findElement(
-                                By.xpath("td[@class='cell_EIM_AuditLog_FromStatus' and contains(text(), '"
-                                        + expectedData.get(key) + "')]"))
-                                .isDisplayed();
-                        break;
-                    case "ToStatus":
-                        rowIsCorrect = rowIsCorrect && row.findElement(
-                                By.xpath("td[@class='cell_EIM_AuditLog_ToStatus' and contains(text(), '"
-                                        + expectedData.get(key) + "')]"))
-                                .isDisplayed();
-                        break;
-                    case "Reason":
-                        rowIsCorrect = rowIsCorrect && row.findElement(
-                                By.xpath("td[@class='cell_EIM_AuditLog_Reason' and contains(text(), '"
-                                        + expectedData.get(key) + "')]"))
-                                .isDisplayed();
-                        break;
-                    default:
-                        throw new Exception("Exception: Expected data field not recognised!"
-                                + "\nAvailable fields are:"
-                                + " Date, Action, Comment, PerformedBy, FromStatus, ToStatus, Reason");
+                if (key.equals("Comment")) {
+                    rowIsCorrect = rowIsCorrect && row.findElement(
+                            By.xpath("td[@class='cell_EIM_AuditLog_CommentText']/textarea[contains(text(), '"
+                                    + expectedData.get(key) + "')]"))
+                            .isDisplayed();
+                } else {
+                    rowIsCorrect = rowIsCorrect && row.findElement(
+                            By.xpath("td[@class='cell_EIM_AuditLog_" + key + "' and contains(text(), '"
+                                    + expectedData.get(key) + "')]"))
+                            .isDisplayed();
                 }
             } catch (NoSuchElementException e) {
                 return false;
