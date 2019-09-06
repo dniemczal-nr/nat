@@ -23,17 +23,18 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -1295,12 +1296,16 @@ public class StepDefs {
     }
 
     @Then("^I assert that listed alerts have Priority \"(.*)\"$")
-    public void iAssertThatListedAlertsHavePriority(String priority) {
-        // todo: lw0: validate priority and refactor assestion
+    public void iAssertThatListedAlertsHavePriority(String priority) throws InvalidArgumentException {
+        List<String> priorityOptions = Arrays.asList("Very High", "High", "Normal");
+        if (!priorityOptions.contains(priority)) {
+            throw new InvalidArgumentException("The priority argument is invalid. Available options are:\n"
+                    + Arrays.toString(priorityOptions.toArray()));
+        }
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         List<WebElement> priorities = allAlertsPage.getListOfPrioritiesOfListedAlerts();
         for (WebElement p : priorities) {
-            assertThat(p.getText()).matches("Very High");
+            assertThat(p.getText()).matches(priority);
         }
     }
 
