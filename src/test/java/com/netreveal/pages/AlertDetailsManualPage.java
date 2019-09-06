@@ -234,7 +234,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-
     public void assignAlertToMe() {
         waits.waitForElementToBeClickableAndClick(assignToMeKeyActionButton);
         waits.waitForElementVisibility(successLabel);

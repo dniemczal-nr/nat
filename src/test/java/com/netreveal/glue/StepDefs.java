@@ -25,7 +25,6 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
 
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1273,7 +1272,7 @@ public class StepDefs {
         }
     }
 
-    @And("^I find in database in table customers first non PEP's and non EoB customer Id$")
+    @When("^I find in database in table customers first non PEP's and non EoB customer Id$")
     public void iFindInDatabaseInTableCustomersFirstNonPEPSAndNonEoBCustomerId() {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         try {
@@ -1284,7 +1283,7 @@ public class StepDefs {
         }
     }
 
-    @And("^I am on Search Case Page and search and select matching case using caseName$")
+    @When("^I am on Search Case Page and search and select matching case using caseName$")
     public void iAmOnSearchCasePageAndSearchAndSelectMatchingCaseUsingCaseName() {
         searchCasePage = SearchCasePage.initSearchCasePage();
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);

@@ -44,6 +44,4 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(firstElementFromCaseListTab);
     }
-
-
 }
