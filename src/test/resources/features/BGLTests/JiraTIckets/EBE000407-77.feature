@@ -29,7 +29,7 @@ Feature: EBE000407-77
     Then I provide reason and comment and click save button:
       | Reason  | Other    |
       | Comment | AutoTest |
-    Then I am on Main Menu
+    And I am on Main Menu
     And I am logging out
     When I log into NetReveal as "l1_supervisor_rpb"
     And I am on Main Menu
@@ -42,7 +42,7 @@ Feature: EBE000407-77
       | Reason  | Other    |
       | Comment | AutoTest |
     Then I assert that Last Updated On date is different
-    Then I am on Main Menu
+    And I am on Main Menu
     And I am logging out
 
     #TODO: same thing for cases

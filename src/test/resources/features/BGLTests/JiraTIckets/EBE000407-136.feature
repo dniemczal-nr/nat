@@ -86,12 +86,12 @@ Feature: EBE000407-136
     Then I assert that the alert properties are correct:
       | Status      | Linked               |
       | Assigned To | Demo L2 Investigator |
-    Then I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for "Alert B" with ID on all alerts page
     And I select searched alert on All Alerts Page
     Then I assert that the alert properties are correct:
       | Status      | Linked               |
       | Assigned To | Demo L2 Investigator |
-    Then I am on Main Menu
+    And I am on Main Menu
     And I am logging out

@@ -32,12 +32,12 @@ Feature: EBE000407-92
       | Organization Unit | BNPP Fortis         |
     Then The case is created and I am on alert details page
     And I am on Alert Details Page and I go to attached case
-    Then I am on Case Details page and I change priority flag to "yes"
-    Then I am on Case Details page and I see success label
-    Then I assert that action is visible in case audit log and has correct data:
+    And I am on Case Details page and I change priority flag to "yes"
+    And I am on Case Details page and I see success label
+    And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Priority Flag |
       | Comment     | Priority Flag        |
       | PerformedBy | Demo L2 Investigator |
       | Reason      | Update Priority Flag |
-    Then I am on Main Menu
+    And I am on Main Menu
     And I am logging out
