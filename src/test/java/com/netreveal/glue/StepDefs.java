@@ -456,7 +456,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setTransactions(list);
         transactionsPage = TransactionsPage.initTransactionsPage();
-        transactionsPage.fillTransactionsFields(simpleSupport.getTransactions());
+        transactionsPage.fillTransactionsFields(simpleSupport.getTransactions(), list);
         transactionsPage.clickSearch();
     }
 
@@ -1097,5 +1097,25 @@ public class StepDefs {
             String element = aList.get("element");
             assertThat(associatedPartiesPage.isElementPresent(element)).isTrue();
         }
+    }
+
+    @When("^I click on \"(.*)\" account link on Transactions")
+    public void iClickOnAccountLinkOnTransactions(String rowNumber) {
+        transactionsPage.openAccountFromListWithRow(rowNumber);
+    }
+
+    @Then("^I assert that the following fields are displayed on Transaction summary details section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnTransactionSummaryDetailsSection(DataTable dataTable) {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(transactionsPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @When("^I click on \"(.*)\" transaction id link on Transactions$")
+    public void iClickOnTransactionIdLinkOnTransactions(String rowNumber) {
+        transactionsPage.openTransactionFromListWithRow(rowNumber);
     }
 }
