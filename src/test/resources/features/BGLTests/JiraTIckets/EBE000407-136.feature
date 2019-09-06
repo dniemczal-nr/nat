@@ -59,7 +59,7 @@ Feature: EBE000407-136
       | Organization Unit | BNPP Fortis         |
     Then The case is created and I am on alert details page
     And I note alert ID as "alert B"
-    Then I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for "alert A" with ID on all alerts page
     And I select searched alert on All Alerts Page

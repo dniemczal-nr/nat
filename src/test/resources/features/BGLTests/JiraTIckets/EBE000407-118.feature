@@ -16,6 +16,6 @@ Feature: EBE000407-118
     And I get ID of the first alert from the list
     And I click Get Next Alert Button
     Then I am on Alert Details Page and I check the alert ID
-    Then I am on Main Menu
+    And I am on Main Menu
     And I am logging out
 
