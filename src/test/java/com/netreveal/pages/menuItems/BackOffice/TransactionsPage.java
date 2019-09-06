@@ -57,7 +57,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(id = "EIM_TransactionsSearch__TXN_TYPE")
     private WebElement transactionTypeDropdown;
 
-    @FindBy(id = "EIM_TransactionsSearch__CREDIT_DEBIT_CODE")
+    @FindBy(id = "EIM_TransactionSearch_DebitCredit_tokenised_dropdown_EIM_TransactionsSearch")
     private WebElement debitCreditDropdown;
 
     @FindBy(id = "EIM_TransactionsSearch__EIM_SearchBeneficiaryBank")
@@ -126,6 +126,14 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//a[@id=\"EIM_SearchTxnAttributesPartition\"]//img[@src=\"/netreveal/imgs/plus.gif\"]")
     private WebElement otherTransactionAttributesLabelCollapsed;
 
+    @FindBy(xpath = "//*[@id=\"EIM_TransactionSearch_DebitCredit_tokenised_dropdown_"
+            + "EIM_TransactionsSearch_select_tokenised_chosen\"]/div/ul/li[contains(text(), \"Crédit\")]")
+    private WebElement creditElementFromDebitCreditDropdown;
+
+    @FindBy(xpath = "//*[@id=\"EIM_TransactionSearch_DebitCredit_tokenised_dropdown_"
+            + "EIM_TransactionsSearch_select_tokenised_chosen\"]/div/ul/li[contains(text(), \"Débit\")]")
+    private WebElement debitElementFromDebitCreditDropdown;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -134,6 +142,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         }
     }
 
+    /**
+     */
     public void fillTransactionFields(Transactions transactions, List<Map<String, String>> mapList) {
         expandOtherTransactionsAttributesLabel();
         for (Map<String, String> aList : mapList) {
@@ -144,12 +154,12 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
                     case "ID Transaction":
                         waits.waitForElementVisibility(transactionId);
                         transactionId.clear();
-                        transactionId.sendKeys(transactions.getTransactionId());
+                        transactionId.sendKeys(value);
                         break;
                     case "Débit/Crédit":
                         waits.waitForElementVisibility(debitCreditDropdown);
-                        debitCreditDropdown.clear();
-                        utils.selectElementByVisibleText(debitCreditDropdown, transactions.get);
+                        debitCreditDropdown.click();
+                        clickOnDivDropdownOption(value);
                         break;
                     default:
                         break;
@@ -286,8 +296,21 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void openAccountFromListWithRow(String row) {
         String path =
-                "(//td[contains(concat(' ',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a[" + row + "])";
+                "(//td[contains(concat(' ',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a)[" + row + "]";
         waits.waitForElementVisibility(By.xpath(path));
         driver.findElement(By.xpath(path)).click();
+    }
+
+    private void clickOnDivDropdownOption(String option) {
+        switch (option) {
+            case "Crédit":
+                creditElementFromDebitCreditDropdown.click();
+                break;
+            case "Débit":
+                debitElementFromDebitCreditDropdown.click();
+                break;
+            default:
+                break;
+        }
     }
 }

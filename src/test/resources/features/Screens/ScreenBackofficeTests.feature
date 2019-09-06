@@ -18,7 +18,7 @@ Feature: Screen back office
     And I am on Main Menu
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
-    And I assert that following sections are available on Customer Search screen:
+    And I assert that following tabs are available on Customer Search screen:
       | name of tab                  | screen ID                  |
       | Recherche Parties Connectées | EIM_AccociatedParty_Search |
       | Recherche de contreparties   | EIM_Counterparty_Search    |
@@ -347,7 +347,7 @@ Feature: Screen back office
       | Unité organisationelle    |
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
-    And I assert that following sections are available on Customer Search screen:
+    And I assert that following tabs are available on Customer Search screen:
      | name of tab                  | screen ID                  |
      | Recherche Parties Connectées | EIM_AccociatedParty_Search |
      | Recherche de contreparties   | EIM_Counterparty_Search    |
@@ -362,7 +362,7 @@ Feature: Screen back office
       | field          | value |
       | ID Transaction | TXN%  |
       | Débit/Crédit   | Crédit|
-    And I click on "1" account link on Transactions
+    And I click on "1" transaction link on Transactions
     Then I assert that the screen ID of the page contains: "EIM__iTransactionSummaryDetails"
     Then I assert that the page Transaction Summary Details contains following tabs:
       | tab                     |

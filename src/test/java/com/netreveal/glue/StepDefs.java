@@ -454,7 +454,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setTransactions(list);
         transactionsPage = TransactionsPage.initTransactionsPage();
-        transactionsPage.fillTransactionsFields(simpleSupport.getTransactions());
+        transactionsPage.fillTransactionFields(simpleSupport.getTransactions(), list);
         transactionsPage.clickSearch();
     }
 
@@ -1102,11 +1102,11 @@ public class StepDefs {
 
     @Then("^I assert the page Transaction Summary Details contains following sections:$")
     public void iAssertThePageTransactionSummaryDetailsContainsFollowingSections(DataTable dataTable) {
-        List<Map<String, String>> transactionSummaryDetailsTabList = dataTable.asMaps(String.class, String.class);
+        List<Map<String, String>> transactionSummaryDetailsSectionList = dataTable.asMaps(String.class, String.class);
         transactionSummaryDetailsPage = TransactionSummaryDetailsPage.initTransactionSummaryDetailsPage();
-        for (Map<String, String> aList : transactionSummaryDetailsTabList) {
+        for (Map<String, String> aList : transactionSummaryDetailsSectionList) {
             String tab = aList.get("section");
-            assertThat(transactionSummaryDetailsPage.isTabPresent(tab)).isTrue();
+            assertThat(transactionSummaryDetailsPage.isSectionPresent(tab)).isTrue();
         }
     }
 
