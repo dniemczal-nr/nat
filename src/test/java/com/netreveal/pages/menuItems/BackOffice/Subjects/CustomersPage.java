@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Customers;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
@@ -32,6 +33,18 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_OtherCustAttributesPartition")
     private WebElement otherCustomerAttributesPartition;
 
+    @FindBy(xpath = "//div[@class=\"warning\"]")
+    private WebElement warning;
+
+    @FindBy(id = "back")
+    private WebElement backButton;
+
+    @FindBy(id = "EIM_ListCustomersMatching_interactiveListTable_next")
+    private WebElement nextResultPage;
+
+    @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerSourceRefId")
+    private WebElement searchCustomerSourceRefId;
+
     /**
      *
      */
@@ -42,6 +55,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
             String value = aList.get("value");
             if (value != null) {
                 switch (field) {
+                    case "ID Client":
+                        waits.waitForElementVisibility(searchCustomerSourceRefId);
+                        searchCustomerSourceRefId.sendKeys(customers.getCustomerId());
+                        break;
                     case "Account Number":
                     case "Nom du client":
                         waits.waitForElementVisibility(customerName);
@@ -85,5 +102,34 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         WebElement element = driver.findElement(
                 By.xpath("//ul[@class=\"tabs multipleTabs\"]//a[contains(text(),\"" + tab + "\")]"));
         waits.waitForElementToBeClickableAndClick(element);
+    }
+
+    /**
+     *
+     */
+    public void openFirstAvailableCustomer() {
+        boolean found = false;
+        int row = 1;
+        while (!found) {
+            while (row <= 20 && !found) {
+                String path =
+                        "(//td[contains(concat(' ',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[" + row + "]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                if (utils.isElementPresent(warning) && warning.isDisplayed()) {
+                    new Actions(driver).pause(2000)
+                            .moveToElement(backButton)
+                            .click()
+                            .build()
+                            .perform();
+                    row++;
+                } else {
+                    found = true;
+                }
+            }
+            if (!found) {
+                nextResultPage.click();
+                row = 1;
+            }
+        }
     }
 }

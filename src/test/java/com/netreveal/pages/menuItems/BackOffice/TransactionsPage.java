@@ -117,6 +117,12 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//div[@id=\"EIM_TransactionsSearchResults_interactiveListTable_paginate\"]/span/a[1]")
     private WebElement firstPageSelector;
 
+    @FindBy(xpath = ".//span[text()='+/- colonnes']")
+    private WebElement plusMinusLabel;
+
+    @FindBy(xpath = "(//a[@class=\"DTTT_button ui-button colSelectionButton ab-columnSelector\"]/span)[1]")
+    private WebElement firstPlusMinusDropdownValue;
+
     @FindBy(xpath = "//a[@id=\"EIM_SearchTxnAttributesPartition\"]//img[@src=\"/netreveal/imgs/plus.gif\"]")
     private WebElement otherTransactionAttributesLabelCollapsed;
 
@@ -261,6 +267,21 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void clickFirstPageSelector() {
         firstPageSelector.click();
+    }
+
+    public boolean isOptionOnPlusMinusDropdownPresent(String fieldToDisplay) {
+        return utils.isElementPresent(By.xpath("//a/span[text()=\"" + fieldToDisplay + "\"]"));
+    }
+
+    public int getPlusMinusDropdownOptionsCount() {
+        return driver.findElements(
+                By.xpath("//a[@class=\"DTTT_button ui-button colSelectionButton ab-columnSelector\"]/span")).size();
+    }
+
+    public void clickButtonWithPlusMinusLabel() {
+        waits.waitForElementVisibility(plusMinusLabel);
+        plusMinusLabel.click();
+        waits.waitForElementToBeClickable(firstPlusMinusDropdownValue);
     }
 
     public void openAccountFromListWithRow(String row) {

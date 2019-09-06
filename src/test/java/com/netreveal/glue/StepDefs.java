@@ -49,6 +49,7 @@ public class StepDefs {
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CaseDetailsPage caseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
+    private CorporateCustomerSummaryPage corporateCustomerSummaryPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
@@ -967,6 +968,12 @@ public class StepDefs {
         personalCustomerSummaryPage.selectTab(tab);
     }
 
+    @When("^I select \"(.*)\" tab on Corporate Customer Summary screen$")
+    public void iSelectTabOnCorporateCustomerSummaryScreen(String tab) {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.selectTab(tab);
+    }
+
     @Then("^I assert that the \"(.*)\" option is visible on the Customer Exemptions Exempt List")
     public void iAssertThatTheOptionIsVisibleOnCustomerExemptionsExemptList(String option) {
         personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
@@ -976,6 +983,34 @@ public class StepDefs {
     @Then("^I assert that the Country field on the Customer Exemptions screen is visible$")
     public void iAssertThatTheCountryFieldOnTheCustomerExemptionsScreenIsVisible() {
         assertThat(personalCustomerSummaryPage.isCountryFieldVisible()).isTrue();
+    }
+
+    @When("^I select view full details on Customers$")
+    public void iSelectViewFullDetailsOnCustomers() {
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        personalCustomerSummaryPage.openFullDetailsView();
+    }
+
+    @When("^I open first available Customer$")
+    public void iOpenFirstAvailableCustomer() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.openFirstAvailableCustomer();
+    }
+
+    @Then("^I assert that following fields are displayed on transaction page Plus Minus dropdown$")
+    public void iAssertThatFollowingFieldsAreDisplayedOnTransactionPagePlusMinusDropdown(DataTable dataTable) {
+        List<String> fieldsList = dataTable.asList(String.class);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        for (String field : fieldsList) {
+            assertThat(transactionsPage.isOptionOnPlusMinusDropdownPresent(field)).isTrue();
+        }
+        assertThat(fieldsList.size() == transactionsPage.getPlusMinusDropdownOptionsCount()).isTrue();
+    }
+
+    @When("^I select button with Plus Minus label on Transactions page$")
+    public void iSelectButtonWithPlusMinusLabelOnTransactionsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickButtonWithPlusMinusLabel();
     }
 
     @Then("^I assert that the page Personal Customer Summary contains following tabs:$")
@@ -988,7 +1023,27 @@ public class StepDefs {
         }
     }
 
-    @When("^I select \"([^\"]*)\" tab on Customer Search screen$")
+    @Then("^I assert that the page Corporate Customer Summary contains following tabs:$")
+    public void iAssertThatThePageCorporateCustomerSummaryContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> corporateCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        for (Map<String, String> aList : corporateCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(corporateCustomerSummaryPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the page Subject Account Details contains following tabs:$")
+    public void iAssertThatThePageSubjectAccountDetailsContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> personalCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        accountDetailsPage = AccountDetailsPage.initAccountDetailsPage();
+        for (Map<String, String> aList : personalCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(accountDetailsPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @When("^I select \"(.*)\" tab on Customer Search screen$")
     public void iSelectTabOnCustomerSearchScreen(String tab) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.selectTab(tab);
@@ -1053,5 +1108,31 @@ public class StepDefs {
             String tab = aList.get("section");
             assertThat(transactionSummaryDetailsPage.isTabPresent(tab)).isTrue();
         }
+    }
+
+    @Then("^I assert that the following fields are displayed on Full Customer Record section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCustomerRecordSection(DataTable dataTable)  {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(personalCustomerSummaryPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the following fields are displayed on Full Corporate Customer Record section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCorporateCustomerRecordSection(DataTable dataTable)  {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(corporateCustomerSummaryPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @When("^I select view full details on Corporate Customers Page$")
+    public void iSelectViewFullDetailsOnCorporateCustomersPage() {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.openFullDetailsView();
     }
 }
