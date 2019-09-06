@@ -462,7 +462,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param mapList
+     * Function which allows to use dynamic filter on the result section of search screen
      */
     public void dynamicallyFilterBasedOnTheColumn(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {

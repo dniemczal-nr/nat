@@ -121,6 +121,65 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForElementInvisibility(descriptionCheckbox);
     }
 
+    public void selectColumnToBeVisible(String column) {
+        clickColumnIfNotSelectedOnPlusMinusDropdown(column);
+        clickColumnOnPlusMinusDropdown(column);
+        String labelPath = "//div[text()=\"" + column + "\"]";
+        WebElement columnLabel = driver.findElement(By.xpath(labelPath));
+        waits.waitForElementVisibility(columnLabel);
+        if (utils.isElementPresent(processingField)) {
+            waits.waitForElementInvisibility(processingField, 10);
+        }
+    }
+
+    public void selectColumnToBeInvisible(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
+        try {
+            waits.waitForElementToBeClickable(columnCheckbox);
+            if (columnCheckbox.isSelected()) {
+                columnCheckbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Could not find the checkbox for the column");
+        }
+        clickColumnOnPlusMinusDropdown(column);
+    }
+
+    public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
+        try {
+            waits.waitForElementToBeClickable(By.xpath(checkboxPath));
+            if (!columnCheckbox.isSelected()) {
+                columnCheckbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Could not find the checkbox for the column");
+        }
+    }
+
+    public void clickColumnOnPlusMinusDropdown(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementToBeClickable(columnCheckbox);
+        new Actions(driver).moveToElement(columnCheckbox)
+                .moveByOffset(-300, 0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
+        waits.waitForElementInvisibility(columnCheckbox);
+    }
+
+    public boolean isColumnVisible(String column) {
+        String columnPath = "//div[text()=\"" + column + "\"]";
+        return utils.isElementPresent(By.xpath(columnPath));
+    }
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             if (!organizationUnitDropDown.isDisplayed()) {

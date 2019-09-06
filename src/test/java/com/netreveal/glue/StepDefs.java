@@ -423,6 +423,15 @@ public class StepDefs {
         assertThat(myAlertsPage.isDescriptionVisible()).isFalse();
     }
 
+    @Then("^I double-check if the \"(.*)\" column can be added and deleted from my alerts$")
+    public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromMyAlerts(String column) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.selectColumnToBeVisible(column);
+        assertThat(myAlertsPage.isColumnVisible(column)).isTrue();
+        myAlertsPage.selectColumnToBeInvisible(column);
+        assertThat(myAlertsPage.isColumnVisible(column)).isFalse();
+    }
+
     @When("^I search for counterpart from date: \"(.*)\"$")
     public void iSearchForCounterpartFromDate(String dateFrom) {
         counterpartiesPage = CounterpartiesPage.initCounterpartiesPage();
