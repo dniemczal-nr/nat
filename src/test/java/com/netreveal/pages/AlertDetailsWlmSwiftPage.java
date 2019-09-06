@@ -4,12 +4,32 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSwiftPage> {
+
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
     }
+
+    public static final List<String> outcomes = Collections.unmodifiableList(
+            Arrays.asList(
+                    "Nsi – Vessel not Individual",
+                    "Nsi – Individual mismatch",
+                    "Nsi – Location not individual",
+                    "Nsi – Date of Birth Mismatch",
+                    "Nse – Full name mismatch",
+                    "Nse – Vessel not entity",
+                    "Nse – Individual not entity",
+                    "Nsv – Individual not Vessel",
+                    "Nsv – Entity not Vessel",
+                    "Nsv – Location not Vessel",
+                    "Nsv – Vessel Mismatch",
+                    "Nsl – Individual not Location",
+                    "Nsl – Location mismatch",
+                     "Escalate to L2"));
 
     @FindBy(id = "WLM__uRTAlertAssign_EimInt_spanicon")
     private WebElement assignButton;
