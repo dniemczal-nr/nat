@@ -2,6 +2,7 @@
 
 @EBE000407-75
 @BGL
+@JIRA
 
 Feature: EBE000407-75
   Description: The priority of the alert was very high due to a TF flag. Without deleting the TF flag,
