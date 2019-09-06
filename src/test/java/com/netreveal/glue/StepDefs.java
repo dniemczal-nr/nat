@@ -23,6 +23,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1160,8 +1161,8 @@ public class StepDefs {
         homePage.selectAlertFromWorkloadL1(alertId);
     }
 
-    @Then("^I select searched alert$")
-    public void iSelectSearchedAlert() throws Exception {
+    @Then("^I select searched alert on All Alerts Page$")
+    public void iSelectSearchedAlertOnAllAlertsPage() throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectSearchedAlertFromTheList(
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
@@ -1191,15 +1192,6 @@ public class StepDefs {
     public void iListAllAlertsWithTFFlagOption() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.listAllAlertsWithTfFlag();
-    }
-
-    @Then("^I assert that listed alerts have Priority Very High$")
-    public void iAssertThatListedAlertsHavePriorityVeryHigh() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        List<WebElement> priorities = allAlertsPage.getListOfPrioritiesOfListedAlerts();
-        for (WebElement p : priorities) {
-            assertThat(p.getText()).matches("Very High");
-        }
     }
 
     @Then("^I note alert ID as \"(.*)\"$")
@@ -1301,4 +1293,15 @@ public class StepDefs {
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         assertThat(caseDetailsPage.isActionCorrectlyVisibleInAuditLog(map)).isTrue();
     }
+
+    @Then("^I assert that listed alerts have Priority \"(.*)\"$")
+    public void iAssertThatListedAlertsHavePriority(String priority) {
+        // todo: lw0: validate priority and refactor assestion
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<WebElement> priorities = allAlertsPage.getListOfPrioritiesOfListedAlerts();
+        for (WebElement p : priorities) {
+            assertThat(p.getText()).matches("Very High");
+        }
+    }
+
 }

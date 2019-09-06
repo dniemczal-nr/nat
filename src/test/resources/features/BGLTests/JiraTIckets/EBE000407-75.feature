@@ -15,6 +15,6 @@ Feature: EBE000407-75
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I list all alerts with TF flag option
-    Then I assert that listed alerts have Priority Very High
+    Then I assert that listed alerts have Priority "Very High"
     Then I am on Main Menu
     And I am logging out

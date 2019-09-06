@@ -131,6 +131,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     private boolean rowContainsCorrectData(WebElement row, Map<String, String> expectedData) throws Exception {
+        //todo: lw0: consider refactoring with no switch/case
         if (expectedData.isEmpty()) {
             throw new Exception("Exception: Expected Data is empty!");
         }

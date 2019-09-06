@@ -35,7 +35,7 @@ Feature: EBE000407-77
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
-    And I select searched alert
+    And I select searched alert on All Alerts Page
     And I am on Alert Details Page and I check Last Updated On date
     And I am on Alert Details Page and I click Reopen Action Button
     And I provide reason and comment and click save button:

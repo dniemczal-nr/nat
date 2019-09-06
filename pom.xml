@@ -5,7 +5,7 @@
     <artifactId>beast</artifactId>
     <version>1.31.0-Version</version>
     <name>NetReveal BEAST</name>
-    <description>NetReveal BAE End-to-end Automation System Tests</description>
+    <description>NetReveal BEAST</description>
     <scm>
         <connection>ssh://git@10.37.0.35:7999/testautoai/bae-sbe.git</connection>
         <developerConnection>ssh://git@10.37.0.35:7999/testautoai/beast.git</developerConnection>
