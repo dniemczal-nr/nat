@@ -29,7 +29,7 @@ Feature: EBE000407-136
       | Score       | 8888     |
     And I click save button to create new alert
     Then The alert is created and I am on details page
-    And I am on Alert Details Page and I assign the alert to myself
+    When I am on Alert Details Page and I assign the alert to myself
     And I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field             | value               |
@@ -37,9 +37,9 @@ Feature: EBE000407-136
       | Description       | AutoTest            |
       | Type/Sub-Type     | AML - SA Compliance |
       | Organization Unit | BNPP Fortis         |
-    And The case is created and I am on alert details page
+    Then The case is created and I am on alert details page
     And I note alert ID as "alert A"
-    Then I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
@@ -49,7 +49,7 @@ Feature: EBE000407-136
       | Score       | 8888     |
     And I click save button to create new alert
     Then The alert is created and I am on details page
-    And I am on Alert Details Page and I assign the alert to myself
+    When I am on Alert Details Page and I assign the alert to myself
     And I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field             | value               |
@@ -69,24 +69,24 @@ Feature: EBE000407-136
       | Comment | AutoTest |
     And I am on Alert Details Page and I click Link to Existing Case Action button
     And I search for and choose case B
-    And I provide reason and comment and click save button:
+    Then I provide reason and comment and click save button:
       | Reason  | Linked to Existing Case (auto) |
       | Comment | AutoTest                       |
-    Then I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases page and I search for and select case A
     And I am on Case Details page and I click 4EYE Action Button
-    And I provide reason and comment and click save button:
+    Then I provide reason and comment and click save button:
       | Reason  | Other    |
       | Comment | AutoTest |
-    Then I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for "Alert A" with ID on all alerts page
     And I select searched alert on All Alerts Page
     Then I assert that the alert properties are correct:
       | Status      | Linked               |
       | Assigned To | Demo L2 Investigator |
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for "Alert B" with ID on all alerts page
     And I select searched alert on All Alerts Page
