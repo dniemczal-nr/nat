@@ -1,4 +1,4 @@
-# BEAST - BAE Systems
+# NetReveal BEAST - BAE Systems
 
 ## Introduction
 

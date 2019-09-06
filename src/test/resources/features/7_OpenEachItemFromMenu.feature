@@ -228,19 +228,3 @@ Feature: 7 Open each item from menu
       | Optimization->AML Optimization->Profile Store Manager                     | Profile Store Manager                             |
       | Optimization->AML Optimization->Scenario Manager                          | Configurations                                    |
 #      | Optimization->AML Optimization->Scenario Manager Java Application             |                                                   |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

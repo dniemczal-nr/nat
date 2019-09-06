@@ -17,8 +17,8 @@ Feature: 11 Send value hardcoded in test via Send Test Message
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
-    When I provide any value for Message Text field
-    When I send the test message
+    And I provide any value for Message Text field
+    And I send the test message
     Then The Action completed successfully message is displayed
     And I am on Main Menu
     And I log out
