@@ -91,5 +91,4 @@ public class Waits extends BasePage<Waits> {
                 .until(ExpectedConditions.elementToBeClickable(locator));
         driver.findElement(locator).click();
     }
-
 }
