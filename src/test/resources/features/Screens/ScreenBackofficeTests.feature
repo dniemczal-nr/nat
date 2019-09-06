@@ -122,9 +122,9 @@ Feature: Screen back office
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
-      | field         | value             |
-      | Nom du client | %A%               |
-      | Type personne | Personne Morale   |
+      | field         | value           |
+      | Nom du client | %A%             |
+      | Type personne | Personne Morale |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
     And I assert that the page Corporate Customer Summary contains following tabs:
@@ -387,3 +387,30 @@ Feature: Screen back office
       | section                                                           |
       | Synthèse transaction                                              |
       | Détails pour Prêt / Assurance / Crédit-Bail / portefeuille Titres |
+
+  @TC_SCREENS_BACKOFFICE_41
+  Scenario: TC_SCREENS_BACKOFFICE_41
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    Then I assert that the screen ID of the page contains: "EIM_iTransactionsSearch"
+    When I am providing and submitting a search criteria on Transactions:
+      | field          | value |
+      | ID Transaction | TXN%  |
+    And I click on "1" transaction id link on Transactions
+    Then I assert that the screen ID of the page contains: "EIM__iTransactionSummaryDetails"
+    And  I assert that the following fields are displayed on Transaction summary details section
+      | field                        |
+      | N°contrat                    |
+      | Libellé du contrat           |
+      | Code ISIN                    |
+      | Intitulé du titre (ou fonds) |
+      | Valeur cotée (O/N)           |
+      | Type de valeur               |
+      | Nature de prêt               |
+      | Montant initial (EUR)        |
+      | Date d'ouverture             |
+      | Quantité de titres           |
+      | Place du marché              |
+      | Place de contre-partie       |
+      | Flag "Pays exotique"         |

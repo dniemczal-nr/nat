@@ -1147,4 +1147,19 @@ public class StepDefs {
             assertThat(associatedPartiesPage.isElementPresent(element)).isTrue();
         }
     }
+
+    @Then("^I assert that the following fields are displayed on Transaction summary details section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnTransactionSummaryDetailsSection(DataTable dataTable) {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(transactionsPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @When("^I click on \"(.*)\" transaction id link on Transactions$")
+    public void iClickOnTransactionIdLinkOnTransactions(String rowNumber) {
+        transactionsPage.openTransactionFromListWithRow(rowNumber);
+    }
 }
