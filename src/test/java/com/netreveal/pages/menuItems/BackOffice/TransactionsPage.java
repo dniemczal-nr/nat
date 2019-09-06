@@ -117,6 +117,9 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//div[@id=\"EIM_TransactionsSearchResults_interactiveListTable_paginate\"]/span/a[1]")
     private WebElement firstPageSelector;
 
+    @FindBy(xpath = "//a[@id=\"EIM_SearchTxnAttributesPartition\"]//img[@src=\"/netreveal/imgs/plus.gif\"]")
+    private WebElement otherTransactionAttributesLabelCollapsed;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -125,11 +128,35 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         }
     }
 
-    public void fillTransactionsFields(Transactions transactions) {
-        waits.waitForElementVisibility(accountingDateFrom);
-        accountingDateFrom.sendKeys(transactions.getAccountingDateFrom());
-        waits.waitForElementVisibility(transactionId);
-        transactionId.sendKeys(transactions.getTransactionId());
+    public void fillTransactionFields(Transactions transactions, List<Map<String, String>> mapList) {
+        expandOtherTransactionsAttributesLabel();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "ID Transaction":
+                        waits.waitForElementVisibility(transactionId);
+                        transactionId.clear();
+                        transactionId.sendKeys(transactions.getTransactionId());
+                        break;
+                    case "Débit/Crédit":
+                        waits.waitForElementVisibility(debitCreditDropdown);
+                        debitCreditDropdown.clear();
+                        utils.selectElementByVisibleText(debitCreditDropdown, transactions.get);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    private void expandOtherTransactionsAttributesLabel() {
+        if (utils.isElementPresent(otherTransactionAttributesLabelCollapsed)) {
+            otherTransactionAttributesLabelCollapsed.click();
+        }
+
     }
 
     public void checkAlertFromListWithRow(String row) {
@@ -234,5 +261,12 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void clickFirstPageSelector() {
         firstPageSelector.click();
+    }
+
+    public void openAccountFromListWithRow(String row) {
+        String path =
+                "(//td[contains(concat(' ',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a[" + row + "])";
+        waits.waitForElementVisibility(By.xpath(path));
+        driver.findElement(By.xpath(path)).click();
     }
 }

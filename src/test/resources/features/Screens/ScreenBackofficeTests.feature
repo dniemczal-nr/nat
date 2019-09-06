@@ -31,8 +31,8 @@ Feature: Screen back office
     And I open menu item: "Back Office->Comptes"
     Then I assert that the title of the page contains: "EIM: Recherche Comptes"
     When I am providing and submitting a search criteria on Accounts:
-      | field            | value |
-      | Numéro de Compte | ACC%  |
+    | field            | value |
+    | Numéro de Compte | ACC%  |
     And I click on "1" account id link on Accounts
     Then I assert that the screen ID of the page contains: "EIM_Case_SubjectAccountDetails"
     When I select view full details on Account Details
@@ -45,9 +45,9 @@ Feature: Screen back office
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
-     | field         | value             |
-     | Nom du client | %A%               |
-     | Type personne | Personne Physique |
+    | field         | value             |
+    | Nom du client | %A%               |
+    | Type personne | Personne Physique |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
     When I select "Exemptions" tab on Personal Customer Summary screen
@@ -62,9 +62,9 @@ Feature: Screen back office
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
-      | field         | value           |
-      | Nom du client | %A%             |
-      | Type personne | Personne Morale |
+    | field         | value           |
+    | Nom du client | %A%             |
+    | Type personne | Personne Morale |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
     When I select "Exemptions" tab on Personal Customer Summary screen
@@ -79,9 +79,9 @@ Feature: Screen back office
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
-      | field         | value             |
-      | Nom du client | %A%               |
-      | Type personne | Personne Physique |
+    | field         | value             |
+    | Nom du client | %A%               |
+    | Type personne | Personne Physique |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
 
@@ -92,9 +92,9 @@ Feature: Screen back office
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
-      | field         | value           |
-      | Nom du client | %A%             |
-      | Type personne | Personne Morale |
+    | field         | value           |
+    | Nom du client | %A%             |
+    | Type personne | Personne Morale |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
 
@@ -105,9 +105,9 @@ Feature: Screen back office
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
-      | field         | value             |
-      | Nom du client | %A%               |
-      | Type personne | Personne Physique |
+    | field         | value             |
+    | Nom du client | %A%               |
+    | Type personne | Personne Physique |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
     When I select "Exemptions" tab on Personal Customer Summary screen
@@ -120,9 +120,9 @@ Feature: Screen back office
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
-      | field         | value           |
-      | Nom du client | %A%             |
-      | Type personne | Personne Morale |
+    | field         | value           |
+    | Nom du client | %A%             |
+    | Type personne | Personne Morale |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
     When I select "Exemptions" tab on Personal Customer Summary screen
@@ -135,18 +135,18 @@ Feature: Screen back office
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the title of the page contains: "EIM Investigator: Recherche client"
     When I am providing and submitting a search criteria on Customers:
-      | field         | value             |
-      | Nom du client | %A%               |
-      | Type personne | Personne Physique |
+    | field         | value             |
+    | Nom du client | %A%               |
+    | Type personne | Personne Physique |
     And I click on "1" account id link on Customers
     Then I assert that the screen ID of the page contains: "EIM__PersonalCustomerSummary"
     And I assert that the page Personal Customer Summary contains following tabs:
-     | tab                     |
-     | Synthèse du client      |
-     | Synthèse des Comptes    |
-     | Informations associées  |
-     | Liste des Comptes       |
-     | Bénéficiaires effectifs |
+    | tab                     |
+    | Synthèse du client      |
+    | Synthèse des Comptes    |
+    | Informations associées  |
+    | Liste des Comptes       |
+    | Bénéficiaires effectifs |
 
   @TC_SCREENS_BACKOFFICE_02
   Scenario: TC_SCREENS_BACKOFFICE_02
@@ -154,7 +154,31 @@ Feature: Screen back office
     And I am on Main Menu
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
-    Then I assert that following sections are available on Customer Search screen:
-    |name of tab                  |screen ID                  |
-    |Recherche Parties Connectées |EIM_AccociatedParty_Search |
-    |Recherche de contreparties   |EIM_Counterparty_Search    |
+    Then I assert that following tabs are available on Customer Search screen:
+    | name of tab                  | screen ID                  |
+    | Recherche Parties Connectées | EIM_AccociatedParty_Search |
+    | Recherche de contreparties   | EIM_Counterparty_Search    |
+
+  @TC_SCREENS_BACKOFFICE_40
+  Scenario: TC_SCREENS_BACKOFFICE_40
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    Then I assert that the screen ID of the page contains: "EIM_iTransactionsSearch"
+    When I am providing and submitting a search criteria on Transactions:
+    | field          | value |
+    | ID Transaction | TXN%  |
+    | Débit/Crédit   | Crédit|
+    And I click on "1" account link on Transactions
+    Then I assert that the screen ID of the page contains: "EIM__iTransactionSummaryDetails"
+    Then I assert that the page Transaction Summary Details contains following tabs:
+    | tab                     |
+    | Résumé                  |
+    | Alertes                 |
+    | Dossiers                |
+    | Bénéficiaire            |
+    | Contrepartie (Emetteur) |
+    Then I assert the page Transaction Summary Details contains following sections:
+    | section                                                           |
+    | Synthèse transaction                                              |
+    | Détails pour Prêt / Assurance / Crédit-Bail / portefeuille Titres |
