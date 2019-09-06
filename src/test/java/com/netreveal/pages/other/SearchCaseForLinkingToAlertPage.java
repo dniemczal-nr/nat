@@ -21,7 +21,7 @@ public class SearchCaseForLinkingToAlertPage extends CommonNetRevealPage<SearchC
     @FindBy(id = "F_AML__SearchCase_SearchResult_interactiveListTable")
     private WebElement searchResultTable;
 
-    public void searchForAndSelectACaseByName(String name) {
+    public void searchForAndSelectACaseByName(String name) throws Exception {
         waits.waitForElementVisibility(caseNameSearchInput);
         caseNameSearchInput.sendKeys(name);
         waits.waitForElementToBeClickableAndClick(searchButton);
@@ -30,9 +30,8 @@ public class SearchCaseForLinkingToAlertPage extends CommonNetRevealPage<SearchC
         List<WebElement> cases = searchResultTable.findElements(
                 By.xpath(".//tr[@role='row']/td[contains(@class,'SELECT_CASE')]/a"));
         if (cases.isEmpty()) {
-            // error. case not found!
+            throw new Exception("Result Table contains no cases!");
         }
         waits.waitForElementToBeClickableAndClick(cases.get(0));
     }
-
 }

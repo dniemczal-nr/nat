@@ -46,8 +46,3 @@ Feature: EBE000407-77
     And I am logging out
 
     #TODO: same thing for cases
-
-
-
-
-

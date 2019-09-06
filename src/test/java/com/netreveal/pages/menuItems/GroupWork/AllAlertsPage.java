@@ -131,7 +131,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectSearchedAlertFromTheList(String id) throws Exception {
         waits.waitForElementVisibility(
-                By.xpath("//*[@id=\"EIM_AlertsSearchResults_interactiveListTable\"]/tbody"));
+                By.xpath("//table[@id=\"EIM_AlertsSearchResults_interactiveListTable\"]/tbody"));
         List<WebElement> alerts = alertsSearchResultsTable.findElements(
                 By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
         if (alerts.isEmpty()) {

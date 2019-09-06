@@ -49,7 +49,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public boolean isAllCasesTableVisible() {
         waits.waitForElementInvisibility(processing);
-        return driver.findElement(By.id("EIM_ListCaseSearchResults_1_interactiveListTable")).isDisplayed();
+        return allCasesTable.isDisplayed();
     }
 
     public void searchForACaseUsingCaseName(String name) throws Exception {

@@ -54,7 +54,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchAuditLogButton;
 
-    @FindBy(xpath = "//*[@id=\"F_EIM_AuditLog_listTable\"]/tbody")
+    @FindBy(xpath = "//table[@id=\"F_EIM_AuditLog_listTable\"]/tbody")
     private WebElement auditLogTable;
 
     public void selectTheFirstRelatedAlert() throws Exception {

@@ -41,5 +41,3 @@ Feature: EBE000407-92
       | Reason      | Update Priority Flag |
     Then I am on Main Menu
     And I am logging out
-
-
