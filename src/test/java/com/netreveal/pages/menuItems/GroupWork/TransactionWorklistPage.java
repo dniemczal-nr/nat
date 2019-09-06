@@ -50,8 +50,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     private WebElement sendButton;
 
     private void maximiseTransactionWorklistParametersSection() {
-        waits.waitForElementToBeClickable(maximiseAndMinimiseButton);
-        maximiseAndMinimiseButton.click();
+        waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);
     }
 
     public void filterAlertsByTransactionReference(String transactionReference) {

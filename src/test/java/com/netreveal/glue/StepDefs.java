@@ -434,7 +434,7 @@ public class StepDefs {
     public void iSearchForBatchAndDataSource(String filename, String dataSource) throws SQLException {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         SimpleSupport simpleSupport = new SimpleSupport();
-        allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateToday()));
+        allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateYesterday()));
         allScreeningBatchesPage.filterByDataSource(dataSource);
         allScreeningBatchesPage.filterByBatchName(filename);
         allScreeningBatchesPage.clickSubmitButton();

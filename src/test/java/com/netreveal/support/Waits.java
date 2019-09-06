@@ -67,4 +67,29 @@ public class Waits extends BasePage<Waits> {
         new WebDriverWait(driver, timeout)
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
+
+    public void waitForElementToBeClickableAndClick(WebElement locator) {
+        new WebDriverWait(driver, 120)
+                .until(ExpectedConditions.elementToBeClickable(locator));
+        locator.click();
+    }
+
+    public void waitForElementToBeClickableAndClick(WebElement locator, int timeout) {
+        new WebDriverWait(driver, timeout)
+                .until(ExpectedConditions.elementToBeClickable(locator));
+        locator.click();
+    }
+
+    public void waitForElementToBeClickableAndClick(By locator) {
+        new WebDriverWait(driver, 120)
+                .until(ExpectedConditions.elementToBeClickable(locator));
+        driver.findElement(locator).click();
+    }
+
+    public void waitForElementToBeClickableAndClick(By locator, int timeout) {
+        new WebDriverWait(driver, timeout)
+                .until(ExpectedConditions.elementToBeClickable(locator));
+        driver.findElement(locator).click();
+    }
+
 }

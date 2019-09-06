@@ -133,8 +133,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     public void clickOnTheFirstContributingTransactionsView() {
-        waits.waitForElementToBeClickable(firstMatchingContributingTransactionsView);
-        firstMatchingContributingTransactionsView.click();
+        waits.waitForElementToBeClickableAndClick(firstMatchingContributingTransactionsView);
     }
 
     public String getFirstMatchingIdFromContributingTransactions() {
@@ -153,8 +152,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     public void clickFirstMatchingContributingTransactionsCheckbox() {
-        waits.waitForElementToBeClickable(firstMatchingContributingTransactionsCheckbox);
-        firstMatchingContributingTransactionsCheckbox.click();
+        waits.waitForElementToBeClickableAndClick(firstMatchingContributingTransactionsCheckbox);
     }
 
     public void clickLinkTransactionsToCurrentAlert() {
@@ -165,8 +163,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     public void clickUnlinkTransactionFromAlertIcon() {
-        waits.waitForElementToBeClickable(unlinkTransactionFromAlertIcon);
-        unlinkTransactionFromAlertIcon.click();
+        waits.waitForElementToBeClickableAndClick(unlinkTransactionFromAlertIcon);
     }
 
     private void openPeopleAndDatesSection() {
@@ -235,12 +232,10 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     public void openTab(String tabName) {
         switch (tabName) {
             case "Notes":
-                waits.waitForElementVisibility(notesTab);
-                notesTab.click();
+                waits.waitForElementToBeClickableAndClick(notesTab);
                 break;
             case "Alert Management":
-                waits.waitForElementVisibility(alertManagement);
-                alertManagement.click();
+                waits.waitForElementToBeClickableAndClick(alertManagement);
                 break;
             default:
                 throw new IllegalArgumentException();

@@ -57,8 +57,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        waits.waitForElementToBeClickable(mainMenuButton);
-        mainMenuButton.click();
+        waits.waitForElementToBeClickableAndClick(mainMenuButton);
         waits.waitForElementVisibility(mainMenuHeader);
     }
 
@@ -72,8 +71,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void closeMenu() {
-        waits.waitForElementToBeClickable(closeMenuButton);
-        closeMenuButton.click();
+        waits.waitForElementToBeClickableAndClick(closeMenuButton);
         waits.waitForElementVisibility(mainMenuButton);
     }
 

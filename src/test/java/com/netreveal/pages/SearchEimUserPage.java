@@ -28,13 +28,11 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
     private WebElement saveButton;
 
     private void clickSearchButton() {
-        waits.waitForElementToBeClickable(searchButton);
-        searchButton.click();
+        waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
     public void clickSaveButton() {
-        waits.waitForElementToBeClickable(saveButton);
-        saveButton.click();
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void searchByUserName(String userName) {
@@ -46,8 +44,7 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
 
     public void chooseUserToAssignAlert(String userName) {
         WebElement user = driver.findElement(By.linkText(userName));
-        waits.waitForElementToBeClickable(user);
-        user.click();
+        waits.waitForElementToBeClickableAndClick(user);
     }
 
     public void insertMandatoryComment() {

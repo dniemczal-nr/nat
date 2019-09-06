@@ -26,8 +26,7 @@ public class DowJonesPFAPage extends CommonNetRevealPage<DowJonesPFAPage> {
     WebElement loadMethodsSelect;
 
     public void importFile(String fileLocation, String mode) {
-        waits.waitForElementToBeClickable(importButton);
-        importButton.click();
+        waits.waitForElementToBeClickableAndClick(importButton);
         waits.waitForElementVisibility(chooseFileInput);
         chooseFileInput.sendKeys(fileLocation);
         utils.selectElementByVisibleText(loadMethodsSelect, mode);
