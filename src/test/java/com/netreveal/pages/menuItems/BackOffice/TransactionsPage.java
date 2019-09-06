@@ -143,6 +143,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     /**
+     *
      */
     public void fillTransactionFields(Transactions transactions, List<Map<String, String>> mapList) {
         expandOtherTransactionsAttributesLabel();
@@ -243,6 +244,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     /**
+     *
      */
     public boolean areOnlyAllowedCountriesInTheColumn(String numberOfPages, String columnName, String allowedList) {
         waits.waitForElementVisibility(processing);
@@ -311,6 +313,17 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
                 break;
             default:
                 break;
+        }
+    }
+
+    public boolean isFieldVisible(String field) {
+        if (field.contains("'")) {
+            field = field.replace("'", "',\"'\",'");
+            return driver.findElement(By.xpath("//div[@id=\"EIM_ViewTransactionSummary_Loan\"]"
+                    + "//label[contains(text(),concat(\'" + field + "\'))]")).isDisplayed();
+        } else {
+            return driver.findElement(By.xpath("//div[@id=\"EIM_ViewTransactionSummary_Loan\"]"
+                    + "//label[contains(text(),\'" + field + "\')]")).isDisplayed();
         }
     }
 }
