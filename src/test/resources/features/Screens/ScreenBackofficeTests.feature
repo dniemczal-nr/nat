@@ -332,3 +332,9 @@ Feature: Screen back office
      | name of tab                  | screen ID                  |
      | Recherche Parties Connectées | EIM_AccociatedParty_Search |
      | Recherche de contreparties   | EIM_Counterparty_Search    |
+
+  @TC_SCREENS_BACKOFFICE_41
+  Scenario: TC_SCREENS_BACKOFFICE_41
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
