@@ -86,6 +86,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             + "/td[@class='cell_F_AML_HomePageAlertIdentifier']/a")
     private WebElement firstAlertNewEscalatedAlertsTab;
 
+    @FindBy(xpath = "//div[@id=\"topButtons-F_AML_HomePageActiveCases\"]/a/span/img[@alt=\"Link to Minor Group\"]")
+    private WebElement linkToMinorGroupButton;
+
+    @FindBy(xpath = "//div[@id=\"topButtons-F_AML_HomePageActiveCases\"]/a/span/img[@alt=\"Add to Minor Group\"]")
+    private WebElement addToMinorGroupButton;
+
     //@FindBy(id = "load")
     //private WebElement loadBlock;
 
@@ -214,7 +220,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     /**
      * method that click on section tab on homepage
-     * @param  tabName Description Webelement on homepage
+     *
+     * @param tabName Description Webelement on homepage
      */
     public void switchToSectionTab(String tabName) throws InvalidArgumentException {
         switch (tabName) {
@@ -350,6 +357,21 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementToBeClickableAndClick(fourEyesCasesTabBody.findElement(
                 By.xpath(".//a[contains(text(),'" + caseName + "')]")));
     }
+
+    public boolean isButtonDisplayed(String button) {
+        WebElement buttonName;
+        switch (button.toLowerCase()) {
+            case "link to minor group":
+                buttonName = linkToMinorGroupButton;
+                return utils.isElementPresent(buttonName);
+            case "add to minor group":
+                buttonName = addToMinorGroupButton;
+                return utils.isElementPresent(buttonName);
+            default:
+                return false;
+        }
+    }
+
 
     // old code below --------------------------------------------------------------------------------------------------
     // can cause errors! validate and refactor before use!

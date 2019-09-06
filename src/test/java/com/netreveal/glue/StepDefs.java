@@ -458,6 +458,18 @@ public class StepDefs {
         assertThat(amlAlertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
     }
 
+    @Then("^I assert that \"(.*)\" button is not displayed on My Active Cases section$")
+    public void iAssertThatButtonIsNotDisplayedOnMyActiveCasesSection(String buttonName) {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isButtonDisplayed(buttonName)).isFalse();
+    }
+
+    @Then("^I assert that \"(.*)\" button is not displayed on My Active Cases page$")
+    public void iAssertThatButtonIsNotDisplayedOnMyCasesPage(String buttonName) {
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        assertThat(myCasesPage.isButtonDisplayed(buttonName)).isFalse();
+    }
+
     @When("^I select action type: \"(.*)\"$")
     public void iSelectActionType(String action) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
