@@ -114,71 +114,72 @@ public class Transactions {
     }
 
     public void setValues(String field, String value) {
-        switch (field) {
-            case "Transaction ID":
+        switch (field.toLowerCase()) {
+            case "id transaction":
+            case "transaction id":
                 transactionId = value;
                 break;
-            case "Accounting Date From":
+            case "accounting date from":
                 accountingDateFrom = value;
                 break;
-            case "Accounting Date To":
+            case "accounting date to":
                 accountingDateTo = value;
                 break;
-            case "Amount In Operation Currency From":
+            case "amount in operation currency from":
                 amountInOperationCurrencyFrom = value;
                 break;
-            case "Amount In Operation Currency To":
+            case "amount in operation currency to":
                 amountInOperationCurrencyTo = value;
                 break;
-            case "Orginator":
+            case "orginator":
                 orginator = value;
                 break;
-            case "Main Account Id":
+            case "main account id":
                 mainAccountId = value;
                 break;
-            case "Value Date From":
+            case "value date from":
                 valueDateFrom = value;
                 break;
-            case "Value Date To":
+            case "value date to":
                 valueDateTo = value;
                 break;
-            case "Beneficiary":
+            case "beneficiary":
                 beneficiary = value;
                 break;
-            case "Counterparts FSG Id":
+            case "counterparts fsg id":
                 counterpartsFsgId = value;
                 break;
-            case "Originator Bank":
+            case "originator bank":
                 originatorBank = value;
                 break;
-            case "Transaction Type":
+            case "transaction type":
                 transactionTypeDropdown = value;
                 break;
-            case "Debit Credit":
+            case "debit credit":
                 debitCreditDropdown = value;
                 break;
-            case "Beneficiary Bank":
+            case "beneficiary bank":
                 beneficiaryBank = value;
                 break;
-            case "Instrument":
+            case "instrument":
                 instrumentDropdown = value;
                 break;
-            case "Transaction Channel":
+            case "transaction channel":
                 transactionChannelDropdown = value;
                 break;
-            case "Organization Unit":
+            case "organization unit":
                 organizationUnitDropdown = value;
                 break;
-            case "InternalGsfFlag":
+            case "internalgsfflag":
                 internalGsfFlagDropdown = value;
                 break;
-            case "DES Card Required":
+            case "des card required":
                 desCardRequiredDropdown = value;
                 break;
-            case "Security Country Of Issuance":
+            case "security country of issuance":
                 securityCountryOfIssuanceDropdown = value;
                 break;
-            case "Domestic Flag":
+            case "domestic flag":
                 domesticFlagDropdown = value;
                 break;
             default:

@@ -141,6 +141,5 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
     public boolean isFieldVisible(String field) {
         return driver.findElement(By.xpath("//form[@name=\"EIM_FullCustomerRecordCorporateForm\"]"
                 + "//label[contains(text(),\"" + field + "\")]")).isDisplayed();
-
     }
 }
