@@ -28,5 +28,4 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
                 return false;
         }
     }
-
 }
