@@ -23,7 +23,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1127,21 +1126,21 @@ public class StepDefs {
         assertThat(allCasesPage.isAllCasesTableVisible()).isTrue();
     }
 
-    @And("^I am on Alert Details Page and I put some text into Analysis section$")
+    @When("^I am on Alert Details Page and I put some text into Analysis section$")
     public void iAmOnAlertDetailsPageAndIPutSomeTextIntoAnalysisSection() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.switchToAnalysisTab();
         alertDetailsManualPage.putNoteIntoAnalysisTextarea("AutoTest");
     }
 
-    @And("^I get ID of the first alert from the list$")
+    @Then("^I get ID of the first alert from the list$")
     public void iGetIDOfTheFirstAlertFromTheList() throws Exception {
         homePage = HomePage.initHomePage();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
                 homePage.getIdOfTheFirstAlertFromNewEscalatedAlertsL2());
     }
 
-    @And("^I click Get Next Alert Button$")
+    @When("^I click Get Next Alert Button$")
     public void iClickGetNextAlertButton() {
         homePage = HomePage.initHomePage();
         homePage.clickGetNextAlertButton();
@@ -1161,21 +1160,21 @@ public class StepDefs {
         homePage.selectAlertFromWorkloadL1(alertId);
     }
 
-    @And("^I select searched alert$")
+    @Then("^I select searched alert$")
     public void iSelectSearchedAlert() throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectSearchedAlertFromTheList(
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
     }
 
-    @And("^I am on Alert Details Page and I check Last Updated On date$")
+    @Then("^I am on Alert Details Page and I check Last Updated On date$")
     public void iAmOnAlertDetailsPageAndICheckLastUpdatedOnDate() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.date,
                 alertDetailsManualPage.getLastUpdatedOnDate());
     }
 
-    @And("^I am on Alert Details Page and I click Reopen Action Button$")
+    @When("^I am on Alert Details Page and I click Reopen Action Button$")
     public void iAmOnAlertDetailsPageAndIClickReopenActionButton() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickReopenActionButton();
@@ -1188,7 +1187,7 @@ public class StepDefs {
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.date));
     }
 
-    @And("^I list all alerts with TF flag option$")
+    @When("^I list all alerts with TF flag option$")
     public void iListAllAlertsWithTFFlagOption() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.listAllAlertsWithTfFlag();
@@ -1221,7 +1220,7 @@ public class StepDefs {
         }
     }
 
-    @And("^I am searching for \"(.*)\" with ID on all alerts page$")
+    @When("^I am searching for \"(.*)\" with ID on all alerts page$")
     public void iAmSearchingForWithIDOnAllAlertsPage(String alert) throws Exception {
         switch (alert.toLowerCase()) {
             case "alert a":
@@ -1259,7 +1258,7 @@ public class StepDefs {
                 "AutoTest" + scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdB));
     }
 
-    @And("^I am on All Cases page and I search for and select case A$")
+    @Then("^I am on All Cases page and I search for and select case A$")
     public void iAmOnAllCasesPageAndISearchForAndSelectCaseA() throws Exception {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.searchForACaseUsingCaseName(
@@ -1271,5 +1270,35 @@ public class StepDefs {
     public void iAmOnCaseDetailsPageAndIClick4EYEActionButton() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.click4EyeActionButton();
+    }
+
+    @Then("^I am on Alert Details Page and I go to attached case$")
+    public void iAmOnAlertDetailsPageAndIGoToAttachedCase() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickCaseNameLink();
+    }
+
+    @Then("^I am on Case Details page and I change priority flag to \"(.*)\"$")
+    public void iAmOnCaseDetailsPageAndIChangePriorityFlagTo(String flag) throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        if (flag.toLowerCase().equals("yes")) {
+            caseDetailsPage.changePriorityFlagTo(true);
+        } else {
+            caseDetailsPage.changePriorityFlagTo(false);
+        }
+    }
+
+    @Then("^I am on Case Details page and I see success label$")
+    public void iAmOnCaseDetailsPageAndISeeSuccessLabel() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isSuccessLabelVisible()).isTrue();
+    }
+
+    @Then("^I assert that action is visible in case audit log and has correct data:$")
+    public void iAssertThatActionIsVisibleInCaseAuditLogAndHasCorrectData(DataTable dataTable) throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.goToAuditLogAndListActions();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        assertThat(caseDetailsPage.isActionCorrectlyVisibleInAuditLog(map)).isTrue();
     }
 }

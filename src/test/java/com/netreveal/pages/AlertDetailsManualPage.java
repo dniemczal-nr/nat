@@ -58,6 +58,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_uLinkToExistingCase_spanicon")
     private WebElement linkToExistingCaseActionButton;
 
+    @FindBy(xpath = "//div[@id=\"sectionContent-section2817\"]"
+            + "//span[contains(@class, 'fieldspan_AML__CaseName_RO_v32 ')]/a")
+    private WebElement caseNameLink;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -236,7 +240,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     private void changeToAlertManagementTab() {
         try {
-            waits.waitForElementToBeClickable(alertManagementTab,3);
+            waits.waitForElementToBeClickable(alertManagementTab, 3);
             alertManagementTab.click();
         } catch (Exception ignore) {
             // ignore
@@ -316,5 +320,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickLinkToExistingCaseActionButton() {
         waits.waitForElementToBeClickableAndClick(linkToExistingCaseActionButton);
+    }
+
+    public void clickCaseNameLink() {
+        waits.waitForElementToBeClickableAndClick(caseNameLink);
     }
 }
