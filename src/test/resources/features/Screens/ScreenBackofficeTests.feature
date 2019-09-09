@@ -18,7 +18,7 @@ Feature: Screen back office
     And I am on Main Menu
     And I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
-    And I assert that following sections are available on Customer Search screen:
+    And I assert that following tabs are available on Customer Search screen:
       | name of tab                  | screen ID                  |
       | Recherche Parties Connectées | EIM_AccociatedParty_Search |
       | Recherche de contreparties   | EIM_Counterparty_Search    |
@@ -357,12 +357,36 @@ Feature: Screen back office
       | Système d'Origine         |
       | Type de transaction       |
       | Unité organisationelle    |
-    And I open menu item: "Back Office->Clients->Clients"
+    When I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
-    And I assert that following sections are available on Customer Search screen:
-      | name of tab                  | screen ID                  |
-      | Recherche Parties Connectées | EIM_AccociatedParty_Search |
-      | Recherche de contreparties   | EIM_Counterparty_Search    |
+    And I assert that following tabs are available on Customer Search screen:
+     | name of tab                  | screen ID                  |
+     | Recherche Parties Connectées | EIM_AccociatedParty_Search |
+     | Recherche de contreparties   | EIM_Counterparty_Search    |
+
+  @TC_SCREENS_BACKOFFICE_40
+  Scenario: TC_SCREENS_BACKOFFICE_40
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    Then I assert that the screen ID of the page contains: "EIM_iTransactionsSearch"
+    When I am providing and submitting a search criteria on Transactions:
+      | field          | value |
+      | ID Transaction | TXN%  |
+      | Débit/Crédit   | Crédit|
+    And I click on "1" transaction link on Transactions
+    Then I assert that the screen ID of the page contains: "EIM__iTransactionSummaryDetails"
+    And I assert that the page Transaction Summary Details contains following tabs:
+      | tab                     |
+      | Résumé                  |
+      | Alertes                 |
+      | Dossiers                |
+      | Bénéficiaire            |
+      | Contrepartie (Emetteur) |
+    And I assert the page Transaction Summary Details contains following sections:
+      | section                                                           |
+      | Synthèse transaction                                              |
+      | Détails pour Prêt / Assurance / Crédit-Bail / portefeuille Titres |
 
   @TC_SCREENS_BACKOFFICE_41
   Scenario: TC_SCREENS_BACKOFFICE_41
