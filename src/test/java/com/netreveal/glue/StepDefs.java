@@ -1007,6 +1007,7 @@ public class StepDefs {
             assertThat(transactionsPage.isOptionOnPlusMinusDropdownPresent(field)).isTrue();
         }
         assertThat(fieldsList.size() == transactionsPage.getPlusMinusDropdownOptionsCount()).isTrue();
+        transactionsPage.closePlusMinusSection();
     }
 
     @When("^I select button with Plus Minus label on Transactions page$")

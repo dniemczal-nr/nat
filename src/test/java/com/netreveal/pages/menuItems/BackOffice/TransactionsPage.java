@@ -5,6 +5,7 @@ import com.netreveal.support.Transactions;
 import cucumber.api.DataTable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -122,6 +123,9 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     @FindBy(xpath = "(//a[@class=\"DTTT_button ui-button colSelectionButton ab-columnSelector\"]/span)[1]")
     private WebElement firstPlusMinusDropdownValue;
+
+    @FindBy(xpath = "(//table[@id=\"EIM_TransactionsSearchResults_interactiveListTable\"]//a/input)[1]")
+    private WebElement firstPlusMinusDropdownCheckbox;
 
     @FindBy(xpath = "//a[@id=\"EIM_SearchTxnAttributesPartition\"]//img[@src=\"/netreveal/imgs/plus.gif\"]")
     private WebElement otherTransactionAttributesLabelCollapsed;
@@ -324,5 +328,16 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
             return driver.findElement(By.xpath("//div[@id=\"EIM_ViewTransactionSummary_Loan\"]"
                     + "//label[contains(text(),\'" + field + "\')]")).isDisplayed();
         }
+    }
+
+    public void closePlusMinusSection() {
+        waits.waitForElementToBeClickable(firstPlusMinusDropdownCheckbox);
+        new Actions(driver).moveToElement(firstPlusMinusDropdownCheckbox)
+                .moveByOffset(-300, 0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
     }
 }
