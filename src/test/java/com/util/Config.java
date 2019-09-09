@@ -113,7 +113,7 @@ public class Config {
     }
 
     public static String getNordeaQaBatchWatchlistDirectory() {
-        return getProperty(sNordeaQaBatchWatchlistDirectory, false);
+        return getProperty(sNordeaQaBatchWatchlistDirectory, true);
     }
 
     public static String getNordeaQaUiHostname() {

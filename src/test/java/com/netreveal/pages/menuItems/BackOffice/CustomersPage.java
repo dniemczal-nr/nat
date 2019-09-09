@@ -47,18 +47,15 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
         searchButton.click();
-        waits.waitForElementToBeClickable(firstMatchingCustomerName);
-        firstMatchingCustomerName.click();
+        waits.waitForElementToBeClickableAndClick(firstMatchingCustomerName);
     }
 
     public void openAlertsTab() {
-        waits.waitForElementToBeClickable(alertsTab);
-        alertsTab.click();
+        waits.waitForElementToBeClickableAndClick(alertsTab);
     }
 
     public void clickOnTheFirstAlert() {
-        waits.waitForElementToBeClickable(firstMatchingAlertIdentifier);
-        firstMatchingAlertIdentifier.click();
+        waits.waitForElementToBeClickableAndClick(firstMatchingAlertIdentifier);
     }
 
     public void alertTabInsertFilterCriteria(String description) {

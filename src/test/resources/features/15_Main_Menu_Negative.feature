@@ -27,7 +27,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "My Work->My Alerts->Create Alert"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -49,7 +50,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Performance procedures"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -70,7 +72,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Group Work->All E-Files"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -91,7 +94,7 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Back Office->Events"
-    And I am logging out
+    And I log out
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -112,7 +115,7 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Back Office->Cards"
-    And I am logging out
+    And I log out
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -133,7 +136,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Group Work->All Minor Groups"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -154,7 +158,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "My Work->My Minor Groups"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -175,7 +180,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Command And Control"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -195,7 +201,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Group Work->Disclosures: Home"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -216,7 +223,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Group Work->All Disclosures"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -237,7 +245,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "My Work->My Disclosures"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -258,7 +267,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Group Work->All Cases"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -279,7 +289,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "My Work->My Cases"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -300,7 +311,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Administration->Queuing and Routing"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
@@ -321,7 +333,8 @@ Feature: 15 Main Menu Negative
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I cannot open menu item: "Dashboards"
-    And I am logging out
+    And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |

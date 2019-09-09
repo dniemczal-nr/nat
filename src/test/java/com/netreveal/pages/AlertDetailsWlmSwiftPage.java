@@ -136,16 +136,13 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public void openTab(String tabName) {
         switch (tabName) {
             case "Notes":
-                waits.waitForElementVisibility(notesTab);
-                notesTab.click();
+                waits.waitForElementToBeClickableAndClick(notesTab);
                 break;
             case "Alert Details":
-                waits.waitForElementVisibility(alertDetailsTab);
-                alertDetailsTab.click();
+                waits.waitForElementToBeClickableAndClick(alertDetailsTab);
                 break;
             case "Related Alerts":
-                waits.waitForElementVisibility(relatedAlertsTab);
-                relatedAlertsTab.click();
+                waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
                 break;
             default:
                 throw new IllegalArgumentException();

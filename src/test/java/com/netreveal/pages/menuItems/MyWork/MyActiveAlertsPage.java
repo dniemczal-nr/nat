@@ -285,8 +285,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     public void enterSearchCriteria(String date) {
-        waits.waitForElementToBeClickable(minMaxButton);
-        minMaxButton.click();
+        waits.waitForElementToBeClickableAndClick(minMaxButton);
         switch (getActualViewName()) {
             case "View: Generic":
                 waits.waitForElementVisibility(createdBetweenFromGeneric);

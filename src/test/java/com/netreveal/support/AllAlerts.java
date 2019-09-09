@@ -50,7 +50,7 @@ public class AllAlerts {
     }
 
     public String getCreatedBetweenFrom() {
-        return createdBetweenFrom;
+        return Optional.ofNullable(createdBetweenFrom).orElse("");
     }
 
     public String getActiveInactive() {
