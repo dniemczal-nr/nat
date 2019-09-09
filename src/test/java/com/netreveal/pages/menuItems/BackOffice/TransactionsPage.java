@@ -126,12 +126,12 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//a[@id=\"EIM_SearchTxnAttributesPartition\"]//img[@src=\"/netreveal/imgs/plus.gif\"]")
     private WebElement otherTransactionAttributesLabelCollapsed;
 
-    @FindBy(xpath = "//*[@id=\"EIM_TransactionSearch_DebitCredit_tokenised_dropdown_"
-            + "EIM_TransactionsSearch_select_tokenised_chosen\"]/div/ul/li[contains(text(), \"Crédit\")]")
+    @FindBy(xpath = "//div[@id=\"EIM_TransactionSearch_DebitCredit_tokenised_dropdown_"
+            + "EIM_TransactionsSearch_select_tokenised_chosen\"]//li[contains(text(), \"Crédit\")]")
     private WebElement creditElementFromDebitCreditDropdown;
 
-    @FindBy(xpath = "//*[@id=\"EIM_TransactionSearch_DebitCredit_tokenised_dropdown_"
-            + "EIM_TransactionsSearch_select_tokenised_chosen\"]/div/ul/li[contains(text(), \"Débit\")]")
+    @FindBy(xpath = "//div[@id=\"EIM_TransactionSearch_DebitCredit_tokenised_dropdown_"
+            + "EIM_TransactionsSearch_select_tokenised_chosen\"]//li[contains(text(), \"Débit\")]")
     private WebElement debitElementFromDebitCreditDropdown;
 
     public void clickSearch() {
@@ -173,7 +173,6 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         if (utils.isElementPresent(otherTransactionAttributesLabelCollapsed)) {
             otherTransactionAttributesLabelCollapsed.click();
         }
-
     }
 
     public void checkAlertFromListWithRow(String row) {
@@ -318,7 +317,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public boolean isFieldVisible(String field) {
         if (field.contains("'")) {
-            field = field.replace("'", "',\"'\",'");
+            field = field.replace("'","',\"'\",'");
             return driver.findElement(By.xpath("//div[@id=\"EIM_ViewTransactionSummary_Loan\"]"
                     + "//label[contains(text(),concat(\'" + field + "\'))]")).isDisplayed();
         } else {
