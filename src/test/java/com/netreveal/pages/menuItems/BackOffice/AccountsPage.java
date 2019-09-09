@@ -23,7 +23,7 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
         waits.waitForElementToBeClickable(accountNameField);
         accountNameField.clear();
         accountNameField.sendKeys(accountName.toUpperCase());
-        searchButton.click();
+        waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementVisibility(firstMatchingAccountName);
         return firstMatchingAccountName.getText().equals(accountName.toUpperCase());
     }

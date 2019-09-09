@@ -128,8 +128,7 @@ public class Utils extends BasePage<Utils> {
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) { // last menu option must be clicked
                     ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-                    waits.waitForElementToBeClickable(menuElement);
-                    menuElement.click();
+                    waits.waitForElementToBeClickableAndClick(menuElement);
                 } else {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
                 }

@@ -31,6 +31,8 @@ Feature: 19 Manage Subscribers
     Then I make sure "<Queue>" is not already subscribed
     When I choose "<Queue>" from Candidate Queues section and click Subscribe button
     Then I see that "<Queue>" is now visible in Subscribed Queues section
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | User1                       | User2            | Queue                            |
@@ -56,6 +58,8 @@ Feature: 19 Manage Subscribers
     Then I make sure "<Queue>" is not already unsubscribed
     When I choose "<Queue>" from Subscribed Queues section and click Unsubscribe button
     Then I see that "<Queue>" is now visible in Candidate Queues section
+    And I am on Main Menu
+    And I log out
 
     Examples:
       | User1                       | User2          | Queue                            |

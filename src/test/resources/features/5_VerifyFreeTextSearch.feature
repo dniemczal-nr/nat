@@ -1,13 +1,10 @@
 #mvn clean verify -Dtags="@5" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@ignore
 @5
-@NetReveal
-@P1
 @BasePlat
 @Search
 
-Feature: NetReveal Free Text Search Verification
+Feature: 5 Verify free text search
 
   Background:
     Given I open NetReveal Environment
@@ -20,10 +17,16 @@ Feature: NetReveal Free Text Search Verification
     And I verify that the account: "PEMBROKE DIEHL-6-19920522" exists
 
   @5-1
-  Scenario Outline:
+  @ignore
+  @NetReveal
+  @P1
+  Scenario Outline: 5-1 Verify searching for <name> via free text search
     When I search for "<name>" using free text search
-    Then I should see "<name>" as "<type>" on search results
-    And I should be able to open and close the show more section of the free text search
+    Then I see "<name>" as "<type>" on search results
+    And I am able to open and close the show more section of the free text search
+    And I am on Main Menu
+    And I log out
+
     Examples:
       | name                      | type     |
       | AMERY MEDLOCK             | Customer |

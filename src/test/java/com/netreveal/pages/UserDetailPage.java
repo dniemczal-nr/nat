@@ -40,20 +40,17 @@ public class UserDetailPage extends CommonNetRevealPage<UserDetailPage> {
     }
 
     public void goToRolesTab() {
-        waits.waitForElementToBeClickable(rolesTab);
-        rolesTab.click();
+        waits.waitForElementToBeClickableAndClick(rolesTab);
     }
 
     public void grantRole(String role, String domain, String organization) {
         waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
-        waits.waitForElementToBeClickable(addNewRoleButton);
-        addNewRoleButton.click();
+        waits.waitForElementToBeClickableAndClick(addNewRoleButton);
         waits.waitForElementVisibility(roleDropdown);
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
-        waits.waitForElementToBeClickable(grantButton);
-        grantButton.click();
+        waits.waitForElementToBeClickableAndClick(grantButton);
         waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }
 }
