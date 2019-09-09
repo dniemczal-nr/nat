@@ -52,6 +52,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageSARCasestab")
     private WebElement sarReviewCasetab;
 
+    @FindBy(id = "F_AML_HomePageWorkloadCasestab")
+    private WebElement workloadL2L3Tab;
+
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageActiveCases_interactiveListTable\"]/tbody")
     private WebElement myActiveCasesTabBody;
 
@@ -73,6 +76,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
     private WebElement caseNameSarReviewCasesInputSearch;
 
+    @FindBy(xpath = "//td[contains(@id, 'CaseStatusResourceKey_filterCell' )]/span")
+    private WebElement searchCaseStatusInput;
+
     @FindBy(id = "sort2862_SortButton")
     private WebElement sortButtonNewEscalatedTab;
 
@@ -86,18 +92,14 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             + "/td[@class='cell_F_AML_HomePageAlertIdentifier']/a")
     private WebElement firstAlertNewEscalatedAlertsTab;
 
-    @FindBy(xpath = "//div[@id=\"topButtons-F_AML_HomePageActiveCases\"]/a/span/img[@alt=\"Link to Minor Group\"]")
+    @FindBy(xpath = "//img[@alt=\"Link to Minor Group\"]")
     private WebElement linkToMinorGroupButton;
 
-    @FindBy(xpath = "//div[@id=\"topButtons-F_AML_HomePageActiveCases\"]/a/span/img[@alt=\"Add to Minor Group\"]")
+    @FindBy(xpath = "//img[@alt=\"Add to Minor Group\"]")
     private WebElement addToMinorGroupButton;
-
-    //@FindBy(id = "load")
-    //private WebElement loadBlock;
 
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2row0")
     private WebElement newEscalatedAlertRow0AsIndicator;
-
 
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
@@ -243,6 +245,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "4Eye Cases":
                 waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
                 break;
+            case "Workload L2/L3":
+                waits.waitForElementToBeClickableAndClick(workloadL2L3Tab);
+                break;
             default:
                 throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
         }
@@ -372,6 +377,11 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
+    public void searchCasesOnStatus(String caseStatus) {
+        waits.waitForElementVisibility(searchCaseStatusInput);
+        searchCaseStatusInput.clear();
+        searchCaseStatusInput.sendKeys(caseStatus);
+    }
 
     // old code below --------------------------------------------------------------------------------------------------
     // can cause errors! validate and refactor before use!
@@ -396,4 +406,5 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
+
 }

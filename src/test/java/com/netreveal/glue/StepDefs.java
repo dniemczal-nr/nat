@@ -25,6 +25,7 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
 
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1301,5 +1302,12 @@ public class StepDefs {
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);
         System.out.println(caseName);
         searchCasePage.searchCaseByCaseNameAndSelectTheCase(caseName);
+    }
+
+    @And("^I am on Workload L2/L3 section and search for cases on status \"(.*)\"$")
+    public void iSearchForCasesOnStatusUnderInvestigationOnWorkloadLLSection(String caseStatus) {
+        homePage = HomePage.initHomePage();
+        homePage.searchCasesOnStatus(caseStatus);
+
     }
 }
