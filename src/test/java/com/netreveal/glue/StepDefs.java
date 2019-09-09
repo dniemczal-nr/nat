@@ -27,11 +27,14 @@ import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.InvalidArgumentException;
+import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -71,6 +74,7 @@ public class StepDefs {
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
+    private SearchCaseForLinkingToAlertPage searchCaseForLinkingToAlertPage;
     private SearchCasePage searchCasePage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SendTestMessagePage sendTestMessagePage;
@@ -688,6 +692,15 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am searching for an alert with ID on all alerts page$")
+    public void iAmSearchingForAlertWithIdOnAllAlertsPage() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String id = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField(id);
+        allAlertsPage.clickSearch();
+    }
+
     @Then("^I assert that Scenario Name popup on all alerts page contains more than \"(.*)\" characters$")
     public void iAssertThatScenarioNamePopupOnAllAlertsPageContainsMoreThanCharacters(String numberOfChars) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -977,7 +990,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that the alert is correctly displayed on Home Page Sections:$")
-    public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) {
+    public void iAssertThatTheAlertIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) throws Exception {
         homePage = HomePage.initHomePage();
         Map<String, String> tabs = dataTable.asMap(String.class, String.class);
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
@@ -1066,7 +1079,7 @@ public class StepDefs {
     }
 
     @When("^I create a new case with the following data:$")
-    public void iCreateANewCaseWithTheFollowingData(DataTable dataTable) {
+    public void iCreateANewCaseWithTheFollowingData(DataTable dataTable) throws Exception {
         createCasePage = CreateCasePage.initCreateCasePage();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
@@ -1084,7 +1097,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that new case is displayed on My Active Cases tab$")
-    public void iAssertThatNewCaseIsDisplayedOnMyActiveCasesTab() {
+    public void iAssertThatNewCaseIsDisplayedOnMyActiveCasesTab() throws Exception {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isCaseDisplayedOnMyActiveCasesTab(
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId))).isTrue();
@@ -1096,4 +1109,204 @@ public class StepDefs {
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
     }
+
+    @When("^I select the first case from the all cases list$")
+    public void iSelectTheFirstCaseFromTheAllCasesList() throws Exception {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickTheFirstCaseFromTheList();
+    }
+
+    @When("^I am on Case Details page and select the first alert from Related Alerts tab$")
+    public void iAmOnCaseDetailsPageAndSelectTheFirstAlertFromRelatedAlertsTab() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectTheFirstRelatedAlert();
+    }
+
+    @Then("^I am on All Cases page$")
+    public void iAmOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isAllCasesTableVisible()).isTrue();
+    }
+
+    @When("^I am on Alert Details Page and I put some text into Analysis section$")
+    public void iAmOnAlertDetailsPageAndIPutSomeTextIntoAnalysisSection() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.switchToAnalysisTab();
+        alertDetailsManualPage.putNoteIntoAnalysisTextarea("AutoTest");
+    }
+
+    @Then("^I get ID of the first alert from the list$")
+    public void iGetIDOfTheFirstAlertFromTheList() throws Exception {
+        homePage = HomePage.initHomePage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
+                homePage.getIdOfTheFirstAlertFromNewEscalatedAlertsL2());
+    }
+
+    @When("^I click Get Next Alert Button$")
+    public void iClickGetNextAlertButton() {
+        homePage = HomePage.initHomePage();
+        homePage.clickGetNextAlertButton();
+    }
+
+    @Then("^I am on Alert Details Page and I check the alert ID$")
+    public void iAmOnAlertDetailsPageAndICheckTheAlertID() throws Exception {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.getAlertId())
+                .matches(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+    }
+
+    @When("^I search for and select the alert on Workload L1$")
+    public void iSearchForAndSelectTheAlertOnWorkloadL1() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.selectAlertFromWorkloadL1(alertId);
+    }
+
+    @Then("^I select searched alert on All Alerts Page$")
+    public void iSelectSearchedAlertOnAllAlertsPage() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectSearchedAlertFromTheList(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+    }
+
+    @Then("^I am on Alert Details Page and I check Last Updated On date$")
+    public void iAmOnAlertDetailsPageAndICheckLastUpdatedOnDate() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.date,
+                alertDetailsManualPage.getLastUpdatedOnDate());
+    }
+
+    @When("^I am on Alert Details Page and I click Reopen Action Button$")
+    public void iAmOnAlertDetailsPageAndIClickReopenActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickReopenActionButton();
+    }
+
+    @Then("^I assert that Last Updated On date is different$")
+    public void iAssertThatLastUpdatedOnDateIsDifferent() throws Exception {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.getLastUpdatedOnDate()).isNotEqualTo(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.date));
+    }
+
+    @When("^I list all alerts with TF flag option$")
+    public void iListAllAlertsWithTFFlagOption() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.listAllAlertsWithTfFlag();
+    }
+
+    @Then("^I note alert ID as \"(.*)\"$")
+    public void iNoteAlertIDAs(String variableName) throws Exception {
+        switch (variableName.toLowerCase()) {
+            case "alert a":
+                scenarioDataContainer.putValue(
+                        ScenarioDataContainer.Property.alertIdA,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+                break;
+            case "alert b":
+                scenarioDataContainer.putValue(
+                        ScenarioDataContainer.Property.alertIdB,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
+                break;
+            default:
+                throw new Exception("Parameter not recognised in function iNoteAlertIDAs()");
+        }
+    }
+
+    @When("^I am searching for \"(.*)\" with ID on all alerts page$")
+    public void iAmSearchingForWithIDOnAllAlertsPage(String alert) throws Exception {
+        switch (alert.toLowerCase()) {
+            case "alert a":
+                scenarioDataContainer.putValue(
+                        ScenarioDataContainer.Property.alertId,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdA));
+                break;
+            case "alert b":
+                scenarioDataContainer.putValue(
+                        ScenarioDataContainer.Property.alertIdB,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdB));
+                break;
+            default:
+                throw new Exception("Parameter not recognised in function iNoteAlertIDAs()");
+        }
+        iAmSearchingForAlertWithIdOnAllAlertsPage();
+    }
+
+    @Then("^I am on Alert Details Page and I click Unlink action button$")
+    public void iAmOnAlertDetailsPageAndIClickUnlinkActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickUnlinkActionButton();
+    }
+
+    @Then("^I am on Alert Details Page and I click Link to Existing Case Action button$")
+    public void iAmOnAlertDetailsPageAndIClickLinkToExistingCaseActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkToExistingCaseActionButton();
+    }
+
+    @Then("^I search for and choose case B$")
+    public void iSearchForAndChooseCaseB() throws Exception {
+        searchCaseForLinkingToAlertPage = SearchCaseForLinkingToAlertPage.initSearchCaseForLinkingToAlertPage();
+        searchCaseForLinkingToAlertPage.searchForAndSelectACaseByName(
+                "AutoTest" + scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdB));
+    }
+
+    @Then("^I am on All Cases page and I search for and select case A$")
+    public void iAmOnAllCasesPageAndISearchForAndSelectCaseA() throws Exception {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.searchForACaseUsingCaseName(
+                "AutoTest" + scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdA));
+        allCasesPage.clickTheFirstCaseFromTheList();
+    }
+
+    @Then("^I am on Case Details page and I click 4EYE Action Button$")
+    public void iAmOnCaseDetailsPageAndIClick4EYEActionButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.click4EyeActionButton();
+    }
+
+    @Then("^I am on Alert Details Page and I go to attached case$")
+    public void iAmOnAlertDetailsPageAndIGoToAttachedCase() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickCaseNameLink();
+    }
+
+    @Then("^I am on Case Details page and I change priority flag to \"(.*)\"$")
+    public void iAmOnCaseDetailsPageAndIChangePriorityFlagTo(String flag) throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        if (flag.toLowerCase().equals("yes")) {
+            caseDetailsPage.changePriorityFlagTo(true);
+        } else {
+            caseDetailsPage.changePriorityFlagTo(false);
+        }
+    }
+
+    @Then("^I am on Case Details page and I see success label$")
+    public void iAmOnCaseDetailsPageAndISeeSuccessLabel() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isSuccessLabelVisible()).isTrue();
+    }
+
+    @Then("^I assert that action is visible in case audit log and has correct data:$")
+    public void iAssertThatActionIsVisibleInCaseAuditLogAndHasCorrectData(DataTable dataTable) throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.goToAuditLogAndListActions();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        assertThat(caseDetailsPage.isActionCorrectlyVisibleInAuditLog(map)).isTrue();
+    }
+
+    @Then("^I assert that listed alerts have Priority \"(.*)\"$")
+    public void iAssertThatListedAlertsHavePriority(String priority) throws InvalidArgumentException {
+        List<String> priorityOptions = Arrays.asList("Very High", "High", "Normal");
+        if (!priorityOptions.contains(priority)) {
+            throw new InvalidArgumentException("The priority argument is invalid. Available options are:\n"
+                    + Arrays.toString(priorityOptions.toArray()));
+        }
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<WebElement> priorities = allAlertsPage.getListOfPrioritiesOfListedAlerts();
+        for (WebElement p : priorities) {
+            assertThat(p.getText()).matches(priority);
+        }
+    }
+
 }

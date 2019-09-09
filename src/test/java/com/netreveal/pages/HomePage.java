@@ -49,12 +49,20 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
     private WebElement caseNameInputSearch;
 
-    //@FindBy(id = "load")
-    //private WebElement loadBlock;
-
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2row0")
     private WebElement newEscalatedAlertRow0AsIndicator;
 
+    @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2F_AML_GetNextAlertL2_Btn9_spanicon")
+    private WebElement newEscalatedAlertsL2GetNextAlertButton;
+
+    @FindBy(id = "F_EIM_WorkloadL1tab")
+    private WebElement workloadL1Tab;
+
+    @FindBy(xpath = "//table[@id=\"F_EIM_WorkloadL1_interactiveListTable\"]/tbody")
+    private WebElement workloadL1TabBody;
+
+    @FindBy(id = "F_EIM_WorkloadL1_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AlertId_2_2_3_filterCell_0")
+    private WebElement workloadL1AlertIdInputSearch;
 
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
@@ -74,32 +82,37 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             alert = null;
             nextButton = null;
             try {
+                if (contextDiv.findElement(By.xpath(".//div[@class='nodata']")).isDisplayed()) {
+                    throw new Exception("The list contains no alerts!");
+                }
+            } catch (Exception ignore) {
+                //ignore exception - the lins has alerts and search can proceed
+            }
+            try {
                 waits.waitForElementInvisibility(load);
-                WebElement buttons = contextDiv.findElement(
-                        By.xpath(".//div[contains(@id,\"sectionContent-section\")]/form[2]/table/tbody/tr/td"));
-                waits.waitForElementVisibility(buttons);
+                WebElement tableBody = contextDiv.findElement(By.xpath(".//tbody"));
+                waits.waitForElementVisibility(tableBody, 2);
             } catch (Exception e) {
-                //System.out.println("continue");
+                //indicate if elements are already loaded, if not start over
                 continue;
             }
             try {
-                //System.out.println("--------- alert id :" + alertId);
                 alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
-            } catch (Exception e) {
-                //System.out.println("cant find alert");
+            } catch (Exception ignore) {
+                //ignore exception - could not find alert on this particular page
             }
             try {
                 alertIsVisible = alert.isDisplayed();
                 if (alertIsVisible) {
                     break;
                 }
-            } catch (Exception e) {
-                //System.out.println("alert visible " + alertIsVisible);
+            } catch (Exception ignore) {
+                // ignore exception - alert wasn't found. Search can proceed
             }
             try {
                 nextButton = contextDiv.findElement(By.xpath(".//a[contains(@title,'Go To Next Page')]"));
             } catch (Exception e) {
-                //System.out.println("cant find next button !!!");
+                // Could not find NEXT button => This is the last page => Alert is not on the list
                 break;
             }
             try {
@@ -166,9 +179,31 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "My Active Cases":
                 waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
                 break;
+            case "Workload L1":
+                waits.waitForElementToBeClickableAndClick(workloadL1Tab);
+                break;
             default:
                 throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
         }
+    }
+
+    public String selectTheFirstAlertOnWorkloadL1Tab() throws Exception {
+        waits.waitForElementVisibility(workloadL1TabBody);
+        List<WebElement> alerts = workloadL1TabBody.findElements(
+                By.xpath(".//td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("Exception: "
+                    + "Workload L1 table contains no alerts or the program couldn't find any!");
+        }
+        String alertId = alerts.get(0).getText();
+        alerts.get(0).click();
+        return alertId;
+    }
+
+    public String selectAlertFromWorkloadL1(String alertId) throws Exception {
+        waits.waitForElementVisibility(workloadL1AlertIdInputSearch);
+        workloadL1AlertIdInputSearch.sendKeys(alertId);
+        return selectTheFirstAlertOnWorkloadL1Tab();
     }
 
     public String selectTheFirstAlertOnMyActiveAlertsTab() throws Exception {
@@ -213,6 +248,19 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
+    public String getIdOfTheFirstAlertFromNewEscalatedAlertsL2() throws Exception {
+        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+        List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(
+                By.xpath("//td[contains(@class,'cell_F_AML_HomePageAlertIdentifier')]/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("New Escalated Alerts L2 list is empty!");
+        }
+        return alerts.get(0).getText();
+    }
+
+    public void clickGetNextAlertButton() {
+        waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2GetNextAlertButton);
+    }
 
     // old code below --------------------------------------------------------------------------------------------------
     // can cause errors! validate and refactor before use!
