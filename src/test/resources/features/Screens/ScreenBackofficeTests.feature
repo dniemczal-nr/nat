@@ -357,7 +357,7 @@ Feature: Screen back office
       | Système d'Origine         |
       | Type de transaction       |
       | Unité organisationelle    |
-    And I open menu item: "Back Office->Clients->Clients"
+    When I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
     And I assert that following tabs are available on Customer Search screen:
      | name of tab                  | screen ID                  |
@@ -376,14 +376,14 @@ Feature: Screen back office
       | Débit/Crédit   | Crédit|
     And I click on "1" transaction link on Transactions
     Then I assert that the screen ID of the page contains: "EIM__iTransactionSummaryDetails"
-    Then I assert that the page Transaction Summary Details contains following tabs:
+    And I assert that the page Transaction Summary Details contains following tabs:
       | tab                     |
       | Résumé                  |
       | Alertes                 |
       | Dossiers                |
       | Bénéficiaire            |
       | Contrepartie (Emetteur) |
-    Then I assert the page Transaction Summary Details contains following sections:
+    And I assert the page Transaction Summary Details contains following sections:
       | section                                                           |
       | Synthèse transaction                                              |
       | Détails pour Prêt / Assurance / Crédit-Bail / portefeuille Titres |
