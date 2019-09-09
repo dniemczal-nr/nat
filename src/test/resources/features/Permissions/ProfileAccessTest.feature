@@ -1,12 +1,12 @@
 #mvn clean verify -Dtags="@TC_PERMISSION_06" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#
-#@NetReveal
-#@NetRevealSanity
-#@P1
-#@NoWLM
-#@MainMenu
-@Permission
 
+@NetReveal
+@NetRevealCasa
+@NetRevealSanity
+@P1
+@NoWLM
+@MainMenu
+@Permission
 
 Feature: Profile access
 
