@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@Screens" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#
-#@NetReveal
+
 #@NetRevealSanity
 #@P1
 #@NoWLM
 #@MainMenu
+@NetReveal
 @Screens
 
 Feature: Screen back office
