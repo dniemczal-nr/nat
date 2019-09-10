@@ -917,7 +917,7 @@ public class StepDefs {
         assertThat(caseDetailsPage.isAccessToCaseActionsForbidden()).isTrue();
     }
 
-    @Then("^I assert that modification of case fields is forbidden$")
+    @Then("^I assert that modification of Case fields is forbidden$")
     public void iAssertThatModificationOfCaseFieldsIsForbidden() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAccessToCaseModificationForbidden()).isTrue();
