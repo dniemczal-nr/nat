@@ -47,8 +47,29 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
     @FindBy(id = "EIM_CustExemptCustomer__EIM_CustExemptCustomerExpiryDate")
     private WebElement newExpiryDate;
 
+    @FindBy(id = "EIM_CustBioSummaryPersonaltab")
+    private WebElement customerBioSummaryPersonalTab;
+
+    @FindBy(id = "EIM_AssocInfo_TreeViewtab")
+    private WebElement assocInfoTab;
+
+    @FindBy(id = "EIM_CustAccountSummaryPersonaltab")
+    private WebElement customerAccountSummaryPersonalTab;
+
+    @FindBy(id = "EIM_CustAccountListPersonaltab")
+    private WebElement customerAccountListPersonalTab;
+
+    @FindBy(id = "EIM_BO_Relationships_EimInt_v48tab")
+    private WebElement relationshipsEimIntTab;
+
     @FindBy(id = "EIM_CustBioSummaryPersonalEIM_Sctn_BioSummary_viewFullPerDetails0_spanicon")
     private WebElement viewFullDetails;
+
+    @FindBy(id = "EIM_CustBioSummaryCardsPersonaltab")
+    private WebElement customerBioSummaryCardsPersonalTab;
+
+    @FindBy(id = "EIM_Section_CustomerRecentEventstab")
+    private WebElement customerRecentEventsTab;
 
     public void searchTransaction(String transactionId) {
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
@@ -102,7 +123,33 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
         return true;
     }
 
+    public boolean isTabPresent(String tab) {
+        switch (tab) {
+            case "Synthèse du client":
+                return utils.isElementPresent(customerBioSummaryPersonalTab);
+            case "Informations associées":
+                return utils.isElementPresent(assocInfoTab);
+            case "Synthèse des Comptes":
+                return utils.isElementPresent(customerAccountSummaryPersonalTab);
+            case "Liste des Comptes":
+                return utils.isElementPresent(customerAccountListPersonalTab);
+            case "Liste des Cartes":
+                return utils.isElementPresent(customerBioSummaryCardsPersonalTab);
+            case "Evènements récents":
+                return utils.isElementPresent(customerRecentEventsTab);
+            case "Bénéficiaires effectifs":
+                return utils.isElementPresent(relationshipsEimIntTab);
+            default:
+                return false;
+        }
+    }
+
     public void openFullDetailsView() {
         viewFullDetails.click();
+    }
+
+    public boolean isFieldVisible(String field) {
+        return driver.findElement(By.xpath("//form[@name=\"EIM_FullCustomerRecordPersonalForm\"]"
+                + "//label[contains(text(),\"" + field + "\")]")).isDisplayed();
     }
 }

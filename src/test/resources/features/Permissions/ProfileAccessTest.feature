@@ -1,12 +1,12 @@
 #mvn clean verify -Dtags="@TC_PERMISSION_06" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#
-#@NetReveal
-#@NetRevealSanity
-#@P1
-#@NoWLM
-#@MainMenu
-@Permission
 
+@NetReveal
+@NetRevealCasa
+@NetRevealSanity
+@P1
+@NoWLM
+@MainMenu
+@Permission
 
 Feature: Profile access
 
@@ -558,7 +558,6 @@ Feature: Profile access
     And I open first available alert
     Then I assert that access to Alert actions is forbidden
     And I assert that modification of alert fields is forbidden
-
 
   @TC_AUDIT_03
   Scenario: TC_AUDIT_03

@@ -12,7 +12,6 @@ Feature: Checking if the Open for (in days) column has the correct French name: 
   Background:
     Given I open NetReveal Environment
 
-  @NetReveal
   Scenario: Open for (in days) column has the correct French name
     When I log into NetReveal as "amlinquiry"
     And I am on Main Menu

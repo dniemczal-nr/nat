@@ -42,6 +42,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_ListCustomersMatching_interactiveListTable_next")
     private WebElement nextResultPage;
 
+    @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerSourceRefId")
+    private WebElement searchCustomerSourceRefId;
+
     /**
      *
      */
@@ -52,6 +55,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
             String value = aList.get("value");
             if (value != null) {
                 switch (field) {
+                    case "ID Client":
+                        waits.waitForElementVisibility(searchCustomerSourceRefId);
+                        searchCustomerSourceRefId.sendKeys(customers.getCustomerId());
+                        break;
                     case "Account Number":
                     case "Nom du client":
                         waits.waitForElementVisibility(customerName);
@@ -91,6 +98,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         selectedAccount.click();
     }
 
+    public void selectTab(String tab) {
+        WebElement element = driver.findElement(
+                By.xpath("//ul[@class=\"tabs multipleTabs\"]//a[contains(text(),\"" + tab + "\")]"));
+        waits.waitForElementToBeClickableAndClick(element);
+    }
+
     /**
      *
      */
@@ -100,7 +113,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         while (!found) {
             while (row <= 20 && !found) {
                 String path =
-                        "(//td[contains(concat(' ',normalize-space(@class),' '),' CUSTOMER_NAME')])/a[" + row + "]";
+                        "(//td[contains(concat(' ',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)

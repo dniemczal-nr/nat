@@ -5,6 +5,7 @@ import com.netreveal.support.Transactions;
 import cucumber.api.DataTable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -57,7 +58,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(id = "EIM_TransactionsSearch__TXN_TYPE")
     private WebElement transactionTypeDropdown;
 
-    @FindBy(id = "EIM_TransactionsSearch__CREDIT_DEBIT_CODE")
+    @FindBy(id = "EIM_TransactionSearch_DebitCredit_tokenised_dropdown_EIM_TransactionsSearch")
     private WebElement debitCreditDropdown;
 
     @FindBy(id = "EIM_TransactionsSearch__EIM_SearchBeneficiaryBank")
@@ -123,6 +124,20 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "(//a[@class=\"DTTT_button ui-button colSelectionButton ab-columnSelector\"]/span)[1]")
     private WebElement firstPlusMinusDropdownValue;
 
+    @FindBy(xpath = "(//table[@id=\"EIM_TransactionsSearchResults_interactiveListTable\"]//a/input)[1]")
+    private WebElement firstPlusMinusDropdownCheckbox;
+
+    @FindBy(xpath = "//a[@id=\"EIM_SearchTxnAttributesPartition\"]//img[@src=\"/netreveal/imgs/plus.gif\"]")
+    private WebElement otherTransactionAttributesLabelCollapsed;
+
+    @FindBy(xpath = "//div[@id=\"EIM_TransactionSearch_DebitCredit_tokenised_dropdown_"
+            + "EIM_TransactionsSearch_select_tokenised_chosen\"]//li[contains(text(), \"Crédit\")]")
+    private WebElement creditElementFromDebitCreditDropdown;
+
+    @FindBy(xpath = "//div[@id=\"EIM_TransactionSearch_DebitCredit_tokenised_dropdown_"
+            + "EIM_TransactionsSearch_select_tokenised_chosen\"]//li[contains(text(), \"Débit\")]")
+    private WebElement debitElementFromDebitCreditDropdown;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -131,11 +146,37 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         }
     }
 
-    public void fillTransactionsFields(Transactions transactions) {
-        waits.waitForElementVisibility(accountingDateFrom);
-        accountingDateFrom.sendKeys(transactions.getAccountingDateFrom());
-        waits.waitForElementVisibility(transactionId);
-        transactionId.sendKeys(transactions.getTransactionId());
+    /**
+     *
+     */
+    public void fillTransactionFields(Transactions transactions, List<Map<String, String>> mapList) {
+        expandOtherTransactionsAttributesLabel();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "ID Transaction":
+                        waits.waitForElementVisibility(transactionId);
+                        transactionId.clear();
+                        transactionId.sendKeys(value);
+                        break;
+                    case "Débit/Crédit":
+                        waits.waitForElementVisibility(debitCreditDropdown);
+                        debitCreditDropdown.click();
+                        clickOnDivDropdownOption(value);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    private void expandOtherTransactionsAttributesLabel() {
+        if (utils.isElementPresent(otherTransactionAttributesLabelCollapsed)) {
+            otherTransactionAttributesLabelCollapsed.click();
+        }
     }
 
     public void checkAlertFromListWithRow(String row) {
@@ -166,7 +207,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public void openTransactionFromListWithRow(String row) {
-        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),'SOURCE_TXN_NUM')]/a[" + row + "])";
+        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),'SOURCE_TXN_NUM')]/a)[" + row + "]";
         waits.waitForElementVisibility(By.xpath(path));
         driver.findElement(By.xpath(path)).click();
     }
@@ -206,6 +247,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     /**
+     *
      */
     public boolean areOnlyAllowedCountriesInTheColumn(String numberOfPages, String columnName, String allowedList) {
         waits.waitForElementVisibility(processing);
@@ -255,5 +297,47 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         waits.waitForElementVisibility(plusMinusLabel);
         plusMinusLabel.click();
         waits.waitForElementToBeClickable(firstPlusMinusDropdownValue);
+    }
+
+    public void openAccountFromListWithRow(String row) {
+        String path =
+                "(//td[contains(concat(' ',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a)[" + row + "]";
+        waits.waitForElementVisibility(By.xpath(path));
+        driver.findElement(By.xpath(path)).click();
+    }
+
+    private void clickOnDivDropdownOption(String option) {
+        switch (option) {
+            case "Crédit":
+                creditElementFromDebitCreditDropdown.click();
+                break;
+            case "Débit":
+                debitElementFromDebitCreditDropdown.click();
+                break;
+            default:
+                break;
+        }
+    }
+
+    public boolean isFieldVisible(String field) {
+        if (field.contains("'")) {
+            field = field.replace("'","',\"'\",'");
+            return driver.findElement(By.xpath("//div[@id=\"EIM_ViewTransactionSummary_Loan\"]"
+                    + "//label[contains(text(),concat(\'" + field + "\'))]")).isDisplayed();
+        } else {
+            return driver.findElement(By.xpath("//div[@id=\"EIM_ViewTransactionSummary_Loan\"]"
+                    + "//label[contains(text(),\'" + field + "\')]")).isDisplayed();
+        }
+    }
+
+    public void closePlusMinusSection() {
+        waits.waitForElementToBeClickable(firstPlusMinusDropdownCheckbox);
+        new Actions(driver).moveToElement(firstPlusMinusDropdownCheckbox)
+                .moveByOffset(-300, 0)
+                .pause(1000)
+                .click()
+                .pause(2000)
+                .build()
+                .perform();
     }
 }

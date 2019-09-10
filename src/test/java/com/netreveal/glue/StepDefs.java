@@ -4,6 +4,7 @@ import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CustomersPage;
@@ -47,8 +48,10 @@ public class StepDefs {
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
+    private AssociatedPartiesPage associatedPartiesPage;
     private CaseDetailsPage caseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
+    private CorporateCustomerSummaryPage corporateCustomerSummaryPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
@@ -453,7 +456,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setTransactions(list);
         transactionsPage = TransactionsPage.initTransactionsPage();
-        transactionsPage.fillTransactionsFields(simpleSupport.getTransactions());
+        transactionsPage.fillTransactionFields(simpleSupport.getTransactions(), list);
         transactionsPage.clickSearch();
     }
 
@@ -967,6 +970,12 @@ public class StepDefs {
         personalCustomerSummaryPage.selectTab(tab);
     }
 
+    @When("^I select \"(.*)\" tab on Corporate Customer Summary screen$")
+    public void iSelectTabOnCorporateCustomerSummaryScreen(String tab) {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.selectTab(tab);
+    }
+
     @Then("^I assert that the \"(.*)\" option is visible on the Customer Exemptions Exempt List")
     public void iAssertThatTheOptionIsVisibleOnCustomerExemptionsExemptList(String option) {
         personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
@@ -998,11 +1007,160 @@ public class StepDefs {
             assertThat(transactionsPage.isOptionOnPlusMinusDropdownPresent(field)).isTrue();
         }
         assertThat(fieldsList.size() == transactionsPage.getPlusMinusDropdownOptionsCount()).isTrue();
+        transactionsPage.closePlusMinusSection();
     }
 
     @When("^I select button with Plus Minus label on Transactions page$")
     public void iSelectButtonWithPlusMinusLabelOnTransactionsPage() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickButtonWithPlusMinusLabel();
+    }
+
+    @Then("^I assert that the page Personal Customer Summary contains following tabs:$")
+    public void iAssertThatThePagePersonalCustomerSummaryContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> personalCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        for (Map<String, String> aList : personalCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(personalCustomerSummaryPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the page Corporate Customer Summary contains following tabs:$")
+    public void iAssertThatThePageCorporateCustomerSummaryContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> corporateCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        for (Map<String, String> aList : corporateCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(corporateCustomerSummaryPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the page Subject Account Details contains following tabs:$")
+    public void iAssertThatThePageSubjectAccountDetailsContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> personalCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
+        accountDetailsPage = AccountDetailsPage.initAccountDetailsPage();
+        for (Map<String, String> aList : personalCustomerSummaryTabList) {
+            String tab = aList.get("tab");
+            assertThat(accountDetailsPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @When("^I select \"(.*)\" tab on Customer Search screen$")
+    public void iSelectTabOnCustomerSearchScreen(String tab) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectTab(tab);
+    }
+
+    @Then("^I assert that following tabs are available on Customer Search screen:$")
+    public void iAssertThatFollowingTabsAreAvailableOnCustomerSearchScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        customersPage = CustomersPage.initCustomersPage();
+        for (Map<String, String> aList : list) {
+            String nameOfTab = aList.get("name of tab");
+            customersPage.selectTab(nameOfTab);
+            String screenID = aList.get("screen ID");
+            commonNetRevealPage.checkPageFooterEquals(screenID);
+        }
+    }
+
+    @When("^I click on \"(.*)\" account link on Transactions")
+    public void iClickOnAccountLinkOnTransactions(String rowNumber) {
+        transactionsPage.openAccountFromListWithRow(rowNumber);
+    }
+
+    @Then("^I assert that following tabs are available on Account Details screen:$")
+    public void iAssertThatFollowingTabsAreAvailableOnAccountDetailsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        accountDetailsPage = AccountDetailsPage.initAccountDetailsPage();
+        for (Map<String, String> aList : list) {
+            String nameOfTab = aList.get("name of tab");
+            accountDetailsPage.selectTab(nameOfTab);
+            String screenID = aList.get("screen ID");
+            commonNetRevealPage.checkPageFooterEquals(screenID);
+        }
+    }
+
+    @Then("^I assert that following tabs are available on Transaction Summary Details screen:$")
+    public void iAssertThatFollowingTabsAreAvailableOnTransactionSummaryDetailsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        transactionSummaryDetailsPage = TransactionSummaryDetailsPage.initTransactionSummaryDetailsPage();
+        for (Map<String, String> aList : list) {
+            String nameOfTab = aList.get("name of tab");
+            accountDetailsPage.selectTab(nameOfTab);
+            String screenID = aList.get("screen ID");
+            commonNetRevealPage.checkPageFooterEquals(screenID);
+        }
+    }
+
+    @Then("^I assert that the page Transaction Summary Details contains following tabs:$")
+    public void iAssertThatThePageTransactionSummaryDetailsContainsFollowingTabs(DataTable dataTable) {
+        List<Map<String, String>> transactionSummaryDetailsTabList = dataTable.asMaps(String.class, String.class);
+        transactionSummaryDetailsPage = TransactionSummaryDetailsPage.initTransactionSummaryDetailsPage();
+        for (Map<String, String> aList : transactionSummaryDetailsTabList) {
+            String tab = aList.get("tab");
+            assertThat(transactionSummaryDetailsPage.isTabPresent(tab)).isTrue();
+        }
+    }
+
+    @Then("^I assert the page Transaction Summary Details contains following sections:$")
+    public void iAssertThePageTransactionSummaryDetailsContainsFollowingSections(DataTable dataTable) {
+        List<Map<String, String>> transactionSummaryDetailsSectionList = dataTable.asMaps(String.class, String.class);
+        transactionSummaryDetailsPage = TransactionSummaryDetailsPage.initTransactionSummaryDetailsPage();
+        for (Map<String, String> aList : transactionSummaryDetailsSectionList) {
+            String tab = aList.get("section");
+            assertThat(transactionSummaryDetailsPage.isSectionPresent(tab)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the following fields are displayed on Full Customer Record section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCustomerRecordSection(DataTable dataTable)  {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(personalCustomerSummaryPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the following fields are displayed on Full Corporate Customer Record section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCorporateCustomerRecordSection(DataTable dataTable)  {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(corporateCustomerSummaryPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @When("^I select view full details on Corporate Customers Page$")
+    public void iSelectViewFullDetailsOnCorporateCustomersPage() {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.openFullDetailsView();
+    }
+
+    @Then("^I assert that the page Accociated Party Search contains following elements:$")
+    public void iAssertThatThePageAccociatedPartySearchContainsFollowingElements(DataTable dataTable) {
+        List<Map<String, String>> associatedPartiesElementList = dataTable.asMaps(String.class, String.class);
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        for (Map<String, String> aList : associatedPartiesElementList) {
+            String element = aList.get("element");
+            assertThat(associatedPartiesPage.isElementPresent(element)).isTrue();
+        }
+    }
+
+    @Then("^I assert that the following fields are displayed on Transaction summary details section$")
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnTransactionSummaryDetailsSection(DataTable dataTable) {
+        List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        for (Map<String, String> aList : listOfFieldNames) {
+            String field = aList.get("field");
+            assertThat(transactionsPage.isFieldVisible(field)).isTrue();
+        }
+    }
+
+    @When("^I click on \"(.*)\" transaction id link on Transactions$")
+    public void iClickOnTransactionIdLinkOnTransactions(String rowNumber) {
+        transactionsPage.openTransactionFromListWithRow(rowNumber);
     }
 }
