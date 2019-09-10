@@ -1,4 +1,5 @@
 #mvn clean verify -Dtags="@TC_PERMISSION_06" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#
 #@NetRevealSanity
 #@NoWLM
 #@MainMenu
@@ -62,7 +63,6 @@ Feature: Profile access
       | Command And Control->Report Builder       | visible |
     And I am logging out
 
-
   @TC_ADMIN_SF_01
   Scenario: TC_ADMIN_SF_01
     When I log into NetReveal as "Administrateur SF"
@@ -98,7 +98,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Expressions            | visible |
       | Administration->Queuing and Routing->Reload Configuration          | visible |
     And I am logging out
-
 
   @TC_ADMIN_SF_02
   Scenario: TC_ADMIN_SF_02
