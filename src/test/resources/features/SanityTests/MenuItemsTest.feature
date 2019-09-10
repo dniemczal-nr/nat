@@ -3,6 +3,7 @@
 #@NoWLM
 #@MainMenu
 @NetReveal
+@NetRevealCasa
 @NetRevealSanity
 @P1
 
