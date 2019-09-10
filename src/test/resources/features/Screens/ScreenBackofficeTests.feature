@@ -87,20 +87,14 @@ Feature: Screen back office
       | Profession / CSP               |
       | Unité organisationnelle        |
       | Segment                        |
-      #| Date d'éntrée en relation   | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
       | Client sous surveillance       |
       | Actif sur la liste d'exemption |
       | Gestionnaire du client         |
-      #| Agence de gestion           | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
       | Code agence                    |
       | Client frontalier (O/N)        |
       | Revenu                         |
       | Cote solvabilite               |
-      #| Capacite juridique          | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
       | Statut client                  |
-      #| Eligible espèces            | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
-      #| Prestation à risque         | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
-      #| Date de début de relation   | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
       | Date de fin de relation        |
 
   @TC_SCREENS_BACKOFFICE_07
@@ -167,21 +161,14 @@ Feature: Screen back office
       | Secteur activité                                 |
       | Segment                                          |
       | Unité organisationelle                           |
-      #| Date d'éntrée en relation   | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
       | Client sous surveillance                         |
       | Actif sur la liste d'exemption(date de révision) |
       | Gestionnaire du client                           |
       | Agence de gestion                                |
       | Code agence                                      |
-      #| Chiffre d'affaires          | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
-      #| Chiffre d'affaires export   | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
-      #| Cote colvabilité            | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
       | Liste de surveillance                            |
-      #| Eligible espèces            | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
-      #| Prestation à risque         | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
       | Activité secondaire                              |
       | Statut Client                                    |
-      #| Date de début de relation   | Jira: https://support.ai.baesystems.com/browse/CASAV4-305
       | Date de fin de relation                          |
 
   @TC_SCREENS_BACKOFFICE_10

@@ -24,7 +24,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules | visible |
       | Administration->Queuing and Routing->Manage Expressions    | visible |
       | Administration->Queuing and Routing->Reload Configuration  | visible |
-#      | Administration->Users and groups                           | visible | menu option not exist at the moment
       | Application Builder                                        | visible |
       | Workflow Configurator                                      | visible |
       | Services Manager                                           | visible |
@@ -40,10 +39,6 @@ Feature: Profile access
       | menuItem                               | status      |
       | Administration->Authentication->Users  | not visible |
       | Administration->Authentication->Groups | not visible |
-#      | Customer data                    | not visible | - needs to be defined
-#      | Account data                     | not visible | - needs to be defined
-#      | Alerts data                      | not visible | - needs to be defined
-#      | Cases data                       | not visible | - needs to be defined
 
     And I am on Main Menu
     And I am logging out
@@ -117,10 +112,6 @@ Feature: Profile access
     And I am on Main Menu
     Then I assert that menu items are:
       | menuItem | status |
-#      | Customer data                                                | not visible | - needs to be defined
-#      | Account data                                                 | not visible | - needs to be defined
-#      | Alerts data                                                  | not visible | - needs to be defined
-#      | Cases data                                                   | not visible | - needs to be defined
     And I am on Main Menu
     And I am logging out
 
@@ -142,10 +133,6 @@ Feature: Profile access
     And I am on Main Menu
     Then I assert that menu items are:
       | menuItem                                                   | status      |
-#      | Customer data                                                | not visible | - needs to be defined
-#      | Account data                                                 | not visible | - needs to be defined
-#      | Alerts data                                                  | not visible | - needs to be defined
-#      | Cases data                                                   | not visible | - needs to be defined
       | Administration->Queuing and Routing->Manage Queues         | not visible |
       | Administration->Queuing and Routing->Manage Subscribers    | not visible |
       | Administration->Queuing and Routing->Manage Workflow Rules | not visible |
@@ -170,8 +157,6 @@ Feature: Profile access
       | Command And Control->Export Configuration | visible |
       | Command And Control->Import Configuration | visible |
       | Command And Control->Reload Configuration | visible |
-#    todo
-#    Other Menus for IT Administration - Które???
     And I am on Main Menu
     And I am logging out
 
