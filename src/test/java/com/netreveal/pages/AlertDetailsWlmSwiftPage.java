@@ -76,6 +76,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//*[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable\"]//tbody")
     private WebElement relatedAlertsTable;
 
+    @FindBy(id = "WLM_AlertAuditLog_EimInt_v46_1tab")
+    private WebElement auditLogTab;
+
     private static final String sNotesTableXpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody";
 
     public String getAlertsId() {
@@ -151,6 +154,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 break;
             case "Related Alerts":
                 waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
+                break;
+            case "Audit Log":
+                waits.waitForElementToBeClickableAndClick(auditLogTab);
                 break;
             default:
                 throw new IllegalArgumentException();

@@ -936,4 +936,35 @@ public class StepDefs {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         assertThat(dataTable.asList(String.class).equals(alertDetailsWlmSwiftPage.getOutcomeContent())).isTrue();
     }
+
+    @Then("^I provide following outcomes \"(.*)\" and I assure that \"(.*)\""
+            + " action cannot be performed for each outcome except the last$")
+    public void iProvideFollowingOutcomesAndIAssureThatActionCannotBePerformedForEachOutcomeExceptTheLast(
+            String outcomes, String action) {
+        System.out.println(outcomes + action);
+    }
+
+    @Then("^I provide following outcomes with comment \"(.*)\":$")
+    public void iProvideFollowingOutcomesWithComment(String comment, DataTable dataTable) {
+
+    }
+
+    @Then("^I can see error \"(.*)\" on alert details screen$")
+    public void iCanSeeErrorOnAlertDetailsScreen(String errorMessage) {
+
+    }
+
+    @Then("^I can see Outcomes in all matches section on alert details screen$")
+    public void iCanSeeOutcomesInAllMatchesSectionOnAlertDetailsScreen() {
+
+    }
+
+    @Then("^I go to Audit Log tab$")
+    public void iGoToAuditLogTab() {
+        alertDetailsPage.openTab("Audit Log");
+    }
+
+    @Then("^I can see following outcomes in Reason column:$")
+    public void iCanSeeFollowingOutcomesInReasonColumn(DataTable dataTable) {
+    }
 }
