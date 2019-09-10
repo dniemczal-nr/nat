@@ -3,8 +3,10 @@ package com.netreveal.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSwiftPage> {
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
@@ -56,8 +58,14 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
 
+    @FindBy(id = "outerSectionWLM_AllMatchesOutcome_Popup_1_1")
+    private WebElement outcomeSection;
+
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Outcome2_spanicon")
     private WebElement outcomeButton;
+
+    @FindBy(id = "WLM_AllMatchesOutcome_Popup_1_1__MATCH_OUTCOME")
+    private WebElement outcomeDropdown;
 
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Exclude_EimInt_v461_spanicon")
     private WebElement excludeButton;
@@ -169,6 +177,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
             case "Add Note Icon":
                 isPresent = utils.isElementPresent(addNoteIcon);
                 break;
+            case "Outcome Section":
+                isPresent = utils.isElementPresent(outcomeSection);
+                break;
             default:
                 System.out.println("Available buttons: Outcome, Exclude, Add Note");
         }
@@ -194,4 +205,15 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         waits.waitForElementVisibility(relatedAlertsTable);
         return relatedAlertsTable.findElements(By.tagName("tr"));
     }
+
+    public List<String> getOutcomeContent() {
+        Select select = new Select(outcomeDropdown);
+        System.out.println("Outcomes from dropdown");
+        return select.getOptions()
+                .stream()
+                .map(WebElement::getText)
+                .map(option -> option.replace("–", "-").trim())
+                .collect(Collectors.toList());
+    }
+
 }

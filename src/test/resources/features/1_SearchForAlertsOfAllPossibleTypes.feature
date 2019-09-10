@@ -19,9 +19,10 @@ Feature: 1 Search for alerts of all possible types
   Scenario Outline: 1-1 Search for alert of type: <Type/Sub-Type>, <Alert Source> on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field         | value           |
-      | Type/Sub-Type | <Type/Sub-Type> |
-      | Alert Source  | <Alert Source>  |
+      | field                  | value           |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Alert Source           | <Alert Source>  |
+      | Created Between (From) | 01/01/2018      |
     Then I see at least: "2" rows in Matching Alerts section
     And I am on Main Menu
     And I log out

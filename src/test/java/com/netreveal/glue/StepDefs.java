@@ -924,4 +924,16 @@ public class StepDefs {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.enterSearchCriteria(date);
     }
+
+    @Then("^I can see Outcome section on Alert Details screen$")
+    public void iCanSeeOutcomeSectionOnAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Outcome Section")).isTrue();
+    }
+
+    @Then("^I can see that outcome content contains only following entries:$")
+    public void iCanSeeThatOutcomeContentContainsOnlyFollowingEntries(DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(dataTable.asList(String.class).equals(alertDetailsWlmSwiftPage.getOutcomeContent())).isTrue();
+    }
 }
