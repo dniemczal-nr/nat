@@ -2,7 +2,7 @@
 #@NetRevealSanity
 #@NoWLM
 #@MainMenu
-#@Permission
+@Permission
 @NetReveal
 @NetRevealCasa
 @P1
@@ -27,7 +27,6 @@ Feature: Profile access
       | Workflow Configurator                                      | visible |
       | Services Manager                                           | visible |
       | Command And Control                                        | visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_ADMIN_IT_02
@@ -38,7 +37,6 @@ Feature: Profile access
       | menuItem                               | status      |
       | Administration->Authentication->Users  | not visible |
       | Administration->Authentication->Groups | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_AUDIT_01
@@ -62,7 +60,6 @@ Feature: Profile access
       | Back Office->Events                       | visible |
       | Command And Control                       | visible |
       | Command And Control->Report Builder       | visible |
-    And I am on Main Menu
     And I am logging out
 
 
@@ -100,7 +97,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | visible |
       | Administration->Queuing and Routing->Manage Expressions            | visible |
       | Administration->Queuing and Routing->Reload Configuration          | visible |
-    And I am on Main Menu
     And I am logging out
 
 
@@ -114,7 +110,6 @@ Feature: Profile access
       | Account data                                                 | not visible |
       | Alerts data                                                  | not visible |
       | Cases data                                                   | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_ADMIN_US_01
@@ -125,7 +120,6 @@ Feature: Profile access
       | menuItem                               | status  |
       | Administration->Authentication->Users  | visible |
       | Administration->Authentication->Groups | visible |
-    And I am on Main Menu
     And I am logging out
 
 
@@ -142,7 +136,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Reload Configuration  | not visible |
       | Application Builder                                        | not visible |
       | Workflow Configurator                                      | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_01
@@ -159,7 +152,6 @@ Feature: Profile access
       | Command And Control->Export Configuration | visible |
       | Command And Control->Import Configuration | visible |
       | Command And Control->Reload Configuration | visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_02
@@ -197,7 +189,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | visible |
       | Administration->Queuing and Routing->Manage Expression             | visible |
       | Administration->Queuing and Routing->Reload Configuration          | visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_03
@@ -222,7 +213,6 @@ Feature: Profile access
       | Back Office->Events                                                | visible |
       | Command And Control                                                | visible |
       | Command And Control->Report Builder                                | visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_04
@@ -272,7 +262,6 @@ Feature: Profile access
       | Back Office->Events                                                | visible |
       | Command And Control                                                | visible |
       | Command And Control->Report Builder                                | visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_05
@@ -305,7 +294,6 @@ Feature: Profile access
       | My Work->My Delegated Tasks->Overdue                               | visible |
       | My Work->My Notifications                                          | visible |
       | My Work->My Notifications->Inbox                                   | visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_06
@@ -369,7 +357,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | not visible |
       | Administration->Queuing and Routing->Manage Expression             | not visible |
       | Administration->Queuing and Routing->Reload Configuration          | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_07
@@ -404,7 +391,6 @@ Feature: Profile access
       | Group Work->All WLM Alerts by Identifier   | not visible |
       | Group Work->All Cases                      | not visible |
       | Group Work->All Case Groups                | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_08
@@ -463,7 +449,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | not visible |
       | Administration->Queuing and Routing->Manage Expression             | not visible |
       | Administration->Queuing and Routing->Reload Configuration          | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_09
@@ -500,7 +485,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules | not visible |
       | Administration->Queuing and Routing->Manage Expression     | not visible |
       | Administration->Queuing and Routing->Reload Configuration  | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_10
@@ -517,7 +501,7 @@ Feature: Profile access
       | Scenario Manager - CDD->Risk Model Admin                           | not visible |
       | Scenario Manager - CDD->Scenario Manager                           | not visible |
       | Scenario Manager - CDD->Shared List Management                     | not visible |
-      | Scenario Manager - CDD-> Rescore All                               | not visible |
+      | Scenario Manager - CDD->Rescore All                               | not visible |
       | Watchlist Manager                                                  | not visible |
       | Watchlist Manager->Lists                                           | not visible |
       | Watchlist Manager->Administration                                  | not visible |
@@ -534,7 +518,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | not visible |
       | Administration->Queuing and Routing->Manage Expression             | not visible |
       | Administration->Queuing and Routing->Reload Configuration          | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_AUDIT_02
@@ -545,6 +528,8 @@ Feature: Profile access
     And I open first available alert
     Then I assert that access to Alert actions is forbidden
     And I assert that modification of alert fields is forbidden
+    And I am on Main Menu
+    And I am logging out
 
   @TC_AUDIT_03
   Scenario: TC_AUDIT_03
@@ -554,3 +539,5 @@ Feature: Profile access
     And I open first available case
     Then I assert that access to Case data is forbidden
     And I assert that modification of Case fields is forbidden
+    And I am on Main Menu
+    And I am logging out
