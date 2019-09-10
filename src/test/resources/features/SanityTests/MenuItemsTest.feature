@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@MainMenu" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
+#
+#@NoWLM
+#@MainMenu
 @NetReveal
 @NetRevealSanity
 @P1
-#@NoWLM
-#@MainMenu
 
 Feature: NetReveal Menu Items test
 
@@ -42,7 +42,6 @@ Feature: NetReveal Menu Items test
       | Group Work->Alerting Subjects                                             | EIM: Alerting Subjects                        |
       | Group Work->All Cases                                                     | EIM: Search All Cases                         |
       | Group Work->Batch alerts by ID                                            | Batch alerts by ID                            |
-      ##| Group Work->All E-Files                                                   | EIM: Search E-Files                           |
       | Group Work->Transaction Worklist                                          | EIM: Transaction Worklist                     |
       | Group Work->All Screening Batches                                         | EIM: All Screening Batches                    |
 
