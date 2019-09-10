@@ -2,8 +2,8 @@
 
 @NetReveal
 @NetRevealCasa
-#@@NetRevealSanity
 @P1
+#@NetRevealSanity
 #@NoWLM
 #@MainMenu
 #@Permission
