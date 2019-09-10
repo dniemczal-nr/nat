@@ -2,11 +2,11 @@
 
 @NetReveal
 @NetRevealCasa
-@NetRevealSanity
+#@@NetRevealSanity
 @P1
-@NoWLM
-@MainMenu
-@Permission
+#@NoWLM
+#@MainMenu
+#@Permission
 
 Feature: Profile access
 

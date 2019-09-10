@@ -911,13 +911,13 @@ public class StepDefs {
         allCasesPage.openFirstAvailableCase();
     }
 
-    @Then("^I assert that access to case data is forbidden$")
+    @Then("^I assert that access to Case data is forbidden$")
     public void iAssertThatAccessToCaseDataIsForbidden() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAccessToCaseActionsForbidden()).isTrue();
     }
 
-    @Then("^I assert that modification of case fields is forbidden$")
+    @Then("^I assert that modification of Case fields is forbidden$")
     public void iAssertThatModificationOfCaseFieldsIsForbidden() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAccessToCaseModificationForbidden()).isTrue();
