@@ -40,7 +40,6 @@ Feature: Workflow - WLM Alert TC_INVES_N1_01
       | field        | value            |
       | Reported By  | Test Round 1     |
       | Alert Reason | Subsidiary alert |
-#      |Alert Reason | "Alerte Filiale" |- Fr
       | Score        | 123              |
     And I save Alert ID from alert details page
     And I am on Main Menu

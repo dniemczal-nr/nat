@@ -40,7 +40,6 @@ Feature: Workflow - AML Alert TC_INVES_N1_12
       | field        | value            |
       | Reported By  | Test Round 1     |
       | Alert Reason | Money Laundering |
-#      |Alert Reason | "Alerte Filiale" |- Fr
       | Score        | 123              |
     And I save Alert ID from alert details page
     And I am on Main Menu
