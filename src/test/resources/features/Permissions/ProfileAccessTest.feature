@@ -1,10 +1,11 @@
 #mvn clean verify -Dtags="@TC_PERMISSION_06" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#
 #@NetRevealSanity
 #@NoWLM
 #@MainMenu
 #@Permission
+#@NetRevealCasa
 @NetReveal
-@NetRevealCasa
 @P1
 
 Feature: Profile access
@@ -38,6 +39,7 @@ Feature: Profile access
       | menuItem                               | status      |
       | Administration->Authentication->Users  | not visible |
       | Administration->Authentication->Groups | not visible |
+
     And I am on Main Menu
     And I am logging out
 
@@ -64,7 +66,6 @@ Feature: Profile access
       | Command And Control->Report Builder       | visible |
     And I am on Main Menu
     And I am logging out
-
 
   @TC_ADMIN_SF_01
   Scenario: TC_ADMIN_SF_01
@@ -103,17 +104,12 @@ Feature: Profile access
     And I am on Main Menu
     And I am logging out
 
-
   @TC_ADMIN_SF_02
   Scenario: TC_ADMIN_SF_02
     When I log into NetReveal as "Administrateur SF"
     And I am on Main Menu
     Then I assert that menu items are:
       | menuItem | status |
-      | Customer data                                                | not visible |
-      | Account data                                                 | not visible |
-      | Alerts data                                                  | not visible |
-      | Cases data                                                   | not visible |
     And I am on Main Menu
     And I am logging out
 
