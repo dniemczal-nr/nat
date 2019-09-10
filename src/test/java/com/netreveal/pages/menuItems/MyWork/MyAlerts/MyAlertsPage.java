@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.MyWork.MyAlerts;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.MyAlerts;
 import com.netreveal.support.MyCases;
 import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
@@ -10,6 +11,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
+import java.util.Map;
 
 public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public static MyAlertsPage initMyAlertsPage() {
@@ -37,6 +39,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
 
+    @FindBy(id = "clear_spanicon")
+    private WebElement clearButton;
+
     @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_processing")
     private WebElement processingField;
 
@@ -49,10 +54,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
     private WebElement minMaxButton;
 
-    @FindBy(id = "EIM_MyAlertsSearch__EIM_FilterMyAlertsIDentifier")
+    @FindBy(id = "EIM_MyAlertsSearch_6__EIM_FilterMyAlertsIDentifier_6")
     private WebElement searchAlertId;
 
-    @FindBy(id = "EIM_MyAlertsSearch__EIM_SearchMyAlertCreatedBetween__FROM")
+    @FindBy(id = "EIM_MyAlertsSearch_6__EIM_SearchMyAlertCreatedBetween_6__FROM")
     private WebElement createdBetweenFrom;
 
     @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell\"]"
@@ -65,6 +70,18 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//div[@id=\"EIM_Description_PopupScenarioName\"]"
             + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
     private WebElement scenarioNamePopupMessage;
+
+    @FindBy(xpath = "//*[@id=\"outerSectionEIM_MyAlertsSearch_6\"]/ul/li[1]/a")
+    private WebElement maximiseButton;
+
+    @FindBy(id = "EIM_MyAlertsSearch_6__DOMAIN_ID")
+    private WebElement typeSubTypeDropDown;
+
+    @FindBy(id = "EIM_FilterMyAlertsLinkedTo_6")
+    private WebElement linkedToSection;
+
+    @FindBy(id = "EIM_MyAlertsSearch_6__REASON_RESOURCE_KEY")
+    private WebElement alertReasonDropDown;
 
     public Boolean checkOpenForColumn(String name) {
         return ageInDaysColumn.getText().equals(name);
@@ -112,7 +129,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
         waits.waitForElementToBeClickable(descriptionCheckbox);
         new Actions(driver).moveToElement(descriptionCheckbox)
-                .moveByOffset(-300,0)
+                .moveByOffset(-300, 0)
                 .pause(1000)
                 .click()
                 .pause(2000)
@@ -248,5 +265,58 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForElementInvisibility(processingField);
         waits.waitForElementVisibility(By.xpath(listXpath));
         return driver.findElements(By.xpath(listXpath));
+    }
+
+    public void maximiseSearchWindow() {
+        waits.waitForElementToBeClickableAndClick(maximiseButton);
+    }
+
+    public void maximiseLinkedToSection() {
+        waits.waitForElementToBeClickableAndClick(linkedToSection);
+    }
+
+    public boolean isSearchForMyAlertsMaximized() {
+        return (searchAlertId.isDisplayed()
+                && clearButton.isDisplayed()
+                && rechercherButton.isDisplayed()
+                && createdBetweenFrom.isDisplayed());
+    }
+
+    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        new Select(elementDropdown).selectByVisibleText(value);
+    }
+
+    /**
+     * This function fill in the search criteria on My Alerts screen
+     */
+    public void fillAllAlertsFields(MyAlerts myAlerts, List<Map<String, String>> mapList) {
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        selectElementByVisibleText(typeSubTypeDropDown, myAlerts.getTypeSubType());
+                        break;
+                    case "Alert Source":
+                        waits.waitForElementVisibility(alertReasonDropDown);
+                        selectElementByVisibleText(alertReasonDropDown, myAlerts.getAlertReason());
+                        break;
+                    case "Alert ID":
+                        waits.waitForElementVisibility(searchAlertId);
+                        searchAlertId.clear();
+                        searchAlertId.sendKeys(myAlerts.getSearchAlertId());
+                        break;
+                    case "Date From":
+                        waits.waitForElementVisibility(createdBetweenFrom);
+                        createdBetweenFrom.clear();
+                        createdBetweenFrom.sendKeys(myAlerts.getDateFrom());
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
     }
 }

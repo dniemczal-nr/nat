@@ -293,6 +293,17 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am providing and submitting a search criteria on My Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMyAlertsList(list);
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.maximiseLinkedToSection();
+        myAlertsPage.fillAllAlertsFields(simpleSupport.getMyAlerts(), list);
+        myAlertsPage.clickSearch();
+    }
+
     @When("^I open menu item: \"(.*)\"$")
     public void iOpenMenuItem(String pageName) {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
@@ -403,6 +414,17 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectColumnToBeVisible(column);
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
+    @When("^I make sure that Search My Alerts section is maximized:$")
+    public void iMakeSureThatSearchMyAlertsSectionIsMaximized() {
+        assertThat(myAlertsPage.isSearchForMyAlertsMaximized()).isTrue();
+    }
+
+    @When("^I maximize Search My Alerts section$")
+    public void iMaximizeSearchMyAlertsSection() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.maximiseSearchWindow();
     }
 
     @Then("^I dynamically filter based on All Alerts:$")
@@ -562,7 +584,7 @@ public class StepDefs {
     }
 
     @When("^I am providing and submitting a search criteria on My Cases:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
+    public void iAmProvidingAndSubmittingASearchCriteriaOnMyCases(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyCasesList(list);
