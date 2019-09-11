@@ -3,9 +3,9 @@ package com.netreveal.glue;
 import java.util.HashMap;
 
 /* This class allows you to share data between steps.
-* USE IT CAREFULLY! */
+ * USE IT CAREFULLY! */
 public class ScenarioDataContainer {
-    private HashMap<Property, String> scenarioContainer;
+    private HashMap<Property, Object> scenarioContainer;
 
     //List of parameters that can be saved in scenarioContainer
     public enum Property {
@@ -15,6 +15,10 @@ public class ScenarioDataContainer {
         pepCustomerId,
         noPepAndNoEobCustomerId,
         caseName,
+        alertIdA,
+        alertIdB,
+        caseId,
+        date
     }
 
     public void newEmptyScenarioContainer() {
@@ -25,8 +29,15 @@ public class ScenarioDataContainer {
         scenarioContainer.put(property, value);
     }
 
-    public String getValue(Property property) {
-        return scenarioContainer.get(property);
+    public String getValue(Property property) throws Exception {
+        if (scenarioContainer.get(property) == null) {
+            return null;
+        }
+        if (scenarioContainer.get(property) instanceof String) {
+            return (String) scenarioContainer.get(property);
+        } else {
+            throw new Exception("ScenarioDataContainer: Object is not an instance of String!");
+        }
     }
 
     public void removeValue(Property property) {
