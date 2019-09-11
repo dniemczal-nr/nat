@@ -77,7 +77,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement activeFlag;
 
     @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_processing")
-
     private WebElement processingField;
 
     @FindBy(id = "Rechercher_spanicon")

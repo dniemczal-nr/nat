@@ -48,20 +48,20 @@ Feature: Checking if it is possible to search based on main alert attributes usi
   @ColumnsOnResultSection
   Scenario Outline: A test for NetReveal to test adding new columns to result section
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value  |
-      | Type/Sub-Type   | AML    |
-      | Alert Source    | MANUAL |
-      | Date From       |        |
-      | Active/Inactive |        |
-      | Status          |        |
+      | field           | value      |
+      | Type/Sub-Type   | AML        |
+      | Alert Source    | MANUAL     |
+      | Date From       | 06/12/2009 |
+      | Active/Inactive |            |
+      | Status          |            |
     Then I see at least: "2" rows in All Alerts section
     And I double-check if the "<column>" column can be added and deleted from all alerts
     Examples:
       | column               |
       | Customer Risk Rate   |
-      | Branch               |
-      | Relationship Manager |
-      | Case Status          |
-      | Case Reason          |
-      | PEP                  |
-      | RCA                  |
+#      | Branch               |
+#      | Relationship Manager |
+#      | Case Status          |
+#      | Case Reason          |
+#      | PEP                  |
+#      | RCA                  |

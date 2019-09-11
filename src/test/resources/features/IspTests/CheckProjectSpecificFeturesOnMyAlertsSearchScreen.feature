@@ -1,11 +1,10 @@
-#mvn clean verify -Dtags="@AllAlertsScreen" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@MyAlertsScreen" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetrevealIsp
 @NetRevealIspAlerts
-@AllAlertsScreen
-@MP
+@MyAlertsScreen
 
 Feature: Checking if it is possible to search based on main alert attributes using All Alerts search screens.
 
@@ -18,13 +17,44 @@ Feature: Checking if it is possible to search based on main alert attributes usi
 
   @AlertReason
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
-    When I am providing and submitting a search criteria on My Alerts:
+    When I make sure that Search My Alerts section is maximized
+    And I am providing and submitting a search criteria on My Alerts:
       | field         | value      |
       | Type/Sub-Type | AML        |
       | Date From     | 06/12/2009 |
      # | Alert Reason    | Money Laundering | waiting for FSXX3690-142 to be fixed
- #   Then I see at least: "2" rows in My Alerts section
-    Then I add the "<column>" column to the result section on all alerts
+    Then I see at least: "2" rows in My Alerts section
+    And I add the "<column>" column to the result section on my alerts
+    And I dynamically filter based on My Alerts:
+      | field                | value                  |
+      | Customer Risk Rate   | High                   |
+      | Branch               |                        |
+      | Relationship Manager |                        |
+      | Case Status          | Under Investigation    |
+      | Case Reason          | Irrelevant Regroupment |
+      | PEP                  |                        |
+      | RCA                  |                        |
+    Examples:
+      | column               |
+      | Customer Risk Rate   |
+      | Branch               |
+      | Relationship Manager |
+      | Case Status          |
+      | Case Reason          |
+      | PEP                  |
+      | RCA                  |
+
+  @ColumnsOnResultSection
+  Scenario Outline: A test for NetReveal to test adding new columns to result section
+    When I am providing and submitting a search criteria on My Alerts:
+      | field           | value  |
+      | Type/Sub-Type   | AML    |
+      | Alert Source    | MANUAL |
+      | Date From       |        |
+      | Active/Inactive |        |
+      | Status          |        |
+    Then I see at least: "2" rows in My Alerts section
+    And I double-check if the "<column>" column can be added and deleted from my alerts
     Examples:
       | column               |
       | Customer Risk Rate   |

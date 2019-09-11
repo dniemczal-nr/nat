@@ -6,6 +6,14 @@ public class MyAlerts {
     private String alertReason;
     private String searchAlertId;
     private String dateFrom;
+    private String alertSource;
+    private String customerRiskRate;
+    private String branch;
+    private String relationshipManager;
+    private String caseStatus;
+    private String caseReason;
+    private String pep;
+    private String rca;
 
     public String getCreateBetweenFrom() {
         return createBetweenFrom;
@@ -28,6 +36,27 @@ public class MyAlerts {
             case "Date From":
                 dateFrom = value;
                 break;
+            case "Customer Risk Rate":
+                customerRiskRate = value;
+                break;
+            case "Branch":
+                branch = value;
+                break;
+            case "Relationship Manager":
+                relationshipManager = value;
+                break;
+            case "Case Status":
+                caseStatus = value;
+                break;
+            case "Case Reason":
+                caseReason = value;
+                break;
+            case "PEP":
+                pep = value;
+                break;
+            case "RCA":
+                rca = value;
+                break;
             default:
                 break;
         }
@@ -37,8 +66,8 @@ public class MyAlerts {
         return typeSubType;
     }
 
-    public String getAlertReason() {
-        return alertReason;
+    public String getAlertSource() {
+        return alertSource;
     }
 
     public String getSearchAlertId() {
@@ -47,6 +76,34 @@ public class MyAlerts {
 
     public String getDateFrom() {
         return dateFrom;
+    }
+
+    public String getCustomerRiskRate() {
+        return customerRiskRate;
+    }
+
+    public String getBranch() {
+        return branch;
+    }
+
+    public String getRelationshipManager() {
+        return relationshipManager;
+    }
+
+    public String getCaseStatus() {
+        return caseStatus;
+    }
+
+    public String getCaseReason() {
+        return caseReason;
+    }
+
+    public String getPep() {
+        return pep;
+    }
+
+    public String getRca() {
+        return rca;
     }
 
 }

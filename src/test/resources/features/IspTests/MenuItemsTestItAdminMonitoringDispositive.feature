@@ -6,7 +6,7 @@
 @NetrevealIspBasePlatform
 @NetrevealIspMenuItems
 
-Feature: NetReveal Menu Items test
+Feature: NetReveal Menu Items test for IT admin monitoring/dispositive
 
   Background:
     Given I open NetReveal Environment
