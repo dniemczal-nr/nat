@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -22,6 +23,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[@id=\"F_EIM_MyAlertsSearchResults_interactiveListTable\"]/tbody")
     private WebElement myActiveAlertsTabBody;
 
+    @FindBy(xpath = "//table[@id=\"F_EIM_QAFlagging_interactiveListTable\"]/tbody")
+    private WebElement qaFlaggingTabBody;
+
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2tab")
     private WebElement newEscalatedAlertsL2Tab;
 
@@ -30,6 +34,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageNewEscalatedAlertsL2_listTable\"]/tbody")
     private WebElement newEscalatedAlertsL2TabBody;
+
+    @FindBy(xpath = "//table[@id=\"F_AML_HomePageWorkloadCases_interactiveListTable\"]/tbody")
+    private WebElement workloadL2L3TabBody;
 
     @FindBy(id = "F_AML_HomePageNewAlertsL1tab")
     private WebElement newAlertsL1Tab;
@@ -55,6 +62,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageWorkloadCasestab")
     private WebElement workloadL2L3Tab;
 
+    @FindBy(id = "F_EIM_QAFlaggingtab")
+    private WebElement qaFlaggingTab;
+
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageActiveCases_interactiveListTable\"]/tbody")
     private WebElement myActiveCasesTabBody;
 
@@ -76,8 +86,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
     private WebElement caseNameSarReviewCasesInputSearch;
 
-    @FindBy(xpath = "//td[contains(@id, 'CaseStatusResourceKey_filterCell' )]/span")
-    private WebElement searchCaseStatusInput;
+    @FindBy(xpath = "//td[contains(@id, 'CaseStatusResourceKey_filterCell' )]/select")
+    private WebElement searchCaseStatusDropdown;
 
     @FindBy(id = "sort2862_SortButton")
     private WebElement sortButtonNewEscalatedTab;
@@ -97,6 +107,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//img[@alt=\"Add to Minor Group\"]")
     private WebElement addToMinorGroupButton;
+
+    @FindBy(xpath = "//img[@alt=\"Assign to user\"]")
+    private WebElement assignToUserButton;
 
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2row0")
     private WebElement newEscalatedAlertRow0AsIndicator;
@@ -248,6 +261,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "Workload L2/L3":
                 waits.waitForElementToBeClickableAndClick(workloadL2L3Tab);
                 break;
+            case "QA Flagging":
+                waits.waitForElementToBeClickableAndClick(qaFlaggingTab);
+                break;
             default:
                 throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
         }
@@ -259,6 +275,18 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         if (alerts.isEmpty()) {
             throw new Exception("Exception: "
                     + "My Active Alerts table contains no alerts or the program couldn't find any!");
+        }
+        String alertId = alerts.get(0).getText();
+        alerts.get(0).click();
+        return alertId;
+    }
+
+    public String selectTheFirstAlertOnQaFlaggingTab() throws Exception {
+        waits.waitForElementVisibility(qaFlaggingTabBody);
+        List<WebElement> alerts = qaFlaggingTabBody.findElements(By.xpath("tr/td/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("Exception: "
+                    + "Qa Flagging table contains no alerts or the program couldn't find any!");
         }
         String alertId = alerts.get(0).getText();
         alerts.get(0).click();
@@ -378,9 +406,37 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public void searchCasesOnStatus(String caseStatus) {
-        waits.waitForElementVisibility(searchCaseStatusInput);
-        searchCaseStatusInput.clear();
-        searchCaseStatusInput.sendKeys(caseStatus);
+        waits.waitForElementVisibility(searchCaseStatusDropdown);
+        new Select(searchCaseStatusDropdown).selectByVisibleText(caseStatus);
+    }
+
+    public void markFirstFiveCasesOnWorkloadLLSection() {
+        int numberOfCases = 5;
+        int checkboxOrder = 2;
+        for (int i = 0; i < numberOfCases; i++) {
+            waits.waitForElementVisibility(workloadL2L3TabBody);
+            waits.waitForElementToBeClickableAndClick(workloadL2L3TabBody.findElement(
+                    By.xpath("(//input[@type='checkbox'])[" + checkboxOrder + "]")));
+            checkboxOrder++;
+        }
+    }
+
+    public boolean checkFirstFiveCasesOnWorkloadLLSectionOwner(String userName) {
+        int numberOfCases = 5;
+        int order = 1;
+        boolean result = true;
+        waits.waitForElementVisibility(workloadL2L3TabBody);
+        while (result && numberOfCases > 0) {
+            result = workloadL2L3TabBody.findElement(
+                    By.xpath("(//*[@class=\" ASSIGNED_TO\"])[" + order + "]")).getText().matches(userName);
+            order++;
+            numberOfCases--;
+        }
+        return result;
+    }
+
+    public void clickAssignToUserButton() {
+        waits.waitForElementToBeClickableAndClick(assignToUserButton);
     }
 
     // old code below --------------------------------------------------------------------------------------------------

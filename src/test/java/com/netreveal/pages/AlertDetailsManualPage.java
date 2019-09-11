@@ -54,6 +54,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__CaseName_RO_v32 ')]/a")
     private WebElement linkToCaseName;
 
+    @FindBy(id = "AML__SMAlertQANarrativetab")
+    private WebElement qaReviewTab;
+
+    @FindBy(id = "AML__SMAlertQANarrative__EIM_AlertQAReview")
+    private WebElement qaReviewTextArea;
+
+    @FindBy(id = "AML__SMAlertQANarrativeAML_QAPerformed(QA)(Reopen)2_spanicon")
+    private WebElement qaPerformedButton;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -120,12 +129,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         textareaAnalysisTab.sendKeys(analysisNote);
     }
 
+    public void putNoteIntoQaReviewTextArea(String analysisNote) {
+        waits.waitForElementVisibility(qaReviewTextArea);
+        qaReviewTextArea.clear();
+        qaReviewTextArea.sendKeys(analysisNote);
+    }
+
     public void saveAnalysisNote() {
         waits.waitForElementToBeClickableAndClick(saveButtonAnalysisTab);
     }
 
+    public void performQaReview() {
+        waits.waitForElementToBeClickableAndClick(qaPerformedButton);
+    }
+
     public void switchToAnalysisTab() {
         waits.waitForElementToBeClickableAndClick(analysisTab);
+    }
+
+    public void switchToQAReviewTab() {
+        waits.waitForElementToBeClickableAndClick(qaReviewTab);
     }
 
     public void goToAuditLogAndListActions() {

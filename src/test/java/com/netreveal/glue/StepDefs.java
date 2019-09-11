@@ -10,6 +10,7 @@ import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
+import com.netreveal.pages.menuItems.Help.EIMInvestigatorUserGuidePage;
 import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
@@ -84,6 +85,8 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
+    private MassReassignUserSearch massReassignUserSearch;
+    private EIMInvestigatorUserGuidePage eimInvestigatorUserGuidePage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -998,6 +1001,14 @@ public class StepDefs {
         alertDetailsManualPage.saveAnalysisNote();
     }
 
+    @Then("^I am on Alert Details Page and I complete QA Review section$")
+    public void iAmOnAlertDetailsPageAndICompleteSection() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.switchToQAReviewTab();
+        alertDetailsManualPage.putNoteIntoQaReviewTextArea("AutoTest");
+        alertDetailsManualPage.performQaReview();
+    }
+
     @Then("^I assert that action is visible in audit log and has correct data:$")
     public void iAssertThatActionIsVisibleInAuditLogAndHasCorrectData(DataTable dataTable) throws Exception {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1066,6 +1077,13 @@ public class StepDefs {
     public void iSelectTheFirstAlertFromMyActiveAlerts() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = homePage.selectTheFirstAlertOnMyActiveAlertsTab();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+    }
+
+    @When("^I select the first alert from QA Flagging$")
+    public void iSelectTheFirstAlertFromQaFlagging() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = homePage.selectTheFirstAlertOnQaFlaggingTab();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
@@ -1304,10 +1322,38 @@ public class StepDefs {
         searchCasePage.searchCaseByCaseNameAndSelectTheCase(caseName);
     }
 
-    @And("^I am on Workload L2/L3 section and search for cases on status \"(.*)\"$")
-    public void iSearchForCasesOnStatusUnderInvestigationOnWorkloadLLSection(String caseStatus) {
+    @When("^I am on Workload L2/L3 section and search for cases on status \"(.*)\"$")
+    public void iSearchForCasesOnStatusOnWorkloadLLSection(String caseStatus) {
         homePage = HomePage.initHomePage();
         homePage.searchCasesOnStatus(caseStatus);
 
+    }
+
+    @When("^I am on Workload L2/L3 section and mark 5 first cases on and select Assign to user button$")
+    public void iAmOnWorkloadLLSectionAndMarkFirstCasesOnAndSelectAssignToUserButton() {
+        homePage = HomePage.initHomePage();
+        homePage.markFirstFiveCasesOnWorkloadLLSection();
+        homePage.clickAssignToUserButton();
+    }
+
+    @And("^I reassign cases to user named \"(.*)\" in group \"(.*)\"$")
+    public void iReassignCasesToUserNamedInGroup(String userName, String userGroup) {
+        massReassignUserSearch = MassReassignUserSearch.initMassReassignUserSearch();
+        massReassignUserSearch.provideNameAndUserGroup(userName,userGroup);
+        massReassignUserSearch.clickSearchButton();
+        massReassignUserSearch.selectUser(userName);
+
+    }
+
+    @Then("^I am on Workload L2/L3 section and assert that 5 first cases are assigned to \"(.*)\"$")
+    public void iAmOnWorkloadLLSectionAndAssertThatFirstCasesAreAssignedTo(String userName) {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.checkFirstFiveCasesOnWorkloadLLSectionOwner(userName)).isTrue();
+    }
+
+    @Then("^I assert that EIM Investigator UI Guide PDF is available$")
+    public void iAssertThatEIMInvestigatorUIGuidePDFIsAvailable() {
+        eimInvestigatorUserGuidePage = EIMInvestigatorUserGuidePage.initEIMInvestigatorUserGuidePage();
+        assertThat(eimInvestigatorUserGuidePage.isPdfInUrl()).isTrue();
     }
 }
