@@ -329,4 +329,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickLinkToExistingCaseButton() {
         waits.waitForElementToBeClickableAndClick(linkToExistingCaseButton);
     }
+
+    public String getLastUpdatedOnDate() {
+        try {
+            waits.waitForElementVisibility(alertLastUpdatedOnDate, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertLastUpdatedOnDate);
+        return alertLastUpdatedOnDate.getText();
+    }
+
+    public void clickReopenActionButton() {
+        waits.waitForElementToBeClickableAndClick(reopenActionButton);
+    }
+
+    public void clickUnlinkActionButton() {
+        waits.waitForElementToBeClickableAndClick(unlinkActionButton);
+    }
 }
+
