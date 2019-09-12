@@ -26,7 +26,6 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
 
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -70,10 +69,12 @@ public class StepDefs {
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
     private EimCounterpartPage eimCounterpartPage;
+    private EIMInvestigatorUserGuidePage eimInvestigatorUserGuidePage;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
+    private MassReassignUserSearch massReassignUserSearch;
     private MyActiveCasesPage myActiveCasesPage;
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
@@ -89,8 +90,6 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
-    private MassReassignUserSearch massReassignUserSearch;
-    private EIMInvestigatorUserGuidePage eimInvestigatorUserGuidePage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -472,7 +471,7 @@ public class StepDefs {
         assertThat(homePage.isButtonDisplayed(buttonName)).isFalse();
     }
 
-    @Then("^I assert that \"(.*)\" button is not displayed on My Active Cases page$")
+    @Then("^I assert that \"(.*)\" button is not displayed on My Cases page$")
     public void iAssertThatButtonIsNotDisplayedOnMyCasesPage(String buttonName) {
         myCasesPage = MyCasesPage.initMyCasesPage();
         assertThat(myCasesPage.isButtonDisplayed(buttonName)).isFalse();
@@ -951,8 +950,8 @@ public class StepDefs {
     }
 
     @When("^I search for a customer using non PEP's and non EoB customer Id")
-    public void iSearchForACustomerUsingNoPepAndNoEobCustomerId() throws Exception {
-        String noPepCustomerId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.noPepAndNoEobCustomerId);
+    public void iSearchForACustomerUsingNoPepAndNonEobCustomerId() throws Exception {
+        String noPepCustomerId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.noPepAndNonEobCustomerId);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         createAlertPage.searchForCustomerUsingId(noPepCustomerId);
     }
@@ -1015,9 +1014,9 @@ public class StepDefs {
     }
 
     @Then("^I am on Alert Details Page and I complete QA Review section$")
-    public void iAmOnAlertDetailsPageAndICompleteSection() {
+    public void iAmOnAlertDetailsPageAndICompleteQaReviewSection() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.switchToQAReviewTab();
+        alertDetailsManualPage.switchToQaReviewTab();
         alertDetailsManualPage.putNoteIntoQaReviewTextArea("AutoTest");
         alertDetailsManualPage.performQaReview();
     }
@@ -1513,7 +1512,7 @@ public class StepDefs {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         try {
             String nonPepCustomerId = databaseConnection.getCustomerWithNoPepFlagAndNoEobFlagFromCustomersTable();
-            scenarioDataContainer.putValue(ScenarioDataContainer.Property.noPepAndNoEobCustomerId, nonPepCustomerId);
+            scenarioDataContainer.putValue(ScenarioDataContainer.Property.noPepAndNonEobCustomerId, nonPepCustomerId);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -1541,7 +1540,7 @@ public class StepDefs {
         homePage.clickAssignToUserButton();
     }
 
-    @And("^I reassign cases to user named \"(.*)\" in group \"(.*)\"$")
+    @When("^I reassign cases to user named \"(.*)\" in group \"(.*)\"$")
     public void iReassignCasesToUserNamedInGroup(String userName, String userGroup) {
         massReassignUserSearch = MassReassignUserSearch.initMassReassignUserSearch();
         massReassignUserSearch.provideNameAndUserGroup(userName,userGroup);

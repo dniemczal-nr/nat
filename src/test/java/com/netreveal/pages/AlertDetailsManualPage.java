@@ -166,7 +166,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(analysisTab);
     }
 
-    public void switchToQAReviewTab() {
+    public void switchToQaReviewTab() {
         waits.waitForElementToBeClickableAndClick(qaReviewTab);
     }
 
