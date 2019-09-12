@@ -15,6 +15,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "EIM_AlertKeyActiontab")
     private WebElement alertStatus;
 
+    @FindBy(id = "main-content")
+    private WebElement mainContent;
+
+    @FindBy(xpath = "//a[@class=\"iconbutton right toolbar-right\"]")
+    private WebElement backButton;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -37,5 +43,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isThereStatus(String status) {
         return alertStatus.getText().contains(status);
+    }
+
+    public void getAlertIdFromMainContent() {
+        waits.waitForElementVisibility(mainContent);
+        String alertId = mainContent.getText().substring(38,49);
+        System.out.println("RRR: " + alertId);
+        scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    public void comeBackToAllAlertsPage() {
+        waits.waitForElementToBeClickableAndClick(backButton);
     }
 }

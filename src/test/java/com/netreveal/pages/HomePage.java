@@ -15,7 +15,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     private WebElement button10CreateNewAlert;
 
     @FindBy(id = "menu-item.my_work.path:menu-item.my_cases.path:menu-item.create_case.path")
-    private WebElement buttonCrateCase;
+    private WebElement buttonCreateCase;
 
     @FindBy(id = "menu-item.group_work.path:menu-item.all_cases.path")
     private WebElement buttonAllCases;
@@ -37,11 +37,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public boolean isCreateNewCaseOptionPresent() {
         try {
-            if (buttonCrateCase.isEnabled()) {
-                return true;
-            } else {
-                return false;
-            }
+            return buttonCreateCase.isEnabled();
         } catch (Exception e) {
             return false;
         }
@@ -49,11 +45,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public boolean isAllCasesOptionPresent() {
         try {
-            if (buttonAllCases.isEnabled()) {
-                return true;
-            } else {
-                return false;
-            }
+            return buttonAllCases.isEnabled();
         } catch (Exception e) {
             return false;
         }
@@ -61,11 +53,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public boolean isGroupWorkOptionPresent() {
         try {
-            if (buttonGroupWork.isEnabled()) {
-                return true;
-            } else {
-                return false;
-            }
+            return buttonGroupWork.isEnabled();
         } catch (Exception e) {
             return false;
         }

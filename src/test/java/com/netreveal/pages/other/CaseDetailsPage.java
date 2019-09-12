@@ -7,11 +7,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.io.IOException;
 import java.util.NoSuchElementException;
-
-import static java.util.concurrent.TimeUnit.*;
-
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -23,9 +19,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class, 'success')]")
     private WebElement successLabel;
-
-    @FindBy(xpath = "//*[@id=\"outerSectionEIM_CaseFilter_ISP\"]/ul/li[1]/a")
-    private WebElement maximiseButton;
 
     @FindBy(id = "AML_CaseDetails_v32__DOM_REP_REASON_CODE_PARENT")
     private WebElement categoryDropdown;
@@ -39,19 +32,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML_CaseDetails_v32__DOM_REP_REASON_CODE")
     private WebElement subCategoryDropdown;
 
-    @FindBy(xpath = "//*[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseManagement_RO_v32\"]/table/tbody/tr[1]/"
-            + "td[1]/span[2]")
-    private WebElement assign;
-
-    @FindBy(xpath = "//*[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseManagement_RO_v32\"]/table/tbody/tr[1]/"
-            + "td[1]/span[2]")
+    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_AML__AssignedTo_RO_v32 \"]")
     private WebElement assignedTo;
 
     @FindBy(id = "AML__CaseDetails_CaseManagement_RO_v32")
     private WebElement caseManagementLabel;
-
-    @FindBy(xpath = "//*[@id=\"sectionContent-section2556\"]/form/div[2]/div")
-    private WebElement backgroundButton;
 
     @FindBy(id = "AML__uProposeAsSuspicious2_spanicon")
     private WebElement proposeAsSuspiciousButton;
@@ -74,42 +59,47 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM__uCloseCaseQA_spanicon")
     private WebElement closeButton;
 
+    @FindBy(id = "AML__uConfirmSuspicious_spanicon")
+    private WebElement confirmSuspiciousButton;
+
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
-    private WebElement proposeAsCommentField;
+    private WebElement commentField;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit_1__EIM_Comment_4")
     private WebElement reopenCommentField;
 
-    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
-    private WebElement closeCommentField;
-
-    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
-    private WebElement storeAsNotSuspiciousCommentField;
-
-    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
-    private WebElement comment;
-
-    @FindBy(xpath = "//*[@id=\"EIM__uAssignCase_spanicon\"]")
+    @FindBy(xpath = "//span[@id=\"EIM__uAssignCase_spanicon\"]")
     private WebElement firstAction;
 
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//*[contains(text(),'Proposed as Not Suspicious')]")
+    @FindBy(xpath = "//a[contains(text(),'Proposed as Not Suspicious')]")
     private WebElement keyActionProposedAsNotSuspicious;
 
-    @FindBy(xpath = "//*[contains(text(),'Proposed as Suspicious')]")
+    @FindBy(xpath = "//a[contains(text(),'Proposed as Suspicious')]")
     private WebElement keyActionProposedAsSuspicious;
 
-    @FindBy(xpath = "//*[contains(text(),'Under Investigation')]")
+    @FindBy(xpath = "//a[contains(text(),'Under Investigation')]")
     private WebElement keyActionUnderInvestigation;
 
-    @FindBy(xpath = "//*[contains(text(),'Stored as Not Suspicious')]")
+    @FindBy(xpath = "//a[contains(text(),'Stored as Not Suspicious')]")
     private WebElement keyStoredAsNotSuspicious;
 
-    @FindBy(id = "main-content")
-    private WebElement mainContent;
+    @FindBy(xpath = "//a[contains(text(),'Confirmed Suspicious')]")
+    private WebElement keyConfirmedSuspicious;
 
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
+    private WebElement nextResultPage;
+
+    @FindBy(xpath = "//input[@name = \"CURRENT_CASE_IDENTIFIER\"]")
+    private WebElement caseIdentifier;
+
+    @FindBy(id = "AML_CaseDetails_v32__AML__CaseDescription_SpellCheck_Edit_v32")
+    private WebElement descriptionField;
+
+    @FindBy(id = "AML_CaseDetails_v32AML__CaseSummary_Update_v3210_spanicon")
+    private WebElement updateCaseDetailsButton;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -126,26 +116,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return successLabel.getText().matches(succesLabelCorrect);
     }
 
-    public void maximiseSearchWindow() {
-        waits.waitForElementToBeClickableAndClick(maximiseButton);
-    }
-
-    public void selectElementFromDropdown(WebElement dropdown, String value) {
-        dropdown.findElement(By.xpath("//*[@id=\"sectionContent-section3208\""
-                + "]/form/table/tbody/tr[4]/td[1]/span[1]/label")).click();
-
-    }
-
     public WebElement hoverOverDropdown(String dropdownName) {
         WebElement dropdown;
-        switch (dropdownName) {
-            case "Category":
+        switch (dropdownName.toLowerCase()) {
+            case "category":
                 dropdown = categoryDropdown;
                 break;
-            case "Risk":
+            case "risk":
                 dropdown = riskDropdown;
                 break;
-            case "Organization Unit":
+            case "organization unit":
                 dropdown = organizationUnitDropdown;
                 break;
             default:
@@ -158,10 +138,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return dropdown;
     }
 
-    public Object getAssignedTo() {
-        return assign.getText();
-    }
-
     public String getAssignedToValue() {
         return assignedTo.getText();
     }
@@ -170,34 +146,28 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         caseManagementLabel.click();
     }
 
-    public void clickOnProposeAsSuspiciousButton() {
-        waits.waitForElementToBeClickableAndClick(proposeAsSuspiciousButton);
-    }
-
     /**
      *
      */
     public void fillCommentField(String action) {
-        switch (action) {
-            case "Propose as Suspicious":
-                proposeAsCommentField.sendKeys("BEAST comment");
+        WebElement element;
+        switch (action.toLowerCase()) {
+            case "propose as suspicious":
+            case "propose as not suspicious":
+            case "close":
+            case "store as not suspicious":
+            case "confirm suspicious":
+                element = commentField;
                 break;
-            case "Propose as Not Suspicious":
-                proposeAsCommentField.sendKeys("BEAST comment");
-                break;
-            case "Reopen":
-                reopenCommentField.sendKeys("BEAST comment");
-                break;
-            case "Close":
-                closeCommentField.sendKeys("BEAST comment");
-                break;
-            case "Store as Not Suspicious":
-                storeAsNotSuspiciousCommentField.sendKeys("BEAST comment");
+            case "reopen":
+                element = reopenCommentField;
                 break;
             default:
                 System.out.println("Action not found");
+                element = commentField;
                 break;
         }
+        element.sendKeys("BEAST comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -205,27 +175,34 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
      *
      */
     public void selectCaseAction(String action, String status) {
-        switch (action) {
-            case "Propose as Suspicious":
+        switch (action.toLowerCase()) {
+            case "propose as suspicious":
                 keyAction(proposeAsSuspiciousButton);
                 break;
-            case "Propose as Not Suspicious":
+            case "propose as not suspicious":
                 keyAction(proposeAsNotSuspiciousButton);
                 break;
-            case "Close":
-                keyAction(closeButton);
+            case "close":
+                if (utils.isElementPresent(firstAction)) {
+                    keyAction(closeButton);
+                } else {
+                    waits.waitForElementToBeClickableAndClick(closeButton);
+                }
                 break;
-            case "Store as Not Suspicious":
-                if (status.equals("Proposed as Suspicious")) {
+            case "confirm suspicious":
+                keyAction(confirmSuspiciousButton);
+                break;
+            case "store as not suspicious":
+                if (status.toLowerCase().equals("proposed as suspicious")) {
                     keyAction(storeAsNotSuspiciousButtonProposedAsSuspicious);
-                } else if (status.equals("Proposed as Not Suspicious")) {
+                } else if (status.toLowerCase().equals("proposed as not suspicious")) {
                     keyAction(storeAsNotSuspiciousButton);
                 }
                 break;
-            case "Reopen":
-                if (status.equals("Proposed as Suspicious")) {
+            case "reopen":
+                if (status.toLowerCase().equals("proposed as suspicious")) {
                     keyAction(reopenButtonStatusProposedAsSuspicious);
-                } else if (status.equals("Proposed as Not Suspicious")) {
+                } else if (status.toLowerCase().equals("proposed as not suspicious")) {
                     keyAction(reopenButtonStatusProposedAsNotSuspicious);
                 }
                 break;
@@ -237,7 +214,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     private void keyAction(WebElement action) {
         waits.waitForElementToBeClickable(firstAction);
-        new Actions(driver).pause(3000)
+        new Actions(driver)
                 .moveToElement(firstAction)
                 .pause(3000)
                 .moveToElement(action)
@@ -247,82 +224,124 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCorrectStatusPresent(String status) {
+        switch (status.toLowerCase()) {
+            case "propose as suspicious":
+                if (keyActionProposedAsSuspicious.getText().equals("Proposed as Suspicious: Key Actions")) {
+                    return true;
+                }
+                break;
+            case "propose as not suspicious":
+                if (keyActionProposedAsNotSuspicious.getText().equals("Proposed as Not Suspicious: Key Actions")) {
+                    return true;
+                }
+                break;
+            case "under investigation":
+                if (keyActionUnderInvestigation.getText().equals("Under Investigation: Key Actions")) {
+                    return true;
+                }
+                break;
+            case "stored as not suspicious":
+                if (keyStoredAsNotSuspicious.getText().equals("Stored as Not Suspicious: Key Actions")) {
+                    return true;
+                }
+                break;
+            case "Confirmed Suspicious":
+                if (keyConfirmedSuspicious.getText().equals("Confirmed Suspicious: Key Actions")) {
+                    return true;
+                }
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+        return false;
+    }
+
+    public boolean isCorrectButtonPresent(String action) {
         try {
-            switch (status) {
-                case "Propose as Suspicious":
-                    if (keyActionProposedAsSuspicious.getText().equals("Proposed as Suspicious: Key Actions")) {
+            switch (action.toLowerCase()) {
+                case "propose as suspicious":
+                    if (utils.isElementPresent(proposeAsSuspiciousButton)) {
                         return true;
-                    } else {
-                        return false;
                     }
-                case "Propose as Not Suspicious":
-                    if (keyActionProposedAsNotSuspicious.getText().equals("Proposed as Not Suspicious: Key Actions")) {
+                    break;
+                case "propose as not suspicious":
+                    if (utils.isElementPresent(proposeAsNotSuspiciousButton)) {
                         return true;
-                    } else {
-                        return false;
                     }
-                case "Under Investigation":
-                    if (keyActionUnderInvestigation.getText().equals("Under Investigation: Key Actions")) {
+                    break;
+                case "reopen":
+                    if (utils.isElementPresent(reopenButtonStatusProposedAsSuspicious)
+                            || utils.isElementPresent(reopenButtonStatusProposedAsNotSuspicious)) {
                         return true;
-                    } else {
-                        return false;
                     }
-                case "Stored as Not Suspicious":
-                    if (keyStoredAsNotSuspicious.getText().equals("Stored as Not Suspicious: Key Actions")) {
+                    break;
+                case "store as not suspicious":
+                    if (utils.isElementPresent(storeAsNotSuspiciousButton)) {
                         return true;
-                    } else {
-                        return false;
                     }
+                    break;
                 default:
                     System.out.println("Action not found");
-                    return false;
             }
+            return false;
         } catch (Exception e) {
             return false;
         }
     }
 
-    public boolean isCorrectButtonUnpresent(String action) {
-        try {
-            switch (action) {
-                case "Propose as Suspicious":
-                    if (proposeAsSuspiciousButton.isEnabled()) {
-                        return false;
-                    } else {
-                        return true;
-                    }
-                case "Propose as Not Suspicious":
-                    if (proposeAsNotSuspiciousButton.isEnabled()) {
-                        return false;
-                    } else {
-                        return true;
-                    }
-                case "Reopen":
-                    if (reopenButtonStatusProposedAsSuspicious.isEnabled()
-                            || reopenButtonStatusProposedAsNotSuspicious.isEnabled()) {
-                        return false;
-                    } else {
-                        return true;
-                    }
-                case "Store as Not Suspicious":
-                    if (storeAsNotSuspiciousButton.isEnabled()) {
-                        return false;
-                    } else {
-                        return true;
-                    }
-                default:
-                    System.out.println("Action not found");
-                    return true;
-            }
-        } catch (Exception e) {
-            return true;
-        }
-    }
-
-    public void getCaseIdFromMainContent() throws IOException {
-        waits.waitForElementVisibility(mainContent);
-        String caseId = mainContent.getText().substring(37,47);
+    public void getCaseIdFromMainContent() {
+        String caseId = caseIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("caseId", caseId);
     }
 
+    public boolean isAppropriateLinkdAlertStatusPresent(String status) {
+        int row = 1;
+        while (row <= 20) {
+            String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains(concat('"
+                    + " ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("alertId") + "')])[" + row + "]";
+            waits.waitForElementVisibility(By.xpath(path));
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            } else {
+                row++;
+                if (row == 21) {
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
+    private String sampleText = "BEAST edit";
+
+    public void fillDescriptionField() {
+        descriptionField.sendKeys(sampleText);
+        waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
+    }
+
+    public boolean isTextEnteredDuringEditionPresent() {
+        String updatedDescriptionFieldPath = "//textarea[contains(text(),'" + sampleText + "')]";
+        try {
+            if (utils.isElementPresent(By.xpath(updatedDescriptionFieldPath))) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+
+    }
+
+    public boolean isUpdateCaseDetailsButtonPresent() {
+        try {
+            if (utils.isElementPresent(updateCaseDetailsButton)) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }

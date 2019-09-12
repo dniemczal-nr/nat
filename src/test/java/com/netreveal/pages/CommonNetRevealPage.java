@@ -30,6 +30,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//input[@class=\"nw-search-box-input pi-text-box\"]")
     private WebElement ftsSearchTextBox;
 
+    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
 
@@ -70,6 +71,4 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         getFtsSearchTextBox().sendKeys(name);
         getFtsSearchButton().click();
     }
-
-    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 }

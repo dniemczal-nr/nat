@@ -4,7 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.MyCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-//import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -45,9 +44,6 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
 
     @FindBy(id = "EIM_CaseFilter_ISP__EIM_SearchCaseIncludeName")
     private WebElement caseName;
-
-    @FindBy(xpath = "//*[@id=\"back\"]/img")
-    private WebElement backButton;
 
     @FindBy(id = "AML_CaseDetails_v32tab")
     private WebElement caseDetails;
@@ -107,11 +103,9 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
         return utils.isElementPresent(descriptionLabel);
     }
 
-
     public void fillMyCasesFields(MyCases myCases) {
         waits.waitForElementVisibility(caseName);
         caseName.sendKeys(myCases.getName());
-        searchButton.click();
     }
 
     public void openCaseInStatus(String status) {

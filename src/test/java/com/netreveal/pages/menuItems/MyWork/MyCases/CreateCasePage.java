@@ -49,10 +49,6 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         }
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        new Select(elementDropdown).selectByVisibleText(value);
-    }
-
     public void fillCreateCaseFields(CreateCase createCase) {
         waits.waitForElementVisibility(name);
         name.sendKeys(createCase.getName());
@@ -61,7 +57,6 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(domainType);
         utils.selectElementByVisibleText(domainType, createCase.getDomainType());
         waits.waitForElementToBeClickableAndClick(continueButton);
-        waits.waitForElementToBeClickable(saveButton);
-        saveButton.click();
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

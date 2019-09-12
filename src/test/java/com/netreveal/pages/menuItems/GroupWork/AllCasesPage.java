@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.MyCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -33,19 +32,19 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(id = "EIM_buttonSection_14EIM_Toolbar_Item_1685_button70_spanicon")
     private WebElement myTasks;
 
-    @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
+    @FindBy(xpath = "//a[contains(text(),'Assign to me')]")
     private WebElement assignToMe;
 
     @FindBy(id = "AML_CaseDetails_v32AML__CaseSummary_Update_v3210_spanicon")
     private WebElement buttonUpdateCaseDetails;
 
-    @FindBy(xpath = "//*[contains(text(),'BEAST-TEST TC03.001')]")
+    @FindBy(xpath = "//a[contains(text(),'BEAST')]")
     private WebElement caseNameButton;
 
     @FindBy(id = "EIM_SearchCase_ISP__EIM_SearchCaseNameIncludes_3")
     private WebElement caseName;
 
-    @FindBy(xpath = "/html/body/div[3]/a[2]/img")
+    @FindBy(xpath = "//img[contains(@alt, 'Refresh')]")
     private WebElement refreshButton;
 
     public boolean isOrgUnitOptionPresent(String option) {
@@ -71,24 +70,27 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
-    public void assignToMeCase() {
-        if (utils.isElementPresent(assignToMe)) {
-            waits.waitForElementToBeClickableAndClick(assignToMe);
+    private void findElementOnMatchingCaseSection(WebElement element) {
+        if (utils.isElementPresent(element)) {
+            waits.waitForElementToBeClickableAndClick(element);
         } else {
             while (utils.isElementPresent(nextResultPage)) {
                 waits.waitForElementToBeClickableAndClick(nextResultPage);
-                if (utils.isElementPresent(assignToMe)) {
-                    waits.waitForElementToBeClickableAndClick(assignToMe);
+                if (utils.isElementPresent(element)) {
+                    waits.waitForElementToBeClickableAndClick(element);
                     break;
                 }
             }
         }
     }
 
-    public boolean isAssignToMeOptionPresent() {
-        waits.waitForElementToBeClickableAndClick(assignToMe);
+    public void assignToMeCase() {
+        findElementOnMatchingCaseSection(assignToMe);
+    }
+
+    public boolean isAssignToMeButtonPresent() {
         try {
-            if (buttonUpdateCaseDetails.isEnabled()) {
+            if (utils.isElementPresent(assignToMe)) {
                 return true;
             } else {
                 return false;
@@ -102,20 +104,14 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(caseNameButton);
     }
 
-    public void fillMyCasesFields(MyCases myCases) {
-        waits.waitForElementVisibility(caseName);
-        caseName.sendKeys(myCases.getName());
-    }
-
-    /*
-    Crone every 5 minutes
-     */
     public boolean isAppropriateCaseIdPresent() {
         String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("caseId") + "')]";
+        System.out.println("RRR: " + scenarioDataContainer.getValue("caseId"));
         try {
-            for (int i = 0; i < 30; i++) {
-                waits.waitForElementToBeClickableAndClick(refreshButton);
-                waits.waitFewSeconds(10);
+            long startTime = System.currentTimeMillis();
+            while ((System.currentTimeMillis() - startTime) < 360000) {
+                driver.navigate().refresh();
+                waits.waitForElementVisibility(getHeader());
                 if (utils.isElementPresent(By.xpath(path))) {
                     return true;
                 }

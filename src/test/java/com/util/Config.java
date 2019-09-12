@@ -145,6 +145,10 @@ public class Config {
         return getProperty(sUserDataGroupDelegateUsername, false);
     }
 
+    public static String getUserDataQualityAssuranceLocalUsername() {
+        return getProperty(sUserDataQualityAssuranceLocalUsername, false);
+    }
+
     public static String getUserDataQualityAssuranceUsername() {
         return getProperty(sUserDataQualityAssuranceUsername, false);
     }
@@ -185,6 +189,10 @@ public class Config {
         return getProperty(sUserDataGroupDelegatePassword, false);
     }
 
+    public static String getUserDataQualityAssuranceLocalPassword() {
+        return getProperty(sUserDataQualityAssuranceLocalPassword, false);
+    }
+
     public static String getUserDataQualityAssurancePassword() {
         return getProperty(sUserDataQualityAssurancePassword, false);
     }
@@ -204,5 +212,4 @@ public class Config {
     public static String getUserDataItAdministratorDispositivePassword() {
         return getProperty(sUserDataItAdministratorDispositivePassword, false);
     }
-
 }
