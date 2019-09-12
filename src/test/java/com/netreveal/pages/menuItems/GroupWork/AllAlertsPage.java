@@ -461,5 +461,4 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         commentField.sendKeys("BEAST comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
-
 }

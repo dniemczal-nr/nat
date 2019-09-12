@@ -1062,7 +1062,7 @@ public class StepDefs {
         assertThat(caseDetailsPage.isTextEnteredDuringEditionPresent()).isTrue();
     }
 
-    @And("^I assert that there is no Update Case Details Button on Case Details Page$")
+    @Then("^I assert that there is no Update Case Details Button on Case Details Page$")
     public void iAssertThatThereIsNoUpdateCaseDetailsButtonOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isUpdateCaseDetailsButtonPresent()).isFalse();
