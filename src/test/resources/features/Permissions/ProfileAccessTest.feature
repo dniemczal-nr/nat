@@ -6,7 +6,7 @@
 @NetReveal
 @NetRevealCasa
 @P1
-@Ignore
+@ignore
 
 Feature: Profile access
 
