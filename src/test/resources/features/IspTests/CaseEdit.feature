@@ -1,11 +1,10 @@
-#mvn clean verify -Dtags="@EditCaseForUserWithPermissionOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@EditCaseForUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspCases
 @P3
-
 
 Feature: Create Case Per User
 

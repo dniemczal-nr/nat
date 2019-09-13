@@ -7,8 +7,6 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.NoSuchElementException;
-
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
@@ -23,7 +21,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML_CaseDetails_v32__DOM_REP_REASON_CODE_PARENT")
     private WebElement categoryDropdown;
 
-    @FindBy(id = "AML_CaseDetails_v32__CASE_RISK")
+    @FindBy(id = "AML_CaseDetails_v32__CASE_RIScK")
     private WebElement riskDropdown;
 
     @FindBy(id = "AML_CaseDetails_v32__ORGANIZATION_UNIT")
@@ -103,6 +101,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
+    private String sampleText = "BEAST edit";
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -114,28 +114,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean verifyCaseCreatedSuccessfully() {
         return successLabel.getText().matches(succesLabelCorrect);
-    }
-
-    public WebElement hoverOverDropdown(String dropdownName) {
-        WebElement dropdown;
-        switch (dropdownName.toLowerCase()) {
-            case "category":
-                dropdown = categoryDropdown;
-                break;
-            case "risk":
-                dropdown = riskDropdown;
-                break;
-            case "organization unit":
-                dropdown = organizationUnitDropdown;
-                break;
-            default:
-                throw new NoSuchElementException("Incorrect dropdown name. Please try French name of dropdown.");
-        }
-        new Actions(driver)
-                .moveToElement(dropdown)
-                .pause(1000)
-                .build().perform();
-        return dropdown;
     }
 
     public String getAssignedToValue() {
@@ -304,17 +282,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementVisibility(By.xpath(path));
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
-            } else {
-                row++;
-                if (row == 21) {
-                    return false;
-                }
             }
+            row++;
         }
         return false;
     }
-
-    private String sampleText = "BEAST edit";
 
     public void fillDescriptionField() {
         descriptionField.sendKeys(sampleText);
@@ -324,22 +296,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public boolean isTextEnteredDuringEditionPresent() {
         String updatedDescriptionFieldPath = "//textarea[contains(text(),'" + sampleText + "')]";
         try {
-            if (utils.isElementPresent(By.xpath(updatedDescriptionFieldPath))) {
-                return true;
-            }
-            return false;
+            return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
         } catch (Exception e) {
             return false;
         }
-
     }
 
     public boolean isUpdateCaseDetailsButtonPresent() {
         try {
-            if (utils.isElementPresent(updateCaseDetailsButton)) {
-                return true;
-            }
-            return false;
+            return utils.isElementPresent(updateCaseDetailsButton);
         } catch (Exception e) {
             return false;
         }

@@ -1,11 +1,10 @@
-#mvn clean verify -Dtags="@AssignToMeCaseForUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AssignToMeCaseForUserWithoutPermissionInOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspCases
 @P3
-
 
 Feature: Assign To Me Case Per User
 

@@ -5,8 +5,7 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
-
-
+  
 Feature: Change Case Status Per User
 
   Background:

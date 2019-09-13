@@ -90,11 +90,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public boolean isAssignToMeButtonPresent() {
         try {
-            if (utils.isElementPresent(assignToMe)) {
-                return true;
-            } else {
-                return false;
-            }
+            return utils.isElementPresent(assignToMe);
         } catch (Exception e) {
             return false;
         }
@@ -106,7 +102,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public boolean isAppropriateCaseIdPresent() {
         String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("caseId") + "')]";
-        System.out.println("RRR: " + scenarioDataContainer.getValue("caseId"));
         try {
             long startTime = System.currentTimeMillis();
             while ((System.currentTimeMillis() - startTime) < 360000) {

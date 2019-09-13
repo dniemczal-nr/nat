@@ -26,7 +26,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -542,7 +541,7 @@ public class StepDefs {
     }
 
     @When("^I am providing a search criteria on My Cases:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnMyCases(DataTable dataTable) {
+    public void iAmProvidingASearchCriteriaOnMyCases(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyCasesList(list);
@@ -924,13 +923,13 @@ public class StepDefs {
     }
 
     @Then("^I assert that case cannot be create$")
-    public void iNotAbleToCreateCase() {
+    public void iAssertThatCaseCannotBeCreate() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isCreateNewCaseOptionPresent()).isFalse();
     }
 
     @Then("^I am searching for all Cases in status \"(.*)\" on All Cases Page$")
-    public void iAmSearchingForAllCasesInStatus(String status) {
+    public void iAmSearchingForAllCasesInStatusOnAllCasesPage(String status) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.openSupplementaryAttributesSection();
         allCasesPage.selectStatus(status);
@@ -943,20 +942,20 @@ public class StepDefs {
     }
 
     @Then("^I assert that Case is Assigned to \"(.*)\"$")
-    public void iAssertThatCaseIsAssignedToOrOrDependingOn(String assignment) {
+    public void iAssertThatCaseIsAssignedTo(String assignment) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openCaseManagementSection();
         assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
     }
 
     @Then("^I am not able to access all cases as business group accessed from a Home Page$")
-    public void iNotAbleToAccesAllCases() {
+    public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
     }
 
     @Then("^I am not able to assign cases to me accessed from a All Cases Page$")
-    public void iNotAbleToAccessAllCasesAsOtherGroup() {
+    public void iAmNotAbleToAssignCasesToMeAccessedFromAAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         assertThat(allCasesPage.isAssignToMeButtonPresent()).isFalse();
     }
@@ -968,13 +967,13 @@ public class StepDefs {
     }
 
     @Then("^I select key action type: \"(.*)\" depending on the status \"(.*)\"$")
-    public void iSelectKeyActionType(String action, String status) {
+    public void iSelectKeyActionTypeDependingOnTheStatus(String action, String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectCaseAction(action, status);
     }
 
     @Then("^I enter the comment on Action Comment Section for action \"(.*)\" on Case Details Page$")
-    public void iEnterTheCommentOnActionCommentSection(String action) {
+    public void iEnterTheCommentOnActionCommentSectionForActionOnCaseDetailsPage(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.fillCommentField(action);
     }
@@ -986,19 +985,19 @@ public class StepDefs {
     }
 
     @Then("^I am not able to select key action type: \"(.*)\"$")
-    public void andINotAbleToSelectKeyActionTypeDependingOnTheStatus(String action) {
+    public void andINotAbleToSelectKeyActionType(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCorrectButtonPresent(action)).isFalse();
     }
 
     @When("^I am getting Case ID from main content$")
-    public void iAmGettingTextFromMainContent() throws IOException {
+    public void iAmGettingCaseIdFromMainContent() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getCaseIdFromMainContent();
     }
 
     @Then("^I assert that Case with correct ID is displayed$")
-    public void iAmSearchingCaseWithCorrectID() throws IOException {
+    public void iAmSearchingCaseWithCorrectIDIsDisplayed() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         assertThat(allCasesPage.isAppropriateCaseIdPresent()).isTrue();
     }
@@ -1013,16 +1012,13 @@ public class StepDefs {
     @When("^I am linking Alert to current Case$")
     public void iAmLinkingAlertToCurrentCase() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        System.out.println("RRR: 1");
-        allAlertsPage.chooseOneAlert();
-        System.out.println("RRR: 2");
+        allAlertsPage.chooseFirstAlert();
         allAlertsPage.linkAlertToCurrentCase();
-        System.out.println("RRR: 3");
         allAlertsPage.provideLinkActionComment();
     }
 
     @Then("^I am checking if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab$")
-    public void iAmCheckingIfLinkedAlertHasStatus(String status) {
+    public void iAmCheckingIfCaseHasAppropriateAlertWithCorrectStatusInCurrentAlertsTab(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAppropriateLinkdAlertStatusPresent(status)).isTrue();
     }
@@ -1039,9 +1035,8 @@ public class StepDefs {
         alertDetailsManualPage.comeBackToAllAlertsPage();
     }
 
-
     @When("^I am providing and submitting a search criteria on My Cases:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
+    public void iAmProvidingAndSubmittingASearchCriteriaOnMyCases(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyCasesList(list);
@@ -1051,7 +1046,7 @@ public class StepDefs {
     }
 
     @When("^I am updating description area with text on Case Details Page$")
-    public void iEnterSampleTextInDescriptionAreaOnCaseDetailsPage() {
+    public void iAmUpdatingDescriptionAreaWithTextOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.fillDescriptionField();
     }

@@ -6,7 +6,6 @@
 @NetRevealIspCases
 @P3
 
-
 Feature: Create Case Per User
 
   Background:
