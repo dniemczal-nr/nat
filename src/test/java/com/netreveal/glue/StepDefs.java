@@ -29,6 +29,7 @@ import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -934,37 +935,62 @@ public class StepDefs {
     @Then("^I can see that outcome content contains only following entries:$")
     public void iCanSeeThatOutcomeContentContainsOnlyFollowingEntries(DataTable dataTable) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        assertThat(dataTable.asList(String.class).equals(alertDetailsWlmSwiftPage.getOutcomeContent())).isTrue();
+        assertThat(dataTable.asList(String.class).equals(alertDetailsWlmSwiftPage.getOutcomeOptions())).isTrue();
     }
 
-    @Then("^I provide following outcomes \"(.*)\" and I assure that \"(.*)\""
+    @When("^I provide following outcomes \"(.*)\" and I assure that \"(.*)\""
             + " action cannot be performed for each outcome except the last$")
     public void iProvideFollowingOutcomesAndIAssureThatActionCannotBePerformedForEachOutcomeExceptTheLast(
             String outcomes, String action) {
-        System.out.println(outcomes + action);
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        int numberOfMatches = alertDetailsWlmSwiftPage.getNumberOfMatches();
+        assertThat(numberOfMatches).isEqualTo(outcomesList.size());
+        for (int i = 0; i < numberOfMatches - 1; i++) {
+            alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(i), "Comment");
+            // alertDetailsWlmSwiftPage.clickTopKeyActionButton(action);
+            // alertDetailsWlmSwiftPage.checkIfErrorMessageAppeared();
+            assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isFalse();
+        }
+        alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(outcomesList.size() - 1), "Comment");
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
     }
 
-    @Then("^I provide following outcomes with comment \"(.*)\":$")
+    @When("^I provide following outcomes with comment \"(.*)\":$")
     public void iProvideFollowingOutcomesWithComment(String comment, DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<String> outcomesList = dataTable.asList(String.class);
+        outcomesList.forEach(outcome -> alertDetailsWlmSwiftPage.setOutcome(outcome, comment));
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
+    }
 
+    @When("^I provide following outcomes: \"(.*)\" with comment \"(.*)\"$")
+    public void iProvideFollowingOutcomesWithComment(String outcomes, String comment) {
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        outcomesList.forEach(outcome -> alertDetailsWlmSwiftPage.setOutcome(outcome, comment));
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
     }
 
     @Then("^I can see error \"(.*)\" on alert details screen$")
     public void iCanSeeErrorOnAlertDetailsScreen(String errorMessage) {
-
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        // alertDetailsWlmSwiftPage.checkIfErrorMessageAppeared(errorMessage);
     }
 
-    @Then("^I can see Outcomes in all matches section on alert details screen$")
-    public void iCanSeeOutcomesInAllMatchesSectionOnAlertDetailsScreen() {
-
-    }
-
-    @Then("^I go to Audit Log tab$")
+    @When("^I go to Audit Log tab$")
     public void iGoToAuditLogTab() {
         alertDetailsPage.openTab("Audit Log");
     }
 
-    @Then("^I can see following outcomes in Reason column:$")
-    public void iCanSeeFollowingOutcomesInReasonColumn(DataTable dataTable) {
+    @Then("^I can see Outcomes: \"(.*)\" in all matches section on alert details screen$")
+    public void iCanSeeOutcomesInAllMatchesSectionOnAlertDetailsScreen(String outcomes) {
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+    }
+
+    @Then("^I can see following Outcomes: \"(.*)\" in Reason column on alert details screen$")
+    public void iCanSeeFollowingOutcomesInReasonColumn(String outcomes) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        assertThat(alertDetailsWlmSwiftPage.areReasonInAuditLog(outcomesList)).isTrue();
     }
 }

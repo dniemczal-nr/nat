@@ -62,9 +62,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         scenarioDataContainer.putValue("alertStatus", getAlertsStatus());
     }
 
-    protected void waitForProcessingToFinish() {
+    void waitForProcessingToFinish() {
         try {
-            waits.waitForElementVisibility(processingField, 15);
+            waits.waitForElementVisibility(processingField, 5);
             waits.waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
         }

@@ -1,10 +1,12 @@
 package com.netreveal.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,27 +15,27 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return new AlertDetailsWlmSwiftPage().get();
     }
 
-    @FindBy(id = "WLM__uRTAlertAssign_EimInt_spanicon")
-    private WebElement assignButton;
+    @FindBy(id = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt_1")
+    private WebElement topKeyActionSection;
 
-    @FindBy(id = "WLM_RTAlertDetails_KeyActions_EimInttab")
-    private WebElement keyActionStatus;
+    @FindBy(id = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt_1_1")
+    private WebElement bottomKeyActionSection;
 
-    @FindBy(id = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt")
-    private WebElement keyActionSection;
+    @FindBy(id = "outerSectionWLM_AlertDetailsMessageDetails_EimInt_v46_1")
+    private WebElement alertDetailsSection;
 
-    @FindBy(id = "WLM_AlertDetailsSWIFT_EimInt_v46tab")
+    @FindBy(id = "WLM_AlertDetailsSWIFT_EimInt_v46_1tab")
     private WebElement alertDetailsTab;
 
-    @FindBy(xpath = "//div[@id=\"WLM_AlertDetailsSWIFT_EimInt_v46\"]"
+    @FindBy(xpath = "//div[@id=\"WLM_AlertDetailsSWIFT_EimInt_v46_1\"]"
             + "//div[(contains(@id, 'sectionContent-section'))]//tr[1]/td[1]/span[2]")
     private WebElement alertsId;
 
-    @FindBy(xpath = "//div[@id=\"WLM_AlertDetailsSWIFT_EimInt_v46\"]"
+    @FindBy(xpath = "//div[@id=\"WLM_AlertDetailsSWIFT_EimInt_v46_1\"]"
             + "//div[(contains(@id, 'sectionContent-section'))]//tr[7]/td[1]/span[2]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//div[@id=\"WLM_AlertDetailsSWIFT_EimInt_v46\"]"
+    @FindBy(xpath = "//div[@id=\"WLM_AlertDetailsSWIFT_EimInt_v46_1\"]"
             + "//div[(contains(@id, 'sectionContent-section'))]//tr[2]/td[1]/span[2]")
     private WebElement alertsStatus;
 
@@ -49,7 +51,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM__Alert_AddNote_EimInt_v46WLM__Alert_AddNote_Save_EimInt_v4610_spanicon")
     private WebElement saveNoteButton;
 
-    @FindBy(xpath = sNotesTableXpath)
+    @FindBy(xpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody")
     private WebElement notesTable;
 
     @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1684_button20")
@@ -61,11 +63,17 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "outerSectionWLM_AllMatchesOutcome_Popup_1_1")
     private WebElement outcomeSection;
 
+    @FindBy(id = "WLM_AllMatchesOutcome_Popup_1_1__WLM_AllMatchesOutcome_Description_1_1")
+    private WebElement outcomeTextBox;
+
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Outcome2_spanicon")
     private WebElement outcomeButton;
 
     @FindBy(id = "WLM_AllMatchesOutcome_Popup_1_1__MATCH_OUTCOME")
     private WebElement outcomeDropdown;
+
+    @FindBy(id = "WLM_AllMatchesOutcome_Popup_1_1WLM_AllMatchesOutcome_Save_1_110_spanicon")
+    private WebElement outcomeSaveButton;
 
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Exclude_EimInt_v461_spanicon")
     private WebElement excludeButton;
@@ -76,10 +84,18 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//*[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable\"]//tbody")
     private WebElement relatedAlertsTable;
 
+    @FindBy(xpath = "//*[@id=\"WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable\"]//tbody")
+    private WebElement allMatchesTable;
+
+    @FindBy(id = "outerSectionWLM_AlertDetailsAllMatches_EimInt_v46_1")
+    private WebElement allMatchesSection;
+
     @FindBy(id = "WLM_AlertAuditLog_EimInt_v46_1tab")
     private WebElement auditLogTab;
 
-    private static final String sNotesTableXpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody";
+    @FindBy(xpath = "//*[@id=\"WLM_AlertAuditLog_EimInt_v46_1_listTable\"]//tbody")
+    private WebElement auditLogTable;
+
 
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
@@ -93,9 +109,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     @Override
     public boolean isKeyActionButtonDisplayed(String buttonText) {
-        waits.waitForElementVisibility(keyActionSection);
+        waits.waitForElementVisibility(bottomKeyActionSection);
         try {
-            return utils.isElementPresent(keyActionSection.findElement(By.linkText(buttonText)));
+            return utils.isElementPresent(bottomKeyActionSection.findElement(By.linkText(buttonText)));
         } catch (Exception e) {
             return false;
         }
@@ -151,12 +167,15 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 break;
             case "Alert Details":
                 waits.waitForElementToBeClickableAndClick(alertDetailsTab);
+                maximizeSection("Alert Details Section");
                 break;
             case "Related Alerts":
                 waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
+                maximizeSection("All Matches Section");
                 break;
             case "Audit Log":
                 waits.waitForElementToBeClickableAndClick(auditLogTab);
+                maximizeSection("All Matches Section");
                 break;
             default:
                 throw new IllegalArgumentException();
@@ -166,8 +185,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     @Override
     public void clickKeyActionButton(String buttonText) {
-        waits.waitForElementVisibility(keyActionSection);
-        keyActionSection.findElement(By.linkText(buttonText)).click();
+        waits.waitForElementVisibility(bottomKeyActionSection);
+        bottomKeyActionSection.findElement(By.linkText(buttonText)).click();
     }
 
     @Override
@@ -175,16 +194,22 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         boolean isPresent = false;
         switch (element) {
             case "Outcome":
+                maximizeSection("All Matches Section");
                 isPresent = utils.isElementPresent(outcomeButton);
                 break;
             case "Exclude":
+                maximizeSection("All Matches Section");
                 isPresent = utils.isElementPresent(excludeButton);
                 break;
             case "Add Note Icon":
+                maximizeSection("All Matches Section");
                 isPresent = utils.isElementPresent(addNoteIcon);
                 break;
             case "Outcome Section":
                 isPresent = utils.isElementPresent(outcomeSection);
+                break;
+            case "Bottom Key Action Section":
+                isPresent = utils.isElementPresent(bottomKeyActionSection);
                 break;
             default:
                 System.out.println("Available buttons: Outcome, Exclude, Add Note");
@@ -212,7 +237,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return relatedAlertsTable.findElements(By.tagName("tr"));
     }
 
-    public List<String> getOutcomeContent() {
+    public List<String> getOutcomeOptions() {
         Select select = new Select(outcomeDropdown);
         System.out.println("Outcomes from dropdown");
         return select.getOptions()
@@ -222,4 +247,43 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 .collect(Collectors.toList());
     }
 
+    public void maximizeSection(String section) {
+        switch (section) {
+            case "All Matches Section":
+                utils.maximiseSection(allMatchesSection);
+                break;
+            case "Top Key Section":
+                utils.maximiseSection(topKeyActionSection);
+                break;
+            case "Alert Details Section":
+                utils.maximiseSection(alertDetailsSection);
+                break;
+            default:
+                throw new InvalidArgumentException("Can't find section to maximize");
+        }
+    }
+
+    public int getNumberOfMatches() {
+        maximizeSection("All Matches Section");
+        return allMatchesTable.findElements(By.tagName("tr")).size();
+    }
+
+    public void setOutcome(String outcome, String comment) {
+        outcome = outcome.replace("-", "–");
+        waits.waitForElementToBeClickable(outcomeDropdown);
+        utils.selectElementByVisibleText(outcomeDropdown, outcome);
+        utils.fillTextField(outcomeTextBox, comment);
+        waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
+    }
+
+    public boolean areReasonInAuditLog(List<String> expectedReasons) {
+        waits.waitForElementVisibility(auditLogTable);
+        List<String> auditLogReasons = auditLogTable.findElements(By.xpath("./tr[(td[@class=\"cell_EIM_AuditAction_1\"]"
+                + " = \"Outcome\")]//td[@class=\"cell_EIM_AuditReason_1\"]")).stream()
+                .map(WebElement::getText)
+                .map(reason -> reason.replace("–", "-").trim())
+                .collect(Collectors.toList());
+        Collections.reverse(auditLogReasons);
+        return expectedReasons.equals(auditLogReasons);
+    }
 }

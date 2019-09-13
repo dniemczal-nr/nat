@@ -436,4 +436,27 @@ public class Utils extends BasePage<Utils> {
         }
         return isDisplayed;
     }
+
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            field.click();
+            field.sendKeys(text);
+        }
+    }
+
+    public void minimiseSection(WebElement section) {
+        WebElement minmaxButton = section.findElement(By.className("minMaxButton"));
+        if (minmaxButton.getAttribute("title").equals("Minimise")) {
+            waits.waitForElementToBeClickableAndClick(minmaxButton);
+        }
+    }
+
+    public void maximiseSection(WebElement section) {
+        WebElement minmaxButton = section.findElement(By.className("minMaxButton"));
+        waits.waitForElementToBeClickable(minmaxButton);
+        if (minmaxButton.getAttribute("title").equals("Maximise")) {
+            minmaxButton.click();
+        }
+    }
 }

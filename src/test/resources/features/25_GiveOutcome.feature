@@ -12,6 +12,7 @@ Feature: 25 Give Outcome
   Background:
     Given I open NetReveal Environment
 
+
   @25-1
   @OutcomeDropdown
   @Positive
@@ -53,10 +54,10 @@ Feature: 25 Give Outcome
     Then I log out
 
     Examples:
-      | User                                          |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
+      | User                                      |
+      | WLM Real-Time L1 Investigator (4-eyes ON) |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
+#      | WLM Real-Time L1 Investigator 4-eyes Required |
 
   @25-2
   @BasePlat
@@ -68,7 +69,7 @@ Feature: 25 Give Outcome
   @NetReveal
   @P2
   @EBE000320-627
-  Scenario Outline: Verify that Release action can be performed only when all outcomes are given
+  Scenario Outline: Verify that "<Action>" action can be performed only when all outcomes are given
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -79,45 +80,46 @@ Feature: 25 Give Outcome
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
-      | Message ID             | EBE000320-627#25-2     |
-#    And I open the first not locked alert from the search results list
-#    Then I can see Outcome section on Alert Details screen
-    And I provide following outcomes "<Outcomes>" and I assure that "<Action>" action cannot be performed for each outcome except the last
-#    And I note down opened alertID
-#    When I go to EIM: screen by clicking on "<Action>" button
-#    And I select Get next alert Action on Save and save changes
-#    Then The alert I've changed the status for is in status "<Status After>"
+      | Message ID             | EBE000320-627#4Matches |
+    And I open the first not locked alert from the search results list
+    Then I can see Outcome section on Alert Details screen
+    When I provide following outcomes "<Outcomes>" and I assure that "<Action>" action cannot be performed for each outcome except the last
+    And I go to Alert Details tab
+    Then I note down opened alertID
+    When I go to EIM: screen by clicking on "<Action>" button
+    And I select Get next alert Action on Save and save changes
+    Then The alert I've changed the status for is in status "<Status After>"
     When I am on Main Menu
     Then I log out
 
     Examples:
-      | User                                          | Action   | Status After     | Outcomes                                                                                                            |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-
-      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | User                                      | Action  | Status After     | Outcomes                                                                                                            |
+      | WLM Real-Time L1 Investigator (4-eyes ON) | Release | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
 
   @25-3
   @BasePlat
@@ -140,15 +142,16 @@ Feature: 25 Give Outcome
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
-      | Message ID             | EBE000320-627#25-3     |
+      | Message ID             | EBE000320-627#4Matches |
     And I open the first not locked alert from the search results list
     Then I can see Outcome section on Alert Details screen
-    And I provide following outcomes with comment "Test":
+    When I provide following outcomes with comment "Test":
       | NSI - Vessel not Individual |
       | NSI - Individual mismatch   |
+      | NSV - Entity not Vessel     |
       | Escalate to L2              |
     And I go to EIM: screen by clicking on "Release" button
-    And I can see error "" on alert details screen
+    Then I can see error "" on alert details screen
     When I am on Main Menu
     Then I log out
 
@@ -173,15 +176,19 @@ Feature: 25 Give Outcome
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
-      | Message ID             | EBE000320-627#25-4     |
+      | Message ID             | EBE000320-627#4Matches |
     And I open the first not locked alert from the search results list
     Then I can see Outcome section on Alert Details screen
     And I provide following outcomes with comment "Test":
       | NSI - Vessel not Individual |
       | NSI - Individual mismatch   |
+      | NSV - Entity not Vessel     |
       | Escalate to L2              |
-    And I go to EIM: screen by clicking on "Escalate" button
+    When I go to Alert Details tab
+    Then I note down opened alertID
+    When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
+    Then The alert I've changed the status for is in status "Pending 2"
     When I am on Main Menu
     Then I log out
 
@@ -195,7 +202,7 @@ Feature: 25 Give Outcome
   @NetReveal
   @P2
   @EBE000320-627
-  Scenario Outline: Verify that that once outcome is given, Outcome  text can be seen in column in All Matches section with Outcome text and the action of giving outcome is logged in Audit log
+  Scenario Outline: Verify that that once outcome is given, Outcome text can be seen in column in All Matches section with Outcome text and the action of giving outcome is logged in Audit log
     When I log into NetReveal as "WLM Real-Time L1 Investigator (4-eyes ON)"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -206,16 +213,16 @@ Feature: 25 Give Outcome
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
-      | Message ID             | EBE000320-627#25-6     |
+      | Message ID             | EBE000320-627#5Matches |
     And I open the first not locked alert from the search results list
     Then I can see Outcome section on Alert Details screen
-    And I provide following outcomes: "<Outcomes>" with comment "Test"
-    And I can see Outcomes: "<Outcomes>" in all matches section on alert details screen
-    And I go to Audit Log tab
-    And I can see following Outcomes: "<Outcomes>" in Reason column:
-    And I go to EIM: screen by clicking on "Escalate" button
+    When I provide following outcomes: "<Outcomes>" with comment "Test"
+    Then I can see Outcomes: "<Outcomes>" in all matches section on alert details screen
+    When I go to Audit Log tab
+    Then I can see following Outcomes: "<Outcomes>" in Reason column on alert details screen
+    When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
-    When I am on Main Menu
+    And I am on Main Menu
     Then I log out
 
     Examples:
@@ -247,6 +254,6 @@ Feature: 25 Give Outcome
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
     And I open the first not locked alert from the search results list
-    And On Alert Details screen I don't see "Outcome" button
+    Then On Alert Details screen I don't see "Outcome" button
     When I am on Main Menu
     Then I log out
