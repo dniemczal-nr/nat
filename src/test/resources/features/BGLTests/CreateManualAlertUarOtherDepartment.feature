@@ -20,7 +20,7 @@ Feature: Create Manual Alert (UAR – Other Department)
       | field         | value                  |
       | Type/Sub-Type | UAR - Other Department |
     Then I assert that there are 12 options on the Alert Category drop down list BGL Create Alert Page
-    Then I am on Main Menu
+    And I am on Main Menu
     And I am logging out
 
   Scenario: C.1 - Manual Alert Creation
@@ -39,13 +39,13 @@ Feature: Create Manual Alert (UAR – Other Department)
     And I assert that new alert properties are correct:
       | status     | Escalated            |
       | assignedTo | Tech L2 Investigator |
-    Then I assert that action is visible in audit log and has correct data:
+    And I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert      |
       | PerformedBy | Demo L2 Investigator |
-    Then I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts        | Not Visible |
       | New Escalated Alerts L2 | Visible     |
-    Then I am on Main Menu
+    And I am on Main Menu
     And I am logging out

@@ -63,6 +63,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             + "//span[contains(@class, 'fieldspan_AML__CaseName_RO_v32 ')]/a")
     private WebElement caseNameLink;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__CaseName_RO_v32 ')]/a")
+    private WebElement linkToCaseName;
+
+    @FindBy(id = "F_AML_uLinkToExistingCase_spanicon")
+    private WebElement linkToExistingCaseButton;
+
+    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Summary0_spanicon")
+    private WebElement linkToAlertDetailsPageFromAuditLog;
+
+    @FindBy(id = "AML__SMAlertQANarrativetab")
+    private WebElement qaReviewTab;
+
+    @FindBy(id = "AML__SMAlertQANarrative__EIM_AlertQAReview")
+    private WebElement qaReviewTextArea;
+
+    @FindBy(id = "AML__SMAlertQANarrativeAML_QAPerformed(QA)(Reopen)2_spanicon")
+    private WebElement qaPerformedButton;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -130,12 +148,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         textareaAnalysisTab.sendKeys(analysisNote);
     }
 
+    public void putNoteIntoQaReviewTextArea(String analysisNote) {
+        waits.waitForElementVisibility(qaReviewTextArea);
+        qaReviewTextArea.clear();
+        qaReviewTextArea.sendKeys(analysisNote);
+    }
+
     public void saveAnalysisNote() {
         waits.waitForElementToBeClickableAndClick(saveButtonAnalysisTab);
     }
 
+    public void performQaReview() {
+        waits.waitForElementToBeClickableAndClick(qaPerformedButton);
+    }
+
     public void switchToAnalysisTab() {
         waits.waitForElementToBeClickableAndClick(analysisTab);
+    }
+
+    public void switchToQaReviewTab() {
+        waits.waitForElementToBeClickableAndClick(qaReviewTab);
     }
 
     public void goToAuditLogAndListActions() {
@@ -209,6 +241,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public String getCaseName() {
+        try {
+            return linkToCaseName.getText();
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertManagementTab);
+            waits.waitForElementVisibility(linkToCaseName);
+            return linkToCaseName.getText();
+        }
+    }
+
     public void assignAlertToMe() {
         waits.waitForElementToBeClickableAndClick(assignToMeKeyActionButton);
         waits.waitForElementVisibility(successLabel);
@@ -276,6 +318,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(linkToNewCaseButton);
     }
 
+    public void returnToAlertDetailsPageFromAuditLog() {
+        waits.waitForElementToBeClickableAndClick(linkToAlertDetailsPageFromAuditLog);
+    }
+
+    public void clickNewCaseNameLink() {
+        waits.waitForElementToBeClickableAndClick(linkToCaseName);
+    }
+
+    public void clickLinkToExistingCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkToExistingCaseButton);
+    }
+
     public String getLastUpdatedOnDate() {
         try {
             waits.waitForElementVisibility(alertLastUpdatedOnDate, 1);
@@ -293,12 +347,5 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickUnlinkActionButton() {
         waits.waitForElementToBeClickableAndClick(unlinkActionButton);
     }
-
-    public void clickLinkToExistingCaseActionButton() {
-        waits.waitForElementToBeClickableAndClick(linkToExistingCaseActionButton);
-    }
-
-    public void clickCaseNameLink() {
-        waits.waitForElementToBeClickableAndClick(caseNameLink);
-    }
 }
+

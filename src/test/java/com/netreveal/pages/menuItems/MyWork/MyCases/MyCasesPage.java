@@ -42,6 +42,12 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     @FindBy(id = "EIM_CaseFilter__EIM_SearchMyCaseCreatedOn__FROM")
     private WebElement createdBetweenFrom;
 
+    @FindBy(xpath = "//img[@alt=\"Link to Minor Group\"]")
+    private WebElement linkToMinorGroupButton;
+
+    @FindBy(xpath = "//img[@alt=\"Add to Minor Group\"]")
+    private WebElement addToMinorGroupButton;
+
     public Boolean checkOpenForColumn(String name) {
         return ageInDaysColumn.getText().equals(name);
     }
@@ -95,5 +101,20 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
 
     public boolean isDescriptionVisible() {
         return utils.isElementPresent(descriptionLabel);
+    }
+
+    public boolean isButtonDisplayed(String button) {
+        WebElement buttonName;
+        switch (button.toLowerCase()) {
+            case "link to minor group":
+                buttonName = linkToMinorGroupButton;
+                break;
+            case "add to minor group":
+                buttonName = addToMinorGroupButton;
+                break;
+            default:
+                return false;
+        }
+        return utils.isElementPresent(buttonName);
     }
 }

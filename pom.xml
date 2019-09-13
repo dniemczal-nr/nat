@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>1.37.0-Version</version>
+    <version>1.39.0-Version</version>
     <name>NetReveal BEAST</name>
     <description>NetReveal BEAST</description>
     <scm>
@@ -125,6 +126,11 @@
             <artifactId>tika-core</artifactId>
             <version>1.14</version>
         </dependency>
+        <dependency>
+            <groupId>com.oracle</groupId>
+            <artifactId>ojdbc7</artifactId>
+            <version>12.1.0</version>
+        </dependency>
     </dependencies>
     <repositories>
         <repository>
@@ -220,7 +226,7 @@
                 </executions>
                 <configuration>
                     <outputXML>true</outputXML>
-                    <failOnWarning>true</failOnWarning>
+                    <failOnWarning>false</failOnWarning>
                     <ignoreNonCompile>true</ignoreNonCompile>
                     <usedDependencies>
                         <dependency>io.qameta.allure:allure-cucumber-jvm</dependency>

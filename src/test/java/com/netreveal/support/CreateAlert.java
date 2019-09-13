@@ -11,6 +11,9 @@ public class CreateAlert {
     private String reportedBy = "";
     private String subAlertCategory = "";
     private String dueDate = "";
+    private String priorityFlag = "";
+    private String rapatFlag = "";
+    private String tfFlag = "";
 
     public String getDescription() {
         return description;
@@ -48,6 +51,18 @@ public class CreateAlert {
         return dueDate;
     }
 
+    public String getPriorityFlag() {
+        return priorityFlag;
+    }
+
+    public String getRapatFlag() {
+        return rapatFlag;
+    }
+
+    public String getTfFlag() {
+        return tfFlag;
+    }
+
     public void setValues(String field, String value) {
         switch (field) {
             case "Description":
@@ -76,6 +91,15 @@ public class CreateAlert {
                 break;
             case "Due Date":
                 dueDate = value;
+                break;
+            case "Priority Flag":
+                priorityFlag = value;
+                break;
+            case "Rapat Flag":
+                rapatFlag = value;
+                break;
+            case "TF Flag":
+                tfFlag = value;
                 break;
             default:
                 break;

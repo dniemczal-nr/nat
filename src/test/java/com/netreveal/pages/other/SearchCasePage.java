@@ -13,6 +13,21 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     @FindBy(id = "EIM__SearchCase_Search__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
+    @FindBy(id = "F_AML__SearchCase_Search")
+    private WebElement searchCaseSection;
+
+    @FindBy(id = "F_AML__SearchCase_Search__EIM_SearchCases_CaseName_2")
+    private WebElement caseNameInput;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
+    @FindBy(id = "F_AML__SearchCase_SearchResult_interactiveListTable")
+    private WebElement caseListSearchResults;
+
+    @FindBy(xpath = "(//tr/td[@class='SELECT_CASE sorting_1']/a)[1]")
+    private WebElement firstElementFromCaseListTab;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -20,5 +35,13 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public void searchCaseByCaseNameAndSelectTheCase(String caseName) {
+        waits.waitForElementVisibility(caseNameInput);
+        caseNameInput.clear();
+        caseNameInput.sendKeys(caseName);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstElementFromCaseListTab);
     }
 }

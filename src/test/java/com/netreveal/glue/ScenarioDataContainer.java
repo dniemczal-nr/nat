@@ -10,6 +10,11 @@ public class ScenarioDataContainer {
     //List of parameters that can be saved in scenarioContainer
     public enum Property {
         alertId,
+        investigationNote,
+        sarNote,
+        pepCustomerId,
+        nonPepsAndNonEobCustomerId,
+        caseName,
         alertIdA,
         alertIdB,
         caseId,
