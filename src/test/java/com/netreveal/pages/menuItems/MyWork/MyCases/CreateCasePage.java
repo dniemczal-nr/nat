@@ -29,6 +29,15 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(id = "Suite_spanicon")
     private WebElement suiteButton;
 
+    @FindBy(id = "Continue_spanicon")
+    private WebElement continueButton;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement saveButton;
+
+    @FindBy(id = "AML_CaseDetails_v32__AML__CaseDescription_SpellCheck_Edit_v32")
+    private WebElement caseDetailsDescription;
+
     public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
         Select orgUnitDropDown = new Select(
                 (screenNumber.equals("1")) ? organizationUnitDropDown : organizationUnitDropDown2);
@@ -40,16 +49,14 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         }
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        new Select(elementDropdown).selectByVisibleText(value);
-    }
-
     public void fillCreateCaseFields(CreateCase createCase) {
         waits.waitForElementVisibility(name);
         name.sendKeys(createCase.getName());
+        waits.waitForElementVisibility(description);
         description.sendKeys(createCase.getDescription());
-        selectElementByVisibleText(domainType, createCase.getDomainType());
-        selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
-        waits.waitForElementToBeClickableAndClick(suiteButton);
+        waits.waitForElementVisibility(domainType);
+        utils.selectElementByVisibleText(domainType, createCase.getDomainType());
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

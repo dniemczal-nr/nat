@@ -1,0 +1,75 @@
+#mvn clean verify -Dtags="@AssignToMeCaseForUserWithoutPermissionInOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetReveal
+@NetRevealNonSanity
+@NetRevealIsp
+@NetRevealIspCases
+@P3
+
+Feature: Assign To Me Case Per User
+
+  Background:
+    Given I open NetReveal Environment
+
+  @AML_CASE_WORKFLOW_ACTION_4
+  @AssignToMeCaseForUserWithPermission
+  Scenario Outline: Checking if user with permissions can perform action 'Assign To Me'
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am searching for all Cases in status "<status>" on All Cases Page
+    And I am clicking on Assign To Me text to assign Case
+    Then I assert that Case is Assigned to "<assignment>"
+    When I am on Main Menu
+    Then I am logging out
+
+    Examples:
+      | user        | status                     | assignment      |
+      | aml_officer | Proposed as Suspicious     | ISP AML Officer |
+      | aml_officer | Proposed as Not Suspicious | ISP AML Officer |
+      | admin       | Proposed as Suspicious     | admin lastname  |
+      | admin       | Proposed as Not Suspicious | admin lastname  |
+
+
+  @AML_CASE_WORKFLOW_ACTION_4
+  @AssignToMeCaseForUserWithoutPermissionInBusinessGroup
+  Scenario Outline: Checking if user without permissions can perform action 'Assign To Me' - business group
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    Then I am not able to access all cases as business group accessed from a Home Page
+    And I am logging out
+
+    Examples:
+      | user                           |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |
+
+
+  @AML_CASE_WORKFLOW_ACTION_4
+  @AssignToMeCaseForUserWithoutPermissionInOtherGroup
+  Scenario Outline: Checking if user without permissions can perform action 'Assign To Me' - other group
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am searching for all Cases in status "<status>" on All Cases Page
+    Then I am not able to assign cases to me accessed from a All Cases Page
+    When I am on Main Menu
+    Then I am logging out
+
+    Examples:
+      | user                    | status                     |
+      | aml_analyst             | Proposed as Suspicious     |
+      | aml_analyst             | Proposed as Not Suspicious |
+      | aml_governance          | Proposed as Suspicious     |
+      | aml_governance          | Proposed as Not Suspicious |
+      | reviewer                | Proposed as Suspicious     |
+      | reviewer                | Proposed as Not Suspicious |
+      | aml_governance2         | Proposed as Suspicious     |
+      | aml_governance2         | Proposed as Not Suspicious |
+      | group_delegate          | Proposed as Suspicious     |
+      | group_delegate          | Proposed as Not Suspicious |
+      | quality_assurance       | Proposed as Suspicious     |
+      | quality_assurance       | Proposed as Not Suspicious |
+      | quality_assurance_local | Proposed as Suspicious     |
+      | quality_assurance_local | Proposed as Not Suspicious |

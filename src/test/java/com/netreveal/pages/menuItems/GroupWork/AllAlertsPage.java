@@ -117,6 +117,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
     private WebElement assignToMee;
 
+    @FindBy(xpath = "//input[@name='checkedRow3927']")
+    private WebElement checkboxButtonOnMatchingAlertsSection;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2EIM_LinkAlertToCurrentCase_1_26_spanicon")
+    private WebElement linkAlertToCurrentCaseButton;
+
+    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
+    private WebElement commentField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement saveButton;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -435,5 +447,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public void chooseFirstAlert() {
+        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection);
+    }
+
+    public void linkAlertToCurrentCase() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToCurrentCaseButton);
+    }
+
+    public void provideLinkActionComment() {
+        commentField.sendKeys("BEAST comment");
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

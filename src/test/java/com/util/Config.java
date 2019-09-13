@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
+import static com.util.Constants.sUserDataItAdministratorMonitoringPassword;
 
 public class Config {
 
@@ -144,16 +145,12 @@ public class Config {
         return getProperty(sUserDataGroupDelegateUsername, false);
     }
 
+    public static String getUserDataQualityAssuranceLocalUsername() {
+        return getProperty(sUserDataQualityAssuranceLocalUsername, false);
+    }
+
     public static String getUserDataQualityAssuranceUsername() {
         return getProperty(sUserDataQualityAssuranceUsername, false);
-    }
-
-    public static String getUserDataItAdministratorMonitoringUsername() {
-        return getProperty(sUserDataItAdministratorMonitoringUsername, false);
-    }
-
-    public static String getUserDataItAdministratorDispositiveUsername() {
-        return getProperty(sUserDataItAdministratorDispositiveUsername, false);
     }
 
     public static String getUserDataAmlAnalystPassword() {
@@ -192,12 +189,24 @@ public class Config {
         return getProperty(sUserDataGroupDelegatePassword, false);
     }
 
+    public static String getUserDataQualityAssuranceLocalPassword() {
+        return getProperty(sUserDataQualityAssuranceLocalPassword, false);
+    }
+
     public static String getUserDataQualityAssurancePassword() {
         return getProperty(sUserDataQualityAssurancePassword, false);
     }
 
+    public static String getUserDataItAdministratorMonitoringUsername() {
+        return getProperty(sUserDataItAdministratorMonitoringUsername, false);
+    }
+
     public static String getUserDataItAdministratorMonitoringPassword() {
         return getProperty(sUserDataItAdministratorMonitoringPassword, false);
+    }
+
+    public static String getUserDataItAdministratorDispositiveUsername() {
+        return getProperty(sUserDataItAdministratorDispositiveUsername, false);
     }
 
     public static String getUserDataItAdministratorDispositivePassword() {
