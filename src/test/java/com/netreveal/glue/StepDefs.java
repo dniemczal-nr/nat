@@ -469,7 +469,7 @@ public class StepDefs {
         assertThat(amlAlertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
     }
 
-    @Then("^I assert that \"(.*)\" button is not displayed on My Active Cases section$")
+    @Then("^I assert that \"(.*)\" button is not displayed on My Active Cases section on homepage$")
     public void iAssertThatButtonIsNotDisplayedOnMyActiveCasesSection(String buttonName) {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isButtonDisplayed(buttonName)).isFalse();
@@ -1516,7 +1516,8 @@ public class StepDefs {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         try {
             String nonPepsCustomerId = databaseConnection.getCustomerWithNoPepFlagAndNoEobFlagFromCustomersTable();
-            scenarioDataContainer.putValue(ScenarioDataContainer.Property.nonPepsAndNonEobCustomerId, nonPepsCustomerId);
+            scenarioDataContainer.putValue(
+                    ScenarioDataContainer.Property.nonPepsAndNonEobCustomerId, nonPepsCustomerId);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -1529,13 +1530,13 @@ public class StepDefs {
         searchCasePage.searchCaseByCaseNameAndSelectTheCase(caseName);
     }
 
-    @When("^I am on Workload L2/L3 section and search for cases on status \"(.*)\"$")
-    public void iSearchForCasesOnStatusOnWorkloadLLSection(String caseStatus) {
+    @When("^I am on Workload L2L3 section and search for cases on status \"(.*)\"$")
+    public void iSearchForCasesOnStatusOnWorkloadL2L3Section(String caseStatus) {
         homePage = HomePage.initHomePage();
         homePage.searchCasesOnStatus(caseStatus);
     }
 
-    @When("^I am on Workload L2/L3 section and mark 5 first cases on and select Assign to user button$")
+    @When("^I am on Workload L2L3 section and mark 5 first cases on and select Assign to user button$")
     public void iAmOnWorkloadL2L3SectionAndMark5FirstCasesOnAndSelectAssignToUserButton() {
         homePage = HomePage.initHomePage();
         homePage.markFirstFiveCasesOnWorkloadLLSection();
@@ -1550,7 +1551,7 @@ public class StepDefs {
         massReassignUserSearch.selectUser(userName);
     }
 
-    @Then("^I am on Workload L2/L3 section and assert that 5 first cases are assigned to \"(.*)\"$")
+    @Then("^I am on Workload L2L3 section and assert that 5 first cases are assigned to \"(.*)\"$")
     public void iAmOnWorkloadL2L3SectionAndAssertThat5FirstCasesAreAssignedTo(String userName) {
         homePage = HomePage.initHomePage();
         assertThat(homePage.checkFirstFiveCasesOnWorkloadLLSectionOwner(userName)).isTrue();

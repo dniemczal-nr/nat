@@ -16,8 +16,8 @@ Feature: EBE000407-66
     And I open menu item: "My Work->Home"
     And I log into NetReveal as "L2_Investigator"
     And At Home Page I switch to "My Active Cases" tab
-    Then I assert that "Link to Minor Group" button is not displayed on My Active Cases section
-    And I assert that "Add to Minor Group" button is not displayed on My Active Cases section
+    Then I assert that "Link to Minor Group" button is not displayed on My Active Cases section on homepage
+    And I assert that "Add to Minor Group" button is not displayed on My Active Cases section on homepage
     When I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
     Then I assert that "Link to Minor Group" button is not displayed on My Cases page
