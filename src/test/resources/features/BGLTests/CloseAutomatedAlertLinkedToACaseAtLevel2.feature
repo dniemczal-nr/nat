@@ -120,7 +120,7 @@ Feature: Close automated alert linked to a case @ level 2
     And I select the first alert from New Alerts L1
     And I am on Alert Details Page and I assign the alert to myself
     And I am on Alert Details Page and I complete Analysis section
-    And I click Escalate button from Key Actions
+    When I click Escalate button from Key Actions
     And I provide reason and comment and click save button:
       | Reason  | Deemed suspicious by Level 1 |
       | Comment | AutoTest                     |

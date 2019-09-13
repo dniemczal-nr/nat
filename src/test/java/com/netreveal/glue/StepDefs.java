@@ -1432,7 +1432,7 @@ public class StepDefs {
     }
 
     @Then("^I search for and select the case on 4Eye Cases tab$")
-    public void iSearchForAndSelectTheCaseOnEyeCasesTab() throws Exception {
+    public void iSearchForAndSelectTheCaseOn4EyeCasesTab() throws Exception {
         homePage = HomePage.initHomePage();
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.iSearchForAndSelectTheCaseOnfourEyeCasesTab(caseName);
