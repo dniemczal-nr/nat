@@ -21,7 +21,7 @@ Feature: Assign To Me Case Per User
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Assign To Me text to assign Case
     Then I assert that Case is Assigned to "<assignment>"
-    And I am on Main Menu
+    When I am on Main Menu
     Then I am logging out
 
     Examples:
@@ -38,7 +38,7 @@ Feature: Assign To Me Case Per User
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    Then I am logging out
+    And I am logging out
 
     Examples:
       | user                           |
@@ -55,7 +55,7 @@ Feature: Assign To Me Case Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     Then I am not able to assign cases to me accessed from a All Cases Page
-    And I am on Main Menu
+    When I am on Main Menu
     Then I am logging out
 
     Examples:

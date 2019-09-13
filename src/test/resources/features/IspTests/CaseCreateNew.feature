@@ -24,7 +24,7 @@ Feature: Create Case Per User
       | Description   | BEAST-TEST TC03.001       |
       | Type/Sub-Type | AML - Suspicious Activity |
     Then I see successfully created Case
-    And I am on Main Menu
+    When I am on Main Menu
     Then I am logging out
 
     Examples:
@@ -40,7 +40,7 @@ Feature: Create Case Per User
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I assert that case cannot be create
-    Then I am logging out
+    And I am logging out
 
     Examples:
       | user                           |

@@ -22,7 +22,7 @@ Feature: Create Case Per User
     And I am clicking on Case Name to see Case Details
     And I am updating description area with text on Case Details Page
     Then I assert that description area contains text entered during the edition on Case Details Page
-    And I am on Main Menu
+    When I am on Main Menu
     Then I am logging out
 
     Examples:
@@ -50,7 +50,7 @@ Feature: Create Case Per User
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    Then I am logging out
+    And I am logging out
 
     Examples:
       | user                           |
@@ -68,7 +68,7 @@ Feature: Create Case Per User
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
     Then I assert that there is no Update Case Details Button on Case Details Page
-    And I am on Main Menu
+    When I am on Main Menu
     Then I am logging out
 
     Examples:

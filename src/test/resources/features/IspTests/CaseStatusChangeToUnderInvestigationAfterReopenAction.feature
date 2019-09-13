@@ -23,7 +23,7 @@ Feature: Change Case Status Per User
     And I select key action type: "Reopen" depending on the status "<status>"
     And I enter the comment on Action Comment Section for action "Reopen" on Case Details Page
     Then The Case status should be: "Under Investigation"
-    And I am on Main Menu
+    When I am on Main Menu
     Then I am logging out
 
     Examples:
@@ -42,7 +42,7 @@ Feature: Change Case Status Per User
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    Then I am logging out
+    And I am logging out
 
     Examples:
       | user                           |
@@ -60,7 +60,7 @@ Feature: Change Case Status Per User
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
     Then I am not able to select key action type: "Reopen"
-    And I am on Main Menu
+    When I am on Main Menu
     Then I am logging out
 
     Examples:

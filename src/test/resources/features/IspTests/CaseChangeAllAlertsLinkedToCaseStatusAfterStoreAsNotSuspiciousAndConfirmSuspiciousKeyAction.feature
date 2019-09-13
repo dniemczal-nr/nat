@@ -32,7 +32,7 @@ Feature: Change Case Status Per User
     And I enter the comment on Action Comment Section for action "<key action>" on Case Details Page
     And The Case status should be: "<case status after action>"
     Then I am checking if Case has appropriate Alert with correct status "Linked Closed" in Current Alerts tab
-    And I am on Main Menu
+    When I am on Main Menu
     Then I am logging out
 
     Examples:
@@ -54,7 +54,7 @@ Feature: Change Case Status Per User
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    Then I am logging out
+    And I am logging out
 
     Examples:
       | user                           |
@@ -73,7 +73,7 @@ Feature: Change Case Status Per User
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
     Then I am not able to select key action type: "<key action>"
-    And I am on Main Menu
+    When I am on Main Menu
     Then I am logging out
 
     Examples:
