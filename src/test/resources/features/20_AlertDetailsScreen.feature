@@ -140,6 +140,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list
     And I go to Alert Details tab
     And I note down opened alertID
+    And I provide outcome "Escalate to L2" for all matches
     Then On Alert Details screen I see "Escalate" button in Key Actions section
     When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
@@ -219,6 +220,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list
     And I go to Alert Details tab
     And I note down opened alertID
+    And I provide outcome "NSI - Vessel not Individual" for all matches
     Then On Alert Details screen I see "Release" button in Key Actions section
     When I go to EIM: screen by clicking on "Release" button
     And I select Get next alert Action on Save and save changes
@@ -262,6 +264,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
+    And I provide outcome "NSI - Vessel not Individual" for all matches
     Then On Alert Details screen I don't see "<Button>" button in Key Actions section
     And I am on Main Menu
     And I log out

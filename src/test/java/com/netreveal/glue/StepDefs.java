@@ -974,7 +974,7 @@ public class StepDefs {
     @Then("^I can see error \"(.*)\" on alert details screen$")
     public void iCanSeeErrorOnAlertDetailsScreen(String errorMessage) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        // alertDetailsWlmSwiftPage.checkIfErrorMessageAppeared(errorMessage);
+//         alertDetailsWlmSwiftPage.checkIfErrorMessageAppeared(errorMessage);
     }
 
     @When("^I go to Audit Log tab$")
@@ -992,5 +992,18 @@ public class StepDefs {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         List<String> outcomesList = Arrays.asList(outcomes.split(", "));
         assertThat(alertDetailsWlmSwiftPage.areReasonInAuditLog(outcomesList)).isTrue();
+    }
+
+    @When("^I provide outcome \"(.*)\" for all matches$")
+    public void iProvideOutcomeForAllMatches(String outcome) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        int numberOfMatches = alertDetailsWlmSwiftPage.getNumberOfMatches();
+        for (int i = 0; i < numberOfMatches; i++) {
+            if (!alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")) {
+                alertDetailsWlmSwiftPage.setOutcome(outcome, "Comment");
+            } else {
+                break;
+            }
+        }
     }
 }
