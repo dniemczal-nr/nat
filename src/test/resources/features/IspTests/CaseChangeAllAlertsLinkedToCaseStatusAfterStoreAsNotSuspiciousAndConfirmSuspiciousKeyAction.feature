@@ -31,7 +31,7 @@ Feature: Change Case Status Per User
     And I select key action type: "<key action>" depending on the status "<status>"
     And I enter the comment on Action Comment Section for action "<key action>" on Case Details Page
     And The Case status should be: "<case status after action>"
-    And I am checking if Case has appropriate Alert with correct status "Linked Closed" in Current Alerts tab
+    Then I am checking if Case has appropriate Alert with correct status "Linked Closed" in Current Alerts tab
     And I am on Main Menu
     Then I am logging out
 
@@ -53,7 +53,7 @@ Feature: Change Case Status Per User
   Scenario Outline: Checking if user without permissions can change case status depending on the permissions and all linked alerts statuses has changed - business group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I am not able to access all cases as business group accessed from a Home Page
+    Then I am not able to access all cases as business group accessed from a Home Page
     Then I am logging out
 
     Examples:
@@ -72,7 +72,7 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
-    And I am not able to select key action type: "<key action>"
+    Then I am not able to select key action type: "<key action>"
     And I am on Main Menu
     Then I am logging out
 

@@ -22,7 +22,7 @@ Feature: Change Case Status Per User
     And I am clicking on Case Name to see Case Details
     And I select key action type: "Close" depending on the status "Case QA"
     And I enter the comment on Action Comment Section for action "Close" on Case Details Page
-    And The Case status should be: "Stored as Not Suspicious"
+    Then The Case status should be: "Stored as Not Suspicious"
     And I am on Main Menu
     Then I am logging out
 
@@ -37,7 +37,7 @@ Feature: Change Case Status Per User
   Scenario Outline: Checking if user without permissions can properly perform 'Close' Key Action - business group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I am not able to access all cases as business group accessed from a Home Page
+    Then I am not able to access all cases as business group accessed from a Home Page
     Then I am logging out
 
     Examples:
@@ -55,7 +55,7 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" on All Cases Page
     And I am clicking on Case Name to see Case Details
-    And I am not able to select key action type: "Close"
+    Then I am not able to select key action type: "Close"
     And I am on Main Menu
     Then I am logging out
 

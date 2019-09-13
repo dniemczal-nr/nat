@@ -20,7 +20,7 @@ Feature: Assign To Me Case Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Assign To Me text to assign Case
-    And I assert that Case is Assigned to "<assignment>"
+    Then I assert that Case is Assigned to "<assignment>"
     And I am on Main Menu
     Then I am logging out
 
@@ -37,7 +37,7 @@ Feature: Assign To Me Case Per User
   Scenario Outline: Checking if user without permissions can perform action 'Assign To Me' - business group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I am not able to access all cases as business group accessed from a Home Page
+    Then I am not able to access all cases as business group accessed from a Home Page
     Then I am logging out
 
     Examples:
@@ -54,7 +54,7 @@ Feature: Assign To Me Case Per User
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I am not able to assign cases to me accessed from a All Cases Page
+    Then I am not able to assign cases to me accessed from a All Cases Page
     And I am on Main Menu
     Then I am logging out
 

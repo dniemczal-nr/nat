@@ -22,7 +22,7 @@ Feature: Change Case Status Per User
     And I am clicking on Case Name to see Case Details
     And I select key action type: "<action type>" depending on the status "<action type>"
     And I enter the comment on Action Comment Section for action "<action type>" on Case Details Page
-    And The Case status should be: "<action type>"
+    Then The Case status should be: "<action type>"
     And I am on Main Menu
     Then I am logging out
 
@@ -44,7 +44,7 @@ Feature: Change Case Status Per User
   Scenario Outline: Checking if user without permissions can properly perform 'Propose as Suspicious' and 'Propose as Not Suspicious' Key Actions - business group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I am not able to access all cases as business group accessed from a Home Page
+    Then I am not able to access all cases as business group accessed from a Home Page
     Then I am logging out
 
     Examples:
@@ -63,7 +63,7 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Under Investigation" on All Cases Page
     And I am clicking on Case Name to see Case Details
-    And I am not able to select key action type: "<action type>"
+    Then I am not able to select key action type: "<action type>"
     And I am on Main Menu
     Then I am logging out
 

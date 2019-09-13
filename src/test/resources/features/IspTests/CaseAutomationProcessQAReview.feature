@@ -26,7 +26,7 @@ Feature: Change Case Status Per User
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" without open Supplementary Attributes Section
-    And I assert that Case with correct ID is displayed
+    Then I assert that Case with correct ID is displayed
     And I am on Main Menu
     Then I am logging out
 
@@ -43,7 +43,7 @@ Feature: Change Case Status Per User
   Scenario Outline: Checking if case can update status after automatic cron action for users without permissions from business group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I am not able to access all cases as business group accessed from a Home Page
+    Then I am not able to access all cases as business group accessed from a Home Page
     Then I am logging out
 
     Examples:
@@ -61,7 +61,7 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
-    And I am not able to select key action type: "Store as Not Suspicious"
+    Then I am not able to select key action type: "Store as Not Suspicious"
     And I am on Main Menu
     Then I am logging out
 
