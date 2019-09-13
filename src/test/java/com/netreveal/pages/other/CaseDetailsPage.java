@@ -21,9 +21,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML_CaseDetails_v32__DOM_REP_REASON_CODE_PARENT")
     private WebElement categoryDropdown;
 
-    @FindBy(id = "AML_CaseDetails_v32__CASE_RIScK")
-    private WebElement riskDropdown;
-
     @FindBy(id = "AML_CaseDetails_v32__ORGANIZATION_UNIT")
     private WebElement organizationUnitDropdown;
 
