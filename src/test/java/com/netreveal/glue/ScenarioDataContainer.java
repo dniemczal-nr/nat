@@ -13,7 +13,7 @@ public class ScenarioDataContainer {
         investigationNote,
         sarNote,
         pepCustomerId,
-        noPepAndNonEobCustomerId,
+        nonPepsAndNonEobCustomerId,
         caseName,
         alertIdA,
         alertIdB,

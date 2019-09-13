@@ -146,6 +146,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void click4EyeActionButton() {
         waits.waitForElementToBeClickableAndClick(u4EyeActionButton);
     }
+
     public void changePriorityFlagTo(boolean flag) {
         try {
             waits.waitForElementVisibility(priorityFlagChangePopUpLink, 1);

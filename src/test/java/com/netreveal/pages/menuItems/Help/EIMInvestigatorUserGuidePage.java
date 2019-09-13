@@ -18,5 +18,3 @@ public class EIMInvestigatorUserGuidePage extends CommonNetRevealPage<EIMInvesti
         return isPdfInUrl;
     }
 }
-
-

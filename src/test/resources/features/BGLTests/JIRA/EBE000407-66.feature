@@ -21,7 +21,7 @@ Feature: EBE000407-66
     When I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
     Then I assert that "Link to Minor Group" button is not displayed on My Cases page
-    Then I assert that "Add to Minor Group" button is not displayed on My Cases page
+    And I assert that "Add to Minor Group" button is not displayed on My Cases page
     And I am on Main Menu
     And I am logging out
 

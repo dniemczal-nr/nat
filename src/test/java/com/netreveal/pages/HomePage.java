@@ -77,6 +77,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_info")
     private WebElement sarReviewCasesTabBodyInfo;
 
+    @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
     private WebElement caseNameMyActiveCasesInputSearch;
 
     @FindBy(id = "F_AML_HomePage4EyeCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
@@ -397,6 +398,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public void clickGetNextAlertButton() {
         waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2GetNextAlertButton);
     }
+
     public String selectTheNewestAlertFromNewEscalatedAlertsL2Tab() {
         waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
         waits.waitForElementToBeClickableAndClick(sortAlertAgeInDaysNewEscalatedAlerts);
@@ -475,7 +477,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(workloadL2L3TabBody);
         while (result && numberOfCases > 0) {
             result = workloadL2L3TabBody.findElement(
-                    By.xpath("(//*[@class=\" ASSIGNED_TO\"])[" + order + "]")).getText().matches(userName);
+                    By.xpath("(//td[@class=\" ASSIGNED_TO\"])[" + order + "]")).getText().matches(userName);
             order++;
             numberOfCases--;
         }
@@ -509,5 +511,4 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
-
 }

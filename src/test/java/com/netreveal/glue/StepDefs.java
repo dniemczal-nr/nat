@@ -214,6 +214,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
                         Config.getUserDataITAdministratorPassword());
                 break;
+            case "automatedtester":
+                loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
+                        Config.getUserDataITAdministratorPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
@@ -950,10 +954,11 @@ public class StepDefs {
     }
 
     @When("^I search for a customer using non PEP's and non EoB customer Id")
-    public void iSearchForACustomerUsingNoPepAndNonEobCustomerId() throws Exception {
-        String noPepCustomerId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.noPepAndNonEobCustomerId);
+    public void iSearchForACustomerUsingNonPepsAndNonEobCustomerId() throws Exception {
+        String nonPepsAndNonEobCustomerId = scenarioDataContainer.getValue(
+                ScenarioDataContainer.Property.nonPepsAndNonEobCustomerId);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
-        createAlertPage.searchForCustomerUsingId(noPepCustomerId);
+        createAlertPage.searchForCustomerUsingId(nonPepsAndNonEobCustomerId);
     }
 
     @When("^I select first customer from the list$")
@@ -1379,7 +1384,6 @@ public class StepDefs {
         }
     }
 
-
     @When("^I select the newest alert from New Escalated Alerts$")
     public void iSelectTheNewestAlertFromNewEscalatedAlerts() {
         String alertId = homePage.selectTheNewestAlertFromNewEscalatedAlertsL2Tab();
@@ -1508,11 +1512,11 @@ public class StepDefs {
     }
 
     @When("^I find in database in table customers first non PEP's and non EoB customer Id$")
-    public void iFindInDatabaseInTableCustomersFirstNonPEPSAndNonEoBCustomerId() {
+    public void iFindInDatabaseInTableCustomersFirstNonPepsAndNonEoBCustomerId() {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         try {
-            String nonPepCustomerId = databaseConnection.getCustomerWithNoPepFlagAndNoEobFlagFromCustomersTable();
-            scenarioDataContainer.putValue(ScenarioDataContainer.Property.noPepAndNonEobCustomerId, nonPepCustomerId);
+            String nonPepsCustomerId = databaseConnection.getCustomerWithNoPepFlagAndNoEobFlagFromCustomersTable();
+            scenarioDataContainer.putValue(ScenarioDataContainer.Property.nonPepsAndNonEobCustomerId, nonPepsCustomerId);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -1522,7 +1526,6 @@ public class StepDefs {
     public void iAmOnSearchCasePageAndSearchAndSelectMatchingCaseUsingCaseName() throws Exception {
         searchCasePage = SearchCasePage.initSearchCasePage();
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);
-        System.out.println(caseName);
         searchCasePage.searchCaseByCaseNameAndSelectTheCase(caseName);
     }
 
@@ -1530,11 +1533,10 @@ public class StepDefs {
     public void iSearchForCasesOnStatusOnWorkloadLLSection(String caseStatus) {
         homePage = HomePage.initHomePage();
         homePage.searchCasesOnStatus(caseStatus);
-
     }
 
     @When("^I am on Workload L2/L3 section and mark 5 first cases on and select Assign to user button$")
-    public void iAmOnWorkloadLLSectionAndMarkFirstCasesOnAndSelectAssignToUserButton() {
+    public void iAmOnWorkloadL2L3SectionAndMark5FirstCasesOnAndSelectAssignToUserButton() {
         homePage = HomePage.initHomePage();
         homePage.markFirstFiveCasesOnWorkloadLLSection();
         homePage.clickAssignToUserButton();
@@ -1546,11 +1548,10 @@ public class StepDefs {
         massReassignUserSearch.provideNameAndUserGroup(userName,userGroup);
         massReassignUserSearch.clickSearchButton();
         massReassignUserSearch.selectUser(userName);
-
     }
 
     @Then("^I am on Workload L2/L3 section and assert that 5 first cases are assigned to \"(.*)\"$")
-    public void iAmOnWorkloadLLSectionAndAssertThatFirstCasesAreAssignedTo(String userName) {
+    public void iAmOnWorkloadL2L3SectionAndAssertThat5FirstCasesAreAssignedTo(String userName) {
         homePage = HomePage.initHomePage();
         assertThat(homePage.checkFirstFiveCasesOnWorkloadLLSectionOwner(userName)).isTrue();
     }
