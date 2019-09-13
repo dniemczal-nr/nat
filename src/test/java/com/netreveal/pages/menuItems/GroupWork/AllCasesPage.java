@@ -89,11 +89,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isAssignToMeButtonPresent() {
-        try {
-            return utils.isElementPresent(assignToMe);
-        } catch (Exception e) {
-            return false;
-        }
+        return utils.isElementPresent(assignToMe);
     }
 
     public void clickOnCaseName() {
@@ -102,18 +98,14 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public boolean isAppropriateCaseIdPresent() {
         String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("caseId") + "')]";
-        try {
-            long startTime = System.currentTimeMillis();
-            while ((System.currentTimeMillis() - startTime) < 360000) {
-                driver.navigate().refresh();
-                waits.waitForElementVisibility(getHeader());
-                if (utils.isElementPresent(By.xpath(path))) {
-                    return true;
-                }
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 360000) {
+            driver.navigate().refresh();
+            waits.waitForElementVisibility(getHeader());
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
             }
-            return false;
-        } catch (Exception e) {
-            return false;
         }
+        return false;
     }
 }

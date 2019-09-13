@@ -32,9 +32,9 @@ Feature: Change Case Status Per User
     Examples:
       | user        | status                     |
       | admin       | Proposed as Not Suspicious |
-      | admin       | Proposed as Suspicious     |
-      | aml_officer | Proposed as Not Suspicious |
-      | aml_officer | Proposed as Suspicious     |
+#      | admin       | Proposed as Suspicious     |
+#      | aml_officer | Proposed as Not Suspicious |
+#      | aml_officer | Proposed as Suspicious     |
 
 
   @AML_CASE_WORKFLOW_ACTION_14

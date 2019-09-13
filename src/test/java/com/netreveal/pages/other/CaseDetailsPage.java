@@ -236,36 +236,32 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCorrectButtonPresent(String action) {
-        try {
-            switch (action.toLowerCase()) {
-                case "propose as suspicious":
-                    if (utils.isElementPresent(proposeAsSuspiciousButton)) {
-                        return true;
-                    }
-                    break;
-                case "propose as not suspicious":
-                    if (utils.isElementPresent(proposeAsNotSuspiciousButton)) {
-                        return true;
-                    }
-                    break;
-                case "reopen":
-                    if (utils.isElementPresent(reopenButtonStatusProposedAsSuspicious)
-                            || utils.isElementPresent(reopenButtonStatusProposedAsNotSuspicious)) {
-                        return true;
-                    }
-                    break;
-                case "store as not suspicious":
-                    if (utils.isElementPresent(storeAsNotSuspiciousButton)) {
-                        return true;
-                    }
-                    break;
-                default:
-                    System.out.println("Action not found");
-            }
-            return false;
-        } catch (Exception e) {
-            return false;
+        switch (action.toLowerCase()) {
+            case "propose as suspicious":
+                if (utils.isElementPresent(proposeAsSuspiciousButton)) {
+                    return true;
+                }
+                break;
+            case "propose as not suspicious":
+                if (utils.isElementPresent(proposeAsNotSuspiciousButton)) {
+                    return true;
+                }
+                break;
+            case "reopen":
+                if (utils.isElementPresent(reopenButtonStatusProposedAsSuspicious)
+                        || utils.isElementPresent(reopenButtonStatusProposedAsNotSuspicious)) {
+                    return true;
+                }
+                break;
+            case "store as not suspicious":
+                if (utils.isElementPresent(storeAsNotSuspiciousButton)) {
+                    return true;
+                }
+                break;
+            default:
+                System.out.println("Action not found");
         }
+        return false;
     }
 
     public void getCaseIdFromMainContent() {
@@ -295,18 +291,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isTextEnteredDuringEditionPresent() {
         String updatedDescriptionFieldPath = "//textarea[contains(text(),'" + sampleText + "')]";
-        try {
-            return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
-        } catch (Exception e) {
-            return false;
-        }
+        return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
     }
 
     public boolean isUpdateCaseDetailsButtonPresent() {
-        try {
-            return utils.isElementPresent(updateCaseDetailsButton);
-        } catch (Exception e) {
-            return false;
-        }
+        return utils.isElementPresent(updateCaseDetailsButton);
     }
 }

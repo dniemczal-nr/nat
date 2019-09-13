@@ -36,26 +36,14 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public boolean isCreateNewCaseOptionPresent() {
-        try {
-            return buttonCreateCase.isEnabled();
-        } catch (Exception e) {
-            return false;
-        }
+        return utils.isElementPresent(buttonCreateCase);
     }
 
     public boolean isAllCasesOptionPresent() {
-        try {
-            return buttonAllCases.isEnabled();
-        } catch (Exception e) {
-            return false;
-        }
+        return utils.isElementPresent(buttonAllCases);
     }
 
     public boolean isGroupWorkOptionPresent() {
-        try {
-            return buttonGroupWork.isEnabled();
-        } catch (Exception e) {
-            return false;
-        }
+        return utils.isElementPresent(buttonGroupWork);
     }
 }
