@@ -472,7 +472,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-<<<<<<< HEAD
     /**
      * Function which allows to use dynamic filter on the result section of search screen
      */
@@ -524,7 +523,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-=======
     public void chooseFirstAlert() {
         waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection);
     }
@@ -537,5 +535,4 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         commentField.sendKeys("BEAST comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
->>>>>>> c26ee567e381a7f63a13cc360937e75448a1ea93
 }

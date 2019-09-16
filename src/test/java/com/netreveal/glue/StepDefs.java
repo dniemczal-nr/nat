@@ -444,7 +444,7 @@ public class StepDefs {
     }
 
     @Then("^I dynamically filter based on All Alerts:$")
-    public void iDynamicallyFilterBasedOnTheColumnOnFromAllAlerts(DataTable dataTable) {
+    public void iDynamicallyFilterBasedOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
@@ -606,15 +606,6 @@ public class StepDefs {
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option) {
         searchCasePage = SearchCasePage.initSearchCasePage();
         assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
-    @When("^I am providing and submitting a search criteria on My Cases:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnMyCases(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setMyCasesList(list);
-        myCasesPage = MyCasesPage.initMyCasesPage();
-        myCasesPage.fillMyCasesFields(simpleSupport.getMyCases());
     }
 
     @When("^I click on \"(.*)\" alert link on My Cases$")
@@ -1103,13 +1094,13 @@ public class StepDefs {
         alertDetailsManualPage.comeBackToAllAlertsPage();
     }
 
-    @When("^I am providing and submitting a search criteria on My Cases:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnMyCases(DataTable dataTable) {
+    @When("^I am providing a search criteria on My Cases:$")
+    public void iAmProvidingASearchCriteriaOnMyCases(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyCasesList(list);
         myCasesPage = MyCasesPage.initMyCasesPage();
-        myCasesPage.fillMyAlertsFields(simpleSupport.getMyCases());
+        myCasesPage.fillMyCasesFields(simpleSupport.getMyCases());
         myCasesPage.clickSearch();
     }
 

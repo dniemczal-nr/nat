@@ -71,9 +71,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
             + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
     private WebElement scenarioNamePopupMessage;
 
-    @FindBy(xpath = "//*[@id=\"outerSectionEIM_MyAlertsSearch_6\"]/ul/li[1]/a")
-    private WebElement maximiseButton;
-
     @FindBy(id = "EIM_MyAlertsSearch_6__DOMAIN_ID")
     private WebElement typeSubTypeDropDown;
 
@@ -290,7 +287,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void maximiseSearchWindow() {
-        waits.waitForElementToBeClickableAndClick(maximiseButton);
+        waits.waitForElementToBeClickableAndClick(minMaxButton);
     }
 
     public void maximiseLinkedToSection() {
