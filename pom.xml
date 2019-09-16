@@ -120,11 +120,11 @@
             <artifactId>tika-core</artifactId>
             <version>1.14</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>com.oracle</groupId>-->
-<!--            <artifactId>ojdbc8</artifactId>-->
-<!--            <version>12.2.0.1</version>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>com.oracle</groupId>
+            <artifactId>ojdbc8</artifactId>
+            <version>12.2.0.1</version>
+        </dependency>
     </dependencies>
     <repositories>
         <repository>
