@@ -608,6 +608,15 @@ public class StepDefs {
         assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
+    @When("^I am providing a search criteria on My Cases:$")
+    public void iAmProvidingASearchCriteriaOnMyCases(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMyCasesList(list);
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        myCasesPage.fillMyCasesFields(simpleSupport.getMyCases());
+    }
+
     @When("^I click on \"(.*)\" alert link on My Cases$")
     public void iClickOnAlertLinkOnMyCases(String row) {
         myCasesPage.openAlertFromListWithRow(row);
@@ -1094,13 +1103,13 @@ public class StepDefs {
         alertDetailsManualPage.comeBackToAllAlertsPage();
     }
 
-    @When("^I am providing a search criteria on My Cases:$")
-    public void iAmProvidingASearchCriteriaOnMyCases(DataTable dataTable) {
+    @When("^I am providing and submitting a search criteria on My Cases:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnMyCases(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyCasesList(list);
         myCasesPage = MyCasesPage.initMyCasesPage();
-        myCasesPage.fillMyCasesFields(simpleSupport.getMyCases());
+        myCasesPage.fillMyAlertsFields(simpleSupport.getMyCases());
         myCasesPage.clickSearch();
     }
 
