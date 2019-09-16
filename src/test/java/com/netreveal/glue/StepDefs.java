@@ -135,6 +135,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataGroupDelegateUsername(),
                         Config.getUserDataGroupDelegatePassword());
                 break;
+            case "quality_assurance_local":
+                loginPage.loginToNetReveal(Config.getUserDataQualityAssuranceLocalUsername(),
+                        Config.getUserDataQualityAssuranceLocalPassword());
+                break;
             case "quality_assurance":
                 loginPage.loginToNetReveal(Config.getUserDataQualityAssuranceUsername(),
                         Config.getUserDataQualityAssurancePassword());
@@ -610,8 +614,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyCasesList(list);
         myCasesPage = MyCasesPage.initMyCasesPage();
-        myCasesPage.fillMyAlertsFields(simpleSupport.getMyCases());
-        myCasesPage.clickSearch();
+        myCasesPage.fillMyCasesFields(simpleSupport.getMyCases());
     }
 
     @When("^I click on \"(.*)\" alert link on My Cases$")
@@ -970,5 +973,161 @@ public class StepDefs {
             default:
                 break;
         }
+    }
+
+    @Then("^I create case with following data and save:$")
+    public void iCreateCaseWithFollowingDataAndSave(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
+    }
+
+    @Then("^I see successfully created Case$")
+    public void iSeeSuccessfullyCreatedCase() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.verifyCaseCreatedSuccessfully());
+    }
+
+    @Then("^I assert that case cannot be create$")
+    public void iAssertThatCaseCannotBeCreate() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isCreateNewCaseOptionPresent()).isFalse();
+    }
+
+    @Then("^I am searching for all Cases in status \"(.*)\" on All Cases Page$")
+    public void iAmSearchingForAllCasesInStatusOnAllCasesPage(String status) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.openSupplementaryAttributesSection();
+        allCasesPage.selectStatus(status);
+        allCasesPage.clickSearch();
+    }
+
+    @When("^I am clicking on Assign To Me text to assign Case")
+    public void iAmClickingOnAssignToMeTextToAssignCase() {
+        allCasesPage.assignToMeCase();
+    }
+
+    @Then("^I assert that Case is Assigned to \"(.*)\"$")
+    public void iAssertThatCaseIsAssignedTo(String assignment) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.openCaseManagementSection();
+        assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
+    }
+
+    @Then("^I am not able to access all cases as business group accessed from a Home Page$")
+    public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isAllCasesOptionPresent()).isFalse();
+    }
+
+    @Then("^I am not able to assign cases to me accessed from a All Cases Page$")
+    public void iAmNotAbleToAssignCasesToMeAccessedFromAAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isAssignToMeButtonPresent()).isFalse();
+    }
+
+    @When("^I am clicking on Case Name to see Case Details$")
+    public void iAmClickingOnCaseNameToSeeCaseDetails() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickOnCaseName();
+    }
+
+    @Then("^I select key action type: \"(.*)\" depending on the status \"(.*)\"$")
+    public void iSelectKeyActionTypeDependingOnTheStatus(String action, String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectCaseAction(action, status);
+    }
+
+    @Then("^I enter the comment on Action Comment Section for action \"(.*)\" on Case Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionForActionOnCaseDetailsPage(String action) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillCommentField(action);
+    }
+
+    @Then("^The Case status should be: \"(.*)\"$")
+    public void theCaseStatusShouldBe(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @Then("^I am not able to select key action type: \"(.*)\"$")
+    public void andINotAbleToSelectKeyActionType(String action) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrectButtonPresent(action)).isFalse();
+    }
+
+    @When("^I am getting Case ID from main content$")
+    public void iAmGettingCaseIdFromMainContent() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getCaseIdFromMainContent();
+    }
+
+    @Then("^I assert that Case with correct ID is displayed$")
+    public void iAmSearchingCaseWithCorrectIDIsDisplayed() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isAppropriateCaseIdPresent()).isTrue();
+    }
+
+    @When("^I am searching for all Cases in status \"(.*)\" without open Supplementary Attributes Section$")
+    public void iAmSearchingForAllCasesInStatusWithoutOpenSupplementaryAttributesSection(String status) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectStatus(status);
+        allCasesPage.clickSearch();
+    }
+
+    @When("^I am linking Alert to current Case$")
+    public void iAmLinkingAlertToCurrentCase() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlert();
+        allAlertsPage.linkAlertToCurrentCase();
+        allAlertsPage.provideLinkActionComment();
+    }
+
+    @Then("^I am checking if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab$")
+    public void iAmCheckingIfCaseHasAppropriateAlertWithCorrectStatusInCurrentAlertsTab(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAppropriateLinkdAlertStatusPresent(status)).isTrue();
+    }
+
+    @When("^I am getting Alert ID from main content$")
+    public void iAmGettingAlertIDFromMainContent() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getAlertIdFromMainContent();
+    }
+
+    @Then("^Come back to All Alerts page$")
+    public void comeBackToAllAlertsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.comeBackToAllAlertsPage();
+    }
+
+    @When("^I am providing and submitting a search criteria on My Cases:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnMyCases(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMyCasesList(list);
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        myCasesPage.fillMyAlertsFields(simpleSupport.getMyCases());
+        myCasesPage.clickSearch();
+    }
+
+    @When("^I am updating description area with text on Case Details Page$")
+    public void iAmUpdatingDescriptionAreaWithTextOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillDescriptionField();
+    }
+
+    @Then("^I assert that description area contains text entered during the edition on Case Details Page$")
+    public void iAssertThatDescriptionAreaContainsTextEnteredDuringTheEditionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isTextEnteredDuringEditionPresent()).isTrue();
+    }
+
+    @Then("^I assert that there is no Update Case Details Button on Case Details Page$")
+    public void iAssertThatThereIsNoUpdateCaseDetailsButtonOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isUpdateCaseDetailsButtonPresent()).isFalse();
     }
 }

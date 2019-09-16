@@ -137,6 +137,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_RcaFlag_2_filterCell_0")
     private WebElement rcaFilterCell;
 
+    @FindBy(xpath = "//input[@name='checkedRow3927']")
+    private WebElement checkboxButtonOnMatchingAlertsSection;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2EIM_LinkAlertToCurrentCase_1_26_spanicon")
+    private WebElement linkAlertToCurrentCaseButton;
+
+    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
+    private WebElement commentField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement saveButton;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -460,6 +472,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+<<<<<<< HEAD
     /**
      * Function which allows to use dynamic filter on the result section of search screen
      */
@@ -511,4 +524,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+=======
+    public void chooseFirstAlert() {
+        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection);
+    }
+
+    public void linkAlertToCurrentCase() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToCurrentCaseButton);
+    }
+
+    public void provideLinkActionComment() {
+        commentField.sendKeys("BEAST comment");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+>>>>>>> c26ee567e381a7f63a13cc360937e75448a1ea93
 }
