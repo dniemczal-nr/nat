@@ -54,10 +54,10 @@ Feature: 25 Give Outcome
     Then I log out
 
     Examples:
-      | User                                      |
-      | WLM Real-Time L1 Investigator (4-eyes ON) |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-#      | WLM Real-Time L1 Investigator 4-eyes Required |
+      | User                                          |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
+      | WLM Real-Time L1 Investigator 4-eyes Required |
 
   @25-2
   @BasePlat
@@ -73,6 +73,7 @@ Feature: 25 Give Outcome
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Type/Sub-Type          | Filtering Transactions |
@@ -81,7 +82,7 @@ Feature: 25 Give Outcome
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
       | Message ID             | EBE000320-627#4Matches |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert without provided outcomes from the search results list
     Then I can see Outcome section on Alert Details screen
     When I provide following outcomes "<Outcomes>" and I assure that "<Action>" action cannot be performed for each outcome except the last
     And I go to Alert Details tab
@@ -93,33 +94,33 @@ Feature: 25 Give Outcome
     Then I log out
 
     Examples:
-      | User                                      | Action  | Status After     | Outcomes                                                                                                            |
-      | WLM Real-Time L1 Investigator (4-eyes ON) | Release | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | User                                          | Action   | Status After     | Outcomes                                                                                                            |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+
+      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
 
   @25-3
   @BasePlat
@@ -135,6 +136,7 @@ Feature: 25 Give Outcome
     When I log into NetReveal as "WLM Real-Time L1 Investigator (4-eyes ON)"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Type/Sub-Type          | Filtering Transactions |
@@ -150,8 +152,7 @@ Feature: 25 Give Outcome
       | NSI - Individual mismatch   |
       | NSV - Entity not Vessel     |
       | Escalate to L2              |
-    And I go to EIM: screen by clicking on "Release" button
-    Then I can see error "" on alert details screen
+    Then I cannot see "Release" button in Key Actions sections on Alert Details Screen
     When I am on Main Menu
     Then I log out
 
@@ -169,6 +170,7 @@ Feature: 25 Give Outcome
     When I log into NetReveal as "WLM Real-Time L1 Investigator (4-eyes OFF)"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Type/Sub-Type          | Filtering Transactions |
@@ -206,6 +208,7 @@ Feature: 25 Give Outcome
     When I log into NetReveal as "WLM Real-Time L1 Investigator (4-eyes ON)"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Type/Sub-Type          | Filtering Transactions |
@@ -226,11 +229,11 @@ Feature: 25 Give Outcome
     Then I log out
 
     Examples:
-      | Outcomes                                                                                                                                       |
-      | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch, Escalate to L2            |
-      | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity,NSE - Location not entity, Escalate to L2                       |
-      | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch,   Escalate to L2                       |
-      | NSL - Individual not Location, NSL - Location mismatch, Escalate to L2, NSL - Individual not Location, NSL - Location mismatch, Escalate to L2 |
+      | Outcomes                                                                                                                            |
+      | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch, Escalate to L2 |
+      | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity, Escalate to L2           |
+      | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch, Escalate to L2              |
+      | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch, Escalate to L2      |
 
   @25-7
   @BasePlat

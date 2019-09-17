@@ -459,4 +459,10 @@ public class Utils extends BasePage<Utils> {
             minmaxButton.click();
         }
     }
+
+    public boolean isSectionMaximised(WebElement section) {
+        WebElement minmaxButton = section.findElement(By.className("minMaxButton"));
+        waits.waitForElementToBeClickable(minmaxButton);
+        return minmaxButton.getAttribute("title").equals("Maximise");
+    }
 }

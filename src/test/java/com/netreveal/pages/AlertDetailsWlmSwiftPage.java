@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -90,11 +91,17 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "outerSectionWLM_AlertDetailsAllMatches_EimInt_v46_1")
     private WebElement allMatchesSection;
 
+    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_1tab")
+    private WebElement allMatchesTab;
+
     @FindBy(id = "WLM_AlertAuditLog_EimInt_v46_1tab")
     private WebElement auditLogTab;
 
     @FindBy(xpath = "//*[@id=\"WLM_AlertAuditLog_EimInt_v46_1_listTable\"]//tbody")
     private WebElement auditLogTable;
+
+    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable_processing")
+    private WebElement wlmProcessing;
 
 
     public String getAlertsId() {
@@ -112,6 +119,15 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         waits.waitForElementVisibility(bottomKeyActionSection);
         try {
             return utils.isElementPresent(bottomKeyActionSection.findElement(By.linkText(buttonText)));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isKeyActionButtonDisplayedOnTopSection(String buttonText) {
+        waits.waitForElementVisibility(topKeyActionSection);
+        try {
+            return utils.isElementPresent(topKeyActionSection.findElement(By.linkText(buttonText)));
         } catch (Exception e) {
             return false;
         }
@@ -239,7 +255,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     public List<String> getOutcomeOptions() {
         Select select = new Select(outcomeDropdown);
-        System.out.println("Outcomes from dropdown");
         return select.getOptions()
                 .stream()
                 .map(WebElement::getText)
@@ -264,7 +279,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     public int getNumberOfMatches() {
-        maximizeSection("All Matches Section");
         return allMatchesTable.findElements(By.tagName("tr")).size();
     }
 
@@ -274,6 +288,39 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         utils.selectElementByVisibleText(outcomeDropdown, outcome);
         utils.fillTextField(outcomeTextBox, comment);
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
+        if (isTabSelected("All Matches tab") & utils.isSectionMaximised(allMatchesSection)) {
+            System.out.println("Wait for WLM processing");
+            waitForAllMatchesWlmProcessing();
+        }
+    }
+
+    private boolean isTabSelected(String tab) {
+        boolean isSelected = false;
+        switch (tab) {
+            case "All Matches tab":
+                isSelected = Color.fromString(allMatchesTab.getCssValue("color")).asHex().equals("#ffffff");
+                break;
+            default:
+                throw new IllegalArgumentException("Could not find tab");
+        }
+        return isSelected;
+    }
+
+    public void pickWatchlistEntry(int rowNumber) {
+        waits.waitForElementVisibility(allMatchesTable);
+        List<WebElement> watchlistEntriesIds = allMatchesTable.findElements(By.xpath("./tr//td"
+                + "[contains(@class, \"MATCH_ROW_ID\")]/a"));
+        waits.waitForElementToBeClickable(watchlistEntriesIds.get(rowNumber));
+        watchlistEntriesIds.get(rowNumber).click();
+        waitForAllMatchesWlmProcessing();
+    }
+
+    private void waitForAllMatchesWlmProcessing() {
+        try {
+            waits.waitForElementVisibility(wlmProcessing, 10);
+            waits.waitForElementInvisibility(wlmProcessing);
+        } catch (Exception ignored) {
+        }
     }
 
     public boolean areReasonInAuditLog(List<String> expectedReasons) {
@@ -285,5 +332,14 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 .collect(Collectors.toList());
         Collections.reverse(auditLogReasons);
         return expectedReasons.equals(auditLogReasons);
+    }
+
+    public boolean areOutcomesInAllMatches(List<String> outcomesList) {
+        return allMatchesTable.findElements(By.xpath("//tr//td[@class"
+                + " = \" MATCH_OUTCOME\"]")).stream()
+                .map(WebElement::getText)
+                .map(outcome -> outcome.replace("–", "-").trim())
+                .collect(Collectors.toList())
+                .equals(outcomesList);
     }
 }
