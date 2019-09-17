@@ -1,12 +1,12 @@
 #mvn clean verify -Dtags="@TC_PERMISSION_06" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
 #@NetRevealSanity
 #@NoWLM
 #@MainMenu
-#@Permission
+@PermissionEn
 @NetReveal
 @NetRevealCasa
 @P1
+@ignore
 
 Feature: Profile access
 
@@ -28,7 +28,6 @@ Feature: Profile access
       | Workflow Configurator                                      | visible |
       | Services Manager                                           | visible |
       | Command And Control                                        | visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_ADMIN_IT_02
@@ -39,8 +38,6 @@ Feature: Profile access
       | menuItem                               | status      |
       | Administration->Authentication->Users  | not visible |
       | Administration->Authentication->Groups | not visible |
-
-    And I am on Main Menu
     And I am logging out
 
   @TC_AUDIT_01
@@ -64,9 +61,7 @@ Feature: Profile access
       | Back Office->Events                       | visible |
       | Command And Control                       | visible |
       | Command And Control->Report Builder       | visible |
-    And I am on Main Menu
     And I am logging out
-
 
   @TC_ADMIN_SF_01
   Scenario: TC_ADMIN_SF_01
@@ -102,17 +97,18 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | visible |
       | Administration->Queuing and Routing->Manage Expressions            | visible |
       | Administration->Queuing and Routing->Reload Configuration          | visible |
-    And I am on Main Menu
     And I am logging out
-
 
   @TC_ADMIN_SF_02
   Scenario: TC_ADMIN_SF_02
     When I log into NetReveal as "Administrateur SF"
     And I am on Main Menu
     Then I assert that menu items are:
-      | menuItem | status |
-    And I am on Main Menu
+      | menuItem      | status      |
+      | Customer data | not visible |
+      | Account data  | not visible |
+      | Alerts data   | not visible |
+      | Cases data    | not visible |
     And I am logging out
 
   @TC_ADMIN_US_01
@@ -123,7 +119,6 @@ Feature: Profile access
       | menuItem                               | status  |
       | Administration->Authentication->Users  | visible |
       | Administration->Authentication->Groups | visible |
-    And I am on Main Menu
     And I am logging out
 
 
@@ -140,7 +135,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Reload Configuration  | not visible |
       | Application Builder                                        | not visible |
       | Workflow Configurator                                      | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_01
@@ -157,7 +151,6 @@ Feature: Profile access
       | Command And Control->Export Configuration | visible |
       | Command And Control->Import Configuration | visible |
       | Command And Control->Reload Configuration | visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_02
@@ -195,7 +188,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | visible |
       | Administration->Queuing and Routing->Manage Expression             | visible |
       | Administration->Queuing and Routing->Reload Configuration          | visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_03
@@ -203,24 +195,23 @@ Feature: Profile access
     When I log into NetReveal as "Auditeur"
     And I am on Main Menu
     Then I assert that menu items are:
-      | menuItem                                                           | status  |
-      | Change Password                                                    | visible |
-      | Logout                                                             | visible |
-      | Group Work                                                         | visible |
-      | Group Work->All Alerts                                             | visible |
-      | Group Work->All Cases                                              | visible |
-      | Group Work->All Case Groups                                        | visible |
-      | Back Office                                                        | visible |
-      | Back Office->Subjects                                              | visible |
-      | Back Office->Subjects->Customers                                   | visible |
-      | Back Office->Subjects->Connected Parties                           | visible |
-      | Back Office->Subjects->Counterparties                              | visible |
-      | Back Office->Accounts                                              | visible |
-      | Back Office->Transactions                                          | visible |
-      | Back Office->Events                                                | visible |
-      | Command And Control                                                | visible |
-      | Command And Control->Report Builder                                | visible |
-    And I am on Main Menu
+      | menuItem                                 | status  |
+      | Change Password                          | visible |
+      | Logout                                   | visible |
+      | Group Work                               | visible |
+      | Group Work->All Alerts                   | visible |
+      | Group Work->All Cases                    | visible |
+      | Group Work->All Case Groups              | visible |
+      | Back Office                              | visible |
+      | Back Office->Subjects                    | visible |
+      | Back Office->Subjects->Customers         | visible |
+      | Back Office->Subjects->Connected Parties | visible |
+      | Back Office->Subjects->Counterparties    | visible |
+      | Back Office->Accounts                    | visible |
+      | Back Office->Transactions                | visible |
+      | Back Office->Events                      | visible |
+      | Command And Control                      | visible |
+      | Command And Control->Report Builder      | visible |
     And I am logging out
 
   @TC_PERMISSION_04
@@ -228,49 +219,48 @@ Feature: Profile access
     When I log into NetReveal as "Investigateur N1"
     And I am on Main Menu
     Then I assert that menu items are:
-      | menuItem                                                           | status  |
-      | Home Page                                                          | visible |
-      | Change Password                                                    | visible |
-      | Logout                                                             | visible |
-      | My Work                                                            | visible |
-      | My Work->Home                                                      | visible |
-      | My Work->My Alerts                                                 | visible |
-      | My Work->My Alerts->My Active Alerts                               | visible |
-      | My Work->My Alerts->Create Alert                                   | visible |
-      | My Work->Get Next Alert                                            | visible |
-      | My Work->My Cases                                                  | visible |
-      | My Work->My Cases->My Active Cases                                 | visible |
-      | My Work->My Cases->Create Case                                     | visible |
-      | My Work->My Case Groups->My Case Groups                            | visible |
-      | My Work->My Case Groups->Create Case Group                         | visible |
-      | My Work->My Tasks                                                  | visible |
-      | My Work->My Tasks->Daily View                                      | visible |
-      | My Work->My Tasks->Weekly View                                     | visible |
-      | My Work->My Tasks->Overdue                                         | visible |
-      | My Work->My Delegated Tasks                                        | visible |
-      | My Work->My Delegated Tasks->Daily View                            | visible |
-      | My Work->My Delegated Tasks->Weekly View                           | visible |
-      | My Work->My Delegated Tasks->Overdue                               | visible |
-      | My Work->My Notifications                                          | visible |
-      | My Work->My Notifications->Inbox                                   | visible |
-      | My Work->My Notifications->Sent Items                              | visible |
-      | My Work->My Notifications->Deleted Items                           | visible |
-      | Group Work                                                         | visible |
-      | Group Work->All Alerts                                             | visible |
-      | Group Work->All WLM Alerts by Identifier                           | visible |
-      | Group Work->All Cases                                              | visible |
-      | Group Work->All Case Groups                                        | visible |
-      | Back Office                                                        | visible |
-      | Back Office->Subjects                                              | visible |
-      | Back Office->Subjects->Customers                                   | visible |
-      | Back Office->Subjects->Connected Parties                           | visible |
-      | Back Office->Subjects->Counterparties                              | visible |
-      | Back Office->Accounts                                              | visible |
-      | Back Office->Transactions                                          | visible |
-      | Back Office->Events                                                | visible |
-      | Command And Control                                                | visible |
-      | Command And Control->Report Builder                                | visible |
-    And I am on Main Menu
+      | menuItem                                   | status  |
+      | Home Page                                  | visible |
+      | Change Password                            | visible |
+      | Logout                                     | visible |
+      | My Work                                    | visible |
+      | My Work->Home                              | visible |
+      | My Work->My Alerts                         | visible |
+      | My Work->My Alerts->My Active Alerts       | visible |
+      | My Work->My Alerts->Create Alert           | visible |
+      | My Work->Get Next Alert                    | visible |
+      | My Work->My Cases                          | visible |
+      | My Work->My Cases->My Active Cases         | visible |
+      | My Work->My Cases->Create Case             | visible |
+      | My Work->My Case Groups->My Case Groups    | visible |
+      | My Work->My Case Groups->Create Case Group | visible |
+      | My Work->My Tasks                          | visible |
+      | My Work->My Tasks->Daily View              | visible |
+      | My Work->My Tasks->Weekly View             | visible |
+      | My Work->My Tasks->Overdue                 | visible |
+      | My Work->My Delegated Tasks                | visible |
+      | My Work->My Delegated Tasks->Daily View    | visible |
+      | My Work->My Delegated Tasks->Weekly View   | visible |
+      | My Work->My Delegated Tasks->Overdue       | visible |
+      | My Work->My Notifications                  | visible |
+      | My Work->My Notifications->Inbox           | visible |
+      | My Work->My Notifications->Sent Items      | visible |
+      | My Work->My Notifications->Deleted Items   | visible |
+      | Group Work                                 | visible |
+      | Group Work->All Alerts                     | visible |
+      | Group Work->All WLM Alerts by Identifier   | visible |
+      | Group Work->All Cases                      | visible |
+      | Group Work->All Case Groups                | visible |
+      | Back Office                                | visible |
+      | Back Office->Subjects                      | visible |
+      | Back Office->Subjects->Customers           | visible |
+      | Back Office->Subjects->Connected Parties   | visible |
+      | Back Office->Subjects->Counterparties      | visible |
+      | Back Office->Accounts                      | visible |
+      | Back Office->Transactions                  | visible |
+      | Back Office->Events                        | visible |
+      | Command And Control                        | visible |
+      | Command And Control->Report Builder        | visible |
     And I am logging out
 
   @TC_PERMISSION_05
@@ -278,32 +268,31 @@ Feature: Profile access
     When I log into NetReveal as "Investigateur N2"
     And I am on Main Menu
     Then I assert that menu items are:
-      | menuItem                                                           | status  |
-      | Home Page                                                          | visible |
-      | Change Password                                                    | visible |
-      | Logout                                                             | visible |
-      | My Work                                                            | visible |
-      | My Work->Home                                                      | visible |
-      | My Work->My Alerts                                                 | visible |
-      | My Work->My Alerts->My Active Alerts                               | visible |
-      | My Work->My Alerts->Create Alert                                   | visible |
-      | My Work->Get Next Alert                                            | visible |
-      | My Work->My Cases                                                  | visible |
-      | My Work->My Cases->My Active Cases                                 | visible |
-      | My Work->My Cases->Create Case                                     | visible |
-      | My Work->My Case Groups->My Case Groups                            | visible |
-      | My Work->My Case Groups->Create Case Group                         | visible |
-      | My Work->My Tasks                                                  | visible |
-      | My Work->My Tasks->Daily View                                      | visible |
-      | My Work->My Tasks->Weekly View                                     | visible |
-      | My Work->My Tasks->Overdue                                         | visible |
-      | My Work->My Delegated Tasks                                        | visible |
-      | My Work->My Delegated Tasks->Daily View                            | visible |
-      | My Work->My Delegated Tasks->Weekly View                           | visible |
-      | My Work->My Delegated Tasks->Overdue                               | visible |
-      | My Work->My Notifications                                          | visible |
-      | My Work->My Notifications->Inbox                                   | visible |
-    And I am on Main Menu
+      | menuItem                                   | status  |
+      | Home Page                                  | visible |
+      | Change Password                            | visible |
+      | Logout                                     | visible |
+      | My Work                                    | visible |
+      | My Work->Home                              | visible |
+      | My Work->My Alerts                         | visible |
+      | My Work->My Alerts->My Active Alerts       | visible |
+      | My Work->My Alerts->Create Alert           | visible |
+      | My Work->Get Next Alert                    | visible |
+      | My Work->My Cases                          | visible |
+      | My Work->My Cases->My Active Cases         | visible |
+      | My Work->My Cases->Create Case             | visible |
+      | My Work->My Case Groups->My Case Groups    | visible |
+      | My Work->My Case Groups->Create Case Group | visible |
+      | My Work->My Tasks                          | visible |
+      | My Work->My Tasks->Daily View              | visible |
+      | My Work->My Tasks->Weekly View             | visible |
+      | My Work->My Tasks->Overdue                 | visible |
+      | My Work->My Delegated Tasks                | visible |
+      | My Work->My Delegated Tasks->Daily View    | visible |
+      | My Work->My Delegated Tasks->Weekly View   | visible |
+      | My Work->My Delegated Tasks->Overdue       | visible |
+      | My Work->My Notifications                  | visible |
+      | My Work->My Notifications->Inbox           | visible |
     And I am logging out
 
   @TC_PERMISSION_06
@@ -367,7 +356,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | not visible |
       | Administration->Queuing and Routing->Manage Expression             | not visible |
       | Administration->Queuing and Routing->Reload Configuration          | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_07
@@ -402,7 +390,6 @@ Feature: Profile access
       | Group Work->All WLM Alerts by Identifier   | not visible |
       | Group Work->All Cases                      | not visible |
       | Group Work->All Case Groups                | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_08
@@ -461,7 +448,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | not visible |
       | Administration->Queuing and Routing->Manage Expression             | not visible |
       | Administration->Queuing and Routing->Reload Configuration          | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_09
@@ -498,7 +484,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules | not visible |
       | Administration->Queuing and Routing->Manage Expression     | not visible |
       | Administration->Queuing and Routing->Reload Configuration  | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_PERMISSION_10
@@ -515,7 +500,7 @@ Feature: Profile access
       | Scenario Manager - CDD->Risk Model Admin                           | not visible |
       | Scenario Manager - CDD->Scenario Manager                           | not visible |
       | Scenario Manager - CDD->Shared List Management                     | not visible |
-      | Scenario Manager - CDD-> Rescore All                               | not visible |
+      | Scenario Manager - CDD->Rescore All                                | not visible |
       | Watchlist Manager                                                  | not visible |
       | Watchlist Manager->Lists                                           | not visible |
       | Watchlist Manager->Administration                                  | not visible |
@@ -532,7 +517,6 @@ Feature: Profile access
       | Administration->Queuing and Routing->Manage Workflow Rules         | not visible |
       | Administration->Queuing and Routing->Manage Expression             | not visible |
       | Administration->Queuing and Routing->Reload Configuration          | not visible |
-    And I am on Main Menu
     And I am logging out
 
   @TC_AUDIT_02
@@ -543,6 +527,8 @@ Feature: Profile access
     And I open first available alert
     Then I assert that access to Alert actions is forbidden
     And I assert that modification of alert fields is forbidden
+    And I am on Main Menu
+    And I am logging out
 
   @TC_AUDIT_03
   Scenario: TC_AUDIT_03
@@ -552,3 +538,5 @@ Feature: Profile access
     And I open first available case
     Then I assert that access to Case data is forbidden
     And I assert that modification of Case fields is forbidden
+    And I am on Main Menu
+    And I am logging out
