@@ -16,32 +16,40 @@ Feature: NetReveal Menu Items test
     And I am on Main Menu
     And I am logging out
     Examples:
-      | page                                         | title                   |
-      | My Work->Home                                | Homepage                |
-      | My Work->My Alerts->My Active Alerts         | EIM: My Alerts          |
-      | My Work->My Alerts->Create Level 1 Alert     | EIM: Create Alert       |
-      | My Work->My Alerts->Create Level 2 Alert     | EIM: Create Alert       |
-      | My Work->Get Next Alert                      |                         |
-      | My Work->My Cases->My Active Cases           | EIM: My Cases           |
-   #   | My Work->My Cases->Create Case                               | EIM: Create Case                         |
-      | My Work->My Minor Groups->My Minor Groups    | EIM: My Minor Groups    |
-      | My Work->My Minor Groups->Create Minor Group | EIM: Create Minor Group |
-  #    | My Work->My Tasks->Daily View                                | EIM: My Tasks                            |
-  #    | My Work->My Tasks->Weekly View                               | EIM: My Tasks                            |
-  #    | My Work->My Tasks->Overdue                                   | EIM: My Tasks                            |
-  #    | My Work->My Delegated Tasks->Daily View                      | EIM: My Delegated Tasks                  |
-  #    | My Work->My Delegated Tasks->Weekly View                     | EIM: My Delegated Tasks                  |
-  #    | My Work->My Delegated Tasks->Overdue                         | EIM: My Delegated Tasks                  |
-  #    | My Work->My Notifications->Inbox                             | EIM: Notifications                       |
-  #    | My Work->My Notifications->Sent Items                        | EIM: Notifications                       |
-  #    | My Work->My Notifications->Deleted Items                     | EIM: Notifications                       |
+      | page                                         | title                 |
+      | Home Page                                    | Homepage              |
+      | Change Password                              | BGL                   |
 
-  #    | Group Work->All Alerts                                       | EIM: Search Alerts                       |
-  #    | Group Work->All Cases                                        | EIM: Search All Cases                    |
-  #    | Group Work->All Minor Groups                                 | EIM: Search Minor Groups                 |
-  #    | Group Work->All E-Files                                      | EIM: Search E-Files                      |
+      | My Work->Home                                | Homepage              |
+      | My Work->My Alerts->My Active Alerts         | My Alerts             |
+      | My Work->My Alerts->Create Alert             | Create Alert          |
+      | My Work->My Alerts->Create Level 2 Alert     | Create Alert          |
+      #| My Work->My Alerts->Create FO Alert      | Create Alert |
+      #| My Work->Get Next Alert                  | Create Alert |
+      #| My Work->Get Next Alert L1               | Create Alert |
+      #| My Work->Get Next Alert L2               | Create Alert |
+      | My Work->My Cases->My Active Cases           | My Cases              |
+      #| My Work->My Cases->Create Case           | Create Case  |
+      | My Work->My Minor Groups->My Minor Groups    | My Minor Groups       |
+      | My Work->My Minor Groups->Create Minor Group | Create Minor Group    |
+      | My Work->My Tasks->Daily View                | My Tasks              |
+      | My Work->My Tasks->Weekly View               | My Tasks              |
+      | My Work->My Tasks->Overdue                   | My Tasks              |
+      | My Work->My Delegated Tasks->Daily View      | My Delegated Tasks    |
+      | My Work->My Delegated Tasks->Weekly View     | My Delegated Tasks    |
+      | My Work->My Delegated Tasks->Overdue         | My Delegated Tasks    |
+      | My Work->My Notifications->Inbox             | Notifications         |
+      | My Work->My Notifications->Sent Items        | Notifications         |
+      | My Work->My Notifications->Deleted Items     | Notifications         |
 
-  #    | Back Office->Subjects->Counterparts / FSGs                   | EIM: Search Subjects                     |
+      | Group Work->All Alerts                       | Search Alerts         |
+      | Group Work->Alerting Subjects                | Alerting Subjects     |
+      | Group Work->All Cases                        | Search All Cases      |
+      | Group Work->Alerts Technical Closure         | Request Alert Closure |
+      #| Group Work->All E-Files                      | ??                    |
+
+      | Back Office->Subjects                        | Search Subjects       |
+      | Back Office->Subjects->Counterparts          | Search Subjects       |
   #    | Back Office->Subjects->Individuals                           | EIM: Search Subjects                     |
   #    | Back Office->Subjects->Counterparties                        | EIM: Search Subjects                     |
   #    | Back Office->Accounts                                        | EIM: Search Accounts                     |
