@@ -36,4 +36,15 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         }
         return false;
     }
+
+    public boolean checkThatRowWithCodeExists(String code) {
+        String path = "//tr[td/span[text()=\"" + code + "\"]]";
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 60000) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

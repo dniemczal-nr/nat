@@ -71,4 +71,12 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
         waits.waitForElementVisibility(countryOfAddressScoreInContributorsTable);
         return countryOfAddressScoreInContributorsTable.getText().equals(score);
     }
+
+    public boolean isCountryOfAddressExists() {
+        if (utils.isElementPresent(countryOfAddressScoreInContributorsTable)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
