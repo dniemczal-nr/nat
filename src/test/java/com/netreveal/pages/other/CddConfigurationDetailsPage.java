@@ -1,0 +1,40 @@
+package com.netreveal.pages.other;
+
+import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigurationDetailsPage> {
+    public static CddConfigurationDetailsPage initCddConfigurationDetailsPage() {
+        return new CddConfigurationDetailsPage().get();
+    }
+
+    @FindBy(id = "sys_sm_section_shared_list_detailssys_sm_button_manage_shared_list_data0_spanicon")
+    private WebElement manageData;
+
+    @FindBy(xpath = "//a[img[@id=\"fInfoListsParentNode\"]]")
+    private WebElement expandList;
+
+
+    public void openListWithName(String listName) {
+        WebElement list = driver.findElement(By.xpath("//a[text()=\"" + listName + "\"]"));
+        if (!list.isDisplayed()) {
+            expandList.click();
+        }
+        waits.waitForElementToBeClickableAndClick(list);
+        waits.waitForElementToBeClickableAndClick(manageData);
+    }
+
+    public boolean checkThatRowHasCorrectRiskWeight(String code, String weight) {
+        String path = "//tr[td/span[text()=\"" + code
+                + "\"]]/td[@id=\"SharedListDataSection_NS_2543_1730_SharedListDataSectionDiv_cell_20_3\"]";
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 60000) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return driver.findElement(By.xpath(path)).getText().equals(weight);
+            }
+        }
+        return false;
+    }
+}
