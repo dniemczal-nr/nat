@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /* This class allows you to share data between steps.
@@ -20,6 +21,16 @@ public class ScenarioDataContainer {
         caseId,
         date
     }
+
+    public ArrayList<String> getArrayList() {
+        return arrayList;
+    }
+
+    public void setArrayList(ArrayList<String> arrayList) {
+        this.arrayList = arrayList;
+    }
+
+    private static ArrayList<String> arrayList;
 
     public void newEmptyScenarioContainer() {
         scenarioContainer = new HashMap<>();
@@ -44,3 +55,4 @@ public class ScenarioDataContainer {
         scenarioContainer.remove(property);
     }
 }
+

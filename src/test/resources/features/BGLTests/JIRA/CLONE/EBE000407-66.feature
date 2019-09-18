@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@EBE000407-66" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @BGL
+@FORTIS
 @EBE000407-66
 @JIRA
 

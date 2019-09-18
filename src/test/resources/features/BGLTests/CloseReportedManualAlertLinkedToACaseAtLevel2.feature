@@ -125,8 +125,8 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     And I search for and select the case on My Active Cases tab
     And I am on case details page and I complete "Investigation" section
     Then I assert that action is visible in case audit log and has correct data:
-      | Action | Update Case Narrative |
-      # | Comment | Investigation-->test narrative|
+      | Action  | Update Case Narrative        |
+      | Comment | Investigation test narrative |
     When I am on case details page and I complete "SAR" section
     Then I assert that action is visible in case audit log and has correct data:
       | Action  | Update SAR narrative |
@@ -248,7 +248,7 @@ Scenario: D.4 Assign to me
     And I am on case details page and select "File" button
     Then I assert that action is visible in case audit log and has correct data:
       | Action  | Update Case Narrative                 |
-      #| Comment | Investigation  test narrative updated |
+      | Comment | Investigation test narrative updated |
     And I assert that action is visible in case audit log and has correct data:
       | Action  | Update SAR narrative       |
       | Comment | SAR test narrative updated |

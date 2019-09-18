@@ -1,8 +1,10 @@
 #mvn clean verify -Dtags="@EBE000407-28" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @BGL
+@FORTIS
 @EBE000407-28
 @JIRA
+
 
 Feature: EBE000407-28
   Create manual alert and assert that Rapat/TF/Priority flags and Priority Status are visible in audit log

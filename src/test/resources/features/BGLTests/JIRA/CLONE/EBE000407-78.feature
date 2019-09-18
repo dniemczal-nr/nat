@@ -48,9 +48,9 @@ Feature: EBE000407-78
     And I click save button to create new alert
     And I click Link Alert to Existing Case button from Key Actions
     And I am on Search Case Page and search and select matching case using caseName
-    And I provide reason and comment and click save button:
-      | Reason  | Linked to Existing Case (auto) |
-      | Comment | AutoTest                       |
+    #And I provide reason and comment and click save button:
+    #  | Reason  | Linked to Existing Case (auto) |
+    #  | Comment | AutoTest                       |
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab

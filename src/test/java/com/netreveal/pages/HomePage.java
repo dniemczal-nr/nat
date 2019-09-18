@@ -1,11 +1,12 @@
 package com.netreveal.pages;
 
+import com.netreveal.glue.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class HomePage extends CommonNetRevealPage<HomePage> {
@@ -53,6 +54,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_processing")
     private WebElement myActiveCasesProcessing;
 
+    @FindBy(id = "F_AML_HomePageWorkloadCases_interactiveListTable_processing")
+    private WebElement workloadCasesProcessing;
+
     @FindBy(id = "F_AML_HomePage4EyeCasestab")
     private WebElement fourEyesCasesTab;
 
@@ -86,8 +90,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
     private WebElement caseNameSarReviewCasesInputSearch;
 
-    @FindBy(xpath = "//td[contains(@id, 'CaseStatusResourceKey_filterCell' )]/select")
-    private WebElement searchCaseStatusDropdown;
+    @FindBy(xpath = "//td[contains(@id,'F_AML_HomePageCaseStatusResourceKey_filterCell')]/span/input")
+    private WebElement caseStatusInput;
 
     @FindBy(id = "sort2862_SortButton")
     private WebElement sortButtonNewEscalatedTab;
@@ -125,6 +129,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(id = "F_EIM_WorkloadL1_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AlertId_2_2_3_filterCell_0")
     private WebElement workloadL1AlertIdInputSearch;
+
+    @FindBy(xpath = "//td[contains(@id,'Status')]/span/button/span[1]")
+    private WebElement workloadL2L3StatusDropdownButton;
 
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
@@ -455,19 +462,33 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public void searchCasesOnStatus(String caseStatus) {
-        waits.waitForElementVisibility(searchCaseStatusDropdown);
-        new Select(searchCaseStatusDropdown).selectByVisibleText(caseStatus);
+        waits.waitForElementVisibility(workloadL2L3TabBody);
+        waits.waitForElementToBeClickableAndClick(workloadL2L3StatusDropdownButton);
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span/ul/li/a[contains(text(),'" + caseStatus + "')]"));
+        waits.waitForElementInvisibility(workloadCasesProcessing);
     }
 
     public void markFirstFiveCasesOnWorkloadLLSection() {
+        waits.waitForElementVisibility(workloadL2L3TabBody);
         int numberOfCases = 5;
-        int checkboxOrder = 2;
+        int order = 1;
         for (int i = 0; i < numberOfCases; i++) {
-            waits.waitForElementVisibility(workloadL2L3TabBody);
             waits.waitForElementToBeClickableAndClick(workloadL2L3TabBody.findElement(
-                    By.xpath("(//input[@type='checkbox'])[" + checkboxOrder + "]")));
-            checkboxOrder++;
+                    By.xpath("(//td/input[@type='checkbox'])[" + order + "]")));
+            order++;
         }
+        saveFirstFiveCaseNamesFromWorkloadLLSectionToListOnScenarioDataContainer();
+    }
+
+    public void saveFirstFiveCaseNamesFromWorkloadLLSectionToListOnScenarioDataContainer() {
+        waits.waitForElementVisibility(workloadL2L3TabBody);
+        List<WebElement> caseNameWebElementsList = workloadL2L3TabBody.findElements(By.xpath("//td/a"));
+        ArrayList<String> caseNameList = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            caseNameList.add(caseNameWebElementsList.get(i).getText());
+        }
+        ScenarioDataContainer scenarioDataContainer = new ScenarioDataContainer();
+        scenarioDataContainer.setArrayList(caseNameList);
     }
 
     public boolean checkFirstFiveCasesOnWorkloadLLSectionOwner(String userName) {

@@ -18,6 +18,7 @@ import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
 import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
+import com.netreveal.pages.menuItems.MyWork.MyNotifications.InboxPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.DatabaseConnection;
@@ -26,6 +27,7 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
 
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -38,6 +40,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -1546,7 +1549,7 @@ public class StepDefs {
     @When("^I reassign cases to user named \"(.*)\" in group \"(.*)\"$")
     public void iReassignCasesToUserNamedInGroup(String userName, String userGroup) {
         massReassignUserSearch = MassReassignUserSearch.initMassReassignUserSearch();
-        massReassignUserSearch.provideNameAndUserGroup(userName,userGroup);
+        massReassignUserSearch.provideNameAndUserGroup(userName, userGroup);
         massReassignUserSearch.clickSearchButton();
         massReassignUserSearch.selectUser(userName);
     }
@@ -1561,5 +1564,28 @@ public class StepDefs {
     public void iAssertThatEIMInvestigatorUIGuidePDFIsAvailable() {
         eimInvestigatorUserGuidePage = EIMInvestigatorUserGuidePage.initEIMInvestigatorUserGuidePage();
         assertThat(eimInvestigatorUserGuidePage.isPdfInUrl()).isTrue();
+    }
+
+    @And("^I am on notifications inbox page and I open first notification$")
+    public void iAmOnNotificationsInboxPageAndIOpenFirstNotification() {
+        InboxPage inboxPage = InboxPage.initInboxPage();
+        inboxPage.selectFirstNotification();
+
+    }
+
+    @And("^I am on notification inbox page and I assert that notification text is correct:$")
+    public void iAmOnNotificationInboxPageAndIAssertThatNotificationTextIsCorrect(DataTable dataTable) {
+        InboxPage inboxPage = InboxPage.initInboxPage();
+        List<String> list = dataTable.asList(String.class);
+        assertThat(inboxPage.isNotificationCorrect(list.get(0))).isTrue();
+
+    }
+
+    @And("^I am  on notification inbox page and I assert that assigned cases are correct$")
+    public void iAmOnNotificationInboxPageAndIAssertThatAssignedCasesAreCorrect() {
+        InboxPage inboxPage = InboxPage.initInboxPage();
+        ScenarioDataContainer scenarioDataContainer = new ScenarioDataContainer();
+        ArrayList<String> listToCompare = scenarioDataContainer.getArrayList();
+        assertThat(inboxPage.isAssignedCasesAreCorrect(listToCompare)).isTrue();
     }
 }
