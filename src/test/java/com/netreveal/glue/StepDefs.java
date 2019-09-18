@@ -7,6 +7,7 @@ import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
+import com.netreveal.pages.menuItems.CommandAndControl.ReportBuilderPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
@@ -26,6 +27,7 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
 
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -80,6 +82,7 @@ public class StepDefs {
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
+    private ReportBuilderPage reportBuilderPage;
     private SearchCaseForLinkingToAlertPage searchCaseForLinkingToAlertPage;
     private SearchCasePage searchCasePage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
@@ -1565,5 +1568,12 @@ public class StepDefs {
     public void iAssertThatEIMInvestigatorUIGuidePDFIsAvailable() {
         eimInvestigatorUserGuidePage = EIMInvestigatorUserGuidePage.initEIMInvestigatorUserGuidePage();
         assertThat(eimInvestigatorUserGuidePage.isPdfInUrl()).isTrue();
+    }
+
+    @And("^At Report Builder Page I check are the following options available:$")
+    public void atReportBuilderPageICheckAreTheFollowingOptionsAvailable(DataTable dt) throws Exception {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        List<Map<String, String>> data = dt.asMaps(String.class, String.class);
+        assertThat(reportBuilderPage.areReportOptionsAvailable(data)).isTrue();
     }
 }
