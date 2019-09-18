@@ -9,6 +9,7 @@ import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CustomersPage;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
+import com.netreveal.pages.menuItems.Cdd.SharedListsManagementPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
@@ -49,7 +50,9 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private AssociatedPartiesPage associatedPartiesPage;
+    private AssociatedPartiesDetailsPage associatedPartiesDetailsPage;
     private CaseDetailsPage caseDetailsPage;
+    private CddConfigurationDetailsPage cddConfigurationDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CorporateCustomerSummaryPage corporateCustomerSummaryPage;
     private CounterpartiesPage counterpartiesPage;
@@ -72,6 +75,7 @@ public class StepDefs {
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
+    private SharedListsManagementPage sharedListsManagementPage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
@@ -1162,5 +1166,60 @@ public class StepDefs {
     @When("^I click on \"(.*)\" transaction id link on Transactions$")
     public void iClickOnTransactionIdLinkOnTransactions(String rowNumber) {
         transactionsPage.openTransactionFromListWithRow(rowNumber);
+    }
+
+    @When("^I search for connected party using ID \"(.*)\" on connected party page$")
+    public void iSearchForConnectedPartyUsingIdOnConnectedPartyPage(String id) {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.searchForConnectedPartyUsingId(id);
+    }
+
+    @When("^I open connected party with ID \"(.*)\" on connected party page$")
+    public void iOpenConnectedPartyWithIdOnConnectedPartyPage(String id) {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.openConnectedPartyWithId(id);
+    }
+
+    @Then("^I assert that Country/Place of birth is equal to: \"(.*)\" on connected party details page$")
+    public void iAssertThatCountryPlaceOfBirthIsEqualToOnConnectedPartyDetailsPage(String country) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.verifyCountryPlaceOfBirth(country)).isTrue();
+    }
+
+    @Then("^I assert that native country is equal to: \"(.*)\" on connected party details page$")
+    public void iAssertThatNativeCountryIsEqualToOnConnectedPartyDetailsPage(String country) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.verifyNativeCountry(country)).isTrue();
+    }
+
+    @When("^I open Configuration with Id: \"(.*)\" on CDD Page$")
+    public void iOpenConfigurationWithIdOnCddPage(String id) {
+        sharedListsManagementPage = SharedListsManagementPage.initSharedListsManagementPage();
+        sharedListsManagementPage.openConfigurationDetails(id);
+    }
+
+    @When("^I open \"(.*)\" list details on CDD Configuration details page$")
+    public void iOpenListDetailsOnCddConfigurationDetailsPage(String listName) {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        cddConfigurationDetailsPage.openListWithName(listName);
+    }
+
+    @Then("^I assert that RISK_WEIGHT of row with CODE: \"(.*)\" is equal to \"(.*)\" "
+            + "on CDD Configuration details page$")
+    public void iAssertThatRiskWeightOfRowWithCodeIsEqualToOnCddConfigurationDetailsPage(String code, String weight) {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkThatRowHasCorrectRiskWeight(code, weight)).isTrue();
+    }
+
+    @When("^I open Quotation RSF tab on connected party details page$")
+    public void iOpenQuotationRSFTabOnConnectedPartyDetailsPage() {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.openRsfTab();
+    }
+
+    @Then("^I assert that contributors Native country score equals to: \"(.*)\"$")
+    public void iAssertThatContributorsNativeCountryScoreEqualsTo(String score) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isNativeCountryScoreCorrect(score)).isTrue();
     }
 }
