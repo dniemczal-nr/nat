@@ -302,10 +302,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 && createdBetweenFrom.isDisplayed());
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        new Select(elementDropdown).selectByVisibleText(value);
-    }
-
     /**
      * This function fill in the search criteria on My Alerts screen
      */
@@ -317,7 +313,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 switch (field) {
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropDown);
-                        selectElementByVisibleText(typeSubTypeDropDown, myAlerts.getTypeSubType());
+                        utils.selectElementByVisibleText(typeSubTypeDropDown, myAlerts.getTypeSubType());
                         break;
                     case "Alert ID":
                         waits.waitForElementVisibility(searchAlertId);
