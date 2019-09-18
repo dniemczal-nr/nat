@@ -14,6 +14,14 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     private WebElement placeOfBirth;
 
     @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),"
+            + "\"pairRight fieldspan_EIM_ConnPartyCountryOfOrigin\")]")
+    private WebElement countryOfOrigin;
+
+    @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),"
+             + "\"pairRight fieldspan_EIM_ConnPartyCountryOfRes\")]")
+    private WebElement countryOfRes;
+
+    @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),"
             + "\"pairRight fieldspan_EIM_ConnPartyPersonalNationality\")]")
     private WebElement nativeCountry;
 
@@ -24,12 +32,30 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
             + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]")
     private WebElement nativeCountryScoreInContributorsTable;
 
+    @FindBy(xpath = "//tr[td[text()=\"Pays adresse\"]]"
+            + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]")
+    private WebElement countryOfAddressScoreInContributorsTable;
+
     public boolean verifyCountryPlaceOfBirth(String country) {
-        return placeOfBirth.getText().equals(country);
+        if (utils.isElementPresent(placeOfBirth)) {
+            return placeOfBirth.getText().equals(country);
+        } else if (utils.isElementPresent(countryOfRes)) {
+            return countryOfRes.getText().equals(country);
+        } else {
+            return countryOfOrigin.getText().equals(country);
+        }
     }
 
     public boolean verifyNativeCountry(String country) {
-        return placeOfBirth.getText().equals(country);
+        if (utils.isElementPresent(nativeCountry)) {
+            return nativeCountry.getText().equals(country);
+        } else if (utils.isElementPresent(countryOfRes)) {
+            return countryOfRes.getText().equals(country);
+        } else if (utils.isElementPresent(placeOfBirth)) {
+            return placeOfBirth.getText().equals(country);
+        } else {
+            return countryOfOrigin.getText().equals(country);
+        }
     }
 
     public void openRsfTab() {
@@ -39,5 +65,10 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     public boolean isNativeCountryScoreCorrect(String score) {
         waits.waitForElementVisibility(nativeCountryScoreInContributorsTable);
         return nativeCountryScoreInContributorsTable.getText().equals(score);
+    }
+
+    public boolean isCountryOfAddressScoreCorrect(String score) {
+        waits.waitForElementVisibility(countryOfAddressScoreInContributorsTable);
+        return countryOfAddressScoreInContributorsTable.getText().equals(score);
     }
 }

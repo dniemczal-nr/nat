@@ -27,8 +27,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatRowHasCorrectRiskWeight(String code, String weight) {
-        String path = "//tr[td/span[text()=\"" + code
-                + "\"]]/td[@id=\"SharedListDataSection_NS_2543_1730_SharedListDataSectionDiv_cell_20_3\"]";
+        String path = "//tr[td/span[text()=\"" + code + "\"]]/td[4]";
         long startTime = System.currentTimeMillis();
         while ((System.currentTimeMillis() - startTime) < 60000) {
             if (utils.isElementPresent(By.xpath(path))) {

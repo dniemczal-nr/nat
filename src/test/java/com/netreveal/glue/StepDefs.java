@@ -1222,4 +1222,10 @@ public class StepDefs {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isNativeCountryScoreCorrect(score)).isTrue();
     }
+
+    @Then("^I assert that contributors Country of Address score equals to: \"(.*)\"$")
+    public void iAssertThatContributorsCountryOfAddressScoreEqualsTo(String score) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isCountryOfAddressScoreCorrect(score)).isTrue();
+    }
 }
