@@ -24,8 +24,8 @@ Feature: Checking if it is possible to search based on main alert attributes usi
       | Date From     | 06/12/2009 |
      # | Alert Reason    | Money Laundering | waiting for FSXX3690-142 to be fixed
     Then I see at least: "2" rows in My Alerts section
-    And I add the "<column>" column to the result section on my alerts
-    And I dynamically filter based on My Alerts:
+    When I add the "<column>" column to the result section on my alerts
+    Then I dynamically filter based on My Alerts:
       | field                | value                  |
       | Customer Risk Rate   | High                   |
       | Branch               |                        |

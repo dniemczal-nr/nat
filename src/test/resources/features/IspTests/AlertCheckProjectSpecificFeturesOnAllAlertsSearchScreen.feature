@@ -25,8 +25,8 @@ Feature: Checking if it is possible to search based on main alert attributes usi
       | Status          |                  |
       | Alert Reason    | Money Laundering |
     Then I see at least: "2" rows in All Alerts section
-    And I add the "<column>" column to the result section on all alerts
-    And I dynamically filter based on All Alerts:
+    When I add the "<column>" column to the result section on all alerts
+    Then I dynamically filter based on All Alerts:
       | field                | value                  |
       | Customer Risk Rate   | High                   |
       | Branch               |                        |
@@ -59,9 +59,9 @@ Feature: Checking if it is possible to search based on main alert attributes usi
     Examples:
       | column               |
       | Customer Risk Rate   |
-#      | Branch               |
-#      | Relationship Manager |
-#      | Case Status          |
-#      | Case Reason          |
-#      | PEP                  |
-#      | RCA                  |
+      | Branch               |
+      | Relationship Manager |
+      | Case Status          |
+      | Case Reason          |
+      | PEP                  |
+      | RCA                  |
