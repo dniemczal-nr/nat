@@ -11,18 +11,18 @@ Feature: EBE000407-122
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Check GET NEXT button functionality at level 2
+  Scenario: Check AML Reports options
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
     And At Report Builder Page I check are the following options available:
-      | Channel | DataSource | Category               |
-      | AML     | Alerts     | AML Alerts L1 active   |
-      | AML     | Alerts     | AML Alerts L1 inactive |
-      | AML     | Alerts     | AML Alerts L2 active   |
-      | AML     | Alerts     | AML Alerts L2 inactive |
-      | AML     | Alerts     | AML Alerts L3          |
-      | AML     | Cases      | AML Cases L2 active    |
-      | AML     | Cases      | AML Cases L3           |
+      | Channel | DataSource | Category               | Dimension | Series |
+      | AML     | Alerts     | AML Alerts L1 active   |           |        |
+      | AML     | Alerts     | AML Alerts L1 inactive |           |        |
+      | AML     | Alerts     | AML Alerts L2 active   |           |        |
+      | AML     | Alerts     | AML Alerts L2 inactive |           |        |
+      | AML     | Alerts     | AML Alerts L3          |           |        |
+      | AML     | Cases      | AML Cases L2 active    |           |        |
+      | AML     | Cases      | AML Cases L3           |           |        |
     And I am on Main Menu
     And I am logging out

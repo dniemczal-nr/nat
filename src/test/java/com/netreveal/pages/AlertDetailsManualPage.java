@@ -323,7 +323,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickNewCaseNameLink() {
-        waits.waitForElementToBeClickableAndClick(linkToCaseName);
+        try {
+            waits.waitForElementVisibility(linkToCaseName,2);
+            linkToCaseName.click();
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(linkToAlertDetailsPageFromAuditLog);
+            waits.waitForElementToBeClickableAndClick(linkToCaseName);
+        }
+
     }
 
     public void clickLinkToExistingCaseButton() {
