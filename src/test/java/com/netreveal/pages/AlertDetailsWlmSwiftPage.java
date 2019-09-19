@@ -3,7 +3,6 @@ package com.netreveal.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -288,22 +287,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         utils.selectElementByVisibleText(outcomeDropdown, outcome);
         utils.fillTextField(outcomeTextBox, comment);
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
-        if (isTabSelected("All Matches tab") & utils.isSectionMaximised(allMatchesSection)) {
-            System.out.println("Wait for WLM processing");
-            waitForAllMatchesWlmProcessing();
-        }
-    }
-
-    private boolean isTabSelected(String tab) {
-        boolean isSelected = false;
-        switch (tab) {
-            case "All Matches tab":
-                isSelected = Color.fromString(allMatchesTab.getCssValue("color")).asHex().equals("#ffffff");
-                break;
-            default:
-                throw new IllegalArgumentException("Could not find tab");
-        }
-        return isSelected;
+        waits.waitForElementVisibility(allMatchesTab);
     }
 
     public void pickWatchlistEntry(int rowNumber) {
@@ -335,6 +319,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     public boolean areOutcomesInAllMatches(List<String> outcomesList) {
+        waits.waitForElementVisibility(allMatchesTable);
         return allMatchesTable.findElements(By.xpath("//tr//td[@class"
                 + " = \" MATCH_OUTCOME\"]")).stream()
                 .map(WebElement::getText)

@@ -445,24 +445,11 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void minimiseSection(WebElement section) {
-        WebElement minmaxButton = section.findElement(By.className("minMaxButton"));
-        if (minmaxButton.getAttribute("title").equals("Minimise")) {
-            waits.waitForElementToBeClickableAndClick(minmaxButton);
-        }
-    }
-
     public void maximiseSection(WebElement section) {
         WebElement minmaxButton = section.findElement(By.className("minMaxButton"));
         waits.waitForElementToBeClickable(minmaxButton);
         if (minmaxButton.getAttribute("title").equals("Maximise")) {
             minmaxButton.click();
         }
-    }
-
-    public boolean isSectionMaximised(WebElement section) {
-        WebElement minmaxButton = section.findElement(By.className("minMaxButton"));
-        waits.waitForElementToBeClickable(minmaxButton);
-        return minmaxButton.getAttribute("title").equals("Maximise");
     }
 }

@@ -940,7 +940,6 @@ public class StepDefs {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
         List<String> outcomesList = Arrays.asList(outcomes.split(", "));
-        assertThat(alertDetailsWlmSwiftPage.getNumberOfMatches()).isEqualTo(outcomesList.size());
         for (int i = 0; i < outcomesList.size() - 1; i++) {
             alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(i), "Comment");
             alertDetailsWlmSwiftPage.maximizeSection("Top Key Section");
@@ -961,8 +960,6 @@ public class StepDefs {
             alertDetailsWlmSwiftPage.pickWatchlistEntry(i);
             alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(i), comment);
         }
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-
         assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
     }
 
@@ -1021,7 +1018,7 @@ public class StepDefs {
 
     @When("^I open the first not locked alert without provided outcomes from the search results list$")
     public void iOpenTheFirstNotLockedAlertWithoutProvidedOutcomesFromTheSearchResultsList() {
-        allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
+        allAlertsPage.openUnlockedAlertWithoutOutcome();
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 }

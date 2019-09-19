@@ -436,9 +436,60 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return nextPageButton;
     }
 
+    public void openUnlockedAlertWithoutOutcome() {
+        waitForProcessingToFinish();
+        boolean found = false;
+        while (!found) {
+            findUnlockedAlertWithoutOutcome(getActualViewName());
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM: Alert\")]"));
+            if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
+                driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+            } else {
+                found = true;
+            }
+        }
+    }
+
+    private void findUnlockedAlertWithoutOutcome(String viewName) {
+        WebElement alertsTable = getAlertsTableByView(viewName);
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (isAlertUnlocked(tableRows.get(i))) {
+                tableRows.get(i).findElement(By.xpath(".//td[3]/a")).click();
+                waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM: Alert\")]"));
+                if (!isAnyOutcomeProvided()) {
+                    break;
+                } else {
+                    driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+                    waitForProcessingToFinish();
+                    tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                }
+            }
+            if (i == tableRows.size() - 1) {
+                getNextPageButtonByView(viewName).click();
+                waitForProcessingToFinish();
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
+            }
+        }
+    }
+
+    private boolean isAnyOutcomeProvided() {
+        return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
+    }
+
     public void openUnlockedAlertFromAllAlertsScreen() {
         waitForProcessingToFinish();
-        findUnlockedAlert(getActualViewName());
+        boolean found = false;
+        while (!found) {
+            findUnlockedAlert(getActualViewName());
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM: Alert\")]"));
+            if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
+                driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+            } else {
+                found = true;
+            }
+        }
     }
 
     private void findUnlockedAlert(String viewName) {

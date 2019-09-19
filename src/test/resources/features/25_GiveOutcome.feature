@@ -100,26 +100,17 @@ Feature: 25 Give Outcome
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
 
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Released         | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Released         | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Released         | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Release  | Released         | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
 
       | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSI - Vessel not Individual, NSI - Individual mismatch, NSI - Location not individual, NSI - Date of Birth Mismatch |
       | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSE - Full name mismatch, NSE - Vessel not entity, NSE - Individual not entity, NSE - Location not entity           |
       | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSV - Individual not Vessel, NSV - Entity not Vessel, NSV - Location not Vessel, NSV - Vessel Mismatch              |
       | WLM Real-Time L1 Investigator 4-eyes Required | Release  | Review Requested | NSL - Individual not Location, NSL - Location mismatch, NSL - Individual not Location, NSL - Location mismatch      |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
       | WLM Real-Time L1 Investigator 4-eyes Required | Escalate | Pending 2        | Escalate to L2, Escalate to L2, Escalate to L2, Escalate to L2                                                      |
 
   @25-3
@@ -217,7 +208,7 @@ Feature: 25 Give Outcome
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
       | Message ID             | EBE000320-627#5Matches |
-    And I open the first not locked alert from the search results list
+    And I open the first not locked alert without provided outcomes from the search results list
     Then I can see Outcome section on Alert Details screen
     When I provide following outcomes: "<Outcomes>" with comment "Test"
     Then I can see Outcomes: "<Outcomes>" in all matches section on alert details screen
