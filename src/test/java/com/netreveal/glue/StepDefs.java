@@ -287,6 +287,11 @@ public class StepDefs {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
+    @Then("^I see at least: \"(.*)\" rows in My Alerts section$")
+    public void iSeeAtLeastRowsInMyAlertsSection(String rowNumber) {
+        assertThat(myAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
+    }
+
     @When("^I am providing and submitting a search criteria on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -295,6 +300,17 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
+    }
+
+    @When("^I am providing and submitting a search criteria on My Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMyAlertsList(list);
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.maximiseLinkedToSection();
+        myAlertsPage.fillAllAlertsFields(simpleSupport.getMyAlerts(), list);
+        myAlertsPage.clickSearch();
     }
 
     @When("^I open menu item: \"(.*)\"$")
@@ -402,6 +418,49 @@ public class StepDefs {
         assertThat(allAlertsPage.isColumnVisible(column)).isFalse();
     }
 
+    @Then("^I add the \"(.*)\" column to the result section on all alerts$")
+    public void iAddTheColumnToTheResultSectionOnAllAlerts(String column) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectColumnToBeVisible(column);
+        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
+    @Then("^I add the \"(.*)\" column to the result section on my alerts$")
+    public void iAddTheColumnToTheResultSectionOnMyAlerts(String column) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.selectColumnToBeVisible(column);
+        assertThat(myAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
+    @When("^I make sure that Search My Alerts section is maximized$")
+    public void iMakeSureThatSearchMyAlertsSectionIsMaximized() {
+        assertThat(myAlertsPage.isSearchForMyAlertsMaximized()).isTrue();
+    }
+
+    @When("^I maximize Search My Alerts section$")
+    public void iMaximizeSearchMyAlertsSection() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.maximiseSearchWindow();
+    }
+
+    @Then("^I dynamically filter based on All Alerts:$")
+    public void iDynamicallyFilterBasedOnAllAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.dynamicallyFilterBasedOnTheColumn(simpleSupport.getAllAlerts(), list);
+    }
+
+    @Then("^I dynamically filter based on My Alerts:$")
+    public void iDynamicallyFilterBasedOnTheColumnOnFromMyAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMyAlertsList(list);
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.dynamicallyFilterBasedOnTheColumn(simpleSupport.getMyAlerts(), list);
+    }
+
     @Then("^I double-check if Description column can be added to my alerts$")
     public void iDoubleCheckIfDescriptionColumnCanBeAddedToMyAlerts() {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
@@ -409,6 +468,15 @@ public class StepDefs {
         assertThat(myAlertsPage.isDescriptionVisible()).isTrue();
         myAlertsPage.selectDescriptionToBeInvisible();
         assertThat(myAlertsPage.isDescriptionVisible()).isFalse();
+    }
+
+    @Then("^I double-check if the \"(.*)\" column can be added and deleted from my alerts$")
+    public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromMyAlerts(String column) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.selectColumnToBeVisible(column);
+        assertThat(myAlertsPage.isColumnVisible(column)).isTrue();
+        myAlertsPage.selectColumnToBeInvisible(column);
+        assertThat(myAlertsPage.isColumnVisible(column)).isFalse();
     }
 
     @When("^I search for counterpart from date: \"(.*)\"$")

@@ -77,7 +77,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement activeFlag;
 
     @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_processing")
-
     private WebElement processingField;
 
     @FindBy(id = "Rechercher_spanicon")
@@ -116,6 +115,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//*[contains(text(),'Assign to me')]")
     private WebElement assignToMee;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_CustomerRiskRate_2_filterCell_0")
+    private WebElement customerRiskRateFilterCell;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_BranchName_2_filterCell_0")
+    private WebElement branchFilterCell;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_AllAlerts_EmployeeName_2_filterCell_0")
+    private WebElement relationshipManagerFilterCell;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_CaseStatus_1_filterCell_0")
+    private WebElement caseStatusFilterCell;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_CaseReason_1_filterCell_0")
+    private WebElement caseReasonFilterCell;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_PepFlag_2_filterCell_0")
+    private WebElement pepFilterCell;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_RcaFlag_2_filterCell_0")
+    private WebElement rcaFilterCell;
 
     @FindBy(xpath = "//input[@name='checkedRow3927']")
     private WebElement checkboxButtonOnMatchingAlertsSection;
@@ -279,6 +299,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String labelPath = "//div[text()=\"" + column + "\"]";
         WebElement columnLabel = driver.findElement(By.xpath(labelPath));
         waits.waitForElementVisibility(columnLabel);
+        if (utils.isElementPresent(processingField)) {
+            waits.waitForElementInvisibility(processingField, 10);
+        }
     }
 
     public void selectColumnToBeInvisible(String column) {
@@ -446,6 +469,57 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    /**
+     * Function which allows to use dynamic filter on the result section of search screen
+     */
+    public void dynamicallyFilterBasedOnTheColumn(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Customer Risk Rate":
+                        waits.waitForElementVisibility(customerRiskRateFilterCell);
+                        customerRiskRateFilterCell.clear();
+                        customerRiskRateFilterCell.sendKeys(allAlerts.getCustomerRiskRate());
+                        break;
+                    case "Branch":
+                        waits.waitForElementVisibility(branchFilterCell);
+                        branchFilterCell.clear();
+                        branchFilterCell.sendKeys(allAlerts.getBranch());
+                        break;
+                    case "Relationship Manager":
+                        waits.waitForElementVisibility(relationshipManagerFilterCell);
+                        relationshipManagerFilterCell.clear();
+                        relationshipManagerFilterCell.sendKeys(allAlerts.getRelationshipManager());
+                        break;
+                    case "Case Status":
+                        waits.waitForElementVisibility(caseStatusFilterCell);
+                        caseStatusFilterCell.clear();
+                        caseStatusFilterCell.sendKeys(allAlerts.getCaseStatus());
+                        break;
+                    case "Case Reason":
+                        waits.waitForElementVisibility(caseReasonFilterCell);
+                        caseReasonFilterCell.clear();
+                        caseReasonFilterCell.sendKeys(allAlerts.getCaseReason());
+                        break;
+                    case "PEP":
+                        waits.waitForElementVisibility(pepFilterCell);
+                        pepFilterCell.clear();
+                        pepFilterCell.sendKeys(allAlerts.getPep());
+                        break;
+                    case "RCA":
+                        waits.waitForElementVisibility(rcaFilterCell);
+                        rcaFilterCell.clear();
+                        rcaFilterCell.sendKeys(allAlerts.getRca());
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
     }
 
