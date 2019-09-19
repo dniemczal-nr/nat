@@ -64,7 +64,7 @@ Feature: CDD Connected Parties tests
     When I search for connected party using ID "QATCCPCDD010_001" on connected party page
     And I open connected party with ID "QATCCPCDD010_001" on connected party page
     Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
-    Then I assert that native country is equal to: "Venezuela" on connected party details page
+    And I assert that native country is equal to: "Venezuela" on connected party details page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
     And I open Configuration with Id: "1101" on CDD Page
@@ -88,7 +88,7 @@ Feature: CDD Connected Parties tests
     When I search for connected party using ID "QATCCUSTCDD010_002" on connected party page
     And I open connected party with ID "QATCCUSTCDD010_002" on connected party page
     Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
-    Then I assert that native country is equal to: "Venezuela" on connected party details page
+    And I assert that native country is equal to: "Venezuela" on connected party details page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
     And I open Configuration with Id: "1101" on CDD Page
@@ -110,7 +110,7 @@ Feature: CDD Connected Parties tests
     When I search for connected party using ID "QATCCPCDD010_003" on connected party page
     And I open connected party with ID "QATCCPCDD010_003" on connected party page
     Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
-    Then I assert that native country is equal to: "France" on connected party details page
+    And I assert that native country is equal to: "France" on connected party details page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
     And I open Configuration with Id: "1101" on CDD Page

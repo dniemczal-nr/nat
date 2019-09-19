@@ -73,10 +73,6 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     }
 
     public boolean isCountryOfAddressExists() {
-        if (utils.isElementPresent(countryOfAddressScoreInContributorsTable)) {
-            return true;
-        } else {
-            return false;
-        }
+        return utils.isElementPresent(countryOfAddressScoreInContributorsTable);
     }
 }

@@ -1212,7 +1212,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that row with CODE: \"(.*)\" is not present on CDD Configuration details page$")
-    public void iAssertThatRiskWeightOfRowWithCodeIsEqualToOnCddConfigurationDetailsPage(String code) {
+    public void iAssertThatRowWithCodeIsNotPresentOnCddConfigurationDetailsPage(String code) {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkThatRowWithCodeExists(code)).isFalse();
     }
