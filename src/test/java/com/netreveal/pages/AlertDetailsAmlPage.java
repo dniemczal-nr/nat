@@ -2,6 +2,7 @@ package com.netreveal.pages;
 
 import org.apache.commons.lang.NotImplementedException;
 import org.openqa.selenium.By;
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -215,6 +216,17 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         openPeopleAndDatesSection();
         waits.waitForElementVisibility(assignedTo);
         return assignedTo.getText();
+    }
+
+    @Override
+    public void maximizeSection(String section) {
+        switch (section) {
+            case "Key Action Section":
+                utils.maximiseSection(keyActionSection);
+                break;
+            default:
+                throw new InvalidArgumentException("Can't find section to maximize");
+        }
     }
 
     @Override

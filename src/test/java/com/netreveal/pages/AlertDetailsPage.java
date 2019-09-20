@@ -54,6 +54,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract void openTab(String tabName);
 
+    public abstract void maximizeSection(String section);
+
     public void saveAlertsId() {
         scenarioDataContainer.putValue("alertID", getAlertsId());
     }

@@ -261,6 +261,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 .collect(Collectors.toList());
     }
 
+    @Override
     public void maximizeSection(String section) {
         switch (section) {
             case "All Matches Section":
@@ -287,7 +288,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         utils.selectElementByVisibleText(outcomeDropdown, outcome);
         utils.fillTextField(outcomeTextBox, comment);
         waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
-        waits.waitForElementVisibility(allMatchesTab);
     }
 
     public void pickWatchlistEntry(int rowNumber) {
@@ -296,15 +296,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 + "[contains(@class, \"MATCH_ROW_ID\")]/a"));
         waits.waitForElementToBeClickable(watchlistEntriesIds.get(rowNumber));
         watchlistEntriesIds.get(rowNumber).click();
-        waitForAllMatchesWlmProcessing();
-    }
-
-    private void waitForAllMatchesWlmProcessing() {
-        try {
-            waits.waitForElementVisibility(wlmProcessing, 10);
-            waits.waitForElementInvisibility(wlmProcessing);
-        } catch (Exception ignored) {
-        }
     }
 
     public boolean areReasonInAuditLog(List<String> expectedReasons) {
@@ -327,4 +318,11 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
                 .collect(Collectors.toList())
                 .equals(outcomesList);
     }
+
+    public boolean isAnyOutcomeProvided() {
+        maximizeSection("All Matches Section");
+        waits.waitForElementVisibility(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")]"));
+        return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
+    }
+
 }

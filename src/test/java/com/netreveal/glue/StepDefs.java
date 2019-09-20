@@ -984,6 +984,7 @@ public class StepDefs {
     public void iCanSeeOutcomesInAllMatchesSectionOnAlertDetailsScreen(String outcomes) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
         assertThat(alertDetailsWlmSwiftPage.areOutcomesInAllMatches(outcomesList)).isTrue();
     }
 

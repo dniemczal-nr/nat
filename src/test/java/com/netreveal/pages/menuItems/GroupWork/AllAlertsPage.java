@@ -1,5 +1,6 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
+import com.netreveal.pages.AlertDetailsWlmSwiftPage;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
 import org.openqa.selenium.By;
@@ -389,13 +390,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement alertsTable;
         switch (viewName) {
             case "View: Generic":
+                waits.waitForElementVisibility(genericViewTable);
                 alertsTable = genericViewTable;
                 break;
             case "View: Watch List Manager":
+                waits.waitForElementVisibility(wlmViewTable);
                 alertsTable = wlmViewTable;
                 break;
             default:
-                System.out.println("Available views: Generic, Watch List Manager");
+                waits.waitForElementVisibility(genericViewTable);
                 alertsTable = genericViewTable;
                 break;
         }
@@ -456,8 +459,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         for (int i = 0; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i))) {
                 tableRows.get(i).findElement(By.xpath(".//td[3]/a")).click();
-                waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM: Alert\")]"));
-                if (!isAnyOutcomeProvided()) {
+                if (!AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage().isAnyOutcomeProvided()) {
                     break;
                 } else {
                     driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
@@ -472,10 +474,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 i = 0;
             }
         }
-    }
-
-    private boolean isAnyOutcomeProvided() {
-        return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
     }
 
     public void openUnlockedAlertFromAllAlertsScreen() {
