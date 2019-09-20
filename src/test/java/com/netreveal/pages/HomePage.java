@@ -27,6 +27,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[@id=\"F_EIM_QAFlagging_interactiveListTable\"]/tbody")
     private WebElement qaFlaggingTabBody;
 
+    @FindBy(xpath = "//table[@id=\"F_EIM_QAAlerts_interactiveListTable\"]/tbody")
+    private WebElement qaAlertsTabBody;
+
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2tab")
     private WebElement newEscalatedAlertsL2Tab;
 
@@ -38,6 +41,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageWorkloadCases_interactiveListTable\"]/tbody")
     private WebElement workloadL2L3TabBody;
+
+    @FindBy(xpath = "//table[@id=\"F_AML_HomePageChallengeCasestab\"]/tbody")
+    private WebElement challengeCasesTabBody;
+
+    @FindBy(id = "F_AML_HomePageChallengeCasestab")
+    private WebElement challengeCasesTab;
 
     @FindBy(id = "F_AML_HomePageNewAlertsL1tab")
     private WebElement newAlertsL1Tab;
@@ -66,11 +75,20 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageWorkloadCasestab")
     private WebElement workloadL2L3Tab;
 
+    @FindBy(id = "F_EIM_ClosedAlertstab")
+    private WebElement closedAlertsTab;
+
     @FindBy(id = "F_EIM_QAFlaggingtab")
     private WebElement qaFlaggingTab;
 
+    @FindBy(id = "F_EIM_QAAlertstab")
+    private WebElement qaAlertsTab;
+
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageActiveCases_interactiveListTable\"]/tbody")
     private WebElement myActiveCasesTabBody;
+
+    @FindBy(xpath = "//table[@id=\"F_EIM_ClosedAlerts_interactiveListTable\"]/tbody")
+    private WebElement closedAlertsTabBody;
 
     @FindBy(xpath = "//table[@id=\"F_AML_HomePage4EyeCases_interactiveListTable\"]/tbody")
     private WebElement fourEyesCasesTabBody;
@@ -111,6 +129,33 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//img[@alt=\"Add to Minor Group\"]")
     private WebElement addToMinorGroupButton;
+
+    @FindBy(xpath = "//img[@alt=\"Send Email\"]")
+    private WebElement sendEmailButton;
+
+    @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Branch')]")
+    private WebElement branchTableField;
+
+    @FindBy(xpath = "//th/a[contains(text(),'Branch')]")
+    private WebElement branchTableQueueVersionField;
+
+    @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Market')]")
+    private WebElement marketTableField;
+
+    @FindBy(xpath = "//th/a[contains(text(),'Market')]")
+    private WebElement marketTableQueueVersionField;
+
+    @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Business Line')]")
+    private WebElement businessLineTableField;
+
+    @FindBy(xpath = "//th/a[contains(text(),'Business Line')]")
+    private WebElement  businessLineTableQueueVersionField;
+
+    @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Business Group')]")
+    private WebElement businessGroupTableField;
+
+    @FindBy(xpath = "//th/a[contains(text(),'Business Group')]")
+    private WebElement  businessGroupTableQueueVersionField;
 
     @FindBy(xpath = "//img[@alt=\"Assign to user\"]")
     private WebElement assignToUserButton;
@@ -278,7 +323,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "SAR Review Cases":
                 waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
                 break;
-            case "4Eye Cases":
+            case "4 Eye Cases":
                 waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
                 break;
             case "Workload L2/L3":
@@ -286,6 +331,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 break;
             case "QA Flagging":
                 waits.waitForElementToBeClickableAndClick(qaFlaggingTab);
+                break;
+            case "QA Alerts":
+                waits.waitForElementToBeClickableAndClick(qaAlertsTab);
+                break;
+            case "Closed Alerts":
+                waits.waitForElementToBeClickableAndClick(closedAlertsTab);
+                break;
+            case "Challenge Cases":
+                waits.waitForElementToBeClickableAndClick(challengeCasesTab);
                 break;
             default:
                 throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
@@ -456,8 +510,89 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "add to minor group":
                 buttonName = addToMinorGroupButton;
                 return utils.isElementPresent(buttonName);
+            case "send email":
+                buttonName = sendEmailButton;
+                return utils.isElementPresent(buttonName);
             default:
                 return false;
+        }
+    }
+
+    public boolean isFieldDisplayed(String sectionName, String field) {
+        WebElement fieldName;
+        waitForTableBodyVisibility(sectionName);
+        switch (field.toLowerCase()) {
+            case "business line":
+                fieldName = businessLineTableField;
+                if (!utils.isElementPresent(fieldName)) {
+                    fieldName = businessLineTableQueueVersionField;
+                }
+                return utils.isElementPresent(fieldName);
+            case "branch":
+                fieldName = branchTableField;
+                if (!utils.isElementPresent(fieldName)) {
+                    fieldName = branchTableQueueVersionField;
+                }
+                return utils.isElementPresent(fieldName);
+            case "market":
+                fieldName = marketTableField;
+                if (!utils.isElementPresent(fieldName)) {
+                    fieldName = marketTableQueueVersionField;
+                }
+                return utils.isElementPresent(fieldName);
+            case "business group":
+                fieldName = businessGroupTableField;
+                if (!utils.isElementPresent(fieldName)) {
+                    fieldName = businessGroupTableQueueVersionField;
+                }
+                return utils.isElementPresent(fieldName);
+            default:
+                return false;
+        }
+    }
+
+    /**
+     * method that wait util table body is visible
+     *
+     * @param sectionName Description Webelement on homepage
+     */
+    public void waitForTableBodyVisibility(String sectionName) {
+        switch (sectionName.toLowerCase()) {
+            case "my active alerts":
+                waits.waitForElementVisibility(myActiveAlertsTabBody);
+                break;
+            case "new escalated alerts l2":
+                waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+                break;
+            case "new alerts l1":
+                waits.waitForElementVisibility(newAlertsL1TabBody);
+                break;
+            case "qa flagging":
+                waits.waitForElementVisibility(qaFlaggingTabBody);
+                break;
+            case "qa alerts":
+                waits.waitForElementVisibility(qaAlertsTabBody);
+                break;
+            case "workload l1":
+                waits.waitForElementVisibility(workloadL1TabBody);
+                break;
+            case "workload l2/l3":
+                waits.waitForElementVisibility(workloadL2L3TabBody);
+                break;
+            case "my active cases":
+                waits.waitForElementVisibility(myActiveCasesTabBody);
+                break;
+            case "4 eye cases":
+                waits.waitForElementVisibility(fourEyesCasesTabBody);
+                break;
+            case "sar review cases":
+                waits.waitForElementVisibility(sarReviewCasesTabBody);
+                break;
+            case "challenge cases":
+                waits.waitForElementVisibility(workloadL2L3TabBody);
+                break;
+            default:
+                break;
         }
     }
 
@@ -532,4 +667,5 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
+
 }

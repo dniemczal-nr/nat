@@ -1588,4 +1588,31 @@ public class StepDefs {
         ArrayList<String> listToCompare = scenarioDataContainer.getArrayList();
         assertThat(inboxPage.isAssignedCasesAreCorrect(listToCompare)).isTrue();
     }
+
+    @Then("^I am on homepage on \"(.*)\" section and I assert that table field:$")
+    public void iAmOnHomepageOnSectionAndIAssertThatTableField(String sectionName, DataTable dataTable) {
+        homePage = HomePage.initHomePage();
+        Map<String, String> fields = dataTable.asMap(String.class, String.class);
+        for (String field : fields.keySet()) {
+            if (fields.get(field).toLowerCase().equals("is visible")) {
+                assertThat(homePage.isFieldDisplayed(sectionName, field)).isTrue();
+            } else {
+                assertThat(homePage.isFieldDisplayed(sectionName, field)).isFalse();
+            }
+        }
+    }
+
+    @Then("^I am on homepage on \"(.*)\" section and I assert that button:$")
+    public void iAmOnHomepageOnSectionAndIAssertThatButton(String sectionName, DataTable dataTable) {
+        homePage = HomePage.initHomePage();
+        Map<String, String> buttons = dataTable.asMap(String.class, String.class);
+        homePage.waitForTableBodyVisibility(sectionName);
+        for (String button : buttons.keySet()) {
+            if (buttons.get(button).toLowerCase().equals("is visible")) {
+                assertThat(homePage.isButtonDisplayed(button)).isTrue();
+            } else {
+                assertThat(homePage.isButtonDisplayed(button)).isFalse();
+            }
+        }
+    }
 }
