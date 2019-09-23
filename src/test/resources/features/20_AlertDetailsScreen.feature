@@ -42,6 +42,7 @@ Feature: 20 Alert Details Screen
     And On Alert Details screen I don't see "Create New Case button" on toolbar
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Alert Source | Type/Sub-Type          | Data Source |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       |
@@ -76,6 +77,7 @@ Feature: 20 Alert Details Screen
     Then I can see related alerts in the related alerts tab
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                        |
       | WLM Real-Time L1 Supervisor |
@@ -107,6 +109,7 @@ Feature: 20 Alert Details Screen
     Then On Alert Details screen I don't see "<Button>" button
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Alert Source | Type/Sub-Type          | Data Source | Button  |
       | WLM Real-Time L1 Supervisor                   | Real Time    | Filtering Transactions | SWIFT       | Outcome |
@@ -140,12 +143,14 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list
     And I go to Alert Details tab
     And I note down opened alertID
+    And I provide outcome "Escalate to L2" for all matches
     Then On Alert Details screen I see "Escalate" button in Key Actions section
     When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
     Then The alert I've changed the status for is in status "<Status After>"
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Status Before    | Status After |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Pending 2    |
@@ -189,6 +194,7 @@ Feature: 20 Alert Details Screen
     And The alert is still in status "<Status>"
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                        | Status           |
       | WLM Real-Time L1 Supervisor | New              |
@@ -219,12 +225,14 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list
     And I go to Alert Details tab
     And I note down opened alertID
+    And I provide outcome "NSI - Vessel not Individual" for all matches
     Then On Alert Details screen I see "Release" button in Key Actions section
     When I go to EIM: screen by clicking on "Release" button
     And I select Get next alert Action on Save and save changes
     And The alert I've changed the status for is in status "<Status After>"
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Status Before    | Status After     |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
@@ -262,9 +270,10 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
-    Then On Alert Details screen I don't see "<Button>" button in Key Actions section
+    Then I cannot see "<Button>" button in Key Actions sections on Alert Details Screen
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          | Status           | Button                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Request Block                   |
@@ -314,6 +323,7 @@ Feature: 20 Alert Details Screen
     Then A record "Test" is added in the Notes tab
     And I am on Main Menu
     And I log out
+
     Examples:
       | User                                          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     |

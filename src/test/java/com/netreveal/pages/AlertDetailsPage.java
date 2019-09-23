@@ -14,6 +14,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "WLM__RTAlertDetails_Swift_EimInt_v46":
                 alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
                 break;
+            case "NORD_WLM__Base_AlertDetails_Swift_EimInt_v46":
+                alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+                break;
             case "AML__iAlertDetails_SM_v45":
                 alertDetailsPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
                 break;
@@ -51,6 +54,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract void openTab(String tabName);
 
+    public abstract void maximizeSection(String section);
+
     public void saveAlertsId() {
         scenarioDataContainer.putValue("alertID", getAlertsId());
     }
@@ -59,9 +64,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         scenarioDataContainer.putValue("alertStatus", getAlertsStatus());
     }
 
-    protected void waitForProcessingToFinish() {
+    void waitForProcessingToFinish() {
         try {
-            waits.waitForElementVisibility(processingField, 15);
+            waits.waitForElementVisibility(processingField, 5);
             waits.waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
         }

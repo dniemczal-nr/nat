@@ -29,6 +29,7 @@ import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -761,11 +762,6 @@ public class StepDefs {
         alertDetailsPage.clickKeyActionButton("Assign");
     }
 
-    @Then("^On Alert Details screen I don't see \"(.*)\" button in Key Actions section$")
-    public void onAlertDetailsScreenIDonTSeeButtonInKeyActionsSection(String button) {
-        assertThat(alertDetailsPage.isKeyActionButtonDisplayed(button)).isFalse();
-    }
-
     @When("^I go to Alert Details tab$")
     public void iGoToAlertDetailsTab() {
         alertDetailsPage.openTab("Alert Details");
@@ -923,5 +919,110 @@ public class StepDefs {
     public void onMyActiveAlertsScreenISetCreatedBetweenFromDateTo(String date) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.enterSearchCriteria(date);
+    }
+
+    @Then("^I can see Outcome section on Alert Details screen$")
+    public void iCanSeeOutcomeSectionOnAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Outcome Section")).isTrue();
+    }
+
+    @Then("^I can see that outcome content contains only following entries:$")
+    public void iCanSeeThatOutcomeContentContainsOnlyFollowingEntries(DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(dataTable.asList(String.class).equals(alertDetailsWlmSwiftPage.getOutcomeOptions())).isTrue();
+    }
+
+    @When("^I provide following outcomes \"(.*)\" and I assure that \"(.*)\""
+            + " action cannot be performed for each outcome except the last$")
+    public void iProvideFollowingOutcomesAndIAssureThatActionCannotBePerformedForEachOutcomeExceptTheLast(
+            String outcomes, String action) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        for (int i = 0; i < outcomesList.size() - 1; i++) {
+            alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(i), "Comment");
+            alertDetailsWlmSwiftPage.maximizeSection("Top Key Section");
+            assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayedOnTopSection(action)).isFalse();
+            assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isFalse();
+        }
+        alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(outcomesList.size() - 1), "Comment");
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
+    }
+
+    @When("^I provide following outcomes with comment \"(.*)\":$")
+    public void iProvideFollowingOutcomesWithComment(String comment, DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        alertDetailsWlmSwiftPage.waitForWlmProcessing();
+        List<String> outcomesList = dataTable.asList(String.class);
+        for (int i = 0; i < outcomesList.size(); i++) {
+            alertDetailsWlmSwiftPage.pickWatchlistEntry(i);
+            alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(i), comment);
+        }
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
+    }
+
+    @When("^I provide following outcomes: \"(.*)\" with comment \"(.*)\"$")
+    public void iProvideFollowingOutcomesWithComment(String outcomes, String comment) {
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        alertDetailsWlmSwiftPage.waitForWlmProcessing();
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        for (int i = 0; i < outcomesList.size(); i++) {
+            alertDetailsWlmSwiftPage.pickWatchlistEntry(i);
+            alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(i), comment);
+        }
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
+    }
+
+    @When("^I go to Audit Log tab$")
+    public void iGoToAuditLogTab() {
+        alertDetailsPage.openTab("Audit Log");
+    }
+
+    @Then("^I can see Outcomes: \"(.*)\" in all matches section on alert details screen$")
+    public void iCanSeeOutcomesInAllMatchesSectionOnAlertDetailsScreen(String outcomes) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        assertThat(alertDetailsWlmSwiftPage.areOutcomesInAllMatches(outcomesList)).isTrue();
+    }
+
+    @Then("^I can see following Outcomes: \"(.*)\" in Reason column on alert details screen$")
+    public void iCanSeeFollowingOutcomesInReasonColumn(String outcomes) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        assertThat(alertDetailsWlmSwiftPage.areReasonInAuditLog(outcomesList)).isTrue();
+    }
+
+    @When("^I provide outcome \"(.*)\" for all matches$")
+    public void iProvideOutcomeForAllMatches(String outcome) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        alertDetailsWlmSwiftPage.waitForWlmProcessing();
+        int numberOfMatches = alertDetailsWlmSwiftPage.getNumberOfMatches();
+        for (int i = 0; i < numberOfMatches; i++) {
+            alertDetailsWlmSwiftPage.pickWatchlistEntry(i);
+            alertDetailsWlmSwiftPage.setOutcome(outcome, "Comment");
+        }
+    }
+
+    @Then("^I cannot see \"(.*)\" button in Key Actions sections on Alert Details Screen$")
+    public void iCannotSeeButtonInKeyActionsSectionsOnAlertDetailsScreen(String buttonText) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("Top Key Section");
+        if (alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")) {
+            assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(buttonText)).isFalse();
+        }
+        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayedOnTopSection(buttonText)).isFalse();
+    }
+
+    @When("^I open the first not locked alert without provided outcomes from the search results list$")
+    public void iOpenTheFirstNotLockedAlertWithoutProvidedOutcomesFromTheSearchResultsList() {
+        allAlertsPage.openUnlockedAlertWithoutOutcome();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 }

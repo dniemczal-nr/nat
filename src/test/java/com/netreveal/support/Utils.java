@@ -436,4 +436,41 @@ public class Utils extends BasePage<Utils> {
         }
         return isDisplayed;
     }
+
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            field.click();
+            field.sendKeys(text);
+        }
+    }
+
+    public void maximiseSection(WebElement section) {
+        WebElement minmaxButton = section.findElement(By.className("minMaxButton"));
+        waits.waitForElementToBeClickable(minmaxButton);
+        if (minmaxButton.getAttribute("title").equals("Maximise")) {
+            minmaxButton.click();
+        }
+    }
+
+    public void sortByColumnInOrder(String columnLabel, String order) {
+        String columnLabelXpath = ".//div[@class='DataTables_sort_wrapper'][text()='";
+        waits.waitForElementVisibility(By.xpath(".//div[@class='DataTables_sort_wrapper'][text()='"
+                + columnLabel + "']"));
+        String currentSortOrder = driver.findElement(By.xpath(columnLabelXpath + columnLabel
+                + "']/..")).getAttribute("aria-sort");
+        order = order.toLowerCase();
+        if (currentSortOrder == null) {
+            if (order.contains("asc")) {
+                driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+            } else {
+                driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+                driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+            }
+        } else if (currentSortOrder.contains("ascending") && order.contains("desc")) {
+            driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+        } else if (currentSortOrder.contains("descending") && order.contains("asc")) {
+            driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+        }
+    }
 }
