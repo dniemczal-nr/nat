@@ -452,4 +452,25 @@ public class Utils extends BasePage<Utils> {
             minmaxButton.click();
         }
     }
+
+    public void sortByColumnInOrder(String columnLabel, String order) {
+        String columnLabelXpath = ".//div[@class='DataTables_sort_wrapper'][text()='";
+        waits.waitForElementVisibility(By.xpath(".//div[@class='DataTables_sort_wrapper'][text()='"
+                + columnLabel + "']"));
+        String currentSortOrder = driver.findElement(By.xpath(columnLabelXpath + columnLabel
+                + "']/..")).getAttribute("aria-sort");
+        order = order.toLowerCase();
+        if (currentSortOrder == null) {
+            if (order.contains("asc")) {
+                driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+            } else {
+                driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+                driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+            }
+        } else if (currentSortOrder.contains("ascending") && order.contains("desc")) {
+            driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+        } else if (currentSortOrder.contains("descending") && order.contains("asc")) {
+            driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+        }
+    }
 }

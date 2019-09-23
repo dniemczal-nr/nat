@@ -81,10 +81,10 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46tab")
     private WebElement relatedAlertsTab;
 
-    @FindBy(xpath = "//*[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable\"]//tbody")
+    @FindBy(xpath = "//table[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable\"]//tbody")
     private WebElement relatedAlertsTable;
 
-    @FindBy(xpath = "//*[@id=\"WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable\"]//tbody")
+    @FindBy(xpath = "//table[@id=\"WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable\"]//tbody")
     private WebElement allMatchesTable;
 
     @FindBy(id = "outerSectionWLM_AlertDetailsAllMatches_EimInt_v46_1")
@@ -96,7 +96,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AlertAuditLog_EimInt_v46_1tab")
     private WebElement auditLogTab;
 
-    @FindBy(xpath = "//*[@id=\"WLM_AlertAuditLog_EimInt_v46_1_listTable\"]//tbody")
+    @FindBy(xpath = "//table[@id=\"WLM_AlertAuditLog_EimInt_v46_1_listTable\"]//tbody")
     private WebElement auditLogTable;
 
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable_processing")
@@ -117,7 +117,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public boolean isKeyActionButtonDisplayed(String buttonText) {
         waits.waitForElementVisibility(bottomKeyActionSection);
         try {
-            return utils.isElementPresent(bottomKeyActionSection.findElement(By.linkText(buttonText)));
+            return bottomKeyActionSection.findElement(By.linkText(buttonText)).isDisplayed();
         } catch (Exception e) {
             return false;
         }
@@ -126,7 +126,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public boolean isKeyActionButtonDisplayedOnTopSection(String buttonText) {
         waits.waitForElementVisibility(topKeyActionSection);
         try {
-            return utils.isElementPresent(topKeyActionSection.findElement(By.linkText(buttonText)));
+            return topKeyActionSection.findElement(By.linkText(buttonText)).isDisplayed();
         } catch (Exception e) {
             return false;
         }
@@ -207,23 +207,24 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @Override
     public boolean isElementPresent(String element) {
         boolean isPresent = false;
+        element = element.toLowerCase();
         switch (element) {
-            case "Outcome":
+            case "outcome":
                 maximizeSection("All Matches Section");
                 isPresent = utils.isElementPresent(outcomeButton);
                 break;
-            case "Exclude":
+            case "exclude":
                 maximizeSection("All Matches Section");
                 isPresent = utils.isElementPresent(excludeButton);
                 break;
-            case "Add Note Icon":
+            case "add note icon":
                 maximizeSection("All Matches Section");
                 isPresent = utils.isElementPresent(addNoteIcon);
                 break;
-            case "Outcome Section":
+            case "outcome section":
                 isPresent = utils.isElementPresent(outcomeSection);
                 break;
-            case "Bottom Key Action Section":
+            case "bottom key action section":
                 isPresent = utils.isElementPresent(bottomKeyActionSection);
                 break;
             default:
@@ -263,14 +264,15 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     @Override
     public void maximizeSection(String section) {
+        section = section.toLowerCase();
         switch (section) {
-            case "All Matches Section":
+            case "all matches section":
                 utils.maximiseSection(allMatchesSection);
                 break;
-            case "Top Key Section":
+            case "top key section":
                 utils.maximiseSection(topKeyActionSection);
                 break;
-            case "Alert Details Section":
+            case "alert details section":
                 utils.maximiseSection(alertDetailsSection);
                 break;
             default:

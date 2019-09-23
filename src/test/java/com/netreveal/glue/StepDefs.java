@@ -954,7 +954,7 @@ public class StepDefs {
     public void iProvideFollowingOutcomesWithComment(String comment, DataTable dataTable) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
-        alertDetailsWlmSwiftPage.sortByColumnInOrder("Watchlist Entry ID", "asc");
+        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
         alertDetailsWlmSwiftPage.waitForWlmProcessing();
         List<String> outcomesList = dataTable.asList(String.class);
         for (int i = 0; i < outcomesList.size(); i++) {
@@ -967,7 +967,7 @@ public class StepDefs {
     @When("^I provide following outcomes: \"(.*)\" with comment \"(.*)\"$")
     public void iProvideFollowingOutcomesWithComment(String outcomes, String comment) {
         alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
-        alertDetailsWlmSwiftPage.sortByColumnInOrder("Watchlist Entry ID", "asc");
+        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
         alertDetailsWlmSwiftPage.waitForWlmProcessing();
         List<String> outcomesList = Arrays.asList(outcomes.split(", "));
         for (int i = 0; i < outcomesList.size(); i++) {
@@ -1001,7 +1001,7 @@ public class StepDefs {
     public void iProvideOutcomeForAllMatches(String outcome) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
-        alertDetailsWlmSwiftPage.sortByColumnInOrder("Watchlist Entry ID", "asc");
+        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
         alertDetailsWlmSwiftPage.waitForWlmProcessing();
         int numberOfMatches = alertDetailsWlmSwiftPage.getNumberOfMatches();
         for (int i = 0; i < numberOfMatches; i++) {
