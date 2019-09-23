@@ -325,4 +325,11 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
     }
 
+    public void waitForWlmProcessing() {
+        try {
+            waits.waitForElementVisibility(wlmProcessing, 10);
+            waits.waitForElementInvisibility(wlmProcessing);
+        } catch (Exception ignored) {
+        }
+    }
 }
