@@ -54,6 +54,33 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
     private WebElement dateFrom;
 
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__TO")
+    private WebElement dateTo;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertLastUpdated__FROM")
+    private WebElement lastUpdateFrom;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertLastUpdated__TO")
+    private WebElement lastUpdateTo;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchCaseIdentifier")
+    private WebElement caseId;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchCaseNane")
+    private WebElement caseName;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchCustomerId")
+    private WebElement counterpartFsgId;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_FilterMyAlertsAccSrcUniqueId")
+    private WebElement mainAccountId;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertsMainCustomerName")
+    private WebElement counterpartFsgName;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_FilterMyAlertsAccName")
+    private WebElement mainAccountName;
+
     @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertId")
     private WebElement searchAlertId;
 
@@ -107,6 +134,48 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat(\" \",normalize-space(@class),\" \"),\"CREATION_TIMESTAMP\")])[1]")
     private WebElement firstCreationDate;
 
+    @FindBy(id = "EIM_AlertsSearch__CUSTOMER_SEGMENT_3")
+    private WebElement actualActivity;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchMiddleInitials")
+    private WebElement rmInitials;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchEmployeeName")
+    private WebElement rmName;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchSrceTxnUniqueId")
+    private WebElement transactionId;
+
+    @FindBy(id = "EIM_AlertsSearch__CUSTOMER_RISK_LEVEL")
+    private WebElement counterpartFsgRating;
+
+    @FindBy(id = "EIM_AlertsSearch__TIME_PERIOD")
+    private WebElement frequency;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchRisk__FROM")
+    private WebElement scoreFrom;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchRisk__TO")
+    private WebElement scoreTo;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertClosedBetween__FROM")
+    private WebElement closingDateFrom;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertClosedBetween__TO")
+    private WebElement closingDateTo;
+
+    @FindBy(id = "EIM_AlertsSearch__PRIORITY")
+    private WebElement priority;
+
+    @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
+    private WebElement status;
+
+    @FindBy(id = "EIM_SearchLinkedTo")
+    private WebElement linkedToLabel;
+
+    @FindBy(id = "EIM_AlertsSearch__TIME_PERIOD")
+    private WebElement multipleChoiceBox;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -132,6 +201,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
+        expandLinkedToLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -154,6 +224,91 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Date To":
+                        dateTo.clear();
+                        dateTo.sendKeys(allAlerts.getDateTo());
+                        break;
+                    case "Last Update From":
+                        lastUpdateFrom.clear();
+                        lastUpdateFrom.sendKeys(allAlerts.getLastUpdateFrom());
+                        break;
+                    case "Last Update To":
+                        lastUpdateTo.clear();
+                        lastUpdateTo.sendKeys(allAlerts.getLastUpdateTo());
+                        break;
+                    case "Case ID":
+                        caseId.clear();
+                        caseId.sendKeys(allAlerts.getCaseId());
+                        break;
+                    case "Counterpart / FSG ID":
+                        counterpartFsgId.clear();
+                        counterpartFsgId.sendKeys(allAlerts.getCounterpartFsgId());
+                        break;
+                    case "Main Account ID":
+                        mainAccountId.clear();
+                        mainAccountId.sendKeys(allAlerts.getMainAccountId());
+                        break;
+                    case "Case Name":
+                        caseName.clear();
+                        caseName.sendKeys(allAlerts.getCaseName());
+                        break;
+                    case "Counterpart / FSG Name":
+                        counterpartFsgName.clear();
+                        counterpartFsgName.sendKeys(allAlerts.getCounterpartFsgName());
+                        break;
+                    case "Main Account Name":
+                        mainAccountName.clear();
+                        mainAccountName.sendKeys(allAlerts.getMainAccountName());
+                        break;
+                    case "Actual Activity":
+                        selectElementByVisibleText(actualActivity, allAlerts.getActualActivity());
+                        break;
+                    case "RM Initials":
+                        rmInitials.clear();
+                        rmInitials.sendKeys(allAlerts.getRmInitials());
+                        break;
+                    case "RM Name":
+                        rmName.clear();
+                        rmName.sendKeys(allAlerts.getRmName());
+                        break;
+                    case "Transaction ID":
+                        transactionId.clear();
+                        transactionId.sendKeys(allAlerts.getTransactionId());
+                        break;
+                    case "Counterpart / FSG Rating":
+                        selectElementByVisibleText(counterpartFsgRating, allAlerts.getCounterpartFsgRating());
+                        break;
+                    case "Organization Unit":
+                        selectElementByVisibleText(organizationUnitDropDown, allAlerts.getOrganizationUnitDropdown());
+                        break;
+                    case "Scenario Name":
+                        selectElementByVisibleText(scenarioTextbox, allAlerts.getScenarioTextbox());
+                        break;
+                    case "Frequency":
+                        selectMultipleChoiceOption(allAlerts.getFrequency());
+                        break;
+                    case "Score From":
+                        scoreFrom.clear();
+                        scoreFrom.sendKeys(allAlerts.getScoreFrom());
+                        break;
+                    case "Score To":
+                        scoreTo.clear();
+                        scoreTo.sendKeys(allAlerts.getScoreTo());
+                        break;
+                    case "Closing Date From":
+                        closingDateFrom.clear();
+                        closingDateFrom.sendKeys(allAlerts.getClosingDateFrom());
+                        break;
+                    case "Closing Date To":
+                        closingDateTo.clear();
+                        closingDateTo.sendKeys(allAlerts.getClosingDateTo());
+                        break;
+                    case "Priority":
+                        selectMultipleChoiceOption(allAlerts.getPriority());
+                        break;
+                    case "Active/Inactive":
+                        selectElementByVisibleText(activeFlag, allAlerts.getActiveFlag());
                         break;
                     default:
                         break;
@@ -347,5 +502,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             supplementaryAttributesLabel.click();
         }
     }
-}
 
+    public void expandLinkedToLabel() {
+        if (!caseId.isDisplayed()) {
+            linkedToLabel.click();
+        }
+    }
+
+    public void selectMultipleChoiceOption(String multipleSelectBoxOption) {
+        Select multipleChoice = new Select(multipleChoiceBox);
+        multipleChoice.deselectAll();
+        multipleChoice.selectByVisibleText(multipleSelectBoxOption);
+    }
+}
