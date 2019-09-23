@@ -26,7 +26,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -85,6 +84,7 @@ public class StepDefs {
     private ReportBuilderPage reportBuilderPage;
     private SearchCaseForLinkingToAlertPage searchCaseForLinkingToAlertPage;
     private SearchCasePage searchCasePage;
+    private SearchUserPage searchUserPage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
@@ -1553,7 +1553,7 @@ public class StepDefs {
     @When("^I reassign cases to user named \"(.*)\" in group \"(.*)\"$")
     public void iReassignCasesToUserNamedInGroup(String userName, String userGroup) {
         massReassignUserSearch = MassReassignUserSearch.initMassReassignUserSearch();
-        massReassignUserSearch.provideNameAndUserGroup(userName,userGroup);
+        massReassignUserSearch.provideNameAndUserGroup(userName, userGroup);
         massReassignUserSearch.clickSearchButton();
         massReassignUserSearch.selectUser(userName);
     }
@@ -1575,5 +1575,36 @@ public class StepDefs {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
         List<Map<String, String>> data = dt.asMaps(String.class, String.class);
         assertThat(reportBuilderPage.areReportOptionsAvailable(data)).isTrue();
+    }
+
+    @When("^I select the first alert from Workload L1$")
+    public void iSelectTheFirstAlertFromWorkloadL1() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = homePage.selectTheFirstAlertOnWorkloadL1Tab();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+    }
+
+    @Then("^I am on Alert Details Page and I see success label$")
+    public void iAmOnAlertDetailsPageAndISeeSuccessLabel() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isSuccessLabelDisplayed()).isTrue();
+    }
+
+    @And("^I am on Alert Details assign the alert to \"(.*)\"$")
+    public void iAmOnAlertDetailsAssignTheAlertTo(String user) throws Exception {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAssignKeyActionButton();
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.provideReasonAndComment("Reallocation", "AutoTest EBE000407-32");
+        selectReasonAndCommentPage.clickSaveButton();
+        switch (user) {
+            case "l1_analyst_rpb":
+                user = "Demo L1 Analyst RPB";
+                break;
+            default:
+                throw new Exception("User" + user + "not recognised!");
+        }
+        searchUserPage = SearchUserPage.initSearchUserPage();
+        searchUserPage.searchForAndSelectTheUser(user);
     }
 }

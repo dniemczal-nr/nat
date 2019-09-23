@@ -81,6 +81,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__SMAlertQANarrativeAML_QAPerformed(QA)(Reopen)2_spanicon")
     private WebElement qaPerformedButton;
 
+    @FindBy(id = "F_AML_AlertAssign(InProgress)_spanicon")
+    private WebElement assignKeyActionButton;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -200,7 +203,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(row);
         boolean rowIsCorrect = true;
         List<String> dataFields = Arrays
-                .asList("Date", "Action", "Comment", "PerformedBy", "FromStatus", "ToStatus", "Reason");
+                .asList("Date", "Action", "Comment", "PerformedBy", "FromStatus", "ToStatus", "Reason", "AssignedTo");
         for (String key : expectedData.keySet()) {
             if (!dataFields.contains(key)) {
                 throw new Exception("Exception: Expected data field not recognised!"
@@ -216,6 +219,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 } else if (key.equals("Date")) {
                     rowIsCorrect = rowIsCorrect && row.findElement(
                             By.xpath("td[@class='cell_EIM_AuditActionDate' and contains(text(), '"
+                                    + expectedData.get(key) + "')]"))
+                            .isDisplayed();
+                } else if (key.equals("AssignedTo")) {
+                    rowIsCorrect = rowIsCorrect && row.findElement(
+                            By.xpath("td[@class='cell_EIM_AssignedTo' and contains(text(), '"
                                     + expectedData.get(key) + "')]"))
                             .isDisplayed();
                 } else {
@@ -353,6 +361,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickUnlinkActionButton() {
         waits.waitForElementToBeClickableAndClick(unlinkActionButton);
+    }
+
+    public void clickAssignKeyActionButton() {
+        waits.waitForElementToBeClickableAndClick(assignKeyActionButton);
     }
 }
 
