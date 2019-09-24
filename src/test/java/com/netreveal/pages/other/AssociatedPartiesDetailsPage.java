@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -29,7 +30,7 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     }
 
     public boolean verifyNativeCountry(String country) {
-        return placeOfBirth.getText().equals(country);
+        return nativeCountry.getText().equals(country);
     }
 
     public void openRsfTab() {
@@ -39,5 +40,22 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     public boolean isNativeCountryScoreCorrect(String score) {
         waits.waitForElementVisibility(nativeCountryScoreInContributorsTable);
         return nativeCountryScoreInContributorsTable.getText().equals(score);
+    }
+
+    public void saveValueInDataContainer(String valueName) {
+        String path = "//td[span/label[contains(text(),\"" + valueName + "\")]]"
+                + "/span[contains(concat(' ',normalize-space(@class),' '),\"pairRight\")]";
+        waits.waitForElementVisibility(By.xpath(path));
+        String Value = driver.findElement(By.xpath(path)).getText();
+        scenarioDataContainer.putValue("column", Value);
+    }
+
+    public void saveScoreInDataContainer(String columnValue) {
+        waits.waitForElementToBeClickableAndClick(quotationRsfTab);
+        String path = "//tr[td[text()=\"" + columnValue + "\"]]"
+                + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]";
+        waits.waitForElementVisibility(By.xpath(path));
+        String rsfTabScore = driver.findElement(By.xpath(path)).getText();
+        scenarioDataContainer.putValue("score", rsfTabScore);
     }
 }
