@@ -1211,6 +1211,12 @@ public class StepDefs {
         assertThat(cddConfigurationDetailsPage.checkThatRowHasCorrectRiskWeight(code, weight)).isTrue();
     }
 
+    @Then("^I assert that row with CODE: \"(.*)\" is not present on CDD Configuration details page$")
+    public void iAssertThatRowWithCodeIsNotPresentOnCddConfigurationDetailsPage(String code) {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkThatRowWithCodeExists(code)).isFalse();
+    }
+
     @When("^I open Quotation RSF tab on connected party details page$")
     public void iOpenQuotationRSFTabOnConnectedPartyDetailsPage() {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
@@ -1221,6 +1227,18 @@ public class StepDefs {
     public void iAssertThatContributorsNativeCountryScoreEqualsTo(String score) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isNativeCountryScoreCorrect(score)).isTrue();
+    }
+
+    @Then("^I assert that contributors Country of Address score equals to: \"(.*)\"$")
+    public void iAssertThatContributorsCountryOfAddressScoreEqualsTo(String score) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isCountryOfAddressScoreCorrect(score)).isTrue();
+    }
+
+    @Then("^I assert that contributors Country of Address not exists")
+    public void iAssertThatContributorsCountryOfAddressNotExists() {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isCountryOfAddressExists()).isFalse();
     }
 
     @When("^I save \"(.*)\" value in data container on connected party details page$")
