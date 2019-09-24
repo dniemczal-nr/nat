@@ -81,7 +81,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__SMAlertQANarrativeAML_QAPerformed(QA)(Reopen)2_spanicon")
     private WebElement qaPerformedButton;
 
-    @FindBy(id = "F_AML_AlertAssign(InProgress)_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'F_AML_AlertAssign') and contains(@id,'_spanicon')]")
     private WebElement assignKeyActionButton;
 
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------

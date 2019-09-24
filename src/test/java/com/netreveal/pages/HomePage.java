@@ -148,7 +148,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     throw new Exception("The list contains no alerts!");
                 }
             } catch (Exception ignore) {
-                //ignore exception - the lins has alerts and search can proceed
+                //ignore exception - the list has alerts and search can proceed
             }
             try {
                 waits.waitForElementInvisibility(load);

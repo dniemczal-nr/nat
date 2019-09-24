@@ -1590,21 +1590,25 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.isSuccessLabelDisplayed()).isTrue();
     }
 
-    @And("^I am on Alert Details assign the alert to \"(.*)\"$")
-    public void iAmOnAlertDetailsAssignTheAlertTo(String user) throws Exception {
+    @Then("^I assert that domain dropdown contains only options:$")
+    public void iAssertThatDomainDropdownContainsOnlyOptions(DataTable dataTable) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        List<String> expectedOptions = dataTable.asList(String.class);
+        assertThat(createAlertPage.getNumberOfOptionsInDomainTypeDropDown()).isEqualTo(expectedOptions.size());
+        for (String option : expectedOptions) {
+            assertThat(createAlertPage.isOptionVisibleInDomainTypeDropdown(option)).isTrue();
+        }
+    }
+
+    @When("^I am on Alert Details Page and I click Assign key action button$")
+    public void iAmOnAlertDetailsPageAndIClickAssignKeyActionButton() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAssignKeyActionButton();
-        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
-        selectReasonAndCommentPage.provideReasonAndComment("Reallocation", "AutoTest EBE000407-32");
-        selectReasonAndCommentPage.clickSaveButton();
-        switch (user) {
-            case "l1_analyst_rpb":
-                user = "Demo L1 Analyst RPB";
-                break;
-            default:
-                throw new Exception("User" + user + "not recognised!");
-        }
+    }
+
+    @When("^I am on Search User Page and I select \"(.*)\"$")
+    public void iAmOnSearchUserPageAndISelect(String userName) {
         searchUserPage = SearchUserPage.initSearchUserPage();
-        searchUserPage.searchForAndSelectTheUser(user);
+        searchUserPage.searchForAndSelectTheUser(userName);
     }
 }

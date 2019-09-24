@@ -15,7 +15,11 @@ Feature: EBE000407-32
     When I log into NetReveal as "l1_support_rpb"
     And At Home Page I switch to "Workload L1" tab
     And I select the first alert from Workload L1
-    And I am on Alert Details assign the alert to "l1_analyst_rpb"
+    And I am on Alert Details Page and I click Assign key action button
+    And I provide reason and comment and click save button:
+      | Reason  | Reallocation |
+      | Comment | AutoTest     |
+    And I am on Search User Page and I select "Demo L1 Analyst RPB"
     Then I am on Alert Details Page and I see success label
     And I assert that action is visible in audit log and has correct data:
       | Action      | Assign              |
