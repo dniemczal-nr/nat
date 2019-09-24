@@ -27,7 +27,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatRowHasCorrectRiskWeight(String code, String weight) {
-        String path = "//tr[td/span[text()=\"" + code + "\"]]/td[4]";
+        String path = "//tr[td/span[text()=\"" + code + "/td[4]";
         long startTime = System.currentTimeMillis();
         while ((System.currentTimeMillis() - startTime) < 60000) {
             if (utils.isElementPresent(By.xpath(path))) {
@@ -43,6 +43,21 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         while ((System.currentTimeMillis() - startTime) < 60000) {
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean checkThatRowHasCorrectSavedRiskWeight(String type) {
+        String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue("column") + "\"]]/td[4]";
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 60000) {
+            if (utils.isElementPresent(By.xpath(path)) && type.toLowerCase().equals("positive")) {
+                return driver.findElement(By.xpath(path))
+                        .getText().equals(scenarioDataContainer.getValue("score"));
+            } else if (utils.isElementPresent(By.xpath(path)) && type.toLowerCase().equals("negative")) {
+                return !driver.findElement(By.xpath(path))
+                        .getText().equals(scenarioDataContainer.getValue("score"));
             }
         }
         return false;

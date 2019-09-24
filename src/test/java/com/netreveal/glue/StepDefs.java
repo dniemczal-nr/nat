@@ -1118,7 +1118,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that the following fields are displayed on Full Customer Record section$")
-    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCustomerRecordSection(DataTable dataTable)  {
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCustomerRecordSection(DataTable dataTable) {
         List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
         personalCustomerSummaryPage = PersonalCustomerSummaryPage.initPersonalCustomerSummaryPage();
         for (Map<String, String> aList : listOfFieldNames) {
@@ -1128,7 +1128,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that the following fields are displayed on Full Corporate Customer Record section$")
-    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCorporateCustomerRecordSection(DataTable dataTable)  {
+    public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCorporateCustomerRecordSection(DataTable dataTable) {
         List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
         corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
         for (Map<String, String> aList : listOfFieldNames) {
@@ -1239,5 +1239,23 @@ public class StepDefs {
     public void iAssertThatContributorsCountryOfAddressNotExists() {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isCountryOfAddressExists()).isFalse();
+    }
+
+    @When("^I save \"(.*)\" value in data container on connected party details page$")
+    public void iSaveValueInDataContainerOnConnectedPartyDetailsPage(String valueName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.saveValueInDataContainer(valueName);
+    }
+
+    @Then("^I assert that RISK_WEIGHT is \"(.*)\" using saved Data on CDD Configuration details page$")
+    public void iAssertThatRiskWeightIsUsingSavedDataOnCddConfigurationDetailsPage(String type) {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkThatRowHasCorrectSavedRiskWeight(type));
+    }
+
+    @When("^I save \"(.*)\" value in data container on quotation Rsf tab on connected party details page$")
+    public void iSaveValueInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName)  {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
     }
 }
