@@ -4,6 +4,7 @@
 @BGL
 @BGLN
 @workflow
+@EBE000407-172
 
 Feature: L1, Create a manual alert (L1)
   Description: L1, Create a manual alert (L1).
@@ -14,7 +15,6 @@ Feature: L1, Create a manual alert (L1)
   Scenario: L1, Create a manual alert (L1) - assert domain options
     When I log into NetReveal as "l1_analyst_rpb"
     And I am on Main Menu
-
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
@@ -24,7 +24,7 @@ Feature: L1, Create a manual alert (L1)
     And I am logging out
 
   Scenario: L1, Create a manual alert (L1)
-    When I log into NetReveal as "l1_analyst_rpb"
+    When I log into NetReveal as "l1_analyst_cb"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I search for a customer using Customer ID: "%"
@@ -37,8 +37,8 @@ Feature: L1, Create a manual alert (L1)
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Create Alert        |
-      | PerformedBy | Demo L1 Analyst RPB |
+      | Action      | Create Alert       |
+      | PerformedBy | Demo L1 Analyst CB |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     #The next step will fail, because alert is assigned to L1 Analyst CB, not RPB

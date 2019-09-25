@@ -4,6 +4,7 @@
 @BGL
 @BGLN
 @workflow
+@EBE000407-172
 
 Feature: L1, Create a manual alert (L1)
   Description: L1 support assign action
