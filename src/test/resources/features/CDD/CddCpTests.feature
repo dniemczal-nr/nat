@@ -23,7 +23,7 @@ Feature: CDD Connected Parties tests
     And I assert that Country/Place of birth is equal to: "Cuba" on connected party details page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
-    And I open Configuration with Id: "1101" on CDD Page
+    And I open Configuration with Id: "1400" on CDD Page
     And I open "CountryOfOriginRisk" list details on CDD Configuration details page
     Then I assert that RISK_WEIGHT of row with CODE: "CUB" is equal to "5" on CDD Configuration details page
     When I am on Main Menu
@@ -45,7 +45,7 @@ Feature: CDD Connected Parties tests
     And I assert that native country is equal to: "Cuba" on connected party details page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
-    And I open Configuration with Id: "1101" on CDD Page
+    And I open Configuration with Id: "1400" on CDD Page
     And I open "CountryOfOriginRisk" list details on CDD Configuration details page
     Then I assert that RISK_WEIGHT of row with CODE: "CUB" is equal to "5" on CDD Configuration details page
     When I am on Main Menu
@@ -67,7 +67,7 @@ Feature: CDD Connected Parties tests
     And I assert that native country is equal to: "Venezuela" on connected party details page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
-    And I open Configuration with Id: "1101" on CDD Page
+    And I open Configuration with Id: "1400" on CDD Page
     And I open "CountryAddressRisk" list details on CDD Configuration details page
     Then I assert that RISK_WEIGHT of row with CODE: "VEN" is equal to "20" on CDD Configuration details page
     When I am on Main Menu
@@ -91,7 +91,7 @@ Feature: CDD Connected Parties tests
     And I assert that native country is equal to: "Venezuela" on connected party details page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
-    And I open Configuration with Id: "1101" on CDD Page
+    And I open Configuration with Id: "1400" on CDD Page
     And I open "CountryAddressRisk" list details on CDD Configuration details page
     Then I assert that RISK_WEIGHT of row with CODE: "VEN" is equal to "20" on CDD Configuration details page
     When I am on Main Menu
@@ -113,7 +113,7 @@ Feature: CDD Connected Parties tests
     And I assert that native country is equal to: "France" on connected party details page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
-    And I open Configuration with Id: "1101" on CDD Page
+    And I open Configuration with Id: "1400" on CDD Page
     And I open "CountryAddressRisk" list details on CDD Configuration details page
     Then I assert that row with CODE: "FR" is not present on CDD Configuration details page
     When I am on Main Menu
@@ -142,5 +142,63 @@ Feature: CDD Connected Parties tests
     Then I assert that RISK_WEIGHT is "<Type>" using saved Data on CDD Configuration details page
 
     Examples:
-      | ID               | Variable    | VariableRSF | Configuration ID | List                   | Type     |
-      | QATCCPCDD012_003 | Nationalité | Nationalite | 1101             | CountryNationalityRisk | positive |
+      | ID                 | Variable    | VariableRSF | Configuration ID | List                   | Type     |
+      | QATCCPCDD012_003   | Nationalité | Nationalite | 1400             | CountryNationalityRisk | positive |
+
+  @TC441402
+  @TC441403
+  @TC441404
+  @V3
+  Scenario Outline: CP_Nationalite
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Parties Connectées"
+    Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
+    When I search for connected party using ID "<ID>" on connected party page
+    And I open connected party with ID "<ID>" on connected party page
+    Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
+    When I save "<Variable>" value in data container on connected party details page
+    And I save "<VariableRSF>" value in data container on quotation Rsf tab on connected party details page
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
+    And I open Configuration with Id: "<Configuration ID>" on CDD Page
+    And I open "<List>" list details on CDD Configuration details page
+    Then I assert that RISK_WEIGHT is "<Type>" using saved Data on CDD Configuration details page
+    Examples:
+      | ID                 | Variable           | VariableRSF  | Configuration ID | List                   | Type     |
+            #CP_Nationalite_001-PM-POS
+      | QATCCPCDD012_001    | Pays de résidence | Pays adresse | 1400             | CountryNationalityRisk | positive |
+            #CP_Nationalite_003-PP-POS
+      | QATCCPCDD012_003    | Nationalité       | Nationalite  | 1400             | CountryNationalityRisk | positive |
+            #CP_Nationalite_004-PP-POS
+      | QATCCPCDD012_004    | Nationalité       | Nationalite  | 1400             | CountryNationalityRisk | positive |
+            #CP_Nationalite_005-PP-POS
+      | QATCCPCDD012_002    | Pays de résidence | Pays adresse | 1400             | CountryNationalityRisk | positive |
+
+  @TC441407
+  @TC441410
+  @TC441408
+  @V4
+  Scenario Outline: CP_Pays d'adresse
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Parties Connectées"
+    Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
+    When I search for connected party using ID "<ID>" on connected party page
+    And I open connected party with ID "<ID>" on connected party page
+    Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
+    When I save "<Variable>" value in data container on connected party details page
+    And I save "<VariableRSF>" value in data container on quotation Rsf tab on connected party details page
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
+    And I open Configuration with Id: "<Configuration ID>" on CDD Page
+    And I open "<List>" list details on CDD Configuration details page
+    Then I assert that RISK_WEIGHT is "<Type>" using saved Data on CDD Configuration details page
+    Examples:
+      | ID                 | Variable           | VariableRSF  | Configuration ID | List                   | Type     |
+           #not avaliable - to change client path CP_Pays d'adresse_002-PM-POS
+      # | QATCCUSTCDD010_002 | Nationalité | Nationalite | 1400             | CountryAddressRisk     | positive |
+            #CP_Pays d'adresse_005-PP-POS
+      | QATCCPCDD010_005    | Nationalité | Nationalite | 1400            | CountryAddressRisk     | positive |
+            #not working CP_Pays d'adresse_003-PM-NEG
+      #| QATCCPCDD010_003    | Pays de résidence | Pays de résidence | 1400            | CountryAddressRisk     | negative |
