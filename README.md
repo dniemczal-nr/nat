@@ -3,13 +3,12 @@
 ## Introduction
 
 NetReveal BEAST
-This is alpha version of BEAST. Please report bugs here and we will fix them as soon as possible.
+This is alpha version of NetReveal BEAST. Please report bugs here and we will fix them as soon as possible.
 
 The project unifies previously created BAE Systems AI Technologies for Test Automation.
 
 It is created on the basis of Cucumber implementation of [Frameworkium][frameworkium] v3 beta version,
 it utilises [frameworkium-core][core] with an added BDD layer, provided by the Cucumber-JVM framework, to give you a BDD Automation solution.
-It uses the extra level of abstraction to unify the test steps in the feature file for different versions of the NetReveal Application.
 
 ## Requirements
 
