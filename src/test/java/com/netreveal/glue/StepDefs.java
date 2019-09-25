@@ -1611,4 +1611,13 @@ public class StepDefs {
         searchUserPage = SearchUserPage.initSearchUserPage();
         searchUserPage.searchForAndSelectTheUser(userName);
     }
+
+    @Then("^I assert that domain dropdown does not contain options:$")
+    public void iAssertThatDomainDropdownDoesNotContainOptions(DataTable dataTable) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        List<String> expectedOptions = dataTable.asList(String.class);
+        for (String option : expectedOptions) {
+            assertThat(createAlertPage.isOptionVisibleInDomainTypeDropdown(option)).isFalse();
+        }
+    }
 }
