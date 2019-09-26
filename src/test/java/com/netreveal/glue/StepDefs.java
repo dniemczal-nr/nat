@@ -1250,12 +1250,24 @@ public class StepDefs {
     @Then("^I assert that RISK_WEIGHT is \"(.*)\" using saved Data on CDD Configuration details page$")
     public void iAssertThatRiskWeightIsUsingSavedDataOnCddConfigurationDetailsPage(String type) {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
-        assertThat(cddConfigurationDetailsPage.checkThatRowHasCorrectSavedRiskWeight(type));
+        assertThat(cddConfigurationDetailsPage.checkThatRowHasCorrectSavedRiskWeight(type)).isTrue();
     }
 
     @When("^I save \"(.*)\" value in data container on quotation Rsf tab on connected party details page$")
     public void iSaveValueInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName)  {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
+    }
+
+    @Then("^I assert that saved data is not on the list on CDD Configuration details page$")
+    public void iAssertThatSavedDataIsNotOnTheListOnCddConfigurationDetailsPage()  {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.isSavedCountryOnTheList()).isFalse();
+    }
+
+    @Then("^I assert that VariableRSF saved value is equal to \"(.*)\" on CDD Configuration details page$")
+    public void iAssertThatVariableRsfSavedValueIsEqualToOnCddConfigurationDetailsPage(String value) {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.isVariableRsfEqualTo(value)).isTrue();
     }
 }
