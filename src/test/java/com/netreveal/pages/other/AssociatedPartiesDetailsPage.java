@@ -93,4 +93,9 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     public boolean isCountryOfAddressExists() {
         return utils.isElementPresent(countryOfAddressScoreInContributorsTable);
     }
+
+    public boolean isVariableExist(String variable) {
+        String path = "//td[span/label[contains(text(),\"" + variable + "\")]]";
+        return utils.isElementPresent(By.xpath(path));
+    }
 }
