@@ -12,11 +12,6 @@ Feature: Close automated alert linked to a case @ level 2
 
   Scenario: B.2 - Assign to me
     When I log into NetReveal as "l1_analyst_rpb"
-    And I create "20" alerts
-      | field         | value                                             |
-      | Description   | AutoTest - Create Manual Alert (CA Non Sensitive) |
-      | Type/Sub-Type | CA - Non Sensitive                                |
-      | Score         | 8888                                              |
     And At Home Page I switch to "New Alerts L1" tab
     And I select the first alert from New Alerts L1
     And I am on Alert Details Page and I assign the alert to myself
@@ -62,7 +57,7 @@ Feature: Close automated alert linked to a case @ level 2
       | My Active Alerts | Not Visible |
     And I am on Main Menu
     And I am logging out
-    
+
   Scenario: B.4 - Link to New Case (B.2, B.3)
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -111,8 +106,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @B
-  @B5
   Scenario: B.5 - 4 Eye (B.2, B.3, B.4)
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -146,8 +139,8 @@ Feature: Close automated alert linked to a case @ level 2
       | Reason  | Irrelevant |
       | Comment | AutoTest   |
     Then I assert that action is visible in case audit log and has correct data:
-      | Action | Update Case Investigation |
-      # | Comment | Investigation-->test narrative|
+      | Action  | Update Case Investigation            |
+      | Comment | Investigation test narrative updated |
     And I assert that New Case properties are correct:
       | Assigned To | Tech L2 Senior Investigator |
       | Status      | 4 Eye                       |
@@ -167,8 +160,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @B
-  @B6
   Scenario: B.6 Assign to me (B.2, B.3, B.4, B.5)
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -224,8 +215,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @B
-  @B7
   Scenario: B.7 Close (B.2, B.3, B.4, B.5, B.6)
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -295,8 +284,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @C
-  @C2
   Scenario: C.2 - Assign to me
     When I log into NetReveal as "l1_analyst_cb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -318,8 +305,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @C
-  @C3
   Scenario: C.3 - Escalate (C.2)
     When I log into NetReveal as "l1_analyst_cb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -350,8 +335,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @C
-  @C4
   Scenario: C.4 - Link to New Case (C.2, C.3)
     When I log into NetReveal as "l1_analyst_cb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -400,8 +383,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @C
-  @C5
   Scenario: C.5 - SAR Sign off (C.2, C.3, C.4)
     When I log into NetReveal as "l1_analyst_cb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -432,11 +413,11 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on case details page and I complete "Investigation" section
     And I am on case details page and I complete "SAR" section
     Then I assert that action is visible in case audit log and has correct data:
-      | Action | Update Case Investigation |
-      # | Comment | Investigation-->test narrative|
+      | Action  | Update Case Investigation            |
+      | Comment | Investigation test narrative updated |
     And I assert that action is visible in case audit log and has correct data:
-      | Action  | Update SAR narrative |
-      | Comment | SAR-->test narrative |
+      | Action  | Update SAR narrative       |
+      | Comment | SAR test narrative updated |
     When I am on case details page and select "SAR Sign Off" button
     Then I assert that New Case properties are correct:
       | Assigned To   | Tech L3 Investigator |
@@ -459,8 +440,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @C
-  @C6
   Scenario: C.6 Assign to me (C.2, C.3, C.4, C.5)
     When I log into NetReveal as "l1_analyst_cb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -517,8 +496,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @C
-  @C7
   Scenario: C.7 File (C.2, C.3, C.4, C.5, C.6)
     When I log into NetReveal as "l1_analyst_cb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -594,8 +571,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @C
-  @C8
   Scenario: C.8 Close (C.2, C.3, C.4, C.5, C.6, C.7)
     When I log into NetReveal as "l1_analyst_cb"
     And At Home Page I switch to "New Alerts L1" tab
