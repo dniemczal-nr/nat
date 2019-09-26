@@ -37,6 +37,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[@id=\"AML__PeopleAndDates_RO_v32\"]/img")
     private WebElement peopleAndDateSubsectionExpander;
 
+    @FindBy(xpath = "//a[@id=\"AML__iAlertDetails_ManualAlert_FlagsAndTypes\"]/img")
+    private WebElement flagsAndTypesSubsectionExpander;
+
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
     private WebElement alertAssignee;
 
@@ -80,6 +83,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(id = "AML__SMAlertQANarrativeAML_QAPerformed(QA)(Reopen)2_spanicon")
     private WebElement qaPerformedButton;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_PriorityFlag ')]")
+    private WebElement alertPriorityFlag;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_RAPATFlag ')]")
+    private WebElement alertRapatFlag;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_TF_Flag ')]")
+    private WebElement alertTfFlag;
 
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
@@ -265,6 +277,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    /**
+     * method that verify Properties on CaseDetailsPages
+     *
+     * @param expectedData Description is a Map containing property name and value
+     */
     public boolean verifyAlertProperties(Map<String, String> expectedData) throws Exception {
         changeToAlertManagementTab();
         boolean alertCorrect = true;
@@ -278,6 +295,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     break;
                 case "type/sub-type":
                     alertCorrect = alertCorrect && verifyAlertTypeSubtype(expectedData.get(key));
+                    break;
+                case "rapat flag":
+                    alertCorrect = alertCorrect && verifyAlertRapatFlag(expectedData.get(key));
+                    break;
+                case "priority flag":
+                    alertCorrect = alertCorrect && verifyAlertPriorityFlag(expectedData.get(key));
+                    break;
+                case "tf flag":
+                    alertCorrect = alertCorrect && verifyAlertTfFlag(expectedData.get(key));
                     break;
                 default:
                     throw new Exception("Exception: Property not recognised!");
@@ -299,6 +325,36 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
         waits.waitForElementVisibility(alertAssignee);
         return alertAssignee.getText().matches(expectedAssignee);
+    }
+
+    private boolean verifyAlertRapatFlag(String expectedRapatFlag) {
+        try {
+            waits.waitForElementVisibility(alertRapatFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertRapatFlag);
+        return alertRapatFlag.getText().matches(expectedRapatFlag);
+    }
+
+    private boolean verifyAlertTfFlag(String expectedTfFlag) {
+        try {
+            waits.waitForElementVisibility(alertTfFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertTfFlag);
+        return alertTfFlag.getText().matches(expectedTfFlag);
+    }
+
+    private boolean verifyAlertPriorityFlag(String expectedPriorityFlag) {
+        try {
+            waits.waitForElementVisibility(alertPriorityFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertPriorityFlag);
+        return alertPriorityFlag.getText().matches(expectedPriorityFlag);
     }
 
     private boolean verifyAlertTypeSubtype(String expectedType) {

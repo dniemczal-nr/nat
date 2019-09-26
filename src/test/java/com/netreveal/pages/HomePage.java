@@ -130,6 +130,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//img[@alt=\"Add to Minor Group\"]")
     private WebElement addToMinorGroupButton;
 
+    @FindBy(xpath = "//img[@alt=\"Link alert(s) to a new case\"]")
+    private WebElement linkAlertsToANewCaseButton;
+
     @FindBy(xpath = "//img[@alt=\"Send Email\"]")
     private WebElement sendEmailButton;
 
@@ -182,6 +185,17 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
             WebElement alert = driver.findElement(By.xpath("//a[contains(text(),'" + alertId + "')]"));
             waits.waitForElementToBeClickableAndClick(alert);
+        } else {
+            throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
+        }
+    }
+
+    public void linkSelectedAlertToNewCaseOnNewEscalatedAlertsL2(String alertId) throws Exception {
+        if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
+            WebElement alertCheckbox = driver.findElement(
+                    By.xpath("//tbody/tr[td[3][. = '" + alertId + "']]/td[1]/input"));
+            waits.waitForElementToBeClickableAndClick(alertCheckbox);
+            waits.waitForElementToBeClickableAndClick(linkAlertsToANewCaseButton);
         } else {
             throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
         }
@@ -409,8 +423,10 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public boolean isCaseDisplayedOnMyActiveCasesTab(String caseName) {
         waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
+        waits.waitForElementVisibility(myActiveCasesTabBody);
         caseNameMyActiveCasesInputSearch.clear();
         caseNameMyActiveCasesInputSearch.sendKeys(caseName);
+        waits.waitForElementInvisibility(myActiveCasesProcessing);
         waits.waitForElementVisibility(myActiveCasesTabBody);
         try {
             return myActiveCasesTabBody.findElement(
@@ -424,6 +440,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
         caseNameFourEyesCasesInputSearch.clear();
         caseNameFourEyesCasesInputSearch.sendKeys(caseName);
+
         waits.waitForElementVisibility(fourEyesCasesTabBody);
         try {
             return fourEyesCasesTabBody.findElement(
@@ -615,17 +632,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         saveFirstFiveCaseNamesFromWorkloadLLSectionToListOnScenarioDataContainer();
     }
 
-    public void saveFirstFiveCaseNamesFromWorkloadLLSectionToListOnScenarioDataContainer() {
-        waits.waitForElementVisibility(workloadL2L3TabBody);
-        List<WebElement> caseNameWebElementsList = workloadL2L3TabBody.findElements(By.xpath("//td/a"));
-        ArrayList<String> caseNameList = new ArrayList<>();
-        for (int i = 0; i < 5; i++) {
-            caseNameList.add(caseNameWebElementsList.get(i).getText());
-        }
-        ScenarioDataContainer scenarioDataContainer = new ScenarioDataContainer();
-        scenarioDataContainer.setArrayList(caseNameList);
-    }
-
     public boolean checkFirstFiveCasesOnWorkloadLLSectionOwner(String userName) {
         int numberOfCases = 5;
         int order = 1;
@@ -638,6 +644,17 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             numberOfCases--;
         }
         return result;
+    }
+
+    public void saveFirstFiveCaseNamesFromWorkloadLLSectionToListOnScenarioDataContainer() {
+        waits.waitForElementVisibility(workloadL2L3TabBody);
+        List<WebElement> caseNameWebElementsList = workloadL2L3TabBody.findElements(By.xpath("//td/a"));
+        ArrayList<String> caseNameList = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            caseNameList.add(caseNameWebElementsList.get(i).getText());
+        }
+        ScenarioDataContainer scenarioDataContainer = new ScenarioDataContainer();
+        scenarioDataContainer.setArrayList(caseNameList);
     }
 
     public void clickAssignToUserButton() {
