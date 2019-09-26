@@ -10,10 +10,13 @@ Feature: Close automated alert linked to a case @ level 2
   Background:
     Given I open NetReveal Environment
 
-  @B
-  @B2
   Scenario: B.2 - Assign to me
     When I log into NetReveal as "l1_analyst_rpb"
+    And I create "20" alerts
+      | field         | value                                             |
+      | Description   | AutoTest - Create Manual Alert (CA Non Sensitive) |
+      | Type/Sub-Type | CA - Non Sensitive                                |
+      | Score         | 8888                                              |
     And At Home Page I switch to "New Alerts L1" tab
     And I select the first alert from New Alerts L1
     And I am on Alert Details Page and I assign the alert to myself
@@ -31,8 +34,6 @@ Feature: Close automated alert linked to a case @ level 2
     And I am on Main Menu
     And I am logging out
 
-  @B
-  @B3
   Scenario: B.3 - Escalate (B.2)
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
@@ -61,9 +62,7 @@ Feature: Close automated alert linked to a case @ level 2
       | My Active Alerts | Not Visible |
     And I am on Main Menu
     And I am logging out
-
-  @B
-  @B4
+    
   Scenario: B.4 - Link to New Case (B.2, B.3)
     When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
