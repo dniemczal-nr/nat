@@ -367,7 +367,7 @@ public class StepDefs {
     }
 
     @When("^I am searching for all alerts in status \"(.*)\"$")
-    public void iAmSearchingForAllAlertsInStatus(String status) {
+    public void iAmSearchingForAllAlertsInStatus(String status) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField("A%");
@@ -633,7 +633,7 @@ public class StepDefs {
      *           if set to "saved" will get this parameter from scenarioDataContainer.getValue("alertId")
      */
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
-    public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) {
+    public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField(id);
@@ -882,7 +882,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that the alert with ID \"(.*)\" is in the list with status \"(.*)\"$")
-    public void iAssertThatTheAlertWithIdIsInTheListWithStatus(String alertId, String status) {
+    public void iAssertThatTheAlertWithIdIsInTheListWithStatus(String alertId, String status) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.theAlertStatusIs(alertId, status)).isTrue();
     }
@@ -1247,10 +1247,11 @@ public class StepDefs {
         associatedPartiesDetailsPage.saveValueInDataContainer(valueName);
     }
 
-    @Then("^I assert that RISK_WEIGHT is \"(.*)\" using saved Data on CDD Configuration details page$")
-    public void iAssertThatRiskWeightIsUsingSavedDataOnCddConfigurationDetailsPage(String type) {
+    @Then("^I assert that RISK_WEIGHT is correct using saved Data on CDD Configuration details page$")
+    public void iAssertThatRiskWeightIsCorrectUsingSavedDataOnCddConfigurationDetailsPage()
+            throws Exception {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
-        assertThat(cddConfigurationDetailsPage.checkThatRowHasCorrectSavedRiskWeight(type)).isTrue();
+        assertThat(cddConfigurationDetailsPage.checkThatRowHasCorrectSavedRiskWeight()).isTrue();
     }
 
     @When("^I save \"(.*)\" value in data container on quotation Rsf tab on connected party details page$")
@@ -1260,13 +1261,13 @@ public class StepDefs {
     }
 
     @Then("^I assert that saved data is not on the list on CDD Configuration details page$")
-    public void iAssertThatSavedDataIsNotOnTheListOnCddConfigurationDetailsPage()  {
+    public void iAssertThatSavedDataIsNotOnTheListOnCddConfigurationDetailsPage() throws Exception {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.isSavedCountryOnTheList()).isFalse();
     }
 
     @Then("^I assert that VariableRSF saved value is equal to \"(.*)\" on CDD Configuration details page$")
-    public void iAssertThatVariableRsfSavedValueIsEqualToOnCddConfigurationDetailsPage(String value) {
+    public void iAssertThatVariableRsfSavedValueIsEqualToOnCddConfigurationDetailsPage(String value) throws Exception {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.isVariableRsfEqualTo(value)).isTrue();
     }
@@ -1275,5 +1276,25 @@ public class StepDefs {
     public void iAssertThatIsNotDisplayedOnConnectedPartyDetailsPage(String variable) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isVariableExist(variable)).isFalse();
+    }
+
+    @When("^I open production Configuration on CDD Page$")
+    public void iOpenProductionConfigurationOnCddPage() {
+        sharedListsManagementPage = SharedListsManagementPage.initSharedListsManagementPage();
+        sharedListsManagementPage.openNewestConfigurationDetails();
+    }
+
+    @When("^I save \"(.*)\" values in data container on quotation Rsf tab on connected party details page$")
+    public void iSaveValuesInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName)
+            throws Exception {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.saveScoreAndCountryListInDataContainer(valueName);
+    }
+
+    @Then("^I assert that country list RISK_WEIGHT is correct using saved Data on CDD Configuration details page$")
+    public void iAssertThatCountryListRiskWeightIsCorrectUsingSavedDataOnCddConfigurationDetailsPage()
+            throws Exception {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkThatCountryListRowsHaveCorrectSavedRiskWeight()).isTrue();
     }
 }

@@ -12,6 +12,8 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.List;
 import java.util.Map;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public static AllAlertsPage initAllAlertsPage() {
@@ -180,14 +182,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void fillSearchAlertIdField(String id) {
-        System.out.println(scenarioDataContainer.getValue("alertId"));
+    public void fillSearchAlertIdField(String id) throws Exception {
+        System.out.println(scenarioDataContainer.getValue(alertId));
         if (!utils.isElementPresent(searchAlertId)) {
             searchAlertId = searchAlertIdWlm;
         }
         if (id.toLowerCase().equals("saved")) {
             searchAlertId.clear();
-            searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+            searchAlertId.sendKeys(scenarioDataContainer.getValue(alertId));
         } else {
             searchAlertId.clear();
             searchAlertId.sendKeys(id);
@@ -415,11 +417,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.selectElementByVisibleText(typeSubTypeDropDownSelect, type);
     }
 
-    public boolean theAlertStatusIs(String alertId, String status) {
-        if (alertId.toLowerCase().equals("saved")) {
-            alertId = scenarioDataContainer.getValue("alertId");
+    public boolean theAlertStatusIs(String id, String status) throws Exception {
+        if (id.toLowerCase().equals("saved")) {
+            id = scenarioDataContainer.getValue(alertId);
         }
-        return utils.isElementPresent(By.xpath("//a[contains(text(),\"" + alertId + "\")]"
+        return utils.isElementPresent(By.xpath("//a[contains(text(),\"" + id + "\")]"
                 + "/parent::td"
                 + "/following-sibling::td[@class=\" STATUS_CODE\" and contains(text(),\"" + status + "\")]"));
     }
