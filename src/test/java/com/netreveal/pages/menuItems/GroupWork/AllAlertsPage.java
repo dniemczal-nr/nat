@@ -212,6 +212,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillAllAlertsFieldsWLM(AllAlerts allAlerts) {
         getSupplementaryAttributesLabelWLM.click();
         waits.waitForElementVisibility(typeSubTypeDropDownWLM);
+        waits.waitForElementVisibility(messageIdTextBoxWLM);
         selectElementByVisibleText(typeSubTypeDropDownWLM, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDownWLM, allAlerts.getAlertSource());
         allAlerts.fillTextField(createdBetweenFromTextboxWLM, allAlerts.getCreatedBetweenFrom());
