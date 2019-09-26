@@ -4,6 +4,10 @@
 @BGL
 @BGLN
 @JIRA
+@EBE000407-122
+@EBE000407-126
+@EBE000407-138
+@EBE000407-139
 
 Feature: Check of Report Builder options availability
   Description: Check the options for Category, Dimension and Series in Report Builder
