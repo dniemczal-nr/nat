@@ -217,9 +217,9 @@ Feature: CDD Connected Parties tests
     And I open "<List>" list details on CDD Configuration details page
     Then I assert that RISK_WEIGHT is "<Type>" using saved Data on CDD Configuration details page
     Examples:
-      | ID                 | Variable              | VariableRSF            | Configuration ID | List                       | Type     |
+      | ID               | Variable              | VariableRSF            | Configuration ID | List                       | Type     |
             #CP_Pays d'immatriculation_001-PM-POS
-      | QATCCPCDD002_021   | Pays d'enregistrement | Pays d’immatriculation | 1400             | CountryOfIncorporationRisk | positive |
+      | QATCCPCDD002_021 | Pays d'enregistrement | Pays d’immatriculation | 1400             | CountryOfIncorporationRisk | positive |
 
   @TC441415
   Scenario Outline:  CP_Pays d'immatriculation - Country Does Not Exist On The List
@@ -242,3 +242,18 @@ Feature: CDD Connected Parties tests
       | ID               | Variable              | VariableRSF            | Configuration ID | List                       |
             #CP_Pays d'immatriculation_002-PM-POS
       | QATCCPCDD002_022 | Pays d'enregistrement | Pays d’immatriculation | 1400             | CountryOfIncorporationRisk |
+
+  @TC441418
+  Scenario Outline:  CP_Pays d'immatriculation - Negative - Variable Does Not Exist
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Parties Connectées"
+    Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
+    When I search for connected party using ID "<ID>" on connected party page
+    And I open connected party with ID "<ID>" on connected party page
+    Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
+    And I assert that "<Variable>" is not displayed on connected party details page
+    Examples:
+      | ID               | Variable              |
+            #CP_Pays d'immatriculation_005-PP-CON-NEG
+      | QATCCPCDD007_072 | Pays d'enregistrement |

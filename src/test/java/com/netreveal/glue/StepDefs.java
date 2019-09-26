@@ -1270,4 +1270,10 @@ public class StepDefs {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.isVariableRsfEqualTo(value)).isTrue();
     }
+
+    @Then("^I assert that \"(.*)\" is not displayed on connected party details page$")
+    public void iAssertThatIsNotDisplayedOnConnectedPartyDetailsPage(String variable) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isVariableExist(variable)).isFalse();
+    }
 }
