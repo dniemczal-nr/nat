@@ -16,6 +16,9 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     @FindBy(xpath = "//a[img[@id=\"fInfoListsParentNode\"]]")
     private WebElement expandList;
 
+    @FindBy(xpath = "(//div[@class=\"shared-list-data-sort-wrapper\"])[1]")
+    private WebElement tableHeaderFirstColumn;
+
 
     public void openListWithName(String listName) {
         WebElement list = driver.findElement(By.xpath("//a[text()=\"" + listName + "\"]"));
@@ -61,5 +64,20 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
             }
         }
         return false;
+    }
+
+    public boolean isSavedCountryOnTheList() {
+        String countryPath = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue("column") + "\"]]";
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 60000) {
+            if (utils.isElementPresent(tableHeaderFirstColumn)) {
+                return utils.isElementPresent(By.xpath(countryPath));
+            }
+        }
+        return false;
+    }
+
+    public boolean isVariableRsfEqualTo(String value) {
+        return scenarioDataContainer.getValue("score").equals(value);
     }
 }
