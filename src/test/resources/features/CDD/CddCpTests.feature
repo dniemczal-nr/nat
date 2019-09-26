@@ -243,17 +243,17 @@ Feature: CDD Connected Parties tests
             #CP_Pays d'immatriculation_002-PM-POS
       | QATCCPCDD002_022 | Pays d'enregistrement | Pays d’immatriculation | 1400             | CountryOfIncorporationRisk |
 
-    @TC441418
-    Scenario Outline:  CP_Pays d'immatriculation - Negative - Variable Does Not Exist
-      When I log into NetReveal as "adminfr"
-      And I am on Main Menu
-      And I open menu item: "Back Office->Clients->Parties Connectées"
-      Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
-      When I search for connected party using ID "<ID>" on connected party page
-      And I open connected party with ID "<ID>" on connected party page
-      Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
-      And I assert that "<Variable>" is not displayed on connected party details page
-      Examples:
-        | ID               | Variable              |
+  @TC441418
+  Scenario Outline:  CP_Pays d'immatriculation - Negative - Variable Does Not Exist
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Parties Connectées"
+    Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
+    When I search for connected party using ID "<ID>" on connected party page
+    And I open connected party with ID "<ID>" on connected party page
+    Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
+    And I assert that "<Variable>" is not displayed on connected party details page
+    Examples:
+      | ID               | Variable              |
             #CP_Pays d'immatriculation_005-PP-CON-NEG
-        | QATCCPCDD007_072  | Pays d'enregistrement |
+      | QATCCPCDD007_072 | Pays d'enregistrement |
