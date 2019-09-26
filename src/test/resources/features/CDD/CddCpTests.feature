@@ -200,8 +200,29 @@ Feature: CDD Connected Parties tests
             #not working CP_Pays d'adresse_003-PM-NEG
       #| QATCCPCDD010_003    | Pays de résidence | Pays de résidence | 1400            | CountryAddressRisk     | negative |
 
+  @TC441414
+  Scenario Outline: CP_Pays d'immatriculation - Country Does Exist On The List
+    When I log into NetReveal as "adminfr"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Clients->Parties Connectées"
+    Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
+    When I search for connected party using ID "<ID>" on connected party page
+    And I open connected party with ID "<ID>" on connected party page
+    Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
+    When I save "<Variable>" value in data container on connected party details page
+    And I save "<VariableRSF>" value in data container on quotation Rsf tab on connected party details page
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
+    And I open Configuration with Id: "<Configuration ID>" on CDD Page
+    And I open "<List>" list details on CDD Configuration details page
+    Then I assert that RISK_WEIGHT is "<Type>" using saved Data on CDD Configuration details page
+    Examples:
+      | ID                 | Variable              | VariableRSF            | Configuration ID | List                       | Type     |
+            #CP_Pays d'immatriculation_001-PM-POS
+      | QATCCPCDD002_021   | Pays d'enregistrement | Pays d’immatriculation | 1400             | CountryOfIncorporationRisk | positive |
+
   @TC441415
-  Scenario Outline:  CP_Pays d'immatriculation - Value Does Not Exist On The List
+  Scenario Outline:  CP_Pays d'immatriculation - Country Does Not Exist On The List
     When I log into NetReveal as "adminfr"
     And I am on Main Menu
     And I open menu item: "Back Office->Clients->Parties Connectées"
