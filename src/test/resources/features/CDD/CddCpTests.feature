@@ -142,6 +142,22 @@ Feature: CDD Connected Parties tests
             #CP_Nationalite_005-PP-POS
       | QATCCPCDD012_002 | Pays de résidence | Pays adresse | CountryNationalityRisk |
 
+  @TC441400
+  @TC450693
+  Scenario Outline:  CP_Nationalite - Negative - Variable Does Not Exist
+    When I open menu item: "Back Office->Clients->Parties Connectées"
+    Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
+    When I search for connected party using ID "<ID>" on connected party page
+    And I open connected party with ID "<ID>" on connected party page
+    Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
+    And I assert that "<Variable>" is not displayed on connected party details page
+    Examples:
+      | ID               | Variable              |
+            #CP_Nationalite_001-PM-NEG
+      | QATCCPCDD012_001 | Nationalité |
+            #CP_Nationalite_002-PM-NEG
+      | QATCCPCDD012_002 | Nationalité |
+
   @TC441402
   Scenario Outline: CP_Nationalite - Multiple Addresses
     When I open menu item: "Back Office->Clients->Parties Connectées"
