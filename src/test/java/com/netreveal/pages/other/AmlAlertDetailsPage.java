@@ -12,6 +12,8 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+
 public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage> {
     public static AmlAlertDetailsPage initAmlAlertDetailsPage() {
         return new AmlAlertDetailsPage().get();
@@ -64,7 +66,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     @FindBy(xpath = "//label[@for=\"AML__ManualAlertDetails_v32__AML__AlertIdentifier_RO_v32\"]"
             + "/parent::span/following-sibling::span")
-    private WebElement alertId;
+    private WebElement id;
 
     @FindBy(id = "AML__uCloseAlertwithSC(Assigned)_spanicon")
     private WebElement closeWithClarificationButton;
@@ -276,8 +278,8 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     }
 
     public void saveAlertId() {
-        waits.waitForElementVisibility(alertId);
-        scenarioDataContainer.putValue("alertId", alertId.getText());
+        waits.waitForElementVisibility(id);
+        scenarioDataContainer.putValue(alertId, id.getText());
     }
 
     public boolean isAccessToAlertActionsForbidden() {

@@ -5,6 +5,11 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
+
 public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigurationDetailsPage> {
     public static CddConfigurationDetailsPage initCddConfigurationDetailsPage() {
         return new CddConfigurationDetailsPage().get();
@@ -23,7 +28,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     public void openListWithName(String listName) {
         WebElement list = driver.findElement(By.xpath("//a[text()=\"" + listName + "\"]"));
         if (!list.isDisplayed()) {
-            expandList.click();
+            waits.waitForElementToBeClickableAndClick(expandList);
         }
         waits.waitForElementToBeClickableAndClick(list);
         waits.waitForElementToBeClickableAndClick(manageData);
@@ -51,23 +56,19 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         return false;
     }
 
-    public boolean checkThatRowHasCorrectSavedRiskWeight(String type) {
-        String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue("column") + "\"]]/td[4]";
+    public boolean checkThatRowHasCorrectSavedRiskWeight() throws Exception {
+        String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(column) + "\"]]/td[4]";
         long startTime = System.currentTimeMillis();
         while ((System.currentTimeMillis() - startTime) < 60000) {
-            if (utils.isElementPresent(By.xpath(path)) && type.toLowerCase().equals("positive")) {
-                return driver.findElement(By.xpath(path))
-                        .getText().equals(scenarioDataContainer.getValue("score"));
-            } else if (utils.isElementPresent(By.xpath(path)) && type.toLowerCase().equals("negative")) {
-                return !driver.findElement(By.xpath(path))
-                        .getText().equals(scenarioDataContainer.getValue("score"));
+            if (utils.isElementPresent(By.xpath(path))) {
+                return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
             }
         }
         return false;
     }
 
-    public boolean isSavedCountryOnTheList() {
-        String countryPath = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue("column") + "\"]]";
+    public boolean isSavedCountryOnTheList() throws Exception {
+        String countryPath = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(column) + "\"]]";
         long startTime = System.currentTimeMillis();
         while ((System.currentTimeMillis() - startTime) < 60000) {
             if (utils.isElementPresent(tableHeaderFirstColumn)) {
@@ -77,7 +78,24 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         return false;
     }
 
-    public boolean isVariableRsfEqualTo(String value) {
-        return scenarioDataContainer.getValue("score").equals(value);
+    public boolean isVariableRsfEqualTo(String value) throws Exception {
+        return scenarioDataContainer.getValue(score).equals(value);
+    }
+
+    public boolean checkThatCountryListRowsHaveCorrectSavedRiskWeight() throws Exception {
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 60000) {
+            if (utils.isElementPresent(tableHeaderFirstColumn)) {
+                break;
+            }
+        }
+        Map<String, Integer> countryScoreMap = new HashMap<String, Integer>();
+        for (Object country : scenarioDataContainer.getValues(countryList)) {
+            String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
+            countryScoreMap.put(country.toString(), Integer.parseInt(driver.findElement(By.xpath(path)).getText()));
+        }
+        countryScoreMap = utils.sortMapByValue(countryScoreMap);
+        return countryScoreMap.entrySet().iterator().next().getValue()
+                == Integer.parseInt(scenarioDataContainer.getValue(score));
     }
 }

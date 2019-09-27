@@ -5,6 +5,11 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.Arrays;
+import java.util.List;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
+
 public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<AssociatedPartiesDetailsPage> {
     public static AssociatedPartiesDetailsPage initAssociatedPartiesDetailsPage() {
         return new AssociatedPartiesDetailsPage().get();
@@ -19,7 +24,7 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     private WebElement countryOfOrigin;
 
     @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),"
-             + "\"pairRight fieldspan_EIM_ConnPartyCountryOfRes\")]")
+            + "\"pairRight fieldspan_EIM_ConnPartyCountryOfRes\")]")
     private WebElement countryOfRes;
 
     @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),"
@@ -73,7 +78,7 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
                 + "/span[contains(concat(' ',normalize-space(@class),' '),\"pairRight\")]";
         waits.waitForElementVisibility(By.xpath(path));
         String Value = driver.findElement(By.xpath(path)).getText();
-        scenarioDataContainer.putValue("column", Value);
+        scenarioDataContainer.putValue(column, Value);
     }
 
     public void saveScoreInDataContainer(String columnValue) {
@@ -82,7 +87,7 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
                 + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]";
         waits.waitForElementVisibility(By.xpath(path));
         String rsfTabScore = driver.findElement(By.xpath(path)).getText();
-        scenarioDataContainer.putValue("score", rsfTabScore);
+        scenarioDataContainer.putValue(score, rsfTabScore);
     }
 
     public boolean isCountryOfAddressScoreCorrect(String score) {
@@ -97,5 +102,14 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     public boolean isVariableExist(String variable) {
         String path = "//td[span/label[contains(text(),\"" + variable + "\")]]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void saveScoreAndCountryListInDataContainer(String columnValue) throws Exception {
+        saveScoreInDataContainer(columnValue);
+        String path = "//tr[td[text()=\"" + columnValue + "\"]]"
+                + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionInfo\"]";
+        String informationFieldContent = driver.findElement(By.xpath(path)).getText().split(" : ")[1];
+        List<String> list = Arrays.asList(informationFieldContent.split(" "));
+        scenarioDataContainer.putValue(countryList, list);
     }
 }

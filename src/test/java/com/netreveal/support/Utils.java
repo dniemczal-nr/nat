@@ -21,6 +21,7 @@ import java.io.*;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -83,14 +84,14 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
     public void hoverActionForElement(WebElement element, WebElement menuElementToWaitFor) {
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(menuElementToWaitFor);
@@ -109,7 +110,7 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) {  // last menu option must be clicked
-                    ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
                     waits.waitForElementToBeClickable(menuElement);
                     menuElement.click();
                 } else {
@@ -389,6 +390,13 @@ public class Utils extends BasePage<Utils> {
             isDateCorrect = false;
         }
         return isDateCorrect;
+    }
+
+    public Map<String, Integer> sortMapByValue(Map<String, Integer> mapToSort) {
+        return mapToSort.entrySet()
+                .stream()
+                .sorted((Map.Entry.<String, Integer>comparingByValue().reversed()))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) -> e1, LinkedHashMap::new));
     }
 
     public void debuggingHighlightElement(WebElement element) {
