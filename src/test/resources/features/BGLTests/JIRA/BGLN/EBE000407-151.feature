@@ -1,0 +1,29 @@
+#mvn clean verify -Dtags="@EBE000407-151" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@BGL
+@BGLN
+@EBE000407-151
+@JIRA
+
+
+Feature: EBE000407-151
+  Check if changes on QA Alerts section are correctly displayed
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario: Check if changes on QA Alerts section are correctly displayed
+    When I log into NetReveal as "l1_quality_reviewer_cb"
+    And I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And At Home Page I switch to "QA Alerts" tab
+    #After new BGL Build assertions need to be reversed
+    Then I am on homepage on "QA Alerts" section and I assert that table field:
+      | Branch        | is not visible |
+      | Market        | is not visible |
+      | Business Line | is visible     |
+    #After new BGL Build assertions need to be reversed
+    Then I am on homepage on "QA Alerts" section and I assert that button:
+      | Send Email | is visible |
+    And I am on Main Menu
+    And I am logging out
