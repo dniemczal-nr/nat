@@ -121,6 +121,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon")
     private WebElement caseDetailsReturnFromCaseAuditLogLink;
 
+    @FindBy(id = "EIM_CaseEntitiesAlertstab")
+    private WebElement currentAlertsTab;
+
+    @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_processing")
+    private WebElement processing;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -389,5 +395,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
         waits.waitForElementVisibility(sarNarrativeTextArea);
         return sarNote.matches(getSarNote());
+    }
+
+    public boolean isAlertVisibleOnCurrentAlertsTab(String alertId) {
+        waits.waitForElementToBeClickableAndClick(currentAlertsTab);
+        waits.waitForElementVisibility(alertIdSarReviewCasesInputSearch); //the same
+        alertIdSarReviewCasesInputSearch.sendKeys(alertId);
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(alertIdCasesTabBody);
+        try {
+            return alertIdCasesTabBody.findElement(By.linkText(alertId)).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

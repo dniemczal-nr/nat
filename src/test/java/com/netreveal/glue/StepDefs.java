@@ -1620,4 +1620,18 @@ public class StepDefs {
             assertThat(createAlertPage.isOptionVisibleInDomainTypeDropdown(option)).isFalse();
         }
     }
+
+    @Then("^I am on Case Details page and I see the alert on list on Current Alerts tab$")
+    public void iAmOnCaseDetailsPageAndISeeTheAlertOnListOnCurrentAlertsTab() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAlertVisibleOnCurrentAlertsTab(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId)
+        )).isTrue();
+    }
+
+    @When("^I list all cases on Search for Cases Page$")
+    public void iListAllCasesOnSearchForCasesPage() {
+        searchCasePage = SearchCasePage.initSearchCasePage();
+        searchCasePage.listAllCases();
+    }
 }

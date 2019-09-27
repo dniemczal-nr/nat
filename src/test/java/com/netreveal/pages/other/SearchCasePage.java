@@ -1,9 +1,12 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+
+import java.util.List;
 
 public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     public static SearchCasePage initSearchCasePage() {
@@ -16,6 +19,9 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     @FindBy(id = "F_AML__SearchCase_Search")
     private WebElement searchCaseSection;
 
+    @FindBy(id = "F_AML__SearchCase_Search__EIM_SearchCases_CaseIdentifier_2")
+    private WebElement caseIdInput;
+
     @FindBy(id = "F_AML__SearchCase_Search__EIM_SearchCases_CaseName_2")
     private WebElement caseNameInput;
 
@@ -27,6 +33,9 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
 
     @FindBy(xpath = "(//tr/td[@class='SELECT_CASE sorting_1']/a)[1]")
     private WebElement firstElementFromCaseListTab;
+
+    @FindBy(id = "F_AML__SearchCase_SearchResult_interactiveListTable_EIM_CaseTypeSubTypeCode_2_filterCell")
+    private WebElement typeSubTypeTd;
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
@@ -43,5 +52,11 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
         caseNameInput.sendKeys(caseName);
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(firstElementFromCaseListTab);
+    }
+
+    public void listAllCases() {
+        waits.waitForElementVisibility(caseIdInput);
+        caseIdInput.sendKeys("*C*");
+        waits.waitForElementToBeClickableAndClick(searchButton);
     }
 }
