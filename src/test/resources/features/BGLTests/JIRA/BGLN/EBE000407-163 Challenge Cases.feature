@@ -25,5 +25,5 @@ Feature: EBE000407-163 on Challenge Cases
     And I am on Main Menu
     And I am logging out
 
-  #to complete after BGL Build
+  #TODO: complete after BGL Build
   #L3 Investigator

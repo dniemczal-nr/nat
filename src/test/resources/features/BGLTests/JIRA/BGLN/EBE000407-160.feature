@@ -27,7 +27,7 @@ Feature: EBE000407-160
     And I am on Main Menu
     And I am logging out
 
-  #to complete after BGL Build
+  #TODO: complete after BGL Build
   #L3 Investigator
   #L3 Senior Investigator
   #L2 Support

@@ -28,5 +28,5 @@ Feature: EBE000407-153
     And I am on Main Menu
     And I am logging out
 
-    #to complete after BGL Build
+    #TODO: complete after BGL Build
     # L1 Support

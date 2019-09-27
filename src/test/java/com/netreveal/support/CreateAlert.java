@@ -14,6 +14,7 @@ public class CreateAlert {
     private String priorityFlag = "";
     private String rapatFlag = "";
     private String tfFlag = "";
+    private String fiscalFlag = "";
 
     public String getDescription() {
         return description;
@@ -61,6 +62,10 @@ public class CreateAlert {
 
     public String getTfFlag() {
         return tfFlag;
+    }
+
+    public String getFiscalFlag() {
+        return fiscalFlag;
     }
 
     public void setValues(String field, String value) {

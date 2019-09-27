@@ -26,3 +26,5 @@ Feature: EBE000407-154
       | Send Email | is visible |
     And I am on Main Menu
     And I am logging out
+
+    #TODO: complete after BGL Build
