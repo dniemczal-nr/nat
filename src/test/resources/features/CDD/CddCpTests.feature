@@ -158,7 +158,7 @@ Feature: CDD Connected Parties tests
     Then I assert that country list RISK_WEIGHT is correct using saved Data on CDD Configuration details page
     Examples:
       | ID               | Variable          | VariableRSF  | List                   |
-            #CP_Nationalite_001-PM-POS
+            #CP_Nationalite_003-PP-POS
       | QATCCPCDD012_003 | Nationalité| Nationalite | CountryNationalityRisk |
 
   @TC441407
@@ -226,6 +226,7 @@ Feature: CDD Connected Parties tests
       | QATCCPCDD002_022 | Pays d'enregistrement | Pays d’immatriculation | CountryOfIncorporationRisk |
 
   @TC441418
+  @TC441416
   Scenario Outline:  CP_Pays d'immatriculation - Negative - Variable Does Not Exist
     When I open menu item: "Back Office->Clients->Parties Connectées"
     Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
@@ -237,4 +238,6 @@ Feature: CDD Connected Parties tests
       | ID               | Variable              |
             #CP_Pays d'immatriculation_005-PP-CON-NEG
       | QATCCPCDD007_072 | Pays d'enregistrement |
+            #CP_Pays d'immatriculation_003-PP-NEG
+      | QATCCPCDD002_023 | Pays d'enregistrement |
 
