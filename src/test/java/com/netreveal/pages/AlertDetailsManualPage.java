@@ -93,6 +93,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_TF_Flag ')]")
     private WebElement alertTfFlag;
 
+    @FindBy(xpath = "//span[contains(@id,'F_AML_AlertAssign') and contains(@id,'_spanicon')]")
+    private WebElement assignKeyActionButton;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -212,7 +215,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(row);
         boolean rowIsCorrect = true;
         List<String> dataFields = Arrays
-                .asList("Date", "Action", "Comment", "PerformedBy", "FromStatus", "ToStatus", "Reason");
+                .asList("Date", "Action", "Comment", "PerformedBy", "FromStatus", "ToStatus", "Reason", "AssignedTo");
         for (String key : expectedData.keySet()) {
             if (!dataFields.contains(key)) {
                 throw new Exception("Exception: Expected data field not recognised!"
@@ -228,6 +231,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 } else if (key.equals("Date")) {
                     rowIsCorrect = rowIsCorrect && row.findElement(
                             By.xpath("td[@class='cell_EIM_AuditActionDate' and contains(text(), '"
+                                    + expectedData.get(key) + "')]"))
+                            .isDisplayed();
+                } else if (key.equals("AssignedTo")) {
+                    rowIsCorrect = rowIsCorrect && row.findElement(
+                            By.xpath("td[@class='cell_EIM_AssignedTo' and contains(text(), '"
                                     + expectedData.get(key) + "')]"))
                             .isDisplayed();
                 } else {
@@ -379,7 +387,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickNewCaseNameLink() {
-        waits.waitForElementToBeClickableAndClick(linkToCaseName);
+        try {
+            waits.waitForElementVisibility(linkToCaseName,2);
+            linkToCaseName.click();
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(linkToAlertDetailsPageFromAuditLog);
+            waits.waitForElementToBeClickableAndClick(linkToCaseName);
+        }
+
     }
 
     public void clickLinkToExistingCaseButton() {
@@ -402,6 +417,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickUnlinkActionButton() {
         waits.waitForElementToBeClickableAndClick(unlinkActionButton);
+    }
+
+    public void clickAssignKeyActionButton() {
+        waits.waitForElementToBeClickableAndClick(assignKeyActionButton);
     }
 }
 

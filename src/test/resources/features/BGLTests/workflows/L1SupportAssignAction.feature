@@ -1,0 +1,34 @@
+#mvn clean verify -Dtags="@L1SupportAssignAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@L1SupportAssignAction
+@BGL
+@BGLN
+@workflow
+@EBE000407-172
+
+Feature: L1, Create a manual alert (L1)
+  Description: L1 support assign action
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario: L1 support assign action
+    When I log into NetReveal as "l1_support_cb"
+    And At Home Page I switch to "New Alerts L1" tab
+    And I select the first alert from New Alerts L1
+    And I am on Alert Details Page and I click Assign key action button
+    And I provide reason and comment and click save button:
+      | Reason  | Other    |
+      | Comment | AutoTest |
+    And I am on Search User Page and I select "Demo L1 Analyst RPB"
+    Then I am on Alert Details Page and I see success label
+    And I assert that the alert properties are correct:
+      | Status      | Assigned            |
+      | Assigned To | Demo L1 Analyst RPB |
+    And I assert that action is visible in audit log and has correct data:
+      | Action      | Assign              |
+      | PerformedBy | Demo L1 Support CB  |
+      | ToStatus    | Assigned            |
+      | AssignedTo  | Demo L1 Analyst RPB |
+    And I am on Main Menu
+    And I am logging out

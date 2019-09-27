@@ -183,7 +183,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
-            WebElement alert = driver.findElement(By.xpath("//a[contains(text(),'" + alertId + "')]"));
+            WebElement alert = newEscalatedAlertsL2Div.findElement(
+                    By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             waits.waitForElementToBeClickableAndClick(alert);
         } else {
             throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
@@ -214,7 +215,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     throw new Exception("The list contains no alerts!");
                 }
             } catch (Exception ignore) {
-                //ignore exception - the lins has alerts and search can proceed
+                //ignore exception - the list has alerts and search can proceed
             }
             try {
                 waits.waitForElementInvisibility(load);

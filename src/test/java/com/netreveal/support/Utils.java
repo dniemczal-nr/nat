@@ -89,13 +89,20 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
+    /**
+     * @param menuOption
+     */
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
                 waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
                 WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                clickActionForElement(menuElement, menuPath.get(i + 1));
+                if (menuPath.size() > 1) {
+                    clickActionForElement(menuElement, menuPath.get(i + 1));
+                } else {
+                    menuElement.click();
+                }
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
                         + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));

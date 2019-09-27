@@ -7,6 +7,7 @@ import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
+import com.netreveal.pages.menuItems.CommandAndControl.ReportBuilderPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
@@ -26,7 +27,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -83,8 +83,10 @@ public class StepDefs {
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
+    private ReportBuilderPage reportBuilderPage;
     private SearchCaseForLinkingToAlertPage searchCaseForLinkingToAlertPage;
     private SearchCasePage searchCasePage;
+    private SearchUserPage searchUserPage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
@@ -212,6 +214,10 @@ public class StepDefs {
             case "administrator":
                 loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
                         Config.getUserDataITAdministratorPassword());
+                break;
+            case "user_administrator":
+                loginPage.loginToNetReveal(Config.getUserDataUserAdministratorUsername(),
+                        Config.getUserDataUserAdministratorPassword());
                 break;
             case "it_administrator":
                 loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
@@ -1673,6 +1679,57 @@ public class StepDefs {
             simpleSupport.setCreateAlert(list);
             createAlertPage.fillStep2NewAlertFields(simpleSupport.getCreateAlert());
             createAlertPage.saveNewAlert();
+        }
+    }
+
+    @And("^At Report Builder Page I check are the following options available:$")
+    public void atReportBuilderPageICheckAreTheFollowingOptionsAvailable(DataTable dt) throws Exception {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        List<Map<String, String>> data = dt.asMaps(String.class, String.class);
+        assertThat(reportBuilderPage.areReportOptionsAvailable(data)).isTrue();
+    }
+
+    @When("^I select the first alert from Workload L1$")
+    public void iSelectTheFirstAlertFromWorkloadL1() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = homePage.selectTheFirstAlertOnWorkloadL1Tab();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+    }
+
+    @Then("^I am on Alert Details Page and I see success label$")
+    public void iAmOnAlertDetailsPageAndISeeSuccessLabel() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isSuccessLabelDisplayed()).isTrue();
+    }
+
+    @Then("^I assert that domain dropdown contains only options:$")
+    public void iAssertThatDomainDropdownContainsOnlyOptions(DataTable dataTable) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        List<String> expectedOptions = dataTable.asList(String.class);
+        assertThat(createAlertPage.getNumberOfOptionsInDomainTypeDropDown()).isEqualTo(expectedOptions.size());
+        for (String option : expectedOptions) {
+            assertThat(createAlertPage.isOptionVisibleInDomainTypeDropdown(option)).isTrue();
+        }
+    }
+
+    @When("^I am on Alert Details Page and I click Assign key action button$")
+    public void iAmOnAlertDetailsPageAndIClickAssignKeyActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAssignKeyActionButton();
+    }
+
+    @When("^I am on Search User Page and I select \"(.*)\"$")
+    public void iAmOnSearchUserPageAndISelect(String userName) {
+        searchUserPage = SearchUserPage.initSearchUserPage();
+        searchUserPage.searchForAndSelectTheUser(userName);
+    }
+
+    @Then("^I assert that domain dropdown does not contain options:$")
+    public void iAssertThatDomainDropdownDoesNotContainOptions(DataTable dataTable) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        List<String> expectedOptions = dataTable.asList(String.class);
+        for (String option : expectedOptions) {
+            assertThat(createAlertPage.isOptionVisibleInDomainTypeDropdown(option)).isFalse();
         }
     }
 }

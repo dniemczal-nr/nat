@@ -36,7 +36,7 @@ Feature: EBE000407-136
       | Name              | AutoTest            |
       | Description       | AutoTest            |
       | Type/Sub-Type     | AML - SA Compliance |
-      | Organization Unit | BNPP Fortis         |
+      | Organization Unit | BGL         |
     Then The case is created and I am on alert details page
     And I note alert ID as "alert A"
     When I am on Main Menu
@@ -56,7 +56,7 @@ Feature: EBE000407-136
       | Name              | AutoTest            |
       | Description       | AutoTest            |
       | Type/Sub-Type     | AML - SA Compliance |
-      | Organization Unit | BNPP Fortis         |
+      | Organization Unit | BGL        |
     Then The case is created and I am on alert details page
     And I note alert ID as "alert B"
     When I am on Main Menu

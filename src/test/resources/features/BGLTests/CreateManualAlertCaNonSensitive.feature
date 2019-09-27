@@ -11,7 +11,7 @@ Feature: Create Manual Alert (CA Non Sensitive)
     Given I open NetReveal Environment
 
   Scenario: D.1 - Manual Alert Creation
-    When I log into NetReveal as "l1_analyst_cb"
+    When I log into NetReveal as "l1_analyst_rpb"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I search for a customer using Customer ID: "%"
@@ -28,7 +28,7 @@ Feature: Create Manual Alert (CA Non Sensitive)
       | assignedTo | Tech L1 Analyst CB |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Create Alert        |
-      | PerformedBy | Demo L1 Analyst CB|
+      | PerformedBy | Demo L1 Analyst RPB |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
