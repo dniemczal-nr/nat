@@ -183,7 +183,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillSearchAlertIdField(String id) throws Exception {
-        System.out.println(scenarioDataContainer.getValue(alertId));
         if (!utils.isElementPresent(searchAlertId)) {
             searchAlertId = searchAlertIdWlm;
         }

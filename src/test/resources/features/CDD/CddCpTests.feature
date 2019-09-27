@@ -143,7 +143,6 @@ Feature: CDD Connected Parties tests
       | QATCCPCDD012_002 | Pays de résidence | Pays adresse | CountryNationalityRisk |
 
   @TC441402
-  @V22
   Scenario Outline: CP_Nationalite - Multiple Addresses
     When I open menu item: "Back Office->Clients->Parties Connectées"
     Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
