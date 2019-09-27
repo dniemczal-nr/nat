@@ -158,7 +158,7 @@ Feature: CDD Connected Parties tests
     Then I assert that country list RISK_WEIGHT is correct using saved Data on CDD Configuration details page
     Examples:
       | ID               | Variable          | VariableRSF  | List                   |
-            #CP_Nationalite_001-PM-POS
+            #CP_Nationalite_003-PP-POS
       | QATCCPCDD012_003 | Nationalité| Nationalite | CountryNationalityRisk |
 
   @TC441407
