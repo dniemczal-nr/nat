@@ -1248,7 +1248,7 @@ public class StepDefs {
         assertThat(cddConfigurationDetailsPage.checkThatRowHasCorrectSavedRiskWeight()).isTrue();
     }
 
-    @When("^I save \"(.*)\" value in data container on quotation Rsf tab on connected party details page$")
+    @When("^I save \"(.*)\" value in data container on Quotation RSF tab on connected party details page$")
     public void iSaveValueInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName)  {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
@@ -1278,7 +1278,7 @@ public class StepDefs {
         sharedListsManagementPage.openNewestConfigurationDetails();
     }
 
-    @When("^I save \"(.*)\" values in data container on quotation Rsf tab on connected party details page$")
+    @When("^I save \"(.*)\" values in data container on Quotation RSF tab on connected party details page$")
     public void iSaveValuesInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName)
             throws Exception {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
@@ -1316,7 +1316,7 @@ public class StepDefs {
         assertThat(associatedPartiesDetailsPage.isScoreFieldPresent(fieldName)).isFalse();
     }
 
-    @When("^I save sanction \"(.*)\" value in data container on quotation Rsf tab on connected party details page$")
+    @When("^I save sanction \"(.*)\" value in data container on Quotation RSF tab on connected party details page$")
     public void iSaveSanctionValueInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
