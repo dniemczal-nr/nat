@@ -1634,4 +1634,22 @@ public class StepDefs {
         searchCasePage = SearchCasePage.initSearchCasePage();
         searchCasePage.listAllCases();
     }
+
+    @Then("^I assert that the list of searched cases is empty for all the status options except for:$")
+    public void iAssertThatTheListOfSearchedCasesIsEmptyForAllTheStatusOptionsExceptFor(DataTable dt) {
+        searchCasePage = SearchCasePage.initSearchCasePage();
+        List<String> allStatusOptions = searchCasePage.getStatusSearchOptions();
+        List<String> nonemptyListOptions = dt.asList(String.class);
+        for (String option : nonemptyListOptions) {
+            allStatusOptions.remove(option);
+        }
+        allStatusOptions.remove("");
+        assertThat(searchCasePage.isListEmptyForStatuses(allStatusOptions)).isTrue();
+    }
+
+    @And("^I am on Alert Details Page and I click Link To Current Case Action button$")
+    public void iAmOnAlertDetailsPageAndIClickLinkToCurrentCaseActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkToCurrentCaseButton();
+    }
 }

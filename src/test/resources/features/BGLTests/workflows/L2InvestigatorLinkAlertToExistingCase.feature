@@ -6,7 +6,7 @@
 @workflow
 @EBE000407-178
 
-Feature: L2 Investigator - Link Alert To New Case
+Feature: L2 Investigator - Link Alert To Existing Case
   Description: L2 Investigator Creates alert manually and links it to new case
 
   Background:
@@ -26,14 +26,14 @@ Feature: L2 Investigator - Link Alert To New Case
 
   Scenario: L2 Investigator - Link Alert To Existing Case - assert cases types
     When I click Link Alert to Existing Case button from Key Actions
-    When I list all cases on Search for Cases Page
-    #todo: lw0: assert that every type option has empty list except:
-
-      # Under Investigation’, ‘Awaiting Information’, ‘Suspicious Fact Analysis’ or ‘Update SAR/Investigation
+    And I list all cases on Search for Cases Page
+    Then I assert that the list of searched cases is empty for all the status options except for:
+      | Under Investigation        |
+      | Awaiting Information       |
+      | Suspicious Fact Analysis   |
+      | Update SAR / Investigation |
     And I am on Main Menu
     And I am logging out
-
-        #todo: lw0: how to "3. The case status & case owner remains unchanged "?
 
   Scenario: L2 Investigator - Link Alert To Existing Case (1)
     When I click Link Alert to New Case button from Key Actions
@@ -123,6 +123,4 @@ Feature: L2 Investigator - Link Alert To New Case
     And I am on Main Menu
     And I am logging out
 
-
-
-
+    #todo: lw0: how to "3. The case status & case owner remains unchanged "?

@@ -84,6 +84,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'F_AML_AlertAssign') and contains(@id,'_spanicon')]")
     private WebElement assignKeyActionButton;
 
+    @FindBy(id = "F_AML_uLinkToCurrentCase_spanicon")
+    private WebElement linkToCurrentCaseActionButton;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -365,6 +368,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickAssignKeyActionButton() {
         waits.waitForElementToBeClickableAndClick(assignKeyActionButton);
+    }
+
+    public void clickLinkToCurrentCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkToCurrentCaseActionButton);
     }
 }
 
