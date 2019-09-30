@@ -101,4 +101,13 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         }
         return true;
     }
+
+    public boolean checkIfSanctionRowHasCorrectSavedRiskWeight() throws Exception {
+        waitForListToLoad();
+        String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(sanctionStatus) + "\"]]/td[4]";
+        if (utils.isElementPresent(By.xpath(path))) {
+            return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+        }
+        return false;
+    }
 }

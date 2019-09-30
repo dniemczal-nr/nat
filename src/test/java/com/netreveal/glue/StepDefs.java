@@ -1305,7 +1305,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that previously saved addresses are not displayed on CDD Configuration details page$")
-    public void iAssertThatPreviouslySavedAddressesAreNotDisplayedOnCDDConfigurationDetailsPage() throws Throwable {
+    public void iAssertThatPreviouslySavedAddressesAreNotDisplayedOnCddConfigurationDetailsPage() throws Throwable {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkThatAddressCountryListAreNotPresent()).isTrue();
     }
@@ -1314,5 +1314,18 @@ public class StepDefs {
     public void iAssertThatFieldIsNotPresentOnConnectedPartyDetailsPage(String fieldName) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isScoreFieldPresent(fieldName)).isFalse();
+    }
+
+    @When("^I save sanction \"(.*)\" value in data container on quotation Rsf tab on connected party details page$")
+    public void iSaveSanctionValueInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
+        associatedPartiesDetailsPage.saveSanctionedStatusInDataContainer();
+    }
+
+    @Then("^I assert that sanction RISK_WEIGHT is correct using saved Data on CDD Configuration details page$")
+    public void iAssertThatSanctionRiskWeightIsCorrectUsingSavedDataOnCddConfigurationDetailsPage() throws Throwable {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkIfSanctionRowHasCorrectSavedRiskWeight()).isTrue();
     }
 }

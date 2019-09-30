@@ -23,6 +23,7 @@ public class ScenarioDataContainer {
         column,
         countryList,
         date,
+        sanctionStatus,
         score
     }
 
