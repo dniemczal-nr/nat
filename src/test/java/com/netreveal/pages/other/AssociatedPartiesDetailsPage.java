@@ -5,6 +5,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -33,6 +34,12 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
 
     @FindBy(xpath = "//a[text()=\"Quotation RSF\"]")
     private WebElement quotationRsfTab;
+
+    @FindBy(xpath = "//span[input[@name=\"COUNTRY_CODE\"]]")
+    private WebElement countryInInfoPopup;
+
+    @FindBy(xpath = "//button[@title=\"Close\"]")
+    private WebElement closeInfoPopup;
 
     @FindBy(xpath = "//tr[td[text()=\"Pays de naissance\"]]"
             + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]")
@@ -111,5 +118,22 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
         String informationFieldContent = driver.findElement(By.xpath(path)).getText().split(" : ")[1];
         List<String> list = Arrays.asList(informationFieldContent.split(" "));
         scenarioDataContainer.putValue(countryList, list);
+    }
+
+    public void openTab(String tabName) {
+        String tabPath = "//a[text()=\"" + tabName + "\"]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(tabPath));
+    }
+
+    public void saveAddressCountryListInDataContainer() throws Exception {
+        List listOfWebElements = driver.findElements(By.xpath("//div[@id=\"dAddresses\"]//img[@class=\"popupImg\"]"));
+        List<String> list = new ArrayList<>();
+        for (Object element : listOfWebElements) {
+            waits.waitForElementToBeClickableAndClick((WebElement) element);
+            waits.waitForElementVisibility(countryInInfoPopup);
+            list.add(countryInInfoPopup.getText());
+            waits.waitForElementToBeClickableAndClick(closeInfoPopup);
+        }
+        scenarioDataContainer.putValue(addressList, list);
     }
 }

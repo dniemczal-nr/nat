@@ -18,11 +18,12 @@ public class ScenarioDataContainer {
     private HashMap<Property, Object> container = new HashMap<>();
 
     public enum Property {
+        addressList,
         alertId,
-        countryList,
-        score,
         column,
-        date
+        countryList,
+        date,
+        score
     }
 
     public void putValue(Property property, String value) {

@@ -1217,12 +1217,6 @@ public class StepDefs {
         assertThat(cddConfigurationDetailsPage.checkThatRowWithCodeExists(code)).isFalse();
     }
 
-    @When("^I open Quotation RSF tab on connected party details page$")
-    public void iOpenQuotationRSFTabOnConnectedPartyDetailsPage() {
-        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
-        associatedPartiesDetailsPage.openRsfTab();
-    }
-
     @Then("^I assert that contributors Native country score equals to: \"(.*)\"$")
     public void iAssertThatContributorsNativeCountryScoreEqualsTo(String score) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
@@ -1296,5 +1290,23 @@ public class StepDefs {
             throws Exception {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkThatCountryListRowsHaveCorrectSavedRiskWeight()).isTrue();
+    }
+
+    @When("^I open \"(.*)\" tab on connected party details page$")
+    public void iOpenTabOnConnectedPartyDetailsPage(String tabName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.openTab(tabName);
+    }
+
+    @When("^I save all addresses values in data container on connected party details page$")
+    public void iSaveAllAddressesValuesInDataContainerOnConnectedPartyDetailsPage() throws Throwable {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.saveAddressCountryListInDataContainer();
+    }
+
+    @Then("^I assert that previously saved addresses are not displayed on CDD Configuration details page$")
+    public void iAssertThatPreviouslySavedAddressesAreNotDisplayedOnCDDConfigurationDetailsPage() throws Throwable {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkThatAddressCountryListAreNotPresent()).isTrue();
     }
 }
