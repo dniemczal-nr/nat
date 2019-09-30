@@ -24,7 +24,6 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     @FindBy(xpath = "(//div[@class=\"shared-list-data-sort-wrapper\"])[1]")
     private WebElement tableHeaderFirstColumn;
 
-
     private void waitForListToLoad() {
         long startTime = System.currentTimeMillis();
         while ((System.currentTimeMillis() - startTime) < 60000) {
