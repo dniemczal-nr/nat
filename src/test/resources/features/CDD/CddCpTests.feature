@@ -30,7 +30,7 @@ Feature: CDD Connected Parties tests
     And I open menu item: "Back Office->Clients->Parties Connectées"
     And I search for connected party using ID "QATCCPCDD001_001" on connected party page
     And I open connected party with ID "QATCCPCDD001_001" on connected party page
-    And I open Quotation RSF tab on connected party details page
+    And I open "Quotation RSF" tab on connected party details page
     Then I assert that contributors Native country score equals to: "5"
 
   @TC441412
@@ -50,7 +50,7 @@ Feature: CDD Connected Parties tests
     And I open menu item: "Back Office->Clients->Parties Connectées"
     And I search for connected party using ID "QATCCPCDD001_001" on connected party page
     And I open connected party with ID "QATCCPCDD001_001" on connected party page
-    And I open Quotation RSF tab on connected party details page
+    And I open "Quotation RSF" tab on connected party details page
     Then I assert that contributors Native country score equals to: "5"
 
   @TC441406
@@ -70,7 +70,7 @@ Feature: CDD Connected Parties tests
     And I open menu item: "Back Office->Clients->Parties Connectées"
     And I search for connected party using ID "QATCCPCDD010_001" on connected party page
     And I open connected party with ID "QATCCPCDD010_001" on connected party page
-    And I open Quotation RSF tab on connected party details page
+    And I open "Quotation RSF" tab on connected party details page
     Then I assert that contributors Country of Address score equals to: "20"
 
     #connected party do not exist
@@ -92,28 +92,28 @@ Feature: CDD Connected Parties tests
     And I open menu item: "Back Office->Clients->Parties Connectées"
     And I search for connected party using ID "QATCCUSTCDD010_002" on connected party page
     And I open connected party with ID "QATCCUSTCDD010_002" on connected party page
-    And I open Quotation RSF tab on connected party details page
+    And I open "Quotation RSF" tab on connected party details page
     Then I assert that contributors Country of Address score equals to: "20"
 
   @TC441408
-  Scenario: CP_Pays d'adresse_003-PM-NEG
+  Scenario Outline: CP_Pays d'adresse - Country Does Not Exist On The List
     When I open menu item: "Back Office->Clients->Parties Connectées"
     Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
-    When I search for connected party using ID "QATCCPCDD010_003" on connected party page
-    And I open connected party with ID "QATCCPCDD010_003" on connected party page
+    When I search for connected party using ID "<ID>" on connected party page
+    And I open connected party with ID "<ID>" on connected party page
     Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
-    And I assert that native country is equal to: "France" on connected party details page
-    When I am on Main Menu
+    When I open "Informations associées" tab on connected party details page
+    When I save all addresses values in data container on connected party details page
+    And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
-    And I open Configuration with Id: "1400" on CDD Page
-    And I open "CountryAddressRisk" list details on CDD Configuration details page
-    Then I assert that row with CODE: "FR" is not present on CDD Configuration details page
-    When I am on Main Menu
-    And I open menu item: "Back Office->Clients->Parties Connectées"
-    And I search for connected party using ID "QATCCPCDD010_003" on connected party page
-    And I open connected party with ID "QATCCPCDD010_003" on connected party page
-    And I open Quotation RSF tab on connected party details page
-    Then I assert that contributors Country of Address not exists
+    And I open production Configuration on CDD Page
+    And I open "<List>" list details on CDD Configuration details page
+    Then I assert that saved data is not on the list on CDD Configuration details page
+    And I assert that previously saved addresses are not displayed on CDD Configuration details page
+    Examples:
+      | ID               | List               |
+            #CP_Pays d'adresse_003-PM-NEG
+      | QATCCPCDD010_003 | CountryAddressRisk |
 
   @TC441402
   @TC441403
@@ -152,7 +152,7 @@ Feature: CDD Connected Parties tests
     Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
     And I assert that "<Variable>" is not displayed on connected party details page
     Examples:
-      | ID               | Variable              |
+      | ID               | Variable    |
             #CP_Nationalite_001-PM-NEG
       | QATCCPCDD012_001 | Nationalité |
             #CP_Nationalite_002-PM-NEG
@@ -173,13 +173,12 @@ Feature: CDD Connected Parties tests
     And I open "<List>" list details on CDD Configuration details page
     Then I assert that country list RISK_WEIGHT is correct using saved Data on CDD Configuration details page
     Examples:
-      | ID               | Variable          | VariableRSF  | List                   |
+      | ID               | Variable    | VariableRSF | List                   |
             #CP_Nationalite_003-PP-POS
-      | QATCCPCDD012_003 | Nationalité| Nationalite | CountryNationalityRisk |
+      | QATCCPCDD012_003 | Nationalité | Nationalite | CountryNationalityRisk |
 
   @TC441407
   @TC441410
-  @TC441408
   Scenario Outline: CP_Pays d'adresse
     When I open menu item: "Back Office->Clients->Parties Connectées"
     Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
@@ -198,9 +197,7 @@ Feature: CDD Connected Parties tests
            #not avaliable - to change client path CP_Pays d'adresse_002-PM-POS
       # | QATCCUSTCDD010_002 | Nationalité | Nationalite | 1400             | CountryAddressRisk     | positive |
             #CP_Pays d'adresse_005-PP-POS
-      | QATCCPCDD010_005 | Nationalité | Nationalite |  CountryAddressRisk |
-            #not working CP_Pays d'adresse_003-PM-NEG
-      #| QATCCPCDD010_003    | Pays de résidence | Pays de résidence | 1400            | CountryAddressRisk     | negative |
+      | QATCCPCDD010_005 | Nationalité | Nationalite | CountryAddressRisk |
 
   @TC441414
   Scenario Outline: CP_Pays d'immatriculation - Country Does Exist On The List

@@ -25,6 +25,15 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     private WebElement tableHeaderFirstColumn;
 
 
+    private void waitForListToLoad() {
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 60000) {
+            if (utils.isElementPresent(tableHeaderFirstColumn)) {
+                break;
+            }
+        }
+    }
+
     public void openListWithName(String listName) {
         WebElement list = driver.findElement(By.xpath("//a[text()=\"" + listName + "\"]"));
         if (!list.isDisplayed()) {
@@ -35,45 +44,34 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatRowHasCorrectRiskWeight(String code, String weight) {
+        waitForListToLoad();
         String path = "//tr[td/span[text()=\"" + code + "/td[4]";
-        long startTime = System.currentTimeMillis();
-        while ((System.currentTimeMillis() - startTime) < 60000) {
-            if (utils.isElementPresent(By.xpath(path))) {
-                return driver.findElement(By.xpath(path)).getText().equals(weight);
-            }
+        if (utils.isElementPresent(By.xpath(path))) {
+            return driver.findElement(By.xpath(path)).getText().equals(weight);
         }
         return false;
     }
 
     public boolean checkThatRowWithCodeExists(String code) {
+        waitForListToLoad();
         String path = "//tr[td/span[text()=\"" + code + "\"]]";
-        long startTime = System.currentTimeMillis();
-        while ((System.currentTimeMillis() - startTime) < 60000) {
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            }
-        }
-        return false;
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public boolean checkThatRowHasCorrectSavedRiskWeight() throws Exception {
+        waitForListToLoad();
         String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(column) + "\"]]/td[4]";
-        long startTime = System.currentTimeMillis();
-        while ((System.currentTimeMillis() - startTime) < 60000) {
-            if (utils.isElementPresent(By.xpath(path))) {
-                return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
-            }
+        if (utils.isElementPresent(By.xpath(path))) {
+            return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
         }
         return false;
     }
 
     public boolean isSavedCountryOnTheList() throws Exception {
+        waitForListToLoad();
         String countryPath = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(column) + "\"]]";
-        long startTime = System.currentTimeMillis();
-        while ((System.currentTimeMillis() - startTime) < 60000) {
-            if (utils.isElementPresent(tableHeaderFirstColumn)) {
-                return utils.isElementPresent(By.xpath(countryPath));
-            }
+        if (utils.isElementPresent(tableHeaderFirstColumn)) {
+            return utils.isElementPresent(By.xpath(countryPath));
         }
         return false;
     }
@@ -83,12 +81,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatCountryListRowsHaveCorrectSavedRiskWeight() throws Exception {
-        long startTime = System.currentTimeMillis();
-        while ((System.currentTimeMillis() - startTime) < 60000) {
-            if (utils.isElementPresent(tableHeaderFirstColumn)) {
-                break;
-            }
-        }
+        waitForListToLoad();
         Map<String, Integer> countryScoreMap = new HashMap<String, Integer>();
         for (Object country : scenarioDataContainer.getValues(countryList)) {
             String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
@@ -97,5 +90,16 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         countryScoreMap = utils.sortMapByValue(countryScoreMap);
         return countryScoreMap.entrySet().iterator().next().getValue()
                 == Integer.parseInt(scenarioDataContainer.getValue(score));
+    }
+
+    public boolean checkThatAddressCountryListAreNotPresent() throws Exception {
+        waitForListToLoad();
+        for (Object country : scenarioDataContainer.getValues(addressList)) {
+            String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                return false;
+            }
+        }
+        return true;
     }
 }
