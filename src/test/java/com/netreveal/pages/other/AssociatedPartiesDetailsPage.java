@@ -136,4 +136,8 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
         }
         scenarioDataContainer.putValue(addressList, list);
     }
+
+    public boolean isScoreFieldPresent(String fieldName) {
+        return utils.isElementPresent(By.xpath("//tr[td[text()=\"" + fieldName + "\"]]"));
+    }
 }
