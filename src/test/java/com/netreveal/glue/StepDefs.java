@@ -1309,4 +1309,10 @@ public class StepDefs {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkThatAddressCountryListAreNotPresent()).isTrue();
     }
+
+    @Then("^I assert that \"(.*)\" field is not present on connected party details page$")
+    public void iAssertThatFieldIsNotPresentOnConnectedPartyDetailsPage(String fieldName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isScoreFieldPresent(fieldName)).isFalse();
+    }
 }
