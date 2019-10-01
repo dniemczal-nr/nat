@@ -162,7 +162,6 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
         return utils.isElementPresent(By.xpath("//tr[td[text()=\"" + fieldName + "\"]]"));
     }
 
-
     public void saveSanctionedStatusInDataContainer() {
         scenarioDataContainer.putValue(sanctionStatus, renameOuiToT(sanctionInformation));
     }

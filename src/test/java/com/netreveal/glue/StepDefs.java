@@ -1368,8 +1368,8 @@ public class StepDefs {
         customersPage.openCustomerWithId(id);
     }
 
-    @Then("^I assert that \"(.*)\" is present on Quotation RSF tab on connected party details page$")
-    public void iAssertThatFieldIsNotPresentOnQuotationRSFtabOnConnectedPartyDetailsPage(String fieldName) {
+    @Then("^I assert that \"(.*)\" is present on Quotation Rsf tab on connected party details page$")
+    public void iAssertThatFieldIsNotPresentOnQuotationRsftabOnConnectedPartyDetailsPage(String fieldName) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isFieldPresentOnQuotationRsf(fieldName)).isFalse();
     }
