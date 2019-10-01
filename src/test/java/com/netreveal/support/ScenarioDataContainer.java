@@ -24,7 +24,8 @@ public class ScenarioDataContainer {
         countryList,
         date,
         sanctionStatus,
-        score
+        score,
+        surveillanceStatus
     }
 
     public void putValue(Property property, String value) {

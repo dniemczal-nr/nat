@@ -1249,7 +1249,7 @@ public class StepDefs {
     }
 
     @When("^I save \"(.*)\" value in data container on Quotation RSF tab on connected party details page$")
-    public void iSaveValueInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName)  {
+    public void iSaveValueInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
     }
@@ -1333,6 +1333,20 @@ public class StepDefs {
     public void iAssertThatSanctionRiskWeightIsCorrectUsingSavedDataOnCddConfigurationDetailsPage() throws Throwable {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkIfSanctionRowHasCorrectSavedRiskWeight()).isTrue();
+    }
+
+    @Then("^I assert that surveillance RISK_WEIGHT is correct using saved Data on CDD Configuration details page$")
+    public void iAssertThatSurveillanceRiskWeightIsCorrectUsingSavedDataOnCDDConfigurationDetailsPage()
+            throws Throwable {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkIfSurveillanceRowHasCorrectSavedRiskWeight()).isTrue();
+    }
+
+    @When("^I save surveillance \"(.*)\" value in data container on Quotation RSF tab on connected party details page$")
+    public void iSaveSurveillanceValueInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
+        associatedPartiesDetailsPage.saveSurveillanceStatusInDataContainer();
     }
 
     @When("^I search for Customer using ID \"(.*)\" on customer page$")

@@ -45,6 +45,10 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
             + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionInfo\"]")
     private WebElement sanctionInformation;
 
+    @FindBy(xpath = "//tr[td[text()=\"Surveillance ponctuelle\"]]"
+            + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]")
+    private WebElement surveillanceInfo;
+
     @FindBy(xpath = "//tr[td[text()=\"Pays de naissance\"]]"
             + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]")
     private WebElement nativeCountryScoreInContributorsTable;
@@ -145,6 +149,14 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
         return utils.isElementPresent(By.xpath("//tr[td[text()=\"" + fieldName + "\"]]"));
     }
 
+    private String renameOuiToT(WebElement element) {
+        if (element.getText().equals("Oui")) {
+            return "Y";
+        } else {
+            return "N";
+        }
+    }
+
     public boolean isFieldPresentOnQuotationRsf(String fieldName) {
         waits.waitForElementToBeClickableAndClick(quotationRsfTab);
         return utils.isElementPresent(By.xpath("//tr[td[text()=\"" + fieldName + "\"]]"));
@@ -152,12 +164,10 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
 
 
     public void saveSanctionedStatusInDataContainer() {
-        String sanction;
-        if (sanctionInformation.getText().equals("Oui")) {
-            sanction = "Y";
-        } else {
-            sanction = "N";
-        }
-        scenarioDataContainer.putValue(sanctionStatus, sanction);
+        scenarioDataContainer.putValue(sanctionStatus, renameOuiToT(sanctionInformation));
+    }
+
+    public void saveSurveillanceStatusInDataContainer() {
+        scenarioDataContainer.putValue(surveillanceStatus, renameOuiToT(surveillanceInfo));
     }
 }
