@@ -274,6 +274,7 @@ Feature: CDD Connected Parties tests
             #CP_Tiers Lié Cible de Sanction_001-PP-POS
       | QATCCPCDD005_051 | Tiers Lié Cible de Sanction | SanctionedRisk |
 
+  @TC441426
   @TC441424
   Scenario Outline: CP_Surveillance ponctuelle - Negative
     When I open menu item: "Back Office->Clients->Parties Connectées"
@@ -293,3 +294,5 @@ Feature: CDD Connected Parties tests
       | ID               | Variable                      | VariableRSF             | List                 |
             #CP_Surveillance ponctuelle (spot monitoring)_002-PM-NEG
       | QATCCPCDD008_002 | Liste de surveillance interne | Surveillance ponctuelle | OnOtherWatchListRisk |
+            #CP_Surveillance ponctuelle (spot monitoring)_004-PP-NEG
+      | QATCCPCDD008_004 | Liste de surveillance interne | Surveillance ponctuelle | OnOtherWatchListRisk |
