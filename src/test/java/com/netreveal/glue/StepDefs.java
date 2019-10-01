@@ -1272,6 +1272,12 @@ public class StepDefs {
         assertThat(associatedPartiesDetailsPage.isVariableExist(variable)).isFalse();
     }
 
+    @Then("^I assert that \"(.*)\" is displayed on connected party details page$")
+    public void iAssertThatIsDisplayedOnConnectedPartyDetailsPage(String variable) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isVariableExist(variable)).isTrue();
+    }
+
     @When("^I open production Configuration on CDD Page$")
     public void iOpenProductionConfigurationOnCddPage() {
         sharedListsManagementPage = SharedListsManagementPage.initSharedListsManagementPage();
@@ -1327,5 +1333,30 @@ public class StepDefs {
     public void iAssertThatSanctionRiskWeightIsCorrectUsingSavedDataOnCddConfigurationDetailsPage() throws Throwable {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkIfSanctionRowHasCorrectSavedRiskWeight()).isTrue();
+    }
+
+    @When("^I search for Customer using ID \"(.*)\" on customer page$")
+    public void iSearchForCustomerUsingIdOnCustomerPage(String id) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.searchForCustomerUsingId(id);
+    }
+
+    @When("^I save country list \"(.*)\" value in data container on Risque client tab on Corporate Customer Summary page$")
+    public void iSaveCountryListValueInDataContainerOnRisqueClientTabOnCorporateCustomerSummaryPage(String valueName)
+            throws Exception {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.saveScoreAndCountryListInDataContainer(valueName);
+    }
+
+    @When("^I open customer with ID \"(.*)\" on customer page$")
+    public void iOpenCustomerWithIdOnCustomerPage(String id) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.openCustomerWithId(id);
+    }
+
+    @Then("^I assert that \"(.*)\" is present on Quotation RSF tab on connected party details page$")
+    public void iAssertThatFieldIsNotPresentOnQuotationRSFtabOnConnectedPartyDetailsPage(String fieldName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isFieldPresentOnQuotationRsf(fieldName)).isFalse();
     }
 }

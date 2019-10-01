@@ -45,6 +45,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerSourceRefId")
     private WebElement searchCustomerSourceRefId;
 
+    @FindBy(xpath = "//td[contains(concat(' ',normalize-space(@class),' '),\"CUSTOMER_NAME\")]/a[1]")
+    private WebElement firstCustomerLink;
+
     /**
      *
      */
@@ -131,5 +134,18 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
                 row = 1;
             }
         }
+    }
+
+    public void searchForCustomerUsingId(String idValue) {
+        waits.waitForElementVisibility(searchCustomerSourceRefId);
+        searchCustomerSourceRefId.clear();
+        searchCustomerSourceRefId.sendKeys(idValue);
+        rechercherButton.click();
+    }
+
+
+    public void openCustomerWithId(String idValue) {
+        waits.waitForElementToBeClickable(firstCustomerLink);
+        driver.findElement(By.xpath("//td/a[contains(text(),\"" + idValue + "\")]")).click();
     }
 }

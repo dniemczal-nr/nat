@@ -145,6 +145,12 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
         return utils.isElementPresent(By.xpath("//tr[td[text()=\"" + fieldName + "\"]]"));
     }
 
+    public boolean isFieldPresentOnQuotationRsf(String fieldName) {
+        waits.waitForElementToBeClickableAndClick(quotationRsfTab);
+        return utils.isElementPresent(By.xpath("//tr[td[text()=\"" + fieldName + "\"]]"));
+    }
+
+
     public void saveSanctionedStatusInDataContainer() {
         String sanction;
         if (sanctionInformation.getText().equals("Oui")) {
