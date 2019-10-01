@@ -41,6 +41,10 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     @FindBy(xpath = "//button[@title=\"Close\"]")
     private WebElement closeInfoPopup;
 
+    @FindBy(xpath = "//tr[td[text()=\"Tiers Lié Cible de Sanction\"]]"
+            + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionInfo\"]")
+    private WebElement sanctionInformation;
+
     @FindBy(xpath = "//tr[td[text()=\"Pays de naissance\"]]"
             + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]")
     private WebElement nativeCountryScoreInContributorsTable;
@@ -139,5 +143,15 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
 
     public boolean isScoreFieldPresent(String fieldName) {
         return utils.isElementPresent(By.xpath("//tr[td[text()=\"" + fieldName + "\"]]"));
+    }
+
+    public void saveSanctionedStatusInDataContainer() {
+        String sanction;
+        if (sanctionInformation.getText().equals("Oui")) {
+            sanction = "Y";
+        } else {
+            sanction = "N";
+        }
+        scenarioDataContainer.putValue(sanctionStatus, sanction);
     }
 }
