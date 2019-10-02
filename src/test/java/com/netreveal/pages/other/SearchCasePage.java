@@ -85,26 +85,20 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     }
 
     public boolean isListEmptyForStatuses(List<String> statuses) {
-        boolean isEmptyForStatuses = true;
         for (String status : statuses) {
             if (!isListEmptyForStatus(status)) {
-                isEmptyForStatuses = false;
+                return false;
             }
         }
-        return isEmptyForStatuses;
+        return true;
     }
 
     public boolean isListEmptyForStatus(String status) {
         waits.waitForElementVisibility(statusSearchTdCell);
-
-
         WebElement input = statusSearchTdCell.findElement(By.xpath(".//span/input"));
         input.clear();
         input.sendKeys(status);
         input.sendKeys(Keys.ENTER);
-
-        //new Select(statusSearchTdCell.findElement(By.xpath("./select"))).selectByVisibleText(status);
-
         waits.waitForElementInvisibility(processing);
         waits.waitForElementVisibility(matchingCasesTableBody);
         waits.waitForElementVisibility(noRecordsFound);

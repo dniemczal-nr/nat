@@ -158,7 +158,7 @@ Feature: Check of Report Builder options availability
     And I am logging out
 
   @EBE000407-139
-  Scenario: EBE000407-138
+  Scenario: EBE000407-139
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"

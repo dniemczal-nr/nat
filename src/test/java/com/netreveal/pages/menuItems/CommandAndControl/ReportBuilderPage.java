@@ -35,7 +35,6 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
      * @return
      */
     public boolean areReportOptionsAvailable(List<Map<String, String>> data) throws Exception {
-        //todo: lw0: refactor //tests 122 126
         waits.waitForElementVisibility(channelDropdown);
         waits.waitForElementVisibility(dataSourceDropdown);
         waits.waitForElementVisibility(categoryDropdown);
