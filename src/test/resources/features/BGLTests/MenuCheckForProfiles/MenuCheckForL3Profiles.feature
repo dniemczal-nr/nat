@@ -11,7 +11,7 @@ Feature: Menu Check For L3 Profiles
     Given I open NetReveal Environment
 
   @EBE000407-209
-    @MenuCheckForL2Profiles_L3Investigator
+    @MenuCheckForL3Profiles_L3Investigator
   Scenario Outline: Menu Check For L3 Investigator
     When I log into NetReveal as "l3_investigator"
     When I am on Main Menu
@@ -28,7 +28,7 @@ Feature: Menu Check For L3 Profiles
       | Dashboards->Detection Dashboard | BGL              |
 
   @EBE000407-209
-    @MenuCheckForL2Profiles_L3SeniorInvestigator
+    @MenuCheckForL3Profiles_L3SeniorInvestigator
   Scenario Outline: Menu Check For L3 Senior Investigator
     When I log into NetReveal as "l3_senior_investigator"
     When I am on Main Menu

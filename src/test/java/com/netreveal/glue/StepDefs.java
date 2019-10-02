@@ -26,7 +26,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1200,6 +1199,13 @@ public class StepDefs {
         homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
     }
 
+    @When("^I search for and select the alert on New Escalated Automated Alerts L2$")
+    public void iSearchForAndSelectTheAlertOnNewEscalatedAutomatedAlertsL2() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.selectAlertFromNewEscalatedAutomatedAlertsL2(alertId);
+    }
+
     @When("^I select the first case from the all cases list$")
     public void iSelectTheFirstCaseFromTheAllCasesList() throws Exception {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -1570,7 +1576,7 @@ public class StepDefs {
         assertThat(eimInvestigatorUserGuidePage.isPdfInUrl()).isTrue();
     }
 
-    @And("^At Report Builder Page I check are the following options available:$")
+    @Then("^At Report Builder Page I check are the following options available:$")
     public void atReportBuilderPageICheckAreTheFollowingOptionsAvailable(DataTable dt) throws Exception {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
         List<Map<String, String>> data = dt.asMaps(String.class, String.class);
@@ -1647,9 +1653,16 @@ public class StepDefs {
         assertThat(searchCasePage.isListEmptyForStatuses(allStatusOptions)).isTrue();
     }
 
-    @And("^I am on Alert Details Page and I click Link To Current Case Action button$")
+    @When("^I am on Alert Details Page and I click Link To Current Case Action button$")
     public void iAmOnAlertDetailsPageAndIClickLinkToCurrentCaseActionButton() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkToCurrentCaseButton();
+    }
+
+    @When("^I select the case from My Active Cases tab$")
+    public void iSelectTheCaseFromMyActiveCasesTab() throws Exception {
+        homePage = HomePage.initHomePage();
+        homePage.selectCaseOnMyActiveCasesTab(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName));
     }
 }

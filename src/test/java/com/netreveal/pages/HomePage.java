@@ -29,8 +29,14 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2tab")
     private WebElement newEscalatedAlertsL2Tab;
 
+    @FindBy(id = "F_AML_HomePageNewEscalatedAutomatedAlertsL2tab")
+    private WebElement newEscalatedAutomatedAlertsL2Tab;
+
     @FindBy(xpath = "//div[@id=\"F_AML_HomePageNewEscalatedAlertsL2\"]")
     private WebElement newEscalatedAlertsL2Div;
+
+    @FindBy(xpath = "//*[@id=\"F_AML_HomePageNewEscalatedAutomatedAlertsL2\"]")
+    private WebElement newEscalatedAutomatedAlertsL2Div;
 
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageNewEscalatedAlertsL2_listTable\"]/tbody")
     private WebElement newEscalatedAlertsL2TabBody;
@@ -129,6 +135,16 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
             WebElement alert = newEscalatedAlertsL2Div.findElement(
+                    By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+            waits.waitForElementToBeClickableAndClick(alert);
+        } else {
+            throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
+        }
+    }
+
+    public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
+        if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
+            WebElement alert = newEscalatedAutomatedAlertsL2Div.findElement(
                     By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             waits.waitForElementToBeClickableAndClick(alert);
         } else {
@@ -263,6 +279,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "New Escalated Alerts L2":
                 waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
                 break;
+            case "New Escalated Automated Alerts L2":
+                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab);
+                break;
             case "My Active Cases":
                 waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
                 break;
@@ -357,6 +376,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    public void selectCaseOnMyActiveCasesTab(String caseName) {
+        if (isCaseDisplayedOnMyActiveCasesTab(caseName)) {
+            myActiveCasesTabBody.findElement(
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).click();
         }
     }
 
