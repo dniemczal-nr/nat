@@ -122,5 +122,3 @@ Feature: L2 Investigator - Link Alert To Existing Case
       | New Escalated Alerts L2 | Not Visible |
     And I am on Main Menu
     And I am logging out
-
-    #todo: lw0: how to "3. The case status & case owner remains unchanged "?

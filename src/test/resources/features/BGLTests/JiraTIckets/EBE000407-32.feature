@@ -11,7 +11,7 @@ Feature: EBE000407-32
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Create manual alert and check audit log flags and priority info
+  Scenario: Create manual alert and check audit log
     When I log into NetReveal as "l1_support_rpb"
     And At Home Page I switch to "Workload L1" tab
     And I select the first alert from Workload L1
@@ -19,12 +19,12 @@ Feature: EBE000407-32
     And I provide reason and comment and click save button:
       | Reason  | Reallocation |
       | Comment | AutoTest     |
-    And I am on Search User Page and I select "Demo L1 Analyst RPB"
+    And I am on Search User Page and I select "Demo L1 Analyst"
     Then I am on Alert Details Page and I see success label
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Assign              |
-      | PerformedBy | Demo L1 Support RPB |
-      | ToStatus    | Assigned            |
-      | AssignedTo  | Demo L1 Analyst RPB |
+      | Action      | Assign          |
+      | PerformedBy | Demo L1 Support |
+      | ToStatus    | Assigned        |
+      | AssignedTo  | Demo L1 Analyst |
     And I am on Main Menu
     And I am logging out

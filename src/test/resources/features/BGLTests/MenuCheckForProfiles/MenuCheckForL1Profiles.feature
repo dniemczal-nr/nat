@@ -14,7 +14,7 @@ Feature: Menu Check For L1 Profiles
   @MenuCheckForL1Profiles_L1Analyst
   Scenario Outline: Menu Check For L1 Analyst
     When I log into NetReveal as "l1_analyst_rpb"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu
@@ -26,7 +26,7 @@ Feature: Menu Check For L1 Profiles
   @MenuCheckForL1Profiles_L1Supervisor
   Scenario Outline: Menu Check For L1 Analyst
     When I log into NetReveal as "l1_supervisor_rpb"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu
@@ -38,7 +38,7 @@ Feature: Menu Check For L1 Profiles
   @MenuCheckForL1Profiles_L1Support
   Scenario Outline: Menu Check For L1 Analyst
     When I log into NetReveal as "l1_support_rpb"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu
@@ -50,7 +50,7 @@ Feature: Menu Check For L1 Profiles
   @MenuCheckForL1Profiles_L1QA
   Scenario Outline: Menu Check For L1 Analyst
     When I log into NetReveal as "l1_quality_reviewer_rpb"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu

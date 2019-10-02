@@ -14,7 +14,7 @@ Feature: Menu Check For L2 Profiles
     @MenuCheckForL2Profiles_L2Investigator
   Scenario Outline: Menu Check For L2 Investigator
     When I log into NetReveal as "l2_investigator"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu
@@ -31,7 +31,7 @@ Feature: Menu Check For L2 Profiles
     @MenuCheckForL2Profiles_L2SeniorInvestigator
   Scenario Outline: Menu Check For L2 Senior Investigator
     When I log into NetReveal as "l2_senior_investigator"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu
@@ -48,7 +48,7 @@ Feature: Menu Check For L2 Profiles
     @MenuCheckForL2Profiles_L2Support
   Scenario Outline: Menu Check For L2 Support
     When I log into NetReveal as "l2_support"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu

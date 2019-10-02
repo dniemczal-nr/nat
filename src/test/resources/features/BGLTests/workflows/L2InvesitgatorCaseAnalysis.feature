@@ -23,7 +23,6 @@ Feature: L2 Investigator - Suspicious Fact Analysis (Case)
       | Score         | 8888                                                  |
     And I click save button to create new alert
     Then The alert is created and I am on details page
-
     When I am on Main Menu
     And I open menu item: "Home Page"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab

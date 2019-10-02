@@ -44,7 +44,6 @@ Feature: L2 Investigator - Link Alert To Current Case
     And I click save button to create new alert
     Then The alert is created and I am on details page
 
-
   Scenario: L2 Investigator - Link Alert To Current Case (1)
     When I am on Alert Details Page and I click Link To Current Case Action button
     Then I am on Alert Details Page and I see success label
@@ -66,7 +65,6 @@ Feature: L2 Investigator - Link Alert To Current Case
     And I open menu item: "Home Page"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | New Escalated Alerts L2 | Not Visible |
-
     And I am on Main Menu
     And I am logging out
 
@@ -87,6 +85,5 @@ Feature: L2 Investigator - Link Alert To Current Case
     And I open menu item: "Home Page"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | New Escalated Alerts L2 | Not Visible |
-
     And I am on Main Menu
     And I am logging out

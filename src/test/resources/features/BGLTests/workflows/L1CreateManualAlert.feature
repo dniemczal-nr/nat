@@ -41,7 +41,6 @@ Feature: L1, Create a manual alert (L1)
       | PerformedBy | Demo L1 Analyst CB |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
-    #The next step will fail, because alert is assigned to L1 Analyst CB, not RPB
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Not Visible |
       | New Alerts L1    | Visible     |

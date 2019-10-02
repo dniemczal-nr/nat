@@ -17,9 +17,8 @@ Feature: EBE000407-90
     And I am on Main Menu
     And I open menu item: "Administration->Session Management->Active Sessions"
     Then I assert that the title of the page contains: "Active Sessions"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Administration->Operations->Lock Manager"
     Then I assert that the title of the page contains: "Lock Manager"
     And I am on Main Menu
     And I am logging out
-    Then I am on the NetReveal LoginPage

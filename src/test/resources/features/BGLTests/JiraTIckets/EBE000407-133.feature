@@ -3,8 +3,6 @@
 @EBE000407-133
 @BGL
 @JIRA
-@Fortis
-
 
 Feature: EBE000407-133
   Description: Check Reason in audit log for linking the alert to new case
@@ -12,7 +10,7 @@ Feature: EBE000407-133
   Background:
     Given I open NetReveal Environment
 
-  Scenario: B.1 - Manual Alert Creation
+  Scenario: Check Reason in audit log for linking the alert to new case
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -24,15 +22,15 @@ Feature: EBE000407-133
       | Score       | 8888                     |
     And I click save button to create new alert
     Then The alert is created and I am on details page
-    And I click Link Alert to New Case button from Key Actions
+    When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field             | value                    |
       | Name              | Test                     |
       | Description       | AutoTest - EBE000407-133 |
       | Type/Sub-Type     | AML - SA Compliance      |
       | Organization Unit | BNPP Fortis              |
-    And The case is created and I am on alert details page
-    Then I assert that action is visible in audit log and has correct data:
+    Then The case is created and I am on alert details page
+    And I assert that action is visible in audit log and has correct data:
       | Action      | Link to New Case          |
       | PerformedBy | Demo L2 Investigator      |
       | FromStatus  | Escalated                 |

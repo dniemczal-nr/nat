@@ -14,7 +14,7 @@ Feature: Menu Check For L3 Profiles
     @MenuCheckForL3Profiles_L3Investigator
   Scenario Outline: Menu Check For L3 Investigator
     When I log into NetReveal as "l3_investigator"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu
@@ -31,7 +31,7 @@ Feature: Menu Check For L3 Profiles
     @MenuCheckForL3Profiles_L3SeniorInvestigator
   Scenario Outline: Menu Check For L3 Senior Investigator
     When I log into NetReveal as "l3_senior_investigator"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu

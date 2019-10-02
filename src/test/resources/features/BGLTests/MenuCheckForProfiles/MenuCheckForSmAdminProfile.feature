@@ -13,7 +13,7 @@ Feature: Menu Check For SM Admin Profile
 
   Scenario Outline: Menu Check For SM Admin Profile
     When I log into NetReveal as "sm_admin_compliance"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
     And I am on Main Menu
