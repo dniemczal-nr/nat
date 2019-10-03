@@ -151,6 +151,10 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
                 + "//label[contains(text(),\"" + field + "\")]")).isDisplayed();
     }
 
+    public boolean isScoreFieldPresent(String fieldName) {
+        return utils.isElementPresent(By.xpath("//tr[td[text()=\"" + fieldName + "\"]]"));
+    }
+
     public void saveScoreInDataContainer(String columnValue) {
         waits.waitForElementToBeClickableAndClick(customerRiskTab);
         String path = "//tr[td[text()=\"" + columnValue + "\"]]"

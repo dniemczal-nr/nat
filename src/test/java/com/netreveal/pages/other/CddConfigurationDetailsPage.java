@@ -102,6 +102,17 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         return true;
     }
 
+    public boolean checkThatCountryListAreNotPresent() throws Exception {
+        waitForListToLoad();
+        for (Object country : scenarioDataContainer.getValues(countryList)) {
+            String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public boolean checkIfSanctionRowHasCorrectSavedRiskWeight() throws Exception {
         waitForListToLoad();
         String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(sanctionStatus) + "\"]]/td[4]";
