@@ -56,7 +56,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
-    @FindBy(css = "#dd-trigger")
+    @FindBy(id = "dd-trigger")
     private WebElement mainMenuButton;
 
     @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")

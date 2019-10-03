@@ -47,13 +47,12 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     public void loginToNetReveal(String username, String password) {
-        if (!(utils.isElementPresent(searchButton))) {
-            fillUsernameAndPassword(username, password);
-            loginButton.click();
-            if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                System.out.println("Login Failed.");
-                driver.quit();
-            }
+        fillUsernameAndPassword(username, password);
+        loginButton.click();
+        if (utils.isElementPresent(warning) && warning.isDisplayed()) {
+            System.out.println("Login Failed.");
+            driver.quit();
         }
     }
 }
+

@@ -1355,8 +1355,8 @@ public class StepDefs {
         customersPage.searchForCustomerUsingId(id);
     }
 
-    @When("^I save country list \"(.*)\" value in data container on Risque client tab on Corporate Customer Summary page$")
-    public void iSaveCountryListValueInDataContainerOnRisqueClientTabOnCorporateCustomerSummaryPage(String valueName)
+    @When("^I save country list \"(.*)\" in data container on Risque client tab on Corporate Customer Summary page$")
+    public void iSaveCountryListInDataContainerOnRisqueClientTabOnCorporateCustomerSummaryPage(String valueName)
             throws Exception {
         corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
         corporateCustomerSummaryPage.saveScoreAndCountryListInDataContainer(valueName);

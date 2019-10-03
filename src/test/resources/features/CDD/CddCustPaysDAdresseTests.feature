@@ -20,7 +20,7 @@ Feature: CDD Customer tests
     When I search for Customer using ID "<ID>" on customer page
     And I open customer with ID "<ID>" on customer page
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
-    And I save country list "<VariableRSF>" value in data container on Risque client tab on Corporate Customer Summary page
+    And I save country list "<VariableRSF>" in data container on Risque client tab on Corporate Customer Summary page
     And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
     And I open production Configuration on CDD Page
@@ -38,7 +38,7 @@ Feature: CDD Customer tests
     When I search for Customer using ID "<ID>" on customer page
     And I open customer with ID "<ID>" on customer page
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
-    And I save country list "<VariableRSF>" value in data container on Risque client tab on Corporate Customer Summary page
+    And I save country list "<VariableRSF>" in data container on Risque client tab on Corporate Customer Summary page
     And I assert that "Pays adresse" field is not present on Risque client tab on Corporate Customer Summary page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
