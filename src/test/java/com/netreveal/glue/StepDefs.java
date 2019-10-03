@@ -1373,4 +1373,16 @@ public class StepDefs {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isFieldPresentOnQuotationRsf(fieldName)).isFalse();
     }
+
+    @Then("^I assert that \"(.*)\" field is not present on Risque client tab on Corporate Customer Summary page$")
+    public void iAssertThatFieldIsNotPresentOnRisqueClientTabOnCorporateCustomerSummaryPage(String fieldName) {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(corporateCustomerSummaryPage.isScoreFieldPresent(fieldName)).isFalse();
+    }
+
+    @Then("^I assert that previously saved countries are not displayed on CDD Configuration details page$")
+    public void iAssertThatPreviouslySavedCountriesAreNotDisplayedOnCddConfigurationDetailsPage() throws Throwable {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkThatCountryListAreNotPresent()).isTrue();
+    }
 }
