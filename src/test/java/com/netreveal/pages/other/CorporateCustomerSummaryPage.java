@@ -6,6 +6,11 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.Arrays;
+import java.util.List;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
+
 public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateCustomerSummaryPage> {
     public static CorporateCustomerSummaryPage initCorporateCustomerSummaryPage() {
         return new CorporateCustomerSummaryPage().get();
@@ -64,6 +69,9 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
 
     @FindBy(id = "EIM_BO_Relationships_EimInt_v48tab")
     private WebElement relationshipsEimIntTab;
+
+    @FindBy(xpath = "//a[@id=\"CDD_CustRiskHeadtab\"]")
+    private WebElement customerRiskTab;
 
     public void searchTransaction(String transactionId) {
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
@@ -141,5 +149,27 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
     public boolean isFieldVisible(String field) {
         return driver.findElement(By.xpath("//form[@name=\"EIM_FullCustomerRecordCorporateForm\"]"
                 + "//label[contains(text(),\"" + field + "\")]")).isDisplayed();
+    }
+
+    public boolean isScoreFieldPresent(String fieldName) {
+        return utils.isElementPresent(By.xpath("//tr[td[text()=\"" + fieldName + "\"]]"));
+    }
+
+    public void saveScoreInDataContainer(String columnValue) {
+        waits.waitForElementToBeClickableAndClick(customerRiskTab);
+        String path = "//tr[td[text()=\"" + columnValue + "\"]]"
+                + "/td[@class=\"cell_CDD_ContributionScore_1\"]";
+        waits.waitForElementVisibility(By.xpath(path));
+        String rsfTabScore = driver.findElement(By.xpath(path)).getText();
+        scenarioDataContainer.putValue(score, rsfTabScore);
+    }
+
+    public void saveScoreAndCountryListInDataContainer(String columnValue) throws Exception {
+        saveScoreInDataContainer(columnValue);
+        String path = "//tr[td[text()=\"" + columnValue + "\"]]"
+                + "/td[@class=\"cell_CDD_ContributionInfo_1\"]";
+        String informationFieldContent = driver.findElement(By.xpath(path)).getText().split(" : ")[1];
+        List<String> list = Arrays.asList(informationFieldContent.split(" "));
+        scenarioDataContainer.putValue(countryList, list);
     }
 }
