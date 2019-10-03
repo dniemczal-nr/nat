@@ -14,7 +14,7 @@ Feature: CDD Connected Parties tests
     And I am on Main Menu
 
   @TC441427
-  Scenario Outline: CP_Tiers Lié Cible de Sanction
+  Scenario Outline: CP_Tiers Lié Cible de Sanction - Positive
     When I open menu item: "Back Office->Clients->Parties Connectées"
     Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
     When I search for connected party using ID "<ID>" on connected party page

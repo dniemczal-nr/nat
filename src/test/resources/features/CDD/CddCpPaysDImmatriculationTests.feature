@@ -14,7 +14,7 @@ Feature: CDD Connected Parties tests
     And I am on Main Menu
 
   @TC441414
-  Scenario Outline: CP_Pays d'immatriculation - Country Does Exist On The List
+  Scenario Outline: CP_Pays d'immatriculation - Country Does Exist On The List - Positive
     When I open menu item: "Back Office->Clients->Parties Connectées"
     Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
     When I search for connected party using ID "<ID>" on connected party page

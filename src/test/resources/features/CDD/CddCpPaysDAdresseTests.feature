@@ -15,7 +15,7 @@ Feature: CDD Connected Parties tests
 
   @TC441406
   @TC441410
-  Scenario Outline: CP_Pays d'adresse
+  Scenario Outline: CP_Pays d'adresse - Positive
     When I open menu item: "Back Office->Clients->Parties Connectées"
     Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
     When I search for connected party using ID "<ID>" on connected party page
@@ -29,9 +29,9 @@ Feature: CDD Connected Parties tests
     And I open "<List>" list details on CDD Configuration details page
     Then I assert that RISK_WEIGHT is correct using saved Data on CDD Configuration details page
     Examples:
-      | ID               | Variable    | VariableRSF | List               |
+      | ID               | Variable       | VariableRSF  | List               |
             #CP_Pays d'adresse_005-PP-POS
-      | QATCCPCDD010_005 | Nationalité | Pays adresse | CountryAddressRisk |
+      | QATCCPCDD010_005 | Nationalité    | Pays adresse | CountryAddressRisk |
             #CP_Pays d'adresse_001-PM-POS
       | QATCCPCDD010_001 | Pays d'origine | Pays adresse | CountryAddressRisk |
 

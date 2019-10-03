@@ -16,7 +16,7 @@ Feature: CDD Connected Parties tests
   @TC441402
   @TC441403
   @TC441404
-  Scenario Outline: CP_Nationalite
+  Scenario Outline: CP_Nationalite - Positive
     When I open menu item: "Back Office->Clients->Parties Connectées"
     Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
     When I search for connected party using ID "<ID>" on connected party page
