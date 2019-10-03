@@ -14,7 +14,7 @@ Feature: CDD Connected Parties tests
     And I am on Main Menu
 
   @TC441427
-  @TC441428
+  @TC450860
   Scenario Outline: CP_Tiers Lié Cible de Sanction - Positive
     When I open menu item: "Back Office->Clients->Parties Connectées"
     Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
@@ -31,5 +31,9 @@ Feature: CDD Connected Parties tests
       | ID               | VariableRSF                 | List           |
             #CP_Tiers Lié Cible de Sanction_001-PP-POS
       | QATCCPCDD005_051 | Tiers Lié Cible de Sanction | SanctionedRisk |
-            #CP_Tiers Lié Cible de Sanction_003-PM-POS
+      #      #CP_Tiers Lié Cible de Sanction_003-PM-POS   @TC441428
+      #      - Test Case is impossible to recreate it's the same as 004-PM-NEG
+      #      but according to test case 003 it should be positive instead of negative
+      #| QATCCPCDD005_052 | Tiers Lié Cible de Sanction | SanctionedRisk |
+            #CP_Tiers Lié Cible de Sanction_004-PM-NEG
       | QATCCPCDD005_052 | Tiers Lié Cible de Sanction | SanctionedRisk |
