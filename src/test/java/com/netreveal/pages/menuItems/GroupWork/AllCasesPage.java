@@ -2,6 +2,8 @@ package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -24,6 +26,16 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(id = "EIM_SearchCase_1__EIM_SearchCaseNameIncludes_3")
     private WebElement caseNameInputSearch;
+
+    @FindBy(id = "EIM_SearchCase_1__EIM_SearchCaseIdentifier_4")
+    private WebElement caseIdInputSearch;
+
+    @FindBy(xpath = "//td[@id=\"EIM_ListCaseSearchResults_1_interactiveListTable_EIM_"
+            + "CaseStatusResourceKey_filterCell\"]//input")
+    private WebElement caseStatusFilerInput;
+
+    @FindBy(id = "EIM_ListCaseSearchResults_1_interactiveListTable_EIM_AssignedTo_8_filterCell_0")
+    private WebElement caseAssigneeFilterInput;
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
@@ -57,5 +69,48 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         caseNameInputSearch.sendKeys(name);
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementInvisibility(processing);
+    }
+
+    public void listAllCases() {
+        waits.waitForElementVisibility(caseIdInputSearch);
+        caseIdInputSearch.sendKeys("*C*");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementInvisibility(processing);
+    }
+
+    public void filterListWithStatus(String caseStatus) {
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(caseStatusFilerInput);
+        caseStatusFilerInput.clear();
+        caseStatusFilerInput.sendKeys(caseStatus);
+        caseStatusFilerInput.sendKeys(Keys.ENTER);
+        waits.waitForElementInvisibility(processing);
+    }
+
+    public void filterListWithAssignee(String assignedTo) {
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(caseAssigneeFilterInput);
+        caseAssigneeFilterInput.clear();
+        caseAssigneeFilterInput.sendKeys(assignedTo);
+        caseAssigneeFilterInput.sendKeys(Keys.ENTER);
+        waits.waitForElementInvisibility(processing);
+    }
+
+    public void selectFirstNotLockedCase() throws Exception {
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(allCasesTable);
+        List<WebElement> rows = allCasesTable.findElements(
+                By.xpath(".//tbody/tr[@role='row']"));
+        if (rows.isEmpty()) {
+            throw new Exception("All cases table is empty!");
+        }
+        for (WebElement row : rows) {
+            try {
+                row.findElement(By.xpath(".//img[@alt='Row locked']"));
+            } catch (NoSuchElementException e) {
+                row.findElement(By.xpath(".//td[contains(@class,'CASE_NAME')]/a")).click();
+                break;
+            }
+        }
     }
 }
