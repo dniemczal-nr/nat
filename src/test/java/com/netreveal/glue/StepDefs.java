@@ -1342,7 +1342,8 @@ public class StepDefs {
         assertThat(cddConfigurationDetailsPage.checkIfSurveillanceRowHasCorrectSavedRiskWeight()).isTrue();
     }
 
-    @When("^I save surveillance \"(.*)\" value in data container on Quotation RSF tab on connected party details page$")
+    @When("^I save surveillance \"(.*)\" value in data container "
+            + "on Quotation RSF tab on connected party details page$")
     public void iSaveSurveillanceValueInDataContainerOnQuotationRsfTabOnConnectedPartyDetailsPage(String valueName) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
