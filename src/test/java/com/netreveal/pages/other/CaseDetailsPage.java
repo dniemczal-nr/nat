@@ -34,6 +34,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML__CaseDetails_CaseFlags")
     private WebElement caseFlagsSectionExpander;
 
+    @FindBy(xpath = "//div[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseFlags\"]"
+            + "//tbody//span[contains(@class,'fieldspan_F_AML_PriorityFlag')]")
+    private WebElement priorityFlagValue;
+
     @FindBy(id = "popup_null__F_AML_PriorityFlag__F_EIM_CasePriorityFlagUpdatePopup")
     private WebElement priorityFlagChangePopUpLink;
 
@@ -408,5 +412,19 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public void clickAssignToMeActionButton() {
+        waits.waitForElementToBeClickableAndClick(assignToMeButton);
+    }
+
+    public String getPriorityFlagValue() {
+        try {
+            waits.waitForElementVisibility(priorityFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+            waits.waitForElementVisibility(priorityFlagValue);
+        }
+        return priorityFlagValue.getText();
     }
 }

@@ -26,7 +26,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1667,27 +1666,40 @@ public class StepDefs {
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName));
     }
 
-    @And("^I am on All Cases Page and I list all cases$")
+    @When("^I am on All Cases Page and I list all cases$")
     public void iAmOnAllCasesPageAndIListAllCases() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.listAllCases();
     }
 
-    @And("^I am on All Cases Page and I filter the list with Status \"(.*)\"$")
+    @When("^I am on All Cases Page and I filter the list with Status \"(.*)\"$")
     public void iAmOnAllCasesPageAndIFilterTheListWithStatus(String caseStatus) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.filterListWithStatus(caseStatus);
     }
 
-    @And("^I am on All Cases Page and I filter the list with user Assignee \"(.*)\"$")
+    @When("^I am on All Cases Page and I filter the list with user Assignee \"(.*)\"$")
     public void iAmOnAllCasesPageAndIFilterTheListWithUserAssignee(String assignedTo) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.filterListWithAssignee(assignedTo);
     }
 
-    @And("^I am on All Cases Page and I select the first not locked case from the list$")
+    @When("^I am on All Cases Page and I select the first not locked case from the list$")
     public void iAmOnAllCasesPageAndISelectTheFirstNotLockedCaseFromTheList() throws Exception {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstNotLockedCase();
+    }
+
+    @When("^I am on Case Details Page and I click Assign to me action button$")
+    public void iAmOnCaseDetailsPageAndIClickAssignToMeActionButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAssignToMeActionButton();
+    }
+
+    @Then("^I am on Case Details page and I assert that Priority flag is set to \"([^\"]*)\"$")
+    public void iAmOnCaseDetailsPageAndIAssertThatPriorityFlagIsSetTo(String flag) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getPriorityFlagValue().toLowerCase()).contains(flag.toLowerCase());
+
     }
 }
