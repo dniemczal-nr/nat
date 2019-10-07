@@ -168,7 +168,8 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
         saveScoreInDataContainer(columnValue);
         String path = "//tr[td[text()=\"" + columnValue + "\"]]"
                 + "/td[@class=\"cell_CDD_ContributionInfo_1\"]";
-        String informationFieldContent = driver.findElement(By.xpath(path)).getText().split(" : ")[1];
+        String[] split = driver.findElement(By.xpath(path)).getText().split(" : ");
+        String informationFieldContent = split[split.length - 1];
         List<String> list = Arrays.asList(informationFieldContent.split(" "));
         scenarioDataContainer.putValue(countryList, list);
     }
