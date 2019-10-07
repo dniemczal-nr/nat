@@ -121,7 +121,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     public int getNumberOfOptionsInDomainTypeDropDown() {
         waits.waitForElementVisibility(domainTypeDropDown);
         try {
-            return new Select(domainTypeDropDown).getAllSelectedOptions().size();
+            return new Select(domainTypeDropDown).getOptions().size();
         } catch (Exception e) {
             return -1;
         }

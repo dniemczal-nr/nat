@@ -10,7 +10,7 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
 
   Background:
     Given I open NetReveal Environment
-    
+
   Scenario: Priority flag change for cases (Suspicious Fact Analysis) - L2 Investigator
     When I log into NetReveal as "l2_investigator"
     And I am on Main Menu
