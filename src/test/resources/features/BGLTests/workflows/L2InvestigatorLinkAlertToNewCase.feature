@@ -26,7 +26,14 @@ Feature: L2 Investigator - Link Alert To New Case
 
   Scenario: L2 Investigator - Link Alert To new Case - Assert type options
     When I click Link Alert to New Case button from Key Actions
-    #todo: lw0: assert options for Type-SubType - requires list of correct options
+    And I am on Create Case Page and I asserts that following domain options are available:
+      | AML - SA Compliance      |
+      | CA - Non Sensitive       |
+      | CA - Sensitive           |
+      | UAR - Other Department   |
+      | UAR - External Triggers  |
+      | UAR - UAR - Escalated BH |
+      | UAR - Spontaneous        |
     #todo: lw0: assert branch - field should be initially filled with alert's branch
     And I am on Main Menu
     And I am logging out

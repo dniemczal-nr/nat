@@ -26,6 +26,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1701,5 +1702,12 @@ public class StepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getPriorityFlagValue().toLowerCase()).contains(flag.toLowerCase());
 
+    }
+
+    @And("^I am on Create Case Page and I asserts that following domain options are available:$")
+    public void iAmOnCreateCasePageAndIAssertsThatFollowingDomainOptionsAreAvailable(DataTable dt) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        List<String> expectedOptions = dt.asList(String.class);
+        assertThat(createCasePage.getDomainOptions()).isEqualTo(expectedOptions);
     }
 }
