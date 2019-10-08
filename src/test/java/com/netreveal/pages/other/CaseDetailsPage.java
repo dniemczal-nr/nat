@@ -96,6 +96,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML_CaseDetails_v32AML__CaseSummary_Update_v3210_spanicon")
     private WebElement updateCaseDetailsButton;
 
+    @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities_CardsEIM_btnEntities60_spanicon")
+    private WebElement cardsTab;
+
+    @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities3_dd_icon")
+    private WebElement entitiesButton;
+
+    @FindBy(id = "EIM_buttonSection_1EIM_Toolbar_Item_GoToAlertDetails110_spanicon")
+    private WebElement currentAlertButton;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     private String sampleText = "BEAST edit";
@@ -293,5 +302,34 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isUpdateCaseDetailsButtonPresent() {
         return utils.isElementPresent(updateCaseDetailsButton);
+    }
+
+    public void getIntoCardsTab() {
+        selectOverlapFromEntitiesTab(cardsTab);
+    }
+
+    private void selectOverlapFromEntitiesTab(WebElement action) {
+        waits.waitForElementToBeClickable(entitiesButton);
+        new Actions(driver)
+                .moveToElement(entitiesButton)
+                .pause(3000)
+                .moveToElement(action)
+                .click(action)
+                .build()
+                .perform();
+    }
+
+    public boolean isAppropriateCardIdPresent() {
+        String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("cardId") + "')]";
+        waits.waitForElementVisibility(getHeader());
+        waits.waitForElementVisibility(By.xpath(path));
+        if (utils.isElementPresent(By.xpath(path))) {
+            return true;
+        }
+        return false;
+    }
+
+    public void goBackToCurrentAlert() {
+        waits.waitForElementToBeClickableAndClick(currentAlertButton);
     }
 }

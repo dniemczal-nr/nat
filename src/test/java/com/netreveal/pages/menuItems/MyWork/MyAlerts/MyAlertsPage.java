@@ -49,10 +49,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
     private WebElement minMaxButton;
 
-    @FindBy(id = "EIM_MyAlertsSearch__EIM_FilterMyAlertsIDentifier")
+    @FindBy(id = "EIM_MyAlertsSearch_6__EIM_FilterMyAlertsIDentifier_6")
     private WebElement searchAlertId;
 
-    @FindBy(id = "EIM_MyAlertsSearch__EIM_SearchMyAlertCreatedBetween__FROM")
+    @FindBy(id = "EIM_MyAlertsSearch_6__EIM_SearchMyAlertCreatedBetween_6__FROM")
     private WebElement createdBetweenFrom;
 
     @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell\"]"
@@ -65,6 +65,18 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//div[@id=\"EIM_Description_PopupScenarioName\"]"
             + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
     private WebElement scenarioNamePopupMessage;
+
+    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
+    private WebElement supplementaryAttributesLabel;
+
+    @FindBy(id = "EIM_MyAlertsSearch_6__STATUS_ID")
+    private WebElement alertStatus;
+
+    @FindBy(xpath = "//li[@class=\"live_button\"]")
+    private WebElement myAlertsSerachMaximiseWindow;
+
+    @FindBy(xpath = "//td[@class=\"ALERT_IDENTIFIER sorting_1\"]")
+    private WebElement firstAvailableAlert;
 
     public Boolean checkOpenForColumn(String name) {
         return ageInDaysColumn.getText().equals(name);
@@ -112,7 +124,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
         waits.waitForElementToBeClickable(descriptionCheckbox);
         new Actions(driver).moveToElement(descriptionCheckbox)
-                .moveByOffset(-300,0)
+                .moveByOffset(-300, 0)
                 .pause(1000)
                 .click()
                 .pause(2000)
@@ -189,5 +201,18 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForElementInvisibility(processingField);
         waits.waitForElementVisibility(By.xpath(listXpath));
         return driver.findElements(By.xpath(listXpath));
+    }
+
+    public void selectStatus(String status) {
+        String path = "//select[@id=\"EIM_MyAlertsSearch_6__STATUS_ID\"]/option[contains(text(),\"" + status + "\")]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void openSearchMyAlertsWindow() {
+        waits.waitForElementToBeClickableAndClick(myAlertsSerachMaximiseWindow);
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 }

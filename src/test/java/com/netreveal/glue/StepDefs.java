@@ -26,6 +26,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -430,7 +431,7 @@ public class StepDefs {
         assertThat(eimCounterpartPage.checkOpenForColumn(name)).isTrue();
     }
 
-    @When("^I am searching for all alerts in status \"(.*)\"$")
+    @When("^I am searching for all alerts in status \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAlertsInStatus(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
@@ -1061,5 +1062,67 @@ public class StepDefs {
     public void iAssertThatThereIsNoUpdateCaseDetailsButtonOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isUpdateCaseDetailsButtonPresent()).isFalse();
+    }
+
+    @And("^I am searching for all alerts in status \"(.*)\"on My Alerts Page$")
+    public void iAmSearchingForAllAlertsInStatusOnMyAlertsPage(String status) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.fillDateFromField("01/05/2009");
+        myAlertsPage.fillSearchAlertIdField("A%");
+        myAlertsPage.selectStatus(status);
+        myAlertsPage.clickSearch();
+    }
+
+    @And("^I select the first available alert$")
+    public void iSelectTheFirstAvailableAlert() {
+        myAlertsPage.selectFirstAvailableAlert();
+    }
+
+    @And("^I select key action type: \"(.*)\"$")
+    public void iSelectKeyActionType(String action) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAlertAction(action);
+    }
+
+    @And("^I am linking a Card to Alert on Alert Details Page$")
+    public void iAmLinkingACardToAlertOnAlertDetailsPage() {
+        alertDetailsManualPage.getIntoCardsTab();
+        alertDetailsManualPage.clickLinkACardToTheAlertButton();
+        alertDetailsManualPage.fillSearchCaseNameField("%C%");
+        alertDetailsManualPage.clickSearch();
+    }
+
+    @And("^I enter the comment on Action Comment Section for Action \"(.*)\" and choosing checkbox \"(.*)\" on "
+            + "Alert Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionOnAlertDetailsPage(String action, String checkbox) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField(action);
+        alertDetailsManualPage.chooseCheckbox(checkbox);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @And("^I am getting Card ID from related Card$")
+    public void iAmGettingCardIDFromRelatedCard() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstAvailableCard();
+        alertDetailsManualPage.getCardId();
+    }
+
+    @And("^I assert that entities that are linked to the selected alert are also linked to the case$")
+    public void iAssertThatEntitiesThatAreLinkedToTheSelectedAlertAreAlsoLinkedToTheCase() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getIntoCardsTab();
+        assertThat(caseDetailsPage.isAppropriateCardIdPresent()).isTrue();
+    }
+
+    @And("^I am going back to current Alert$")
+    public void iAmGoingBackToCurrentAlert() {
+        caseDetailsPage.goBackToCurrentAlert();
+    }
+
+    @Then("^I asset that Alert status is \"([^\"]*)\"$")
+    public void iAssetThatAlertStatusIs(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 }
