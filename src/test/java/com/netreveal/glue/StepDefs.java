@@ -1710,4 +1710,10 @@ public class StepDefs {
         List<String> expectedOptions = dt.asList(String.class);
         assertThat(createCasePage.getDomainOptions()).isEqualTo(expectedOptions);
     }
+
+    @Then("^I am on Case Details Page and I assert that priority flag change is not available$")
+    public void iAmOnCaseDetailsPageAndIAssertThatPriorityFlagChangeIsNotAvailable() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isPriorityFlagChangeAvailable()).isFalse();
+    }
 }

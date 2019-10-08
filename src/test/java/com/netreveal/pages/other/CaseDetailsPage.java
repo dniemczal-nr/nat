@@ -157,6 +157,20 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(u4EyeActionButton);
     }
 
+    public boolean isPriorityFlagChangeAvailable() {
+        try {
+            waits.waitForElementVisibility(priorityFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+            waits.waitForElementVisibility(priorityFlagValue, 5);
+        }
+        try {
+            return priorityFlagChangePopUpLink.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public void changePriorityFlagTo(boolean flag) {
         try {
             waits.waitForElementVisibility(priorityFlagChangePopUpLink, 1);

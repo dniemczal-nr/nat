@@ -17,8 +17,10 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
     And I am on All Cases Page and I filter the list with Status "Suspicious Fact Analysis"
+    #todo: lw0: later correction of users
     And I am on All Cases Page and I filter the list with user Assignee "Demo L2 Investigator"
     And I am on All Cases Page and I select the first not locked case from the list
+    Then I am on Case Details Page and I assert that priority flag change is not available
     And I am on Case Details Page and I click Assign to me action button
     And I am on Case Details page and I change priority flag to "yes"
     And I am on Case Details page and I see success label
