@@ -32,7 +32,7 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
             + "\"pairRight fieldspan_EIM_ConnPartyPersonalNationality\")]")
     private WebElement nativeCountry;
 
-    @FindBy(xpath = "//a[text()=\"Quotation RSF\"]")
+    @FindBy(xpath = "//a[text()=\"Risque CDD\"]")
     private WebElement quotationRsfTab;
 
     @FindBy(xpath = "//span[input[@name=\"COUNTRY_CODE\"]]")

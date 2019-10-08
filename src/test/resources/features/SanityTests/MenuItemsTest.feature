@@ -42,7 +42,7 @@ Feature: NetReveal Menu Items test
       | Group Work->All Alerts                                                    | EIM: Search Alerts                            |
       | Group Work->Alerting Subjects                                             | EIM: Alerting Subjects                        |
       | Group Work->All Cases                                                     | EIM: Search All Cases                         |
-      | Group Work->Batch alerts by ID                                            | Batch alerts by ID                            |
+      | Group Work->All Case Groups                                               | EIM_MinorGroup_Search                         |
       | Group Work->Transaction Worklist                                          | EIM: Transaction Worklist                     |
       | Group Work->All Screening Batches                                         | EIM: All Screening Batches                    |
 

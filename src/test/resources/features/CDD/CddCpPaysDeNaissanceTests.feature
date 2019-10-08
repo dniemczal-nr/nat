@@ -28,8 +28,8 @@ Feature: CDD Connected Parties tests
     And I open "<List>" list details on CDD Configuration details page
     Then I assert that RISK_WEIGHT is correct using saved Data on CDD Configuration details page
     Examples:
-      | ID               | Variable          | VariableRSF  | List                   |
+      | ID               | Variable               | VariableRSF       | List                |
             #CP_Pays de naissance_001-PP-POS
       | QATCCPCDD001_001 | Pays/Lieu de naissance | Pays de naissance | CountryOfOriginRisk |
             #CP_Pays de naissance_001-PP-POS
-      | QATCCPCDD001_001 | Nationalité | Nationalite | CountryOfOriginRisk |
+      | QATCCPCDD001_001 | Nationalité            | Nationalite       | CountryOfOriginRisk |
