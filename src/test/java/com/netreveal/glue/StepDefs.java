@@ -1385,4 +1385,26 @@ public class StepDefs {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkThatCountryListAreNotPresent()).isTrue();
     }
+
+    @Then("^I verify Date of creation and save age of the customer$")
+    public void iVerifyDateOfCreationAndSaveAgeOfTheCustomer() {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(corporateCustomerSummaryPage.checkThatDateOfCreationFieldIsPresent()).isTrue();
+        corporateCustomerSummaryPage.saveCustomerAge();
+    }
+
+    @Then("^I assert that age RISK_WEIGHT is correct using saved Data on CDD Configuration details page$")
+    public void iAssertThatAgeRiskWeightIsCorrectUsingSavedDataOnCddConfigurationDetailsPage()
+            throws Exception {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkIfAgeRowHasCorrectSavedRiskWeight()).isTrue();
+    }
+
+    @When("^I save age score \"(.*)\" in data container on Risque client tab on Corporate Customer Summary page$")
+    public void iSaveAgeScoreInDataContainerOnRisqueClientTabOnCorporateCustomerSummaryPage(String valueName)
+            throws Exception {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.saveScoreInDataContainer(valueName);
+        assertThat(corporateCustomerSummaryPage.isCustomerAgeCorrect(valueName)).isTrue();
+    }
 }
