@@ -22,11 +22,11 @@ public class ScenarioDataContainer {
         alertId,
         column,
         countryList,
+        customerAge,
         date,
         sanctionStatus,
         score,
-        surveillanceStatus,
-        customerAge
+        surveillanceStatus
     }
 
     public void putValue(Property property, String value) {

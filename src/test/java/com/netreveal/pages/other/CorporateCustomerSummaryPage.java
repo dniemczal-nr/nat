@@ -183,11 +183,9 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
     public boolean isCustomerAgeCorrect(String columnValue) throws Exception {
         String path = "//tr[td[text()=\"" + columnValue + "\"]]"
                 + "/td[@class=\"cell_CDD_ContributionInfo_1\"]";
-        String customerAgeValue = driver.findElement(By.xpath(path)).getText().split(" : ")[1];
-        if (customerAgeValue.equals(scenarioDataContainer.getValue(customerAge))) {
-            return true;
-        }
-        return false;
+        String[] split = driver.findElement(By.xpath(path)).getText().split(" : ");
+        String customerAgeValue = split[split.length - 1];
+        return customerAgeValue.equals(scenarioDataContainer.getValue(customerAge));
     }
 
     public boolean checkThatDateOfCreationFieldIsPresent() {
