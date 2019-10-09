@@ -178,4 +178,52 @@ public class DatabaseConnection {
         closeConnection();
         return dbCustomer;
     }
+
+    public String getAlertCaNonSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfaBank()
+            throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE\n"
+                + "        ENTITY_NAME = 'Automated Alert' \n"
+                + "        AND DOMAIN_NAME ='CA - Non Sensitive' \n"
+                + "        AND CUSTOMER_SOURCE_REF_ID \n"
+                + "                 IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE \n"
+                + "                            FS_INCIDENT_FLAG != 'Y' \n"
+                + "                            AND EMPLOYEE_OF_THE_BANK IS NULL AND ROWNUM = 1) \n"
+                + "        AND CUSTOMER_SOURCE_REF_ID \n"
+                + "                NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST WHERE \n"
+                + "                ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)          \n"
+                + "       AND ROWNUM = 1;\n";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbAlertId = null;
+        while (rset.next()) {
+            dbAlertId = rset.getString("ALERT_IDENTIFIER");
+        }
+        closeConnection();
+        return dbAlertId;
+    }
+
+    public String getAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfaBank()
+            throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE\n"
+                + "        ENTITY_NAME = 'Automated Alert' \n"
+                + "        AND DOMAIN_NAME ='CA - Non Sensitive' \n"
+                + "        AND CUSTOMER_SOURCE_REF_ID \n"
+                + "                 IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE \n"
+                + "                            FS_INCIDENT_FLAG != 'Y' \n"
+                + "                            AND EMPLOYEE_OF_THE_BANK IS NULL AND ROWNUM = 1) \n"
+                + "        AND CUSTOMER_SOURCE_REF_ID \n"
+                + "                NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST WHERE \n"
+                + "                ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)          \n"
+                + "       AND ROWNUM = 1;\n";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbAlertId = null;
+        while (rset.next()) {
+            dbAlertId = rset.getString("ALERT_IDENTIFIER");
+        }
+        closeConnection();
+        return dbAlertId;
+    }
 }

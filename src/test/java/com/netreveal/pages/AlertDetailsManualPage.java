@@ -18,6 +18,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     // AML__iAlertDetails_Manual_v32 -----------------------------------------------------------------------------------
+    @FindBy(xpath = "//div[@class='warning' and contains(text(),'EPF-00001')"
+            + " and contains(text(), 'You need to be assigned to alert in order to perform this action')]")
+    private WebElement alertEditionWarningLabel;
+
     @FindBy(xpath = "//div[@class='success' and contains(text(),'CFG-20009')"
             + " and contains(text(), 'Workflow action completed')]")
     private WebElement successLabel;
@@ -93,8 +97,50 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_TF_Flag ')]")
     private WebElement alertTfFlag;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_FSIncidentFlag ')]")
+    private WebElement alertFsFlag;
+
+    @FindBy(xpath = "//a[contains(@id, 'TFFlagUpdatePopup')]")
+    private WebElement updateTfFlagPopupImage;
+
+    @FindBy(id = "F_AML_AlertTFFlagUpdatePopup")
+    private WebElement updateTfFlagPopup;
+
+    @FindBy(id = "F_AML_AlertTFFlagUpdatePopupEIM_CustomerPersonalPEPSave_1_110_spanicon")
+    private WebElement updateTfFlagSaveButton;
+
+    @FindBy(id = "F_AML_AlertTFFlagUpdatePopup__TF_FLAG")
+    private WebElement tfFlagDropDown;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_Fiscal_Flag ')]")
+    private WebElement alertFiscalFlag;
+
+    @FindBy(xpath = "//a[contains(@id, 'FiscalFlagUpdatePopup')]")
+    private WebElement updateFiscalFlagPopupImage;
+
+    @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopup")
+    private WebElement updateFiscalFlagPopup;
+
+    @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopupEIM_CustomerPersonalPEPSave_1_110_spanicon")
+    private WebElement updateFiscalFlagSaveButton;
+
+    @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopup__TF_FLAG")
+    private WebElement fiscalFlagDropDown;
+
     @FindBy(xpath = "//span[contains(@id,'F_AML_AlertAssign') and contains(@id,'_spanicon')]")
     private WebElement assignKeyActionButton;
+
+    @FindBy(id = "F_AML_uRequestForInfo_spanicon")
+    private WebElement requestInformationButton;
+
+    @FindBy(id = "F_AML_uInfoReceived_spanicon")
+    private WebElement infoResultButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32__AML__AlertDescription_Edit_v32")
+    private WebElement descriptionTextarea;
 
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
@@ -167,6 +213,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(qaReviewTextArea);
         qaReviewTextArea.clear();
         qaReviewTextArea.sendKeys(analysisNote);
+    }
+
+    public String getNoteFromAnalysisTextarea() {
+        waits.waitForElementVisibility(qaReviewTextArea);
+        return qaReviewTextArea.getText();
     }
 
     public void saveAnalysisNote() {
@@ -313,6 +364,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 case "tf flag":
                     alertCorrect = alertCorrect && verifyAlertTfFlag(expectedData.get(key));
                     break;
+                case "fiscal flag":
+                    alertCorrect = alertCorrect && verifyAlertTfFlag(expectedData.get(key));
+                    break;
+                case "fs incident flag":
+                    alertCorrect = alertCorrect && verifyAlertFsIncidentFlag(expectedData.get(key));
+                    break;
                 default:
                     throw new Exception("Exception: Property not recognised!");
             }
@@ -353,6 +410,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
         waits.waitForElementVisibility(alertTfFlag);
         return alertTfFlag.getText().matches(expectedTfFlag);
+    }
+
+    private boolean verifyAlertFsIncidentFlag(String expectedFslag) {
+        try {
+            waits.waitForElementVisibility(alertFsFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertFsFlag);
+        return alertFsFlag.getText().matches(expectedFslag);
+    }
+
+    private boolean verifyAlertFiscalFlag(String expectedTfFlag) {
+        try {
+            waits.waitForElementVisibility(alertFiscalFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertFiscalFlag);
+        return alertFiscalFlag.getText().matches(expectedTfFlag);
     }
 
     private boolean verifyAlertPriorityFlag(String expectedPriorityFlag) {
@@ -422,5 +499,86 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickAssignKeyActionButton() {
         waits.waitForElementToBeClickableAndClick(assignKeyActionButton);
     }
-}
 
+    public void clickRequestInformationButton() {
+        waits.waitForElementToBeClickableAndClick(requestInformationButton);
+    }
+
+    public void clickInfoResultButton() {
+        waits.waitForElementToBeClickableAndClick(infoResultButton);
+    }
+
+    public void clickAssignToMeKeyActionButton() {
+        waits.waitForElementToBeClickableAndClick(assignToMeKeyActionButton);
+    }
+
+    public void editProperties(Map<String, String> elements) throws Exception  {
+        for (String key : elements.keySet()) {
+            switch (key.toLowerCase()) {
+                case "tf flag":
+                    changeTfFlag(elements.get(key));
+                    break;
+                case "fiscal flag":
+                    changeFiscalFlag(elements.get(key));
+                    break;
+                default:
+                    throw new Exception("Exception: Element not recognised!");
+            }
+        }
+    }
+
+    private void changeTfFlag(String value) {
+        try {
+            waits.waitForElementVisibility(alertTfFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertTfFlag);
+        waits.waitForElementToBeClickableAndClick(updateTfFlagPopupImage);
+        waits.waitForElementVisibility(updateTfFlagPopup);
+        utils.selectElementByVisibleText(tfFlagDropDown, value);
+        waits.waitForElementToBeClickableAndClick(updateTfFlagSaveButton);
+    }
+
+    private void changeFiscalFlag(String value) {
+        try {
+            waits.waitForElementVisibility(alertFiscalFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertFiscalFlag);
+        waits.waitForElementToBeClickableAndClick(updateFiscalFlagPopupImage);
+        waits.waitForElementVisibility(updateFiscalFlagPopup);
+        utils.selectElementByVisibleText(fiscalFlagDropDown, value);
+        waits.waitForElementToBeClickableAndClick(updateFiscalFlagSaveButton);
+    }
+
+    public boolean isButtonDisplayed(String button) {
+        WebElement buttonName;
+        switch (button.toLowerCase()) {
+            case "save":
+                buttonName = saveButton;
+                break;
+            default:
+                return false;
+        }
+        return utils.isElementPresent(buttonName);
+    }
+
+    public boolean isAnalystNoteCorrect(String note) {
+        return getNoteFromAnalysisTextarea().equals(note);
+    }
+
+    public void editAlertDescription(){
+        waits.waitForElementVisibility(descriptionTextarea);
+        descriptionTextarea.clear();
+        descriptionTextarea.sendKeys("AutoTest - description edited");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public boolean userCanNotPerformAnyAction() {
+        editAlertDescription();
+        waits.waitForElementVisibility(alertEditionWarningLabel);
+        return alertEditionWarningLabel.isDisplayed();
+    }
+}

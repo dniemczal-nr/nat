@@ -490,6 +490,12 @@ public class StepDefs {
         assertThat(myCasesPage.isButtonDisplayed(buttonName)).isFalse();
     }
 
+    @Then("^I assert that \"(.*)\" button is not displayed on Alert Details Manual page$")
+    public void iAssertThatButtonIsNotDisplayedOnAlertDetailsManualPage(String buttonName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isButtonDisplayed(buttonName)).isFalse();
+    }
+
     @When("^I select action type: \"(.*)\"$")
     public void iSelectActionType(String action) {
         amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
@@ -1019,12 +1025,34 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.verifyNewAlertProperties(map)).isTrue();
     }
 
-    @Then("^I am on Alert Details Page and I complete Analysis section$")
+    @When("^I am on Alert Details Page and I complete Analysis section$")
     public void iAmOnAlertDetailsPageAndICompleteAnalysisSection() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.switchToAnalysisTab();
         alertDetailsManualPage.putNoteIntoAnalysisTextarea("AutoTest");
         alertDetailsManualPage.saveAnalysisNote();
+        scenarioDataContainer.putValue(
+                ScenarioDataContainer.Property.analystNote, alertDetailsManualPage.getNoteFromAnalysisTextarea());
+    }
+
+    @When("^I am on Alert Details Page and I update Analysis section$")
+    public void iAmOnAlertDetailsPageAndIUpdateAnalysisSection() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.switchToAnalysisTab();
+        if (!alertDetailsManualPage.getNoteFromAnalysisTextarea().isEmpty()) {
+            alertDetailsManualPage.putNoteIntoAnalysisTextarea("AutoTest - update");
+            alertDetailsManualPage.saveAnalysisNote();
+            scenarioDataContainer.putValue(
+                    ScenarioDataContainer.Property.analystNote, alertDetailsManualPage.getNoteFromAnalysisTextarea());
+        }
+    }
+
+    @Then("^I am on Alert Details Page and I assert that Analyst note is correct$")
+    public void iAmOnAlertDetailsPageAndIAssertThatAnalystNoteIsCorrect() throws Exception {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.switchToAnalysisTab();
+        assertThat(alertDetailsManualPage.isAnalystNoteCorrect(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.analystNote))).isTrue();
     }
 
     @Then("^I am on Alert Details Page and I complete QA Review section$")
@@ -1226,15 +1254,29 @@ public class StepDefs {
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId))).isTrue();
     }
 
-    @When("^I search for and select the alert on New Escalated Alerts L2$")
-    public void iSearchForAndSelectTheAlertOnNewEscalatedAlertsL2() throws Exception {
+    @When("^I search for and select the alert on New Alerts L1$")
+    public void iSearchForAndSelectTheAlertOnNewAlertsL1() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
-        homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
+        homePage.selectAlertFromNewAlertsL1(alertId);
+    }
+
+    @When("^I search for and select the alert on New Escalated Automated Alerts L2$")
+    public void iSearchForAndSelectTheAlertOnNewEscalatedAutomatedAlertsL2() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.selectAlertFromNewEscalatedAutomatedAlertsL2(alertId);
     }
 
     @When("^I am on New Escalated Alerts L2 and I link selected alert to a new case$")
     public void iamOnNewEscalatedAlertsL2AndILinkSelectedAlertToANewCase() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.linkSelectedAlertToNewCaseOnNewEscalatedAlertsL2(alertId);
+    }
+
+    @When("^I am on New Escalated Automated Alerts L2 and I link selected alert to a new case$")
+    public void iamOnNewEscalatedAutomatedAlertsL2AndILinkSelectedAlertToANewCase() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.linkSelectedAlertToNewCaseOnNewEscalatedAlertsL2(alertId);
@@ -1296,6 +1338,13 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.selectAlertFromWorkloadL1(alertId);
+    }
+
+    @When("^I search for and select the alert on My Active Alerts")
+    public void iSearchForAndSelectTheAlertOnMyActiveAlerts() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.selectAlertFromMyActiveAlerts(alertId);
     }
 
     @Then("^I select searched alert on All Alerts Page$")
@@ -1372,6 +1421,12 @@ public class StepDefs {
     public void iAmOnAlertDetailsPageAndIClickUnlinkActionButton() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickUnlinkActionButton();
+    }
+
+    @Then("^I am on Alert Details Page$")
+    public void iAmOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
     }
 
     @Then("^I am on Alert Details Page and I click Link to Existing Case Action button$")
@@ -1502,6 +1557,9 @@ public class StepDefs {
             case "sar":
                 scenarioDataContainer.putValue(ScenarioDataContainer.Property.sarNote, note);
                 break;
+            case "analyst":
+                scenarioDataContainer.putValue(ScenarioDataContainer.Property.analystNote, note);
+                break;
             default:
                 break;
         }
@@ -1584,6 +1642,19 @@ public class StepDefs {
             String nonPepsCustomerId = databaseConnection.getCustomerWithNoPepFlagAndNoEobFlagFromCustomersTable();
             scenarioDataContainer.putValue(
                     ScenarioDataContainer.Property.nonPepsAndNonEobCustomerId, nonPepsCustomerId);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @When("^I find in database alert: ca sensitive, automated, customer; no ongoing cases, with Fs incident "
+            + "no employee of a bank$")
+    public void iFindInDatabaseAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfaBank() {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        try {
+            String alertId = databaseConnection.
+                    getAlertCaNonSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfaBank();
+            scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -1718,6 +1789,19 @@ public class StepDefs {
         alertDetailsManualPage.clickAssignKeyActionButton();
     }
 
+
+    @When("^I am on Alert Details Page and I click Request Information button$")
+    public void iAmOnAlertDetailsPageAndIClickRequestInformationButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickRequestInformationButton();
+    }
+
+    @When("^I am on Alert Details Page and I click Info Result button$")
+    public void iAmOnAlertDetailsPageAndIClicInfoResultButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickInfoResultButton();
+    }
+
     @When("^I am on Search User Page and I select \"(.*)\"$")
     public void iAmOnSearchUserPageAndISelect(String userName) {
         searchUserPage = SearchUserPage.initSearchUserPage();
@@ -1731,5 +1815,25 @@ public class StepDefs {
         for (String option : expectedOptions) {
             assertThat(createAlertPage.isOptionVisibleInDomainTypeDropdown(option)).isFalse();
         }
+    }
+
+    @And("^I am on Alert Details Page and I edit:$")
+    public void iAmOnAlertDetailsPageAndIEdit(DataTable dataTable) throws Exception {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        Map<String, String> properties = dataTable.asMap(String.class, String.class);
+        alertDetailsManualPage.editProperties(properties);
+    }
+
+    @Then("^I am on case details page and I edit:$")
+    public void iAmOnCaseDetailsPageAndIEdit(DataTable dataTable) throws Exception {
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        Map<String, String> properties = dataTable.asMap(String.class, String.class);
+        caseDetailsPage.editProperties(properties);
+    }
+
+    @Then("^I assert that L1 Analyst can not perform any action on alert in escalated status$")
+    public void iAssertThatL1AnalystCanNotPerformAnyActionOnAlertInEscalatedStatus() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.userCanNotPerformAnyAction()).isTrue();
     }
 }

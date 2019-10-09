@@ -13,13 +13,14 @@ public class ScenarioDataContainer {
         alertId,
         investigationNote,
         sarNote,
+        analystNote,
         pepCustomerId,
         nonPepsAndNonEobCustomerId,
         caseName,
         alertIdA,
         alertIdB,
         caseId,
-        date
+        date,
     }
 
     public ArrayList<String> getArrayList() {
