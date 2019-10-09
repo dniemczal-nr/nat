@@ -44,7 +44,7 @@ Feature: CDD Connected Parties tests
     Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
     When I open "Informations associées" tab on connected party details page
     And I save all addresses values in data container on connected party details page
-    And I open "Quotation RSF" tab on connected party details page
+    And I open "Risque CDD" tab on connected party details page
     Then I assert that "Pays adresse" field is not present on connected party details page
     When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Gestion des Listes Partagées"
