@@ -1716,4 +1716,10 @@ public class StepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isPriorityFlagChangeAvailable()).isFalse();
     }
+
+    @Then("^I am on Case Details Page and I assert that TF flag change is not available$")
+    public void iAmOnCaseDetailsPageAndIAssertThatTFFlagChangeIsNotAvailable() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isTfFlagChangeAvailable()).isFalse();
+    }
 }

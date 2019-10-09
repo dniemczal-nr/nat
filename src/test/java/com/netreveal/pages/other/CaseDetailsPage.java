@@ -50,6 +50,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "F_EIM_CasePriorityFlagUpdatePopupF_EIM_CasePriorityFlagSave10_spanicon")
     private WebElement priorityFlagSaveButton;
 
+    @FindBy(xpath = "//div[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseFlags\"]"
+            + "//tbody//span[contains(@class,'fieldspan_F_AML_TF_Flag')]")
+    private WebElement tfFlagValue;
+
+    //todo: lw0: id of TF flag link
+    @FindBy(id = "")
+    private WebElement tfFlagChangePopUpLink;
+
     @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6_spanicon")
     private WebElement auditLogLink;
 
@@ -440,5 +448,19 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementVisibility(priorityFlagValue);
         }
         return priorityFlagValue.getText();
+    }
+
+    public boolean isTfFlagChangeAvailable() {
+        try {
+            waits.waitForElementVisibility(tfFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+            waits.waitForElementVisibility(tfFlagValue, 5);
+        }
+        try {
+            return tfFlagChangePopUpLink.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
