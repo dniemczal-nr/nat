@@ -1647,9 +1647,9 @@ public class StepDefs {
         }
     }
 
-    @When("^I find in database alert: ca sensitive, automated, customer; no ongoing cases, with Fs incident "
+    @When("^I find in database alert: ca non sensitive, automated, customer; no ongoing cases, with Fs incident "
             + "no employee of a bank$")
-    public void iFindInDatabaseAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfaBank() {
+    public void iFindInDatabaseAlertCaNonSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfaBank() {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         try {
             String alertId = databaseConnection.
@@ -1659,6 +1659,21 @@ public class StepDefs {
             e.printStackTrace();
         }
     }
+
+    @When("^I find in database alert: ca sensitive, automated, customer; no ongoing cases, with Fs incident "
+            + "no employee of a bank$")
+    public void iFindInDatabaseAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfaBank() {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        try {
+            String alertId = databaseConnection.
+                    getAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfaBank();
+            scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+
 
     @When("^I am on Search Case Page and search and select matching case using caseName$")
     public void iAmOnSearchCasePageAndSearchAndSelectMatchingCaseUsingCaseName() throws Exception {
