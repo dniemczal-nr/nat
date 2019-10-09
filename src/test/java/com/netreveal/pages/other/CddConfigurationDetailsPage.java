@@ -130,4 +130,25 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         }
         return false;
     }
+
+    public boolean checkIfAgeRowHasCorrectSavedRiskWeight() throws Exception {
+        waitForListToLoad();
+        String path = "";
+        String mature = "50% et plus";
+        String minors = "Mineur";
+        int age = Integer.parseInt(scenarioDataContainer.getValue(customerAge));
+
+        if (age > 18) {
+            path = "//tr[td/span[text()=\"" + mature + "\"]]/td[5]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+            }
+        } else {
+            path = "//tr[td/span[text()=\"" + minors + "\"]]/td[5]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+            }
+        }
+        return false;
+    }
 }
