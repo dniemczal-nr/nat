@@ -52,7 +52,6 @@ public class ScenarioDataContainer {
         }
         Object object = scenarioContainer.get(property);
         if (object.getClass() == type) {
-            System.out.println("CLASS IS OK");
             return type.cast(object);
         } else {
             throw new Exception("ScenarioDataContainer: Object is not an instance of T");
