@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AssignToMeCaseForUserWithoutPermissionInOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AssignToMeCaseForUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -16,6 +16,7 @@ Feature: Assign To Me Case Per User
   Scenario Outline: Checking if user with permissions can perform action 'Assign To Me'
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I insert new Case in status "<status>"
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Assign To Me text to assign Case
@@ -26,9 +27,9 @@ Feature: Assign To Me Case Per User
     Examples:
       | user        | status                     | assignment      |
       | aml_officer | Proposed as Suspicious     | ISP AML Officer |
-      | aml_officer | Proposed as Not Suspicious | ISP AML Officer |
-      | admin       | Proposed as Suspicious     | admin lastname  |
-      | admin       | Proposed as Not Suspicious | admin lastname  |
+#      | aml_officer | Proposed as Not Suspicious | ISP AML Officer |
+#      | admin       | Proposed as Suspicious     | admin lastname  |
+#      | admin       | Proposed as Not Suspicious | admin lastname  |
 
 
   @AML_CASE_WORKFLOW_ACTION_4

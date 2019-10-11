@@ -22,7 +22,9 @@ import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
+import com.netreveal.support.NetRevealDatabase;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.SqlInstructions;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -36,6 +38,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -80,6 +83,8 @@ public class StepDefs {
     private TransactionsPage transactionsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
+    private SqlInstructions sqlInstructions;
+    private NetRevealDatabase netRevealDatabase;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1120,9 +1125,21 @@ public class StepDefs {
         caseDetailsPage.goBackToCurrentAlert();
     }
 
-    @Then("^I asset that Alert status is \"([^\"]*)\"$")
+    @Then("^I asset that Alert status is \"(.*)\"$")
     public void iAssetThatAlertStatusIs(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @And("^I insert new Case in status \"(.*)\"$")
+    public void iInsertNewCaseInStatus(String status) {
+        netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+        sqlInstructions = SqlInstructions.initSqlInstructions();
+        String[] sqls = {sqlInstructions.getSqlIspInsertCase(),
+                sqlInstructions.getSqlIspInsertWorkflowWorkitemCase(),
+                sqlInstructions.getSqlIspInsertWorkflowWorkitemLinkCase(),
+                sqlInstructions.getSqlIspSetNewSeqForAll()};
+        System.out.println("RRR: " + Arrays.toString(sqls));
+        netRevealDatabase.executeSql(sqls);
     }
 }
