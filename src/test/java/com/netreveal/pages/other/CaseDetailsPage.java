@@ -131,6 +131,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(text(), 'Rework')]")
     private WebElement reworkButton;
 
+    @FindBy(id = "F_EIM_uInfoReceived_spanicon")
+    private WebElement infoResultButton;
+
     @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon")
     private WebElement caseDetailsReturnFromCaseAuditLogLink;
 
@@ -358,6 +361,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 break;
             case "rework":
                 waits.waitForElementToBeClickableAndClick(reworkButton);
+                break;
+            case "info result":
+                waits.waitForElementToBeClickableAndClick(infoResultButton);
                 break;
             default:
                 break;

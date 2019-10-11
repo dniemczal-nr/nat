@@ -32,6 +32,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
+    @FindBy(id = "EIM_CreateCase_1__DOMAIN_ID")
+    private WebElement domainTypeDropDown;
+
     public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
         Select orgUnitDropDown = new Select(
                 (screenNumber.equals("1")) ? organizationUnitDropDown : organizationUnitDropDown2);
@@ -65,5 +68,18 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     public void clickSaveButton() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public int getNumberOfOptionsInDomainTypeDropDown() {
+        waits.waitForElementVisibility(domainTypeDropDown);
+        try {
+            return new Select(domainTypeDropDown).getAllSelectedOptions().size();
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
+    public boolean isOptionVisibleInDomainTypeDropdown(String option) {
+        return utils.isOptionVisibleOnDropdown(domainTypeDropDown, option);
     }
 }
