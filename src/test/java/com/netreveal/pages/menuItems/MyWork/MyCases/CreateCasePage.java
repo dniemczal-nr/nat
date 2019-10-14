@@ -48,9 +48,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     public List<String> getDomainOptions() {
         waits.waitForElementVisibility(domainType);
-        List<WebElement> weOptions = new Select(domainType).getOptions();
+        List<WebElement> webElementOptions = new Select(domainType).getOptions();
         List<String> options = new ArrayList<>();
-        for (WebElement element : weOptions ) {
+        for (WebElement element : webElementOptions ) {
             options.add(element.getAttribute("textContent"));
         }
         return options;

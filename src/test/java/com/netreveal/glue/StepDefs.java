@@ -26,7 +26,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1577,10 +1576,10 @@ public class StepDefs {
         assertThat(eimInvestigatorUserGuidePage.isPdfInUrl()).isTrue();
     }
 
-    @Then("^At Report Builder Page I check are the following options available:$")
-    public void atReportBuilderPageICheckAreTheFollowingOptionsAvailable(DataTable dt) throws Exception {
+    @Then("^I check are the following options available at Report Builder Page:$")
+    public void iCHeckAreTheFollowingOptionsAvailableAtReportBuilderPage(DataTable dataTable) throws Exception {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-        List<Map<String, String>> data = dt.asMaps(String.class, String.class);
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
         assertThat(reportBuilderPage.areReportOptionsAvailable(data)).isTrue();
     }
 
@@ -1643,10 +1642,10 @@ public class StepDefs {
     }
 
     @Then("^I assert that the list of searched cases is empty for all the status options except for:$")
-    public void iAssertThatTheListOfSearchedCasesIsEmptyForAllTheStatusOptionsExceptFor(DataTable dt) {
+    public void iAssertThatTheListOfSearchedCasesIsEmptyForAllTheStatusOptionsExceptFor(DataTable dataTable) {
         searchCasePage = SearchCasePage.initSearchCasePage();
         List<String> allStatusOptions = searchCasePage.getStatusSearchOptions();
-        List<String> nonemptyListOptions = dt.asList(String.class);
+        List<String> nonemptyListOptions = dataTable.asList(String.class);
         for (String option : nonemptyListOptions) {
             allStatusOptions.remove(option);
         }
@@ -1697,17 +1696,16 @@ public class StepDefs {
         caseDetailsPage.clickAssignToMeActionButton();
     }
 
-    @Then("^I am on Case Details page and I assert that Priority flag is set to \"([^\"]*)\"$")
+    @Then("^I am on Case Details page and I assert that Priority flag is set to \"(.*)\"$")
     public void iAmOnCaseDetailsPageAndIAssertThatPriorityFlagIsSetTo(String flag) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getPriorityFlagValue().toLowerCase()).contains(flag.toLowerCase());
-
     }
 
-    @And("^I am on Create Case Page and I asserts that following domain options are available:$")
-    public void iAmOnCreateCasePageAndIAssertsThatFollowingDomainOptionsAreAvailable(DataTable dt) {
+    @Then("^I am on Create Case Page and I asserts that following domain options are available:$")
+    public void iAmOnCreateCasePageAndIAssertsThatFollowingDomainOptionsAreAvailable(DataTable dataTable) {
         createCasePage = CreateCasePage.initCreateCasePage();
-        List<String> expectedOptions = dt.asList(String.class);
+        List<String> expectedOptions = dataTable.asList(String.class);
         assertThat(createCasePage.getDomainOptions()).isEqualTo(expectedOptions);
     }
 
@@ -1718,7 +1716,7 @@ public class StepDefs {
     }
 
     @Then("^I am on Case Details Page and I assert that TF flag change is not available$")
-    public void iAmOnCaseDetailsPageAndIAssertThatTFFlagChangeIsNotAvailable() {
+    public void iAmOnCaseDetailsPageAndIAssertThatTfFlagChangeIsNotAvailable() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isTfFlagChangeAvailable()).isFalse();
     }

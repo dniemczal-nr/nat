@@ -214,26 +214,30 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                         + Arrays.toString(dataFields.toArray()));
             }
             try {
-                if (key.equals("Comment")) {
-                    rowIsCorrect = rowIsCorrect && row.findElement(
-                            By.xpath("td[@class='cell_EIM_AuditComment']/textarea[contains(text(), '"
-                                    + expectedData.get(key) + "')]"))
-                            .isDisplayed();
-                } else if (key.equals("Date")) {
-                    rowIsCorrect = rowIsCorrect && row.findElement(
-                            By.xpath("td[@class='cell_EIM_AuditActionDate' and contains(text(), '"
-                                    + expectedData.get(key) + "')]"))
-                            .isDisplayed();
-                } else if (key.equals("AssignedTo")) {
-                    rowIsCorrect = rowIsCorrect && row.findElement(
-                            By.xpath("td[@class='cell_EIM_AssignedTo' and contains(text(), '"
-                                    + expectedData.get(key) + "')]"))
-                            .isDisplayed();
-                } else {
-                    rowIsCorrect = rowIsCorrect && row.findElement(
-                            By.xpath("td[@class='cell_EIM_Audit" + key + "' and contains(text(), '"
-                                    + expectedData.get(key) + "')]"))
-                            .isDisplayed();
+                switch (key) {
+                    case "Comment":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditComment']/textarea[contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "Date":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditActionDate' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "AssignedTo":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AssignedTo' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    default:
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_Audit" + key + "' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
                 }
             } catch (NoSuchElementException e) {
                 return false;
@@ -335,13 +339,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickNewCaseNameLink() {
         try {
-            waits.waitForElementVisibility(linkToCaseName,2);
+            waits.waitForElementVisibility(linkToCaseName, 2);
             linkToCaseName.click();
         } catch (Exception e) {
             waits.waitForElementToBeClickableAndClick(linkToAlertDetailsPageFromAuditLog);
             waits.waitForElementToBeClickableAndClick(linkToCaseName);
         }
-
     }
 
     public void clickLinkToExistingCaseButton() {

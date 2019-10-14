@@ -35,7 +35,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//div[@id=\"F_AML_HomePageNewEscalatedAlertsL2\"]")
     private WebElement newEscalatedAlertsL2Div;
 
-    @FindBy(xpath = "//*[@id=\"F_AML_HomePageNewEscalatedAutomatedAlertsL2\"]")
+    @FindBy(xpath = "//div[@id=\"F_AML_HomePageNewEscalatedAutomatedAlertsL2\"]")
     private WebElement newEscalatedAutomatedAlertsL2Div;
 
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageNewEscalatedAlertsL2_listTable\"]/tbody")
@@ -269,35 +269,35 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
      * @param tabName Description Webelement on homepage
      */
     public void switchToSectionTab(String tabName) throws InvalidArgumentException {
-        switch (tabName) {
-            case "My Active Alerts":
+        switch (tabName.toLowerCase()) {
+            case "my active alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
                 break;
-            case "New Alerts L1":
+            case "new alerts l1":
                 waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
                 break;
-            case "New Escalated Alerts L2":
+            case "new escalated alerts l2":
                 waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
                 break;
-            case "New Escalated Automated Alerts L2":
+            case "new escalated automated alerts l2":
                 waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab);
                 break;
-            case "My Active Cases":
+            case "my active cases":
                 waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
                 break;
-            case "Workload L1":
+            case "workload l1":
                 waits.waitForElementToBeClickableAndClick(workloadL1Tab);
                 break;
-            case "SAR Review Cases":
+            case "sar review cases":
                 waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
                 break;
-            case "4Eye Cases":
+            case "4eye cases":
                 waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
                 break;
-            case "Workload L2/L3":
+            case "workload l2/l3":
                 waits.waitForElementToBeClickableAndClick(workloadL2L3Tab);
                 break;
-            case "QA Flagging":
+            case "qa flagging":
                 waits.waitForElementToBeClickableAndClick(qaFlaggingTab);
                 break;
             default:

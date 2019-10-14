@@ -20,7 +20,7 @@ Feature: Check of Report Builder options availability
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
-    And At Report Builder Page I check are the following options available:
+    And I check are the following options available at Report Builder Page:
       | Channel | DataSource | Category               | Dimension | Metric | Series |
       | AML     | Alerts     | AML Alerts L1 active   |           |        |        |
       | AML     | Alerts     | AML Alerts L1 inactive |           |        |        |
@@ -37,7 +37,7 @@ Feature: Check of Report Builder options availability
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
-    And At Report Builder Page I check are the following options available:
+    And I check are the following options available at Report Builder Page:
       | Channel | DataSource | Category | Dimension        | Metric | Series         |
       | AML     | Alerts     |          | Alert Age        |        |                |
       | AML     | Alerts     |          | Alert Date       |        |                |
@@ -140,7 +140,7 @@ Feature: Check of Report Builder options availability
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
-    And At Report Builder Page I check are the following options available:
+    And I check are the following options available at Report Builder Page:
       | Channel                 | DataSource    | Category | Dimension     | Metric        | Series        |
       | AML - Detection Reports | AML Detection |          | Branch        | Branch        | Branch        |
       | AML - Detection Reports | AML Detection |          | Market        | Market        | Market        |
@@ -158,7 +158,7 @@ Feature: Check of Report Builder options availability
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
-    And At Report Builder Page I check are the following options available:
+    And I check are the following options available at Report Builder Page:
       | Channel                 | DataSource    | Category        | Dimension | Metric | Series |
       | AML - Detection Reports | AML Detection | Group           |           |        |        |
       | AML - Detection Reports | AML Detection | BGL             |           |        |        |
