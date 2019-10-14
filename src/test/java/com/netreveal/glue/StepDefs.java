@@ -115,101 +115,29 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "admin_fr":
-                loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
-                        Config.getUserDataAdminFrPassword());
+            case "aml_optimalisation":
+                loginPage.loginToNetReveal(Config.getUserDataAMLOptimalisationUsername(),
+                        Config.getUserDataAMLOptimalisationPassword());
                 break;
-            case "amlinquiry":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
-                        Config.getUserDataAmlInquiryPassword());
+            case "aml_optimalisation_analyst_basic":
+                loginPage.loginToNetReveal(Config.getUserDataAMLOptimalisationAnalystBasicUsername(),
+                        Config.getUserDataAMLOptimalisationAnalystBasicPassword());
                 break;
-            case "investigator_ch":
-                loginPage.loginToNetReveal(Config.getUserDataInvestigatorChUsername(),
-                        Config.getUserDataInvestigatorChPassword());
+            case "aml_optimalisation_analyst":
+                loginPage.loginToNetReveal(Config.getUserDataAMLOptimalisationAnalystUsername(),
+                        Config.getUserDataAMLOptimalisationAnalystPassword());
                 break;
-            case "supervisor_ch":
-                loginPage.loginToNetReveal(Config.getUserDataSupervisorChUsername(),
-                        Config.getUserDataSupervisorChPassword());
+            case "aml_optimalisation_supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataAMLOptimalisationSupervisorUsername(),
+                        Config.getUserDataAMLOptimalisationSupervisorPassword());
                 break;
-            case "sm_admin":
-                loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
-                        Config.getUserDataSmAdminPassword());
-                break;
-            case "l1_analyst_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataL1AnalystRPBUsername(),
-                        Config.getUserDataL1AnalystRPBPassword());
-                break;
-            case "l1_analyst_cb":
-                loginPage.loginToNetReveal(Config.getUserDataL1AnalystCBUsername(),
-                        Config.getUserDataL1AnalystCBPassword());
-                break;
-            case "l1_supervisor_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorRPBUsername(),
-                        Config.getUserDataL1SupervisorRPBPassword());
-                break;
-            case "l1_supervisor_cb":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorCBUsername(),
-                        Config.getUserDataL1SupervisorCBPassword());
-                break;
-            case "l1_support_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupportRPBUsername(),
-                        Config.getUserDataL1SupportRPBPassword());
-                break;
-            case "l1_support_cb":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupportCBUsername(),
-                        Config.getUserDataL1SupportCBPassword());
-                break;
-            case "l1_quality_reviewer_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataL1QualityReviewerRPBUsername(),
-                        Config.getUserDataL1QualityReviewerRPBPassword());
-                break;
-            case "l1_quality_reviewer_cb":
-                loginPage.loginToNetReveal(Config.getUserDataL1QualityReviewerCBUsername(),
-                        Config.getUserDataL1QualityReviewerCBPassword());
-                break;
-            case "l2_investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL2InvestigatorUsername(),
-                        Config.getUserDataL2InvestigatorPassword());
-                break;
-            case "l2_senior_investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL2SeniorInvestigatorUsername(),
-                        Config.getUserDataL2SeniorInvestigatorPassword());
-                break;
-            case "l2_support":
-                loginPage.loginToNetReveal(Config.getUserDataL2SupportUsername(),
-                        Config.getUserDataL2SupportPassword());
-                break;
-            case "l3_investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL3InvestigatoUsername(),
-                        Config.getUserDataL3InvestigatoPassword());
-                break;
-            case "l3_senior_investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL3SeniorInvestigatorUsername(),
-                        Config.getUserDataL3SeniorInvestigatorPassword());
+            case "aml_optimalisation_bgl_reporting":
+                loginPage.loginToNetReveal(Config.getUserDataBGLReportingUsername(),
+                        Config.getUserDataBGLReportingPassword());
                 break;
             case "sm_admin_compliance":
                 loginPage.loginToNetReveal(Config.getUserDataSMAdminComplianceUsername(),
                         Config.getUserDataSMAdminCompliancePassword());
-                break;
-            case "fo_analyst_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataFOAnalystRPBUsername(),
-                        Config.getUserDataFOAnalystRPBPassword());
-                break;
-            case "fo_analyst_cb":
-                loginPage.loginToNetReveal(Config.getUserDataFOAnalystCBUsername(),
-                        Config.getUserDataFOAnalystCBPassword());
-                break;
-            case "fo_Support_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataFOSupportRPBUsername(),
-                        Config.getUserDataFOSupportRPBPassword());
-                break;
-            case "fo_support_cb":
-                loginPage.loginToNetReveal(Config.getUserDataFOSupportCBUsername(),
-                        Config.getUserDataFOSupportCBPassword());
-                break;
-            case "sm_admin_business":
-                loginPage.loginToNetReveal(Config.getUserDataSMAdminBusinessUsername(),
-                        Config.getUserDataSMAdminBusinessPassword());
                 break;
             case "administrator":
                 loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
