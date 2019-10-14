@@ -121,6 +121,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_EIM_CaseEntitiesAlerts_AlertID_filterCell_0")
     private WebElement alertIdSarReviewCasesInputSearch;
 
+    @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_EIM_CaseEntitiesAlerts_AlertID_filterCell_0")
+    private WebElement alertIdCurrentAlertsInputSearch;
+
     @FindBy(xpath = "//span[contains(text(), 'Assign to me')]")
     private WebElement assignToMeButton;
 
@@ -425,8 +428,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isAlertVisibleOnCurrentAlertsTab(String alertId) {
         waits.waitForElementToBeClickableAndClick(currentAlertsTab);
-        waits.waitForElementVisibility(alertIdSarReviewCasesInputSearch); //the same
-        alertIdSarReviewCasesInputSearch.sendKeys(alertId);
+        waits.waitForElementVisibility(alertIdCurrentAlertsInputSearch);
+        alertIdCurrentAlertsInputSearch.sendKeys(alertId);
         waits.waitForElementInvisibility(processing);
         waits.waitForElementVisibility(alertIdCasesTabBody);
         try {

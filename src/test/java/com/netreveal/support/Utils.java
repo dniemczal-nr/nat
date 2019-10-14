@@ -96,7 +96,7 @@ public class Utils extends BasePage<Utils> {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)),10);
+                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)), 10);
                 WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
                 if (menuPath.size() > 1) {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
@@ -106,11 +106,11 @@ public class Utils extends BasePage<Utils> {
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
                         + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
-                waits.waitForElementToBeClickable(submenuItem,10);
+                waits.waitForElementToBeClickable(submenuItem, 10);
                 WebElement menuElement = driver.findElement(submenuItem);
-                if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                if (i == menuPath.size() - 1) {
                     ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-                    waits.waitForElementToBeClickable(menuElement,10);
+                    waits.waitForElementToBeClickable(menuElement, 10);
                     menuElement.click();
                 } else {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
