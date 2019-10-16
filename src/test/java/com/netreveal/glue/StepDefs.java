@@ -27,7 +27,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1729,7 +1728,7 @@ public class StepDefs {
     }
 
     @When("^I start generation of external alerts - file correct: \"(.*)\"$")
-    public void iStartGenerationOfExternalAlertsFileCorrect(String isFileCorrect) throws Throwable {
+    public void iStartGenerationOfExternalAlertsFileCorrect(String isFileCorrect) throws Exception {
         if (isFileCorrect.toLowerCase().equals("yes")) {
             new ServerConnection().startBatchProcessingForExternalAlerts(true);
         } else {
@@ -1737,17 +1736,17 @@ public class StepDefs {
         }
     }
 
-    @And("^I wait for files to be processed$")
+    @When("^I wait for files to be processed$")
     public void iWaitForFilesToBeProcessed() {
         try {
             Thread.sleep(75 * 1000L);
         } catch (InterruptedException e) {
-            //ignore
+            e.printStackTrace();
         }
     }
 
-    @Then("^I assert that files were properly processed - file correct: \"([^\"]*)\"$")
-    public void iAssertThatFilesWereProperlyProcessedFileCorrect(String isFileCorrect) throws Throwable {
+    @Then("^I assert that files were properly processed - file correct: \"(.*)\"$")
+    public void iAssertThatFilesWereProperlyProcessedFileCorrect(String isFileCorrect) throws Exception {
         if (isFileCorrect.toLowerCase().equals("yes")) {
             assertThat(new ServerConnection().isFileProcessedCorrectly()).isTrue();
         } else {

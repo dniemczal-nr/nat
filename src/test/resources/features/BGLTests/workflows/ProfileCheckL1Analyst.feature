@@ -11,6 +11,8 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Background:
     Given I open NetReveal Environment
 
+    #todo: lw0: test in development
+
   Scenario Outline: Create and update L1 Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -24,7 +26,7 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
       | Score         | 8888               |
     And I click save button to create new alert
     Then The alert is created and I am on details page
-    And I am on Alert Details Page and I assign the alert to myself
+    When I am on Alert Details Page and I assign the alert to myself
     And I am on Alert Details Page and I change alerts description
     Then I assert that action is visible in audit log and has correct data:
       | Action     | Update Alert    |
@@ -54,7 +56,7 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
       | Score         | 8888               |
     And I click save button to create new alert
     Then The alert is created and I am on details page
-    And I am on Alert Details Page and I assign the alert to myself
+    When I am on Alert Details Page and I assign the alert to myself
     And I am on Alert Details Page and I click Request Information Action Button
     And I provide reason and comment and click save button:
     | todo

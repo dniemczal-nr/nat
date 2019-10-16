@@ -17,7 +17,7 @@ import java.util.List;
 
 public class ServerConnection {
 
-    public void startBatchProcessingForExternalAlerts(boolean isFileCorrect) throws IOException {
+    public void startBatchProcessingForExternalAlerts(boolean isFileCorrect) throws Exception {
         SSHClient ssh = new SSHClient();
         SFTPClient sftp = null;
         try {
@@ -44,7 +44,7 @@ public class ServerConnection {
                 "./target");
     }
 
-    private String getEndOfDayValueFromFile() {
+    private String getEndOfDayValueFromFile() throws Exception {
         List<String> lines = Collections.emptyList();
         try {
             lines = Files.readAllLines(Paths.get("target/endofday.txt"), StandardCharsets.UTF_8);
@@ -52,7 +52,7 @@ public class ServerConnection {
             e.printStackTrace();
         }
         if (lines.size() < 1) {
-            //error?
+            throw new Exception("The endofday.txt file contains not lines!");
         }
         return lines.get(0);
     }
@@ -63,7 +63,7 @@ public class ServerConnection {
         try {
             calendar.setTime(simpleDateFormat.parse(endOfDay));
         } catch (ParseException e) {
-            //
+            e.printStackTrace();
         }
         calendar.add(Calendar.DATE, 1);
         return simpleDateFormat.format(calendar.getTime());
@@ -89,7 +89,7 @@ public class ServerConnection {
                 "/opt/BGL_FRONT/data/acquisition/endofday.txt");
     }
 
-    public boolean isFileProcessedCorrectly() throws IOException {
+    public boolean isFileProcessedCorrectly() throws Exception {
         boolean isProcessedCorrectly = false;
         String endOfDay = getEndOfDayValueFromFile();
         SSHClient ssh = new SSHClient();

@@ -386,6 +386,5 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void changeAlertsDescription() {
         //todo lw0 EBE000407-226
     }
-
 }
 

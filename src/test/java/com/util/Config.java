@@ -59,7 +59,6 @@ public class Config {
         return sDefaultAppHostname;
     }
 
-
     public static String getLoginURL() {
         String loginURL = "http://" + appHostName + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);

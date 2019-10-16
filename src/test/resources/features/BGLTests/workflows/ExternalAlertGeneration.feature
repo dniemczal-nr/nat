@@ -18,5 +18,5 @@ Feature: External Alert Generation
     And I wait for files to be processed
     Then I assert that files were properly processed - file correct: "no"
 
-
-
+# todo: lw0: test in developmnet
+# todo: lw0: Do I have to generate test files with unique data (globally)? And if yes, then how?
