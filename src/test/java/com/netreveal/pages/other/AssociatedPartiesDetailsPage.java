@@ -49,6 +49,10 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
             + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]")
     private WebElement surveillanceInfo;
 
+    @FindBy(xpath = "//tr[td[text()=\"Tiers Lié déclaré Tracfin\"]]"
+            + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]")
+    private WebElement tracfinInfo;
+
     @FindBy(xpath = "//tr[td[text()=\"Pays de naissance\"]]"
             + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]")
     private WebElement nativeCountryScoreInContributorsTable;
@@ -168,5 +172,9 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
 
     public void saveSurveillanceStatusInDataContainer() {
         scenarioDataContainer.putValue(surveillanceStatus, renameOuiToT(surveillanceInfo));
+    }
+
+    public void saveTracfinStatusInDataContainer() {
+        scenarioDataContainer.putValue(tracfinStatus, renameOuiToT(tracfinInfo));
     }
 }

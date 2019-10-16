@@ -1386,4 +1386,18 @@ public class StepDefs {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkThatCountryListAreNotPresent()).isTrue();
     }
+
+    @When("^I save Tracfin \"(.*)\" value in data container on Quotation RSF tab on connected party details page$")
+    public void iSaveTracfinValueInDataContainerOnQuotationRSFTabOnConnectedPartyDetailsPage(String valueName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
+        associatedPartiesDetailsPage.saveTracfinStatusInDataContainer();
+    }
+
+    @Then("^I assert that tracfin RISK_WEIGHT is correct using saved Data on CDD Configuration details page$")
+    public void iAssertThatTracfinRiskWeightIsCorrectUsingSavedDataOnCddConfigurationDetailsPage()
+            throws Throwable {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkIfTracfinRowHasCorrectSavedRiskWeight()).isTrue();
+    }
 }

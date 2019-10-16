@@ -24,6 +24,12 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     @FindBy(xpath = "(//div[@class=\"shared-list-data-sort-wrapper\"])[1]")
     private WebElement tableHeaderFirstColumn;
 
+    @FindBy(xpath = "//div[@id=\"messages\"]/div[text()=\"error\"]")
+    private WebElement errorMessage;
+
+    @FindBy(id = "back")
+    private WebElement backButton;
+
     private void waitForListToLoad() {
         long startTime = System.currentTimeMillis();
         while ((System.currentTimeMillis() - startTime) < 60000) {
@@ -40,10 +46,19 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         }
         waits.waitForElementToBeClickableAndClick(list);
         waits.waitForElementToBeClickableAndClick(manageData);
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 60000) {
+            if (utils.isElementPresent(tableHeaderFirstColumn) && !utils.isElementPresent(errorMessage)) {
+                break;
+            } else if (utils.isElementPresent(tableHeaderFirstColumn) && utils.isElementPresent(errorMessage)
+                    && errorMessage.isDisplayed()) {
+                backButton.click();
+                waits.waitForElementToBeClickableAndClick(manageData);
+            }
+        }
     }
 
     public boolean checkThatRowHasCorrectRiskWeight(String code, String weight) {
-        waitForListToLoad();
         String path = "//tr[td/span[text()=\"" + code + "/td[4]";
         if (utils.isElementPresent(By.xpath(path))) {
             return driver.findElement(By.xpath(path)).getText().equals(weight);
@@ -52,13 +67,11 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatRowWithCodeExists(String code) {
-        waitForListToLoad();
         String path = "//tr[td/span[text()=\"" + code + "\"]]";
         return utils.isElementPresent(By.xpath(path));
     }
 
     public boolean checkThatRowHasCorrectSavedRiskWeight() throws Exception {
-        waitForListToLoad();
         String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(column) + "\"]]/td[4]";
         if (utils.isElementPresent(By.xpath(path))) {
             return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
@@ -67,7 +80,6 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean isSavedCountryOnTheList() throws Exception {
-        waitForListToLoad();
         String countryPath = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(column) + "\"]]";
         if (utils.isElementPresent(tableHeaderFirstColumn)) {
             return utils.isElementPresent(By.xpath(countryPath));
@@ -80,7 +92,6 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatCountryListRowsHaveCorrectSavedRiskWeight() throws Exception {
-        waitForListToLoad();
         Map<String, Integer> countryScoreMap = new HashMap<String, Integer>();
         for (Object country : scenarioDataContainer.getValues(countryList)) {
             String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
@@ -92,7 +103,6 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatAddressCountryListAreNotPresent() throws Exception {
-        waitForListToLoad();
         for (Object country : scenarioDataContainer.getValues(addressList)) {
             String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
             if (utils.isElementPresent(By.xpath(path))) {
@@ -103,7 +113,6 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatCountryListAreNotPresent() throws Exception {
-        waitForListToLoad();
         for (Object country : scenarioDataContainer.getValues(countryList)) {
             String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
             if (utils.isElementPresent(By.xpath(path))) {
@@ -114,7 +123,6 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkIfSanctionRowHasCorrectSavedRiskWeight() throws Exception {
-        waitForListToLoad();
         String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(sanctionStatus) + "\"]]/td[4]";
         if (utils.isElementPresent(By.xpath(path))) {
             return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
@@ -123,8 +131,15 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkIfSurveillanceRowHasCorrectSavedRiskWeight() throws Exception {
-        waitForListToLoad();
         String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(surveillanceStatus) + "\"]]/td[4]";
+        if (utils.isElementPresent(By.xpath(path))) {
+            return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+        }
+        return false;
+    }
+
+    public boolean checkIfTracfinRowHasCorrectSavedRiskWeight() throws Exception {
+        String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(tracfinStatus) + "\"]]/td[4]";
         if (utils.isElementPresent(By.xpath(path))) {
             return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
         }
