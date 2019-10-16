@@ -1370,7 +1370,13 @@ public class StepDefs {
     }
 
     @Then("^I assert that \"(.*)\" is present on Quotation Rsf tab on connected party details page$")
-    public void iAssertThatFieldIsNotPresentOnQuotationRsftabOnConnectedPartyDetailsPage(String fieldName) {
+    public void iAssertThatFieldIsPresentOnQuotationRsfTabOnConnectedPartyDetailsPage(String fieldName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isFieldPresentOnQuotationRsf(fieldName)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" is not present on Quotation Rsf tab on connected party details page$")
+    public void iAssertThatFieldIsNotPresentOnQuotationRsfTabOnConnectedPartyDetailsPage(String fieldName) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isFieldPresentOnQuotationRsf(fieldName)).isFalse();
     }
@@ -1399,5 +1405,33 @@ public class StepDefs {
             throws Throwable {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkIfTracfinRowHasCorrectSavedRiskWeight()).isTrue();
+    }
+
+    @Then("^I verify Date of creation and save age of the customer$")
+    public void iVerifyDateOfCreationAndSaveAgeOfTheCustomer() {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(corporateCustomerSummaryPage.isDateOfCreationFieldPresent()).isTrue();
+        corporateCustomerSummaryPage.saveCustomerAge();
+    }
+
+    @Then("^I assert that age RISK_WEIGHT is correct using saved Data on CDD Configuration details page$")
+    public void iAssertThatAgeRiskWeightIsCorrectUsingSavedDataOnCddConfigurationDetailsPage()
+            throws Exception {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkIfAgeRowHasCorrectSavedRiskWeight()).isTrue();
+    }
+
+    @When("^I save age score \"(.*)\" in data container on Risque client tab on Corporate Customer Summary page$")
+    public void iSaveAgeScoreInDataContainerOnRisqueClientTabOnCorporateCustomerSummaryPage(String valueName)
+            throws Exception {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        corporateCustomerSummaryPage.saveScoreInDataContainer(valueName);
+        assertThat(corporateCustomerSummaryPage.isCustomerAgeCorrect(valueName)).isTrue();
+    }
+
+    @Then("^I verify Date of birth of the customer is present$")
+    public void iVerifyDateOfBirthOfTheCustomerIsPresent() {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(corporateCustomerSummaryPage.isDateOfBirthPresent()).isTrue();
     }
 }

@@ -20,6 +20,7 @@ import org.w3c.dom.NodeList;
 import java.io.*;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.*;
 import java.util.stream.Collectors;
 import javax.jms.*;
@@ -402,5 +403,13 @@ public class Utils extends BasePage<Utils> {
     public void debuggingHighlightElement(WebElement element) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].set Attribute(arguments[1], arguments[2])",
                 element, "style", "border: 2px solid yellow; color: yellow; font-weight: bold;");
+    }
+
+    public int calculateAge(LocalDate birthDate, LocalDate currentDate) {
+        if (birthDate != null) {
+            return Period.between(birthDate, currentDate).getYears();
+        } else {
+            return 0;
+        }
     }
 }

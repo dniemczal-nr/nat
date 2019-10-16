@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 
@@ -63,6 +65,12 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
 
     @FindBy(id = "EIM_CustAccountSummaryPersonaltab")
     private WebElement customerAccountSummaryPersonalTab;
+
+    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_EIM_FullCustomerRecord_IncDate \"]")
+    private WebElement fullCustomerRecordIncDate;
+
+    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_CASAV4_BioSummary_dateOfBirth \"]")
+    private WebElement dateOfBirth;
 
     @FindBy(id = "EIM_CustAccountListPersonaltab")
     private WebElement customerAccountListPersonalTab;
@@ -172,5 +180,32 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
         String informationFieldContent = split[split.length - 1];
         List<String> list = Arrays.asList(informationFieldContent.split(" "));
         scenarioDataContainer.putValue(countryList, list);
+    }
+
+    public boolean isCustomerAgeCorrect(String columnValue) throws Exception {
+        String path = "//tr[td[text()=\"" + columnValue + "\"]]"
+                + "/td[@class=\"cell_CDD_ContributionInfo_1\"]";
+        String[] split = driver.findElement(By.xpath(path)).getText().split(" : ");
+        String customerAgeValue = split[split.length - 1];
+        return customerAgeValue.equals(scenarioDataContainer.getValue(customerAge));
+    }
+
+    public boolean isDateOfCreationFieldPresent() {
+        return fullCustomerRecordIncDate.isDisplayed();
+    }
+
+    public boolean isDateOfBirthPresent() {
+        return dateOfBirth.isDisplayed();
+    }
+
+    public void saveCustomerAge() {
+        String customerBirthDateText = fullCustomerRecordIncDate.getText();
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate customerBirthDate = LocalDate.parse(customerBirthDateText, formatter);
+        LocalDate today = LocalDate.now();
+        int age = utils.calculateAge(customerBirthDate, today);
+
+        scenarioDataContainer.putValue(customerAge, String.valueOf(age));
     }
 }
