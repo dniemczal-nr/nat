@@ -33,3 +33,17 @@ Feature: CDD Connected Parties tests
       | QATCCPCDD001_001 | Pays/Lieu de naissance | Pays de naissance | CountryOfOriginRisk |
             #CP_Pays de naissance_001-PP-POS
       | QATCCPCDD001_001 | Nationalité            | Nationalite       | CountryOfOriginRisk |
+
+  @TC441413
+  Scenario Outline: CP_Pays de naissance - Negative
+    When I open menu item: "Back Office->Clients->Parties Connectées"
+    Then I assert that the screen ID of the page contains: "EIM_AccociatedParty_Search"
+    When I search for connected party using ID "<ID>" on connected party page
+    And I open connected party with ID "<ID>" on connected party page
+    Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
+    When I save "<Variable>" value in data container on connected party details page
+    Then I assert that "<VariableRSF>" is not present on Quotation Rsf tab on connected party details page
+    Examples:
+      | ID               | Variable       | VariableRSF       |
+            #CP_Pays de naissance_002-PM-NEG
+      | QATCCPCDD001_002 | Pays d'origine | Pays de naissance |

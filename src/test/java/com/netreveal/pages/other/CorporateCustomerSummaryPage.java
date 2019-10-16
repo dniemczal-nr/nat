@@ -69,6 +69,9 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
     @FindBy(xpath = "//span[@class=\"pairRight fieldspan_EIM_FullCustomerRecord_IncDate \"]")
     private WebElement fullCustomerRecordIncDate;
 
+    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_CASAV4_BioSummary_dateOfBirth \"]")
+    private WebElement dateOfBirth;
+
     @FindBy(id = "EIM_CustAccountListPersonaltab")
     private WebElement customerAccountListPersonalTab;
 
@@ -187,8 +190,12 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
         return customerAgeValue.equals(scenarioDataContainer.getValue(customerAge));
     }
 
-    public boolean checkThatDateOfCreationFieldIsPresent() {
+    public boolean isDateOfCreationFieldPresent() {
         return fullCustomerRecordIncDate.isDisplayed();
+    }
+
+    public boolean isDateOfBirthPresent() {
+        return dateOfBirth.isDisplayed();
     }
 
     public void saveCustomerAge() {

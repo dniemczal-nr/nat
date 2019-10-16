@@ -61,7 +61,7 @@ Feature: CDD Connected Parties tests
     And I open connected party with ID "<ID>" on connected party page
     Then I assert that the screen ID of the page contains: "EIM__PersonalConnectedPartySummary"
     And I assert that "<Variable>" is displayed on connected party details page
-    And I assert that "<VariableRSF>" is present on Quotation RSF tab on connected party details page
+    And I assert that "<VariableRSF>" is present on Quotation Rsf tab on connected party details page
     Examples:
       | ID               | Variable              | VariableRSF            |
             #CP_Pays d'immatriculation_004-PM-CON
