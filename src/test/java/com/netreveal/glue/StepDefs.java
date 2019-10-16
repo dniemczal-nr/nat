@@ -1370,6 +1370,12 @@ public class StepDefs {
     }
 
     @Then("^I assert that \"(.*)\" is present on Quotation Rsf tab on connected party details page$")
+    public void iAssertThatFieldIsPresentOnQuotationRsftabOnConnectedPartyDetailsPage(String fieldName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        assertThat(associatedPartiesDetailsPage.isFieldPresentOnQuotationRsf(fieldName)).isTrue();
+    }
+
+    @Then("^I assert that \"(.*)\" is not present on Quotation Rsf tab on connected party details page$")
     public void iAssertThatFieldIsNotPresentOnQuotationRsftabOnConnectedPartyDetailsPage(String fieldName) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isFieldPresentOnQuotationRsf(fieldName)).isFalse();
@@ -1390,7 +1396,7 @@ public class StepDefs {
     @Then("^I verify Date of creation and save age of the customer$")
     public void iVerifyDateOfCreationAndSaveAgeOfTheCustomer() {
         corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
-        assertThat(corporateCustomerSummaryPage.checkThatDateOfCreationFieldIsPresent()).isTrue();
+        assertThat(corporateCustomerSummaryPage.isDateOfCreationFieldPresent()).isTrue();
         corporateCustomerSummaryPage.saveCustomerAge();
     }
 
@@ -1407,5 +1413,11 @@ public class StepDefs {
         corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
         corporateCustomerSummaryPage.saveScoreInDataContainer(valueName);
         assertThat(corporateCustomerSummaryPage.isCustomerAgeCorrect(valueName)).isTrue();
+    }
+
+    @Then("^I verify Date of birth of the customer is present$")
+    public void iVerifyDateOfBirthOfTheCustomerIsPresent() {
+        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(corporateCustomerSummaryPage.isDateOfBirthPresent()).isTrue();
     }
 }

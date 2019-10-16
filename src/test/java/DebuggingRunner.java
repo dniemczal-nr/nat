@@ -10,7 +10,7 @@ import org.testng.annotations.*;
         features = {"src/test/resources/features"},
         plugin = {"com.frameworkium.bdd.CucumberZephyrListener"},
         monochrome = true,
-        tags = {"@TC441363"},
+        tags = {"@TC441413"},
         // NB: change these to match your glue packages.
         glue = {"com.tfl.glue", "org.seleniumhq.glue", "com.netreveal.glue"})
 public class DebuggingRunner extends BaseUITest {

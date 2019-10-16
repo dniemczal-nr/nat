@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TC441409" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TC441364" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealCasa
@@ -14,6 +14,8 @@ Feature: CDD Connected Parties tests
     And I am on Main Menu
 
   @TC441363
+  @TC441364
+  @TC441366
   Scenario Outline: CP_Age de la PM - Positive
     When I open menu item: "Back Office->Clients->Clients"
     Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
@@ -31,3 +33,21 @@ Feature: CDD Connected Parties tests
       | ID                 | VariableRSF  | List                     |
             #CP_Age de la PM_001-PM-POS
       | QATCCUSTCDD022_001 | Age de la PM | CorporateCustomerAgeRisk |
+            #CP_Age de la PM_002-PM-POS
+      | QATCCUSTCDD022_002 | Age de la PM | CorporateCustomerAgeRisk |
+            #CP_Age de la PM_005-PM-CON
+      | QATCCUSTCDD022_002 | Age de la PM | CorporateCustomerAgeRisk |
+
+  @TC441365
+  Scenario Outline: CP_Age de la PM - Negative
+    When I open menu item: "Back Office->Clients->Clients"
+    Then I assert that the screen ID of the page contains: "EIM_Customer_Search"
+    When I search for Customer using ID "<ID>" on customer page
+    And I open customer with ID "<ID>" on customer page
+    Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
+    And I verify Date of birth of the customer is present
+    And I assert that "<VariableRSF>" field is not present on Risque client tab on Corporate Customer Summary page
+    Examples:
+      | ID                 | VariableRSF  |
+            #CP_Age de la PM_003-PP-NEG
+      | QATCCUSTCDD022_003 | Age de la PM |
