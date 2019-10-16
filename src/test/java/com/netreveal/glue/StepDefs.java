@@ -1370,13 +1370,13 @@ public class StepDefs {
     }
 
     @Then("^I assert that \"(.*)\" is present on Quotation Rsf tab on connected party details page$")
-    public void iAssertThatFieldIsPresentOnQuotationRsftabOnConnectedPartyDetailsPage(String fieldName) {
+    public void iAssertThatFieldIsPresentOnQuotationRsfTabOnConnectedPartyDetailsPage(String fieldName) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isFieldPresentOnQuotationRsf(fieldName)).isTrue();
     }
 
     @Then("^I assert that \"(.*)\" is not present on Quotation Rsf tab on connected party details page$")
-    public void iAssertThatFieldIsNotPresentOnQuotationRsftabOnConnectedPartyDetailsPage(String fieldName) {
+    public void iAssertThatFieldIsNotPresentOnQuotationRsfTabOnConnectedPartyDetailsPage(String fieldName) {
         associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
         assertThat(associatedPartiesDetailsPage.isFieldPresentOnQuotationRsf(fieldName)).isFalse();
     }
@@ -1391,6 +1391,20 @@ public class StepDefs {
     public void iAssertThatPreviouslySavedCountriesAreNotDisplayedOnCddConfigurationDetailsPage() throws Throwable {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.checkThatCountryListAreNotPresent()).isTrue();
+    }
+
+    @When("^I save Tracfin \"(.*)\" value in data container on Quotation RSF tab on connected party details page$")
+    public void iSaveTracfinValueInDataContainerOnQuotationRSFTabOnConnectedPartyDetailsPage(String valueName) {
+        associatedPartiesDetailsPage = AssociatedPartiesDetailsPage.initAssociatedPartiesDetailsPage();
+        associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
+        associatedPartiesDetailsPage.saveTracfinStatusInDataContainer();
+    }
+
+    @Then("^I assert that tracfin RISK_WEIGHT is correct using saved Data on CDD Configuration details page$")
+    public void iAssertThatTracfinRiskWeightIsCorrectUsingSavedDataOnCddConfigurationDetailsPage()
+            throws Throwable {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.checkIfTracfinRowHasCorrectSavedRiskWeight()).isTrue();
     }
 
     @Then("^I verify Date of creation and save age of the customer$")

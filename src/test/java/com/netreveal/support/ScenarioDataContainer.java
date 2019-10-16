@@ -26,7 +26,8 @@ public class ScenarioDataContainer {
         date,
         sanctionStatus,
         score,
-        surveillanceStatus
+        surveillanceStatus,
+        tracfinStatus
     }
 
     public void putValue(Property property, String value) {
