@@ -87,6 +87,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_uLinkToCurrentCase_spanicon")
     private WebElement linkToCurrentCaseActionButton;
 
+    @FindBy(id = "AML__ManualAlertDetails_v32__AML__AlertDescription_Edit_v32")
+    private WebElement descriptionTextArea;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
+    private WebElement alertDetailsSaveButton;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -376,5 +382,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickLinkToCurrentCaseButton() {
         waits.waitForElementToBeClickableAndClick(linkToCurrentCaseActionButton);
     }
+
+    public void changeAlertsDescription() {
+        //todo lw0 EBE000407-226
+    }
+
 }
 

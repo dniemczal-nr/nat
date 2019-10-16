@@ -22,10 +22,12 @@ import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.DatabaseConnection;
+import com.netreveal.support.ServerConnection;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1577,7 +1579,7 @@ public class StepDefs {
     }
 
     @Then("^I check are the following options available at Report Builder Page:$")
-    public void iCHeckAreTheFollowingOptionsAvailableAtReportBuilderPage(DataTable dataTable) throws Exception {
+    public void iCheckAreTheFollowingOptionsAvailableAtReportBuilderPage(DataTable dataTable) throws Exception {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
         List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
         assertThat(reportBuilderPage.areReportOptionsAvailable(data)).isTrue();
@@ -1719,5 +1721,37 @@ public class StepDefs {
     public void iAmOnCaseDetailsPageAndIAssertThatTfFlagChangeIsNotAvailable() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isTfFlagChangeAvailable()).isFalse();
+    }
+
+    @When("^I start generation of external alerts$")
+    public void iStartGenerationOfExternalAlerts() throws Throwable {
+        new ServerConnection().startBatchProcessingForExternalAlerts(true);
+    }
+
+    @When("^I start generation of external alerts - file correct: \"(.*)\"$")
+    public void iStartGenerationOfExternalAlertsFileCorrect(String isFileCorrect) throws Throwable {
+        if (isFileCorrect.toLowerCase().equals("yes")) {
+            new ServerConnection().startBatchProcessingForExternalAlerts(true);
+        } else {
+            new ServerConnection().startBatchProcessingForExternalAlerts(false);
+        }
+    }
+
+    @And("^I wait for files to be processed$")
+    public void iWaitForFilesToBeProcessed() {
+        try {
+            Thread.sleep(75 * 1000L);
+        } catch (InterruptedException e) {
+            //ignore
+        }
+    }
+
+    @Then("^I assert that files were properly processed - file correct: \"([^\"]*)\"$")
+    public void iAssertThatFilesWereProperlyProcessedFileCorrect(String isFileCorrect) throws Throwable {
+        if (isFileCorrect.toLowerCase().equals("yes")) {
+            assertThat(new ServerConnection().isFileProcessedCorrectly()).isTrue();
+        } else {
+            assertThat(new ServerConnection().isFileProcessedCorrectly()).isFalse();
+        }
     }
 }
