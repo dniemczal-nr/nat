@@ -47,7 +47,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         waits.waitForElementToBeClickableAndClick(list);
         waits.waitForElementToBeClickableAndClick(manageData);
         long startTime = System.currentTimeMillis();
-        while ((System.currentTimeMillis() - startTime) < 60000) {
+        while ((System.currentTimeMillis() - startTime) < 360000) {
             if (utils.isElementPresent(tableHeaderFirstColumn) && !utils.isElementPresent(errorMessage)) {
                 break;
             } else if (utils.isElementPresent(errorMessage) && errorMessage.isDisplayed()) {
