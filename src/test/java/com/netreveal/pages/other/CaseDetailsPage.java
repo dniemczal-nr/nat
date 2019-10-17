@@ -281,9 +281,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     waits.waitForElementVisibility(successLabel);
                     note = getInvestigationNote();
                 } else {
-                    while (!note.equals(sectionName + " test narrative updated")) {
+                    String noteBeforeUpdate = getInvestigationNote();
+                    while (noteBeforeUpdate.equals(note)) {
                         investigationTextArea.clear();
-                        investigationTextArea.sendKeys(sectionName + " test narrative updated");
+                        investigationTextArea.sendKeys(note + " updated");
                         waits.waitForElementToBeClickableAndClick(investigationSaveButton);
                         waits.waitForElementVisibility(successLabel);
                         note = getInvestigationNote();
@@ -299,9 +300,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     waits.waitForElementVisibility(successLabel);
                     note = getSarNote();
                 } else {
-                    while (!note.equals(sectionName + " test narrative updated")) {
+                    String noteBeforeUpdate = getSarNote();
+                    while (noteBeforeUpdate.equals(note)) {
                         sarNarrativeTextArea.clear();
-                        sarNarrativeTextArea.sendKeys(sectionName + " test narrative updated");
+                        sarNarrativeTextArea.sendKeys(note + " updated");
                         waits.waitForElementToBeClickableAndClick(sarSaveButton);
                         waits.waitForElementVisibility(successLabel);
                         note = getSarNote();
@@ -314,6 +316,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
         return note;
     }
+
 
     public String iAmOnCaseDetailsPageAndICompleteSectionUsingMultilineString(String sectionName) {
         waits.waitForElementVisibility(caseDetailsPageScreen);

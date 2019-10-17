@@ -17,7 +17,9 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
 
   Background:
     Given I open NetReveal Environment
-    And I find in database alert: UAR – Escalated BH domain
+    And I find in database alert:
+      | Type/sub-type | UAR - Escalated BH |
+      | Alert Source  | batch bridge       |
 
   Scenario: L2 Investigator - check alert properties
     When I log into NetReveal as "l2_investigator_commercial"
@@ -159,16 +161,16 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
     And I am on Main Menu
     And I am logging out
 
-    Scenario: L2 Investigator, case 4 EYE
+  Scenario: L2 Investigator, case 4 EYE
     When I log into NetReveal as "l2_investigator_commercial"
-      And I am on Main Menu
-      And I open menu item: "My Work->Home"
+    And I am on Main Menu
+    And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
-      Then I assert that content of "Investigation" section is visible
-      And I assert that content of "SAR" section is visible
+    Then I assert that content of "Investigation" section is visible
+    And I assert that content of "SAR" section is visible
     And I am on case details page and I complete "Investigation" section
-      And I am on case details page and I complete "Sar" section
+    And I am on case details page and I complete "Sar" section
     And I am on case details page and select "4 eye" button
     And I provide reason and comment and click save button:
       | Reason  | Irrelevant |
@@ -176,14 +178,14 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
     Then I assert that action is visible in case audit log and has correct data:
       | Action  | Update Case Investigation            |
       | Comment | Investigation test narrative updated |
-    And I assert that New Case properties are correct:
-      | Assigned To | Tech L2 Senior Investigator |
-      | Status      | 4 Eye                       |
     And I assert that action is visible in case audit log and has correct data:
       | Action      | 4 Eye                                     |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
       | Comment     | AutoTest - AutoTest                       |
       | Reason      | Irrelevant                                |
+    And I assert that case properties are correct:
+      | Assigned To | Tech L2 Senior Investigator |
+      | Status      | 4 Eye                       |
     When I select the alert from current alerts section on case details page
     Then I assert that the alert properties are correct:
       | Status      | Linked                      |
@@ -201,24 +203,63 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "4 Eye Cases" tab
     And I search for and select the case on 4Eye Cases tab
-    And I am on case details page and select "Assign to me" button
+    And I am on case details page and select "assign to me" button
     Then I am on Case Details page and I see success label
-    And Then I assert that action is visible in case audit log and has correct data:
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Assign to me                                     |
+      | PerformedBy | Demo BGL group L2 Senior Investigator Commercial |
+      | Reason      | Case Ready For Treatment                         |
+    And I assert that case properties are correct:
+      | Assigned To | Demo BGL group L2 Senior Investigator Commercial |
+      | Status      | 4 Eye                                            |
+    And I am on case details page and  assert that linked alerts properties are correct:
+      | Assigned To | Demo BGL group L2 Senior Investigator Commercial |
+    And I am on case details page and  assert that linked alerts properties are correct:
+      | Status | Linked |
+    When I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the case is correctly displayed on Home Page Sections:
+      | My Active Cases  | Visible |
+      | SAR Review Cases | Visible |
+    And I am on Main Menu
+    And I am logging out
+
+  Scenario: L2 Senior Investigator, close
+    When I log into NetReveal as "l2_senior_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And At Home Page I switch to "4 Eye Cases" tab
+    And I search for and select the case on 4Eye Cases tab
+    Then  I am on case details page and I assert that content of "Investigation" section is visible
+    And I am on case details page and I assert that content of "Sar" section is visible
+    When I am on case details page and I complete "Sar" section
+    And I am on case details page and select "Close" button
+    And I provide reason and comment and click save button:
+      | Reason  | Confirmed Irrelevant |
+      | Comment | AutoTest             |
+    Then I assert that action is visible in case audit log and has correct data:
+      | Action      | Close                       |
+      | PerformedBy | Demo BGL group L2 Senior Investigator Commercial|
+      | Comment     | AutoTest - AutoTest         |
+      | Reason      | Confirmed Irrelevant        |
+    And I assert that action is visible in case audit log and has correct data:
       | Action  | Update Case Investigation            |
       | Comment | Investigation test narrative updated |
-    And I assert that New Case properties are correct:
-      | Assigned To | Tech L2 Senior Investigator |
-      | Status      | 4 Eye                       |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | 4 Eye                                     |
-      | PerformedBy | Demo BGL group L2 Investigator Commercial |
-      | Comment     | AutoTest - AutoTest                       |
-      | Reason      | Irrelevant                                |
-
-
-
-
-
-
-
+      | Action  | Update SAR Narrative               |
+      | Comment | SAR test narrative updated updated |
+    And I assert that case properties are correct:
+      | Assigned To | Demo BGL group L2 Senior Investigator Commercial|
+      | Status      | Closed                      |
+    And I am on case details page and  assert that linked alerts properties are correct:
+      | Assigned To | Demo BGL group L2 Senior Investigator Commercial |
+    And I am on case details page and  assert that linked alerts properties are correct:
+      | Status | Linked |
+    When I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the case is correctly displayed on Home Page Sections:
+      | My Active Cases | Not Visible |
+      | 4 Eye Cases     | Not Visible |
+    And I am on Main Menu
+    And I am logging out
 

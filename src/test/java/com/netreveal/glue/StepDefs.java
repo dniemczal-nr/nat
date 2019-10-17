@@ -1756,8 +1756,8 @@ public class StepDefs {
         caseDetailsPage.iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(alertId);
     }
 
-    @Then("^I assert that content of \"(.*)\" section is visible$")
-    public void iAssertThatContentOfSectionIsVisible(String sectionName) throws Exception {
+    @Then("^I am on case details page and I assert that content of \"(.*)\" section is visible$")
+    public void IAmOnCaseDetailsPageAndIAssertThatContentOfSectionIsVisible(String sectionName) throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         switch (sectionName.toLowerCase()) {
             case "investigation":

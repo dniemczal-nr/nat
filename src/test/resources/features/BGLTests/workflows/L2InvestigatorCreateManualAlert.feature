@@ -13,7 +13,7 @@ Feature: L2 Investigator - Create Manual Alert
     Given I open NetReveal Environment
 
   Scenario: L2 Investigator - Create Manual Alert - Assert domain options
-    When I log into NetReveal as "l2_investigator"
+    When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
