@@ -6,7 +6,7 @@
 @workflow
 @EBE000407-sth13
 
-Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator closure
+Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investigator, close
   Description:  L2 Investigator check alert properties
                 L2 Investigator link alert to new case
                 L2 Investigator request for information
@@ -20,7 +20,7 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
     And I find in database alert: UAR – Escalated BH domain
 
   Scenario: L2 Investigator - check alert properties
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "l2_investigator_commercial"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
     And I search for and select the alert on New Escalated Alerts L2
     Then I assert that the alert properties are correct:
@@ -35,7 +35,7 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
     And I am logging out
 
   Scenario: L2 Investigator -  link alert to new case - assert domain options
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "l2_investigator_commercial"
     And At Home Page I switch to "New Escalated Alerts L2" tab
     And I search for and select the alert on New Escalated Alerts L2
     When I click Link Alert to New Case button from Key Actions
@@ -51,7 +51,7 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
     And I am logging out
 
   Scenario: L2 Investigator -  link alert to new case
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "l2_investigator_commercial"
     And At Home Page I switch to "New Escalated Alerts L2" tab
     And I search for and select the alert on New Escalated Alerts L2
     When I click Link Alert to New Case button from Key Actions
@@ -63,18 +63,18 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
       | Organization Unit | BGL                                         |
     Then The case is created and I am on alert details page
     And I assert that the alert properties are correct:
-      | Status        | Linked               |
-      | Assigned To   | Tech L2 Investigator |
-      | Type/sub-type | UAR - Escalated BH   |
+      | Status        | Linked                                    |
+      | Assigned To   | Demo BGL group L2 Investigator Commercial |
+      | Type/sub-type | UAR - Escalated BH                        |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Link to New Case          |
-      | PerformedBy | Test L2 Investigator      |
-      | ToStatus    | Linked                    |
-      | Reason      | Linked to New Case (auto) |
+      | Action      | Link to New Case                          |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | ToStatus    | Linked                                    |
+      | Reason      | Linked to New Case (auto)                 |
     When I am on Alert Details Page and I go to attached case
     Then I assert that case properties are correct:
-      | Status        | Under Investigation  |
-      | Assigned To   | Tech L2 Investigator |
+      | Status      | Under Investigation                       |
+      | Assigned To | Demo BGL group L2 Investigator Commercial |
     #  | Branch        | to fill              |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
@@ -89,7 +89,7 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
     And I am logging out
 
   Scenario: L2 Investigator, case request for information
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
@@ -98,18 +98,18 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
       | Reason  | Additional information needed  |
       | Comment | AutoTest - Request Information |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Request Information            |
-      | PerformedBy | Test L2 Investigator           |
-      | Reason      | Additional information needed  |
-      | Comment     | AutoTest - Request Information |
-      | From Status | Under Investigation            |
-      | To Status   | Awaiting Information           |
+      | Action      | Request Information                       |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | Reason      | Additional information needed             |
+      | Comment     | AutoTest - Request Information            |
+      | From Status | Under Investigation                       |
+      | To Status   | Awaiting Information                      |
     And I assert that case properties are correct:
-      | Assigned To | Test L2 Investigator |
-      | Status      | Awaiting Information |
+      | Assigned To | Demo BGL group L2 Investigator Commercial |
+      | Status      | Awaiting Information                      |
     And I am on case details page and  assert that linked alerts properties are correct:
-      | Status      | Linked               |
-      | Assigned To | Test L2 Investigator |
+      | Status      | Linked                                    |
+      | Assigned To | Demo BGL group L2 Investigator Commercial |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
@@ -118,7 +118,7 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
     And I am logging out
 
   Scenario: L2 Investigator, case info received
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "l2_investigator_commercial"
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab
@@ -130,28 +130,28 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
       | Reason  | Answer Incomplete       |
       | Comment | AutoTest -  Info Result |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Info Result                    |
-      | PerformedBy | Test L2 Investigator           |
-      | Reason      | Answer Incomplete              |
-      | Comment     | AutoTest - Request Information |
-      | From Status | Awaiting Information           |
-      | To Status   | Under Investigation            |
+      | Action      | Info Result                               |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | Reason      | Answer Incomplete                         |
+      | Comment     | AutoTest - Request Information            |
+      | From Status | Awaiting Information                      |
+      | To Status   | Under Investigation                       |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Update SAR narrative |
-      | PerformedBy | Test L2 Investigator |
-      | Reason      | Other                |
-      | Comment     | AutoTest             |
+      | Action      | Update SAR narrative                      |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | Reason      | Other                                     |
+      | Comment     | AutoTest                                  |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Update Case Narrative |
-      | PerformedBy | Test L2 Investigator  |
-      | Reason      | All                   |
-      | Comment     | AutoTest              |
+      | Action      | Update Case Narrative                     |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | Reason      | All                                       |
+      | Comment     | AutoTest                                  |
     And I assert that case properties are correct:
-      | Assigned To | Test L2 Investigator |
-      | Status      | Under Investigation |
+      | Assigned To | Demo BGL group L2 Investigator Commercial |
+      | Status      | Under Investigation                       |
     And I am on case details page and  assert that linked alerts properties are correct:
-      | Status      | Linked               |
-      | Assigned To | Test L2 Investigator |
+      | Status      | Linked                                    |
+      | Assigned To | Demo BGL group L2 Investigator Commercial |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
@@ -160,7 +160,7 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
     And I am logging out
 
     Scenario: L2 Investigator, case 4 EYE
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "l2_investigator_commercial"
       And I am on Main Menu
       And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab
@@ -180,10 +180,10 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
       | Assigned To | Tech L2 Senior Investigator |
       | Status      | 4 Eye                       |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | 4 Eye                |
-      | PerformedBy | Demo L2 Investigator |
-      | Comment     | AutoTest - AutoTest  |
-      | Reason      | Irrelevant           |
+      | Action      | 4 Eye                                     |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | Comment     | AutoTest - AutoTest                       |
+      | Reason      | Irrelevant                                |
     When I select the alert from current alerts section on case details page
     Then I assert that the alert properties are correct:
       | Status      | Linked                      |
@@ -194,6 +194,27 @@ Feature: L2 Investigator, case creation , RFI, 4 eyes, L2 Senior Investigator cl
       | My Active Cases | Not Visible |
     And I am on Main Menu
     And I am logging out
+
+  Scenario: L2 Senior Investigator, 'assign to me'
+    When I log into NetReveal as "l2_senior_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And At Home Page I switch to "4 Eye Cases" tab
+    And I search for and select the case on 4Eye Cases tab
+    And I am on case details page and select "Assign to me" button
+    Then I am on Case Details page and I see success label
+    And Then I assert that action is visible in case audit log and has correct data:
+      | Action  | Update Case Investigation            |
+      | Comment | Investigation test narrative updated |
+    And I assert that New Case properties are correct:
+      | Assigned To | Tech L2 Senior Investigator |
+      | Status      | 4 Eye                       |
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | 4 Eye                                     |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | Comment     | AutoTest - AutoTest                       |
+      | Reason      | Irrelevant                                |
+
 
 
 

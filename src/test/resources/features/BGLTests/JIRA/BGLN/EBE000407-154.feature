@@ -5,7 +5,6 @@
 @EBE000407-154
 @JIRA
 
-
 Feature: EBE000407-154
   Check if changes on Closed Alerts section are correctly displayed
 

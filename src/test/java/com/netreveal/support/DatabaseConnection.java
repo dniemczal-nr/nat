@@ -2,7 +2,9 @@ package com.netreveal.support;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 import static com.util.Config.*;
 
@@ -179,92 +181,210 @@ public class DatabaseConnection {
         return dbCustomer;
     }
 
-    public String getAlertCaNonSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfBank()
-            throws SQLException {
+    public ArrayList<String> getAlertIdListFromAlertsListViewWithConditions(Map<String, String> conditions) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE\n"
-                + "        ENTITY_NAME = 'Automated Alert' \n"
-                + "        AND DOMAIN_NAME ='CA - Non Sensitive' \n"
-                + "        AND CUSTOMER_SOURCE_REF_ID \n"
-                + "                 IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE \n"
-                + "                            FS_INCIDENT_FLAG != 'Y' \n"
-                + "                            AND EMPLOYEE_OF_THE_BANK IS NULL AND ROWNUM = 1) \n"
-                + "        AND CUSTOMER_SOURCE_REF_ID \n"
-                + "                NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST WHERE \n"
-                + "                ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)          \n"
-                + "       AND ROWNUM = 1;\n";
-        ResultSet rset = stmt.executeQuery(strSelect);
-        String dbAlertId = null;
-        while (rset.next()) {
-            dbAlertId = rset.getString("ALERT_IDENTIFIER");
+        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE";
+        try {
+            for (String key : conditions.keySet()) {
+                switch (key.toLowerCase()) {
+                    case "alert source":
+                        strSelect = addToQueryAlertSourceCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "type/sub-type":
+                        strSelect = addToQueryDomainNameCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "fs flag":
+                        strSelect = addToQueryFsFlagCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "employee of bank":
+                        strSelect = addToQueryIsCustomerEmployeeOfBankCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "customer has any ongoing case":
+                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "status":
+                        strSelect = addToQueryStatusCondition(strSelect, conditions.get(key).toLowerCase());
+                }
+            }
+            ResultSet rset = stmt.executeQuery(strSelect + ";");
+            ArrayList<String> dbAlertIdList= new ArrayList<>();
+            while (rset.next()) {
+                String dbAlertId = rset.getString("ALERT_IDENTIFIER");
+                dbAlertIdList.add(dbAlertId);
+            }
+            closeConnection();
+            return dbAlertIdList;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
-        closeConnection();
-        return dbAlertId;
     }
 
-    public String getAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfBank()
-            throws SQLException {
+    public String getAlertIdFromAlertsListViewWithConditions(Map<String, String> conditions) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE\n"
-                + "        ENTITY_NAME = 'Automated Alert' \n"
-                + "        AND DOMAIN_NAME ='CA - Non Sensitive' \n"
-                + "        AND CUSTOMER_SOURCE_REF_ID \n"
-                + "                 IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE \n"
-                + "                            FS_INCIDENT_FLAG != 'Y' \n"
-                + "                            AND EMPLOYEE_OF_THE_BANK IS NULL AND ROWNUM = 1) \n"
-                + "        AND CUSTOMER_SOURCE_REF_ID \n"
-                + "                NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST WHERE \n"
-                + "                ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)          \n"
-                + "       AND ROWNUM = 1;\n";
-        ResultSet rset = stmt.executeQuery(strSelect);
-        String dbAlertId = null;
-        while (rset.next()) {
-            dbAlertId = rset.getString("ALERT_IDENTIFIER");
+        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE";
+        try {
+            for (String key : conditions.keySet()) {
+                switch (key.toLowerCase()) {
+                    case "alert source":
+                        strSelect = addToQueryAlertSourceCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "type/sub-type":
+                        strSelect = addToQueryDomainNameCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "fs flag":
+                        strSelect = addToQueryFsFlagCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "employee of bank":
+                        strSelect = addToQueryIsCustomerEmployeeOfBankCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "customer has any ongoing case":
+                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(strSelect, conditions.get(key).toLowerCase());
+                    case "status":
+                        strSelect = addToQueryStatusCondition(strSelect, conditions.get(key).toLowerCase());
+                }
+            }
+            ResultSet rset = stmt.executeQuery(strSelect + "AND ROWNUM = 1;");
+            String dbAlertId= null;
+            while (rset.next()) {
+                dbAlertId = rset.getString("ALERT_IDENTIFIER");
+            }
+            closeConnection();
+            return dbAlertId;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
-        closeConnection();
-        return dbAlertId;
     }
 
-    public String getAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentEmployeeOfBank()
-            throws SQLException {
-        openConnection();
-        Statement stmt = connection.createStatement();
-        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE\n"
-                + "        ENTITY_NAME = 'Automated Alert' \n"
-                + "        AND DOMAIN_NAME ='CA - Non Sensitive' \n"
-                + "        AND CUSTOMER_SOURCE_REF_ID \n"
-                + "                 IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE \n"
-                + "                            FS_INCIDENT_FLAG != 'Y' \n"
-                + "                            AND EMPLOYEE_OF_THE_BANK = 'Y' AND ROWNUM = 1) \n"
-                + "        AND CUSTOMER_SOURCE_REF_ID \n"
-                + "                NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST WHERE \n"
-                + "                ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)          \n"
-                + "       AND ROWNUM = 1;\n";
-        ResultSet rset = stmt.executeQuery(strSelect);
-        String dbAlertId = null;
-        while (rset.next()) {
-            dbAlertId = rset.getString("ALERT_IDENTIFIER");
+    private String addToQueryIsCustomerHasAnyOngoingCaseCondition(String strSelect, String condition) throws Exception {
+        String anyOngoingCase;
+        switch (condition.toLowerCase()) {
+            case "no":
+                anyOngoingCase = "AND CUSTOMER_SOURCE_REF_ID NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST"
+                        + " WHERE ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)";
+                break;
+            case "yes":
+                anyOngoingCase = "AND CUSTOMER_SOURCE_REF_ID IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST"
+                        + " WHERE ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)";
+                break;
+            default:
+                throw new Exception("Exception: Ongoing case param not recognised!");
         }
-        closeConnection();
-        return dbAlertId;
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + anyOngoingCase;
+        } else {
+            strSelect = strSelect + " AND " + anyOngoingCase;
+        }
+        return strSelect;
     }
 
-    public String getAlertUarEscalatedBhDomain() throws SQLException {
-        openConnection();
-        Statement stmt = connection.createStatement();
-        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE\n"
-                + "        ENTITY_NAME = 'Automated Alert' \n"
-                + "        AND DOMAIN_NAME ='UAR – Escalated BH' \n"
-                + "        AND STATUS = 'Escalated' \n"
-                + "       AND ROWNUM = 1;\n";
-        ResultSet rset = stmt.executeQuery(strSelect);
-        String dbAlertId = null;
-        while (rset.next()) {
-            dbAlertId = rset.getString("ALERT_IDENTIFIER");
+    private String addToQueryFsFlagCondition(String strSelect, String condition) throws Exception {
+        String fsFlag;
+        switch (condition.toLowerCase()) {
+            case "no":
+                fsFlag = "CUSTOMER_SOURCE_REF_ID NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE "
+                        + "FS_INCIDENT_FLAG = 'Y')";
+                break;
+            case "yes":
+                fsFlag = "CUSTOMER_SOURCE_REF_ID IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE "
+                        + "FS_INCIDENT_FLAG = 'Y')";
+                break;
+            default:
+                throw new Exception("Exception: Fs Incident flag not recognised!");
         }
-        closeConnection();
-        return dbAlertId;
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + fsFlag;
+        } else {
+            strSelect = strSelect + " AND " + fsFlag;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryIsCustomerEmployeeOfBankCondition(String strSelect, String condition) throws Exception {
+        String employeeOfBank;
+        switch (condition.toLowerCase()) {
+            case "no":
+                employeeOfBank = "ORGUNIT_CODE != 'FRTSLUSTF'";
+                break;
+            case "yes":
+                employeeOfBank = "ORGUNIT_CODE = 'FRTSLUSTF'";
+                break;
+            default:
+                throw new Exception("Exception: Employee of Bank parameter not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + employeeOfBank;
+        } else {
+            strSelect = strSelect + " AND " + employeeOfBank;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryAlertSourceCondition(String strSelect, String condition) throws Exception {
+        String alertSource;
+        switch (condition.toLowerCase()) {
+            case "manual":
+                alertSource = "SOURCE_SYSTEM = 'MANUAL'";
+                break;
+            case "batch bridge":
+                alertSource = "SOURCE_SYSTEM = 'EXTERNAL'";
+                break;
+            case "automated":
+                alertSource = "SOURCE_SYSTEM = 'SM'";
+                break;
+            case "batch bridge or automated":
+                alertSource = "(SOURCE_SYSTEM = 'EXTERNAL' OR SOURCE_SYSTEM = 'SM')";
+                break;
+            default:
+                throw new Exception("Exception: Alert Source not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + alertSource;
+        } else {
+            strSelect = strSelect + " AND " + alertSource;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryDomainNameCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "ca - non sensitive":
+                domainName = "DOMAIN_NAME ='CA - Non Sensitive'";
+                break;
+            case "ca - sensitive":
+                domainName = "DOMAIN_NAME ='CA - Sensitive'";
+                break;
+            case "uar – escalated bh":
+                domainName = "DOMAIN_NAME ='UAR – Escalated BH'";
+                break;
+            default:
+                throw new Exception("Exception: Type/sub-type not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryStatusCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "new":
+                domainName = "STATUS_NAME ='New'";
+                break;
+            case "linked":
+                domainName = "STATUS_NAME ='Linked'";
+                break;
+            case "escalated":
+                domainName = "STATUS_NAME ='Escalated'";
+                break;
+            default:
+                throw new Exception("Exception: Status not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
     }
 }

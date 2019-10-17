@@ -5,7 +5,6 @@
 @EBE000407-160
 @JIRA
 
-
 Feature: EBE000407-160
   Check if changes on New Escalated Alerts L2 section are correctly displayed
 

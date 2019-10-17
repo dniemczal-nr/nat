@@ -12,7 +12,7 @@ Feature: Close an alert (CA - Non sensitive)
     Given I open NetReveal Environment
 
   Scenario: A.2 - Assign to me
-    When I log into NetReveal as "l1_analyst_cb"
+    When I log into NetReveal as "l1_analyst_commercial"
     And At Home Page I switch to "New Alerts L1" tab
     And I select the first alert from New Alerts L1
     And I am on Alert Details Page and I assign the alert to myself

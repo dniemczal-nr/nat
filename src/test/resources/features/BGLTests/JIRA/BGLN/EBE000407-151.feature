@@ -5,7 +5,6 @@
 @EBE000407-151
 @JIRA
 
-
 Feature: EBE000407-151
   Check if changes on QA Alerts section are correctly displayed
 

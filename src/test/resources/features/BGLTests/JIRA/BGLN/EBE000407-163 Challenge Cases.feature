@@ -5,7 +5,6 @@
 @EBE000407-163
 @JIRA
 
-
 Feature: EBE000407-163 on Challenge Cases
   Check if changes on Challenge Cases section are correctly displayed
 

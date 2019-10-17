@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-
 public class InboxPage extends CommonNetRevealPage<InboxPage> {
     public static InboxPage initInboxPage() {
         return new InboxPage().get();
@@ -30,7 +29,6 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     @FindBy(xpath = "//table[@id=\"EIM_DetailsNotificationLinkedCases_interactiveListTable\"]/tbody")
     private WebElement linkedCasesTable;
 
-
     public void selectFirstNotification() {
         waits.waitForElementToBeClickableAndClick(firstNotificationLink);
     }
@@ -45,6 +43,7 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
         return getCurrentNotification().equals(notification);
     }
 
+    //todo, universalization of the method for more/less than 5 cases
     public boolean isAssignedCasesAreCorrect(ArrayList<String> listToCompare) {
         waits.waitForElementToBeClickableAndClick(linkedToCasesTab);
         waits.waitForElementVisibility(linkedCasesTable);

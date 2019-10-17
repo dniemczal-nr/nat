@@ -5,7 +5,6 @@
 @EBE000407-163
 @JIRA
 
-
 Feature: EBE000407-163 on 4 Eye Cases
   Check if changes on 4 Eye Cases section are correctly displayed
 

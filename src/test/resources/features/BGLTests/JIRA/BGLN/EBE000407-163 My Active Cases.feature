@@ -5,7 +5,6 @@
 @EBE000407-163
 @JIRA
 
-
 Feature: EBE000407-163 on My Active Cases
   Check if changes on My Active Cases section are correctly displayed
 

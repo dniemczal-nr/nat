@@ -4,7 +4,6 @@
 @FORTIS
 @EBE000407-81
 
-
 Feature: EBE000407-81
   After mass assigning couple of cases to user only one notification is visible in Notification inbox
   with all assigned cases.

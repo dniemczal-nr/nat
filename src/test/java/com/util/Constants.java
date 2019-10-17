@@ -19,9 +19,6 @@ public class Constants {
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
 
-
-
-
     public static final String sUserDataAMLOptimalisationUsername = "userDataAMLOptimalisationUsername";
     public static final String sUserDataAMLOptimalisationPassword = "userDataAMLOptimalisationPassword";
     public static final String sUserDataAMLOptimalisationAnalystBasicUsername = "userDataAMLOptimalisationAnalystBasicUsername";

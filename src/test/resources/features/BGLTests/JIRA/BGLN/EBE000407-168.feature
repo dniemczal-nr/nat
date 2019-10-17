@@ -5,7 +5,6 @@
 @EBE000407-168
 @JIRA
 
-
 Feature: EBE000407-168
   Check if changes on Search Alerts screen are correctly displayed
 

@@ -27,7 +27,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1406,7 +1405,11 @@ public class StepDefs {
     public void iSearchForAndSelectTheAlertOnNewAlertsL1() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
-        homePage.selectAlertFromNewAlertsL1(alertId);
+        if (!alertId.isEmpty()) {
+            homePage.selectAlertFromNewAlertsL1(alertId);
+        }
+        ArrayList<String> alertIdList = scenarioDataContainer.getScenarioContainerArrayList();
+        homePage.selectAlertFromNewAlertsL1(alertIdList);
     }
 
     @When("^I search for and select the alert on New Escalated Automated Alerts L2$")
@@ -1578,8 +1581,8 @@ public class StepDefs {
         alertDetailsManualPage.clickUnlinkActionButton();
     }
 
-    @Then("^I am on Alert Details Page$")
-    public void iAmOnAlertDetailsPage() {
+    @Then("^I am on Alert Details Page and I  save alert ID in data container$")
+    public void iAmOnAlertDetailsPageAndISaveAlertIdInDataContainer() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
     }
@@ -1802,56 +1805,23 @@ public class StepDefs {
         }
     }
 
-    @When("^I find in database alert: ca non sensitive, automated, customer; no ongoing cases, with Fs incident "
-            + "no employee of a bank$")
-    public void iFindInDatabaseAlertCaNonSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfBank() {
+    @When("^I find in database alert:$")
+    public void iFindInDatabaseAlert(DataTable dataTable) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        try {
-            String alertId = databaseConnection.
-                    getAlertCaNonSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfBank();
-            scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
+                databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
+        throw new SQLException();
     }
 
-    @When("^I find in database alert: ca sensitive, automated, customer; no ongoing cases, with Fs incident "
-            + "no employee of a bank$")
-    public void iFindInDatabaseAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfBank() {
+    @When("^I find in database alerts:$")
+    public void iFindInDatabaseAlerts(DataTable dataTable) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        try {
-            String alertId = databaseConnection.
-                    getAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentNoEmployeeOfBank();
-            scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
-        } catch (SQLException e) {
-            e.printStackTrace();
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        scenarioDataContainer.setScenarioContainerArrayList(databaseConnection.
+                    getAlertIdListFromAlertsListViewWithConditions(map));
+        throw new SQLException();
         }
-    }
-
-    @When("^I find in database alert: ca sensitive, automated, customer; no ongoing cases, with Fs incident, "
-            + "employee of a bank$")
-    public void iFindInDatabaseAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentEmployeeOfBank() {
-        DatabaseConnection databaseConnection = new DatabaseConnection();
-        try {
-            String alertId = databaseConnection.
-                    getAlertCaSensitiveAutomatedCustomerNoOngoingCasesWithFsIncidentEmployeeOfBank();
-            scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @When("^I find in database alert: UAR – Escalated BH domain$")
-    public void iFindInDatabaseAlertUAREscalatedBHDomain() {
-        DatabaseConnection databaseConnection = new DatabaseConnection();
-        try {
-            String alertId = databaseConnection.
-                    getAlertUarEscalatedBhDomain();
-            scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
 
     @When("^I am on Search Case Page and search and select matching case using caseName$")
     public void iAmOnSearchCasePageAndSearchAndSelectMatchingCaseUsingCaseName() throws Exception {
@@ -1893,14 +1863,13 @@ public class StepDefs {
         assertThat(eimInvestigatorUserGuidePage.isPdfInUrl()).isTrue();
     }
 
-    @And("^I am on notifications inbox page and I open first notification$")
+    @When("^I am on notifications inbox page and I open first notification$")
     public void iAmOnNotificationsInboxPageAndIOpenFirstNotification() {
         InboxPage inboxPage = InboxPage.initInboxPage();
         inboxPage.selectFirstNotification();
-
     }
 
-    @And("^I am on notification inbox page and I assert that notification text is correct:$")
+    @Then("^I am on notification inbox page and I assert that notification text is correct:$")
     public void iAmOnNotificationInboxPageAndIAssertThatNotificationTextIsCorrect(DataTable dataTable) {
         InboxPage inboxPage = InboxPage.initInboxPage();
         List<String> list = dataTable.asList(String.class);
@@ -1908,11 +1877,11 @@ public class StepDefs {
 
     }
 
-    @And("^I am  on notification inbox page and I assert that assigned cases are correct$")
+    @Then("^I am  on notification inbox page and I assert that assigned cases are correct$")
     public void iAmOnNotificationInboxPageAndIAssertThatAssignedCasesAreCorrect() {
         InboxPage inboxPage = InboxPage.initInboxPage();
         ScenarioDataContainer scenarioDataContainer = new ScenarioDataContainer();
-        ArrayList<String> listToCompare = scenarioDataContainer.getArrayList();
+        ArrayList<String> listToCompare = scenarioDataContainer.getScenarioContainerArrayList();
         assertThat(inboxPage.isAssignedCasesAreCorrect(listToCompare)).isTrue();
     }
 
@@ -1946,10 +1915,10 @@ public class StepDefs {
         }
     }
 
-    @And("^At Report Builder Page I check are the following options available:$")
-    public void atReportBuilderPageICheckAreTheFollowingOptionsAvailable(DataTable dt) throws Exception {
+    @Then("^At Report Builder Page I check are the following options available:$")
+    public void atReportBuilderPageICheckAreTheFollowingOptionsAvailable(DataTable dataTable) throws Exception {
         reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-        List<Map<String, String>> data = dt.asMaps(String.class, String.class);
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
         assertThat(reportBuilderPage.areReportOptionsAvailable(data)).isTrue();
     }
 
@@ -1975,6 +1944,7 @@ public class StepDefs {
             assertThat(createAlertPage.isOptionVisibleInDomainTypeDropdown(option)).isTrue();
         }
     }
+
     @Then("^I am on create case page and I assert that domain dropdown contains only options:$")
     public void iAmOnCreateCasePageAndAssertThatDomainDropdownContainsOnlyOptions(DataTable dataTable) {
         createCasePage = CreateCasePage.initCreateCasePage();
@@ -2018,7 +1988,7 @@ public class StepDefs {
         }
     }
 
-    @And("^I am on Alert Details Page and I edit:$")
+    @When("^I am on Alert Details Page and I edit:$")
     public void iAmOnAlertDetailsPageAndIEdit(DataTable dataTable) throws Exception {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         Map<String, String> properties = dataTable.asMap(String.class, String.class);
@@ -2037,5 +2007,4 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.userCanNotPerformAnyAction()).isTrue();
     }
-
 }

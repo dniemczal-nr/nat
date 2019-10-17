@@ -5,7 +5,6 @@
 @EBE000407-150
 @JIRA
 
-
 Feature: EBE000407-150
   Check if changes on My Active Alerts section are correctly displayed
 

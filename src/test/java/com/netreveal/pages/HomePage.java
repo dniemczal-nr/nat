@@ -187,7 +187,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_EIM_WorkloadL1_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AlertId_2_2_3_filterCell_0")
     private WebElement workloadL1AlertIdInputSearch;
 
-    @FindBy(xpath = "//td[contains(@id,'Status')]/span/button/span[1]")
+    @FindBy(xpath = "//td[contains(@id,'Status')]/span/button@class="
+            + "'ui-button ui-widget ui-button-icon-only ui-corner-right ui-button-icon ui-combobox-button']")
     private WebElement workloadL2L3StatusDropdownButton;
 
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
@@ -210,6 +211,16 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
+    public void selectAlertFromNewAlertsL1(ArrayList<String> alertId) throws Exception {
+        if (isAlertOnTheList(alertId.get(0), newAlertsL1TabDiv)) {
+            WebElement alert = newAlertsL1TabDiv.findElement(
+                    By.xpath(".//a[contains(text(),'" + alertId.get(0) + "')]"));
+            waits.waitForElementToBeClickableAndClick(alert);
+        } else {
+            throw new Exception("Could now find alert on New Alerts L1 List!");
+        }
+    }
+
     public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
             WebElement alert = newEscalatedAutomatedAlertsL2Div.findElement(
@@ -219,11 +230,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             throw new Exception("Could now find alert on New Escalated Automated Alerts L2 List!");
         }
     }
+    //todo refactor methods that selectAlert form table/queue --> arrayList version  + checking if alert is blocked
 
     public void linkSelectedAlertToNewCaseOnNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
             WebElement alertCheckbox = driver.findElement(
-                    By.xpath("//tbody/tr[td[3][. = '" + alertId + "']]/td[1]/input"));
+                    By.xpath("//tbody/tr[td[@class='cell_F_AML_HomePageAlertIdentifier']]/td/input[@type='checkbox']"));
             waits.waitForElementToBeClickableAndClick(alertCheckbox);
             waits.waitForElementToBeClickableAndClick(linkAlertsToANewCaseButton);
         } else {
@@ -234,7 +246,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public void linkSelectedAlertToNewCaseOnNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
             WebElement alertCheckbox = driver.findElement(
-                    By.xpath("//tbody/tr[td[3][. = '" + alertId + "']]/td[1]/input"));
+                    By.xpath("//tbody/tr[td[@class='cell_F_AML_HomePageAlertIdentifier']]/td/input[@type='checkbox']"));
             waits.waitForElementToBeClickableAndClick(alertCheckbox);
             waits.waitForElementToBeClickableAndClick(linkAlertsToANewCaseButton);
         } else {
@@ -299,7 +311,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         if (alerts.isEmpty()) {
             throw new Exception("ERROR: New Alerts L1 table contains no alerts or the program couldn't find any!");
         }
-
         String alertId = alerts.get(0).getText();
         alerts.get(0).click();
         return alertId;
@@ -490,7 +501,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
         caseNameFourEyesCasesInputSearch.clear();
         caseNameFourEyesCasesInputSearch.sendKeys(caseName);
-
         waits.waitForElementVisibility(fourEyesCasesTabBody);
         try {
             return fourEyesCasesTabBody.findElement(
@@ -569,50 +579,45 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public boolean isButtonDisplayed(String button) {
-        WebElement buttonName;
         switch (button.toLowerCase()) {
             case "link to minor group":
-                buttonName = linkToMinorGroupButton;
-                return utils.isElementPresent(buttonName);
+                return utils.isElementPresent(linkToMinorGroupButton);
             case "add to minor group":
-                buttonName = addToMinorGroupButton;
-                return utils.isElementPresent(buttonName);
+                return utils.isElementPresent(addToMinorGroupButton);
             case "send email":
-                buttonName = sendEmailButton;
-                return utils.isElementPresent(buttonName);
+                return utils.isElementPresent(sendEmailButton);
             default:
                 return false;
         }
     }
 
     public boolean isFieldDisplayed(String sectionName, String field) {
-        WebElement fieldName;
         waitForTableBodyVisibility(sectionName);
         switch (field.toLowerCase()) {
             case "business line":
-                fieldName = businessLineTableField;
-                if (!utils.isElementPresent(fieldName)) {
-                    fieldName = businessLineTableQueueVersionField;
+                if (!utils.isElementPresent(businessLineTableField)) {
+                    return utils.isElementPresent(businessLineTableQueueVersionField);
+                } else {
+                    return utils.isElementPresent(businessLineTableField);
                 }
-                return utils.isElementPresent(fieldName);
             case "branch":
-                fieldName = branchTableField;
-                if (!utils.isElementPresent(fieldName)) {
-                    fieldName = branchTableQueueVersionField;
+                if (!utils.isElementPresent(branchTableField)) {
+                    return utils.isElementPresent(branchTableQueueVersionField);
+                }else {
+                    return utils.isElementPresent(branchTableField);
                 }
-                return utils.isElementPresent(fieldName);
             case "market":
-                fieldName = marketTableField;
-                if (!utils.isElementPresent(fieldName)) {
-                    fieldName = marketTableQueueVersionField;
+                if (!utils.isElementPresent(marketTableField)) {
+                    return utils.isElementPresent(marketTableQueueVersionField);
+                }else {
+                    return utils.isElementPresent(marketTableField);
                 }
-                return utils.isElementPresent(fieldName);
             case "business group":
-                fieldName = businessGroupTableField;
-                if (!utils.isElementPresent(fieldName)) {
-                    fieldName = businessGroupTableQueueVersionField;
+                if (!utils.isElementPresent(businessGroupTableField)) {
+                    return utils.isElementPresent(businessGroupTableQueueVersionField);
+                }else {
+                    return utils.isElementPresent(businessGroupTableField);
                 }
-                return utils.isElementPresent(fieldName);
             default:
                 return false;
         }
@@ -704,7 +709,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             caseNameList.add(caseNameWebElementsList.get(i).getText());
         }
         ScenarioDataContainer scenarioDataContainer = new ScenarioDataContainer();
-        scenarioDataContainer.setArrayList(caseNameList);
+        scenarioDataContainer.setScenarioContainerArrayList(caseNameList);
     }
 
     public void clickAssignToUserButton() {
@@ -734,5 +739,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
+
 
 }

@@ -5,7 +5,6 @@
 @EBE000407-152
 @JIRA
 
-
 Feature: EBE000407-152
   Check if changes on QA Flagging section are correctly displayed
 

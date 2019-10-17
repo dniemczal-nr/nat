@@ -17,7 +17,10 @@ Feature: L1 Analyst, search --> assign to me -->request for information-->info r
     Given I open NetReveal Environment
 
   Scenario: L1 Analyst, search --> assign to me -->request for information-->info received-->close
-    When I find in database alert: ca non sensitive, status new, customer; no ongoing cases, with Fs no EoB
+    When I find in database alerts:
+      | Type/sub-type  | CA - Non Sensitive   |
+      | Status  | New   |
+
     And I log into NetReveal as "l1_analyst_commercial"
     When I am on Main Menu
     And I open menu item: "My Work->Home"

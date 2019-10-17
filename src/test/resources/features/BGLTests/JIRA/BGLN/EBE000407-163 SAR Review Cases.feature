@@ -5,7 +5,6 @@
 @EBE000407-163
 @JIRA
 
-
 Feature: EBE000407-163 on SAR Review Cases
   Check if changes on SAR Review Cases section are correctly displayed
 

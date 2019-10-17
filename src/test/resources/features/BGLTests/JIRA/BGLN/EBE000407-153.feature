@@ -5,7 +5,6 @@
 @EBE000407-153
 @JIRA
 
-
 Feature: EBE000407-153
   Check if changes on Workload L1 section are correctly displayed
 

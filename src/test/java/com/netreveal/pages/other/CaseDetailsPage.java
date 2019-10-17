@@ -23,6 +23,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_CaseEntitiesRelatedAlertstab")
     private WebElement relatedAlertsTab;
 
+    @FindBy(xpath = "//table[@id=\"EIM_CaseEntitiesRelatedAlerts_interactiveListTable\"]/tbody")
+    private WebElement relatedAlertsTable;
+
     @FindBy(id = "EIM_CaseEntitiesAlertstab")
     private WebElement currentAlertsTab;
 
@@ -164,6 +167,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "F_EIM_CaseFiscalFlagUpdatePopupF_EIM_TFFlagSave10_spanicon")
     private WebElement fiscalFlagSaveButton;
 
+    @FindBy(xpath = "div[contains(text(),'Processing...') or contains(text(),'En traitement...')]")
+    private WebElement processing;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -176,10 +182,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void selectTheFirstRelatedAlert() throws Exception {
         waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
         waits.waitForElementVisibility(
-                By.xpath("//table[@id=\"EIM_CaseEntitiesRelatedAlerts_interactiveListTable\"]/tbody"));
-        List<WebElement> relatedAlerts = driver.findElements(
-                By.xpath("//table[@id=\"EIM_CaseEntitiesRelatedAlerts_interactiveListTable\"]/tbody"
-                        + "//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
+                relatedAlertsTable);
+        List<WebElement> relatedAlerts = relatedAlertsTable.findElements(
+                By.xpath("//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
         if (relatedAlerts.isEmpty()) {
             throw new Exception("List of Related Alerts contains no rows!");
         }
@@ -188,15 +193,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectTheFirstCurrentAlert() throws Exception {
         waits.waitForElementToBeClickableAndClick(currentAlertsTab);
-        waits.waitForElementVisibility(
-                By.xpath("//table[@id=\"EIM_CaseEntitiesAlerts_interactiveListTable\"]/tbody"));
-        List<WebElement> relatedAlerts = driver.findElements(
-                By.xpath("//table[@id=\"EIM_CaseEntitiesAlerts_interactiveListTable\"]/tbody"
-                        + "//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
-        if (relatedAlerts.isEmpty()) {
-            throw new Exception("List of Related Alerts contains no rows!");
+        waits.waitForElementVisibility(currentAlertsTable);
+        List<WebElement> currentAlerts = currentAlertsTable.findElements(
+                By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
+        if (currentAlerts.isEmpty()) {
+            throw new Exception("List of Current Alerts contains no rows!");
         }
-        waits.waitForElementToBeClickableAndClick(relatedAlerts.get(0));
+        waits.waitForElementToBeClickableAndClick(currentAlerts.get(0));
     }
 
     public void click4EyeActionButton() {
@@ -416,7 +419,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
         while (utils.isElementPresent(currentAlertsTableNextButton)) {
             waits.waitForElementToBeClickableAndClick(currentAlertsTableNextButton);
-            waits.waitForElementInvisibility(By.xpath("//div[contains(text(),'Processing...')]"));
+            waits.waitForElementInvisibility(processing);
             waits.waitForElementVisibility(currentAlertsTable);
             numberOfAlertsOnPage = currentAlertsTable.findElements(
                     By.xpath("//td[@class='" + propertyColumnClassName + "']")).size();
@@ -436,39 +439,28 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public boolean verifyLinkedAlertsPropertiesOnCaseDetailsPage(Map<String, String> expectedData) throws Exception {
         boolean alertCorrect = true;
         String propertyColumnClassName;
-        ArrayList<String> propertyList =  new ArrayList<>();
+        ArrayList<String> propertyList = new ArrayList<>();
         HashSet<String> uniqueSet = new HashSet<String>();
         for (String key : expectedData.keySet()) {
             switch (key.toLowerCase()) {
                 case "status":
                     propertyColumnClassName = " STATUS_RESOURCE_KEY";
-                    propertyList = collectLinkedAlertsPropertyOnCaseDetailsPage(propertyColumnClassName);
-                    uniqueSet.addAll(propertyList);
-                    if (!(uniqueSet.size() == 1 && uniqueSet.contains(expectedData.get(key)))) {
-                        alertCorrect = alertCorrect && false;
-                    }
                     break;
                 case "assigned to":
                     propertyColumnClassName = " ASSIGNED_TO";
-                    propertyList = collectLinkedAlertsPropertyOnCaseDetailsPage(propertyColumnClassName);
-                    uniqueSet.addAll(propertyList);
-                    if (!(uniqueSet.size() == 1 && uniqueSet.contains(expectedData.get(key)))) {
-                        alertCorrect = alertCorrect && false;
-                    }
                     break;
                 case "type/sub-type":
                     propertyColumnClassName = " DOMAIN_CODE";
-                    propertyList = collectLinkedAlertsPropertyOnCaseDetailsPage(propertyColumnClassName);
-                    uniqueSet.addAll(propertyList);
-                    if (!(uniqueSet.size() == 1 && uniqueSet.contains(expectedData.get(key)))) {
-                        alertCorrect = alertCorrect && false;
-                    }
                     break;
                 default:
                     throw new Exception("Exception: Property not recognised!");
             }
+            propertyList = collectLinkedAlertsPropertyOnCaseDetailsPage(propertyColumnClassName);
+            uniqueSet.addAll(propertyList);
+            if (!(uniqueSet.size() == 1 && uniqueSet.contains(expectedData.get(key)))) {
+                alertCorrect = alertCorrect && false;
+            }
         }
-
         return alertCorrect;
     }
 

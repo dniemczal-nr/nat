@@ -5,7 +5,6 @@
 @EBE000407-163
 @JIRA
 
-
 Feature: EBE000407-163 on Workload L2/L3
   Check if changes on Workload L2/L3 section are correctly displayed
 

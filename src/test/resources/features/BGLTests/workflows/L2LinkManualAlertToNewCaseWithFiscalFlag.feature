@@ -5,8 +5,7 @@
 @BGLN
 @workflow
 @EBE000407-181
-
-
+  
 Feature: L2, link manual alert (L1) with fiscal flag to new case
   Description: L2, link manual alert (L1) with fiscal flag to new case
 

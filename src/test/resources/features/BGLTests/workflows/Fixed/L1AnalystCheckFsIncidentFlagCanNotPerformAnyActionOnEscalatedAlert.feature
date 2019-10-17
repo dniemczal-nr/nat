@@ -8,8 +8,6 @@
 @EBE000407-214
 @EBE000407-218
 
-
-
 Feature: L1 Analyst, check Fs Incident flag, can not perform any action
   Alert requirements for EBE000407-213: CA Sensitive, customer has no ongoing case customer case,
   no Fs incident customer, no employee of the bank customer(noEOB customer)

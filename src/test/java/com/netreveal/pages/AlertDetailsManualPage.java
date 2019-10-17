@@ -347,28 +347,28 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         for (String key : expectedData.keySet()) {
             switch (key.toLowerCase()) {
                 case "status":
-                    alertCorrect = alertCorrect && verifyAlertStatus(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertStatus, expectedData.get(key));
                     break;
                 case "assigned to":
-                    alertCorrect = alertCorrect && verifyAlertAssignee(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertAssignee, expectedData.get(key));
                     break;
                 case "type/sub-type":
-                    alertCorrect = alertCorrect && verifyAlertTypeSubtype(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertTypeSubtype, expectedData.get(key));
                     break;
                 case "rapat flag":
-                    alertCorrect = alertCorrect && verifyAlertRapatFlag(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertRapatFlag, expectedData.get(key));
                     break;
                 case "priority flag":
-                    alertCorrect = alertCorrect && verifyAlertPriorityFlag(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertPriorityFlag, expectedData.get(key));
                     break;
                 case "tf flag":
-                    alertCorrect = alertCorrect && verifyAlertTfFlag(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertTfFlag, expectedData.get(key));
                     break;
                 case "fiscal flag":
-                    alertCorrect = alertCorrect && verifyAlertTfFlag(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertFiscalFlag, expectedData.get(key));
                     break;
                 case "fs incident flag":
-                    alertCorrect = alertCorrect && verifyAlertFsIncidentFlag(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertFsFlag, expectedData.get(key));
                     break;
                 default:
                     throw new Exception("Exception: Property not recognised!");
@@ -377,74 +377,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return alertCorrect;
     }
 
-    private boolean verifyAlertStatus(String expectedStatus) {
-        waits.waitForElementVisibility(alertStatus);
-        return alertStatus.getText().matches(expectedStatus);
-    }
-
-    private boolean verifyAlertAssignee(String expectedAssignee) {
+    private boolean verifyAlertProperty(WebElement propertyType,String flagExpectedValue) {
         try {
-            waits.waitForElementVisibility(alertAssignee, 1);
-        } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
-        }
-        waits.waitForElementVisibility(alertAssignee);
-        return alertAssignee.getText().matches(expectedAssignee);
-    }
-
-    private boolean verifyAlertRapatFlag(String expectedRapatFlag) {
-        try {
-            waits.waitForElementVisibility(alertRapatFlag, 1);
+            waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
         }
-        waits.waitForElementVisibility(alertRapatFlag);
-        return alertRapatFlag.getText().matches(expectedRapatFlag);
-    }
-
-    private boolean verifyAlertTfFlag(String expectedTfFlag) {
-        try {
-            waits.waitForElementVisibility(alertTfFlag, 1);
-        } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
-        }
-        waits.waitForElementVisibility(alertTfFlag);
-        return alertTfFlag.getText().matches(expectedTfFlag);
-    }
-
-    private boolean verifyAlertFsIncidentFlag(String expectedFslag) {
-        try {
-            waits.waitForElementVisibility(alertFsFlag, 1);
-        } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
-        }
-        waits.waitForElementVisibility(alertFsFlag);
-        return alertFsFlag.getText().matches(expectedFslag);
-    }
-
-    private boolean verifyAlertFiscalFlag(String expectedTfFlag) {
-        try {
-            waits.waitForElementVisibility(alertFiscalFlag, 1);
-        } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
-        }
-        waits.waitForElementVisibility(alertFiscalFlag);
-        return alertFiscalFlag.getText().matches(expectedTfFlag);
-    }
-
-    private boolean verifyAlertPriorityFlag(String expectedPriorityFlag) {
-        try {
-            waits.waitForElementVisibility(alertPriorityFlag, 1);
-        } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
-        }
-        waits.waitForElementVisibility(alertPriorityFlag);
-        return alertPriorityFlag.getText().matches(expectedPriorityFlag);
-    }
-
-    private boolean verifyAlertTypeSubtype(String expectedType) {
-        waits.waitForElementVisibility(alertTypeSubtype);
-        return alertTypeSubtype.getText().matches(expectedType);
+        waits.waitForElementVisibility(propertyType);
+        return propertyType.getText().matches(flagExpectedValue);
     }
 
     public void clickCloseAlertKeyActionButton() {

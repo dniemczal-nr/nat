@@ -5,7 +5,6 @@
 @EBE000407-157
 @JIRA
 
-
 Feature: EBE000407-157
   Check if changes on New Alerts L1 section are correctly displayed
 

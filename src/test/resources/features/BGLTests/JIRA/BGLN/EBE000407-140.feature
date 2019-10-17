@@ -5,7 +5,6 @@
 @EBE000407-140
 @JIRA
 
-
 Feature: EBE000407-140
   Check if Exemption Summary Screens are displayed
 
