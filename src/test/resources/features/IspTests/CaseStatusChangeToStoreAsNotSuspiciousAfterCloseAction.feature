@@ -22,8 +22,6 @@ Feature: Change Case Status Per User
     And I select key action type: "Close" depending on the status "Case QA"
     And I enter the comment on Action Comment Section for action "Close" on Case Details Page
     Then The Case status should be: "Stored as Not Suspicious"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user              |
@@ -37,7 +35,6 @@ Feature: Change Case Status Per User
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    And I am logging out
 
     Examples:
       | user                           |
@@ -55,8 +52,6 @@ Feature: Change Case Status Per User
     And I am searching for all Cases in status "Case QA" on All Cases Page
     And I am clicking on Case Name to see Case Details
     Then I am not able to select key action type: "Close"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                    |

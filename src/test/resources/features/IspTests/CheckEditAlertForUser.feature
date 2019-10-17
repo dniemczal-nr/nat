@@ -18,8 +18,6 @@ Feature: Edit an Alert - Workflow QA.
     And I open menu item: "Group Work->All Alerts"
     And I am searching default alerts
     And I "am" able to edit an alert on All Alerts screen
-    And I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user        |
@@ -34,8 +32,6 @@ Feature: Edit an Alert - Workflow QA.
     And I open menu item: "Group Work->All Alerts"
     And I am searching default alerts
     And I "am not" able to edit an alert on All Alerts screen
-    And I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                           |

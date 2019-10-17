@@ -26,15 +26,13 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" without open Supplementary Attributes Section
     Then I assert that Case with correct ID is displayed
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user        | status                     |
       | admin       | Proposed as Not Suspicious |
-#      | admin       | Proposed as Suspicious     |
-#      | aml_officer | Proposed as Not Suspicious |
-#      | aml_officer | Proposed as Suspicious     |
+      | admin       | Proposed as Suspicious     |
+      | aml_officer | Proposed as Not Suspicious |
+      | aml_officer | Proposed as Suspicious     |
 
 
   @AML_CASE_WORKFLOW_ACTION_14
@@ -43,7 +41,6 @@ Feature: Change Case Status Per User
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    And I am logging out
 
     Examples:
       | user                           |
@@ -61,8 +58,6 @@ Feature: Change Case Status Per User
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
     Then I am not able to select key action type: "Store as Not Suspicious"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                    | status                     |

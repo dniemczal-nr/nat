@@ -20,8 +20,6 @@ Feature: Assign an Alert - Workflow QA.
     And I am searching for all alerts in status "New"
     And I assign one of alerts to me on All Alerts screen
     And I see successfully created or assigned Manual Alert with alert ID, status: "Assigned" and description on Manual Alert Details screen
-    And I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user        |
@@ -35,10 +33,9 @@ Feature: Assign an Alert - Workflow QA.
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts in status "New"
+    And I am searching for all alerts in status "New" on All Alerts Page
     And I am not able to assign one of alerts to me on All Alerts screen
     And I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                           |

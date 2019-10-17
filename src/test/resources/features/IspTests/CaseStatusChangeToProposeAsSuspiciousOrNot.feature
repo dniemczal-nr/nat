@@ -22,8 +22,6 @@ Feature: Change Case Status Per User
     And I select key action type: "<action type>" depending on the status "<action type>"
     And I enter the comment on Action Comment Section for action "<action type>" on Case Details Page
     Then The Case status should be: "<action type>"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user        | action type               |
@@ -44,7 +42,6 @@ Feature: Change Case Status Per User
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    And I am logging out
 
     Examples:
       | user                           |
@@ -63,8 +60,6 @@ Feature: Change Case Status Per User
     And I am searching for all Cases in status "Under Investigation" on All Cases Page
     And I am clicking on Case Name to see Case Details
     Then I am not able to select key action type: "<action type>"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                    | action type                |

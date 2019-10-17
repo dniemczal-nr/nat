@@ -12,8 +12,6 @@ Feature: NetReveal login permission procedure tests per user
   Scenario Outline: A test for NetReveal Login and Logout
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I am logging out
-    Then I am on the NetReveal LoginPage
 
     Examples:
       | user                           |

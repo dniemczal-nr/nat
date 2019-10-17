@@ -16,20 +16,17 @@ Feature: Assign To Me Case Per User
   Scenario Outline: Checking if user with permissions can perform action 'Assign To Me'
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I insert new Case in status "<status>"
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Assign To Me text to assign Case
     Then I assert that Case is Assigned to "<assignment>"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user        | status                     | assignment      |
       | aml_officer | Proposed as Suspicious     | ISP AML Officer |
-#      | aml_officer | Proposed as Not Suspicious | ISP AML Officer |
-#      | admin       | Proposed as Suspicious     | admin lastname  |
-#      | admin       | Proposed as Not Suspicious | admin lastname  |
+      | aml_officer | Proposed as Not Suspicious | ISP AML Officer |
+      | admin       | Proposed as Suspicious     | admin lastname  |
+      | admin       | Proposed as Not Suspicious | admin lastname  |
 
 
   @AML_CASE_WORKFLOW_ACTION_4
@@ -38,7 +35,6 @@ Feature: Assign To Me Case Per User
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    And I am logging out
 
     Examples:
       | user                           |
@@ -55,8 +51,6 @@ Feature: Assign To Me Case Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     Then I am not able to assign cases to me accessed from a All Cases Page
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                    | status                     |

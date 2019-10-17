@@ -33,8 +33,6 @@ Feature: Change Case Status Per User
     Then I assert that entities that are linked to the selected alert are also linked to the case
     And I am going back to current Alert
     Then I asset that Alert status is "Linked"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user  | status   | checkbox1          | checkbox2          |

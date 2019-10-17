@@ -18,8 +18,6 @@ Feature: Create an Alert - Workflow QA.
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I choose group: "AML Quality Assurance Group", fill description: "An alert description" and score: "1"
     And I see successfully created or assigned Manual Alert with alert ID, status: "Assigned" and description on Manual Alert Details screen
-    And I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                           |
@@ -35,7 +33,6 @@ Feature: Create an Alert - Workflow QA.
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I "am not" able to create a manual alert on the home page
-    Then I am logging out
 
     Examples:
       | user                         |
