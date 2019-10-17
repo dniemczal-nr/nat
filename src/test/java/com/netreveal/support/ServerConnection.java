@@ -17,7 +17,7 @@ import java.util.List;
 
 public class ServerConnection {
 
-    public void startBatchProcessingForExternalAlerts(boolean isFileCorrect) throws Exception {
+    public void startBatchProcessingForExternalAlerts() throws Exception {
         SSHClient ssh = new SSHClient();
         SFTPClient sftp = null;
         try {
@@ -28,7 +28,7 @@ public class ServerConnection {
             downloadEndOfDayFileFromServer(sftp);
             String endOfDay = getEndOfDayValueFromFile();
             String newEndOfDay = getNewEndOfDateValue(endOfDay);
-            pushExternalAlertsFileToServer(sftp, isFileCorrect, newEndOfDay);
+            pushExternalAlertsFileToServer(sftp, newEndOfDay);
             updateEndOfDayFile(newEndOfDay);
             pushEndOfDayFileToServer(sftp);
         } finally {
@@ -73,15 +73,10 @@ public class ServerConnection {
         Files.write(Paths.get("target/endofday.txt"), (endOfDay + "\n").getBytes());
     }
 
-    private void pushExternalAlertsFileToServer(SFTPClient sftp, boolean isFileCorrect, String endOfDay)
+    private void pushExternalAlertsFileToServer(SFTPClient sftp, String endOfDay)
             throws IOException {
-        if (isFileCorrect) {
-            sftp.put("./src/test/resources/testFiles/EXTERNAL_ALERT_OK.txt",
-                    "/opt/BGL_FRONT/data/acquisition/waiting/EXTERNAL_ALERT_" + endOfDay + ".txt");
-        } else {
-            sftp.put("./src/test/resources/testFiles/EXTERNAL_ALERT_BAD.txt",
-                    "/opt/BGL_FRONT/data/acquisition/waiting/EXTERNAL_ALERT_" + endOfDay + ".txt");
-        }
+        sftp.put("./target/EXTERNAL_ALERT.txt",
+                "/opt/BGL_FRONT/data/acquisition/waiting/EXTERNAL_ALERT_" + endOfDay + ".txt");
     }
 
     private void pushEndOfDayFileToServer(SFTPClient sftp) throws IOException {
@@ -113,7 +108,7 @@ public class ServerConnection {
 
     private boolean isFileVisibleInDoneDirectory(SFTPClient sftp, String endOfDay) {
         try {
-            sftp.get("/opt/BGL_FRONT/data/acquisition/dome/EXTERNAL_ALERT_" + endOfDay + ".txt",
+            sftp.get("/opt/BGL_FRONT/data/acquisition/done/EXTERNAL_ALERT_" + endOfDay + ".txt",
                     "./target");
             return true;
         } catch (IOException e) {

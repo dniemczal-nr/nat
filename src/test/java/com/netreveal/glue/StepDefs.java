@@ -21,10 +21,7 @@ import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
-import com.netreveal.support.DatabaseConnection;
-import com.netreveal.support.ServerConnection;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -1724,16 +1721,7 @@ public class StepDefs {
 
     @When("^I start generation of external alerts$")
     public void iStartGenerationOfExternalAlerts() throws Throwable {
-        new ServerConnection().startBatchProcessingForExternalAlerts(true);
-    }
-
-    @When("^I start generation of external alerts - file correct: \"(.*)\"$")
-    public void iStartGenerationOfExternalAlertsFileCorrect(String isFileCorrect) throws Exception {
-        if (isFileCorrect.toLowerCase().equals("yes")) {
-            new ServerConnection().startBatchProcessingForExternalAlerts(true);
-        } else {
-            new ServerConnection().startBatchProcessingForExternalAlerts(false);
-        }
+        new ServerConnection().startBatchProcessingForExternalAlerts();
     }
 
     @When("^I wait for files to be processed$")
@@ -1746,11 +1734,30 @@ public class StepDefs {
     }
 
     @Then("^I assert that files were properly processed - file correct: \"(.*)\"$")
-    public void iAssertThatFilesWereProperlyProcessedFileCorrect(String isFileCorrect) throws Exception {
-        if (isFileCorrect.toLowerCase().equals("yes")) {
+    public void iAssertThatFilesWereProperlyProcessedFileCorrect(String fileCorrect) throws Exception {
+        if (fileCorrect.toLowerCase().equals("yes")) {
             assertThat(new ServerConnection().isFileProcessedCorrectly()).isTrue();
         } else {
             assertThat(new ServerConnection().isFileProcessedCorrectly()).isFalse();
+        }
+    }
+
+    @Given("^Prepare external alerts data file$")
+    public void prepareExternalAlertsDataFile() throws SQLException, IOException {
+        String newAlertId = ExternalAlertDataFileBuilder.prepareExternalAlertsBatchFile(
+                (new DatabaseConnection()).getTheHighestExternalAlertId(), true);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, newAlertId);
+    }
+
+    @Given("^Prepare external alerts data file - file correct: \"(.*)\"$")
+    public void prepareExternalAlertsDataFileFileCorrect(String fileCorrect) throws SQLException, IOException {
+        if (fileCorrect.toLowerCase().equals("yes")) {
+            String newAlertId = ExternalAlertDataFileBuilder.prepareExternalAlertsBatchFile(
+                    (new DatabaseConnection()).getTheHighestExternalAlertId(), true);
+            scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, newAlertId);
+        } else {
+            String newAlertId = ExternalAlertDataFileBuilder.prepareExternalAlertsBatchFile(
+                    (new DatabaseConnection()).getTheHighestExternalAlertId(), false);
         }
     }
 }
