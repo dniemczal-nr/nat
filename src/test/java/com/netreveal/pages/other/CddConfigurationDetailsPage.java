@@ -53,6 +53,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
             } else if (utils.isElementPresent(errorMessage) && errorMessage.isDisplayed()) {
                 backButton.click();
                 waits.waitForElementToBeClickableAndClick(manageData);
+                waitForListToLoad();
             }
         }
     }
