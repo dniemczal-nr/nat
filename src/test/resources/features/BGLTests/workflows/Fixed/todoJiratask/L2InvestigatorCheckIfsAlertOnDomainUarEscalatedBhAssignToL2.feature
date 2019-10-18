@@ -29,6 +29,22 @@ Feature: L2 Investigator, search --> assign to me
     And I am on Main Menu
     And I am logging out
 
+  Scenario: L2 Investigator -  link alert to new case - assert domain options
+    When I log into NetReveal as "l2_investigator_commercial"
+    And At Home Page I switch to "New Escalated Alerts L2" tab
+    And I search for and select the alert on New Escalated Alerts L2
+    When I click Link Alert to New Case button from Key Actions
+    Then I am on create case page and I assert that domain dropdown contains only options:
+      | AML - SA Compliance     |
+      | CA - Non Sensitive      |
+      | CA - Sensitive          |
+      | UAR - Other Department  |
+      | UAR - External Triggers |
+      | UAR - Escalated BH      |
+      | UAR Spontaneous         |
+    And I am on Main Menu
+    And I am logging out
+
   Scenario: L2 Investigator - Assign to Me action
     When I log into NetReveal as "l2_investigator_commercial"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
