@@ -30,7 +30,7 @@ Feature: 21 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
-    Then On "<View>" My Alerts screen I don't see "<Action>" button in Matching Alerts section
+    Then I don't see "<Action>" button in Matching Alerts section on "<View>" view on My Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -80,7 +80,7 @@ Feature: 21 Alert Details Screen
       | Status                 | <Status>               |
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
-    Then On the screen I see "Assign" link in Matching Alerts section
+    Then I see "Assign" link in Matching Alerts section
     When I select an unlocked alert without "<Name>" value in Assigned to column
     And I click on "Assign" mass action link
     And I search for "<Name>" Name in Find User section
@@ -94,8 +94,8 @@ Feature: 21 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
-    And On My Active Alerts screen I set Created Between From date to "01/01/2018"
-    Then On My Alerts screen I see TSS alert in status "<Status>"
+    And I set Created Between From date to "01/01/2018" on My Active Alerts screen
+    Then I see TSS alert in status "<Status>" on My Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -140,7 +140,7 @@ Feature: 21 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
-    Then On the screen I don't see "<Action>" link in Matching Alerts section
+    Then I don't see "<Action>" link in Matching Alerts section
     And I am on Main Menu
     And I log out
 
@@ -174,7 +174,7 @@ Feature: 21 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Active Alerts screen view to "<View>"
-    Then On "<View>" My Alerts screen I don't see "<Actions>" button in Matching Alerts section
+    Then I don't see "<Actions>" button in Matching Alerts section on "<View>" view on My Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -221,7 +221,7 @@ Feature: 21 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    Then On My Alerts screen I don't see "<Button>" button in Toolbar section
+    Then I don't see "<Button>" button in Toolbar section on My Alerts screen
     And I am on Main Menu
     And I log out
 

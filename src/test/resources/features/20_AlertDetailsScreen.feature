@@ -38,8 +38,8 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Data Source            | <Data Source>   |
     And I open the first not locked alert from the search results list
-    Then On Alert Details screen I don't see "My Cases button" on toolbar
-    And On Alert Details screen I don't see "Create New Case button" on toolbar
+    Then I don't see "My Cases button" on toolbar on Alert Details screen
+    And I don't see "Create New Case button" on toolbar on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -106,13 +106,12 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Data Source            | <Data Source>   |
     And I open the first not locked alert from the search results list
-    Then On Alert Details screen I don't see "<Button>" button
+    Then I don't see "<Button>" button on Alert Details screen
     And I am on Main Menu
     And I log out
 
     Examples:
       | User                                          | Alert Source | Type/Sub-Type          | Data Source | Button  |
-      | WLM Real-Time L1 Supervisor                   | Real Time    | Filtering Transactions | SWIFT       | Outcome |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Real Time    | Filtering Transactions | SWIFT       | Exclude |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Real Time    | Filtering Transactions | SWIFT       | Exclude |
       | WLM Real-Time L1 Investigator 4-eyes Required | Real Time    | Filtering Transactions | SWIFT       | Exclude |
@@ -144,7 +143,7 @@ Feature: 20 Alert Details Screen
     And I go to Alert Details tab
     And I note down opened alertID
     And I provide outcome "Escalate to L2" for all matches
-    Then On Alert Details screen I see "Escalate" button in Key Actions section
+    Then I see "Escalate" button in Key Actions section on Alert Details Screen
     When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
     Then The alert I've changed the status for is in status "<Status After>"
@@ -184,7 +183,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list
     And I go to Alert Details tab
     And I note down opened alert status
-    Then On Alert Details screen I see "Assign" button in Key Actions section
+    Then I see "Assign" button in Key Actions section on Alert Details screen
     When I go to Search EIM User screen by clicking on Assign button
     And I search for "%admin%" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section
@@ -226,7 +225,7 @@ Feature: 20 Alert Details Screen
     And I go to Alert Details tab
     And I note down opened alertID
     And I provide outcome "NSI - Vessel not Individual" for all matches
-    Then On Alert Details screen I see "Release" button in Key Actions section
+    Then I see "Release" button in Key Actions section on Alert Details screen
     When I go to EIM: screen by clicking on "Release" button
     And I select Get next alert Action on Save and save changes
     And The alert I've changed the status for is in status "<Status After>"

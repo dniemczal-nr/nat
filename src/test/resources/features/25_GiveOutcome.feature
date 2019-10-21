@@ -248,6 +248,6 @@ Feature: 25 Give Outcome
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
     And I open the first not locked alert from the search results list
-    Then On Alert Details screen I don't see "Outcome" button
+    Then I don't see "Outcome" button on Alert Details screen
     When I am on Main Menu
     Then I log out
