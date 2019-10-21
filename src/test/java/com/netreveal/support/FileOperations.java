@@ -12,7 +12,7 @@ public class FileOperations {
     }
 
     public void deleteFolder(String directory) {
-        File dir = new File (directory);
+        File dir = new File(directory);
         dir.delete();
     }
 
