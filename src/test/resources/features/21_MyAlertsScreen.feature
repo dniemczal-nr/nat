@@ -6,7 +6,7 @@
 @Permissions
 @MyAlertsScreen
 
-Feature: 21 Alert Details Screen
+Feature: 21 My Alerts Screen
 
   Background:
     Given I open NetReveal Environment

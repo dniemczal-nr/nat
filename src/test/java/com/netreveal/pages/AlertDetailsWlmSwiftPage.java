@@ -39,10 +39,10 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
             + "//div[(contains(@id, 'sectionContent-section'))]//tr[2]/td[1]/span[2]")
     private WebElement alertsStatus;
 
-    @FindBy(id = "WLM_AlertNotes_EimInt_v46tab")
+    @FindBy(id = "WLM_AlertNotes_EimInt_v46_1tab")
     private WebElement notesTab;
 
-    @FindBy(id = "WLM_AlertNotes_EimInt_v46WLM_Alert_AddNoteBtn_EimInt_v4610_spanicon")
+    @FindBy(id = "WLM_AlertNotes_EimInt_v46_1WLM_Alert_AddNoteBtn_EimInt_v46_110_spanicon")
     private WebElement addNoteIcon;
 
     @FindBy(id = "WLM__Alert_AddNote_EimInt_v46__WLM__Alert_AddNote_Note")
@@ -51,13 +51,13 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM__Alert_AddNote_EimInt_v46WLM__Alert_AddNote_Save_EimInt_v4610_spanicon")
     private WebElement saveNoteButton;
 
-    @FindBy(xpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody")
+    @FindBy(xpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_1_listTable\"]//tbody")
     private WebElement notesTable;
 
-    @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1684_button20")
+    @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1684_button_120_spanicon")
     private WebElement toolbarCreateNewCaseButton;
 
-    @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1683_button50_spanicon")
+    @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1683_button_150")
     private WebElement toolbarMyCases;
 
     @FindBy(id = "outerSectionWLM_AllMatchesOutcome_Popup_1_1")
@@ -78,7 +78,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Exclude_EimInt_v461_spanicon")
     private WebElement excludeButton;
 
-    @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46tab")
+    @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_1tab")
     private WebElement relatedAlertsTab;
 
     @FindBy(xpath = "//table[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable\"]//tbody")
