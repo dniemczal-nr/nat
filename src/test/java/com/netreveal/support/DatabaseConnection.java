@@ -155,16 +155,12 @@ public class DatabaseConnection {
     public String getSwiftRealTimeAlertIdFromDb(String transactionReference) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "with alerting_transaction1 as (select * from alerting_transaction order by id desc)"
-                + "select ah.alert_identifier "
-                + "from "
-                + "alert_header ah "
-                + "alerting_transaction1 at, "
-                + "where "
-                + "at.txn_id = ah.at_message_identifier "
-                + "and at.content like '%20 = "
-                + transactionReference + "%' "
-                + "and rownum = 1";
+        String strSelect = "select ah.alert_identifier from alert_header ah \n"
+                + "join alerting_transaction at on at.txn_id = ah.AT_MESSAGE_IDENTIFIER\n"
+                + "where \n"
+                + "at.content like '%20 = " + transactionReference + "%'\n"
+                + "and rownum = 1\n"
+                + "order by at.ALERT_DATE desc";
         ResultSet rset = stmt.executeQuery(strSelect);
         String dbAlertIdentifier = null;
         while (rset.next()) {
@@ -266,8 +262,8 @@ public class DatabaseConnection {
         return dbBatchName;
     }
 
-    public String getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
-                                                 String valid) throws SQLException {
+    public int getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
+                                                String valid) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "with SMBD_detection1 as (select * from SMBD_detection order by DETECTION_TIMESTAMP desc) "
@@ -284,9 +280,9 @@ public class DatabaseConnection {
                 + valid + "'"
                 + "and rownum = 1";
         ResultSet rset = stmt.executeQuery(strSelect);
-        String resultCount = null;
+        int resultCount = 0;
         while (rset.next()) {
-            resultCount = rset.getString("COUNT(*)");
+            resultCount = rset.getInt("COUNT(*)");
         }
         closeConnection();
         return resultCount;
@@ -320,5 +316,20 @@ public class DatabaseConnection {
         }
         closeConnection();
         return dbAccount;
+    }
+
+    public String getWLMRealTimeAlertStatusFromDb(String alertsID) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "select ws.name from alert_header ah, workflow_statuses ws "
+                + "where ah.alert_identifier = '" + alertsID + "' "
+                + "and ah.ww_status_id = ws.id";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbAlertStatus = null;
+        while (rset.next()) {
+            dbAlertStatus = rset.getString("NAME");
+        }
+        closeConnection();
+        return dbAlertStatus;
     }
 }

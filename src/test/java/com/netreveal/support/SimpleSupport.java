@@ -4,6 +4,8 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
+import static com.util.Config.*;
+
 public class SimpleSupport {
 
     private User user;
@@ -19,12 +21,6 @@ public class SimpleSupport {
             String value = aList.get("value");
             user.setValues(field, value);
         }
-    }
-
-    public static String getXpathForListOfElementInElement(String webElementId) {
-        return ".//table//div[@id='" + webElementId + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
-                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + webElementId
-                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
     }
 
     private AllAlerts allAlerts;
@@ -86,4 +82,20 @@ public class SimpleSupport {
             }
         }
     }
+
+    public static String setUploadDir(String dir) {
+        switch (dir) {
+            case "SMBD acquisition folder":
+                return getNordeaSmbdAcquisitionFolder();
+            case "SMBD bin directory":
+                return getNordeaSmbdBinDirectory();
+            case "SWIFT":
+                return getNordeaQaBatchSwiftMessagesDirectory();
+            case "SEPA":
+                return getNordeaQaBatchSepaMessagesDirectory();
+            default:
+                throw new IllegalArgumentException();
+        }
+    }
+
 }

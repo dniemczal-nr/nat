@@ -1,10 +1,6 @@
 package com.netreveal.pages.menuItems.ServicesManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import net.schmizz.sshj.SSHClient;
-import net.schmizz.sshj.sftp.RemoteResourceInfo;
-import net.schmizz.sshj.sftp.SFTPClient;
-import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -22,12 +18,8 @@ import java.awt.*;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import static com.util.Config.*;
@@ -159,7 +151,6 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         return message;
     }
 
-
     public String getMessageFromFileFromSvn(String filename, String directory) {
         DAVRepositoryFactory.setup();
         String username = getSvnUsername();
@@ -188,82 +179,5 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
         messageTextField.sendKeys(Keys.CLEAR);
         send.click();
-    }
-
-    public void sendRealTimeMessageFromFile(String filename) throws IOException {
-        String testMessageText = new String(Files.readAllBytes(Paths.get(filename)));
-        Toolkit toolkit = Toolkit.getDefaultToolkit();
-        Clipboard clipboard = toolkit.getSystemClipboard();
-        StringSelection copiedString = new StringSelection(testMessageText);
-        clipboard.setContents(copiedString, null);
-        messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
-        messageTextField.sendKeys(Keys.CLEAR);
-        send.click();
-    }
-
-    public File createTempDirFolder(String tempDir) {
-        File dir = new File(tempDir);
-        dir.mkdir();
-        return dir;
-    }
-
-    public File createTempTxtFileAndFillItWithTextFromMessageFromSvn(
-            String filename, String tempDir, String sepaDirectory) throws IOException {
-        String absoluteTempFilenamePath = tempDir + "/" + filename;
-        File txtFile = new File(absoluteTempFilenamePath);
-        txtFile.createNewFile();
-        String message = getMessageFromFileFromSvn(filename, sepaDirectory);
-        Files.write(Paths.get(txtFile.toURI()), message.getBytes(), StandardOpenOption.APPEND);
-        return txtFile;
-    }
-
-    public File createTempFlagFile(String filenameFlag, String tempDir) throws IOException {
-        String absoluteTempFilenameFlagPath = tempDir + "/" + filenameFlag;
-        File flagFile = new File(absoluteTempFilenameFlagPath);
-        flagFile.createNewFile();
-        return flagFile;
-    }
-
-    public void deleteTempFiles(String filename, String filenameFlag, String tempDir) {
-        File dir = new File(tempDir);
-        File txtFile = new File(tempDir + "/" + filename);
-        File fileFlag = new File(tempDir + "/" + filenameFlag);
-        fileFlag.delete();
-        txtFile.delete();
-        dir.delete();
-    }
-
-    public void uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-            String filename, String filenameFlag, String tempDir,
-            String batchMessagesFinalDirectory) throws IOException {
-        SSHClient ssh = new SSHClient();
-        ssh.addHostKeyVerifier(new PromiscuousVerifier());
-        ssh.connect(getNordeaHostname());
-        try {
-            ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
-            ssh.newSCPFileTransfer().upload(tempDir + "/" + filename,
-                    batchMessagesFinalDirectory + "/" + filename);
-            ssh.newSCPFileTransfer().upload(tempDir + "/" + filenameFlag,
-                    batchMessagesFinalDirectory + "/" + filenameFlag);
-            waitForFilesToBeProcessed(ssh, filename, batchMessagesFinalDirectory);
-        } finally {
-            ssh.disconnect();
-            ssh.close();
-            deleteTempFiles(filename, filenameFlag, tempDir);
-        }
-    }
-
-    private void waitForFilesToBeProcessed(SSHClient ssh, String filename, String batchDirectory) throws IOException {
-        SFTPClient sftpClient = ssh.newSFTPClient();
-        long waitTime = 3600000;
-        long timeout = System.currentTimeMillis() + waitTime;
-        while (System.currentTimeMillis() < timeout) {
-            List<RemoteResourceInfo> files =
-                    sftpClient.ls(batchDirectory, (resource) -> resource.getName()
-                            .contains(filename));
-            if (files.isEmpty()) {
-                break;
-            }
-        }
     }
 }

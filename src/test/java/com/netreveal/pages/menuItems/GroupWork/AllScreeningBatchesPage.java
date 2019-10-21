@@ -45,14 +45,12 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
      * @param source (Generic Transaction, SWIFT, SWIFT_MX_SEPA_IN, Subject)
      */
     public void filterByDataSource(String source) {
-        waits.waitForElementToBeClickable(dataSourceField);
-        dataSourceField.click();
+        waits.waitForElementToBeClickableAndClick(dataSourceField);
         driver.findElement(By.xpath("//li[contains(text(),'" + source + "')]")).click();
     }
 
     public void filterByStatus(String status) {
-        waits.waitForElementToBeClickable(batchStatusDropdownList);
-        batchStatusDropdownList.click();
+        waits.waitForElementToBeClickableAndClick(batchStatusDropdownList);
         Select batchStatus = new Select(batchStatusDropdownList);
         batchStatus.selectByVisibleText(status);
     }
@@ -65,8 +63,7 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     }
 
     public void setYesterdayDateAsStartDate(String yesterdayDate) {
-        waits.waitForElementToBeClickable(startDateFrom);
-        startDateFrom.click();
+        waits.waitForElementToBeClickableAndClick(startDateFrom);
         startDateFrom.clear();
         startDateFrom.sendKeys(yesterdayDate);
     }

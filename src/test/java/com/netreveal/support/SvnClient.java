@@ -11,9 +11,9 @@ import org.tmatesoft.svn.core.io.SVNRepositoryFactory;
 import org.tmatesoft.svn.core.wc.SVNWCUtil;
 
 import java.io.ByteArrayOutputStream;
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
@@ -23,6 +23,9 @@ import java.util.Map;
 import static com.util.Config.*;
 
 public class SvnClient {
+
+    private static final String username = getSvnUsername();
+    private static final String password = getSvnPassword();
 
     private String getFileContentFromSvn(Collection entries, Map fileProperties,
                                          SVNRepository repository, String filename) throws IOException, SVNException {
@@ -42,8 +45,6 @@ public class SvnClient {
 
     public String getMessageFromFileFromSvn(String filename) {
         DAVRepositoryFactory.setup();
-        String username = getSvnUsername();
-        String password = getSvnPassword();
         String directory = getSvnMessageDirectory();
         String content = "";
         try {
@@ -62,8 +63,6 @@ public class SvnClient {
 
     public String getMessageFromFileFromSvn(String filename, String directory) {
         DAVRepositoryFactory.setup();
-        String username = getSvnUsername();
-        String password = getSvnPassword();
         String content = "";
         try {
             SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
@@ -79,13 +78,11 @@ public class SvnClient {
         return content;
     }
 
-    public File createTxtFileAndFillItWithTextFromFileFromSvn(
-            String filename, String localDirectory, String remoteDirectory) throws IOException {
-        String absoluteTempFilenamePath = localDirectory + "/" + filename;
-        File txtFile = new File(absoluteTempFilenamePath);
-        txtFile.createNewFile();
+    public void createTxtFileAndFillItFromSvn(String filename, Path localPath, String remoteDirectory)
+            throws IOException {
         String message = getMessageFromFileFromSvn(filename, remoteDirectory);
-        Files.write(Paths.get(txtFile.toURI()), message.getBytes(), StandardOpenOption.APPEND);
-        return txtFile;
+        Path path = Paths.get(localPath + "/" + filename);
+        Files.createDirectories(path.getParent());
+        Files.write(path, message.getBytes(), StandardOpenOption.CREATE);
     }
 }

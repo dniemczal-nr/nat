@@ -6,7 +6,7 @@
 @P2
 @WLM
 @SWIFT
-Feature: Verification of the batch and real-time SWIFT processing
+Feature: 14 Generate Swift alerts
 
   Background:
     Given I open NetReveal Environment
@@ -17,10 +17,10 @@ Feature: Verification of the batch and real-time SWIFT processing
   @Batch
   @SwiftBatch
   @Functional
-  Scenario Outline: SWIFT messages - Batch
+  Scenario Outline: Generate SWIFT alert using <filename> via batch
     And I have file "<filename>" available in SVN
-    When I copy "<filename>" and "<filename flag>" from SVN to "SWIFT" batch directory using "<temporary directory>"
-    Then I have found matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
+    When I put "SWIFT" batch named "<filename>" from SVN dir "" with its corresponding flag file
+    Then I find matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
     And I see that the match with transaction reference: "<transaction reference>" was created against index: "<index>"
     When I open menu item: "Group Work->Transaction Worklist"
     And I search for an alert with the Transaction Reference: "<transaction reference>"
@@ -30,20 +30,20 @@ Feature: Verification of the batch and real-time SWIFT processing
     And I see that "<match text>" is highlighted in yellow in the match's entry
 
     Examples:
-      | filename                | filename flag                | temporary directory | transaction reference | check name | match text | index   |
-      | WLM_SWIFT_BATCH_001.txt | WLM_SWIFT_BATCH_001.txt.flag | batchSwift          | TEST001               | 39_EU_na   | Salih al   | eu_name |
+      | filename                | transaction reference | check name | match text | index   |
+      | WLM_SWIFT_BATCH_001.txt | TEST001               | 39_EU_na   | Salih al   | eu_name |
 
   @14-2
   @RT
   @SwiftRealTime
   @SendTestMessage
   @Functional
-  Scenario Outline: SWIFT messages - Real Time
+  Scenario Outline: Generate SWIFT alert using <filename> via Send Test Message
     And I have file "<filename>" available in SVN
     When I open menu item: "Services Manager->Send Test Message"
     And I send this "<filename>" through NetReveal SVN
     And The message gets successfully processed
-    Then I have found matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
+    Then I find matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
     And I see that the match with transaction reference: "<transaction reference>" was created against index: "<index>"
     When I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"

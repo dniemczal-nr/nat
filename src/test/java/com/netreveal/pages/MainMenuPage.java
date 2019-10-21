@@ -3,8 +3,13 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -52,8 +57,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        waits.waitForElementToBeClickable(mainMenuButton);
-        mainMenuButton.click();
+        waits.waitForElementToBeClickableAndClick(mainMenuButton);
         waits.waitForElementVisibility(mainMenuHeader);
     }
 
@@ -67,13 +71,26 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void closeMenu() {
-        waits.waitForElementToBeClickable(closeMenuButton);
-        closeMenuButton.click();
+        waits.waitForElementToBeClickableAndClick(closeMenuButton);
         waits.waitForElementVisibility(mainMenuButton);
     }
 
     public CommonNetRevealPage goToPage(String pageName) {
         utils.callScreen(pageName);
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
+    }
+
+    public boolean isMenuItemPresent(String menuItem) {
+        try {
+            List<String> menuPath = new ArrayList<>(Arrays.asList(menuItem.split("->")));
+            if (menuPath.size() == 1) {
+                driver.findElement(By.linkText(menuPath.get(0)));
+            } else {
+                utils.callScreen(menuItem, 5);
+            }
+        } catch (Exception e) {
+            return false;
+        }
+        return true;
     }
 }

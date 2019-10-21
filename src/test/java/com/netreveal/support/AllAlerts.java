@@ -1,8 +1,17 @@
 package com.netreveal.support;
 
+import org.openqa.selenium.WebElement;
+
+import java.util.Optional;
+
 public class AllAlerts {
     private String typeSubType;
     private String alertSource;
+    private String createdBetweenFrom;
+    private String activeInactive;
+    private String status;
+    private String dataSource;
+    private String messageId;
 
     void setValues(String field, String value) {
         switch (field) {
@@ -11,6 +20,21 @@ public class AllAlerts {
                 break;
             case "Alert Source":
                 alertSource = value;
+                break;
+            case "Created Between (From)":
+                createdBetweenFrom = value;
+                break;
+            case "Active/Inactive":
+                activeInactive = value;
+                break;
+            case "Status":
+                status = value;
+                break;
+            case "Data Source":
+                dataSource = value;
+                break;
+            case "Message ID":
+                messageId = value;
                 break;
             default:
                 break;
@@ -23,5 +47,33 @@ public class AllAlerts {
 
     public String getAlertSource() {
         return alertSource;
+    }
+
+    public String getCreatedBetweenFrom() {
+        return Optional.ofNullable(createdBetweenFrom).orElse("");
+    }
+
+    public String getActiveInactive() {
+        return Optional.ofNullable(activeInactive).orElse("");
+    }
+
+    public String getStatus() {
+        return Optional.ofNullable(status).orElse("");
+    }
+
+    public String getDataSource() {
+        return Optional.ofNullable(dataSource).orElse("");
+    }
+
+    public String getMessageId() {
+        return Optional.ofNullable(messageId).orElse("");
+    }
+
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            field.click();
+            field.sendKeys(text);
+        }
     }
 }

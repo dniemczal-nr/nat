@@ -41,6 +41,7 @@ import javax.xml.xpath.XPathFactory;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
+
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -100,10 +101,17 @@ public class Utils extends BasePage<Utils> {
     }
 
     private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
+    }
+
+    private void clickActionForElement(WebElement element, String menuElementToWaitFor, int timeout) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
+        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor), timeout);
     }
 
     public void callScreen(String menuOption) {
@@ -119,11 +127,33 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) { // last menu option must be clicked
-                    ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-                    waits.waitForElementToBeClickable(menuElement);
-                    menuElement.click();
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    waits.waitForElementToBeClickableAndClick(menuElement);
                 } else {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
+                }
+            }
+        }
+    }
+
+    public void callScreen(String menuOption, int timeout) {
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
+        for (int i = 0; i <= menuPath.size() - 1; i++) {
+            if (i == 0) {
+                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)), timeout);
+                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
+                clickActionForElement(menuElement, menuPath.get(i + 1), timeout);
+            } else {
+                By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
+                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                waits.waitForElementToBeClickable(submenuItem, timeout);
+                WebElement menuElement = driver.findElement(submenuItem);
+                if (i == menuPath.size() - 1) { // last menu option must be clicked
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    waits.waitForElementToBeClickable(menuElement, timeout);
+                    menuElement.click();
+                } else {
+                    clickActionForElement(menuElement, menuPath.get(i + 1), timeout);
                 }
             }
         }
@@ -307,11 +337,16 @@ public class Utils extends BasePage<Utils> {
     }
 
     public boolean isElementPresent(By by) {
-        boolean isPresent = true;
-        if (driver.findElements(by).isEmpty()) {
-            isPresent = false;
+        return !driver.findElements(by).isEmpty();
+    }
+
+    public boolean isElementPresent(WebElement webElement) {
+        try {
+            webElement.getText();
+            return true;
+        } catch (Exception e) {
+            return false;
         }
-        return isPresent;
     }
 
     public void unzip(String source, String destination, String password) {
@@ -386,5 +421,56 @@ public class Utils extends BasePage<Utils> {
     public void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
+    }
+
+    public void moveToElement(WebElement element) {
+        Actions action = new Actions(driver);
+        action.moveToElement(element).pause(3000).perform();
+    }
+
+    public boolean checkIfElementLocatedByLinkTextIsPresent(String actionLinkName) {
+        List<WebElement> listOfLinks = driver.findElements(By.linkText(actionLinkName));
+        boolean isDisplayed = false;
+        if (listOfLinks.size() != 0) {
+            isDisplayed = true;
+        }
+        return isDisplayed;
+    }
+
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            field.click();
+            field.sendKeys(text);
+        }
+    }
+
+    public void maximiseSection(WebElement section) {
+        WebElement minmaxButton = section.findElement(By.className("minMaxButton"));
+        waits.waitForElementToBeClickable(minmaxButton);
+        if (minmaxButton.getAttribute("title").equals("Maximise")) {
+            minmaxButton.click();
+        }
+    }
+
+    public void sortByColumnInOrder(String columnLabel, String order) {
+        String columnLabelXpath = ".//div[@class='DataTables_sort_wrapper'][text()='";
+        waits.waitForElementVisibility(By.xpath(".//div[@class='DataTables_sort_wrapper'][text()='"
+                + columnLabel + "']"));
+        String currentSortOrder = driver.findElement(By.xpath(columnLabelXpath + columnLabel
+                + "']/..")).getAttribute("aria-sort");
+        order = order.toLowerCase();
+        if (currentSortOrder == null) {
+            if (order.contains("asc")) {
+                driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+            } else {
+                driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+                driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+            }
+        } else if (currentSortOrder.contains("ascending") && order.contains("desc")) {
+            driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+        } else if (currentSortOrder.contains("descending") && order.contains("asc")) {
+            driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
+        }
     }
 }

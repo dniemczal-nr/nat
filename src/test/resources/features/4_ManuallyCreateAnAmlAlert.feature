@@ -1,13 +1,10 @@
 #mvn clean verify -Dtags="@4" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @4
-@NetReveal
-@P1
 @AML
 @Alerts
-@AMLSuspActivity
 
-Feature: Manually create an AML alert
+Feature: 4 Manually create an AML alert
 
   Background:
     Given I open NetReveal Environment
@@ -15,9 +12,12 @@ Feature: Manually create an AML alert
     And I am on Main Menu
 
   @4-1
-  Scenario: Manually create an AML - Susp Activity alert
+  @NetReveal
+  @P1
+  @AMLSuspActivity
+  Scenario: 4-1 Manually create an AML - Suspicious Activity alert
     When I open menu item: "My Work->My Alerts->Create Alert"
-    Then I see multiple Organization Unit on Create Alert:
+    Then I see multiple Organization Unit on Create Alert screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -63,7 +63,7 @@ Feature: Manually create an AML alert
       | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
-    When I am providing and submitting a search criteria on Create Alert:
+    When I provide and submit following values on Create Alert screen:
       | field             | value                     |
       | Description       | [AUTOTEST] Testing        |
       | Type/Sub-Type     | AML - Suspicious Activity |
@@ -71,3 +71,5 @@ Feature: Manually create an AML alert
       | Alert Reason      | Money Laundering          |
       | Score             | 1                         |
     Then I see successfully created Manual Alert with alert ID, status and description
+    And I am on Main Menu
+    And I log out

@@ -27,8 +27,7 @@ public class UserPage extends CommonNetRevealPage<UserPage> {
     private Waits waits = new Waits();
 
     private void searchUserByLogin(String login) {
-        waits.waitForElementToBeClickable(searchUsersLoginTextbox);
-        searchUsersLoginTextbox.click();
+        waits.waitForElementToBeClickableAndClick(searchUsersLoginTextbox);
         searchUsersLoginTextbox.sendKeys(login);
         waits.waitForElementInvisibility(interactiveListTableProcessing);
         waits.waitForElementVisibility(existedUserByLogin);

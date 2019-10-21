@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.Administration.CreateUserPage;
+import com.netreveal.pages.menuItems.Administration.ManageSubscribersPage;
 import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
@@ -9,6 +10,7 @@ import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllScreeningBatchesPage;
 import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
+import com.netreveal.pages.menuItems.MyWork.MyActiveAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
 import com.netreveal.support.*;
@@ -21,11 +23,13 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -34,7 +38,8 @@ import static com.util.Config.*;
 
 public class StepDefs {
     private AccountsPage accountsPage;
-    private AlertDetailsManualPage alertDetailsManualPage;
+    private AlertDetailsAmlPage alertDetailsAmlPage;
+    private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AllAlertsPage allAlertsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateAlertPage createAlertPage;
@@ -50,6 +55,12 @@ public class StepDefs {
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
+    private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
+    private EimActionEscalatePage eimActionEscalatePage;
+    private SearchEimUserPage searchEimUserPage;
+    private MyActiveAlertsPage myActiveAlertsPage;
+    private AlertDetailsPage alertDetailsPage;
+    private ManageSubscribersPage manageSubscribersPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -65,7 +76,7 @@ public class StepDefs {
 
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
-        switch (userType.toLowerCase()) {
+        switch (userType) {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
@@ -73,6 +84,22 @@ public class StepDefs {
             case "amlinvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword());
+                break;
+            case "WLM Real-Time L1 Investigator (4-eyes ON)":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
+                        Config.getUserDataWlmRtL1Investigator4EyesOnPassword());
+                break;
+            case "WLM Real-Time L1 Investigator (4-eyes OFF)":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOffUsername(),
+                        Config.getUserDataWlmRtL1Investigator4EyesOffPassword());
+                break;
+            case "WLM Real-Time L1 Investigator 4-eyes Required":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesRequiredUsername(),
+                        Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword());
+                break;
+            case "WLM Real-Time L1 Supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
+                        Config.getUserDataWlmRtL1SupervisorPassword());
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, amlinvestigator]");
@@ -86,13 +113,13 @@ public class StepDefs {
         mainMenuPage.goToMainMenuSection();
     }
 
-    @When("^I am logging out")
+    @When("^I log out")
     public void iLogOut() {
         loginPage = mainMenuPage.clickOnLogout();
     }
 
-    @When("^On the page User Create I am filling fields with value and random id added to login:$")
-    public void onThePageUserCreateIAmFillingFieldsWithValueAndRandomIdAddedToLogin(DataTable dataTable) {
+    @When("^I provide following values on Create User screen:$")
+    public void iProvideFollowingValuesOnCreateUserScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setUser(list);
@@ -100,70 +127,81 @@ public class StepDefs {
         createUserPage.fillUserFields(simpleSupport.getUser());
     }
 
-    @When("^I am saving User Create$")
-    public void iAmSavingUserCreate() {
+    @When("^I save user details$")
+    public void iSaveUserDetails() {
         createUserPage.saveCreatedUser();
     }
 
-    @When("^I am going to User Create Role Tab$")
-    public void iAmGoingToUserCreateRoleTab() {
+    @When("^I open the Roles tab$")
+    public void iOpenTheRolesTab() {
         userDetailPage = UserDetailPage.initUserDetailPage();
         userDetailPage.goToRolesTab();
     }
 
-    @When("^I am creating user role with values - Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
-    public void iAmCreatingUserCreateRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
+    @When("^I add user role with values - Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
+    public void iAddUserRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
         userDetailPage.grantRole(role, domain, unit);
     }
 
-    @Then("^I am searching created User Login from list$")
-    public void iAmSearchingCreatedUserLoginFromList() {
+    @Then("^I search for the created user on the Users list$")
+    public void iSearchForTheCreatedUserOnTheUsersList() {
         userPage = UserPage.initUserPage();
         userDetailPage = userPage.findUser(simpleSupport.getUser().getLogin());
     }
 
-    @When("^on the page Send Real-Time Message I am filling Message Text field with message$")
-    public void onThePageSendRealTimeMessageIAmFillingMessageTextFieldWithMessage() {
+    @When("^I provide any value for Message Text field$")
+    public void iProvideAnyValueForMessageTextField() {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.fillMessageFieldHardcoded();
     }
 
-    @When("^I am clicking Send on Send Real-Time Message page$")
-    public void iAmClickingSendOnSendRealTimeMessagePage() {
+    @When("^I send the test message$")
+    public void iSendTheTestMessage() {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.clickOnSend();
     }
 
-    @Then("^I am checking success message on Send Real-Time Message page$")
-    public void iAmCheckingSuccessMessageOnSendRealTimeMessagePage() {
+    @Then("^The Action completed successfully message is displayed$")
+    public void theActionCompletedSuccessfullyMessageIsDisplayed() {
         assertThat(sendTestMessagePage.getSuccessMessage())
                 .contains("Action completed successfully");
     }
 
-    @Then("^I am checking success message for all files in svn message directory")
-    public void iAmCheckingSuccessMessageForAllFilesInSvnMessageDirectory() {
+    @Then("^The Action completed successfully message is displayed for all files from the SVN directory")
+    public void theActionCompletedSuccessfullyMessageIsDisplayedForAllFilesFromTheSvnDirectory() {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.checkSuccessMessageForAllFilesInSvnMessageDirectory();
     }
 
-    @When("^I am searching default alerts$")
-    public void iAmSearchingDefaultAlerts() {
+    @When("^I search for alerts using default search parameters$")
+    public void iSearchForAlertsUsingDefaultSearchParameters() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSearch();
     }
 
-    @Then("^I see at least: \"(.*)\" rows in All Alerts section$")
-    public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
+    @Then("^I see at least: \"(.*)\" rows in Matching Alerts section$")
+    public void iSeeAtLeastRowsInMatchingAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    @When("^I am providing and submitting a search criteria on All Alerts:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
+    @When("^I provide and submit a search criteria on All Alerts screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllAlertsScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+        switch (allAlertsPage.getActualViewName()) {
+            case "View: Generic":
+                allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+                break;
+            case "View: Watch List Manager":
+                allAlertsPage.fillAllAlertsFieldsWLM(simpleSupport.getAllAlerts());
+                break;
+            default:
+                System.out.println("Could't find view name, using generic view");
+                allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+                break;
+        }
         allAlertsPage.clickSearch();
     }
 
@@ -192,14 +230,14 @@ public class StepDefs {
         commonNetRevealPage.searchUsingFreeTextSearch(name);
     }
 
-    @Then("^I should see \"(.*)\" as \"(.*)\" on search results$")
-    public void iShouldSeeAsOnSearchResults(String name, String type) {
+    @Then("^I see \"(.*)\" as \"(.*)\" on search results$")
+    public void iSeeAsOnSearchResults(String name, String type) {
         freeTextSearchPage = FreeTextSearchPage.initFreeTextSearchPage();
         assertThat(freeTextSearchPage.findRowMachingNameAndTypeInSearchResults(name, type) >= 0);
     }
 
-    @Then("^I should be able to open and close the show more section of the free text search$")
-    public void iShouldBeAbleToOpenAndCloseTheShowMoreSectionOfTheFreeTextSearch() {
+    @Then("^I am able to open and close the show more section of the free text search$")
+    public void iAmAbleToOpenAndCloseTheShowMoreSectionOfTheFreeTextSearch() {
         freeTextSearchPage.openAndCloseTheShowMoreSectionOfTheFreeTextSearch();
     }
 
@@ -215,8 +253,8 @@ public class StepDefs {
         assertThat(accountsPage.verifyCustomerExists(accountName));
     }
 
-    @Then("^I see multiple Organization Unit on Create Alert:$")
-    public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable) {
+    @Then("^I see multiple Organization Unit on Create Alert screen:$")
+    public void iSeeMultipleOrganizationUnitOnCreateAlertScreen(DataTable dataTable) {
         List<String> organizationUnitOptionList = dataTable.asList(String.class);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         for (String orgUnitOption : organizationUnitOptionList) {
@@ -224,8 +262,8 @@ public class StepDefs {
         }
     }
 
-    @When("^I am providing and submitting a search criteria on Create Alert:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable) {
+    @When("^I provide and submit following values on Create Alert screen:$")
+    public void iProvideAndSubmitFollowingValuesOnCreateAlertScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
@@ -235,8 +273,8 @@ public class StepDefs {
 
     @Then("^I see successfully created Manual Alert with alert ID, status and description$")
     public void iSeeSuccessfullyCreatedManualAlertWithAlertIDStatusAndDescription() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully());
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsAmlManualPage.verifyAlertCreatedSuccessfully());
     }
 
     @When("^I select watchlist file to import from \"(.*)\" in a \"(.*)\" mode$")
@@ -256,8 +294,8 @@ public class StepDefs {
         utils.unzip(path.toString(), unzipPath);
     }
 
-    @Then("^The Dow Jones was imported successfully$")
-    public void theDowJonesWasImportedSuccessfully() {
+    @Then("^The Dow Jones list is imported successfully$")
+    public void theDowJonesListIsImportedSuccessfully() {
         assertThat(dowJonesPFAPage.wasImportSuccessfull()).isTrue();
     }
 
@@ -270,8 +308,8 @@ public class StepDefs {
         utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(), path.toString());
     }
 
-    @Then("^I check if there is word \"(.*)\" in the file \"(.*)\"$")
-    public void iCheckIfThereIsWordInTheFile(String word, String filePath) throws IOException {
+    @Then("^I check if there is a word \"(.*)\" in the file \"(.*)\"$")
+    public void iCheckIfThereIsAWordInTheFile(String word, String filePath) throws IOException {
         Utils utils = new Utils();
         Path tempPath = Paths.get(filePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
@@ -287,6 +325,13 @@ public class StepDefs {
     public void iHaveFileAvailableInSVNTestBoxDirectory(String filename) {
         assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + "/testBox"))
                 .isNotEmpty();
+    }
+
+    @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
+    public void iHaveFileAvailableInSVNDirectory(String filename, String directory) {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        assertThat(sendTestMessagePage.getMessageFromFileFromSvn(filename,
+                getSvnMessageDirectory() + "/" + directory)).isNotEmpty();
     }
 
     @When("^I send this \"(.*)\" through NetReveal SVN$")
@@ -343,13 +388,13 @@ public class StepDefs {
     @Then("^I see that \"(.*)\" is highlighted in yellow in the match's entry$")
     public void iSeeThatIsHighlightedInYellowInTheMatchsEntry(String matchText) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        for (WebElement highlightedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
-            assertThat(highlightedText.getText()).containsMatch(matchText);
+        for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
+            assertThat(highlitedText.getText()).containsMatch(matchText);
         }
     }
 
-    @Then("^I have found matching entry with transaction reference: \"(.*)\" and check name: \"(.*)\" in database$")
-    public void iHaveFoundMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
+    @Then("^I find matching entry with transaction reference: \"(.*)\" and check name: \"(.*)\" in database$")
+    public void iFindMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         assertThat(databaseConnection.getSwiftAlertCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
@@ -372,79 +417,32 @@ public class StepDefs {
         }
     }
 
-    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to \"(.*)\" batch directory using \"(.*)\"$")
-    public void iCopyAndFromSVNToBatchDirectoryUsing(String filename, String filenameFlag, String swiftOrSepaUpperCase,
-                                                     String tempDir) throws IOException {
-        FileOperations fileOperations = new FileOperations();
+    @When("^I put \"(.*)\" batch named \"(.*)\" from SVN dir \"(.*)\" with its corresponding flag file$")
+    public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
+            throws IOException {
+        String uploadDir = SimpleSupport.setUploadDir(messageType);
         SvnClient svnClient = new SvnClient();
-        SshClient sshClient = new SshClient();
-        fileOperations.deleteFile(filename, tempDir);
-        fileOperations.deleteFile(filenameFlag, tempDir);
-        fileOperations.deleteFolder(tempDir);
-        assertThat(fileOperations.createFolder(tempDir)).isNotNull();
-        assertThat(fileOperations.createFile(filenameFlag, tempDir)).isNotNull();
-        switch (swiftOrSepaUpperCase) {
-            case "SEPA":
-                assertThat(svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
-                        getSvnMessageDirectory() + "/testBox")).isNotNull();
-                sshClient.uploadFileToTheServer(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
-                        filename, tempDir, getNordeaQaBatchSepaMessagesDirectory());
-                sshClient.uploadFileToTheServer(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
-                        filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
-                sshClient.waitForBatchFileToBeProcessed(getNordeaQaBatchHostname(), getNordeaQaUsername(),
-                        getNordeaQaPassword(), filename, getNordeaQaBatchSepaMessagesDirectory(), (long) 3_600_000);
-                break;
-            case "SWIFT":
-                assertThat(svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
-                        getSvnMessageDirectory())).isNotNull();
-                sshClient.uploadFileToTheServer(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
-                        filename, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
-                sshClient.uploadFileToTheServer(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword(),
-                        filenameFlag, tempDir, getNordeaQaBatchSwiftMessagesDirectory());
-                sshClient.waitForBatchFileToBeProcessed(getNordeaQaBatchHostname(), getNordeaQaUsername(),
-                        getNordeaQaPassword(), filename, getNordeaQaBatchSwiftMessagesDirectory(), (long) 3_600_000);
-            default:
-                System.out.println("Enter the correct message type: [SEPA, SWIFT]");
-                break;
-        }
-        fileOperations.deleteFile(filename, tempDir);
-        fileOperations.deleteFile(filenameFlag, tempDir);
-        fileOperations.deleteFolder(tempDir);
+        SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
+        Path localPath = Paths.get("TestFiles/" + messageType);
+        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
+        Files.createFile(Paths.get(localPath + "/" + filename + ".flag"));
+        sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
+        sshClient.uploadFileToTheServer(filename + ".flag", localPath.toString(), uploadDir);
+        sshClient.waitForFilesToBeProcessed(filename, uploadDir);
     }
-
-//    @When("^I copy \"(.*)\" and \"(.*)\" from SVN to SEPA batch directory using \"(.*)\"$")
-//    public void iCopyFilesAndFromSVNToSepaBatchDirectoryUsing(
-//            String filename, String filenameFlag, String tempDir) throws IOException {
-//        FileOperations fileOperations = new FileOperations();
-//        SvnClient svnClient = new SvnClient();
-//        SshClient sshClient = new SshClient();
-//        fileOperations.deleteFile(filename, tempDir);
-//        fileOperations.deleteFile(filenameFlag, tempDir);
-//        fileOperations.deleteFolder(tempDir);
-////        sendTestMessagePage.deleteTempFiles(filename, filenameFlag, tempDir);
-//        assertThat(fileOperations.createFolder(tempDir)).isNotNull();
-//        assertThat(svnClient
-//                .createTxtFileAndFillItWithTextFromFileFromSvn(filename, tempDir,
-//                        getSvnMessageDirectory() + "/testBox")).isNotNull();
-//        assertThat(fileOperations.createFile(filenameFlag, tempDir)).isNotNull();
-//        sshClient.uploadFileToTheServer(getNordeaHostname(), getNordeaQaUsername(), getNordeaQaPassword(), filename,
-//                tempDir, getNordeaQaBatchSepaMessagesDirectory());
-////        sendTestMessagePage.uploadBatchMessageFilesFromTempDirToBatchFolderAndWaitForFilesToBeProcessed(
-////                filename, filenameFlag, tempDir, getNordeaQaBatchSepaMessagesDirectory());
-//    }
 
     @When("^I search for batch \"(.*)\" and data source: \"(.*)\"$")
     public void iSearchForBatchAndDataSource(String filename, String dataSource) throws SQLException {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         SimpleSupport simpleSupport = new SimpleSupport();
-        allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateToday()));
+        allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateYesterday()));
         allScreeningBatchesPage.filterByDataSource(dataSource);
         allScreeningBatchesPage.filterByBatchName(filename);
         allScreeningBatchesPage.clickSubmitButton();
     }
 
-    @Then("^I have found \"(.*)\" alerts generated by \"(.*)\" in database$")
-    public void iHaveFoundAlertsGeneratedByInDatabase(Long numberOfAlerts, String filename) throws SQLException {
+    @Then("^I find \"(.*)\" alerts generated by \"(.*)\" in database$")
+    public void iFindAlertsGeneratedByInDatabase(Long numberOfAlerts, String filename) throws SQLException {
         assertThat(new DatabaseConnection().getNumberOfAlertsGeneratedByOneBatchMessage(filename))
                 .isEqualTo(numberOfAlerts);
     }
@@ -457,56 +455,37 @@ public class StepDefs {
         assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).matches(numberOfRecords);
     }
 
-    @Then("^In DB I found matches triggered by \"(.*)\" batch file against following checks using \"(.*)\" index:$")
-    public void inDBIFoundMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
+    @Then("^In DB I find matches triggered by \"(.*)\" batch file against following checks using \"(.*)\" index:$")
+    public void inDBIFindMatchesTriggeredByBatchFileAgainstFollowingChecksUsingIndex(
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
+        List<String> expectedChecks = table.asList(String.class);
+        List<String> alertsChecks = databaseConnection.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
             assertThat(result).matches(index);
         }
-        List<String> checks = new ArrayList<>();
-        List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        for (Map<String, String> element : data) {
-            checks.add(element.get("check name"));
+        for (String result : alertsChecks) {
+            assertThat(expectedChecks).contains(result);
         }
-        for (String result : databaseConnection.getSepaBatchAlertCheckNameFromDb(filename)) {
-            assertThat(checks).contains(result);
-        }
-        assertThat(databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).size()).isEqualTo(checks.size());
+        assertThat(expectedChecks.size()).isEqualTo(alertsChecks.size());
     }
 
-    @When("^I put the transaction's \"(.*)\" from \"(.*)\" into SMBD acquisition folder$")
-    public void iPutTheTransactionsFromIntoSMBDAcquisitionFolder(String filename, String localDirectory)
+    @When("^I put \"(.*)\" from SVN into \"(.*)\" on SMBD server$")
+    public void iPutFromSvnIntoOnSmbdServer(String filename, String uploadDir)
             throws IOException {
-        FileOperations fileOperations = new FileOperations();
-        fileOperations.createFolder(localDirectory);
+        uploadDir = SimpleSupport.setUploadDir(uploadDir);
+        Path localPath = Paths.get("TestFiles/SMBD");
         SvnClient svnClient = new SvnClient();
-        SshClient sshClient = new SshClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(filename, localDirectory,
-                getSvnSmbdTestdataDirectory());
-        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), filename, localDirectory, getNordeaSmbdAcquisitionFolder());
-        fileOperations.deleteFile(filename, localDirectory);
+        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
+        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnSmbdTestdataDirectory());
+        sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
     }
 
-    @When("^I put \"(.*)\" from \"(.*)\" into bin directory$")
-    public void iPutFromIntoBinDirectory(String scriptname, String localDirectory) throws IOException {
-        SvnClient svnClient = new SvnClient();
-        SshClient sshClient = new SshClient();
-        svnClient.createTxtFileAndFillItWithTextFromFileFromSvn(scriptname, localDirectory,
-                getSvnSmbdTestdataDirectory());
-        sshClient.uploadFileToTheServer(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), scriptname, localDirectory, getNordeaSmbdBinDirectory());
-        FileOperations fileOperations = new FileOperations();
-        fileOperations.deleteFile(scriptname, localDirectory);
-        fileOperations.deleteFolder(localDirectory);
-    }
-
-    @When("^I start the \"(.*)\" script via command line, in the bin directory$")
-    public void iStartTheScriptViaCommandLineInTheBinDirectory(String scriptname) throws IOException {
-        SshClient sshClient = new SshClient();
-        sshClient.loginToRemoteServerAndRunScript(getNordeaSmbdHostname(), getNordeaSmbdUsername(),
-                getNordeaSmbdPassword(), scriptname);
+    @When("I run remote script \"(.*)\" from \"(.*)\" on SMBD server$")
+    public void iRunRemoteScriptFromOnSMBDServer(String scriptName, String dir) throws IOException {
+        dir = SimpleSupport.setUploadDir(dir);
+        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
+        sshClient.loginToRemoteServerAndRunScript(scriptName, dir);
     }
 
     @Then("^Jobs are finished and I am able to see following detection in SMBD_detection DB table$")
@@ -514,11 +493,11 @@ public class StepDefs {
             throws SQLException {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        String desiredNumberOfResults = "1";
+        int desiredNumberOfResults = 1;
         for (Map<String, String> element : data) {
             assertThat(databaseConnection
-                    .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"), element.get("CHECK_TIME_PERIOD"),
-                            element.get("VALID"))).matches(desiredNumberOfResults);
+                    .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
+                            element.get("CHECK_TIME_PERIOD"), element.get("VALID"))).isEqualTo(desiredNumberOfResults);
         }
     }
 
@@ -532,6 +511,12 @@ public class StepDefs {
     public void iOpenTheAlertsTab() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.openAlertsTab();
+    }
+
+    @When("^I click on the first Alert Identifier$")
+    public void iClickOnTheFirstAlertIdentifier() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickOnTheFirstAlert();
     }
 
     @When("^I click on the Alert Identifier value with description \"(.*)\" to open alert displayed on the list$")
@@ -565,13 +550,479 @@ public class StepDefs {
     @Then("^I can see the following detection in Alert Score section:$")
     public void iCanSeeTheFollowingDetectionInAlertScoreSection(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        customersPage = CustomersPage.initCustomersPage();
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         for (Map<String, String> element : data) {
-            customersPage.alertScoreTabInsertFilterCriteria(element.get("Time Period"), element.get("Scenario Name"),
-                    element.get("Account ID"));
-            assertThat(customersPage.getFirstMatchingTimePeriod()).matches(element.get("Time Period"));
-            assertThat(customersPage.getFirstMatchingScenarioName()).matches(element.get("Scenario Name"));
-            assertThat(customersPage.getFirstMatchingAccountId()).matches(element.get("Account ID"));
+            alertDetailsAmlPage.alertScoreTabInsertFilterCriteria(element.get("Time Period"),
+                    element.get("Scenario Name"), element.get("Account ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingTimePeriod()).matches(element.get("Time Period"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).matches(element.get("Scenario Name"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId()).matches(element.get("Account ID"));
         }
+    }
+
+    @When("^I click on view hyperlink in Contributing Transactions column next to detection details$")
+    public void iClickOnViewHyperlinkInContributingTransactionsColumnNextToDetectionDetails() {
+        alertDetailsAmlPage.clickOnTheFirstContributingTransactionsView();
+    }
+
+    @Then("^The Contributing Transactions section gets populated with following transactions:$")
+    public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactions(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> element : data) {
+            assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
+                    .matches(element.get("Transaction ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
+                    .matches(element.get("Linked As"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
+                    .matches(element.get("Unlink"));
+        }
+    }
+
+    @When("^I click on Link transactions to current alert icon$")
+    public void iClickOnLinkTransactionsToCurrentAlertIcon() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickFirstMatchingContributingTransactionsCheckbox();
+        alertDetailsAmlPage.clickLinkTransactionsToCurrentAlert();
+    }
+
+    @Then("^The transaction is described by initial values$")
+    public void theTransactionIsDescribedByInitialValues(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        for (Map<String, String> element : data) {
+            assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
+                    .matches(element.get("Transaction ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
+                    .matches(element.get("Linked As"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
+                    .matches(element.get("Unlink"));
+        }
+    }
+
+    @Then("^Linked As value is changed to \"(.*)\"$")
+    public void linkedAsValueIsChangedToEvidence(String linkedAs) {
+        assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
+                .matches(linkedAs);
+    }
+
+    @When("^I click on Unlink Transaction From Alert icon$")
+    public void iClickOnUnlinkTransactionFromAlertIcon() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.clickUnlinkTransactionFromAlertIcon();
+    }
+
+    @When("^I open the first not locked alert from the search results list$")
+    public void iOpenTheFirstNotLockedAlertFromTheSearchResultsList() {
+        allAlertsPage.openUnlockedAlertFromAllAlertsScreen();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+    }
+
+    @When("^I switch My Active Alerts screen view to \"(.*)\"$")
+    public void iSwitchMyActiveAlertsScreenViewTo(String viewName) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.changeView(viewName);
+        assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
+    }
+
+    @Then("^On \"(.*)\" My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
+    public void onMyAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
+    }
+
+    @Then("^On My Alerts screen I don't see \"(.*)\" button in Toolbar section$")
+    public void onMyAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
+    }
+
+    @When("^I switch All Alerts screen view to \"(.*)\"$")
+    public void iSwitchAllAlertsScreenViewTo(String viewName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeView(viewName);
+    }
+
+    @Then("^On Alert Details screen I see \"(.*)\" button in Key Actions section$")
+    public void onAlertDetailsScreenISeeButtonInKeyActionsSection(String button) {
+        assertThat(alertDetailsPage.isKeyActionButtonDisplayed(button)).isTrue();
+    }
+
+    @When("^I go to EIM: screen by clicking on \"(.*)\" button$")
+    public void iGoToEIMScreenByClickingOnButton(String button) {
+        alertDetailsPage.clickKeyActionButton(button);
+    }
+
+    @Then("^On the screen I don't see \"(.*)\" link in Matching Alerts section$")
+    public void onTheScreenIDonTSeeLinkInMatchingAlertsSection(String actionLink) {
+        Utils utils = new Utils();
+        assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
+    }
+
+    @Then("^On \"(.*)\" All Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
+    public void onAllAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
+    }
+
+    @Then("^On All Alerts screen I don't see \"(.*)\" button in Toolbar section$")
+    public void onAllAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
+    }
+
+    @Then("^On the screen I see \"(.*)\" link in Matching Alerts section$")
+    public void onTheScreenISeeLinkInMatchingAlertsSection(String actionLink) {
+        Utils utils = new Utils();
+        assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
+    }
+
+    @When("^I select \"(.*)\" unlocked alerts without \"(.*)\" value in Assigned to column$")
+    public void iSelectUnlockedAlertsWithoutValueInAssignedToColumn(int numberOfAlerts, String assigneeName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.checkAlertsUnlockedNotAssignedToGivenAssignee(assigneeName, numberOfAlerts);
+    }
+
+    @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column$")
+    public void iSelectAnUnlockedAlertWithoutValueInAssignedToColumn(String assigneeName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.waitForProcessingToFinish();
+        allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
+    }
+
+    @Then("^I note down selected Alert's IDs$")
+    public void iNoteDownSelectedAlertSIDs() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.saveCheckedAlertsId();
+    }
+
+    @When("^I click on \"(.*)\" mass action link$")
+    public void iClickOnMassActionLink(String actionLinkName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.massAssignClick(actionLinkName);
+    }
+
+    @When("^I search for \"(.*)\" Name in Find User section$")
+    public void iSearchForNameInFindUserSection(String userName) {
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.searchByUserName(userName);
+    }
+
+    @When("^I select \"(.*)\" from search results list in Matching Users section$")
+    public void iSelectFromSearchResultsListInMatchingUsersSection(String userName) {
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.chooseUserToAssignAlert(userName);
+    }
+
+    @When("^I populate mandatory fields on Action Comment Section$")
+    public void iPopulateMandatoryFieldsOnActionCommentSection() {
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.insertMandatoryComment();
+    }
+
+    @When("^I go back to All Alerts screen by clicking Save on Action Comment Section$")
+    public void iGoBackToAllAlertsScreenByClickingSaveOnActionCommentSection() {
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.clickSaveButton();
+    }
+
+    @When("^I go back to Alert Details screen by clicking on Save on Action Comment Section$")
+    public void iGoBackToAlertDetailsScreenByClickingSaveOnActionCommentSection() {
+        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
+        searchEimUserPage.clickSaveButton();
+    }
+
+    @Then("^Previously assigned alerts are assigned to \"(.*)\" in Assigned to column and they are in status \"(.*)\"$")
+    public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreStillInStatus(
+            String userName, String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.waitForProcessingToFinish();
+        int numberOfAlerts = Integer.parseInt(allAlertsPage.scenarioDataContainer.getValue("numberOfAlerts"));
+        for (int i = 1; i <= numberOfAlerts; i++) {
+            String alertID = allAlertsPage.scenarioDataContainer.getValue("checkedAlertId" + Integer.toString(i));
+            assertThat(allAlertsPage.getAssignedAlertAssignee(alertID)).matches(userName);
+            assertThat(allAlertsPage.getAssignedAlertStatus(alertID)).matches(status);
+        }
+    }
+
+    @When("^I select Get next alert Action on Save and save changes$")
+    public void iSelectGetNextAlertActionOnSaveAndSaveChanges() {
+        eimActionEscalatePage = EimActionEscalatePage.initEimActionEscalatePage();
+        eimActionEscalatePage.selectGetNextAlert();
+    }
+
+    @Then("^The alert I've changed the status for is in status \"(.*)\"$")
+    public void theAlertIVeChangedTheStatusForIsInStatus(String status) throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsPage.scenarioDataContainer
+                .getValue("alertID"))).matches(status);
+    }
+
+    @When("^I go to Search EIM User screen by clicking on Assign button$")
+    public void iGoToSearchEIMUserScreenByClickingOnAssignButton() {
+        alertDetailsPage.clickKeyActionButton("Assign");
+    }
+
+    @When("^I go to Alert Details tab$")
+    public void iGoToAlertDetailsTab() {
+        alertDetailsPage.openTab("Alert Details");
+    }
+
+    @Then("^I see that \"(.*)\" is displayed in Assigned To field$")
+    public void iSeeThatIsDisplayedInAssignedToField(String assignee) {
+        assertThat(alertDetailsPage.getAssignedToValue().matches(assignee));
+    }
+
+    @Then("^The alert is still in status \"(.*)\"$")
+    public void theAlertIsStillInStatus(String status) {
+        assertThat(alertDetailsPage.scenarioDataContainer.getValue("alertStatus")).matches(status);
+    }
+
+    @When("^I go to Notes tab$")
+    public void iGoToNotesTab() {
+        alertDetailsPage.openTab("Notes");
+    }
+
+    @Then("^I can see the Add Note icon$")
+    public void iCanSeeTheIcon() {
+        assertThat(alertDetailsPage.isElementPresent("Add Note Icon")).isTrue();
+    }
+
+    @When("^I click on Add a note to alert icon, populate the text field with \"(.*)\" "
+            + "value on Add Note pop-up and save changes$")
+    public void iClickOnAddANoteToAlertIconPopulateTheTextFieldWithValueOnAddNotePopUpAndSaveChanges(String note) {
+        alertDetailsPage.addNote(note);
+    }
+
+    @Then("^A record \"(.*)\" is added in the Notes tab$")
+    public void aRecordIsAddedInTheNotesTab(String note) {
+        assertThat(alertDetailsPage.findProvidedNotesText(note)).isTrue();
+    }
+
+    @When("^I select Assign to me option for an unlocked alert$")
+    public void iSelectAssignToMeOptionForAnUnlockedAlert() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignAnAlertToMe();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+    }
+
+    @Then("^I can see logged user's \"(.*)\" in Assigned To field on Alert Details tab$")
+    public void iCanSeeLoggedUserSAndInAssignedToFieldOnAlertDetailsTab(String name) {
+        alertDetailsPage.openTab("Alert Details");
+        assertThat(alertDetailsPage.getAssignedToValue().contains(name));
+    }
+
+    @Then("^On Alert Details screen I don't see \"(.*)\" on toolbar$")
+    public void onAlertDetailsScreenIDonTSeeOnToolbar(String buttonName) {
+        assertThat(alertDetailsPage.isButtonOnToolbarVisible(buttonName)).isFalse();
+    }
+
+    @When("^I note down opened alert status$")
+    public void iNoteDownOpenedAlertStatus() {
+        alertDetailsPage.saveAlertsStatus();
+    }
+
+    @When("^I note down opened alertID$")
+    public void iNoteDownOpenedAlertID() {
+        alertDetailsPage.saveAlertsId();
+    }
+
+    @Then("^On My Alerts screen I see TSS alert in status \"(.*)\"$")
+    public void onMyAlertsScreenISeeTSSAlertInStatus(String status) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
+    }
+
+    @Then("^On All Alerts screen I see TSS alert in status \"(.*)\"$")
+    public void onAllAlertsScreenISeeTSSAlertInStatus(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
+    }
+
+    @Then("^On Alert Details screen I don't see \"(.*)\" button$")
+    public void onAlertDetailsScreenIDonTSeeButton(String buttonName) {
+        assertThat(alertDetailsPage.isElementPresent(buttonName)).isFalse();
+    }
+
+    @Then("^I can see Related Alerts tab$")
+    public void iCanSeeRelatedAlertsTab() {
+        assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isTrue();
+    }
+
+    @When("^I go to Related Alerts tab$")
+    public void iGoToRelatedAlertsTab() {
+        alertDetailsPage.openTab("Related Alerts");
+    }
+
+    @Then("^I can see related alerts in the related alerts tab$")
+    public void iCanSeeRelatedAlertsInTheRelatedAlertsTab() {
+        assertThat(alertDetailsPage.getRelatedAlerts().size() > 1).isTrue();
+    }
+
+    @Then("^I can't see Related Alerts tab$")
+    public void iCanTSeeRelatedAlertsTab() {
+        assertThat(alertDetailsPage.isTabPresent("Related Alerts")).isFalse();
+    }
+
+    @Then("^I can open menu item: \"(.*)\"$")
+    public void iCanOpenMenuItem(String menuItem) {
+        assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
+    }
+
+    @Then("^I cannot open menu item: \"(.*)\"$")
+    public void iCannotOpenMenuItem(String menuItem) {
+        assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
+    }
+
+    @When("^I search for \"(.*)\" Name and \"(.*)\" in Search for Users section$")
+    public void iSearchForNameAndInSearchForUsersSection(String userName, String userGroup) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.searchForUser(userName, userGroup);
+    }
+
+    @Then("^I see that \"(.*)\" is now visible in Subscribed Queues section$")
+    public void iSeeThatIsNowVisibleInSubscribedQueuesSection(String queueName) {
+        assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isTrue();
+    }
+
+    @Then("^I see that \"(.*)\" is now visible in Candidate Queues section$")
+    public void iSeeThatIsNowVisibleInCandidateQueuesSection(String queueName) {
+        assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isTrue();
+    }
+
+    @When("^I choose \"(.*)\" from Candidate Queues section and click Subscribe button$")
+    public void iChooseFromCandidateQueuesSectionAndClickSubscribeButton(String queueName) {
+        manageSubscribersPage.subscribeUserToQueue(queueName);
+    }
+
+    @When("^I choose \"(.*)\" from Subscribed Queues section and click Unsubscribe button$")
+    public void iChooseFromSubscribedQueuesSectionAndClickUnsubscribeButton(String queueName) {
+        manageSubscribersPage.unsubscribeUserToQueue(queueName);
+    }
+
+    @Then("^I make sure \"(.*)\" is not already subscribed$")
+    public void iMakeSureIsNotAlreadySubscribed(String queueName) {
+        if (manageSubscribersPage.isQueueSubscribed(queueName)) {
+            manageSubscribersPage.unsubscribeUserToQueue(queueName);
+        }
+        assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isFalse();
+    }
+
+    @Then("^I make sure \"(.*)\" is not already unsubscribed$")
+    public void iMakeSureIsNotAlreadyUnsubscribed(String queueName) {
+        if (manageSubscribersPage.isQueueInCandidateQueues(queueName)) {
+            manageSubscribersPage.subscribeUserToQueue(queueName);
+        }
+        assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isFalse();
+    }
+
+    @When("^On My Active Alerts screen I set Created Between From date to \"(.*)\"$")
+    public void onMyActiveAlertsScreenISetCreatedBetweenFromDateTo(String date) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.enterSearchCriteria(date);
+    }
+
+    @Then("^I can see Outcome section on Alert Details screen$")
+    public void iCanSeeOutcomeSectionOnAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Outcome Section")).isTrue();
+    }
+
+    @Then("^I can see that outcome content contains only following entries:$")
+    public void iCanSeeThatOutcomeContentContainsOnlyFollowingEntries(DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(dataTable.asList(String.class).equals(alertDetailsWlmSwiftPage.getOutcomeOptions())).isTrue();
+    }
+
+    @When("^I provide following outcomes \"(.*)\" and I assure that \"(.*)\""
+            + " action cannot be performed for each outcome except the last$")
+    public void iProvideFollowingOutcomesAndIAssureThatActionCannotBePerformedForEachOutcomeExceptTheLast(
+            String outcomes, String action) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        for (int i = 0; i < outcomesList.size() - 1; i++) {
+            alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(i), "Comment");
+            alertDetailsWlmSwiftPage.maximizeSection("Top Key Section");
+            assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayedOnTopSection(action)).isFalse();
+            assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isFalse();
+        }
+        alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(outcomesList.size() - 1), "Comment");
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
+    }
+
+    @When("^I provide following outcomes with comment \"(.*)\":$")
+    public void iProvideFollowingOutcomesWithComment(String comment, DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        alertDetailsWlmSwiftPage.waitForWlmProcessing();
+        List<String> outcomesList = dataTable.asList(String.class);
+        for (int i = 0; i < outcomesList.size(); i++) {
+            alertDetailsWlmSwiftPage.pickWatchlistEntry(i);
+            alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(i), comment);
+        }
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
+    }
+
+    @When("^I provide following outcomes: \"(.*)\" with comment \"(.*)\"$")
+    public void iProvideFollowingOutcomesWithComment(String outcomes, String comment) {
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        alertDetailsWlmSwiftPage.waitForWlmProcessing();
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        for (int i = 0; i < outcomesList.size(); i++) {
+            alertDetailsWlmSwiftPage.pickWatchlistEntry(i);
+            alertDetailsWlmSwiftPage.setOutcome(outcomesList.get(i), comment);
+        }
+        assertThat(alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")).isTrue();
+    }
+
+    @When("^I go to Audit Log tab$")
+    public void iGoToAuditLogTab() {
+        alertDetailsPage.openTab("Audit Log");
+    }
+
+    @Then("^I can see Outcomes: \"(.*)\" in all matches section on alert details screen$")
+    public void iCanSeeOutcomesInAllMatchesSectionOnAlertDetailsScreen(String outcomes) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        assertThat(alertDetailsWlmSwiftPage.areOutcomesInAllMatches(outcomesList)).isTrue();
+    }
+
+    @Then("^I can see following Outcomes: \"(.*)\" in Reason column on alert details screen$")
+    public void iCanSeeFollowingOutcomesInReasonColumn(String outcomes) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<String> outcomesList = Arrays.asList(outcomes.split(", "));
+        assertThat(alertDetailsWlmSwiftPage.areReasonInAuditLog(outcomesList)).isTrue();
+    }
+
+    @When("^I provide outcome \"(.*)\" for all matches$")
+    public void iProvideOutcomeForAllMatches(String outcome) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
+        new Utils().sortByColumnInOrder("Watchlist Entry ID", "asc");
+        alertDetailsWlmSwiftPage.waitForWlmProcessing();
+        int numberOfMatches = alertDetailsWlmSwiftPage.getNumberOfMatches();
+        for (int i = 0; i < numberOfMatches; i++) {
+            alertDetailsWlmSwiftPage.pickWatchlistEntry(i);
+            alertDetailsWlmSwiftPage.setOutcome(outcome, "Comment");
+        }
+    }
+
+    @Then("^I cannot see \"(.*)\" button in Key Actions sections on Alert Details Screen$")
+    public void iCannotSeeButtonInKeyActionsSectionsOnAlertDetailsScreen(String buttonText) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("Top Key Section");
+        if (alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")) {
+            assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(buttonText)).isFalse();
+        }
+        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayedOnTopSection(buttonText)).isFalse();
+    }
+
+    @When("^I open the first not locked alert without provided outcomes from the search results list$")
+    public void iOpenTheFirstNotLockedAlertWithoutProvidedOutcomesFromTheSearchResultsList() {
+        allAlertsPage.openUnlockedAlertWithoutOutcome();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 }
