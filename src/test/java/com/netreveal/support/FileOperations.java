@@ -11,11 +11,6 @@ public class FileOperations {
         return dir;
     }
 
-    public void deleteFolder(String directory) {
-        File dir = new File(directory);
-        dir.delete();
-    }
-
     public File createFile(String filename, String directory) throws IOException {
         File file = new File(directory + "/" + filename);
         file.createNewFile();
