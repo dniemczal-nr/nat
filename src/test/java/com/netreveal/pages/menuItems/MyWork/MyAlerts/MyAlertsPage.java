@@ -57,7 +57,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(id = "EIM_MyAlertsSearch_6__EIM_FilterMyAlertsIDentifier_6")
     private WebElement searchAlertId;
 
-    @FindBy(id = "EIM_MyAlertsSearch_6__EIM_SearchMyAlertCreatedBetween_6__FROM")
+    @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertCreatedBetween_1__FROM")
     private WebElement createdBetweenFrom;
 
     @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell\"]"
@@ -303,6 +303,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public void selectAMLSuspiciousActivityType() {
+        String path = "//select[@id=\"EIM_MyAlertsSearch_6__DOMAIN_ID\"]/option[contains(text(),\"AML - "
+                + "Suspicious Activity\")]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public void openSearchMyAlertsWindow() {
         waits.waitForElementToBeClickableAndClick(myAlertsSerachMaximiseWindow);
     }
@@ -358,7 +364,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     /**
-     * Function which allows to use dynamic filter on the result section of search screen 
+     * Function which allows to use dynamic filter on the result section of search screen
      */
     public void dynamicallyFilterBasedOnTheColumn(MyAlerts myAlerts, List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {

@@ -1133,7 +1133,7 @@ public class StepDefs {
         assertThat(caseDetailsPage.isUpdateCaseDetailsButtonPresent()).isFalse();
     }
 
-    @And("^I am searching for all alerts in status \"(.*)\"on My Alerts Page$")
+    @And("^I am searching for all alerts in status \"(.*)\" on My Alerts Page$")
     public void iAmSearchingForAllAlertsInStatusOnMyAlertsPage(String status) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.fillDateFromField("01/05/2009");
@@ -1142,8 +1142,9 @@ public class StepDefs {
         myAlertsPage.clickSearch();
     }
 
-    @And("^I select the first available alert$")
+    @And("^I select the first available alert on My Alerts Page$")
     public void iSelectTheFirstAvailableAlert() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.selectFirstAvailableAlert();
     }
 
@@ -1155,6 +1156,7 @@ public class StepDefs {
 
     @And("^I am linking a Card to Alert on Alert Details Page$")
     public void iAmLinkingACardToAlertOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.getIntoCardsTab();
         alertDetailsManualPage.clickLinkACardToTheAlertButton();
         alertDetailsManualPage.fillSearchCaseNameField("%C%");
@@ -1195,18 +1197,58 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    /*not ready*/
-    @And("^I insert new Case in status \"(.*)\"$")
-    public void iInsertNewCaseInStatus(String status) {
-        try {
-            netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
-            sqlInstructions = SqlInstructions.initSqlInstructions();
-            String[] sqls = {sqlInstructions.getSqlIspInsertCase(),
-                    sqlInstructions.getSqlIspInsertWorkflowWorkitemCase(),
-                    sqlInstructions.getSqlIspSetNewSeqForAll()};
-            netRevealDatabase.executeSql(sqls);
-        } catch (Exception e) {
-            ErrHandler.handleErr(e);
-        }
+    @And("^I select the first available alert on All Alerts Page$")
+    public void iSelectTheFirstAvailableAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstAvailableAlert();
+    }
+
+    @Then("^I assert that I am not able to select key action type: \"(.*)\" for Alert$")
+    public void iAssertThatIAmNotAbleToSelectKeyActionTypeForAlert(String action) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectButtonPresent(action)).isFalse();
+    }
+
+    @And("^I am on Alert Details Page$")
+    public void iAmOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.manualAlertDetailsClick();
+    }
+
+    @And("^I am searching for all AML Suspicious Activity alerts in status \"(.*)\" on My Alerts Page$")
+    public void iAmSearchingForAllAMLSuspiciousActivityAlertsInStatusOnMyAlertsPage(String status) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.fillDateFromField("01/05/2009");
+        myAlertsPage.fillSearchAlertIdField("A%");
+        myAlertsPage.selectAMLSuspiciousActivityType();
+        myAlertsPage.selectStatus(status);
+        myAlertsPage.clickSearch();
+    }
+
+    @And("^I am searching for all AML Suspicious Activity alerts in status \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAllAMLSuspiciousActivityAlertsInStatusOnAllAlertsPage(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField("A%");
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectAMLSuspiciousActivityType();
+        allAlertsPage.selectStatus(status);
+        allAlertsPage.clickSearch();
+    }
+
+    @And("^I am linking Alert to new Case \\(Mass Action\\)$")
+    public void iAmLinkingAlertToNewCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlert();
+        allAlertsPage.linkAlertToNewCase();
+        allAlertsPage.provideLinkActionComment();
+    }
+
+    @And("^I am linking Alert to Existing Case$")
+    public void iAmLinkingAlertToExistingCase() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillSearchCaseIdField("%C%");
+        allAlertsPage.clickSearch();
+        allAlertsPage.selectFirstAvailableCase();
     }
 }

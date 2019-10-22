@@ -27,6 +27,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search")
     private WebElement searchButton;
 
+    @FindBy(id = "Search_spanicon")
+    private WebElement searcherButton;
+
     @FindBy(id = "back")
     private WebElement backButton;
 
@@ -140,6 +143,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name='checkedRow3927']")
     private WebElement checkboxButtonOnMatchingAlertsSection;
 
+    @FindBy(xpath = "//input[@name='checkedRow3697']")
+    private WebElement checkboxButtonOnMatchingAlertsSection2;
+
     @FindBy(id = "EIM_AlertsSearchResults_2EIM_LinkAlertToCurrentCase_1_26_spanicon")
     private WebElement linkAlertToCurrentCaseButton;
 
@@ -149,11 +155,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//td[@class=\"ALERT_IDENTIFIER sorting_1\"]/a[contains(text(),\"A\")]")
+    private WebElement firstAvailableAlert;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2EIM_Nutto_MyAlertCreateNewCaseLinkAlert_3_25_spanicon")
+    private WebElement linkAlertToNewCaseButton;
+
+    @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
+    private WebElement searchCaseId;
+
+    @FindBy(xpath = "//td[@class=\"SELECT_CASE sorting_1\"]")
+    private WebElement firstAvailableCase;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
-        } else {
+        } else if (utils.isElementPresent(rechercherButton)) {
             rechercherButton.click();
+        } else {
+            searcherButton.click();
         }
     }
 
@@ -325,8 +345,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        waits.waitForElementToBeClickable(activeFlag);
-        utils.selectElementByVisibleText(activeFlag, "Active");
         waits.waitForElementToBeClickable(alertStatus);
         utils.selectElementByVisibleText(alertStatus, status);
     }
@@ -524,7 +542,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseFirstAlert() {
-        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection);
+        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection2);
     }
 
     public void linkAlertToCurrentCase() {
@@ -534,5 +552,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void provideLinkActionComment() {
         commentField.sendKeys("BEAST comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public void selectAMLSuspiciousActivityType() {
+        String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]"
+                    + "/option[contains(text(),\"AML - Suspicious Activity\")]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void linkAlertToNewCase() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
+    }
+
+    public void fillSearchCaseIdField(String id) {
+        searchCaseId.clear();
+        searchCaseId.sendKeys(id);
+    }
+
+    public void selectFirstAvailableCase() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
     }
 }

@@ -47,6 +47,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//img[contains(@alt, 'Refresh')]")
     private WebElement refreshButton;
 
+    @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
+    private WebElement searchCaseId;
+
+    @FindBy(xpath = "//td[@class=\"SELECT_CASE sorting_1\"]")
+    private WebElement firstAvailableCase;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -107,5 +113,14 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             }
         }
         return false;
+    }
+
+    public void fillSearchCaseIdField(String id) {
+        searchCaseId.clear();
+        searchCaseId.sendKeys(id);
+    }
+
+    public void selectFirstAvailableCase() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
     }
 }

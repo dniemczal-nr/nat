@@ -31,6 +31,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__uLinkAlertToNewCaseFromToBeEscalatedToCase_spanicon")
     private WebElement linkToNewCase;
 
+    @FindBy(id = "AML__uLinkAlerttoExistingCaseFromToBeEscalatedToCase_spanicon")
+    private WebElement linkToExistingCase;
+
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30_dd_icon")
     private WebElement entitiesButton;
 
@@ -42,7 +45,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement commentFieldToBeEscalatedToCase;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert_LinkAlToCase_1__EIM_Comment_3")
-    private WebElement commentFieldLinkToNewCase;
+    private WebElement commentFieldLinkToNewExistingCase;
 
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
@@ -79,6 +82,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//a[contains(text(),'To be Escalated to Case')]")
     private WebElement keyActionToBeEscalatedToCase;
+
+    @FindBy(id = "AML__uLinkAlertToNewCaseFromToBeEscalatedToCase_spanicon")
+    private WebElement linkToNewExistingCaseButton;
+
+    @FindBy(id = "AML__uReopenToBeEscalatedToCase_spanicon")
+    private WebElement reopenButton;
+
+    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
+    private WebElement manualAlertDetails;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
@@ -117,10 +129,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectAlertAction(String action) {
         switch (action.toLowerCase()) {
             case "to be escalated to case":
-                keyAction(toBeEscalatedToCase);
+                if (utils.isElementPresent(firstAction)) {
+                    keyAction(toBeEscalatedToCase);
+                } else {
+                    waits.waitForElementToBeClickableAndClick(toBeEscalatedToCase);
+                }
                 break;
             case "link to new case":
                 waits.waitForElementToBeClickableAndClick(linkToNewCase);
+                break;
+            case "link to existing case":
+                waits.waitForElementToBeClickableAndClick(linkToExistingCase);
                 break;
             default:
                 System.out.println("Action not found");
@@ -160,7 +179,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 commentFieldToBeEscalatedToCase.sendKeys("BEAST comment");
                 break;
             case "link to new case":
-                commentFieldLinkToNewCase.sendKeys("BEAST comment");
+            case "link to existing case":
+                commentFieldLinkToNewExistingCase.sendKeys("BEAST comment");
                 break;
             default:
                 System.out.println("Action not found");
@@ -231,5 +251,28 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
         }
         return false;
+    }
+
+    public boolean isCorrectButtonPresent(String action) {
+        switch (action.toLowerCase()) {
+            case "link to new case":
+            case "link to existing case":
+                if (utils.isElementPresent(linkToNewExistingCaseButton)) {
+                    return true;
+                }
+                break;
+            case "reopen":
+                if (utils.isElementPresent(reopenButton)) {
+                    return true;
+                }
+                break;
+            default:
+                System.out.println("Action not found");
+        }
+        return false;
+    }
+
+    public void manualAlertDetailsClick() {
+        waits.waitForElementToBeClickableAndClick(manualAlertDetails);
     }
 }

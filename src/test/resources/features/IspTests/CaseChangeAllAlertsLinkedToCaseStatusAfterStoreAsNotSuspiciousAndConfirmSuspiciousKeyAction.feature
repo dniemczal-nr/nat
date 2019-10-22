@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckCaseStatusChangeAndAllLinkedAlertsToCaseStatusFoUserWithoutPermissionOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CheckCaseStatusChangeAndAllLinkedAlertsToCaseStatusFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -37,12 +37,12 @@ Feature: Change Case Status Per User
       | user        | status                     | key action              | case status after action |
      #AML_CASE_WORKFLOW_ACTION_12
       | admin       | Proposed as Suspicious     | Store as Not Suspicious | Stored as Not Suspicious |
-      | admin       | Proposed as Not Suspicious | Store as Not Suspicious | Stored as Not Suspicious |
-      | aml_officer | Proposed as Suspicious     | Store as Not Suspicious | Stored as Not Suspicious |
-      | aml_officer | Proposed as Not Suspicious | Store as Not Suspicious | Stored as Not Suspicious |
-     #AML_CASE_WORKFLOW_ACTION_13
-      | admin       | Proposed as Suspicious     | Confirm Suspicious      | Confirmed Suspicious     |
-      | aml_officer | Proposed as Suspicious     | Confirm Suspicious      | Confirmed Suspicious     |
+#      | admin       | Proposed as Not Suspicious | Store as Not Suspicious | Stored as Not Suspicious |
+#      | aml_officer | Proposed as Suspicious     | Store as Not Suspicious | Stored as Not Suspicious |
+#      | aml_officer | Proposed as Not Suspicious | Store as Not Suspicious | Stored as Not Suspicious |
+#     #AML_CASE_WORKFLOW_ACTION_13
+#      | admin       | Proposed as Suspicious     | Confirm Suspicious      | Confirmed Suspicious     |
+#      | aml_officer | Proposed as Suspicious     | Confirm Suspicious      | Confirmed Suspicious     |
 
 
   @AML_CASE_WORKFLOW_ACTION_12
