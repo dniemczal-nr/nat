@@ -1082,7 +1082,7 @@ public class StepDefs {
     @When("^I am linking Alert to current Case$")
     public void iAmLinkingAlertToCurrentCase() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlert();
+        allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.linkAlertToCurrentCase();
         allAlertsPage.provideLinkActionComment();
     }
@@ -1239,7 +1239,7 @@ public class StepDefs {
     @And("^I am linking Alert to new Case \\(Mass Action\\)$")
     public void iAmLinkingAlertToNewCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlert();
+        allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.linkAlertToNewCase();
         allAlertsPage.provideLinkActionComment();
     }
@@ -1250,5 +1250,25 @@ public class StepDefs {
         allAlertsPage.fillSearchCaseIdField("%C%");
         allAlertsPage.clickSearch();
         allAlertsPage.selectFirstAvailableCase();
+    }
+
+    @And("^I select alert and choose icon link Alert to existing Case \\(Mass Action\\)$")
+    public void iSelectAlertAndChooseIconLinkAlertToExistingCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseLinkAlertToExistingCaseIcon();
+    }
+
+    @And("^I enter the comment on Action Comment Section for Action \"(.*)\" on Alert Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionForActionOnAlertDetailsPage(String action) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField(action);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @Then("^I assert that I am not able to select icon type: \"(.*)\" for Mass Action Alerts on All Alerts Page$")
+    public void iAssertThatIAmNotAbleToSelectIconTypeForMassActionAlertsOnAllAlertsPage(String iconType) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isCorrectIconPresent(iconType)).isFalse();
     }
 }

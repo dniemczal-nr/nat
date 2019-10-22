@@ -48,9 +48,7 @@ Feature: Change Case Status Per User
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all AML Suspicious Activity alerts in status "To be Escalated to Case" on All Alerts Page
-    And I select the first available alert on All Alerts Page
-    And I am on Alert Details Page
-    Then I assert that I am not able to select key action type: "Link to New Case" for Alert
+    Then I assert that I am not able to select icon type: "Link to New Case" for Mass Action Alerts on All Alerts Page
 
     Examples:
       | user                           |

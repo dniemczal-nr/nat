@@ -161,6 +161,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_2EIM_Nutto_MyAlertCreateNewCaseLinkAlert_3_25_spanicon")
     private WebElement linkAlertToNewCaseButton;
 
+    @FindBy(id = "EIM_AlertsSearchResults_2EIM_MyAlert_LinkToExistingCase_2_27_spanicon")
+    private WebElement linkAlertToExistingCaseButton;
+
     @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
     private WebElement searchCaseId;
 
@@ -541,7 +544,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void chooseFirstAlert() {
+    public void chooseFirstAlertCheckBox() {
         waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection2);
     }
 
@@ -575,5 +578,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectFirstAvailableCase() {
         waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+    }
+
+    public void chooseLinkAlertToExistingCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToExistingCaseButton);
+    }
+
+    public boolean isCorrectIconPresent(String iconType) {
+        switch (iconType.toLowerCase()) {
+            case "link to new case":
+                if (utils.isElementPresent(linkAlertToNewCaseButton)) {
+                    return true;
+                }
+                break;
+            case "link to existing case":
+                if (utils.isElementPresent(linkAlertToExistingCaseButton)) {
+                    return true;
+                }
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+        return false;
     }
 }

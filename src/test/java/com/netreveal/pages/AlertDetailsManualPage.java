@@ -47,6 +47,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert_LinkAlToCase_1__EIM_Comment_3")
     private WebElement commentFieldLinkToNewExistingCase;
 
+    @FindBy(xpath = "//textarea[contains(@id,'EIM_ReasonAndCommentEdit')]")
+    private WebElement commentFields;
+
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
@@ -174,18 +177,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillCommentField(String action) {
-        switch (action.toLowerCase()) {
-            case "to be escalated to case":
-                commentFieldToBeEscalatedToCase.sendKeys("BEAST comment");
-                break;
-            case "link to new case":
-            case "link to existing case":
-                commentFieldLinkToNewExistingCase.sendKeys("BEAST comment");
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
-        }
+        commentFields.sendKeys("BEAST comment");
     }
 
     public void clickLinkACardToTheAlertButton() {
