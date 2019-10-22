@@ -525,33 +525,173 @@ public class StepDefs {
                         Config.getUserDataDemoUsersPassword());
                 break;
             case "test.l1analyst":
+            case "test_l1_analyst":
+            case "test l1 analyst":
+                loginPage.loginToNetReveal(Config.getUserDataTestL1Analyst(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l1analyst2":
+            case "test_l1_anlyst_2":
+            case "test l1 analyst 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestL1Analyst2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l1supervisor":
+            case "test_l1_supervisor":
+            case "test l1 supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataTestL1Supervisor(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l1supervisor2":
+            case "test_l1_supervisor_2":
+            case "test l1 supervisor 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestL1Supervisor2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l1qareviewer":
+            case "test_l1_qa_reviewer":
+            case "test l1 qa reviewer":
+                loginPage.loginToNetReveal(Config.getUserDataTestL1QAReviewer(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l1qareviewer2":
+            case "test_l1_qa_reviewer_2":
+            case "test l1 qa reviewer 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestL1QAReviewer2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l1support":
+            case "test_l1_support":
+            case "test l1 support":
+                loginPage.loginToNetReveal(Config.getUserDataTestL1Support(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l1.support2":
+            case "test_l1_support_2":
+            case "test l1 support":
+                loginPage.loginToNetReveal(Config.getUserDataTestL1Support2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l2investigator":
+            case "test_l2_investigator":
+            case "test l2 investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestL2Investigator(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l2investigator2":
+            case "test_l2_investigator_2":
+            case "test l2 investigator 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestL2Investigator2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.encoderuarotherdepartment":
+            case "test_encoder_uar_other_department":
+            case "test encoder uar other department":
+                loginPage.loginToNetReveal(Config.getUserDataTestEncoderUAROtherDepartment(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.encoderuarotherdepartment2":
+            case "test_encoder_uar_other_department_2":
+            case "test encoder uar other department 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestEncoderUAROtherDepartment2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l2seniorinvestigator":
+            case "test_l2_senior_investigator":
+            case "test l2 senior investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestL2SeniorInvestigator(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l2seniorinvestigator2":
+            case "test_l2_senior_investigator_2":
+            case "test l2 senior investigator 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestL2SeniorInvestigator2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l2support":
+            case "test_l2_support":
+            case "test l2 support":
+                loginPage.loginToNetReveal(Config.getUserDataTestL2Support(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l2support2":
+            case "test_l2_support_2":
+            case "test l2 support 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestL2Support2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l3investigator":
+            case "test_l3_investigator":
+            case "test l3 investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestL3Investigator(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l3investigator2":
+            case "test_l3_investigator_2":
+            case "test l3 investigator 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestL3Investigator2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l3seniorinvestigator":
+            case "test_l3_senior_investigator":
+            case "test l3 senior investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestL3SeniorInvestigator(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.l3seniorinvestigator2":
+            case "test_l3_senior_investigator_2":
+            case "test l3 senior investigator 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestL3SeniorInvestigator2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.smadmincompliance":
+            case "test_sm_admin_compliance":
+            case "test sm admin compliance":
+                loginPage.loginToNetReveal(Config.getUserDataTestSMAdminCompliance(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.smadmincompliance2":
+            case "test_sm_admin_compliance_2":
+            case "test sm admin compliance 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestSMAdminCompliance2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.useradministrator":
+            case "test_user_administrator":
+            case "test user administrator":
+                loginPage.loginToNetReveal(Config.getUserDataTestUserAdministrator(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.useradministrator2":
+            case "test_user_administrator_2":
+            case "test user administrator 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestUserAdministrator2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.itadministrator":
+            case "test_it_administrator":
+            case "test it administrator":
+                loginPage.loginToNetReveal(Config.getUserDataTestITAdministrator(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.itadministrator2":
+            case "test_it_administrator_2":
+            case "test it administrator 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestITAdministrator2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.externaluser":
+            case "test_external_user":
+            case "test external user":
+                loginPage.loginToNetReveal(Config.getUserDataTestExternalUser(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             case "test.externaluser2":
+            case "test_external_user_2":
+            case "test external user 2":
+                loginPage.loginToNetReveal(Config.getUserDataTestExternalUser2(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;

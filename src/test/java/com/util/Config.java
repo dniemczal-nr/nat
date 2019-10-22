@@ -504,5 +504,9 @@ public class Config {
         return getProperty(sUserDataTestExternalUser, false);
     }
 
+    public static String getUserDataTestExternalUser2() {
+        return getProperty(sUserDataTestExternalUser2, false);
+    }
+
     public static final String sUserDataTestExternalUser2 = "userDataTestExternalUser2";
 }
