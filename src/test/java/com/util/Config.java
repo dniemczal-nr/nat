@@ -116,7 +116,7 @@ public class Config {
         return getProperty(sUserDataDemoBGLPassword, false);
     }
 
-    public static String getUSerDataTestUsersPassword() {
+    public static String getUserDataTestUsersPassword() {
         return getProperty(sUserDataTestBGLPassword, false);
     }
 
