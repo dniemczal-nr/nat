@@ -110,118 +110,448 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "admin_fr":
-                loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
-                        Config.getUserDataAdminFrPassword());
+            case "demo.alertinvestigator":
+            case "alert_investigator":
+            case "demo eim aml investigator":
+                loginPage.loginToNetReveal(Config.getUserDataDemoEimAmlInvestigatorUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "amlinquiry":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
-                        Config.getUserDataAmlInquiryPassword());
+            case "demo.amlinvestigatorbgl":
+            case "aml_investigator_blg":
+            case "demo aml investigator bgl":
+                loginPage.loginToNetReveal(Config.getUserDataDemoAMLInvestigatorBGLUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "investigator_ch":
-                loginPage.loginToNetReveal(Config.getUserDataInvestigatorChUsername(),
-                        Config.getUserDataInvestigatorChPassword());
+            case "demo.amloptimization":
+            case "aml_optimization":
+            case "demo aml optimization":
+                loginPage.loginToNetReveal(Config.getUserDataDemoAMLOptimizationUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "supervisor_ch":
-                loginPage.loginToNetReveal(Config.getUserDataSupervisorChUsername(),
-                        Config.getUserDataSupervisorChPassword());
+            case "demo.amloptimizationanalystbasic":
+            case "aml_optimization_analyst_basic":
+            case "demo aml optimization data analyst basic":
+                loginPage.loginToNetReveal(Config.getUserDataDemoAMLOptimizationAnalystBasicUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "sm_admin":
-                loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
-                        Config.getUserDataSmAdminPassword());
+            case "demo.amloptimizationdataanalyst":
+            case "aml_optimization_analyst":
+            case "demo aml optimization data analyst":
+                loginPage.loginToNetReveal(Config.getUserDataDemoAMLOptimizationDataAnalystUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l1_analyst_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataL1AnalystRPBUsername(),
-                        Config.getUserDataL1AnalystRPBPassword());
+            case "demo.amloptimizationsupervisor":
+            case "aml_optimization_supervisor":
+            case "demo aml optimization supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataDemoAMLOptimizationSupervisorUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l1_analyst_cb":
-                loginPage.loginToNetReveal(Config.getUserDataL1AnalystCBUsername(),
-                        Config.getUserDataL1AnalystCBPassword());
+            case "demo.amlscenariomanager":
+            case "aml_scenario_manager":
+            case "demo aml scenario manager":
+                loginPage.loginToNetReveal(Config.getUserDataDemoAMLScenarioManagerUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l1_supervisor_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorRPBUsername(),
-                        Config.getUserDataL1SupervisorRPBPassword());
+            case "demo.bgladministration":
+            case "bgl_administration":
+            case "demo bgl administration":
+                loginPage.loginToNetReveal(Config.getUserDataDemoBGLAdministrationUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l1_supervisor_cb":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorCBUsername(),
-                        Config.getUserDataL1SupervisorCBPassword());
+            case "demo.bglreporting":
+            case "bgl_reporting":
+            case "demo bgl reporting":
+                loginPage.loginToNetReveal(Config.getUserDataDemoBGLReportingUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l1_support_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupportRPBUsername(),
-                        Config.getUserDataL1SupportRPBPassword());
+            case "demo.commandandcontroladministrator":
+            case "command_and_control_administrator":
+            case "demo command and control administrator":
+                loginPage.loginToNetReveal(Config.getUserDataDemoCommandAndControlAdministratorUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l1_support_cb":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupportCBUsername(),
-                        Config.getUserDataL1SupportCBPassword());
+            case "demo.commandandcontrolreportbuilder":
+            case "command_and_control_report_builder":
+            case "demo command and control report builder":
+                loginPage.loginToNetReveal(Config.getUserDataDemoCommandAndControlReportBuilderUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l1_quality_reviewer_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataL1QualityReviewerRPBUsername(),
-                        Config.getUserDataL1QualityReviewerRPBPassword());
+            case "demo.configuratorrole":
+            case "configurator role":
+            case "demo configurator role":
+                loginPage.loginToNetReveal(Config.getUserDataDemoConfiguratorRoleUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l1_quality_reviewer_cb":
-                loginPage.loginToNetReveal(Config.getUserDataL1QualityReviewerCBUsername(),
-                        Config.getUserDataL1QualityReviewerCBPassword());
+            case "demo.eimcaseinvestigatorbgl":
+            case "eim_case_investigator_bgl":
+            case "demo eim case investigator bgl":
+                loginPage.loginToNetReveal(Config.getUserDataDemoEIMCaseInvestigatorBGLUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l2_investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL2InvestigatorUsername(),
-                        Config.getUserDataL2InvestigatorPassword());
+            case "demo.encoderbgl":
+            case "encoder_bgl":
+            case "demo encoder uar other department":
+                loginPage.loginToNetReveal(Config.getUserDataDemoEncoderUAROtherDepartmentUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l2_senior_investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL2SeniorInvestigatorUsername(),
-                        Config.getUserDataL2SeniorInvestigatorPassword());
+            case "demo.encoderuarodcommercial":
+            case "encoder_uar_other_department_commercial":
+            case "encoder uar other department commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoEncoderUAROtherDepartmentCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l2_support":
-                loginPage.loginToNetReveal(Config.getUserDataL2SupportUsername(),
-                        Config.getUserDataL2SupportPassword());
+            case "demo.encoderuarodemployee":
+            case "encoder_uar_other_department_employee":
+            case "demo encoder uar other department employee":
+                loginPage.loginToNetReveal(Config.getUserDataDemoEncoderUAROtherDepartmentEmployeeUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l3_investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL3InvestigatoUsername(),
-                        Config.getUserDataL3InvestigatoPassword());
+            case "demo.encoderuarodmerchant":
+            case "encoder_uar_other_department_merchant":
+            case "demo encoder uar other department merchant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoEncoderUAROtherDepartmentMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "l3_senior_investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL3SeniorInvestigatorUsername(),
-                        Config.getUserDataL3SeniorInvestigatorPassword());
+            case "demo.encoderuarodprivatebanking":
+            case "encoder_uar_other_department_private_banking":
+            case "demo encoder uar other department private banking":
+                loginPage.loginToNetReveal(Config.sUserDataDemoEncoderUAROtherDepartmentPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "sm_admin_compliance":
-                loginPage.loginToNetReveal(Config.getUserDataSMAdminComplianceUsername(),
-                        Config.getUserDataSMAdminCompliancePassword());
+            case "demo.encoderuarodretailbanking":
+            case "encoder_uar_other_department_retail_banking":
+            case "demo encoder uar other department retail banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoEncoderUAROtherDepartmentRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "fo_analyst_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataFOAnalystRPBUsername(),
-                        Config.getUserDataFOAnalystRPBPassword());
+            case "demo.externalcomplianceusercommercial":
+            case "external_compliance_user_comercial":
+            case "demo external compliance user commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoExternalComplianceUserCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "fo_analyst_cb":
-                loginPage.loginToNetReveal(Config.getUserDataFOAnalystCBUsername(),
-                        Config.getUserDataFOAnalystCBPassword());
+            case "demo.externalcomplianceuseremployee":
+            case "external_compliance_user_employee":
+            case "demo external compliance user employee":
+                loginPage.loginToNetReveal(Config.getUserDataDemoExternalComplianceUserEmployeeUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "fo_Support_rpb":
-                loginPage.loginToNetReveal(Config.getUserDataFOSupportRPBUsername(),
-                        Config.getUserDataFOSupportRPBPassword());
+            case "demo.externalcomplianceusermerchant":
+            case "external compliance user merchant":
+            case "demo external compliance user mechant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoExternalComplianceUserMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "fo_support_cb":
-                loginPage.loginToNetReveal(Config.getUserDataFOSupportCBUsername(),
-                        Config.getUserDataFOSupportCBPassword());
+            case "demo.externalcomplianceuserprivatebanking":
+            case "external_compliance_user_private_banking":
+            case "demo external compliance user private banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoExternalComplianceUserPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "sm_admin_business":
-                loginPage.loginToNetReveal(Config.getUserDataSMAdminBusinessUsername(),
-                        Config.getUserDataSMAdminBusinessPassword());
+            case "demo.externalcomplianceuserretailbanking":
+            case "external_compliance_user_retail_banking":
+            case "demo external compliance user retail banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoExternalUserComplianceRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "administrator":
-                loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
-                        Config.getUserDataITAdministratorPassword());
-                break;
-            case "user_administrator":
-                loginPage.loginToNetReveal(Config.getUserDataUserAdministratorUsername(),
-                        Config.getUserDataUserAdministratorPassword());
-                break;
+            case "demo.itadministrator":
             case "it_administrator":
-                loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
-                        Config.getUserDataITAdministratorPassword());
+            case "demo it administrator":
+                loginPage.loginToNetReveal(Config.getUserDataDemoITAdministratorUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
-            case "automatedtester":
-                loginPage.loginToNetReveal(Config.getUserDataITAdministratorUsername(),
-                        Config.getUserDataITAdministratorPassword());
+            case "demo.l1analystcommercial":
+            case "l1_analyst_commercial":
+            case "demo l1 analyst commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1AnalystCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
                 break;
+            case "demo.l1analystmerchant":
+            case "l1 analyst merchant":
+            case "demo l1 analyst merchant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1AnalystMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1analystprivatebanking":
+            case "l1_analyst_private_banking":
+            case "demo l1 analyst private banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1AnalystPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1analystretailbanking":
+            case "l1_analyst_retail_banking":
+            case "demo l1 analyst retail banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1AnalystRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1qualityreviewercommercial":
+            case "l1_qa_reviewer_commercial":
+            case "demo l1 qa reviewer commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1QualityReviewerCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1qualityreviewermerchant":
+            case "l1_qa_reviewer_merchant":
+            case "demo l1 qa reviewer merchant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1QualityReviewerMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1qualityreviewerprivatebanking":
+            case "l1_qa_reviewer_private_banking":
+            case "demo l1 qa reviewer private banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1QualityReviewerPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1qualityreviewerretailbanking":
+            case "l1_qa_reviewer_retail_banking":
+            case "demo l1 qa reviewer retail banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1QualityReviewerRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1supervisorcommercial":
+            case "l1_supervisor_commercial":
+            case "demo l1 supervisor commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1SupervisorCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1supervisormerchant":
+            case "l1_supervisor_merchant":
+            case "demo l1 supervisor merchant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1SupervisorMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1supervisorprivatebanking":
+            case "l1_supervisor_private_banking":
+            case "demo l1 supervisor private banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1SupervisorPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1supervisorretailbanking":
+            case "l1_supervisor_retail_banking":
+            case "demo l1 supervisor retail banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1SupervisorRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1supportcommercial":
+            case "l1_support_commercial":
+            case "demo l1 support commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1SupportCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1supportmerchant":
+            case "l1_support_merchant":
+            case "demo l1 support merchant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1SupportMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1supportprivatebanking":
+            case "l1_support_private_banking":
+            case "demo l1 support private banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1SupportPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l1supportretailbanking":
+            case "l1_support_retail_banking":
+            case "demo l1 support retail banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL1SupportRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2investigatorcommercial":
+            case "l2_investigator_commercial":
+            case "demo l2 investigator commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2InvestigatorCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2investigatoremployee":
+            case "l2_investigator_employee":
+            case "demo l2 investigator employee":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2InvestigatorEmployeeUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2investigatormerchant":
+            case "l2_investigator_merchant":
+            case "demo l2 investigator merchant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2InvestigatorMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2investigatorprivatebanking":
+            case "l2_investigator_private_banking":
+            case "demo l2 investigator private banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2InvestigatorPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2investigatorretailbanking":
+            case "l2_investigator_retail_banking":
+            case "demo l2 investigator retail banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2InvestigatorRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2seniorinvestigatorcommercial":
+            case "l2_senior_investigator_commercial":
+            case "demo l2 senior investigator commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SeniorInvestigatorCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2seniorinvestigatoremployee":
+            case "l2_senior_investigator_employee":
+            case "demo l2 senior investigator employee":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SeniorInvestigatorEmployeeUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2seniorinvestigatormerchant":
+            case "l2_senior_investigator_merchant":
+            case "demo l2 senior investigator merchant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SeniorInvestigatorMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2seniorinvestigatorprivatebanking":
+            case "l2_sernior_investigator_private_banking":
+            case "demo l2 senior investigator private banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SeniorInvestigatorPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2seniorinvestigatorretailbanking":
+            case "l2_senior_investigator_retail_banking":
+            case "demo l2 senior investigator retail banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SeniorInvestigatorRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2supportcommercial":
+            case "l2_support_commercial":
+            case "demo l2 support commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SupportCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2supportemployee":
+            case "l2_support_employee":
+            case "demo l2 support employee":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SupportEmployeeUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2supportmerchant":
+            case "l2_support_merchant":
+            case "demo l2 support merchant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SupportMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2supportprivatebanking":
+            case "l2_support_private_banking":
+            case "demo l2 support private banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SupportPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l2supportretailbanking":
+            case "l2_support_retail_banking":
+            case "demo l2 support retail baning":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL2SupportRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3investigatorcommercial":
+            case "l3_investigator_commercial":
+            case "demo l3 investigator commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL3InvestigatorCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3investigatoremployee":
+            case "l3_investigator_employee":
+            case "demo l3 investigator employee":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL3InvestigatorEmployeeUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3investigatormerchant":
+            case "l3_investigator_merchant":
+            case "demo l3 investigator merchant":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL3InvestigatorMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3investigatorprivatebanking":
+            case "l3_investigator_private_banking":
+            case "demo l3 investigator banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL3InvestigatorPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3investigatorretailbanking":
+            case "l3_investigator_retail_banking":
+            case "demo l3 investigator retail banking":
+                loginPage.loginToNetReveal(Config.getSerDataDemoL3InvestigatorRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3seniorinvestigatorcommercial":
+            case "l3_senior_investigator_commercial":
+            case "demo l3 senior investigator commercial":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL3SeniorInvestigatorCommercialUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3seniorinvestigatoremployee":
+            case "l3_senior_investigator_employee":
+            case "demo l3 senior investigator employee":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL3SeniorInvestigatorEmployeeUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3seniorinvestigatormerchant":
+            case "l3_senioer_investigator_merchant":
+            case "demo l3 senior investigator merchant":
+                loginPage.loginToNetReveal(Config.sUserDataDemoL3SeniorInvestigatorMerchantUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3seniorinvestigatorprivatebanking":
+            case "l3_senior_investigator_private_banking":
+            case "demo l3 senior investigator private banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL3SeniorInvestigatorPrivateBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.l3seniorinvestigatorretailbanking":
+            case "l3_senior_investigator_retail_banking":
+            case "demo l3 senior investigator retail banking":
+                loginPage.loginToNetReveal(Config.getUserDataDemoL3SeniorInvestigatorRetailBankingUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.queuesupervisor":
+            case "queue_supervisor":
+            case "demo queue supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataDemoQueueSupervisorUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.smadmincompliance":
+            case "sm_admin_compliance":
+            case "demo sm admin compliance":
+                loginPage.loginToNetReveal(Config.getUserDataDemoSMAdminComplianceUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "demo.useradministrator":
+            case "user_administrator":
+            case "demo user administrator":
+                loginPage.loginToNetReveal(Config.getUserDataDemoUserAdministratorUsername(),
+                        Config.getUserDataDemoUsersPassword());
+                break;
+            case "test.l1analyst":
+            case "test.l1analyst2":
+            case "test.l1supervisor":
+            case "test.l1supervisor2":
+            case "test.l1qareviewer":
+            case "test.l1qareviewer2":
+            case "test.l1support":
+            case "test.l1.support2":
+            case "test.l2investigator":
+            case "test.l2investigator2":
+            case "test.encoderuarotherdepartment":
+            case "test.encoderuarotherdepartment2":
+            case "test.l2seniorinvestigator":
+            case "test.l2seniorinvestigator2":
+            case "test.l2support":
+            case "test.l2support2":
+            case "test.l3investigator":
+            case "test.l3investigator2":
+            case "test.l3seniorinvestigator":
+            case "test.l3seniorinvestigator2":
+            case "test.smadmincompliance":
+            case "test.smadmincompliance2":
+            case "test.useradministrator":
+            case "test.useradministrator2":
+            case "test.itadministrator":
+            case "test.itadministrator2":
+            case "test.externaluser":
+            case "test.externaluser2":
             default:
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
