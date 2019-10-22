@@ -509,7 +509,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return getNoteFromAnalysisTextarea().equals(note);
     }
 
-    public void editAlertDescription(){
+    public void editAlertDescription() {
         waits.waitForElementVisibility(descriptionTextarea);
         descriptionTextarea.clear();
         descriptionTextarea.sendKeys("AutoTest - description edited");

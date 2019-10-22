@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.MainMenuPage;
 import cucumber.api.Scenario;
 import cucumber.api.java.After;
 import cucumber.api.java.Before;
@@ -36,6 +37,10 @@ public class Hooks {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+
+            MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
+            mainMenuPage.goToMainMenuSection();
+            mainMenuPage.clickOnLogout();
         }
     }
 }

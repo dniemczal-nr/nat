@@ -44,6 +44,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
+import static com.google.common.collect.Lists.newArrayList;
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
@@ -110,6 +111,10 @@ public class StepDefs {
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
         switch (userType.toLowerCase()) {
+            case "l1_analyst_rpb":
+                loginPage.loginToNetReveal(Config.getUserDataL1AnalystRpbUsername(),
+                        Config.getUserDataL1AnalystRpbPassword());
+                break;
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
@@ -243,9 +248,9 @@ public class StepDefs {
                         Config.getUserDataL3SeniorInvestigatorEmployeePassword());
                 break;
             case "encoder_uar_other_department_merchant":
-            loginPage.loginToNetReveal(Config.getUserDataEncoderUarOtherDepartmentMerchantUsername(),
-                    Config.getUserDataEncoderUarOtherDepartmentMerchantPassword());
-            break;
+                loginPage.loginToNetReveal(Config.getUserDataEncoderUarOtherDepartmentMerchantUsername(),
+                        Config.getUserDataEncoderUarOtherDepartmentMerchantPassword());
+                break;
             case "external_compliance_user_merchant":
                 loginPage.loginToNetReveal(Config.getUserDataExternalComplianceUserMerchantUsername(),
                         Config.getUserDataExternalComplianceUserMerchantPassword());
@@ -1129,8 +1134,8 @@ public class StepDefs {
         createAlertPage.selectFirstCustomerFromTheList();
     }
 
-    @Then("^The alert is created and I am on details page$")
-    public void theAlertIsCreatedAndIAmOnDetailsPage() {
+    @Then("^The alert Y is created and I am on details page$")
+    public void theAlertYIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
@@ -1405,11 +1410,6 @@ public class StepDefs {
     public void iSearchForAndSelectTheAlertOnNewAlertsL1() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
-        if (!alertId.isEmpty()) {
-            homePage.selectAlertFromNewAlertsL1(alertId);
-        }
-        ArrayList<String> alertIdList = scenarioDataContainer.getScenarioContainerArrayList();
-        homePage.selectAlertFromNewAlertsL1(alertIdList);
     }
 
     @When("^I search for and select the alert on New Escalated Automated Alerts L2$")
@@ -1757,7 +1757,7 @@ public class StepDefs {
     }
 
     @Then("^I am on case details page and I assert that content of \"(.*)\" section is visible$")
-    public void IAmOnCaseDetailsPageAndIAssertThatContentOfSectionIsVisible(String sectionName) throws Exception {
+    public void iAmOnCaseDetailsPageAndIAssertThatContentOfSectionIsVisible(String sectionName) throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         switch (sectionName.toLowerCase()) {
             case "investigation":
@@ -1818,10 +1818,8 @@ public class StepDefs {
     public void iFindInDatabaseAlerts(DataTable dataTable) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
-        scenarioDataContainer.setScenarioContainerArrayList(databaseConnection.
-                    getAlertIdListFromAlertsListViewWithConditions(map));
         throw new SQLException();
-        }
+    }
 
     @When("^I am on Search Case Page and search and select matching case using caseName$")
     public void iAmOnSearchCasePageAndSearchAndSelectMatchingCaseUsingCaseName() throws Exception {
@@ -1878,10 +1876,11 @@ public class StepDefs {
     }
 
     @Then("^I am  on notification inbox page and I assert that assigned cases are correct$")
-    public void iAmOnNotificationInboxPageAndIAssertThatAssignedCasesAreCorrect() {
+    public void iAmOnNotificationInboxPageAndIAssertThatAssignedCasesAreCorrect() throws Exception {
         InboxPage inboxPage = InboxPage.initInboxPage();
-        ScenarioDataContainer scenarioDataContainer = new ScenarioDataContainer();
-        ArrayList<String> listToCompare = scenarioDataContainer.getScenarioContainerArrayList();
+        List<String> list = null;
+        ArrayList<String> listToCompare = newArrayList(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdList, list)) ;
         assertThat(inboxPage.isAssignedCasesAreCorrect(listToCompare)).isTrue();
     }
 

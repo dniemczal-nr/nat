@@ -603,19 +603,19 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "branch":
                 if (!utils.isElementPresent(branchTableField)) {
                     return utils.isElementPresent(branchTableQueueVersionField);
-                }else {
+                } else {
                     return utils.isElementPresent(branchTableField);
                 }
             case "market":
                 if (!utils.isElementPresent(marketTableField)) {
                     return utils.isElementPresent(marketTableQueueVersionField);
-                }else {
+                } else {
                     return utils.isElementPresent(marketTableField);
                 }
             case "business group":
                 if (!utils.isElementPresent(businessGroupTableField)) {
                     return utils.isElementPresent(businessGroupTableQueueVersionField);
-                }else {
+                } else {
                     return utils.isElementPresent(businessGroupTableField);
                 }
             default:
@@ -709,7 +709,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             caseNameList.add(caseNameWebElementsList.get(i).getText());
         }
         ScenarioDataContainer scenarioDataContainer = new ScenarioDataContainer();
-        scenarioDataContainer.setScenarioContainerArrayList(caseNameList);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertIdList,caseNameList);
     }
 
     public void clickAssignToUserButton() {

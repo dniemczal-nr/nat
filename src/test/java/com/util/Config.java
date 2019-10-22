@@ -88,6 +88,14 @@ public class Config {
         return port;
     }
 
+    public static String getUserDataL1AnalystRpbUsername() {
+        return getProperty(sUserDataL1AnalystRpbUsername, false);
+    }
+
+    public static String getUserDataL1AnalystRpbPassword() {
+        return getProperty(sUserDataL1AnalystRpbPassword, false);
+    }
+
     public static String getSvnUsername() {
         return getProperty(sSVNUsername, false);
     }

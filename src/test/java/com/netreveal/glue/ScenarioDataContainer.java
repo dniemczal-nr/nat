@@ -1,8 +1,8 @@
 package com.netreveal.glue;
 
-import java.util.List;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+
 
 /* This class allows you to share data between steps.
  * USE IT CAREFULLY! */
@@ -12,6 +12,7 @@ public class ScenarioDataContainer {
     //List of parameters that can be saved in scenarioContainer
     public enum Property {
         alertId,
+        alertIdList,
         alertIdA,
         alertIdB,
         analystNote,
@@ -23,17 +24,6 @@ public class ScenarioDataContainer {
         pepCustomerId,
         sarNote,
         sdcTest
-    }
-
-    private static ArrayList<String> scenarioContainerArrayList;
-
-    public static ArrayList<String> getScenarioContainerArrayList() {
-        return scenarioContainerArrayList;
-    }
-
-    public static void setScenarioContainerArrayList(ArrayList<String> scenarioContainerArrayList) {
-        ScenarioDataContainer.scenarioContainerArrayList.clear();
-        ScenarioDataContainer.scenarioContainerArrayList = scenarioContainerArrayList;
     }
 
     public void newEmptyScenarioContainer() {

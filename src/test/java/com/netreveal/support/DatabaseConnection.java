@@ -2,7 +2,6 @@ package com.netreveal.support;
 
 import java.sql.*;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -181,7 +180,8 @@ public class DatabaseConnection {
         return dbCustomer;
     }
 
-    public ArrayList<String> getAlertIdListFromAlertsListViewWithConditions(Map<String, String> conditions) throws SQLException {
+    public ArrayList<String> getAlertIdListFromAlertsListViewWithConditions(
+            Map<String, String> conditions) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE";
@@ -190,20 +190,30 @@ public class DatabaseConnection {
                 switch (key.toLowerCase()) {
                     case "alert source":
                         strSelect = addToQueryAlertSourceCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "type/sub-type":
                         strSelect = addToQueryDomainNameCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "fs flag":
                         strSelect = addToQueryFsFlagCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "employee of bank":
-                        strSelect = addToQueryIsCustomerEmployeeOfBankCondition(strSelect, conditions.get(key).toLowerCase());
+                        strSelect = addToQueryIsCustomerEmployeeOfBankCondition(
+                                strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "customer has any ongoing case":
-                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(strSelect, conditions.get(key).toLowerCase());
+                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(
+                                strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "status":
                         strSelect = addToQueryStatusCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    default:
+                        break;
                 }
             }
             ResultSet rset = stmt.executeQuery(strSelect + ";");
-            ArrayList<String> dbAlertIdList= new ArrayList<>();
+            ArrayList<String> dbAlertIdList = new ArrayList<>();
             while (rset.next()) {
                 String dbAlertId = rset.getString("ALERT_IDENTIFIER");
                 dbAlertIdList.add(dbAlertId);
@@ -226,20 +236,30 @@ public class DatabaseConnection {
                 switch (key.toLowerCase()) {
                     case "alert source":
                         strSelect = addToQueryAlertSourceCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "type/sub-type":
                         strSelect = addToQueryDomainNameCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "fs flag":
                         strSelect = addToQueryFsFlagCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "employee of bank":
-                        strSelect = addToQueryIsCustomerEmployeeOfBankCondition(strSelect, conditions.get(key).toLowerCase());
+                        strSelect = addToQueryIsCustomerEmployeeOfBankCondition(
+                                strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "customer has any ongoing case":
-                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(strSelect, conditions.get(key).toLowerCase());
+                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(
+                                strSelect, conditions.get(key).toLowerCase());
+                        break;
                     case "status":
                         strSelect = addToQueryStatusCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    default:
+                        break;
                 }
             }
             ResultSet rset = stmt.executeQuery(strSelect + "AND ROWNUM = 1;");
-            String dbAlertId= null;
+            String dbAlertId = null;
             while (rset.next()) {
                 dbAlertId = rset.getString("ALERT_IDENTIFIER");
             }
