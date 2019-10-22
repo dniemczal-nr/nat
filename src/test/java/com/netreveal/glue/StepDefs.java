@@ -568,7 +568,7 @@ public class StepDefs {
                 break;
             case "test.l1.support2":
             case "test_l1_support_2":
-            case "test l1 support":
+            case "test l1 support 2":
                 loginPage.loginToNetReveal(Config.getUserDataTestL1Support2(),
                         Config.getUserDataDemoUsersPassword());
                 break;

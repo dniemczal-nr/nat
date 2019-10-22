@@ -168,6 +168,7 @@
                             <consoleOutput>true</consoleOutput>
                             <failsOnError>true</failsOnError>
                             <includeTestSourceDirectory>true</includeTestSourceDirectory>
+                            <excludes>**/com/util/Constants.java</excludes>
                         </configuration>
                     </execution>
                 </executions>
