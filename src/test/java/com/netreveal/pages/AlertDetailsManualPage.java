@@ -100,6 +100,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_FSIncidentFlag ')]")
     private WebElement alertFsFlag;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight captionspan_BGL_EIM_BranchResult')]")
+    private WebElement alertBranch;
+
     @FindBy(xpath = "//a[contains(@id, 'TFFlagUpdatePopup')]")
     private WebElement updateTfFlagPopupImage;
 
@@ -310,6 +313,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementVisibility(alertId);
             return alertId.getText();
         }
+    }
+
+    public String getAlertBranch() {
+        try {
+            waits.waitForElementVisibility(alertBranch, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+            waits.waitForElementVisibility(alertBranch);
+        }
+        return alertBranch.getText();
     }
 
     public String getCaseName() {

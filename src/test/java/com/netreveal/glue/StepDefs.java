@@ -27,6 +27,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1318,8 +1319,8 @@ public class StepDefs {
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
-    @When("^I click close button from Key Actions$")
-    public void iClickCloseButtonFromKeyActions() {
+    @When("^I am on Alert Details Page and I click close button from Key Actions$")
+    public void iAmOnAlertDetailsPageAndIClickCloseButtonFromKeyActions() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickCloseAlertKeyActionButton();
     }
@@ -1333,8 +1334,8 @@ public class StepDefs {
         }
     }
 
-    @When("^I click Escalate button from Key Actions$")
-    public void iClickEscalateButtonFromKeyActions() {
+    @When("^I am on Alert Detail Page and I click Escalate button from Key Actions$")
+    public void iAmOnAlertDetailPageAndIClickEscalateButtonFromKeyActions() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickEscalateAlertKeyActionButton();
     }
@@ -1361,8 +1362,8 @@ public class StepDefs {
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
-    @When("^I click Link Alert to New Case button from Key Actions$")
-    public void iClickLinkAlertToNewCaseButtonFromKeyActions() {
+    @When("^I am on Alert Details Page and I click Link Alert to New Case$")
+    public void iAmOnAlertDetailsPageAndiClickLinkAlertToNewCase() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkToNewCaseButton();
     }
@@ -1585,6 +1586,13 @@ public class StepDefs {
     public void iAmOnAlertDetailsPageAndISaveAlertIdInDataContainer() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
+    }
+
+    @Then("^I am on Alert Details Page and I  save alert branch in data container$")
+    public void iAmOnAlertDetailsPageAndISaveAlertBranchInDataContainer() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        scenarioDataContainer.putValue(
+                ScenarioDataContainer.Property.alertBranch, alertDetailsManualPage.getAlertBranch());
     }
 
     @Then("^I am on Alert Details Page and I click Link to Existing Case Action button$")
@@ -1996,7 +2004,7 @@ public class StepDefs {
 
     @Then("^I am on case details page and I edit:$")
     public void iAmOnCaseDetailsPageAndIEdit(DataTable dataTable) throws Exception {
-        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+
         Map<String, String> properties = dataTable.asMap(String.class, String.class);
         caseDetailsPage.editProperties(properties);
     }
@@ -2005,5 +2013,12 @@ public class StepDefs {
     public void iAssertThatUserCanNotPerformAnyActionOnAlert() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.userCanNotPerformAnyAction()).isTrue();
+    }
+
+    @And("^I am on case details page and I assert that branch of the case equals branch of the alert$")
+    public void iAmOnCaseDetailsPageAndIAssertThatBranchOfTheCaseEqualsBranchOfTheAlert() throws  Exception {
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCaseAndAlertBranchEqual(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertBranch))).isTrue();
     }
 }

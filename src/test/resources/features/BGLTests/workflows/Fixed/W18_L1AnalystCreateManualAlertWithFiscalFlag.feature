@@ -34,14 +34,14 @@ Feature: L1 Analyst, Create a manual alert (L1) with fiscal flag
       | Description   | AutoTest - L1, Create a manual alert (L1) |
       | Type/Sub-Type | CA - Non Sensitive                        |
       | Score         | 8888                                      |
-     #| Fiscal Flag   | Yes |
+      | Fiscal Flag   | Yes                                       |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that the alert properties are correct:
       | Status        | New                |
       | Assigned To   | Tech L1 Analyst    |
       | Type/Sub-Type | CA - Non Sensitive |
-        #| Fiscal Flag   | Yes |
+      | Fiscal Flag   | Yes                |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Create Alert                         |
       | PerformedBy | Demo BGL group L1 Analyst Commercial |

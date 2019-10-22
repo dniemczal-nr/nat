@@ -106,7 +106,5 @@ Feature: L2 Investigator - Link Alert To New Case
       | PerformedBy | Demo L2 Investigator      |
       | ToStatus    | Under Investigation       |
       | Reason      | Linked to New Case (auto) |
-
-
     And I am on Main Menu
     And I am logging out

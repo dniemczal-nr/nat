@@ -599,4 +599,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         utils.selectElementByVisibleText(fiscalFlagDropDown, value);
         waits.waitForElementToBeClickableAndClick(fiscalFlagSaveButton);
     }
+
+    public boolean isCaseAndAlertBranchEqual(String alertBranch) {
+        return alertBranch.equals(getCaseBranch());
+    }
+
+    private String getCaseBranch() {
+        return null;
+    }
 }
