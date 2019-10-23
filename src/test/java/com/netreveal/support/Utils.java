@@ -86,7 +86,7 @@ public class Utils extends BasePage<Utils> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
-        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
+        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor),10);
     }
 
     /**

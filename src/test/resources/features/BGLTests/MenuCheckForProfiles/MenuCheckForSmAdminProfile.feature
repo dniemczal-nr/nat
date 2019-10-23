@@ -12,7 +12,7 @@ Feature: Menu Check For SM Admin Profile
     Given I open NetReveal Environment
 
   Scenario Outline: Menu Check For SM Admin Profile
-    When I log into NetReveal as "sm_admin_compliance"
+    When I log into NetReveal as "demo sm admin compliance"
     And I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
@@ -27,8 +27,8 @@ Feature: Menu Check For SM Admin Profile
       | Back Office->Subjects->Counterparties    | Search Subjects       |
       | Back Office->Accounts                    | Search Accounts       |
       | Back Office->Transactions                | Search Transactions   |
-      | Back Office->Exempted customer           | BGL                   |
-      | Back Office->Exempted accounts           | BGL                   |
+      | Back Office->Exempted Customers          | Exempted Customers    |
+      | Back Office->Exempted Accounts           | Exempted Accounts     |
       | Dashboards->Alerts Dashboard             | Alerts Dashboard      |
       | Dashboards->Cases Dashboard              | Cases Dashboard       |
-      | Dashboards->Detection                    | BGL                   |
+      | Dashboards->Detection Dashboard          | Detection Dashboard   |

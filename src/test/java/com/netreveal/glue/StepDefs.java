@@ -196,7 +196,7 @@ public class StepDefs {
                 break;
             case "demo.encoderuarodcommercial":
             case "encoder_uar_other_department_commercial":
-            case "encoder uar other department commercial":
+            case "demo encoder uar other department commercial":
                 loginPage.loginToNetReveal(Config.getUserDataDemoEncoderUAROtherDepartmentCommercialUsername(),
                         Config.getUserDataDemoUsersPassword());
                 break;
