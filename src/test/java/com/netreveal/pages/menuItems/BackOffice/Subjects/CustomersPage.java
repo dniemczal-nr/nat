@@ -36,7 +36,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
-    @FindBy(id = "back")
+    private static final String sBack = "back";
+    @FindBy(id = sBack)
     private WebElement backButton;
 
     @FindBy(id = "EIM_ListCustomersMatching_interactiveListTable_next")
@@ -120,7 +121,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)
-                            .moveToElement(backButton)
+                            .moveToElement(driver.findElement(By.id(sBack)))
                             .click()
                             .build()
                             .perform();

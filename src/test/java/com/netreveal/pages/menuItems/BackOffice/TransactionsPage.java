@@ -124,7 +124,9 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "(//a[@class=\"DTTT_button ui-button colSelectionButton ab-columnSelector\"]/span)[1]")
     private WebElement firstPlusMinusDropdownValue;
 
-    @FindBy(xpath = "(//table[@id=\"EIM_TransactionsSearchResults_interactiveListTable\"]//a/input)[1]")
+    private static final String sFirstPlusMinusDropdownCheckbox =
+            "(//table[@id=\"EIM_TransactionsSearchResults_interactiveListTable\"]//a/input)[1]";
+    @FindBy(xpath = sFirstPlusMinusDropdownCheckbox)
     private WebElement firstPlusMinusDropdownCheckbox;
 
     @FindBy(xpath = "//a[@id=\"EIM_SearchTxnAttributesPartition\"]//img[@src=\"/netreveal/imgs/plus.gif\"]")
@@ -332,7 +334,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void closePlusMinusSection() {
         waits.waitForElementToBeClickable(firstPlusMinusDropdownCheckbox);
-        new Actions(driver).moveToElement(firstPlusMinusDropdownCheckbox)
+        new Actions(driver).moveToElement(driver.findElement(By.xpath(sFirstPlusMinusDropdownCheckbox)))
                 .moveByOffset(-300, 0)
                 .pause(1000)
                 .click()
