@@ -4,7 +4,6 @@
 #@MainMenu
 @PermissionEn
 @NetReveal
-@NetRevealCasa
 @P1
 @ignore
 

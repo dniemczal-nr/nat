@@ -1,7 +1,6 @@
 #mvn clean verify -Dtags="@NetRevealCai" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 #@NetReveal
-#@NetRevealCasa
 #@NetRevealSanity - as for now there are no Alerts
 #@P1
 #@NoWLM

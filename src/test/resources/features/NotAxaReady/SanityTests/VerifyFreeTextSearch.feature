@@ -1,7 +1,6 @@
 #mvn clean verify -Dtags="@FTS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 #@NetReveal
-#@NetRevealCasa
 #@NetRevealSanity - as for now there is no FTS
 #@P1
 #@NoWLM

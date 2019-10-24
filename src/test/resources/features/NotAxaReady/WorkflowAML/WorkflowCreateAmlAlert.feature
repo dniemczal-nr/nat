@@ -1,7 +1,6 @@
 #mvn clean verify -Dtags="@TC_INVES_N1_12" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
-@NetRevealCasa
 @P1
 @AML
 @TC_INVES_N1_12

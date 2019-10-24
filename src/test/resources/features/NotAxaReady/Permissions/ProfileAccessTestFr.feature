@@ -4,7 +4,6 @@
 #@MainMenu
 @Permission
 @NetReveal
-@NetRevealCasa
 @P1
 
 Feature: Profile access
