@@ -24,6 +24,7 @@ import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -2229,5 +2230,21 @@ public class StepDefs {
             String newAlertId = ExternalAlertDataFileBuilder.prepareExternalAlertsBatchFile(
                     (new DatabaseConnection()).getTheHighestExternalAlertId(), false);
         }
+    }
+
+    @And("^I am on Case Details page and I change TF flag to \"(.*)\"$")
+    public void iAmOnCaseDetailsPageAndIChangeTFFlagTo(String flag) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        if (flag.toLowerCase().equals("yes")) {
+            caseDetailsPage.changeTfFlagTo(true);
+        } else {
+            caseDetailsPage.changeTfFlagTo(false);
+        }
+    }
+
+    @And("^I am on Case Details page and I assert that TF flag is set to \"(.*)\"$")
+    public void iAmOnCaseDetailsPageAndIAssertThatTFFlagIsSetTo(String flag) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getTfFlagValue().toLowerCase()).contains(flag.toLowerCase());
     }
 }

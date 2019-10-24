@@ -44,5 +44,3 @@ Feature: EBE000407-77
     Then I assert that Last Updated On date is different
     And I am on Main Menu
     And I am logging out
-
-    #TODO: same thing for cases

@@ -11,7 +11,7 @@ public class ExternalAlertDataFileBuilder {
             + "P-TEST-ACC0037|REF-BNP-TEST-ACC0037||Abel Kai Farrell |MMBNP-TEST--0101|MMBNP-TEST--0101|||00000003|0"
             + "0555725|Tester 45|SHA|AT{0}||||||||||1|CB|||N|N|N|||xxx002\n";
 
-    private static final String badLine = "20160103|20160103010204|A2000000021|Money-laundering|4|1234|0|WRONG"
+    private static final String badLines = "20160103|20160103010204|A2000000021|Money-laundering|4|1234|0|WRONG"
             + "_DOMAIN_CODE|BGL|testalert003|BNP-TEST1-CUST020|REF-BNP-TEST1-CUST020|Qianyan|PERS|0001|BNP-TEST-"
             + "ACC0037|REF-BNP-TEST-ACC0037||Abel Kai Farrell |MMBNP-TEST--0101|MMBNP-TEST--0101|||00000003|0055"
             + "5725|Tester 45|SHA|xxx005||||||||||1|CB|||N|N|N|||xxx002\n"
@@ -27,7 +27,7 @@ public class ExternalAlertDataFileBuilder {
             Files.write(Paths.get("target/EXTERNAL_ALERT.txt"), fileLine.getBytes());
             return "A" + alertIdNumber.toString();
         } else {
-            Files.write(Paths.get("target/EXTERNAL_ALERT.txt"), badLine.getBytes());
+            Files.write(Paths.get("target/EXTERNAL_ALERT.txt"), badLines.getBytes());
             return "";
         }
     }

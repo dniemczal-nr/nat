@@ -54,9 +54,17 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             + "//tbody//span[contains(@class,'fieldspan_F_AML_TF_Flag')]")
     private WebElement tfFlagValue;
 
-    //todo: lw0: id of TF flag link
-    @FindBy(id = "")
+    @FindBy(id = "popup_null__F_AML_TF_Flag__F_EIM_CaseTFFlagUpdatePopup")
     private WebElement tfFlagChangePopUpLink;
+
+    @FindBy(id = "F_EIM_CaseTFFlagUpdatePopup__TF_FLAG")
+    private WebElement tfFlagDropdown;
+
+    @FindBy(id = "F_EIM_CaseTFFlagUpdatePopupF_EIM_TFFlagSave10_spanicon")
+    private WebElement tfFlagSaveButton;
+
+    @FindBy(id = "F_EIM_CaseTFFlagUpdatePopup__EIM_CustomerPersonalComment_1_1_1_1")
+    private WebElement tfFlagComment;
 
     @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6_spanicon")
     private WebElement auditLogLink;
@@ -199,6 +207,25 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
         priorityFlagComment.sendKeys("AutoTest");
         waits.waitForElementToBeClickableAndClick(priorityFlagSaveButton);
+    }
+
+    public void changeTfFlagTo(boolean flag) {
+        try {
+            waits.waitForElementVisibility(tfFlagChangePopUpLink, 1);
+            tfFlagChangePopUpLink.click();
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+            waits.waitForElementToBeClickableAndClick(tfFlagChangePopUpLink);
+        }
+        waits.waitForElementVisibility(tfFlagDropdown);
+        waits.waitForElementVisibility(tfFlagComment);
+        if (flag) {
+            utils.selectElementByVisibleText(tfFlagDropdown, "Yes");
+        } else {
+            utils.selectElementByVisibleText(tfFlagDropdown, "No");
+        }
+        tfFlagComment.sendKeys("AutoTest");
+        waits.waitForElementToBeClickableAndClick(tfFlagSaveButton);
     }
 
     public boolean isSuccessLabelVisible() {
@@ -451,6 +478,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementVisibility(priorityFlagValue);
         }
         return priorityFlagValue.getText();
+    }
+
+    public String getTfFlagValue() {
+        try {
+            waits.waitForElementVisibility(tfFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+            waits.waitForElementVisibility(tfFlagValue);
+        }
+        return tfFlagValue.getText();
     }
 
     public boolean isTfFlagChangeAvailable() {
