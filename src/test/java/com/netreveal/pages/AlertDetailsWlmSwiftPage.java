@@ -81,7 +81,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_1tab")
     private WebElement relatedAlertsTab;
 
-    @FindBy(xpath = "//table[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable\"]//tbody")
+    @FindBy(xpath = "//table[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_1_interactiveListTable\"]//tbody")
     private WebElement relatedAlertsTable;
 
     @FindBy(xpath = "//table[@id=\"WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable\"]//tbody")
