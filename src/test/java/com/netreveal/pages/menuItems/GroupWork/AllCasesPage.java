@@ -24,7 +24,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
-    @FindBy(id = "back")
+    private static final String sBack = "back";
+    @FindBy(id = sBack)
     private WebElement backButton;
 
     @FindBy(id = "EIM_ListCaseSearchResults_1_interactiveListTable_next")
@@ -64,7 +65,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)
-                            .moveToElement(backButton)
+                            .moveToElement(driver.findElement(By.id(sBack)))
                             .click()
                             .build()
                             .perform();

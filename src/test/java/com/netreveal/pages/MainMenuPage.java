@@ -20,7 +20,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "menu-item.group_work.path")
     private WebElement groupWorkMenu;
 
-    @FindBy(id = "cbp.logout")
+    private static final String sLogoutString = "cbp.logout";
+    @FindBy(id = sLogoutString)
     private WebElement logout;
 
     @FindBy(id = "home.administration")
@@ -56,7 +57,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
-    @FindBy(id = "dd-trigger")
+    private static final String sMainMenuButtonIdString = "dd-trigger";
+    @FindBy(id = sMainMenuButtonIdString)
     private WebElement mainMenuButton;
 
     @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
@@ -72,7 +74,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public void goToMainMenuSection() {
         waits.waitForElementToBeClickable(mainMenuButton);
         new Actions(driver)
-                .moveToElement(mainMenuButton)
+                .moveToElement(driver.findElement(By.id(sMainMenuButtonIdString)))
                 .click()
                 .build().perform();
         waits.waitForElementVisibility(mainMenuHeader);
@@ -81,7 +83,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public LoginPage clickOnLogout() {
         waits.waitForElementToBeClickable(logout);
         new Actions(driver)
-                .moveToElement(logout)
+                .moveToElement(driver.findElement(By.id(sLogoutString)))
                 .click()
                 .build().perform();
         return new LoginPage().get();

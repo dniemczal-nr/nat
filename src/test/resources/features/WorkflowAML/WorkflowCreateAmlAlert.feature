@@ -2,7 +2,6 @@
 
 @NetReveal
 @NetRevealCasa
-@SanityTest
 @P1
 @AML
 @TC_INVES_N1_12

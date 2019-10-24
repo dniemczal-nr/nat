@@ -29,7 +29,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search")
     private WebElement searchButton;
 
-    @FindBy(id = "back")
+    private static final String sBackButtonString = "back";
+    @FindBy(id = sBackButtonString)
     private WebElement backButton;
 
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
@@ -75,7 +76,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[text()=\"+/- Columns\"]")
     private WebElement plusMinusColumns;
 
-    @FindBy(xpath = "//span[text()=\"Description\"]/preceding-sibling::input")
+    private static final String sDescriptionCheckboxString = "//span[text()=\"Description\"]/preceding-sibling::input";
+    @FindBy(xpath = sDescriptionCheckboxString)
     private WebElement descriptionCheckbox;
 
     @FindBy(xpath = "//div[@class=\"DTTT_collection_background\"]")
@@ -105,10 +107,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextResultPage;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell_0")
+    private static final String sScenarioNameFilterField =
+            "EIM_AlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell_0";
+    @FindBy(id = sScenarioNameFilterField)
     private WebElement scenarioNameFilterField;
 
-    @FindBy(id = "popup_EIM_AlertsSearchResultsrow0__EIM_ScenarioNameExtended__EIM_Description_PopupScenarioName")
+    private static final String sScenarioNameShowMore =
+            "popup_EIM_AlertsSearchResultsrow0__EIM_ScenarioNameExtended__EIM_Description_PopupScenarioName";
+    @FindBy(id = sScenarioNameShowMore)
     private WebElement scenarioNameShowMore;
 
     @FindBy(xpath = "//div[@id=\"EIM_Description_PopupScenarioName\"]"
@@ -210,7 +216,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             System.out.println("Could not find Description Checkbox");
         }
         waits.waitForElementToBeClickable(descriptionCheckbox);
-        new Actions(driver).moveToElement(descriptionCheckbox)
+        new Actions(driver).moveToElement(driver.findElement(By.xpath(sDescriptionCheckboxString)))
                 .moveByOffset(-300, 0)
                 .pause(1000)
                 .click()
@@ -232,7 +238,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             System.out.println("Could not find Description Checkbox");
         }
         waits.waitForElementToBeClickable(descriptionCheckbox);
-        new Actions(driver).moveToElement(descriptionCheckbox)
+        new Actions(driver).moveToElement(driver.findElement(By.xpath(sDescriptionCheckboxString)))
                 .moveByOffset(-300, 0)
                 .pause(1000)
                 .click()
@@ -276,7 +282,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)
-                            .moveToElement(backButton)
+                            .moveToElement(driver.findElement(By.id(sBackButtonString)))
                             .click()
                             .build()
                             .perform();
@@ -310,7 +316,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)
-                            .moveToElement(backButton)
+                            .moveToElement(driver.findElement(By.id(sBackButtonString)))
                             .click()
                             .build()
                             .perform();
@@ -364,9 +370,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public int getNumberOfCharsScenarioNamePopup() {
         waits.waitForElementVisibility(scenarioNameShowMore);
         Actions action = new Actions(driver);
-        action.moveToElement(scenarioNameShowMore).perform();
+        action.moveToElement(driver.findElement(By.id(sScenarioNameShowMore))).perform();
         waits.waitForElementVisibility(scenarioNamePopupMessage);
-        action.moveToElement(scenarioNameFilterField).perform();
+        action.moveToElement(driver.findElement(By.id(sScenarioNameFilterField))).perform();
         return scenarioNamePopupMessage.getText().length();
     }
 
