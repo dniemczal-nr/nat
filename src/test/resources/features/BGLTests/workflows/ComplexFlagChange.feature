@@ -19,7 +19,7 @@ Feature: Complex flag change for cases
     And I am on All Cases Page and I filter the list with Status "<caseStatus>"
     And I am on All Cases Page and I filter the list with user Assignee "<assignedTo>"
     And I am on All Cases Page and I select the first not locked case from the list
-    And I am on Case Details Page and I assert that Cpmlex flag change is not available
+    And I am on Case Details Page and I assert that Complex flag change is not available
     And I am on Case Details Page and I click Assign to me action button
     And I am on Case Details page and I change Complex flag to "yes"
     And I am on Case Details page and I see success label
@@ -30,14 +30,14 @@ Feature: Complex flag change for cases
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Complex Flag                |
       | Comment     | 'Complex Flag' changed to value: Y |
-      | PerformedBy | Demo L2 Investigator 2             |
+      | PerformedBy | Test L2 Investigator               |
       | fromStatus  | <caseStatus>                       |
       | toStatus    | <caseStatus>                       |
       | Reason      | Update Complex Flag                |
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Complex Flag                |
       | Comment     | 'Complex Flag' changed to value: N |
-      | PerformedBy | Demo L2 Investigator 2             |
+      | PerformedBy | Test L2 Investigator               |
       | fromStatus  | <caseStatus>                       |
       | toStatus    | <caseStatus>                       |
       | Reason      | Update Complex Flag                |
@@ -45,13 +45,13 @@ Feature: Complex flag change for cases
     And I am logging out
 
     Examples:
-      | user                   | caseStatus               | assignedTo           |
-      | l2_investigator        | Under Investigation      | Demo L2 Investigator |
-      | l2_investigator        | Suspicious Fact Analysis | Demo L2 Investigator |
-      | l2_investigator        | Awaiting Information     | Demo L2 Investigator |
-      | l2_investigator        | SAR Ready                | Demo L2 Investigator |
-      | l2_senior_investigator | 4 Eye                    | Demo L2 Investigator |
-      | l3_investigator        | SAR Review               | Demo L2 Investigator |
+      | user                        | caseStatus               | assignedTo |
+      | Test L2 Investigator        | Under Investigation      | L2         |
+      | Test L2 Investigator        | Suspicious Fact Analysis | L2         |
+      | Test L2 Investigator        | Awaiting Information     | L2         |
+      | Test L2 Investigator        | SAR Ready                | L2         |
+      | Test L2 Senior Investigator | 4 Eye                    | L2         |
+      | Test L3 Investigator        | SAR Review               | L3         |
 
 
 

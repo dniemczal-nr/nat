@@ -24,6 +24,7 @@ import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -2246,5 +2247,27 @@ public class StepDefs {
     public void iAmOnCaseDetailsPageAndIAssertThatTFFlagIsSetTo(String flag) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getTfFlagValue().toLowerCase()).contains(flag.toLowerCase());
+    }
+
+    @And("^I am on Case Details Page and I assert that Complex flag change is not available$")
+    public void iAmOnCaseDetailsPageAndIAssertThatComplexFlagChangeIsNotAvailable() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isComplexFlagChangeAvailable()).isFalse();
+    }
+
+    @And("^I am on Case Details page and I change Complex flag to \"([^\"]*)\"$")
+    public void iAmOnCaseDetailsPageAndIChangeComplexFlagTo(String flag) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        if (flag.toLowerCase().equals("yes")) {
+            caseDetailsPage.changeComplexFlagTo(true);
+        } else {
+            caseDetailsPage.changeComplexFlagTo(false);
+        }
+    }
+
+    @Then("^I am on Case Details page and I assert that Complex flag is set to \"([^\"]*)\"$")
+    public void iAmOnCaseDetailsPageAndIAssertThatComplexFlagIsSetTo(String flag) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getComplexFlagValue().toLowerCase()).contains(flag.toLowerCase());
     }
 }

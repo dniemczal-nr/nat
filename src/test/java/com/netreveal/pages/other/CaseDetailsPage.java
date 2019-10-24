@@ -50,6 +50,22 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "F_EIM_CasePriorityFlagUpdatePopupF_EIM_CasePriorityFlagSave10_spanicon")
     private WebElement priorityFlagSaveButton;
 
+    //todo: lw0: complex flag elements
+    @FindBy(id ="")
+    private WebElement complexFlagValue;
+
+    @FindBy(id = "")
+    private WebElement complexFlagChangePopUpLink;
+
+    @FindBy(id = "")
+    private WebElement complexFlagDropdown;
+
+    @FindBy(id = "")
+    private WebElement complexFlagComment;
+
+    @FindBy(id = "")
+    private WebElement complexFlagSaveButton;
+
     @FindBy(xpath = "//div[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseFlags\"]"
             + "//tbody//span[contains(@class,'fieldspan_F_AML_TF_Flag')]")
     private WebElement tfFlagValue;
@@ -502,5 +518,48 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public boolean isComplexFlagChangeAvailable() {
+        try {
+            waits.waitForElementVisibility(complexFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+            waits.waitForElementVisibility(complexFlagValue, 5);
+        }
+        try {
+            return complexFlagChangePopUpLink.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void changeComplexFlagTo(boolean flag) {
+        try {
+            waits.waitForElementVisibility(complexFlagChangePopUpLink, 1);
+            complexFlagChangePopUpLink.click();
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+            waits.waitForElementToBeClickableAndClick(complexFlagChangePopUpLink);
+        }
+        waits.waitForElementVisibility(complexFlagDropdown);
+        waits.waitForElementVisibility(complexFlagComment);
+        if (flag) {
+            utils.selectElementByVisibleText(complexFlagDropdown, "Yes");
+        } else {
+            utils.selectElementByVisibleText(complexFlagDropdown, "No");
+        }
+        complexFlagComment.sendKeys("AutoTest");
+        waits.waitForElementToBeClickableAndClick(complexFlagSaveButton);
+    }
+
+    public String getComplexFlagValue() {
+        try {
+            waits.waitForElementVisibility(complexFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+            waits.waitForElementVisibility(complexFlagValue);
+        }
+        return complexFlagValue.getText();
     }
 }
