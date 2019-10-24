@@ -617,8 +617,8 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
-    @When("^I switch My Active Alerts screen view to \"(.*)\"$")
-    public void iSwitchMyActiveAlertsScreenViewTo(String viewName) {
+    @When("^I switch My Alerts screen view to \"(.*)\"$")
+    public void iSwitchMyAlertsScreenViewTo(String viewName) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.changeView(viewName);
         assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
@@ -631,7 +631,7 @@ public class StepDefs {
     }
 
     @Then("^I don't see \"(.*)\" button in Toolbar section on My Alerts screen$")
-    public void onMyAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
+    public void iDonTSeeButtonInToolbarSectionOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
     }
@@ -913,8 +913,8 @@ public class StepDefs {
         assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isFalse();
     }
 
-    @When("^I set Created Between From date to \"(.*)\" on My Active Alerts screen$")
-    public void iSetCreatedBetweenFromDateToOnMyActiveAlertsScreen(String date) {
+    @When("^I set Created Between From date to \"(.*)\" on My Alerts screen$")
+    public void iSetCreatedBetweenFromDateToOnMyAlertsScreen(String date) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.enterSearchCriteria(date);
     }

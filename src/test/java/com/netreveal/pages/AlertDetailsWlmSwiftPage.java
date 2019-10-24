@@ -115,7 +115,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     @Override
     public boolean isKeyActionButtonDisplayed(String buttonText) {
-        return isKeyActionButtonDisplayedOnTopSection(buttonText) | isKeyActionButtonDisplayedOnBottomSection(buttonText);
+        return isKeyActionButtonDisplayedOnTopSection(buttonText)
+                | isKeyActionButtonDisplayedOnBottomSection(buttonText);
     }
 
     public boolean isKeyActionButtonDisplayedOnTopSection(String buttonText) {

@@ -29,7 +29,7 @@ Feature: 21 My Alerts Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch My Active Alerts screen view to "<View>"
+    And I switch My Alerts screen view to "<View>"
     Then I don't see "<Action>" button in Matching Alerts section on "<View>" view on My Alerts screen
     And I am on Main Menu
     And I log out
@@ -93,8 +93,8 @@ Feature: 21 My Alerts Screen
     And I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch My Active Alerts screen view to "<View>"
-    And I set Created Between From date to "01/01/2018" on My Active Alerts screen
+    And I switch My Alerts screen view to "<View>"
+    And I set Created Between From date to "01/01/2018" on My Alerts screen
     Then I see TSS alert in status "<Status>" on My Alerts screen
     And I am on Main Menu
     And I log out
@@ -139,7 +139,7 @@ Feature: 21 My Alerts Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch My Active Alerts screen view to "<View>"
+    And I switch My Alerts screen view to "<View>"
     Then I don't see "<Action>" link in Matching Alerts section
     And I am on Main Menu
     And I log out
@@ -173,7 +173,7 @@ Feature: 21 My Alerts Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I switch My Active Alerts screen view to "<View>"
+    And I switch My Alerts screen view to "<View>"
     Then I don't see "<Actions>" button in Matching Alerts section on "<View>" view on My Alerts screen
     And I am on Main Menu
     And I log out
@@ -217,7 +217,7 @@ Feature: 21 My Alerts Screen
   @MyCasesButton
   @CreateNewCaseButton
   @EBE000320-625
-  Scenario Outline: 21-16 Verify that logged user with <User> role can't see <Button> button in EIM:My Alerts screen toolbar
+  Scenario Outline: 21-16 Verify that logged user with <User> role can't see <Button> button in EIM: My Alerts screen toolbar
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
