@@ -19,10 +19,12 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
         return new AmlAlertDetailsPage().get();
     }
 
-    @FindBy(id = "AML__uAssignAlert_spanicon")
+    private static final String sAssignAlertString = "AML__uAssignAlert_spanicon";
+    @FindBy(id = sAssignAlertString)
     private WebElement assignAlert;
 
-    @FindBy(id = "EIM__uAlertAssignToMe_spanicon")
+    private static final String sAssignAlertToMe = "EIM__uAlertAssignToMe_spanicon";
+    @FindBy(id = sAssignAlertToMe)
     private WebElement assignAlertToMe;
 
     @FindBy(id = "EIM_searchEIMUser__EIM_searchEIMUser_userName")
@@ -46,7 +48,8 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "AML__SMAlertManagement_v32tab")
     private WebElement managementTab;
 
-    @FindBy(id = "AML__uAskFrontOffice(Assigned)_spanicon")
+    private static final String sFrontOfficeSolicitationString = "AML__uAskFrontOffice(Assigned)_spanicon";
+    @FindBy(id = sFrontOfficeSolicitationString)
     private WebElement frontOfficeSolicitation;
 
     @FindBy(xpath = "//span[input[@name=\"ASSIGNED_TO\"]]")
@@ -101,8 +104,9 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "AML__ManualAlertDetails_v32__AML__AlertReportedBy_Edit_v32")
     private WebElement reportedBy;
 
-    @FindBy(xpath = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]"
-            + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a[1]")
+    private static final String sFirstActionString = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]"
+            + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a[1]";
+    @FindBy(xpath = sFirstActionString)
     private WebElement firstAction;
 
     private WebElement processing;
@@ -154,10 +158,10 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     private void assignAlertToMe() {
         waits.waitForElementToBeClickable(firstAction);
         new Actions(driver).pause(3000)
-                .moveToElement(firstAction)
+                .moveToElement(driver.findElement(By.xpath(sFirstActionString)))
                 .pause(3000)
-                .moveToElement(assignAlertToMe)
-                .click(assignAlertToMe)
+                .moveToElement(driver.findElement(By.id(sAssignAlertToMe)))
+                .click(driver.findElement(By.id(sAssignAlertToMe)))
                 .build()
                 .perform();
         waits.waitForElementVisibility(commentField);
@@ -168,10 +172,10 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     private void assignAlertToUser(String username) {
         waits.waitForElementToBeClickable(firstAction);
         new Actions(driver).pause(3000)
-                .moveToElement(firstAction)
+                .moveToElement(driver.findElement(By.xpath(sFirstActionString)))
                 .pause(3000)
-                .moveToElement(assignAlert)
-                .click(assignAlert)
+                .moveToElement(driver.findElement(By.id(sAssignAlertString)))
+                .click(driver.findElement(By.id(sAssignAlertString)))
                 .build()
                 .perform();
         waits.waitForElementVisibility(userSearch);
@@ -187,10 +191,10 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     private void assignToFrontOfficeSolicitation(AlertDetails alertDetails) {
         waits.waitForElementToBeClickable(firstAction);
         new Actions(driver).pause(3000)
-                .moveToElement(firstAction)
+                .moveToElement(driver.findElement(By.xpath(sFirstActionString)))
                 .pause(3000)
-                .moveToElement(frontOfficeSolicitation)
-                .click(frontOfficeSolicitation)
+                .moveToElement(driver.findElement(By.id(sFrontOfficeSolicitationString)))
+                .click(driver.findElement(By.id(sFrontOfficeSolicitationString)))
                 .build()
                 .perform();
         waits.waitForElementVisibility(userSearch);
@@ -235,7 +239,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     private void closeAlertForSpecificAction(WebElement element) {
         waits.waitForElementToBeClickable(firstAction);
         new Actions(driver).pause(3000)
-                .moveToElement(firstAction)
+                .moveToElement(driver.findElement(By.xpath(sFirstActionString)))
                 .pause(3000)
                 .moveToElement(element)
                 .click(element)
