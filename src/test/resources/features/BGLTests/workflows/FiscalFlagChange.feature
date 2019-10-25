@@ -12,13 +12,12 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     Given I open NetReveal Environment
 
   Scenario Outline: Fiscal flag change for cases with active status - L3 Investigator
-    When I log into NetReveal as "l3_investigator"
+    When I log into NetReveal as "Test L3 Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
     And I am on All Cases Page and I filter the list with Status "<active status>"
     And I am on All Cases Page and I select the first not locked case from the list
-
     And I am on Case Details page and I change Fiscal flag to "yes"
     And I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Fiscal flag is set to "yes"
@@ -28,14 +27,14 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Fiscal Flag   |
       | Comment     | changed to value: Y  |
-      | PerformedBy | Demo L3 Investigator |
+      | PerformedBy | Test L3 Investigator |
       | fromStatus  | <active status>      |
       | toStatus    | <active status>      |
       | Reason      | Update Fiscal Flag   |
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Fiscal Flag   |
       | Comment     | changed to value: N  |
-      | PerformedBy | Demo L3 Investigator |
+      | PerformedBy | Test L3 Investigator |
       | fromStatus  | <active status>      |
       | toStatus    | <active status>      |
       | Reason      | Update Fiscal Flag   |
@@ -53,7 +52,7 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
       | Challenge                  |
       | Update SAR / Investigation |
 
-  Scenario Outline: Fiscal flag change for cases (17-24)
+  Scenario Outline: Fiscal flag change for cases (17-20)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -70,40 +69,63 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Fiscal flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Fiscal Flag   |
-      | Comment     | changed to value: Y  |
-      | PerformedBy | Demo L3 Investigator |
-      | fromStatus  | <active status>      |
-      | toStatus    | <active status>      |
-      | Reason      | Update Fiscal Flag   |
+      | Action     | Update Fiscal Flag  |
+      | Comment    | changed to value: Y |
+      | fromStatus | <active status>     |
+      | toStatus   | <active status>     |
+      | Reason     | Update Fiscal Flag  |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Fiscal Flag   |
-      | Comment     | changed to value: N  |
-      | PerformedBy | Demo L3 Investigator |
-      | fromStatus  | <active status>      |
-      | toStatus    | <active status>      |
-      | Reason      | Update Fiscal Flag   |
+      | Action     | Update Fiscal Flag  |
+      | Comment    | changed to value: N |
+      | fromStatus | <active status>     |
+      | toStatus   | <active status>     |
+      | Reason     | Update Fiscal Flag  |
     And I am on Main Menu
     And I am logging out
     Examples:
-      | user            | status                   | assignedTo           |
-      | l2_investigator | Suspicious Fact Analysis | Demo L2 Investigator |
-      | l2_investigator | Awaiting information     | Demo L2 Investigator |
-      | l2_investigator | Update SAR/Investigation | Demo L2 Investigator |
-      | l2_investigator | SAR Ready                | Demo L2              |
-      | L1_Analyst      | In Progress              | Demo L1              |
-      | L1_Analyst      | Awaiting Information     | Demo L1              |
-      | L1_QA           | Reopened After QA        | Demo L1              |
-      | L1_QA           | Quality Assurance        | Demo L1              |
-      | l2_investigator | Under Investigation      | Demo L2              |
+      | user                 | status                     | assignedTo |
+      | Test L2 Investigator | Suspicious Fact Analysis   | L2         |
+      | Test L2 Investigator | Awaiting information       | L2         |
+      | Test L2 Investigator | Update SAR / Investigation | L2         |
+      | Test L2 Investigator | SAR Ready                  | L2         |
+
+  Scenario Outline: Fiscal flag change for alerts (21-24)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am on All Alerts Page and I list all alerts
+    And I am on All Alerts Page and I filter the list with Status "<status>"
+    And I am on All Alerts Page and I filter the list with user Assignee "<assignedTo>"
+    And I am on All Alerts Page and I select the first non locked alert from the list
+    Then I am on Alert Details Page and I assert that fiscal flag change is not available
+    When I am on Alert Details Page and I assign the alert to myself
+    And I am on Alert Details Page and I change Fiscal flag to "yes"
+    And I am on Alert Details Page and I see success label
+    And I am on Alerts Details page and I assert that Fiscal flag is set to "yes"
+    And I am on Alert Details Page and I change Fiscal flag to "no"
+    And I am on Alert Details Page and I see success label
+    And I am on Alerts Details page and I assert that Fiscal flag is set to "no"
+    And I assert that action is visible in audit log and has correct data:
+      | Action     | Update Fiscal Flag  |
+      | Comment    | changed to value: Y |
+      | fromStatus | <status>            |
+      | toStatus   | <status>            |
+      | Reason     | Update Fiscal Flag  |
+
+    Examples:
+      | user                 | status                     | assignedTo |
+      | Test L2 Investigator | Suspicious Fact Analysis   | L2         |
+      | Test L2 Investigator | Awaiting Information       | L2         |
+      | Test L2 Investigator | Update SAR / Investigation | L2         |
+      | Test L2 Investigator | SAR Ready                  | L2         |
 
   Scenario:  Fiscal flag change for cases - linked alert
-    When I log into NetReveal as "l2_investigator"
+    When I log into NetReveal as "Test L2 Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
-    And I am on All Cases Page and I filter the list with Status "Under Investigation"
-    And I am on All Cases Page and I filter the list with user Assignee "Demo L2"
+    And I am on All Cases Page and I filter the list with Status "SAR Ready"
+    And I am on All Cases Page and I filter the list with user Assignee "L2"
     And I am on All Cases Page and I select the first not locked case from the list
     Then I am on Case Details Page and I assert that fiscal flag change is not available
     And I am on Case Details page and I select the first alert from Current Alerts
@@ -112,5 +134,7 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I am on Case Details Page and I click Assign to me action button
     And I am on Case Details page and I change Fiscal flag to "yes"
     And I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Fiscal flag is set to "yes"
     And I am on Case Details page and I select the first alert from Current Alerts
-    And I am on Alert Details Page and I change fiscal flag to "yes"
+    And I am on Alert Details Page and I change Fiscal flag to "yes"
+    And I am on Alert Details Page and I see success label

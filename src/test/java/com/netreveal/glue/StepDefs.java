@@ -24,8 +24,6 @@ import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -2233,7 +2231,7 @@ public class StepDefs {
         }
     }
 
-    @And("^I am on Case Details page and I change TF flag to \"(.*)\"$")
+    @When("^I am on Case Details page and I change TF flag to \"(.*)\"$")
     public void iAmOnCaseDetailsPageAndIChangeTFFlagTo(String flag) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         if (flag.toLowerCase().equals("yes")) {
@@ -2243,19 +2241,19 @@ public class StepDefs {
         }
     }
 
-    @And("^I am on Case Details page and I assert that TF flag is set to \"(.*)\"$")
+    @Then("^I am on Case Details page and I assert that TF flag is set to \"(.*)\"$")
     public void iAmOnCaseDetailsPageAndIAssertThatTFFlagIsSetTo(String flag) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getTfFlagValue().toLowerCase()).contains(flag.toLowerCase());
     }
 
-    @And("^I am on Case Details Page and I assert that Complex flag change is not available$")
+    @Then("^I am on Case Details Page and I assert that Complex flag change is not available$")
     public void iAmOnCaseDetailsPageAndIAssertThatComplexFlagChangeIsNotAvailable() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isComplexFlagChangeAvailable()).isFalse();
     }
 
-    @And("^I am on Case Details page and I change Complex flag to \"([^\"]*)\"$")
+    @When("^I am on Case Details page and I change Complex flag to \"(.*)\"$")
     public void iAmOnCaseDetailsPageAndIChangeComplexFlagTo(String flag) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         if (flag.toLowerCase().equals("yes")) {
@@ -2265,9 +2263,83 @@ public class StepDefs {
         }
     }
 
-    @Then("^I am on Case Details page and I assert that Complex flag is set to \"([^\"]*)\"$")
+    @Then("^I am on Case Details page and I assert that Complex flag is set to \"(.*)\"$")
     public void iAmOnCaseDetailsPageAndIAssertThatComplexFlagIsSetTo(String flag) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getComplexFlagValue().toLowerCase()).contains(flag.toLowerCase());
+    }
+
+    @When("^I am on Case Details page and I change Fiscal flag to \"(.*)\"$")
+    public void iAmOnCaseDetailsPageAndIChangeFiscalFlagTo(String flag) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        if (flag.toLowerCase().equals("yes")) {
+            caseDetailsPage.changeFiscalFlagTo(true);
+        } else {
+            caseDetailsPage.changeFiscalFlagTo(false);
+        }
+    }
+
+    @Then("^I am on Case Details page and I assert that Fiscal flag is set to \"([^\"]*)\"$")
+    public void iAmOnCaseDetailsPageAndIAssertThatFiscalFlagIsSetTo(String flag) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getFiscalFlagValue().toLowerCase()).contains(flag.toLowerCase());
+    }
+
+    @Then("^I am on Case Details Page and I assert that fiscal flag change is not available$")
+    public void iAmOnCaseDetailsPageAndIAssertThatFiscalFlagChangeIsNotAvailable() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isFiscalFlagChangeAvailable()).isFalse();
+    }
+
+    @When("^I am on All Alerts Page and I list all alerts$")
+    public void iAmOnAllAlertsPageAndIListAllAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.listAllAlerts();
+    }
+
+    @When("^I am on All Alerts Page and I filter the list with Status \"(.*)\"$")
+    public void iAmOnAllAlertsPageAndIFilterTheListWithStatus(String alertStatus) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.filterListWithStatus(alertStatus);
+    }
+
+    @When("^I am on All Alerts Page and I filter the list with user Assignee \"(.*)\"$")
+    public void iAmOnAllAlertsPageAndIFilterTheListWithUserAssignee(String assignedTo) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.filterListWithAssignee(assignedTo);
+    }
+
+    @When("^I am on All Alerts Page and I select the first non locked alert from the list$")
+    public void iAmOnAllAlertsPageAndISelectTheFirstNonLockedAlertFromTheList() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedAlert();
+    }
+
+    @When("^I am on Alert Details Page and I change Fiscal flag to \"(.*)\"$")
+    public void iAmOnAlertDetailsPageAndIChangeFiscalFlagTo(String flag) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        if (flag.toLowerCase().equals("yes")) {
+            alertDetailsManualPage.changeFiscalFlagTo(true);
+        } else {
+            alertDetailsManualPage.changeFiscalFlagTo(false);
+        }
+    }
+
+    @Then("^I am on Alert Details Page and I assert that fiscal flag change is not available$")
+    public void iAmOnAlertDetailsPageAndIAssertThatFiscalFlagChangeIsNotAvailable() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isFiscalFlagChangeAvailable()).isFalse();
+    }
+
+    @Then("^I am on Alerts Details page and I assert that Fiscal flag is set to \"(.*)\"$")
+    public void iAmOnAlertsDetailsPageAndIAssertThatFiscalFlagIsSetTo(String flag) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.getFiscalFlagValue().toLowerCase()).contains(flag.toLowerCase());
+    }
+
+    @When("^I am on Case Details page and I select the first alert from Current Alerts$")
+    public void iAmOnCaseDetailsPageAndISelectTheFirstAlertFromCurrentAlerts() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectTheFirstCurrentAlert();
     }
 }

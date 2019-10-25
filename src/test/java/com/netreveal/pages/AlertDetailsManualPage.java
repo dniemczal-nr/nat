@@ -93,6 +93,25 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
     private WebElement alertDetailsSaveButton;
 
+    @FindBy(id = "popup_null__BGL_AML_FiscalFlagResult__BGL_AML_AlertFiscalUpdatePopup")
+    private WebElement fiscalFlagChangePopUpLink;
+
+    @FindBy(id = "AML__iAlertDetails_ManualAlert_FlagsAndTypes")
+    private WebElement alertFlagsSectionExpander;
+
+    @FindBy(id = "BGL_AML_AlertFiscalUpdatePopup__FISCAL_FLAG")
+    private WebElement fiscalFlagDropdown;
+
+    @FindBy(id = "BGL_AML_AlertFiscalUpdatePopup__EIM_CustomerPersonalComment")
+    private WebElement fiscalFlagComment;
+
+    @FindBy(id = "BGL_AML_AlertFiscalUpdatePopupBGL_AML_FiscalFlagSave_Btn10_spanicon")
+    private WebElement fiscalFlagSaveButton;
+
+    //todo: lw0: insert fiscal flag value id alert page
+    @FindBy(id = "")
+    private WebElement fiscalFlagValue;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -385,6 +404,49 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void changeAlertsDescription() {
         //todo lw0 EBE000407-226
+    }
+
+    public void changeFiscalFlagTo(boolean flag) {
+        try {
+            waits.waitForElementVisibility(fiscalFlagChangePopUpLink, 1);
+            fiscalFlagChangePopUpLink.click();
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+            waits.waitForElementToBeClickableAndClick(fiscalFlagChangePopUpLink);
+        }
+        waits.waitForElementVisibility(fiscalFlagDropdown);
+        waits.waitForElementVisibility(fiscalFlagComment);
+        if (flag) {
+            utils.selectElementByVisibleText(fiscalFlagDropdown, "Yes");
+        } else {
+            utils.selectElementByVisibleText(fiscalFlagDropdown, "No");
+        }
+        fiscalFlagComment.sendKeys("AutoTest");
+        waits.waitForElementToBeClickableAndClick(fiscalFlagSaveButton);
+    }
+
+    public boolean isFiscalFlagChangeAvailable() {
+        try {
+            waits.waitForElementVisibility(fiscalFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+            waits.waitForElementVisibility(fiscalFlagValue, 5);
+        }
+        try {
+            return fiscalFlagChangePopUpLink.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public String getFiscalFlagValue() {
+        try {
+            waits.waitForElementVisibility(fiscalFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+            waits.waitForElementVisibility(fiscalFlagValue);
+        }
+        return fiscalFlagValue.getText();
     }
 }
 

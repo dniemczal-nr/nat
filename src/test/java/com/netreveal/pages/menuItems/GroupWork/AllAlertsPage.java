@@ -4,6 +4,8 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
 import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -112,6 +114,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "EIM_AlertsSearch__TF_FLAG")
     private WebElement tfFlagComboBox;
+
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
+    private WebElement processing;
+
+    @FindBy(xpath = "//td[@id=\"EIM_AlertsSearchResults_interactiveListTable_EIM_AlertStatusResourceKey_filterCell\"]"
+            + "//input")
+    private WebElement alertStatusFilterInput;
+
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_EIM_AlertAssignedTo_v32_filterCell_0")
+    private WebElement alertAssigneeFilterInput;
+
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
+    private WebElement allAlertsTable;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -368,6 +383,48 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(alertsSearchResultsTable);
         return alertsSearchResultsTable.findElements(
                 By.xpath(".//td[contains(@class,'PRIORITY_SORT')]/span"));
+    }
+
+    public void listAllAlerts() {
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.sendKeys("*A*");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void filterListWithStatus(String alertStatus) {
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(alertStatusFilterInput);
+        alertStatusFilterInput.clear();
+        alertStatusFilterInput.sendKeys(alertStatus);
+        alertStatusFilterInput.sendKeys(Keys.ENTER);
+        waits.waitForElementInvisibility(processing);
+    }
+
+    public void filterListWithAssignee(String assignedTo) {
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(alertAssigneeFilterInput);
+        alertAssigneeFilterInput.clear();
+        alertAssigneeFilterInput.sendKeys(assignedTo);
+        alertAssigneeFilterInput.sendKeys(Keys.ENTER);
+        waits.waitForElementInvisibility(processing);
+    }
+
+    public void selectFirstNotLockedAlert() throws Exception {
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(allAlertsTable);
+        List<WebElement> rows = allAlertsTable.findElements(
+                By.xpath(".//tbody/tr[@role='row']"));
+        if (rows.isEmpty()) {
+            throw new Exception("All alerts table is empty!");
+        }
+        for (WebElement row : rows) {
+            try {
+                row.findElement(By.xpath(".//img[@alt='Row locked']"));
+            } catch (NoSuchElementException e) {
+                row.findElement(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a")).click();
+                break;
+            }
+        }
     }
 }
 
