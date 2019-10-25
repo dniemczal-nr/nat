@@ -1817,16 +1817,15 @@ public class StepDefs {
     public void iFindInDatabaseAlert(DataTable dataTable) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
+        System.out.println(databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
                 databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
-        throw new SQLException();
     }
 
     @When("^I find in database alerts:$")
     public void iFindInDatabaseAlerts(DataTable dataTable) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
-        throw new SQLException();
     }
 
     @When("^I am on Search Case Page and search and select matching case using caseName$")
@@ -1901,6 +1900,19 @@ public class StepDefs {
                 assertThat(homePage.isFieldDisplayed(sectionName, field)).isTrue();
             } else {
                 assertThat(homePage.isFieldDisplayed(sectionName, field)).isFalse();
+            }
+        }
+    }
+
+    @Then("^I am on homepage on \"(.*)\" section and I assert that button:$")
+    public void iAmOnHomepageOnSectionAndIAssertThatButton(String sectionName, DataTable dataTable) {
+        homePage = HomePage.initHomePage();
+        Map<String, String> buttons = dataTable.asMap(String.class, String.class);
+        for (String button : buttons.keySet()) {
+            if (buttons.get(button).toLowerCase().equals("is visible")) {
+                assertThat(homePage.isButtonDisplayed(sectionName, button)).isTrue();
+            } else {
+                assertThat(homePage.isButtonDisplayed(sectionName, button)).isFalse();
             }
         }
     }

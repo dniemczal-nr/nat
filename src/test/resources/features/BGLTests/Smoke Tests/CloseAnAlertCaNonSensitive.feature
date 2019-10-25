@@ -1,4 +1,4 @@
-#
+#mvn clean verify -Dtags="@CloseAlertCaNonSensitive" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @CloseAlertCaNonSensitive
 @BGL
@@ -12,17 +12,17 @@ Feature: Close an alert (CA - Non sensitive)
     Given I open NetReveal Environment
 
   Scenario: A.2 - Assign to me
-    When I log into NetReveal as "l1_analyst_commercial"
+    When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "New Alerts L1" tab
     And I select the first alert from New Alerts L1
     And I am on Alert Details Page and I assign the alert to myself
     Then I assert that the alert properties are correct:
     #  | status     | In progress         |
       | Status      | Assigned            |
-      | Assigned To | Demo L1 Analyst CB |
+      | Assigned To | Demo L1 Analyst RPB |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Assign to me        |
-      | PerformedBy | Demo L1 Analyst CB |
+      | PerformedBy | Demo L1 Analyst RPB |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
@@ -32,7 +32,7 @@ Feature: Close an alert (CA - Non sensitive)
     And I am logging out
 
   Scenario: A.3 - Close - Assert Options on Reason Dropdown
-    When I log into NetReveal as "l1_analyst_cb"
+    When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "My Active Alerts" tab
     And I select the first alert from My Active Alerts
     And I am on Alert Details Page and I complete Analysis section
@@ -46,7 +46,7 @@ Feature: Close an alert (CA - Non sensitive)
     And I am logging out
 
   Scenario: A.3 - Close
-    When I log into NetReveal as "l1_analyst_cb"
+    When I log into NetReveal as "l1_analyst_rpb"
     And At Home Page I switch to "My Active Alerts" tab
     And I select the first alert from My Active Alerts
     And I am on Alert Details Page and I complete Analysis section
@@ -56,15 +56,15 @@ Feature: Close an alert (CA - Non sensitive)
       | Comment | AutoTest |
     Then I assert that the alert properties are correct:
       | Status      | Closed              |
-      | Assigned To | Demo L1 Analyst CB |
+      | Assigned To | Demo L1 Analyst RPB |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Analysis            |
       | Comment     | AutoTest            |
-      | PerformedBy | Demo L1 Analyst CB |
+      | PerformedBy | Demo L1 Analyst RPB |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Close               |
       | Comment     | AutoTest            |
-      | PerformedBy | Demo L1 Analyst CB |
+      | PerformedBy | Demo L1 Analyst RPB |
       | Reason      | Other               |
     When I am on Main Menu
     And I open menu item: "My Work->Home"

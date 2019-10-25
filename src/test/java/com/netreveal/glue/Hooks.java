@@ -37,7 +37,6 @@ public class Hooks {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-
             MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
             mainMenuPage.goToMainMenuSection();
             mainMenuPage.clickOnLogout();

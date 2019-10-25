@@ -7,8 +7,10 @@
 Feature: Create Manual Alert (CA Non Sensitive)
   Description: Smoke Tests P0
 
-  Scenario: D.1 - Manual Alert Creation
+  Background:
     Given I open NetReveal Environment
+
+  Scenario: D.1 - Manual Alert Creation
     When I log into NetReveal as "l1_analyst_rpb"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
@@ -20,15 +22,16 @@ Feature: Create Manual Alert (CA Non Sensitive)
       | Type/Sub-Type | CA - Non Sensitive                                    |
       | Score         | 8888                                                  |
     And I click save button to create new alert
-    Then I am on Alert Details Page and I see success label
+    Then The alert is created and I am on details page
     And I assert that new alert properties are correct:
-      | status     | Old               |
+      | status     | New                |
       | assignedTo | Tech L1 Analyst CB |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Create Alert        |
       | PerformedBy | Demo L1 Analyst RPB |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
+    #The next step will fail, because alert is assigned to L1 Analyst CB, not RPB
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Not Visible |
       | New Alerts L1    | Visible     |

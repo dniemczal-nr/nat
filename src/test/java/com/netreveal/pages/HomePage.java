@@ -374,44 +374,44 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
      * @param tabName Description Webelement on homepage
      */
     public void switchToSectionTab(String tabName) throws InvalidArgumentException {
-        switch (tabName) {
-            case "My Active Alerts":
+        switch (tabName.toLowerCase()) {
+            case "my active alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
                 break;
-            case "New Alerts L1":
+            case "new alerts l1":
                 waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
                 break;
-            case "New Escalated Alerts L2":
+            case "new escalated alerts L2":
                 waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
                 break;
-            case "New Escalated Automated Alerts L2":
+            case "new escalated automated alerts l2":
                 waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab);
                 break;
-            case "My Active Cases":
+            case "my active cases":
                 waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
                 break;
-            case "Workload L1":
+            case "workload l1":
                 waits.waitForElementToBeClickableAndClick(workloadL1Tab);
                 break;
-            case "SAR Review Cases":
+            case "sar review cases":
                 waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
                 break;
-            case "4 Eye Cases":
+            case "4 eye cases":
                 waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
                 break;
-            case "Workload L2/L3":
+            case "workload l2/l3":
                 waits.waitForElementToBeClickableAndClick(workloadL2L3Tab);
                 break;
-            case "QA Flagging":
+            case "qa flagging":
                 waits.waitForElementToBeClickableAndClick(qaFlaggingTab);
                 break;
-            case "QA Alerts":
+            case "qa alerts":
                 waits.waitForElementToBeClickableAndClick(qaAlertsTab);
                 break;
-            case "Closed Alerts":
+            case "closed alerts":
                 waits.waitForElementToBeClickableAndClick(closedAlertsTab);
                 break;
-            case "Challenge Cases":
+            case "challenge cases":
                 waits.waitForElementToBeClickableAndClick(challengeCasesTab);
                 break;
             default:
@@ -579,6 +579,20 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public boolean isButtonDisplayed(String button) {
+        switch (button.toLowerCase()) {
+            case "link to minor group":
+                return utils.isElementPresent(linkToMinorGroupButton);
+            case "add to minor group":
+                return utils.isElementPresent(addToMinorGroupButton);
+            case "send email":
+                return utils.isElementPresent(sendEmailButton);
+            default:
+                return false;
+        }
+    }
+
+    public boolean isButtonDisplayed(String sectionName,String button) {
+        waitForTableBodyVisibility(sectionName);
         switch (button.toLowerCase()) {
             case "link to minor group":
                 return utils.isElementPresent(linkToMinorGroupButton);

@@ -212,6 +212,7 @@ public class DatabaseConnection {
                         break;
                 }
             }
+            System.out.println(strSelect);
             ResultSet rset = stmt.executeQuery(strSelect + ";");
             ArrayList<String> dbAlertIdList = new ArrayList<>();
             while (rset.next()) {
@@ -234,7 +235,7 @@ public class DatabaseConnection {
         try {
             for (String key : conditions.keySet()) {
                 switch (key.toLowerCase()) {
-                    case "alert source":
+                    case "source":
                         strSelect = addToQueryAlertSourceCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "type/sub-type":
@@ -254,11 +255,15 @@ public class DatabaseConnection {
                     case "status":
                         strSelect = addToQueryStatusCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
+                    case "org unit":
+                        strSelect = addToQueryOrgunitCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     default:
                         break;
                 }
             }
-            ResultSet rset = stmt.executeQuery(strSelect + "AND ROWNUM = 1;");
+            System.out.println(strSelect);
+            ResultSet rset = stmt.executeQuery(strSelect + " AND ROWNUM = 1");
             String dbAlertId = null;
             while (rset.next()) {
                 dbAlertId = rset.getString("ALERT_IDENTIFIER");
@@ -342,7 +347,7 @@ public class DatabaseConnection {
             case "manual":
                 alertSource = "SOURCE_SYSTEM = 'MANUAL'";
                 break;
-            case "batch bridge":
+            case "external":
                 alertSource = "SOURCE_SYSTEM = 'EXTERNAL'";
                 break;
             case "automated":
@@ -373,6 +378,9 @@ public class DatabaseConnection {
                 break;
             case "uar – escalated bh":
                 domainName = "DOMAIN_NAME ='UAR – Escalated BH'";
+                break;
+            case "external trigger":
+                domainName = "DOMAIN_NAME ='External Trigger'";
                 break;
             default:
                 throw new Exception("Exception: Type/sub-type not recognised!");
@@ -407,4 +415,25 @@ public class DatabaseConnection {
         }
         return strSelect;
     }
+
+    private String addToQueryOrgunitCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "merchant":
+                domainName = "ORGUNIT ='Merchant'";
+                break;
+            case "commercial":
+                domainName = "ORGUNIT ='Commercial'";
+                break;
+            default:
+                throw new Exception("Exception: Orgunit not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
 }
