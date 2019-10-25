@@ -152,17 +152,22 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
-    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) {
+    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) throws Exception {
         WebElement load = driver.findElement(By.xpath("//*[@id=\"load\"]"));
         WebElement alert = null;
         WebElement nextButton = null;
         boolean alertIsVisible = false;
+        int watchdogLoopBreaker = 0;
         while (!alertIsVisible) {
             alert = null;
             nextButton = null;
             try {
-                if (contextDiv.findElement(By.xpath(".//div[@class='nodata']")).isDisplayed()) {
-                    throw new Exception("The list contains no alerts!");
+                if (watchdogLoopBreaker >= 5000) {
+                    break;
+                }
+                if (driver.findElement(By.xpath("//div[@class='nodata']")).isDisplayed()) {
+                    // throw new Exception("The list contains no alerts!");
+                    break;
                 }
             } catch (Exception ignore) {
                 //ignore exception - the list has alerts and search can proceed
@@ -199,6 +204,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             } catch (Exception e) {
                 continue;
             }
+            watchdogLoopBreaker++;
         }
         return alertIsVisible;
     }
@@ -214,7 +220,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return alertId;
     }
 
-    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws InvalidArgumentException {
+    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws Exception {
         switch (tab.toLowerCase()) {
             case "my active alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);

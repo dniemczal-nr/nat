@@ -13,7 +13,7 @@ Feature: L1, Create a manual alert (L1)
     Given I open NetReveal Environment
 
   Scenario: L1, Create a manual alert (L1) - assert domain options
-    When I log into NetReveal as "l1_analyst_rpb"
+    When I log into NetReveal as "demo l1 analyst commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I search for a customer using Customer ID: "%"
@@ -24,7 +24,7 @@ Feature: L1, Create a manual alert (L1)
     And I am logging out
 
   Scenario: L1, Create a manual alert (L1)
-    When I log into NetReveal as "l1_analyst_cb"
+    When I log into NetReveal as "demo l1 analyst commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I search for a customer using Customer ID: "%"
@@ -37,8 +37,8 @@ Feature: L1, Create a manual alert (L1)
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Create Alert       |
-      | PerformedBy | Demo L1 Analyst CB |
+      | Action      | Create Alert                         |
+      | PerformedBy | Demo BGL group L1 Analyst Commercial |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
