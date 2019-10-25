@@ -49,6 +49,7 @@ target/
 .classpath
 .metadata/
 .project
+.allure
 .settings
 .checkstyle
 nbactions.xml
