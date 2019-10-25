@@ -30,10 +30,10 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = sWlmTableXpath)
     private WebElement wlmViewTable;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable")
+    @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_processing")
     private WebElement genericProcessingField;
 
-    @FindBy(id = "NORD_WLM_MyAlertsSearchResults_interactiveListTable")
+    @FindBy(id = "NORD_WLM_MyAlertsSearchResults_interactiveListTable_processing")
     private WebElement wlmProcessingField;
 
     @FindBy(id = "EIM_MyAlertsSearchResults_interactiveListTable_next")
