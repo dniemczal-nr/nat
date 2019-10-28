@@ -11,10 +11,10 @@ Feature: L2 Investigator - Link Alert To Current Case
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "l2_investigator"
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value             |
@@ -25,11 +25,10 @@ Feature: L2 Investigator - Link Alert To Current Case
     Then The alert is created and I am on details page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field             | value                    |
-      | Name              | Test                     |
-      | Description       | AutoTest - Existing Case |
-      | Type/Sub-Type     | AML - SA Compliance      |
-      | Organization Unit | BNPP Fortis              |
+      | field         | value                    |
+      | Name          | Test                     |
+      | Description   | AutoTest - Existing Case |
+      | Type/Sub-Type | External Triggers        |
     Then The case is created and I am on alert details page
     And I click on case name link and go to case details page
     When I am on Main Menu
@@ -50,17 +49,15 @@ Feature: L2 Investigator - Link Alert To Current Case
     And I assert that the alert properties are correct:
       | Status | Linked |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Link To Current Case |
-      | PerformedBy | Demo L2 Investigator |
-      | ToStatus    | Linked               |
-      #| Reason      | ?????                |
+      | Action      | Link To Current Case                      |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | ToStatus    | Linked                                    |
     When I am on Alert Details Page and I go to attached case
     Then I am on Case Details page and I see the alert on list on Current Alerts tab
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Link To Current Case |
-      | PerformedBy | Demo L2 Investigator |
-      | ToStatus    | Under Investigation  |
-      #| Reason      | ?????                |
+      | Action      | Link To Current Case                      |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | ToStatus    | Under Investigation                       |
     And I am on Main Menu
     And I open menu item: "Home Page"
     Then I assert that the alert is correctly displayed on Home Page Sections:
@@ -78,9 +75,9 @@ Feature: L2 Investigator - Link Alert To Current Case
     And I assert that the alert properties are correct:
       | Status | Linked |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Link To Current Case |
-      | PerformedBy | Demo L2 Investigator |
-      | ToStatus    | Linked               |
+      | Action      | Link To Current Case                      |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | ToStatus    | Linked                                    |
     And I am on Main Menu
     And I open menu item: "Home Page"
     Then I assert that the alert is correctly displayed on Home Page Sections:
