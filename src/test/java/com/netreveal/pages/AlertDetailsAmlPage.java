@@ -13,24 +13,17 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return new AlertDetailsAmlPage().get();
     }
 
-    @FindBy(xpath = "//div[contains(@id,\"AML__SMAlertDetectionDetails\")]"
-            + "[contains(@id,\"interactiveListTable_processing\")]")
-    private WebElement alertDetailsTableProcessing;
-
-    @FindBy(xpath = "//div[contains(@id,\"AML_Alert_ContributingTransactions\")]"
-            + "[contains(@id,\"interactiveListTable_processing\")]")
-    private WebElement contributingTransactionsTableProcessing;
-
-    @FindBy(xpath = "//input[contains(@id,\"AML__SMAlertDetectionDetails\")]"
-            + "[contains(@id,\"interactiveListTable_AML_SMAlertDetDetailsReasonTimePeriod_filterCell\")]")
+    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_AML_"
+            + "SMAlertDetDetailsReasonTimePeriod_filterCell_0")
     private WebElement timePeriodFilter;
 
-    @FindBy(xpath = "//input[contains(@id,\"AML__SMAlertDetectionDetails\")]"
-            + "[contains(@id,\"interactiveListTable_AML_SMAlertDetDetailsScenarioName_filterCell\")]")
+    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_processing")
+    private WebElement alertDetailsTableProcessing;
+
+    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_AML_SMAlertDetDetailsScenarioName_filterCell_0")
     private WebElement scenarioNameFilter;
 
-    @FindBy(xpath = "//input[contains(@id,\"AML__SMAlertDetectionDetails\")]"
-            + "[contains(@id,\"interactiveListTable_EIM_AlertAccountsrcID_filterCell\")]")
+    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_EIM_AlertAccountsrcID_filterCell_0")
     private WebElement accountIdFilter;
 
     @FindBy(xpath = "//td[contains(@class,\"REASON_TIME_PERIOD\")][1]")
@@ -45,6 +38,9 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//td[contains(@class,\"TRANSACTIONS\")][1]//a")
     private WebElement firstMatchingContributingTransactionsView;
 
+    @FindBy(id = "AML_Alert_ContributingTransactions_interactiveListTable_processing")
+    private WebElement contributingTransactionsTableProcessing;
+
     @FindBy(xpath = "//td[contains(@class,\"SOURCE_TXN_NUM\")][1]")
     private WebElement firstMatchingIdFromContributingTransactions;
 
@@ -54,7 +50,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//td[contains(@class,\"UNLINK_IMG_SRC_IMG\")][1]")
     private WebElement firstMatchingUnlinkFromContributingTransactions;
 
-    @FindBy(xpath = "//span[contains(@id,\"AML_Alert_ContributingTransactionsEIM__LinkTransactionsToCurrentAlert\")]")
+    @FindBy(id = "AML_Alert_ContributingTransactionsEIM__LinkTransactionsToCurrentAlert6_spanicon")
     private WebElement linkTransactionsToCurrentAlert;
 
     @FindBy(id = "imgAML_Alert_ContributingTransactions__EIM_AlertEntity_Unlink__AML_Alert_"
@@ -64,61 +60,50 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//td[contains(@class,\"check\")][1]")
     private WebElement firstMatchingContributingTransactionsCheckbox;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683\")]")
-    private WebElement toolbarMyCases;
-
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684\")]")
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
     private WebElement toolbarCreateNewCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685\")]")
-    private WebElement toolbarMyTasksButton;
-
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686\")]")
-    private WebElement toolbarCreateNewAlertButton;
-
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688\")]")
-    private WebElement toolbarMyAlertsButton;
-
-    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690\")]")
-    private WebElement toolbarMyNotificationsButton;
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
+    private WebElement toolbarMyCases;
 
     @FindBy(id = "EIM_AlertKeyActiontab")
     private WebElement keyActionStatus;
 
-    @FindBy(id = "outerSectionEIM_AlertKeyAction")
+    @FindBy(id = "EIM_AlertKeyAction")
     private WebElement keyActionSection;
 
-    @FindBy(xpath = "//a[contains(@id,\"AML__Notes\")][contains(@id,\"tab\")]")
+    @FindBy(id = "AML__Notes_v32tab")
     private WebElement notesTab;
 
-    @FindBy(xpath = "//a[contains(@id,\"AML__SMAlertManagement\")][contains(@id,\"tab\")]")
+    @FindBy(id = "AML__SMAlertManagement_v32tab")
     private WebElement alertManagement;
 
-    @FindBy(xpath = "//span[contains(@id,\"AML__Notes\")][contains(@id,\"AddNote\")]")
+    @FindBy(id = "AML__Notes_v32AML__AddNote_v3210_spanicon")
     private WebElement addNoteIcon;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"AML__AddNote_PopUp\")][contains(@id,\"AML__Note_Edit\")]")
+    @FindBy(id = "AML__AddNote_PopUp_v32__AML__Note_Edit_v32")
     private WebElement addNotePopupText;
 
-    @FindBy(xpath = "//span[contains(@id,\"AML__AddNote_PopUp\")][contains(@id,\"AML__AddNote_Save\")]")
+    @FindBy(id = "AML__AddNote_PopUp_v32AML__AddNote_Save_v3220_spanicon")
     private WebElement saveNoteButton;
 
-    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__AlertIdentifier\")]")
+    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32\"]//form/table/tbody/tr[1]/td[1]/span[2]")
     private WebElement alertsId;
 
-    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__Status\")]")
+    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32\"]//form/table/tbody/tr[2]/td[1]/span[2]")
     private WebElement alertsStatus;
 
-    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__AssignedTo\")]")
+    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32__AML__PeopleAndDates_RO_v32\"]"
+            + "/table/tbody/tr[2]/td[2]/span[2]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//a[contains(@id,\"AML__PeopleAndDates\")]")
+    @FindBy(id = "AML__PeopleAndDates_RO_v32")
     private WebElement peopleAndDatesDivider;
 
-    @FindBy(xpath = "//table[contains(@id,\"AML__Notes\")][contains(@id,\"listTable\")]")
+    @FindBy(id = "AML__Notes_v32_listTable")
     private WebElement notesTable;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10\")]")
+    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
     private WebElement tasksButton;
 
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
