@@ -28,19 +28,19 @@ Feature: Complex flag change for cases
     And I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Complex flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag                |
-      | Comment     | 'Complex Flag' changed to value: Y |
-      | PerformedBy | Test L2 Investigator               |
-      | fromStatus  | <caseStatus>                       |
-      | toStatus    | <caseStatus>                       |
-      | Reason      | Update Complex Flag                |
+      | Action      | Update Complex Flag  |
+      | Comment     | changed to value: Y  |
+      | PerformedBy | Test L2 Investigator |
+      | FromStatus  | <caseStatus>         |
+      | ToStatus    | <caseStatus>         |
+      | Reason      | Update Complex Flag  |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag                |
-      | Comment     | 'Complex Flag' changed to value: N |
-      | PerformedBy | Test L2 Investigator               |
-      | fromStatus  | <caseStatus>                       |
-      | toStatus    | <caseStatus>                       |
-      | Reason      | Update Complex Flag                |
+      | Action      | Update Complex Flag  |
+      | Comment     | changed to value: N  |
+      | PerformedBy | Test L2 Investigator |
+      | FromStatus  | <caseStatus>         |
+      | ToStatus    | <caseStatus>         |
+      | Reason      | Update Complex Flag  |
     And I am on Main Menu
     And I am logging out
 
