@@ -28,15 +28,15 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
       | Action      | Update Fiscal Flag   |
       | Comment     | changed to value: Y  |
       | PerformedBy | Test L3 Investigator |
-      | fromStatus  | <active status>      |
-      | toStatus    | <active status>      |
+      | FromStatus  | <active status>      |
+      | ToStatus    | <active status>      |
       | Reason      | Update Fiscal Flag   |
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Fiscal Flag   |
       | Comment     | changed to value: N  |
       | PerformedBy | Test L3 Investigator |
-      | fromStatus  | <active status>      |
-      | toStatus    | <active status>      |
+      | FromStatus  | <active status>      |
+      | ToStatus    | <active status>      |
       | Reason      | Update Fiscal Flag   |
     And I am on Main Menu
     And I am logging out
@@ -71,14 +71,14 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag  |
       | Comment    | changed to value: Y |
-      | fromStatus | <active status>     |
-      | toStatus   | <active status>     |
+      | FromStatus | <active status>     |
+      | ToStatus   | <active status>     |
       | Reason     | Update Fiscal Flag  |
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag  |
       | Comment    | changed to value: N |
-      | fromStatus | <active status>     |
-      | toStatus   | <active status>     |
+      | FromStatus | <active status>     |
+      | ToStatus   | <active status>     |
       | Reason     | Update Fiscal Flag  |
     And I am on Main Menu
     And I am logging out
@@ -108,8 +108,8 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I assert that action is visible in audit log and has correct data:
       | Action     | Update Fiscal Flag  |
       | Comment    | changed to value: Y |
-      | fromStatus | <status>            |
-      | toStatus   | <status>            |
+      | FromStatus | <status>            |
+      | ToStatus   | <status>            |
       | Reason     | Update Fiscal Flag  |
 
     Examples:
