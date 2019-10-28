@@ -20,7 +20,8 @@ public class ScenarioDataContainer {
         alertIdA,
         alertIdB,
         caseId,
-        date
+        date,
+        branch
     }
 
     public void newEmptyScenarioContainer() {

@@ -182,6 +182,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_processing")
     private WebElement processing;
 
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan_BGL_EIM_BranchResult')]")
+    private WebElement branch;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -630,5 +633,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             throw new Exception("Current Alerts Table is empty!");
         }
         currentAlerts.get(0).click();
+    }
+
+    public String getBranch() {
+        try {
+            waits.waitForElementVisibility(branch, 2);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+        }
+        waits.waitForElementVisibility(branch, 10);
+        return branch.getText();
     }
 }

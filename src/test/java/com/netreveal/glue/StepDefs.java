@@ -2342,4 +2342,18 @@ public class StepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectTheFirstCurrentAlert();
     }
+
+    @When("^I am on Alert Details Page and I check branch$")
+    public void iAmOnAlertDetailsPageAndICheckBranch() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.branch,
+                alertDetailsManualPage.getBranch());
+    }
+
+    @Then("^I am on Case Details Page and I assert that case branch is the same as alerts$")
+    public void iAmOnCaseDetailsPageAndIAssertThatCaseBranchIsTheSameAsAlerts() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getBranch()).matches(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.branch));
+    }
 }

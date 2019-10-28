@@ -112,6 +112,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "")
     private WebElement fiscalFlagValue;
 
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan_BGL_EIM_BranchResult ')]")
+    private WebElement branch;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -447,6 +450,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementVisibility(fiscalFlagValue);
         }
         return fiscalFlagValue.getText();
+    }
+
+    public String getBranch() {
+        try {
+            waits.waitForElementVisibility(branch, 2);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+        }
+        waits.waitForElementVisibility(branch, 10);
+        return branch.getText();
     }
 }
 

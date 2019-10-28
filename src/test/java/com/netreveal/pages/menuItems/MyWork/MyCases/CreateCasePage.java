@@ -50,7 +50,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(domainType);
         List<WebElement> webElementOptions = new Select(domainType).getOptions();
         List<String> options = new ArrayList<>();
-        for (WebElement element : webElementOptions ) {
+        for (WebElement element : webElementOptions) {
             options.add(element.getAttribute("textContent"));
         }
         return options;
@@ -69,7 +69,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         name.sendKeys(createCase.getName() + alertId);
         description.sendKeys(createCase.getDescription());
         selectElementByVisibleText(domainType, createCase.getDomainType());
-        selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
+        if (createCase.getOrgUnit() != null && !createCase.getOrgUnit().isEmpty()) {
+            selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
+        }
     }
 
     public void clickContinueButton() {
