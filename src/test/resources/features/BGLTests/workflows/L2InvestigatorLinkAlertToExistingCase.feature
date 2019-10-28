@@ -11,7 +11,6 @@ Feature: L2 Investigator - Link Alert To Existing Case
 
   Background:
     Given I open NetReveal Environment
-    #todo: lw0: user correction
     When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
