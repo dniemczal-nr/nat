@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
 import static com.util.Config.*;
 
 public class StepDefs {
@@ -688,7 +689,7 @@ public class StepDefs {
     }
 
     @Then("^I note down selected Alert's IDs$")
-    public void iNoteDownSelectedAlertSIDs() {
+    public void iNoteDownSelectedAlertSIDs() throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.saveCheckedAlertsId();
     }
@@ -731,14 +732,12 @@ public class StepDefs {
 
     @Then("^Previously assigned alerts are assigned to \"(.*)\" in Assigned to column and they are in status \"(.*)\"$")
     public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreStillInStatus(
-            String userName, String status) {
+            String userName, String status) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
-        int numberOfAlerts = Integer.parseInt(allAlertsPage.scenarioDataContainer.getValue("numberOfAlerts"));
-        for (int i = 1; i <= numberOfAlerts; i++) {
-            String alertID = allAlertsPage.scenarioDataContainer.getValue("checkedAlertId" + Integer.toString(i));
-            assertThat(allAlertsPage.getAssignedAlertAssignee(alertID)).matches(userName);
-            assertThat(allAlertsPage.getAssignedAlertStatus(alertID)).matches(status);
+        for (Object alertId: allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
+            assertThat(allAlertsPage.getAssignedAlertAssignee(alertId.toString())).matches(userName);
+            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).matches(status);
         }
     }
 
@@ -749,10 +748,10 @@ public class StepDefs {
     }
 
     @Then("^The alert I've changed the status for is in status \"(.*)\"$")
-    public void theAlertIVeChangedTheStatusForIsInStatus(String status) throws SQLException {
+    public void theAlertIVeChangedTheStatusForIsInStatus(String status) throws Exception {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsPage.scenarioDataContainer
-                .getValue("alertID"))).matches(status);
+                .getValue(alertId))).matches(status);
     }
 
     @When("^I go to Search EIM User screen by clicking on Assign button$")
@@ -771,8 +770,8 @@ public class StepDefs {
     }
 
     @Then("^The alert is still in status \"(.*)\"$")
-    public void theAlertIsStillInStatus(String status) {
-        assertThat(alertDetailsPage.scenarioDataContainer.getValue("alertStatus")).matches(status);
+    public void theAlertIsStillInStatus(String status) throws Exception {
+        assertThat(alertDetailsPage.scenarioDataContainer.getValue(alertStatus)).matches(status);
     }
 
     @When("^I go to Notes tab$")

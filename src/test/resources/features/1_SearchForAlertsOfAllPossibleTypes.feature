@@ -30,7 +30,6 @@ Feature: 1 Search for alerts of all possible types
     Examples:
       | Type/Sub-Type          | Alert Source |
       | AML                    |              |
-      | CDD                    |              |
       | Filtering Transactions | Real Time    |
       | Filtering Transactions | Batch        |
       | Sanctions & PEP        | Batch        |
