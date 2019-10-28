@@ -1,8 +1,7 @@
-#mvn clean verify -Dtags="@S1CheckColumnsButtonsHomepages" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@HomepageSarReviewCasesSection" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @BGL
 @BGLN
-@EBE000407-151
 @Screens
 @S1CheckColumnsButtonsHomepages
 
@@ -46,12 +45,12 @@ Feature: S1 Check columns and buttons on homepages
     When I log into NetReveal as "l1_quality_reviewer_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
-    And At Home Page I switch to "QA Alerts" tab
-    Then I am on homepage on "QA Alerts" section and I assert that table field:
+    And At Home Page I switch to "qa alerts" tab
+    Then I am on homepage on "qa alerts" section and I assert that table field:
       | Branch        | is visible |
       | Market        | is visible |
       | Business Line | is visible |
-    Then I am on homepage on "QA Alerts" section and I assert that button:
+    Then I am on homepage on "qa alerts" section and I assert that button:
       | Send Email | is not visible |
     And I am on Main Menu
     And I am logging out
@@ -165,7 +164,7 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageSarRevievCasesSection
+  @HomepageSarReviewCasesSection
   Scenario: Check if changes on Sar Review Cases section are correctly displayed
     When I log into NetReveal as "l3_investigator_commercial"
     And I am on Main Menu
@@ -184,7 +183,7 @@ Feature: S1 Check columns and buttons on homepages
 
   @HomepageWorkloadL2/L3Section
   Scenario: Check if changes on Workload L2/L3 section are correctly displayed
-    When I log into NetReveal as "l1_senior_investigator_commercial"
+    When I log into NetReveal as "l3_senior_investigator_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "Workload L2/L3" tab
@@ -201,7 +200,7 @@ Feature: S1 Check columns and buttons on homepages
 
   @HomepageChallengeCasesSection
   Scenario: Check if changes on Challenge Cases section are correctly displayed
-    When I log into NetReveal as "l1_senior_investigator_commercial"
+    When I log into NetReveal as "l3_senior_investigator_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "Challenge Cases" tab

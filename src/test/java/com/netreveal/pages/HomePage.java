@@ -381,7 +381,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             case "new alerts l1":
                 waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
                 break;
-            case "new escalated alerts L2":
+            case "new escalated alerts l2":
                 waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
                 break;
             case "new escalated automated alerts l2":
@@ -675,7 +675,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 waits.waitForElementVisibility(sarReviewCasesTabBody);
                 break;
             case "challenge cases":
-                waits.waitForElementVisibility(workloadL2L3TabBody);
+                waits.waitForElementVisibility(challengeCasesTabBody);
                 break;
             default:
                 break;
