@@ -11,10 +11,11 @@ Feature: L2 Investigator - Link Alert To Existing Case
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "l2_investigator"
+    #todo: lw0: user correction
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value             |
@@ -38,11 +39,10 @@ Feature: L2 Investigator - Link Alert To Existing Case
   Scenario: L2 Investigator - Link Alert To Existing Case (1)
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field             | value                    |
-      | Name              | Test                     |
-      | Description       | AutoTest - Existing Case |
-      | Type/Sub-Type     | AML - SA Compliance      |
-      | Organization Unit | BNPP Fortis              |
+      | field         | value                    |
+      | Name          | Test                     |
+      | Description   | AutoTest - Existing Case |
+      | Type/Sub-Type | External Triggers        |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -61,34 +61,33 @@ Feature: L2 Investigator - Link Alert To Existing Case
       | Reason  | Linked to Existing Case (auto) |
       | Comment | AutoTest                       |
     Then I assert that the alert properties are correct:
-      | status        | Linked               |
-      | assigned To   | Demo L2 Investigator |
-      | Type/Sub-Type | External Triggers    |
+      | status        | Linked                                    |
+      | assigned To   | Demo BGL group L2 Investigator Commercial |
+      | Type/Sub-Type | External Triggers                         |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Link to Existing Case          |
-      | PerformedBy | Demo L2 Investigator           |
-      | FromStatus  | Escalated                      |
-      | ToStatus    | Linked                         |
-      | Reason      | Linked to Existing Case (auto) |
-      | AssignedTo  | Demo L2 Investigator           |
+      | Action      | Link to Existing Case                     |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | FromStatus  | Escalated                                 |
+      | ToStatus    | Linked                                    |
+      | Reason      | Linked to Existing Case (auto)            |
+      | AssignedTo  | Demo BGL group L2 Investigator Commercial |
     When I am on Alert Details Page and I go to attached case
     Then I am on Case Details page and I see the alert on list on Current Alerts tab
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Link to Existing Case          |
-      | PerformedBy | Demo L2 Investigator           |
-      | ToStatus    | Under Investigation            |
-      | Reason      | Linked to Existing Case (auto) |
+      | Action      | Link to Existing Case                     |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | ToStatus    | Under Investigation                       |
+      | Reason      | Linked to Existing Case (auto)            |
     And I am on Main Menu
     And I am logging out
 
   Scenario: L2 Investigator - Link Alert To Existing Case (2)
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field             | value                    |
-      | Name              | Test                     |
-      | Description       | AutoTest - Existing Case |
-      | Type/Sub-Type     | AML - SA Compliance      |
-      | Organization Unit | BNPP Fortis              |
+      | field         | value                    |
+      | Name          | Test                     |
+      | Description   | AutoTest - Existing Case |
+      | Type/Sub-Type | External Triggers        |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -111,9 +110,9 @@ Feature: L2 Investigator - Link Alert To Existing Case
       | Reason  | Linked to Existing Case (auto) |
       | Comment | AutoTest                       |
     Then I assert that the alert properties are correct:
-      | status        | Linked               |
-      | assigned To   | Demo L2 Investigator |
-      | Type/Sub-Type | External Triggers    |
+      | status        | Linked                                    |
+      | assigned To   | Demo BGL group L2 Investigator Commercial |
+      | Type/Sub-Type | External Triggers                         |
     When I am on Alert Details Page and I go to attached case
     Then I am on Case Details page and I see the alert on list on Current Alerts tab
     When I am on Main Menu
