@@ -102,56 +102,12 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "adminfr":
-                loginPage.loginToNetReveal(Config.getUserDataAdminFrUsername(),
-                        Config.getUserDataAdminFrPassword());
-                break;
-            case "amlinquiry":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInquiryUsername(),
-                        Config.getUserDataAmlInquiryPassword());
-                break;
-            case "investigator_ch":
-                loginPage.loginToNetReveal(Config.getUserDataInvestigatorChUsername(),
-                        Config.getUserDataInvestigatorChPassword());
-                break;
-            case "supervisor_ch":
-                loginPage.loginToNetReveal(Config.getUserDataSupervisorChUsername(),
-                        Config.getUserDataSupervisorChPassword());
-                break;
             case "sm_admin":
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
                         Config.getUserDataSmAdminPassword());
                 break;
-            case "investigateur n1":
-                loginPage.loginToNetReveal(Config.getUserDataInvestigatorN1EnUsername(),
-                        Config.getUserDataInvestigatorN1EnPassword());
-                break;
-            case "investigateur n2":
-                loginPage.loginToNetReveal(Config.getUserDataInvestigatorN2EnUsername(),
-                        Config.getUserDataInvestigatorN2EnPassword());
-                break;
-            case "administrateur utilisateur":
-                loginPage.loginToNetReveal(Config.getUserDataAdministrateurUtilisateurUsername(),
-                        Config.getUserDataAdministrateurUtilisateurPassword());
-                break;
-            case "auditeur":
-                loginPage.loginToNetReveal(Config.getUserDataAuditeurUsername(),
-                        Config.getUserDataAuditeurPassword());
-                break;
-            case "administrateur it":
-                loginPage.loginToNetReveal(Config.getUserDataAdministrateurItUsername(),
-                        Config.getUserDataAdministrateurItPassword());
-                break;
-            case "administrateur sf":
-                loginPage.loginToNetReveal(Config.getUserDataAdministrateurSfUsername(),
-                        Config.getUserDataAdministrateurSfPassword());
-                break;
-            case "administrateur si":
-                loginPage.loginToNetReveal(Config.getUserDataAdministrateurSiUsername(),
-                        Config.getUserDataAdministrateurSiPassword());
-                break;
             default:
-                System.out.println("Enter the correct user type: [admin, Investigateur N1, [...]] " + userType);
+                System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
         }
     }
