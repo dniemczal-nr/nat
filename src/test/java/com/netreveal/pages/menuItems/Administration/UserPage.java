@@ -15,22 +15,32 @@ public class UserPage extends CommonNetRevealPage<UserPage> {
     @FindBy(id = "base_userSearchResults_interactiveListTable_wrapper")
     private WebElement interactiveListTable;
 
-    @FindBy(id = "base_userSearchResults_interactiveListTable_base_Users_Login_RO_filterCell")
+    @FindBy(xpath = "//input[contains(@id, \"base_userSearchResults_interactiveListTable_base_Users_Login_RO"
+            + "_filterCell\")]")
     private WebElement searchUsersLoginTextbox;
 
     @FindBy(id = "base_userSearchResults_interactiveListTable_processing")
     private WebElement interactiveListTableProcessing;
 
-    @FindBy(id = "//table[@id=\"base_userSearchResults_interactiveListTable\"]/tbody/tr[1]/td[contains(@class,"
-            + " 'LOGIN')]/a")
+    @FindBy(xpath = "//table[@id=\"base_userSearchResults_interactiveListTable\"]/tbody/tr[1]/td[contains(@class,"
+            + "\"LOGIN\")]/a")
     private WebElement existedUserByLogin;
 
     private Waits waits = new Waits();
 
+    public void waitForProcessingToFinish() {
+        try {
+            waits.waitForElementVisibility(interactiveListTableProcessing, 10);
+            waits.waitForElementInvisibility(interactiveListTableProcessing);
+        } catch (Exception ignored) {
+        }
+    }
+
     private void searchUserByLogin(String login) {
+        waitForProcessingToFinish();
         waits.waitForElementToBeClickableAndClick(searchUsersLoginTextbox);
         searchUsersLoginTextbox.sendKeys(login);
-        waits.waitForElementInvisibility(interactiveListTableProcessing);
+        waitForProcessingToFinish();
         waits.waitForElementVisibility(existedUserByLogin);
     }
 

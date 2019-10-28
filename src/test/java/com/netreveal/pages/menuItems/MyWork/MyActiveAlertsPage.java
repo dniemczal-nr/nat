@@ -10,18 +10,19 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return new MyActiveAlertsPage().get();
     }
 
-    @FindBy(xpath = "//span[@id=\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_spanicon\"]")
+    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert\")]")
     private WebElement viewButton;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
+    @FindBy(xpath = "//span[contains(@class, \"ddbutton_menu  iconbutton iconbuttonTopLevel\")]//a[contains"
+            + "(@id, \"dd_icon\")]")
     private WebElement showPossibleViewsButton;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_ContextSwitch_Alert1_"
-            + "spanicon")
+    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_"
+            + "Item_ContextSwitch_Alert\")]")
     private WebElement genericViewButton;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_Item_ContextSwitch_Alert100_"
-            + "spanicon")
+    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_"
+            + "Item_ContextSwitch_Alert\")]")
     private WebElement watchListManagerViewButton;
 
     @FindBy(xpath = sGenericTableXpath)
@@ -42,65 +43,65 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(id = "NORDWLM_MyAlertsSearchResults_interactiveListTable_next")
     private WebElement nextPageWlm;
 
-    @FindBy(id = "EIM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert5_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert\")]")
     private WebElement linkToANewCaseButtonGeneric;
 
-    @FindBy(id = "EIM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_17_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase\")]")
     private WebElement linkToAnExistingCaseButtonGeneric;
 
-    @FindBy(id = "EIM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase\")]")
     private WebElement linkToTheCurrentCaseButtonGeneric;
 
-    @FindBy(id = "EIM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup\")]")
     private WebElement addNoteButtonGeneric;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_Email_33_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_MyAlert_Email\")]")
     private WebElement sendEmailButtonGeneric;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_AlertSearchNotify\")]")
     private WebElement sendNotificationButtonGeneric;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_CreateNewTask_34_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_CreateNewTask\")]")
     private WebElement createNewTaskButtonGeneric;
 
-    @FindBy(id = "WLM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert50_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"WLM_MyAlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert\")]")
     private WebElement linkToANewCaseButtonWlm;
 
-    @FindBy(id = "WLM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase_170_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"WLM_MyAlertsSearchResultsEIM_MyAlert_LinkToExistingCase\")]")
     private WebElement linkToAnExistingCaseButtonWlm;
 
-    @FindBy(id = "WLM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"WLM_MyAlertsSearchResultsEIM_LinkAlertToCurrentCase\")]")
     private WebElement linkToTheCurrentCaseButtonWlm;
 
-    @FindBy(id = "NORD_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"NORD_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup\")]")
     private WebElement addNoteButtonWlm;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_Email_330_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_MyAlert_Email\")]")
     private WebElement sendEmailButtonWlm;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_620_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_AlertSearchNotify\")]")
     private WebElement sendNotificationButtonWlm;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_CreateNewTask_340_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_AlertsSearchResultsEIM_CreateNewTask\")]")
     private WebElement createNewTaskButtonWlm;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683\")]")
     private WebElement myCasesButtonToolbar;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button20_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684\")]")
     private WebElement createNewCaseButtonToolbar;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon")
-    private WebElement myAlertsButtonToolbar;
-
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685\")]")
     private WebElement myTasksButtonToolbar;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon")
-    private WebElement myNotificationsButtonToolbar;
-
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686\")]")
     private WebElement createNewAlertButtonToolbar;
+
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688\")]")
+    private WebElement myAlertsButtonToolbar;
+
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690\")]")
+    private WebElement myNotificationsButtonToolbar;
 
     @FindBy(className = "minMaxButton")
     private WebElement minMaxButton;
