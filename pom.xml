@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>1.39.0-Version</version>
+    <version>1.67.0-Version</version>
     <name>NetReveal BEAST</name>
     <description>NetReveal BEAST</description>
     <scm>
@@ -129,7 +129,7 @@
         <dependency>
             <groupId>com.oracle</groupId>
             <artifactId>ojdbc7</artifactId>
-            <version>12.2.0</version>
+            <version>12.1.0</version>
         </dependency>
         <dependency>
             <groupId>com.hierynomus</groupId>
