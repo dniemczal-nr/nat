@@ -505,33 +505,27 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(assignToMeButton);
     }
 
-    public String getPriorityFlagValue() {
+    private void waitForFlagVisibility(WebElement flag) {
         try {
-            waits.waitForElementVisibility(priorityFlagValue, 1);
+            waits.waitForElementVisibility(flag, 1);
         } catch (Exception e) {
             waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
-            waits.waitForElementVisibility(priorityFlagValue);
+            waits.waitForElementVisibility(flag);
         }
+    }
+
+    public String getPriorityFlagValue() {
+        waitForFlagVisibility(priorityFlagValue);
         return priorityFlagValue.getText();
     }
 
     public String getTfFlagValue() {
-        try {
-            waits.waitForElementVisibility(tfFlagValue, 1);
-        } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
-            waits.waitForElementVisibility(tfFlagValue);
-        }
+        waitForFlagVisibility(tfFlagValue);
         return tfFlagValue.getText();
     }
 
     public boolean isTfFlagChangeAvailable() {
-        try {
-            waits.waitForElementVisibility(tfFlagValue, 1);
-        } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
-            waits.waitForElementVisibility(tfFlagValue, 5);
-        }
+        waitForFlagVisibility(tfFlagValue);
         try {
             return tfFlagChangePopUpLink.isDisplayed();
         } catch (Exception e) {
@@ -540,12 +534,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isComplexFlagChangeAvailable() {
-        try {
-            waits.waitForElementVisibility(complexFlagValue, 1);
-        } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
-            waits.waitForElementVisibility(complexFlagValue, 5);
-        }
+        waitForFlagVisibility(complexFlagValue);
         try {
             return complexFlagChangePopUpLink.isDisplayed();
         } catch (Exception e) {
