@@ -29,8 +29,14 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2tab")
     private WebElement newEscalatedAlertsL2Tab;
 
+    @FindBy(id = "F_AML_HomePageNewEscalatedAutomatedAlertsL2tab")
+    private WebElement newEscalatedAutomatedAlertsL2Tab;
+
     @FindBy(xpath = "//div[@id=\"F_AML_HomePageNewEscalatedAlertsL2\"]")
     private WebElement newEscalatedAlertsL2Div;
+
+    @FindBy(xpath = "//div[@id=\"F_AML_HomePageNewEscalatedAutomatedAlertsL2\"]")
+    private WebElement newEscalatedAutomatedAlertsL2Div;
 
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageNewEscalatedAlertsL2_listTable\"]/tbody")
     private WebElement newEscalatedAlertsL2TabBody;
@@ -128,27 +134,43 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
-            WebElement alert = driver.findElement(By.xpath("//a[contains(text(),'" + alertId + "')]"));
+            WebElement alert = newEscalatedAlertsL2Div.findElement(
+                    By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             waits.waitForElementToBeClickableAndClick(alert);
         } else {
             throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
         }
     }
 
-    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) {
+    public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
+        if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
+            WebElement alert = newEscalatedAutomatedAlertsL2Div.findElement(
+                    By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+            waits.waitForElementToBeClickableAndClick(alert);
+        } else {
+            throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
+        }
+    }
+
+    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) throws Exception {
         WebElement load = driver.findElement(By.xpath("//*[@id=\"load\"]"));
         WebElement alert = null;
         WebElement nextButton = null;
         boolean alertIsVisible = false;
+        int watchdogLoopBreaker = 0;
         while (!alertIsVisible) {
             alert = null;
             nextButton = null;
             try {
-                if (contextDiv.findElement(By.xpath(".//div[@class='nodata']")).isDisplayed()) {
-                    throw new Exception("The list contains no alerts!");
+                if (watchdogLoopBreaker >= 5000) {
+                    break;
+                }
+                if (driver.findElement(By.xpath("//div[@class='nodata']")).isDisplayed()) {
+                    // throw new Exception("The list contains no alerts!");
+                    break;
                 }
             } catch (Exception ignore) {
-                //ignore exception - the lins has alerts and search can proceed
+                //ignore exception - the list has alerts and search can proceed
             }
             try {
                 waits.waitForElementInvisibility(load);
@@ -182,6 +204,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             } catch (Exception e) {
                 continue;
             }
+            watchdogLoopBreaker++;
         }
         return alertIsVisible;
     }
@@ -197,7 +220,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return alertId;
     }
 
-    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws InvalidArgumentException {
+    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws Exception {
         switch (tab.toLowerCase()) {
             case "my active alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
@@ -252,32 +275,35 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
      * @param tabName Description Webelement on homepage
      */
     public void switchToSectionTab(String tabName) throws InvalidArgumentException {
-        switch (tabName) {
-            case "My Active Alerts":
+        switch (tabName.toLowerCase()) {
+            case "my active alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
                 break;
-            case "New Alerts L1":
+            case "new alerts l1":
                 waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
                 break;
-            case "New Escalated Alerts L2":
+            case "new escalated alerts l2":
                 waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
                 break;
-            case "My Active Cases":
+            case "new escalated automated alerts l2":
+                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab);
+                break;
+            case "my active cases":
                 waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
                 break;
-            case "Workload L1":
+            case "workload l1":
                 waits.waitForElementToBeClickableAndClick(workloadL1Tab);
                 break;
-            case "SAR Review Cases":
+            case "sar review cases":
                 waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
                 break;
-            case "4Eye Cases":
+            case "4eye cases":
                 waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
                 break;
-            case "Workload L2/L3":
+            case "workload l2/l3":
                 waits.waitForElementToBeClickableAndClick(workloadL2L3Tab);
                 break;
-            case "QA Flagging":
+            case "qa flagging":
                 waits.waitForElementToBeClickableAndClick(qaFlaggingTab);
                 break;
             default:
@@ -356,6 +382,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    public void selectCaseOnMyActiveCasesTab(String caseName) {
+        if (isCaseDisplayedOnMyActiveCasesTab(caseName)) {
+            myActiveCasesTabBody.findElement(
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).click();
         }
     }
 

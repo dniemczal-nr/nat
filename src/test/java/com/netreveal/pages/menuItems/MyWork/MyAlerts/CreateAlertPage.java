@@ -118,6 +118,19 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         }
     }
 
+    public int getNumberOfOptionsInDomainTypeDropDown() {
+        waits.waitForElementVisibility(domainTypeDropDown);
+        try {
+            return new Select(domainTypeDropDown).getOptions().size();
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
+    public boolean isOptionVisibleInDomainTypeDropdown(String option) {
+        return utils.isOptionVisibleOnDropdown(domainTypeDropDown, option);
+    }
+
     // old code below --------------------------------------------------------------------------------------------------
     // marked es Deprecated
     // can cause errors! validate/refactor before use!

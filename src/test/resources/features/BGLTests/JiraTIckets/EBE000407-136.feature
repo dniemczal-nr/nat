@@ -18,10 +18,10 @@ Feature: EBE000407-136
     Given I open NetReveal Environment
 
   Scenario: EBE000407-136 Assignment underlying alerts incorrect
-    When I log into NetReveal as "l2_investigator"
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field       | value    |
@@ -32,16 +32,14 @@ Feature: EBE000407-136
     When I am on Alert Details Page and I assign the alert to myself
     And I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field             | value               |
-      | Name              | AutoTest            |
-      | Description       | AutoTest            |
-      | Type/Sub-Type     | AML - SA Compliance |
-      | Organization Unit | BNPP Fortis         |
+      | field       | value    |
+      | Name        | AutoTest |
+      | Description | AutoTest |
     Then The case is created and I am on alert details page
     And I note alert ID as "alert A"
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field       | value    |
@@ -52,11 +50,9 @@ Feature: EBE000407-136
     When I am on Alert Details Page and I assign the alert to myself
     And I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field             | value               |
-      | Name              | AutoTest            |
-      | Description       | AutoTest            |
-      | Type/Sub-Type     | AML - SA Compliance |
-      | Organization Unit | BNPP Fortis         |
+      | field       | value    |
+      | Name        | AutoTest |
+      | Description | AutoTest |
     Then The case is created and I am on alert details page
     And I note alert ID as "alert B"
     When I am on Main Menu
@@ -84,14 +80,14 @@ Feature: EBE000407-136
     And I am searching for "Alert A" with ID on all alerts page
     And I select searched alert on All Alerts Page
     Then I assert that the alert properties are correct:
-      | Status      | Linked               |
-      | Assigned To | Demo L2 Investigator |
+      | Status      | Linked                                    |
+      | Assigned To | Demo BGL group L2 Investigator Commercial |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for "Alert B" with ID on all alerts page
     And I select searched alert on All Alerts Page
     Then I assert that the alert properties are correct:
-      | Status      | Linked               |
-      | Assigned To | Demo L2 Investigator |
+      | Status      | Linked                                    |
+      | Assigned To | Demo BGL group L2 Investigator Commercial |
     And I am on Main Menu
     And I am logging out

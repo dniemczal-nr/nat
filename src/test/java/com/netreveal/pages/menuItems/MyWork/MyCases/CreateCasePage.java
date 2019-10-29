@@ -6,6 +6,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     public static CreateCasePage initCreateCasePage() {
         return new CreateCasePage().get();
@@ -43,20 +46,34 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         }
     }
 
+    public List<String> getDomainOptions() {
+        waits.waitForElementVisibility(domainType);
+        List<WebElement> webElementOptions = new Select(domainType).getOptions();
+        List<String> options = new ArrayList<>();
+        for (WebElement element : webElementOptions) {
+            options.add(element.getAttribute("textContent"));
+        }
+        return options;
+    }
+
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         new Select(elementDropdown).selectByVisibleText(value);
     }
 
     public void fillCreateCaseFields(CreateCase createCase) {
-        fillCreateCaseFields(createCase,"");
+        fillCreateCaseFields(createCase, "");
     }
 
     public void fillCreateCaseFields(CreateCase createCase, String alertId) {
         waits.waitForElementVisibility(name);
         name.sendKeys(createCase.getName() + alertId);
         description.sendKeys(createCase.getDescription());
-        selectElementByVisibleText(domainType, createCase.getDomainType());
-        selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
+        if (createCase.getDomainType() != null && !createCase.getDomainType().isEmpty()) {
+            selectElementByVisibleText(domainType, createCase.getDomainType());
+        }
+        if (createCase.getOrgUnit() != null && !createCase.getOrgUnit().isEmpty()) {
+            selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
+        }
     }
 
     public void clickContinueButton() {

@@ -81,6 +81,40 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__SMAlertQANarrativeAML_QAPerformed(QA)(Reopen)2_spanicon")
     private WebElement qaPerformedButton;
 
+    @FindBy(xpath = "//span[contains(@id,'F_AML_AlertAssign') and contains(@id,'_spanicon')]")
+    private WebElement assignKeyActionButton;
+
+    @FindBy(id = "F_AML_uLinkToCurrentCase_spanicon")
+    private WebElement linkToCurrentCaseActionButton;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32__AML__AlertDescription_Edit_v32")
+    private WebElement descriptionTextArea;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
+    private WebElement alertDetailsSaveButton;
+
+    @FindBy(id = "popup_null__BGL_AML_FiscalFlagResult__BGL_AML_AlertFiscalUpdatePopup")
+    private WebElement fiscalFlagChangePopUpLink;
+
+    @FindBy(id = "AML__iAlertDetails_ManualAlert_FlagsAndTypes")
+    private WebElement alertFlagsSectionExpander;
+
+    @FindBy(id = "BGL_AML_AlertFiscalUpdatePopup__FISCAL_FLAG")
+    private WebElement fiscalFlagDropdown;
+
+    @FindBy(id = "BGL_AML_AlertFiscalUpdatePopup__EIM_CustomerPersonalComment")
+    private WebElement fiscalFlagComment;
+
+    @FindBy(id = "BGL_AML_AlertFiscalUpdatePopupBGL_AML_FiscalFlagSave_Btn10_spanicon")
+    private WebElement fiscalFlagSaveButton;
+
+    //todo: lw0: insert fiscal flag value ALERT //check on admin
+    @FindBy(id = "")
+    private WebElement fiscalFlagValue;
+
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan_BGL_EIM_BranchResult ')]")
+    private WebElement branch;
+
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
     private WebElement actionAuditLogDropDown;
@@ -200,7 +234,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(row);
         boolean rowIsCorrect = true;
         List<String> dataFields = Arrays
-                .asList("Date", "Action", "Comment", "PerformedBy", "FromStatus", "ToStatus", "Reason");
+                .asList("Date", "Action", "Comment", "PerformedBy", "FromStatus", "ToStatus", "Reason", "AssignedTo");
         for (String key : expectedData.keySet()) {
             if (!dataFields.contains(key)) {
                 throw new Exception("Exception: Expected data field not recognised!"
@@ -208,21 +242,30 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                         + Arrays.toString(dataFields.toArray()));
             }
             try {
-                if (key.equals("Comment")) {
-                    rowIsCorrect = rowIsCorrect && row.findElement(
-                            By.xpath("td[@class='cell_EIM_AuditComment']/textarea[contains(text(), '"
-                                    + expectedData.get(key) + "')]"))
-                            .isDisplayed();
-                } else if (key.equals("Date")) {
-                    rowIsCorrect = rowIsCorrect && row.findElement(
-                            By.xpath("td[@class='cell_EIM_AuditActionDate' and contains(text(), '"
-                                    + expectedData.get(key) + "')]"))
-                            .isDisplayed();
-                } else {
-                    rowIsCorrect = rowIsCorrect && row.findElement(
-                            By.xpath("td[@class='cell_EIM_Audit" + key + "' and contains(text(), '"
-                                    + expectedData.get(key) + "')]"))
-                            .isDisplayed();
+                switch (key) {
+                    case "Comment":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditComment']/textarea[contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "Date":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AuditActionDate' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    case "AssignedTo":
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_AssignedTo' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
+                        break;
+                    default:
+                        rowIsCorrect = rowIsCorrect && row.findElement(
+                                By.xpath("td[@class='cell_EIM_Audit" + key + "' and contains(text(), '"
+                                        + expectedData.get(key) + "')]"))
+                                .isDisplayed();
                 }
             } catch (NoSuchElementException e) {
                 return false;
@@ -323,7 +366,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickNewCaseNameLink() {
-        waits.waitForElementToBeClickableAndClick(linkToCaseName);
+        try {
+            waits.waitForElementVisibility(linkToCaseName, 2);
+            linkToCaseName.click();
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(linkToAlertDetailsPageFromAuditLog);
+            waits.waitForElementToBeClickableAndClick(linkToCaseName);
+        }
     }
 
     public void clickLinkToExistingCaseButton() {
@@ -347,5 +396,65 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickUnlinkActionButton() {
         waits.waitForElementToBeClickableAndClick(unlinkActionButton);
     }
-}
 
+    public void clickAssignKeyActionButton() {
+        waits.waitForElementToBeClickableAndClick(assignKeyActionButton);
+    }
+
+    public void clickLinkToCurrentCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkToCurrentCaseActionButton);
+    }
+
+    public void changeFiscalFlagTo(boolean flag) {
+        try {
+            waits.waitForElementVisibility(fiscalFlagChangePopUpLink, 1);
+            fiscalFlagChangePopUpLink.click();
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+            waits.waitForElementToBeClickableAndClick(fiscalFlagChangePopUpLink);
+        }
+        waits.waitForElementVisibility(fiscalFlagDropdown);
+        waits.waitForElementVisibility(fiscalFlagComment);
+        if (flag) {
+            utils.selectElementByVisibleText(fiscalFlagDropdown, "Yes");
+        } else {
+            utils.selectElementByVisibleText(fiscalFlagDropdown, "No");
+        }
+        fiscalFlagComment.sendKeys("AutoTest");
+        waits.waitForElementToBeClickableAndClick(fiscalFlagSaveButton);
+    }
+
+    public boolean isFiscalFlagChangeAvailable() {
+        try {
+            waits.waitForElementVisibility(fiscalFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+            waits.waitForElementVisibility(fiscalFlagValue, 5);
+        }
+        try {
+            return fiscalFlagChangePopUpLink.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public String getFiscalFlagValue() {
+        try {
+            waits.waitForElementVisibility(fiscalFlagValue, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+            waits.waitForElementVisibility(fiscalFlagValue);
+        }
+        return fiscalFlagValue.getText();
+    }
+
+    public String getBranch() {
+        try {
+            waits.waitForElementVisibility(branch, 2);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+        }
+        waits.waitForElementVisibility(branch, 10);
+        return branch.getText();
+    }
+}

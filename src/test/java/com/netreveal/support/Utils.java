@@ -86,24 +86,31 @@ public class Utils extends BasePage<Utils> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
-        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
+        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor),10);
     }
 
+    /**
+     * @param menuOption
+     */
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
+                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)), 10);
                 WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                clickActionForElement(menuElement, menuPath.get(i + 1));
+                if (menuPath.size() > 1) {
+                    clickActionForElement(menuElement, menuPath.get(i + 1));
+                } else {
+                    menuElement.click();
+                }
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
                         + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
-                waits.waitForElementToBeClickable(submenuItem);
+                waits.waitForElementToBeClickable(submenuItem, 10);
                 WebElement menuElement = driver.findElement(submenuItem);
-                if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                if (i == menuPath.size() - 1) {
                     ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-                    waits.waitForElementToBeClickable(menuElement);
+                    waits.waitForElementToBeClickable(menuElement, 10);
                     menuElement.click();
                 } else {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
