@@ -5,6 +5,9 @@
 @BGLN
 @EBE000407-226
 
+  #todo: lw0 remove ignore when done
+@ignore
+
 Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Description:
 
@@ -27,6 +30,7 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I click save button to create new alert
     Then The alert is created and I am on details page
     When I am on Alert Details Page and I assign the alert to myself
+    #todo: lw0: implement steps
     And I am on Alert Details Page and I change alerts description
     Then I assert that action is visible in audit log and has correct data:
       | Action     | Update Alert    |
@@ -59,10 +63,10 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     When I am on Alert Details Page and I assign the alert to myself
     And I am on Alert Details Page and I click Request Information Action Button
     And I provide reason and comment and click save button:
-    | todo
+      | todo |
     And I am on Alert Details Page and I click Info Result Action Button
     And I provide reason and comment and click save button:
-    | todo
+      | todo |
 
     And I am on Main Menu
     And I am logging out

@@ -6,12 +6,15 @@
 @workflow
 @EBE000407-199
 
+  #todo lw0: remove ignore when done
+@ignore
+
 Feature: L2 Investigator - Suspicious Fact Analysis (Case)
   Description: L2 Investigator creates an alert and links it to new case, then do Analysis
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "l2_investigator"
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
@@ -32,13 +35,13 @@ Feature: L2 Investigator - Suspicious Fact Analysis (Case)
       | field             | value                             |
       | Name              | Test                              |
       | Description       | AutoTest - Link alert to new case |
-      | Type/Sub-Type     | AML - SA Compliance               |
+      | Type/Sub-Type     | External Triggers                 |
       | Organization Unit | BGL                               |
     Then The case is created and I am on alert details page
     And I am on Alert Details Page and I go to attached case
 
   Scenario: L2 Investigator - Suspicious Fact Case Analysis (1)
-    #When I am on Case Details page and I click Analysis Button
+    When I am on Case Details page and I click Analysis Button
     #todo: lw0: implement the test when Analysis workflow will be added
     And I am on Main Menu
     And I am logging out
@@ -48,7 +51,7 @@ Feature: L2 Investigator - Suspicious Fact Analysis (Case)
     And I open menu item: "Home Page"
     And At Home Page I switch to "My Active Cases" tab
     And I select the case from My Active Cases tab
-    #When I am on Case Details page and I click Analysis Button
+    When I am on Case Details page and I click Analysis Button
     #todo: lw0: implement the test when Analysis workflow will be added
     And I am on Main Menu
     And I am logging out

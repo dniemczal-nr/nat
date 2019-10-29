@@ -405,10 +405,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(linkToCurrentCaseActionButton);
     }
 
-    public void changeAlertsDescription() {
-        //todo lw0 EBE000407-226
-    }
-
     public void changeFiscalFlagTo(boolean flag) {
         try {
             waits.waitForElementVisibility(fiscalFlagChangePopUpLink, 1);
@@ -462,4 +458,3 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return branch.getText();
     }
 }
-
