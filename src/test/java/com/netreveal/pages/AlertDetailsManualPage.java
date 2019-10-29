@@ -108,7 +108,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "BGL_AML_AlertFiscalUpdatePopupBGL_AML_FiscalFlagSave_Btn10_spanicon")
     private WebElement fiscalFlagSaveButton;
 
-    //todo: lw0: insert fiscal flag value id alert page
+    //todo: lw0: insert fiscal flag value ALERT //check on admin
     @FindBy(id = "")
     private WebElement fiscalFlagValue;
 

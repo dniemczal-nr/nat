@@ -50,23 +50,23 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "F_EIM_CasePriorityFlagUpdatePopupF_EIM_CasePriorityFlagSave10_spanicon")
     private WebElement priorityFlagSaveButton;
 
-    //todo: lw0: complex flag elements
-    @FindBy(id = "")
+    @FindBy(id = "//div[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseFlags\"]"
+            + "//tbody//span[contains(@class,'fieldspan_F_AML_ComplexFlag')]")
     private WebElement complexFlagValue;
 
-    @FindBy(id = "")
+    @FindBy(id = "popup_null__F_AML_ComplexFlag__F_EIM_CaseComplexUpdatePopup")
     private WebElement complexFlagChangePopUpLink;
 
-    @FindBy(id = "")
+    @FindBy(id = "F_EIM_CaseComplexUpdatePopup__COMPLEX_FLAG")
     private WebElement complexFlagDropdown;
 
-    @FindBy(id = "")
+    @FindBy(id = "F_EIM_CaseComplexUpdatePopup__EIM_CustomerPersonalComment_1_6")
     private WebElement complexFlagComment;
 
-    @FindBy(id = "")
+    @FindBy(id = "F_EIM_CaseComplexUpdatePopupF_EIM_ComplexFlagSave10_spanicon")
     private WebElement complexFlagSaveButton;
 
-    //todo: lw0: fiscal flag elements
+    //todo: lw0: fiscal flag valuue CASE //check on admin maybe
     @FindBy(id = "")
     private WebElement fiscalFlagValue;
 
