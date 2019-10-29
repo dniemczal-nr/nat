@@ -10,6 +10,7 @@ import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CustomersPage;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.Cdd.SharedListsManagementPage;
+import com.netreveal.pages.menuItems.CommandAndControl.ReportBuilderSavedReportsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
@@ -26,6 +27,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -73,6 +75,7 @@ public class StepDefs {
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
+    private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
     private SharedListsManagementPage sharedListsManagementPage;
@@ -1389,5 +1392,21 @@ public class StepDefs {
     public void iVerifyDateOfBirthOfTheCustomerIsPresent() {
         corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
         assertThat(corporateCustomerSummaryPage.isDateOfBirthPresent()).isTrue();
+    }
+
+    @When("^I go to tab with label Saved Reports on Report Builder - Saved Reports screen$")
+    public void iGoToTabWithLabelSavedReportsOnReportBuilderSavedReportsScreen() {
+        reportBuilderSavedReportsPage = ReportBuilderSavedReportsPage.initReportBuilderSavedReportsPage();
+        reportBuilderSavedReportsPage.selectSavedReportsTab();
+    }
+
+    @And("^I select option \"(.*)\" from Channel drop down list on Report Builder - Saved Reports screen$")
+    public void iSelectOptionFromChannelDropDownListOnReportBuilderSavedReportsScreen(String option) {
+        reportBuilderSavedReportsPage.selectOptionFromChannelDropDown(option);
+    }
+
+    @Then("^I assert that table in Saved Reports section on Report Builder - Saved Reports screen contains any data$")
+    public void iAssertThatTableInTheSavedReportsSectionOnReportBuilderSavedReportsScreenContainsAnyData() {
+        assertThat(reportBuilderSavedReportsPage.doesReportsTableContainsAnyRows()).isTrue();
     }
 }
