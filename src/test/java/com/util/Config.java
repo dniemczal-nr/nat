@@ -361,7 +361,7 @@ public class Config {
     }
 
     public static String getSerDataDemoL3InvestigatorRetailBankingUsername() {
-        return getProperty(uSerDataDemoL3InvestigatorRetailBankingUsername, false);
+        return getProperty(sUserDataDemoL3InvestigatorRetailBankingUsername, false);
     }
 
     public static String getUserDataDemoL3SeniorInvestigatorCommercialUsername() {

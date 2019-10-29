@@ -23,6 +23,7 @@ public class Constants {
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
+    public static final String sUserDataDemoBGLPassword = "userDataDemoBGLPassword";
     public static final String sUserDataTestBGLPassword = "userDataTestBGLPassword";
 
     public static final String sUserDataDemoEimAmlInvestigatorUsername = "demo.alertinvestigator";
@@ -85,7 +86,7 @@ public class Constants {
     public static final String sUserDataDemoL3InvestigatorEmployeeUsername = "userDataDemoL3InvestigatorEmployeeUsername";
     public static final String sUserDataDemoL3InvestigatorMerchantUsername = "userDataDemoL3InvestigatorMerchantUsername";
     public static final String sUserDataDemoL3InvestigatorPrivateBankingUsername = "userDataDemoL3InvestigatorPrivateBankingUsername";
-    public static final String uSerDataDemoL3InvestigatorRetailBankingUsername = "userDataDemoL3InvestigatorRetailBankingUsername";
+    public static final String sUserDataDemoL3InvestigatorRetailBankingUsername = "userDataDemoL3InvestigatorRetailBankingUsername";
     public static final String sUserDataDemoL3SeniorInvestigatorCommercialUsername = "userDataDemoL3SeniorInvestigatorCommercialUsername";
     public static final String sUserDataDemoL3SeniorInvestigatorEmployeeUsername = "userDataDemoL3SeniorInvestigatorEmployeeUsername";
     public static final String sUserDataDemoL3SeniorInvestigatorMerchantUsername = "userDataDemoL3SeniorInvestigatorMerchantUsername";
@@ -94,8 +95,6 @@ public class Constants {
     public static final String sUserDataDemoQueueSupervisorUsername = "userDataDemoQueueSupervisorUsername";
     public static final String sUserDataDemoSMAdminComplianceUsername = "userDataDemoSMAdminComplianceUsername";
     public static final String sUserDataDemoUserAdministratorUsername = "userDataDemoUserAdministratorUsername";
-
-    public static final String sUserDataDemoBGLPassword = "userDataDemoBGLPassword";
 
     public static final String sUserDataTestL1Analyst = "userDataTestL1Analyst";
     public static final String sUserDataTestL1Analyst2 = "userDataTestL1Analyst2";

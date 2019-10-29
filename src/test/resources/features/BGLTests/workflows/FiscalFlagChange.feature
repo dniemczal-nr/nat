@@ -17,13 +17,13 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
     And I am on All Cases Page and I filter the list with Status "<active status>"
-    And I am on All Cases Page and I select the first not locked case from the list
-    And I am on Case Details page and I change Fiscal flag to "yes"
+    Then I am on All Cases Page and I select the first not locked case from the list
+    When I am on Case Details page and I change Fiscal flag to "yes"
     And I am on Case Details page and I see success label
-    And I am on Case Details page and I assert that Fiscal flag is set to "yes"
-    And I am on Case Details page and I change Fiscal flag to "no"
+    Then I am on Case Details page and I assert that Fiscal flag is set to "yes"
+    When I am on Case Details page and I change Fiscal flag to "no"
     And I am on Case Details page and I see success label
-    And I am on Case Details page and I assert that Fiscal flag is set to "no"
+    Then I am on Case Details page and I assert that Fiscal flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Fiscal Flag   |
       | Comment     | changed to value: Y  |
@@ -61,13 +61,13 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I am on All Cases Page and I filter the list with user Assignee "<assignedTo>"
     And I am on All Cases Page and I select the first not locked case from the list
     Then I am on Case Details Page and I assert that fiscal flag change is not available
-    And I am on Case Details Page and I click Assign to me action button
+    When I am on Case Details Page and I click Assign to me action button
     And I am on Case Details page and I change Fiscal flag to "yes"
-    And I am on Case Details page and I see success label
+    Then I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Fiscal flag is set to "yes"
-    And I am on Case Details page and I change Fiscal flag to "no"
+    When I am on Case Details page and I change Fiscal flag to "no"
     And I am on Case Details page and I see success label
-    And I am on Case Details page and I assert that Fiscal flag is set to "no"
+    Then I am on Case Details page and I assert that Fiscal flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag  |
       | Comment    | changed to value: Y |
@@ -82,6 +82,7 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
       | Reason     | Update Fiscal Flag  |
     And I am on Main Menu
     And I am logging out
+
     Examples:
       | user                 | status                     | assignedTo |
       | Test L2 Investigator | Suspicious Fact Analysis   | L2         |
@@ -100,10 +101,10 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     Then I am on Alert Details Page and I assert that fiscal flag change is not available
     When I am on Alert Details Page and I assign the alert to myself
     And I am on Alert Details Page and I change Fiscal flag to "yes"
-    And I am on Alert Details Page and I see success label
+    Then I am on Alert Details Page and I see success label
     And I am on Alerts Details page and I assert that Fiscal flag is set to "yes"
-    And I am on Alert Details Page and I change Fiscal flag to "no"
-    And I am on Alert Details Page and I see success label
+    When I am on Alert Details Page and I change Fiscal flag to "no"
+    Then I am on Alert Details Page and I see success label
     And I am on Alerts Details page and I assert that Fiscal flag is set to "no"
     And I assert that action is visible in audit log and has correct data:
       | Action     | Update Fiscal Flag  |
@@ -111,6 +112,8 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
       | FromStatus | <status>            |
       | ToStatus   | <status>            |
       | Reason     | Update Fiscal Flag  |
+    And I am on Main Menu
+    And I am logging out
 
     Examples:
       | user                 | status                     | assignedTo |
@@ -128,13 +131,15 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I am on All Cases Page and I filter the list with user Assignee "L2"
     And I am on All Cases Page and I select the first not locked case from the list
     Then I am on Case Details Page and I assert that fiscal flag change is not available
-    And I am on Case Details page and I select the first alert from Current Alerts
+    When I am on Case Details page and I select the first alert from Current Alerts
     Then I am on Alert Details Page and I assert that fiscal flag change is not available
-    And I am on Alert Details Page and I go to attached case
+    When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Assign to me action button
     And I am on Case Details page and I change Fiscal flag to "yes"
-    And I am on Case Details page and I see success label
-    And I am on Case Details page and I assert that Fiscal flag is set to "yes"
+    Then I am on Case Details page and I see success label
+    When I am on Case Details page and I assert that Fiscal flag is set to "yes"
     And I am on Case Details page and I select the first alert from Current Alerts
     And I am on Alert Details Page and I change Fiscal flag to "yes"
-    And I am on Alert Details Page and I see success label
+    Then I am on Alert Details Page and I see success label
+    And I am on Main Menu
+    And I am logging out
