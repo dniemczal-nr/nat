@@ -68,7 +68,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(name);
         name.sendKeys(createCase.getName() + alertId);
         description.sendKeys(createCase.getDescription());
-        selectElementByVisibleText(domainType, createCase.getDomainType());
+        if (createCase.getDomainType() != null && !createCase.getDomainType().isEmpty()) {
+            selectElementByVisibleText(domainType, createCase.getDomainType());
+        }
         if (createCase.getOrgUnit() != null && !createCase.getOrgUnit().isEmpty()) {
             selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
         }
