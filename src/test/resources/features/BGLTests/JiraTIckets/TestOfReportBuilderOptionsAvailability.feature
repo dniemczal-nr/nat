@@ -108,7 +108,7 @@ Feature: Check of Report Builder options availability
       | AML     | Cases      |          | Business line    |        |                |
       | AML     | Cases      |          | Not TF           |        |                |
       | AML     | Cases      |          | Not Complex      |        |                |
-      | AML     | Cases      |          | KYC segment      |        |                |
+      | AML     | Cases      |          | KYC Segment      |        |                |
       | AML     | Cases      |          |                  |        | Assigned By    |
       | AML     | Cases      |          |                  |        | Assigned To    |
       | AML     | Cases      |          |                  |        | Branch         |
@@ -130,7 +130,7 @@ Feature: Check of Report Builder options availability
       | AML     | Cases      |          |                  |        | Business line  |
       | AML     | Cases      |          |                  |        | Not TF         |
       | AML     | Cases      |          |                  |        | Not Complex    |
-      | AML     | Cases      |          |                  |        | KYC segment    |
+      | AML     | Cases      |          |                  |        | KYC Segment    |
       | AML     | Cases      |          |                  |        | subsegment     |
     And I am on Main Menu
     And I am logging out
