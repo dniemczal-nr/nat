@@ -18,14 +18,14 @@ Feature: Complex flag change for cases
     And I am on All Cases Page and I list all cases
     And I am on All Cases Page and I filter the list with Status "<caseStatus>"
     And I am on All Cases Page and I filter the list with user Assignee "<assignedTo>"
-    And I am on All Cases Page and I select the first not locked case from the list
+    Then I am on All Cases Page and I select the first not locked case from the list
     And I am on Case Details Page and I assert that Complex flag change is not available
-    And I am on Case Details Page and I click Assign to me action button
+    When I am on Case Details Page and I click Assign to me action button
     And I am on Case Details page and I change Complex flag to "yes"
-    And I am on Case Details page and I see success label
+    Then I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Complex flag is set to "yes"
-    And I am on Case Details page and I change Complex flag to "no"
-    And I am on Case Details page and I see success label
+    When I am on Case Details page and I change Complex flag to "no"
+    Then I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Complex flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Complex Flag  |
