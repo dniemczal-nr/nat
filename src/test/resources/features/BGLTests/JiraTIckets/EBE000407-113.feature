@@ -11,10 +11,10 @@ Feature: EBE000407-113
     Given I open NetReveal Environment
 
   Scenario: Create manual alert and check audit log flags and priority info
-    When I log into NetReveal as "l1_analyst_rpb"
+    When I log into NetReveal as "Demo L1 Analyst Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value              |
@@ -34,9 +34,9 @@ Feature: EBE000407-113
       | status     | Escalated            |
       | assignedTo | Tech L2 Investigator |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Escalate             |
-      | PerformedBy | Demo L1 Analyst RPB  |
-      | ToStatus    | Escalated            |
-      | AssignedTo  | Tech L2 Investigator |
+      | Action      | Escalate                             |
+      | PerformedBy | Demo BGL group L1 Analyst Commercial |
+      | ToStatus    | Escalated                            |
+      | AssignedTo  | Tech L2 Investigator                 |
     And I am on Main Menu
     And I am logging out
