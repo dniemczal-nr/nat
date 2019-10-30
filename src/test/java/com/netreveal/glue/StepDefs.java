@@ -1409,4 +1409,10 @@ public class StepDefs {
     public void iAssertThatTableInTheSavedReportsSectionOnReportBuilderSavedReportsScreenContainsAnyData() {
         assertThat(reportBuilderSavedReportsPage.doesReportsTableContainsAnyRows()).isTrue();
     }
+
+    @When("^I select \"(.*)\" view on All Alerts screen$")
+    public void iSelectViewOnAllAlertsScreen(String viewType) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseView(viewType);
+    }
 }

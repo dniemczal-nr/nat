@@ -5,6 +5,7 @@ public class AllAlerts {
     private String alertSource;
     private String searchAlertId;
     private String dateFrom;
+    private String partyType;
 
     void setValues(String field, String value) {
         switch (field) {
@@ -19,6 +20,9 @@ public class AllAlerts {
                 break;
             case "Date From":
                 dateFrom = value;
+                break;
+            case "Party Type":
+                partyType = value;
                 break;
             default:
                 break;
@@ -39,5 +43,9 @@ public class AllAlerts {
 
     public String getDateFrom() {
         return dateFrom;
+    }
+
+    public String getPartyType() {
+        return partyType;
     }
 }

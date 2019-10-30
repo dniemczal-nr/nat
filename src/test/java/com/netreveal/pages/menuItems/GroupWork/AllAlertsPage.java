@@ -11,6 +11,7 @@ import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
@@ -36,13 +37,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
     private WebElement alertsSearchResultsTable;
 
-    @FindBy(id = "EIM_AlertsSearch__DOMAIN_ID")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
     @FindBy(id = "WLM_AlertsSearch__DOMAIN_ID")
     private WebElement typeSubTypeDropDownSelect;
 
-    @FindBy(id = "EIM_AlertsSearch__SOURCE_SYSTEM")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
     @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
@@ -51,19 +52,22 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
     private WebElement scenarioTextbox;
 
-    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
+    @FindBy(xpath = "//a[contains(@id, 'SearchLinkedTo')]")
+    private WebElement linkedToLabel;
+
+    @FindBy(xpath = "//a[contains(@id, 'AllAlerts_SupplementaryAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
     @FindBy(id = "WLM_AlertsSearch_SupplementaryAttr_Static")
     private WebElement supplementaryAttributes;
 
-    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
+    @FindBy(xpath = "//input[contains(@id, 'SearchAlertCreatedBetween__FROM')]")
     private WebElement dateFrom;
 
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
     private WebElement createdBetween;
 
-    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertId")
+    @FindBy(xpath = "//input[contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_AlertID")
@@ -86,7 +90,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement descriptionLabel;
 
-    @FindBy(id = "EIM_AlertsSearch__ACTIVE_FLAG")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__ACTIVE_FLAG')]")
     private WebElement activeFlag;
 
     @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
@@ -101,11 +105,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
-    @FindBy(xpath = ("//div[text()=\"Description\"]"))
+    @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement description;
 
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextResultPage;
+
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__CUSTOMER_TYPE_DESC')]")
+    private WebElement partyTypeDropDown;
 
     private static final String sScenarioNameFilterField =
             "EIM_AlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell_0";
@@ -127,6 +134,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon")
     private WebElement createNewAlertButton;
 
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
+    private WebElement expandViewDropDownButton;
+
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -147,34 +158,43 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      * @param mapList
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+        expandLinkedToLabel();
         expandSupplementaryAttributesLabel();
-        for (Map<String, String> aList : mapList) {
-            String field = aList.get("field");
-            String value = aList.get("value");
-            if (value != null) {
-                switch (field) {
-                    case "Type/Sub-Type":
-                        waits.waitForElementVisibility(typeSubTypeDropDown);
-                        utils.selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
-                        break;
-                    case "Alert Source":
-                        waits.waitForElementVisibility(alertSourceDropDown);
-                        utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
-                        break;
-                    case "Alert ID":
-                        waits.waitForElementVisibility(searchAlertId);
-                        searchAlertId.clear();
-                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
-                        break;
-                    case "Date From":
-                        waits.waitForElementVisibility(dateFrom);
-                        dateFrom.clear();
-                        dateFrom.sendKeys(allAlerts.getDateFrom());
-                        break;
-                    default:
-                        break;
+        try {
+            for (Map<String, String> aList : mapList) {
+                String field = aList.get("field");
+                String value = aList.get("value");
+                if (value != null) {
+                    switch (field) {
+                        case "Type/Sub-Type":
+                            waits.waitForElementVisibility(typeSubTypeDropDown);
+                            utils.selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
+                            break;
+                        case "Alert Source":
+                            waits.waitForElementVisibility(alertSourceDropDown);
+                            utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+                            break;
+                        case "Alert ID":
+                            waits.waitForElementVisibility(searchAlertId);
+                            searchAlertId.clear();
+                            searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                            break;
+                        case "Date From":
+                            waits.waitForElementVisibility(dateFrom);
+                            dateFrom.clear();
+                            dateFrom.sendKeys(allAlerts.getDateFrom());
+                            break;
+                        case "Party Type":
+                            waits.waitForElementVisibility(partyTypeDropDown);
+                            utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
+                            break;
+                        default:
+                            break;
+                    }
                 }
             }
+        } catch (Exception e) {
+            throw new NoSuchElementException();
         }
     }
 
@@ -305,6 +325,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
+     *
      */
     public void openFirstAvailableAlert() {
         boolean found = false;
@@ -410,6 +431,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    private void expandLinkedToLabel() {
+        if (!partyTypeDropDown.isDisplayed()) {
+            linkedToLabel.click();
+        }
+    }
+
     public void clickCreateNewAlert() {
         waits.waitForElementToBeClickableAndClick(createNewAlertButton);
     }
@@ -430,5 +457,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 + "/parent::td"
                 + "/following-sibling::td[@class=\" STATUS_CODE\" and contains(text(),\"" + status + "\")]"));
     }
-}
 
+    public void chooseView(String viewType) {
+        waits.waitForElementVisibility(expandViewDropDownButton);
+        expandViewDropDownButton.click();
+        String xpathToView =
+                "//span[text() = '" + viewType + "']/ancestor::a[@id='EIM_buttonSection_14_context_alert"
+                        + "INS_ContextSwitch_Alert_INSEIM_Toolbar_Item_ContextSwitch_Alert50']";
+        driver.findElement(By.xpath(xpathToView)).click();
+    }
+}
