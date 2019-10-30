@@ -9,8 +9,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -33,6 +32,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
     private WebElement alertsSearchResultsTable;
 
+    @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next']")
+    private WebElement alertsSearchResultsTableNextActiveButton;
+
+    @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_8")
+    private WebElement columnsButton;
+
+    @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_20")
+    private WebElement fiscalFlagColumnSelector;
+
+    @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_13")
+    private WebElement branchColumnSelector;
+
+    @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_23")
+    private WebElement kycSegmentColumnSelector;
+
+    @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_26")
+    private WebElement marketColumnSelector;
+
+    @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_28")
+    private WebElement orgUnitColumnSelector;
+
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
     private WebElement alertSearchResultsTableProcessing;
 
@@ -42,6 +62,36 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__SOURCE_SYSTEM")
     private WebElement alertSourceDropDown;
 
+    @FindBy(id = "EIM_AlertsSearch__CUSTOMER_SEGMENT_1")
+    private WebElement kycSegmentDropDown;
+
+    @FindBy(id = "EIM_AlertsSearch__FISCAL_FLAG")
+    private WebElement fiscalFlagDropDown;
+
+    @FindBy(id = "EIM_AlertsSearch__BUSINESS_SEGMENT_2")
+    private WebElement businessLineDropDown;
+
+    @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
+    private WebElement orgUnitLineDropDown;
+
+    @FindBy(id = "EIM_AlertsSearch__BRANCH_ID")
+    private WebElement branchDropDown;
+
+    @FindBy(id = "EIM_AlertsSearch__BGL_MARKET_NAME")
+    private WebElement marketDropDown;
+
+    @FindBy(xpath = "//span[contains(@class,'Business_Group')]")
+    private WebElement businessGroupElement;
+
+    @FindBy(xpath = "//span[contains(@class,'Q24')]")
+    private WebElement q24Element;
+
+    @FindBy(xpath = "//span[contains(@class,'RAPAT_FLAG')]")
+    private WebElement rapatFlagElement;
+
+    @FindBy(xpath = "//span[contains(@class,'AlertSubCategory')]")
+    private WebElement subCategoryElement;
+
     @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
@@ -50,6 +100,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
     private WebElement supplementaryAttributesLabel;
+
+    @FindBy(id = "EIM_SearchLinkedTo")
+    private WebElement linkedToAttributesLabel;
+
+    @FindBy(id = "F_EIM_AlertSearchFlagAttributes")
+    private WebElement flagAttributesAttributesLabel;
 
     @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
     private WebElement dateFrom;
@@ -153,24 +209,48 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String field = aList.get("field");
             String value = aList.get("value");
             if (value != null) {
-                switch (field) {
-                    case "Type/Sub-Type":
-                        waits.waitForElementVisibility(typeSubTypeDropDown);
-                        selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
-                        break;
-                    case "Alert Source":
-                        waits.waitForElementVisibility(alertSourceDropDown);
-                        selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
-                        break;
-                    case "Alert ID":
+                switch (field.toLowerCase()) {
+                    case "alert id":
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(allAlerts.getSearchAlertId());
                         break;
-                    case "Date From":
+                    case "alert source":
+                        waits.waitForElementVisibility(alertSourceDropDown);
+                        selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+                        break;
+                    case "business line":
+                        waits.waitForElementVisibility(businessLineDropDown);
+                        selectElementByVisibleText(kycSegmentDropDown, allAlerts.getBusinessLine());
+                        break;
+                    case "branch":
+                        waits.waitForElementVisibility(branchDropDown);
+                        selectElementByVisibleText(branchDropDown, allAlerts.getBranch());
+                        break;
+                    case "date from":
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "fiscal flag":
+                        waits.waitForElementVisibility(fiscalFlagDropDown);
+                        selectElementByVisibleText(fiscalFlagDropDown, allAlerts.getFiscalFlag());
+                        break;
+                    case "market":
+                        waits.waitForElementVisibility(marketDropDown);
+                        selectElementByVisibleText(marketDropDown, allAlerts.getMarket());
+                        break;
+                    case "kyc segment":
+                        waits.waitForElementVisibility(kycSegmentDropDown);
+                        selectElementByVisibleText(kycSegmentDropDown, allAlerts.getKycSegment());
+                        break;
+                    case "type/sub-type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
+                        break;
+                    case "org unit":
+                        waits.waitForElementVisibility(orgUnitLineDropDown);
+                        selectElementByVisibleText(orgUnitLineDropDown, allAlerts.getOrgUnit());
                         break;
                     default:
                         break;
@@ -313,6 +393,35 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public boolean isElementPresent(String element) {
+        WebElement webElement;
+        showAllSubsections();
+        switch (element.toLowerCase()) {
+            case "business group":
+                webElement = businessGroupElement;
+                break;
+            case "sub-category":
+                webElement = subCategoryElement;
+                break;
+            case "q24":
+                webElement = q24Element;
+                break;
+            case "rapat flag":
+                webElement = rapatFlagElement;
+                break;
+            default:
+                webElement = null;
+                break;
+        }
+        return utils.isElementPresent(webElement);
+    }
+
+    private void showAllSubsections() {
+        waits.waitForElementToBeClickableAndClick(linkedToAttributesLabel);
+        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+        waits.waitForElementToBeClickableAndClick(flagAttributesAttributesLabel);
+    }
+
     private void waitForProcessingToFinish() {
         try {
             waits.waitForElementVisibility(processingField);
@@ -369,5 +478,142 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return alertsSearchResultsTable.findElements(
                 By.xpath(".//td[contains(@class,'PRIORITY_SORT')]/span"));
     }
-}
 
+    public int getNumberOfOptionsDropdown(String dropdownName) {
+        WebElement dropdownElement = null;
+        showAllSubsections();
+        switch (dropdownName.toLowerCase()) {
+            case "kyc segment":
+                dropdownElement = kycSegmentDropDown;
+                break;
+            case "fiscal flag":
+                dropdownElement = fiscalFlagDropDown;
+                break;
+            case "branch":
+                dropdownElement = branchDropDown;
+                break;
+            case "market":
+                dropdownElement = marketDropDown;
+                break;
+            case "business line":
+                dropdownElement = businessLineDropDown;
+                break;
+            case "org unit":
+                dropdownElement = orgUnitLineDropDown;
+                break;
+            default:
+                break;
+        }
+        try {
+            waits.waitForElementVisibility(dropdownElement);
+            return new Select(dropdownElement).getOptions().size();
+        } catch (Exception e) {
+            return -1;
+        }
+        
+    }
+
+    public boolean isOptionVisibleInDropdown(String dropdownName, String option) {
+        boolean isOptionVisibleOnDropdown = false;
+        switch (dropdownName.toLowerCase()) {
+            case "kyc segment":
+                isOptionVisibleOnDropdown = utils.isOptionVisibleOnDropdown(kycSegmentDropDown, option);
+                break;
+            case "fiscal flag":
+                isOptionVisibleOnDropdown = utils.isOptionVisibleOnDropdown(fiscalFlagDropDown, option);
+                break;
+            case "branch":
+                isOptionVisibleOnDropdown = utils.isOptionVisibleOnDropdown(branchDropDown, option);
+                break;
+            case "market":
+                isOptionVisibleOnDropdown = utils.isOptionVisibleOnDropdown(marketDropDown, option);
+                break;
+            case "business line":
+                isOptionVisibleOnDropdown = utils.isOptionVisibleOnDropdown(businessLineDropDown, option);
+                break;
+            case "org unit":
+                isOptionVisibleOnDropdown = utils.isOptionVisibleOnDropdown(orgUnitLineDropDown, option);
+                break;
+            default:
+                break;
+        }
+        return isOptionVisibleOnDropdown;
+    }
+
+    /**
+     * method that check from Matching Alerts one of properties
+     *
+     * @param expectedData Alert Property Description
+     */
+    public boolean verifyMatchingAlertsProperties(Map<String, String> expectedData) throws Exception {
+        boolean alertCorrect = true;
+        String propertyColumnClassName;
+        WebElement columnSelector;
+        ArrayList<String> propertyList = new ArrayList<>();
+        HashSet<String> uniqueSet = new HashSet<String>();
+        for (String key : expectedData.keySet()) {
+            switch (key.toLowerCase()) {
+                case "kyc segment":
+                    propertyColumnClassName = "CUSTOMER_SEGMENT_1";
+                    columnSelector = kycSegmentColumnSelector;
+                    break;
+                case "fiscal flag":
+                    propertyColumnClassName = "FISCAL_FLAG";
+                    columnSelector = fiscalFlagColumnSelector;
+                    break;
+                case "branch":
+                    propertyColumnClassName = "BRANCH_NAME";
+                    columnSelector = branchColumnSelector;
+                    break;
+                case "market":
+                    propertyColumnClassName = "MARKET_NAME";
+                    columnSelector = marketColumnSelector;
+                    break;
+                case "org unit":
+                    propertyColumnClassName = "ORGUNIT";
+                    columnSelector = orgUnitColumnSelector;
+                    break;
+                default:
+                    throw new Exception("Exception: Property not recognised!");
+            }
+            propertyList = collectMatchingAlertsPropertyOnAllAlertsPage(propertyColumnClassName, columnSelector);
+            uniqueSet.addAll(propertyList);
+            if (!(uniqueSet.size() == 1 && uniqueSet.contains(expectedData.get(key)))) {
+                alertCorrect = alertCorrect && false;
+            }
+        }
+        return alertCorrect;
+    }
+
+    /**
+     * method that collect from Matching Alerts one of properties
+     */
+    public ArrayList<String> collectMatchingAlertsPropertyOnAllAlertsPage(
+            String propertyColumnClassName, WebElement columnSelector) {
+        ArrayList<String> matchingAlertsPropertyList = new ArrayList<>();
+        waits.waitForElementVisibility(alertsSearchResultsTable);
+        waits.waitForElementInvisibility(processingField);
+        if (!utils.isElementPresent(By.xpath(".//td[contains(@class,'" + propertyColumnClassName + "')]"))) {
+            waits.waitForElementToBeClickableAndClick(columnsButton);
+            waits.waitForElementToBeClickableAndClick(columnSelector);
+        }
+        waits.waitForElementInvisibility(processingField);
+        List<WebElement> list = alertsSearchResultsTable.findElements(
+                By.xpath(".//td[contains(@class,'" + propertyColumnClassName + "')]"));
+        for (WebElement webElement : list) {
+            matchingAlertsPropertyList.add(webElement.getText());
+        }
+        while (utils.isElementPresent(alertsSearchResultsTableNextActiveButton)) {
+            waits.waitForElementToBeClickableAndClick(alertsSearchResultsTableNextActiveButton);
+            waits.waitForElementVisibility(alertsSearchResultsTable);
+            waits.waitForElementInvisibility(processingField);
+            list.clear();
+            list = alertsSearchResultsTable.findElements(
+                    By.xpath(".//td[contains(@class,'" + propertyColumnClassName + "')]"));
+            for (WebElement webElement : list) {
+                matchingAlertsPropertyList.add(webElement.getText());
+            }
+        }
+        return matchingAlertsPropertyList;
+    }
+}

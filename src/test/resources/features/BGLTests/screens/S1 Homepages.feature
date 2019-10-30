@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@HomepageSarReviewCasesSection" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@S1CheckColumnsButtonsHomepages" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @BGL
 @BGLN

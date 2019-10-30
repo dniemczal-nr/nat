@@ -435,7 +435,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     /**
-     * method that collect from Linked Alerts from Current Alerts Table one of properties
+     * method that check from Linked Alerts from Current Alerts Table one of properties
      *
      * @param expectedData Alert Property Description
      */

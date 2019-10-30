@@ -1305,6 +1305,33 @@ public class StepDefs {
         assertThat(caseDetailsPage.verifyLinkedAlertsPropertiesOnCaseDetailsPage(map)).isTrue();
     }
 
+    @Then("^I am on \"(.*)\" page and I assert that matching alerts properties are correct:$")
+    public void iAmOnPageAndIAssertThatMatchingAlertsPropertiesAreCorrect(String pageName, DataTable dataTable)
+            throws Exception {
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        switch (pageName.toLowerCase()) {
+            case "all alerts":
+                allAlertsPage = allAlertsPage.initAllAlertsPage();
+                assertThat(allAlertsPage.verifyMatchingAlertsProperties(map)).isTrue();
+                break;
+            default:
+                break;
+        }
+    }
+
+    @Then("^I am on \"(.*)\" page and I assert that \"(.*)\" field is not visible$")
+    public void iAmOnPageAndIAssertThatField(String pageName, String fieldName)
+            throws Exception {
+        switch (pageName.toLowerCase()) {
+            case "all alerts":
+                allAlertsPage = allAlertsPage.initAllAlertsPage();
+                assertThat(allAlertsPage.isElementPresent(fieldName)).isFalse();
+                break;
+            default:
+                break;
+        }
+    }
+
     @When("^I select the first alert from My Active Alerts$")
     public void iSelectTheFirstAlertFromMyActiveAlerts() throws Exception {
         homePage = HomePage.initHomePage();
@@ -1822,6 +1849,27 @@ public class StepDefs {
                 databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
     }
 
+    @When("^I find in database Business Line list$")
+    public void iFindInDatabaseBusinessLineList() throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,
+                databaseConnection.getBusinessLineList());
+    }
+
+    @When("^I find in database Branch list$")
+    public void iFindInDatabaseBranchList() throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,
+                databaseConnection.getBranchList());
+    }
+
+    @When("^I find in database BGL market list$")
+    public void iFindInDatabaseBglMarketList() throws SQLException {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,
+                databaseConnection.getMarketList());
+    }
+
     @When("^I find in database alerts:$")
     public void iFindInDatabaseAlerts(DataTable dataTable) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
@@ -1961,6 +2009,45 @@ public class StepDefs {
         assertThat(createAlertPage.getNumberOfOptionsInDomainTypeDropDown()).isEqualTo(expectedOptions.size());
         for (String option : expectedOptions) {
             assertThat(createAlertPage.isOptionVisibleInDomainTypeDropdown(option)).isTrue();
+        }
+    }
+
+    @Then("^I am on \"(.*)\" page and I assert that \"(.*)\" dropdown contains only options:$")
+    public void iAmOnPageAndIAssertThatDropdownContainsOnlyOptions(
+            String pageName, String dropdownName, DataTable dataTable) {
+        List<String> expectedOptions = dataTable.asList(String.class);
+        switch (pageName.toLowerCase()) {
+            case "all alerts":
+                allAlertsPage = AllAlertsPage.initAllAlertsPage();
+                assertThat(
+                        allAlertsPage.getNumberOfOptionsDropdown(dropdownName)).isEqualTo(expectedOptions.size());
+                for (String option : expectedOptions) {
+                    assertThat(allAlertsPage.isOptionVisibleInDropdown(dropdownName, option)).isTrue();
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    @Then("^I am on \"(.*)\" page and I assert that \"(.*)\" dropdown contains only options from database table$")
+    public void iAmOnPageAndIAssertThatDropdownContainsOnlyOptionsFromTable(
+            String pageName, String dropdownName) throws Exception {
+        switch (pageName.toLowerCase()) {
+            case "all alerts":
+                allAlertsPage = AllAlertsPage.initAllAlertsPage();
+                List<String> list = scenarioDataContainer.getValue(
+                        ScenarioDataContainer.Property.propertyList, new ArrayList<String>());
+                for (String element : list) {
+                    System.out.println(element);
+                }
+                assertThat(allAlertsPage.getNumberOfOptionsDropdown(dropdownName)).isEqualTo(list.size() + 1);
+                for (String option : list) {
+                    assertThat(allAlertsPage.isOptionVisibleInDropdown(dropdownName, option)).isTrue();
+                }
+                break;
+            default:
+                break;
         }
     }
 

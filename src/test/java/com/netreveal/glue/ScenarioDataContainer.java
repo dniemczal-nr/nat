@@ -23,6 +23,7 @@ public class ScenarioDataContainer {
         investigationNote,
         nonPepsAndNonEobCustomerId,
         pepCustomerId,
+        propertyList,
         sarNote,
         sdcTest
     }

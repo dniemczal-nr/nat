@@ -86,6 +86,48 @@ public class DatabaseConnection {
         return dbIndexNameResultList;
     }
 
+    public List<String> getBranchList() throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT DISTINCT BRANCH_ID , BRANCH_NAME FROM BRANCH";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        while (rset.next()) {
+            String dbIndexName = rset.getString("BRANCH_ID") + " " + rset.getString("BRANCH_NAME");
+            dbIndexNameResultList.add(dbIndexName);
+        }
+        closeConnection();
+        return dbIndexNameResultList;
+    }
+
+    public List<String> getMarketList() throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT DISTINCT BGL_MARKET_NAME FROM BRANCH WHERE BGL_MARKET_NAME IS NOT NULL";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        while (rset.next()) {
+            String dbIndexName = rset.getString("BGL_MARKET_NAME");
+            dbIndexNameResultList.add(dbIndexName);
+        }
+        closeConnection();
+        return dbIndexNameResultList;
+    }
+
+    public ArrayList<String> getBusinessLineList() throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT BGL_BUSINESS_LINE_NAME FROM BRANCH WHERE BGL_BUSINESS_LINE_NAME IS NOT NULL";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        while (rset.next()) {
+            String dbIndexName = rset.getString("BGL_BUSINESS_LINE_NAME");
+            dbIndexNameResultList.add(dbIndexName);
+        }
+        closeConnection();
+        return dbIndexNameResultList;
+    }
+
     public Long getNumberOfAlertsGeneratedByOneBatchMessage(String filename) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
