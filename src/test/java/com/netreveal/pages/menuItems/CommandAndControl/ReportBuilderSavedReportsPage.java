@@ -1,0 +1,50 @@
+package com.netreveal.pages.menuItems.CommandAndControl;
+
+import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
+
+import java.util.List;
+
+
+public class ReportBuilderSavedReportsPage extends CommonNetRevealPage<ReportBuilderSavedReportsPage> {
+
+    @FindBy(id = "sys_cc_search_reports_section__SEARCH_CHANNEL_ID")
+    private WebElement channelDropDown;
+
+    @FindBy(id = "sys_cc_search_reports_sectiontab")
+    private WebElement savedReportsTab;
+
+    @FindBy(id = "Search")
+    private WebElement searchButton;
+
+    public static ReportBuilderSavedReportsPage initReportBuilderSavedReportsPage() {
+        return new ReportBuilderSavedReportsPage().get();
+    }
+
+    public boolean doesReportsTableContainsAnyRows() {
+        List<WebElement> rows = driver.findElements(By.xpath(
+                "//table[@id='sys_cc_saved_reports_section_listTable']"
+                        + "/tbody/tr[contains(@id, 'sys_cc_saved_reports_sectionrow')]"));
+        try {
+            return rows.size() >= 1;
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    public void selectOptionFromChannelDropDown(String option) {
+        waits.waitForElementToBeClickable(channelDropDown);
+        new Select(channelDropDown).selectByVisibleText(option);
+    }
+
+    public void selectSavedReportsTab() {
+        waits.waitForElementToBeClickableAndClick(savedReportsTab);
+    }
+
+    public void clickSearchButton() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+}
