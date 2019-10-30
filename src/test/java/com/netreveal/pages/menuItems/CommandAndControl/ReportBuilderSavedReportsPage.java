@@ -17,9 +17,8 @@ public class ReportBuilderSavedReportsPage extends CommonNetRevealPage<ReportBui
     @FindBy(id = "sys_cc_search_reports_sectiontab")
     private WebElement savedReportsTab;
 
-    @FindBy(id = "sys_cc_saved_reports_section")
-    private WebElement savedReportsTable;
-
+    @FindBy(id = "Search")
+    private WebElement searchButton;
 
     public static ReportBuilderSavedReportsPage initReportBuilderSavedReportsPage() {
         return new ReportBuilderSavedReportsPage().get();
@@ -36,20 +35,16 @@ public class ReportBuilderSavedReportsPage extends CommonNetRevealPage<ReportBui
         }
     }
 
-    public WebElement getChannelDropDown() {
-        return channelDropDown;
-    }
-
-    public WebElement getSavedReportsTable() {
-        return savedReportsTable;
-    }
-
     public void selectOptionFromChannelDropDown(String option) {
+        waits.waitForElementToBeClickable(channelDropDown);
         new Select(channelDropDown).selectByVisibleText(option);
     }
 
     public void selectSavedReportsTab() {
-        savedReportsTab.click();
+        waits.waitForElementToBeClickableAndClick(savedReportsTab);
     }
 
+    public void clickSearchButton() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
 }

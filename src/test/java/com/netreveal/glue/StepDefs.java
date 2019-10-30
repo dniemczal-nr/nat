@@ -27,7 +27,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1400,9 +1399,10 @@ public class StepDefs {
         reportBuilderSavedReportsPage.selectSavedReportsTab();
     }
 
-    @And("^I select option \"(.*)\" from Channel drop down list on Report Builder - Saved Reports screen$")
-    public void iSelectOptionFromChannelDropDownListOnReportBuilderSavedReportsScreen(String option) {
+    @Then("^I select option \"(.*)\" from Channel drop down list and search on Report Builder - Saved Reports screen$")
+    public void iSelectOptionFromChannelDropDownListAndSearchOnReportBuilderSavedReportsScreen(String option) {
         reportBuilderSavedReportsPage.selectOptionFromChannelDropDown(option);
+        reportBuilderSavedReportsPage.clickSearchButton();
     }
 
     @Then("^I assert that table in Saved Reports section on Report Builder - Saved Reports screen contains any data$")
