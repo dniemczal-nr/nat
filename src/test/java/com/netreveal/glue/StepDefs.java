@@ -1416,5 +1416,4 @@ public class StepDefs {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.isOrgUnitCodeRestirctedToOneSpecific()).isTrue();
     }
-
 }
