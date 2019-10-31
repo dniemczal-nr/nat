@@ -11,7 +11,7 @@ Feature: L2 Investigator, search --> assign to me
 
   Background:
     Given I open NetReveal Environment
-    And I find in database alert:
+    And I find in database alerts:
       | Org Unit      | Commercial         |
       | Type/sub-type | UAR – Escalated BH |
       | Source        | Manual             |
