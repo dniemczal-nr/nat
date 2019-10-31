@@ -3,6 +3,7 @@ package com.netreveal.pages.menuItems.GroupWork;
 import com.netreveal.pages.AlertDetailsWlmSwiftPage;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -191,6 +192,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return alertsTable.findElements(By.xpath(".//tr"));
     }
 
+    public boolean isAnyAlertDisplayed() {
+        WebElement alertsTable = getAlertsTableByView(getActualViewName());
+        waitForProcessingToFinish();
+        waits.waitForElementVisibility(alertsTable);
+        Utils utils = new Utils();
+        return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"ALERT_IDENTIFIER\")]/a"));
+    }
+
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
@@ -356,11 +365,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         try {
             switch (getActualViewName()) {
                 case "View: Generic":
-                    waits.waitForElementVisibility(processingFieldGeneric);
+                    waits.waitForElementVisibility(processingFieldGeneric, 15);
                     waits.waitForElementInvisibility(processingFieldGeneric);
                     break;
                 case "View: Watch List Manager":
-                    waits.waitForElementVisibility(processingFieldWlm);
+                    waits.waitForElementVisibility(processingFieldWlm, 15);
                     waits.waitForElementInvisibility(processingFieldWlm);
                     break;
                 default:

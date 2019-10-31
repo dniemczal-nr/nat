@@ -21,12 +21,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -38,10 +32,15 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
-
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -49,9 +48,6 @@ public class Utils extends BasePage<Utils> {
     private Waits waits = new Waits();
 
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
-
-    public Utils() {
-    }
 
     public String getVariable(String variable) {
         return replacementContainer.get(variable);

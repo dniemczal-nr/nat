@@ -184,6 +184,11 @@ public class StepDefs {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
+    @Then("^I see at least one alert in Matching Alerts section$")
+    public void iSeeAtLeastOneAlertInMatchingAlertsSection() {
+        assertThat(allAlertsPage.isAnyAlertDisplayed()).isTrue();
+    }
+
     @When("^I provide and submit a search criteria on All Alerts screen:$")
     public void iProvideAndSubmitASearchCriteriaOnAllAlertsScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -300,7 +305,7 @@ public class StepDefs {
     }
 
     @Given("^I download Norkom.log file to \"(.*)\"$")
-    public void iDownloadNorkomLogToFolder(String savePath) throws IOException {
+    public void iDownloadNorkomLogTo(String savePath) throws IOException {
         Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
@@ -460,6 +465,13 @@ public class StepDefs {
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         List<String> expectedChecks = table.asList(String.class);
+        long waitTime = 60_000;
+        long timeout = System.currentTimeMillis() + waitTime;
+        while (System.currentTimeMillis() < timeout) {
+            if (!databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).isEmpty()) {
+                break;
+            }
+        }
         List<String> alertsChecks = databaseConnection.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
             assertThat(result).matches(index);

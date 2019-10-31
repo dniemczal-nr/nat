@@ -23,7 +23,7 @@ Feature: 1 Search for alerts of all possible types
       | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Alert Source>  |
       | Created Between (From) | 01/01/2018      |
-    Then I see at least: "2" rows in Matching Alerts section
+    Then I see at least one alert in Matching Alerts section
     And I am on Main Menu
     And I log out
 
