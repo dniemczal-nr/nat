@@ -4,10 +4,6 @@
 @BGL
 @BGLN
 @JIRA
-@EBE000407-122
-@EBE000407-126
-@EBE000407-138
-@EBE000407-139
 
 Feature: Check of Report Builder options availability
   Description: Check the options for Category, Dimension and Series in Report Builder
@@ -24,7 +20,7 @@ Feature: Check of Report Builder options availability
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
-    And At Report Builder Page I check are the following options available:
+    And I check are the following options available at Report Builder Page:
       | Channel | DataSource | Category               | Dimension | Metric | Series |
       | AML     | Alerts     | AML Alerts L1 active   |           |        |        |
       | AML     | Alerts     | AML Alerts L1 inactive |           |        |        |
@@ -41,7 +37,7 @@ Feature: Check of Report Builder options availability
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
-    And At Report Builder Page I check are the following options available:
+    And I check are the following options available at Report Builder Page:
       | Channel | DataSource | Category | Dimension        | Metric | Series         |
       | AML     | Alerts     |          | Alert Age        |        |                |
       | AML     | Alerts     |          | Alert Date       |        |                |
@@ -112,7 +108,7 @@ Feature: Check of Report Builder options availability
       | AML     | Cases      |          | Business line    |        |                |
       | AML     | Cases      |          | Not TF           |        |                |
       | AML     | Cases      |          | Not Complex      |        |                |
-      | AML     | Cases      |          | KYC segment      |        |                |
+      | AML     | Cases      |          | KYC Segment      |        |                |
       | AML     | Cases      |          |                  |        | Assigned By    |
       | AML     | Cases      |          |                  |        | Assigned To    |
       | AML     | Cases      |          |                  |        | Branch         |
@@ -134,7 +130,7 @@ Feature: Check of Report Builder options availability
       | AML     | Cases      |          |                  |        | Business line  |
       | AML     | Cases      |          |                  |        | Not TF         |
       | AML     | Cases      |          |                  |        | Not Complex    |
-      | AML     | Cases      |          |                  |        | KYC segment    |
+      | AML     | Cases      |          |                  |        | KYC Segment    |
       | AML     | Cases      |          |                  |        | subsegment     |
     And I am on Main Menu
     And I am logging out
@@ -144,7 +140,7 @@ Feature: Check of Report Builder options availability
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
-    And At Report Builder Page I check are the following options available:
+    And I check are the following options available at Report Builder Page:
       | Channel                 | DataSource    | Category | Dimension     | Metric        | Series        |
       | AML - Detection Reports | AML Detection |          | Branch        | Branch        | Branch        |
       | AML - Detection Reports | AML Detection |          | Market        | Market        | Market        |
@@ -158,11 +154,11 @@ Feature: Check of Report Builder options availability
     And I am logging out
 
   @EBE000407-139
-  Scenario: EBE000407-138
+  Scenario: EBE000407-139
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
-    And At Report Builder Page I check are the following options available:
+    And I check are the following options available at Report Builder Page:
       | Channel                 | DataSource    | Category        | Dimension | Metric | Series |
       | AML - Detection Reports | AML Detection | Group           |           |        |        |
       | AML - Detection Reports | AML Detection | BGL             |           |        |        |

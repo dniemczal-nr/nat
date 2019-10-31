@@ -12,7 +12,7 @@ Feature: EBE000407-75
     Given I open NetReveal Environment
 
   Scenario: EBE000407-75 Check do all TF flag alerts have priority Very High
-    When I log into NetReveal as "L2_Investigator"
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I list all alerts with TF flag option

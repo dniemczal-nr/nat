@@ -35,12 +35,8 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
      * @return
      */
     public boolean areReportOptionsAvailable(List<Map<String, String>> data) throws Exception {
-        //todo: lw0: refactor //tests 122 126
         waits.waitForElementVisibility(channelDropdown);
         waits.waitForElementVisibility(dataSourceDropdown);
-        waits.waitForElementVisibility(categoryDropdown);
-        waits.waitForElementVisibility(dimensionDropdown);
-        waits.waitForElementVisibility(seriesDropdown);
         boolean optionsAreAvailable = true;
         String missingCategories = "Missing Categories:\n";
         String missingDimensions = "Missing Dimensions:\n";
@@ -49,37 +45,31 @@ public class ReportBuilderPage extends CommonNetRevealPage<ReportBuilderPage> {
         for (Map<String, String> item : data) {
             utils.selectElementByVisibleText(channelDropdown, item.get("Channel"));
             utils.selectElementByVisibleText(dataSourceDropdown, item.get("DataSource"));
-            if (!item.get("Category").isEmpty()) {
-                if (!utils.isOptionVisibleOnDropdown(categoryDropdown, item.get("Category"))) {
-                    optionsAreAvailable = false;
-                    missingCategories += item.get("Channel") + " | "
-                            + item.get("DataSource") + " | "
-                            + item.get("Category") + "\n";
-                }
+            if (!item.get("Category").isEmpty()
+                    && !utils.isOptionVisibleOnDropdown(categoryDropdown, item.get("Category"))) {
+                optionsAreAvailable = false;
+                missingCategories += item.get("Channel") + " | "
+                        + item.get("DataSource") + " | "
+                        + item.get("Category") + "\n";
             }
-            if (!item.get("Dimension").isEmpty()) {
-                if (!utils.isOptionVisibleOnDropdown(dimensionDropdown, item.get("Dimension"))) {
-                    optionsAreAvailable = false;
-                    missingDimensions += item.get("Channel") + " | "
-                            + item.get("DataSource") + " | "
-                            + item.get("Dimension") + "\n";
-                }
+            if (!item.get("Dimension").isEmpty()
+                    && !utils.isOptionVisibleOnDropdown(dimensionDropdown, item.get("Dimension"))) {
+                optionsAreAvailable = false;
+                missingDimensions += item.get("Channel") + " | "
+                        + item.get("DataSource") + " | "
+                        + item.get("Dimension") + "\n";
             }
-            if (!item.get("Metric").isEmpty()) {
-                if (!utils.isOptionVisibleOnDropdown(metricDropdown, item.get("Metric"))) {
-                    optionsAreAvailable = false;
-                    missingMetrics += item.get("Channel") + " | "
-                            + item.get("DataSource") + " | "
-                            + item.get("Metric") + "\n";
-                }
+            if (!item.get("Metric").isEmpty() && !utils.isOptionVisibleOnDropdown(metricDropdown, item.get("Metric"))) {
+                optionsAreAvailable = false;
+                missingMetrics += item.get("Channel") + " | "
+                        + item.get("DataSource") + " | "
+                        + item.get("Metric") + "\n";
             }
-            if (!item.get("Series").isEmpty()) {
-                if (!utils.isOptionVisibleOnDropdown(seriesDropdown, item.get("Series"))) {
-                    optionsAreAvailable = false;
-                    missingSeries += item.get("Channel") + " | "
-                            + item.get("DataSource") + " | "
-                            + item.get("Series") + "\n";
-                }
+            if (!item.get("Series").isEmpty() && !utils.isOptionVisibleOnDropdown(seriesDropdown, item.get("Series"))) {
+                optionsAreAvailable = false;
+                missingSeries += item.get("Channel") + " | "
+                        + item.get("DataSource") + " | "
+                        + item.get("Series") + "\n";
             }
         }
         if (optionsAreAvailable == false) {

@@ -5,6 +5,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,8 +34,14 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2tab")
     private WebElement newEscalatedAlertsL2Tab;
 
+    @FindBy(id = "F_AML_HomePageNewEscalatedAutomatedAlertsL2tab")
+    private WebElement newEscalatedAutomatedAlertsL2Tab;
+
     @FindBy(xpath = "//div[@id=\"F_AML_HomePageNewEscalatedAlertsL2\"]")
     private WebElement newEscalatedAlertsL2Div;
+
+    @FindBy(xpath = "//div[@id=\"F_AML_HomePageNewEscalatedAutomatedAlertsL2\"]")
+    private WebElement newEscalatedAutomatedAlertsL2Div;
 
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageNewEscalatedAlertsL2_listTable\"]/tbody")
     private WebElement newEscalatedAlertsL2TabBody;
@@ -255,16 +262,32 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     private boolean isAlertOnTheList(String alertId, WebElement contextDiv) {
+    public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
+        if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
+            WebElement alert = newEscalatedAutomatedAlertsL2Div.findElement(
+                    By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+            waits.waitForElementToBeClickableAndClick(alert);
+        } else {
+            throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
+        }
+    }
+
+    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) throws Exception {
         WebElement load = driver.findElement(By.xpath("//*[@id=\"load\"]"));
         WebElement alert = null;
         WebElement nextButton = null;
         boolean alertIsVisible = false;
+        int watchdogLoopBreaker = 0;
         while (!alertIsVisible) {
             alert = null;
             nextButton = null;
             try {
-                if (contextDiv.findElement(By.xpath(".//div[@class='nodata']")).isDisplayed()) {
-                    throw new Exception("The list contains no alerts!");
+                if (watchdogLoopBreaker >= 5000) {
+                    break;
+                }
+                if (driver.findElement(By.xpath("//div[@class='nodata']")).isDisplayed()) {
+                    // throw new Exception("The list contains no alerts!");
+                    break;
                 }
             } catch (Exception ignore) {
                 //ignore exception - the list has alerts and search can proceed
@@ -301,6 +324,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             } catch (Exception e) {
                 continue;
             }
+            watchdogLoopBreaker++;
         }
         return alertIsVisible;
     }
@@ -316,7 +340,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return alertId;
     }
 
-    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws InvalidArgumentException {
+    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws Exception {
         switch (tab.toLowerCase()) {
             case "my active alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
@@ -494,6 +518,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    public void selectCaseOnMyActiveCasesTab(String caseName) {
+        if (isCaseDisplayedOnMyActiveCasesTab(caseName)) {
+            myActiveCasesTabBody.findElement(
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).click();
         }
     }
 
@@ -753,6 +784,4 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return false;
         }
     }
-
-
 }

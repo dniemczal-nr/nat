@@ -222,6 +222,25 @@ public class DatabaseConnection {
         return dbCustomer;
     }
 
+    public String getTheHighestExternalAlertId() throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "select alert_id"
+                + " from(select alert_identifier as alert_id"
+                + " from v_alerts_list"
+                + " where source_system = 'EXTERNAL'"
+                + " order by alert_identifier desc)"
+                + " where rownum=1";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String id = null;
+        while (rset.next()) {
+            id = rset.getString("alert_id");
+        }
+        closeConnection();
+        return id;
+    }
+}
+
     public ArrayList<String> getAlertIdListFromAlertsListViewWithConditions(
             Map<String, String> conditions) throws SQLException {
         openConnection();

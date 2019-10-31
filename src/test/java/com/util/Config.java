@@ -55,6 +55,10 @@ public class Config {
         }
     }
 
+    public static String getServerIp() {
+        return sDefaultAppHostname;
+    }
+
     public static String getLoginURL() {
         String loginURL = "http://" + appHostName + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
@@ -116,507 +120,399 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
-    public static String getUserDataSMAdminComplianceUsername() {
-        return getProperty(sUserDataSMAdminComplianceUsername, false);
+    public static String getUserDataDemoUsersPassword() {
+        return getProperty(sUserDataDemoBGLPassword, false);
     }
 
-    public static String getUserDataSMAdminCompliancePassword() {
-        return getProperty(sUserDataSMAdminCompliancePassword, false);
+    public static String getUserDataTestUsersPassword() {
+        return getProperty(sUserDataTestBGLPassword, false);
     }
 
-    public static String getUserDataUserAdministratorUsername() {
-        return getProperty(sUserDataUserAdministratorUsername, false);
+    public static String getUserDataDemoEimAmlInvestigatorUsername() {
+        return getProperty(sUserDataDemoEimAmlInvestigatorUsername, false);
     }
 
-    public static String getUserDataUserAdministratorPassword() {
-        return getProperty(sUserDataUserAdministratorPassword, false);
+    public static String getUserDataDemoAMLInvestigatorBGLUsername() {
+        return getProperty(sUserDataDemoAMLInvestigatorBGLUsername, false);
     }
 
-    public static String getUserDataITAdministratorUsername() {
-        return getProperty(sUserDataITAdministratorUsername, false);
+    public static String getUserDataDemoAMLOptimizationUsername() {
+        return getProperty(sUserDataDemoAMLOptimizationUsername, false);
     }
 
-    public static String getUserDataITAdministratorPassword() {
-        return getProperty(sUserDataITAdministratorPassword, false);
+    public static String getUserDataDemoAMLOptimizationAnalystBasicUsername() {
+        return getProperty(sUserDataDemoAMLOptimizationAnalystBasicUsername, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentCommercialUsername() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentCommercialUsername, false);
+    public static String getUserDataDemoAMLOptimizationDataAnalystUsername() {
+        return getProperty(sUserDataDemoAMLOptimizationDataAnalystUsername, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentCommercialPassword() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentCommercialPassword, false);
+    public static String getUserDataDemoAMLOptimizationSupervisorUsername() {
+        return getProperty(sUserDataDemoAMLOptimizationSupervisorUsername, false);
     }
 
-    public static String getUserDataExternalComplianceUserCommercialUsername() {
-        return getProperty(sUserDataExternalComplianceUserCommercialUsername, false);
+    public static String getUserDataDemoAMLScenarioManagerUsername() {
+        return getProperty(sUserDataDemoAMLScenarioManagerUsername, false);
     }
 
-    public static String getUserDataExternalComplianceUserCommercialPassword() {
-        return getProperty(sUserDataExternalComplianceUserCommercialPassword, false);
+    public static String getUserDataDemoBGLAdministrationUsername() {
+        return getProperty(sUserDataDemoBGLAdministrationUsername, false);
     }
 
-    public static String getUserDataL1AnalystCommercialUsername() {
-        return getProperty(sUserDataL1AnalystCommercialUsername, false);
+    public static String getUserDataDemoBGLReportingUsername() {
+        return getProperty(sUserDataDemoBGLReportingUsername, false);
     }
 
-    public static String getUserDataL1AnalystCommercialPassword() {
-        return getProperty(sUserDataL1AnalystCommercialPassword, false);
+    public static String getUserDataDemoCommandAndControlAdministratorUsername() {
+        return getProperty(sUserDataDemoCommandAndControlAdministratorUsername, false);
     }
 
-    public static String getUserDataL1QualityReviewerCommercialUsername() {
-        return getProperty(sUserDataL1QualityReviewerCommercialUsername, false);
+    public static String getUserDataDemoCommandAndControlReportBuilderUsername() {
+        return getProperty(sUserDataDemoCommandAndControlReportBuilderUsername, false);
     }
 
-    public static String getUserDataL1QualityReviewerCommercialPassword() {
-        return getProperty(sUserDataL1QualityReviewerCommercialPassword, false);
+    public static String getUserDataDemoConfiguratorRoleUsername() {
+        return getProperty(sUserDataDemoConfiguratorRoleUsername, false);
     }
 
-    public static String getUserDataL1SupervisorCommercialUsername() {
-        return getProperty(sUserDataL1SupervisorCommercialUsername, false);
+    public static String getUserDataDemoEIMCaseInvestigatorBGLUsername() {
+        return getProperty(sUserDataDemoEIMCaseInvestigatorBGLUsername, false);
     }
 
-    public static String getUserDataL1SupervisorCommercialPassword() {
-        return getProperty(sUserDataL1SupervisorCommercialPassword, false);
+    public static String getUserDataDemoEncoderUAROtherDepartmentUsername() {
+        return getProperty(sUserDataDemoEncoderUAROtherDepartmentUsername, false);
     }
 
-    public static String getUserDataL1SupportCommercialUsername() {
-        return getProperty(sUserDataL1SupportCommercialUsername, false);
+    public static String getUserDataDemoEncoderUAROtherDepartmentCommercialUsername() {
+        return getProperty(sUserDataDemoEncoderUAROtherDepartmentCommercialUsername, false);
     }
 
-    public static String getUserDataL1SupportCommercialPassword() {
-        return getProperty(sUserDataL1SupportCommercialPassword, false);
+    public static String getUserDataDemoEncoderUAROtherDepartmentEmployeeUsername() {
+        return getProperty(sUserDataDemoEncoderUAROtherDepartmentEmployeeUsername, false);
     }
 
-    public static String getUserDataL2InvestigatorCommercialUsername() {
-        return getProperty(sUserDataL2InvestigatorCommercialUsername, false);
+    public static String getUserDataDemoEncoderUAROtherDepartmentMerchantUsername() {
+        return getProperty(sUserDataDemoEncoderUAROtherDepartmentMerchantUsername, false);
     }
 
-    public static String getUserDataL2InvestigatorCommercialPassword() {
-        return getProperty(sUserDataL2InvestigatorCommercialPassword, false);
+    public static String sUserDataDemoEncoderUAROtherDepartmentPrivateBankingUsername() {
+        return getProperty(sUserDataDemoEncoderUAROtherDepartmentPrivateBankingUsername, false);
     }
 
-    public static String getUserDataL2SeniorInvestigatorCommercialUsername() {
-        return getProperty(sUserDataL2SeniorInvestigatorCommercialUsername, false);
+    public static String getUserDataDemoEncoderUAROtherDepartmentRetailBankingUsername() {
+        return getProperty(sUserDataDemoEncoderUAROtherDepartmentRetailBankingUsername, false);
     }
 
-    public static String getUserDataL2SeniorInvestigatorCommercialPassword() {
-        return getProperty(sUserDataL2SeniorInvestigatorCommercialPassword, false);
+    public static String getUserDataDemoExternalComplianceUserCommercialUsername() {
+        return getProperty(sUserDataDemoExternalComplianceUserCommercialUsername, false);
     }
 
-    public static String getUserDataL2SupportCommercialUsername() {
-        return getProperty(sUserDataL2SupportCommercialUsername, false);
+    public static String getUserDataDemoExternalComplianceUserEmployeeUsername() {
+        return getProperty(sUserDataDemoExternalComplianceUserEmployeeUsername, false);
     }
 
-    public static String getUserDataL2SupportCommercialPassword() {
-        return getProperty(sUserDataL2SupportCommercialPassword, false);
+    public static String getUserDataDemoExternalComplianceUserMerchantUsername() {
+        return getProperty(sUserDataDemoExternalComplianceUserMerchantUsername, false);
     }
 
-    public static String getUserDataL3InvestigatorCommercialUsername() {
-        return getProperty(sUserDataL3InvestigatorCommercialUsername, false);
+    public static String getUserDataDemoExternalComplianceUserPrivateBankingUsername() {
+        return getProperty(sUserDataDemoExternalComplianceUserPrivateBankingUsername, false);
     }
 
-    public static String getUserDataL3InvestigatorCommercialPassword() {
-        return getProperty(sUserDataL3InvestigatorCommercialPassword, false);
+    public static String getUserDataDemoExternalUserComplianceRetailBankingUsername() {
+        return getProperty(sUserDataDemoExternalUserComplianceRetailBankingUsername, false);
     }
 
-    public static String getUserDataL3SeniorInvestigatorCommercialUsername() {
-        return getProperty(sUserDataL3SeniorInvestigatorCommercialUsername, false);
+    public static String getUserDataDemoITAdministratorUsername() {
+        return getProperty(sUserDataDemoITAdministratorUsername, false);
     }
 
-    public static String getUserDataL3SeniorInvestigatorCommercialPassword() {
-        return getProperty(sUserDataL3SeniorInvestigatorCommercialPassword, false);
+    public static String getUserDataDemoL1AnalystCommercialUsername() {
+        return getProperty(sUserDataDemoL1AnalystCommercialUsername, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentEmployeeUsername() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentEmployeeUsername, false);
+    public static String getUserDataDemoL1AnalystMerchantUsername() {
+        return getProperty(sUserDataDemoL1AnalystMerchantUsername, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentEmployeePassword() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentEmployeePassword, false);
+    public static String getUserDataDemoL1AnalystPrivateBankingUsername() {
+        return getProperty(sUserDataDemoL1AnalystPrivateBankingUsername, false);
     }
 
-    public static String getUserDataExternalComplianceUserEmployeeUsername() {
-        return getProperty(sUserDataExternalComplianceUserEmployeeUsername, false);
+    public static String getUserDataDemoL1AnalystRetailBankingUsername() {
+        return getProperty(sUserDataDemoL1AnalystRetailBankingUsername, false);
     }
 
-    public static String getUserDataExternalComplianceUserEmployeePassword() {
-        return getProperty(sUserDataExternalComplianceUserEmployeePassword, false);
+    public static String getUserDataDemoL1QualityReviewerCommercialUsername() {
+        return getProperty(sUserDataDemoL1QualityReviewerCommercialUsername, false);
     }
 
-    public static String getUserDataL1AnalystEmployeeUsername() {
-        return getProperty(sUserDataL1AnalystEmployeeUsername, false);
+    public static String getUserDataDemoL1QualityReviewerMerchantUsername() {
+        return getProperty(sUserDataDemoL1QualityReviewerMerchantUsername, false);
     }
 
-    public static String getUserDataL1AnalystEmployeePassword() {
-        return getProperty(sUserDataL1AnalystEmployeePassword, false);
+    public static String getUserDataDemoL1QualityReviewerPrivateBankingUsername() {
+        return getProperty(sUserDataDemoL1QualityReviewerPrivateBankingUsername, false);
     }
 
-    public static String getUserDataL1QualityReviewerEmployeeUsername() {
-        return getProperty(sUserDataL1QualityReviewerEmployeeUsername, false);
+    public static String getUserDataDemoL1QualityReviewerRetailBankingUsername() {
+        return getProperty(sUserDataDemoL1QualityReviewerRetailBankingUsername, false);
     }
 
-    public static String getUserDataL1QualityReviewerEmployeePassword() {
-        return getProperty(sUserDataL1QualityReviewerEmployeePassword, false);
+    public static String getUserDataDemoL1SupervisorCommercialUsername() {
+        return getProperty(sUserDataDemoL1SupervisorCommercialUsername, false);
     }
 
-    public static String getUserDataL1SupervisorEmployeeUsername() {
-        return getProperty(sUserDataL1SupervisorEmployeeUsername, false);
+    public static String getUserDataDemoL1SupervisorMerchantUsername() {
+        return getProperty(sUserDataDemoL1SupervisorMerchantUsername, false);
     }
 
-    public static String getUserDataL1SupervisorEmployeePassword() {
-        return getProperty(sUserDataL1SupervisorEmployeePassword, false);
+    public static String getUserDataDemoL1SupervisorPrivateBankingUsername() {
+        return getProperty(sUserDataDemoL1SupervisorPrivateBankingUsername, false);
     }
 
-    public static String getUserDataL1SupportEmployeeUsername() {
-        return getProperty(sUserDataL1SupportEmployeeUsername, false);
+    public static String getUserDataDemoL1SupervisorRetailBankingUsername() {
+        return getProperty(sUserDataDemoL1SupervisorRetailBankingUsername, false);
     }
 
-    public static String getUserDataL1SupportEmployeePassword() {
-        return getProperty(sUserDataL1SupportEmployeePassword, false);
+    public static String getUserDataDemoL1SupportCommercialUsername() {
+        return getProperty(sUserDataDemoL1SupportCommercialUsername, false);
     }
 
-    public static String getUserDataL2InvestigatorEmployeeUsername() {
-        return getProperty(sUserDataL2InvestigatorEmployeeUsername, false);
+    public static String getUserDataDemoL1SupportMerchantUsername() {
+        return getProperty(sUserDataDemoL1SupportMerchantUsername, false);
     }
 
-    public static String getUserDataL2InvestigatorEmployeePassword() {
-        return getProperty(sUserDataL2InvestigatorEmployeePassword, false);
+    public static String getUserDataDemoL1SupportPrivateBankingUsername() {
+        return getProperty(sUserDataDemoL1SupportPrivateBankingUsername, false);
     }
 
-    public static String getUserDataL2SeniorInvestigatorEmployeeUsername() {
-        return getProperty(sUserDataL2SeniorInvestigatorEmployeeUsername, false);
+    public static String getUserDataDemoL1SupportRetailBankingUsername() {
+        return getProperty(sUserDataDemoL1SupportRetailBankingUsername, false);
     }
 
-    public static String getUserDataL2SeniorInvestigatorEmployeePassword() {
-        return getProperty(sUserDataL2SeniorInvestigatorEmployeePassword, false);
+    public static String getUserDataDemoL2InvestigatorCommercialUsername() {
+        return getProperty(sUserDataDemoL2InvestigatorCommercialUsername, false);
     }
 
-    public static String getUserDataL2SupportEmployeeUsername() {
-        return getProperty(sUserDataL2SupportEmployeeUsername, false);
+    public static String getUserDataDemoL2InvestigatorEmployeeUsername() {
+        return getProperty(sUserDataDemoL2InvestigatorEmployeeUsername, false);
     }
 
-    public static String getUserDataL2SupportEmployeePassword() {
-        return getProperty(sUserDataL2SupportEmployeePassword, false);
+    public static String getUserDataDemoL2InvestigatorMerchantUsername() {
+        return getProperty(sUserDataDemoL2InvestigatorMerchantUsername, false);
     }
 
-    public static String getUserDataL3InvestigatorEmployeeUsername() {
-        return getProperty(sUserDataL3InvestigatorEmployeeUsername, false);
+    public static String getUserDataDemoL2InvestigatorPrivateBankingUsername() {
+        return getProperty(sUserDataDemoL2InvestigatorPrivateBankingUsername, false);
     }
 
-    public static String getUserDataL3InvestigatorEmployeePassword() {
-        return getProperty(sUserDataL3InvestigatorEmployeePassword, false);
+    public static String getUserDataDemoL2InvestigatorRetailBankingUsername() {
+        return getProperty(sUserDataDemoL2InvestigatorRetailBankingUsername, false);
     }
 
-    public static String getUserDataL3SeniorInvestigatorEmployeeUsername() {
-        return getProperty(sUserDataL3SeniorInvestigatorEmployeeUsername, false);
+    public static String getUserDataDemoL2SeniorInvestigatorCommercialUsername() {
+        return getProperty(sUserDataDemoL2SeniorInvestigatorCommercialUsername, false);
     }
 
-    public static String getUserDataL3SeniorInvestigatorEmployeePassword() {
-        return getProperty(sUserDataL3SeniorInvestigatorEmployeePassword, false);
+    public static String getUserDataDemoL2SeniorInvestigatorEmployeeUsername() {
+        return getProperty(sUserDataDemoL2SeniorInvestigatorEmployeeUsername, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentMerchantUsername() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentMerchantUsername, false);
+    public static String getUserDataDemoL2SeniorInvestigatorMerchantUsername() {
+        return getProperty(sUserDataDemoL2SeniorInvestigatorMerchantUsername, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentMerchantPassword() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentMerchantPassword, false);
+    public static String getUserDataDemoL2SeniorInvestigatorPrivateBankingUsername() {
+        return getProperty(sUserDataDemoL2SeniorInvestigatorPrivateBankingUsername, false);
     }
 
-    public static String getUserDataExternalComplianceUserMerchantUsername() {
-        return getProperty(sUserDataExternalComplianceUserMerchantUsername, false);
+    public static String getUserDataDemoL2SeniorInvestigatorRetailBankingUsername() {
+        return getProperty(sUserDataDemoL2SeniorInvestigatorRetailBankingUsername, false);
     }
 
-    public static String getUserDataExternalComplianceUserMerchantPassword() {
-        return getProperty(sUserDataExternalComplianceUserMerchantPassword, false);
+    public static String getUserDataDemoL2SupportCommercialUsername() {
+        return getProperty(sUserDataDemoL2SupportCommercialUsername, false);
     }
 
-    public static String getUserDataL1AnalystMerchantUsername() {
-        return getProperty(sUserDataL1AnalystMerchantUsername, false);
+    public static String getUserDataDemoL2SupportEmployeeUsername() {
+        return getProperty(sUserDataDemoL2SupportEmployeeUsername, false);
     }
 
-    public static String getUserDataL1AnalystMerchantPassword() {
-        return getProperty(sUserDataL1AnalystMerchantPassword, false);
+    public static String getUserDataDemoL2SupportMerchantUsername() {
+        return getProperty(sUserDataDemoL2SupportMerchantUsername, false);
     }
 
-    public static String getUserDataL1QualityReviewerMerchantUsername() {
-        return getProperty(sUserDataL1QualityReviewerMerchantUsername, false);
+    public static String getUserDataDemoL2SupportPrivateBankingUsername() {
+        return getProperty(sUserDataDemoL2SupportPrivateBankingUsername, false);
     }
 
-    public static String getUserDataL1QualityReviewerMerchantPassword() {
-        return getProperty(sUserDataL1QualityReviewerMerchantPassword, false);
+    public static String getUserDataDemoL2SupportRetailBankingUsername() {
+        return getProperty(sUserDataDemoL2SupportRetailBankingUsername, false);
     }
 
-    public static String getUserDataL1SupervisorMerchantUsername() {
-        return getProperty(sUserDataL1SupervisorMerchantUsername, false);
+    public static String getUserDataDemoL3InvestigatorCommercialUsername() {
+        return getProperty(sUserDataDemoL3InvestigatorCommercialUsername, false);
     }
 
-    public static String getUserDataL1SupervisorMerchantPassword() {
-        return getProperty(sUserDataL1SupervisorMerchantPassword, false);
+    public static String getUserDataDemoL3InvestigatorEmployeeUsername() {
+        return getProperty(sUserDataDemoL3InvestigatorEmployeeUsername, false);
     }
 
-    public static String getUserDataL1SupportMerchantUsername() {
-        return getProperty(sUserDataL1SupportMerchantUsername, false);
+    public static String getUserDataDemoL3InvestigatorMerchantUsername() {
+        return getProperty(sUserDataDemoL3InvestigatorMerchantUsername, false);
     }
 
-    public static String getUserDataL1SupportMerchantPassword() {
-        return getProperty(sUserDataL1SupportMerchantPassword, false);
+    public static String getUserDataDemoL3InvestigatorPrivateBankingUsername() {
+        return getProperty(sUserDataDemoL3InvestigatorPrivateBankingUsername, false);
     }
 
-    public static String getUserDataL2InvestigatorMerchantUsername() {
-        return getProperty(sUserDataL2InvestigatorMerchantUsername, false);
+    public static String getSerDataDemoL3InvestigatorRetailBankingUsername() {
+        return getProperty(sUserDataDemoL3InvestigatorRetailBankingUsername, false);
     }
 
-    public static String getUserDataL2InvestigatorMerchantPassword() {
-        return getProperty(sUserDataL2InvestigatorMerchantPassword, false);
+    public static String getUserDataDemoL3SeniorInvestigatorCommercialUsername() {
+        return getProperty(sUserDataDemoL3SeniorInvestigatorCommercialUsername, false);
     }
 
-    public static String getUserDataL2SeniorInvestigatorMerchantUsername() {
-        return getProperty(sUserDataL2SeniorInvestigatorMerchantUsername, false);
+    public static String getUserDataDemoL3SeniorInvestigatorEmployeeUsername() {
+        return getProperty(sUserDataDemoL3SeniorInvestigatorEmployeeUsername, false);
     }
 
-    public static String getUserDataL2SeniorInvestigatorMerchantPassword() {
-        return getProperty(sUserDataL2SeniorInvestigatorMerchantPassword, false);
+    public static String sUserDataDemoL3SeniorInvestigatorMerchantUsername() {
+        return getProperty(sUserDataDemoL3SeniorInvestigatorMerchantUsername, false);
     }
 
-    public static String getUserDataL2SupportMerchantUsername() {
-        return getProperty(sUserDataL2SupportMerchantUsername, false);
+    public static String getUserDataDemoL3SeniorInvestigatorPrivateBankingUsername() {
+        return getProperty(sUserDataDemoL3SeniorInvestigatorPrivateBankingUsername, false);
     }
 
-    public static String getUserDataL2SupportMerchantPassword() {
-        return getProperty(sUserDataL2SupportMerchantPassword, false);
+    public static String getUserDataDemoL3SeniorInvestigatorRetailBankingUsername() {
+        return getProperty(sUserDataDemoL3SeniorInvestigatorRetailBankingUsername, false);
     }
 
-    public static String getUserDataL3InvestigatorMerchantUsername() {
-        return getProperty(sUserDataL3InvestigatorMerchantUsername, false);
+    public static String getUserDataDemoQueueSupervisorUsername() {
+        return getProperty(sUserDataDemoQueueSupervisorUsername, false);
     }
 
-    public static String getUserDataL3InvestigatorMerchantPassword() {
-        return getProperty(sUserDataL3InvestigatorMerchantPassword, false);
+    public static String getUserDataDemoSMAdminComplianceUsername() {
+        return getProperty(sUserDataDemoSMAdminComplianceUsername, false);
     }
 
-    public static String getUserDataL3SeniorInvestigatorMerchantUsername() {
-        return getProperty(sUserDataL3SeniorInvestigatorMerchantUsername, false);
+    public static String getUserDataDemoUserAdministratorUsername() {
+        return getProperty(sUserDataDemoUserAdministratorUsername, false);
     }
 
-    public static String getUserDataL3SeniorInvestigatorMerchantPassword() {
-        return getProperty(sUserDataL3SeniorInvestigatorMerchantPassword, false);
+    public static String getUserDataTestL1Analyst() {
+        return getProperty(sUserDataTestL1Analyst, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentPrivateBankingUsername() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentPrivateBankingUsername, false);
+    public static String getUserDataTestL1Analyst2() {
+        return getProperty(sUserDataTestL1Analyst2, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentPrivateBankingPassword() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentPrivateBankingPassword, false);
+    public static String getUserDataTestL1Supervisor() {
+        return getProperty(sUserDataTestL1Supervisor, false);
     }
 
-    public static String getUserDataExternalComplianceUserPrivateBankingUsername() {
-        return getProperty(sUserDataExternalComplianceUserPrivateBankingUsername, false);
+    public static String getUserDataTestL1Supervisor2() {
+        return getProperty(sUserDataTestL1Supervisor2, false);
     }
 
-    public static String getUserDataExternalComplianceUserPrivateBankingPassword() {
-        return getProperty(sUserDataExternalComplianceUserPrivateBankingPassword, false);
+    public static String getUserDataTestL1QAReviewer() {
+        return getProperty(sUserDataTestL1QAReviewer, false);
     }
 
-    public static String getUserDataL1AnalystPrivateBankingUsername() {
-        return getProperty(sUserDataL1AnalystPrivateBankingUsername, false);
+    public static String getUserDataTestL1QAReviewer2() {
+        return getProperty(sUserDataTestL1QAReviewer2, false);
     }
 
-    public static String getUserDataL1AnalystPrivateBankingPassword() {
-        return getProperty(sUserDataL1AnalystPrivateBankingPassword, false);
+    public static String getUserDataTestL1Support() {
+        return getProperty(sUserDataTestL1Support, false);
     }
 
-    public static String getUserDataL1QualityReviewerPrivateBankingUsername() {
-        return getProperty(sUserDataL1QualityReviewerPrivateBankingUsername, false);
+    public static String getUserDataTestL1Support2() {
+        return getProperty(sUserDataTestL1Support2, false);
     }
 
-    public static String getUserDataL1QualityReviewerPrivateBankingPassword() {
-        return getProperty(sUserDataL1QualityReviewerPrivateBankingPassword, false);
+    public static String getUserDataTestL2Investigator() {
+        return getProperty(sUserDataTestL2Investigator, false);
     }
 
-    public static String getUserDataL1SupervisorPrivateBankingUsername() {
-        return getProperty(sUserDataL1SupervisorPrivateBankingUsername, false);
+    public static String getUserDataTestL2Investigator2() {
+        return getProperty(sUserDataTestL2Investigator2, false);
     }
 
-    public static String getUserDataL1SupervisorPrivateBankingPassword() {
-        return getProperty(sUserDataL1SupervisorPrivateBankingPassword, false);
+    public static String getUserDataTestEncoderUAROtherDepartment() {
+        return getProperty(sUserDataTestEncoderUAROtherDepartment, false);
     }
 
-    public static String getUserDataL1SupportPrivateBankingUsername() {
-        return getProperty(sUserDataL1SupportPrivateBankingUsername, false);
+    public static String getUserDataTestEncoderUAROtherDepartment2() {
+        return getProperty(sUserDataTestEncoderUAROtherDepartment2, false);
     }
 
-    public static String getUserDataL1SupportPrivateBankingPassword() {
-        return getProperty(sUserDataL1SupportPrivateBankingPassword, false);
+    public static String getUserDataTestL2SeniorInvestigator() {
+        return getProperty(sUserDataTestL2SeniorInvestigator, false);
     }
 
-    public static String getUserDataL2InvestigatorPrivateBankingUsername() {
-        return getProperty(sUserDataL2InvestigatorPrivateBankingUsername, false);
+    public static String getUserDataTestL2SeniorInvestigator2() {
+        return getProperty(sUserDataTestL2SeniorInvestigator2, false);
     }
 
-    public static String getUserDataL2InvestigatorPrivateBankingPassword() {
-        return getProperty(sUserDataL2InvestigatorPrivateBankingPassword, false);
+    public static String getUserDataTestL2Support() {
+        return getProperty(sUserDataTestL2Support, false);
     }
 
-    public static String getUserDataL2SeniorInvestigatorPrivateBankingUsername() {
-        return getProperty(sUserDataL2SeniorInvestigatorPrivateBankingUsername, false);
+    public static String getUserDataTestL2Support2() {
+        return getProperty(sUserDataTestL2Support2, false);
     }
 
-    public static String getUserDataL2SeniorInvestigatorPrivateBankingPassword() {
-        return getProperty(sUserDataL2SeniorInvestigatorPrivateBankingPassword, false);
+    public static String getUserDataTestL3Investigator() {
+        return getProperty(sUserDataTestL3Investigator, false);
     }
 
-    public static String getUserDataL2SupportPrivateBankingUsername() {
-        return getProperty(sUserDataL2SupportPrivateBankingUsername, false);
+    public static String getUserDataTestL3Investigator2() {
+        return getProperty(sUserDataTestL3Investigator2, false);
     }
 
-    public static String getUserDataL2SupportPrivateBankingPassword() {
-        return getProperty(sUserDataL2SupportPrivateBankingPassword, false);
+    public static String getUserDataTestL3SeniorInvestigator() {
+        return getProperty(sUserDataTestL3SeniorInvestigator, false);
     }
 
-    public static String getUserDataL3InvestigatorPrivateBankingUsername() {
-        return getProperty(sUserDataL3InvestigatorPrivateBankingUsername, false);
+    public static String getUserDataTestL3SeniorInvestigator2() {
+        return getProperty(sUserDataTestL3SeniorInvestigator2, false);
     }
 
-    public static String getUserDataL3InvestigatorPrivateBankingPassword() {
-        return getProperty(sUserDataL3InvestigatorPrivateBankingPassword, false);
+    public static String getUserDataTestSMAdminCompliance() {
+        return getProperty(sUserDataTestSMAdminCompliance, false);
     }
 
-    public static String getUserDataL3SeniorInvestigatorPrivateBankingUsername() {
-        return getProperty(sUserDataL3SeniorInvestigatorPrivateBankingUsername, false);
+    public static String getUserDataTestSMAdminCompliance2() {
+        return getProperty(sUserDataTestSMAdminCompliance2, false);
     }
 
-    public static String getUserDataL3SeniorInvestigatorPrivateBankingPassword() {
-        return getProperty(sUserDataL3SeniorInvestigatorPrivateBankingPassword, false);
+    public static String getUserDataTestUserAdministrator() {
+        return getProperty(sUserDataTestUserAdministrator, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentRetailBankingUsername() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentRetailBankingUsername, false);
+    public static String getUserDataTestUserAdministrator2() {
+        return getProperty(sUserDataTestUserAdministrator2, false);
     }
 
-    public static String getUserDataEncoderUarOtherDepartmentRetailBankingPassword() {
-        return getProperty(sUserDataEncoderUarOtherDepartmentRetailBankingPassword, false);
+    public static String getUserDataTestITAdministrator() {
+        return getProperty(sUserDataTestITAdministrator, false);
     }
 
-    public static String getUserDataExternalComplianceUserRetailBankingUsername() {
-        return getProperty(sUserDataExternalComplianceUserRetailBankingUsername, false);
+    public static String getUserDataTestITAdministrator2() {
+        return getProperty(sUserDataTestITAdministrator2, false);
     }
 
-    public static String getUserDataExternalComplianceUserRetailBankingPassword() {
-        return getProperty(sUserDataExternalComplianceUserRetailBankingPassword, false);
+    public static String getUserDataTestExternalUser() {
+        return getProperty(sUserDataTestExternalUser, false);
     }
 
-    public static String getUserDataL1AnalystRetailBankingUsername() {
-        return getProperty(sUserDataL1AnalystRetailBankingUsername, false);
-    }
-
-    public static String getUserDataL1AnalystRetailBankingPassword() {
-        return getProperty(sUserDataL1AnalystRetailBankingPassword, false);
-    }
-
-    public static String getUserDataL1QualityReviewerRetailBankingUsername() {
-        return getProperty(sUserDataL1QualityReviewerRetailBankingUsername, false);
-    }
-
-    public static String getUserDataL1QualityReviewerRetailBankingPassword() {
-        return getProperty(sUserDataL1QualityReviewerRetailBankingPassword, false);
-    }
-
-    public static String getUserDataL1SupervisorRetailBankingUsername() {
-        return getProperty(sUserDataL1SupervisorRetailBankingUsername, false);
-    }
-
-    public static String getUserDataL1SupervisorRetailBankingPassword() {
-        return getProperty(sUserDataL1SupervisorRetailBankingPassword, false);
-    }
-
-    public static String getUserDataL1SupportRetailBankingUsername() {
-        return getProperty(sUserDataL1SupportRetailBankingUsername, false);
-    }
-
-    public static String getUserDataL1SupportRetailBankingPassword() {
-        return getProperty(sUserDataL1SupportRetailBankingPassword, false);
-    }
-
-    public static String getUserDataL2InvestigatorRetailBankingUsername() {
-        return getProperty(sUserDataL2InvestigatorRetailBankingUsername, false);
-    }
-
-    public static String getUserDataL2InvestigatorRetailBankingPassword() {
-        return getProperty(sUserDataL2InvestigatorRetailBankingPassword, false);
-    }
-
-    public static String getUserDataL2SeniorInvestigatorRetailBankingUsername() {
-        return getProperty(sUserDataL2SeniorInvestigatorRetailBankingUsername, false);
-    }
-
-    public static String getUserDataL2SeniorInvestigatorRetailBankingPassword() {
-        return getProperty(sUserDataL2SeniorInvestigatorRetailBankingPassword, false);
-    }
-
-    public static String getUserDataL2SupportRetailBankingUsername() {
-        return getProperty(sUserDataL2SupportRetailBankingUsername, false);
-    }
-
-    public static String getUserDataL2SupportRetailBankingPassword() {
-        return getProperty(sUserDataL2SupportRetailBankingPassword, false);
-    }
-
-    public static String getUserDataL3InvestigatorRetailBankingUsername() {
-        return getProperty(sUserDataL3InvestigatorRetailBankingUsername, false);
-    }
-
-    public static String getUserDataL3InvestigatorRetailBankingPassword() {
-        return getProperty(sUserDataL3InvestigatorRetailBankingPassword, false);
-    }
-
-    public static String getUserDataL3SeniorInvestigatorRetailBankingUsername() {
-        return getProperty(sUserDataL3SeniorInvestigatorRetailBankingUsername, false);
-    }
-
-    public static String getUserDataL3SeniorInvestigatorRetailBankingPassword() {
-        return getProperty(sUserDataL3SeniorInvestigatorRetailBankingPassword, false);
-    }
-
-    public static String getUserDataAMLOptimalisationUsername() {
-        return getProperty(sUserDataAMLOptimalisationUsername, false);
-    }
-
-    public static String getUserDataAMLOptimalisationPassword() {
-        return getProperty(sUserDataAMLOptimalisationPassword, false);
-    }
-
-    public static String getUserDataAMLOptimalisationAnalystBasicUsername() {
-        return getProperty(sUserDataAMLOptimalisationAnalystBasicUsername, false);
-    }
-
-    public static String getUserDataAMLOptimalisationAnalystBasicPassword() {
-        return getProperty(sUserDataAMLOptimalisationAnalystBasicPassword, false);
-    }
-
-    public static String getUserDataAMLOptimalisationAnalystUsername() {
-        return getProperty(sUserDataAMLOptimalisationAnalystUsername, false);
-    }
-
-    public static String getUserDataAMLOptimalisationAnalystPassword() {
-        return getProperty(sUserDataAMLOptimalisationAnalystPassword, false);
-    }
-
-    public static String getUserDataAMLOptimalisationSupervisorUsername() {
-        return getProperty(sUserDataAMLOptimalisationSupervisorUsername, false);
-    }
-
-    public static String getUserDataAMLOptimalisationSupervisorPassword() {
-        return getProperty(sUserDataAMLOptimalisationSupervisorPassword, false);
-    }
-
-    public static String getUserDataBGLReportingUsername() {
-        return getProperty(sUserDataBGLReportingUsername, false);
-    }
-
-    public static String getUserDataBGLReportingPassword() {
-        return getProperty(sUserDataBGLReportingPassword, false);
+    public static String getUserDataTestExternalUser2() {
+        return getProperty(sUserDataTestExternalUser2, false);
     }
 }

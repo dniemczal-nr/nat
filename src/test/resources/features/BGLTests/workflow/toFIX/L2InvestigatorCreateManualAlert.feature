@@ -13,11 +13,13 @@ Feature: L2 Investigator - Create Manual Alert
     Given I open NetReveal Environment
 
   Scenario: L2 Investigator - Create Manual Alert - Assert domain options
-    When I log into NetReveal as "l2_investigator_commercial"
+    #todo: lw0: user correction
+    When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
+    #todo: lw0: domain list check and confirmation
     Then I assert that domain dropdown does not contain options:
       | CA - Non Sensitive |
       | CA - Sensitive     |
@@ -30,7 +32,7 @@ Feature: L2 Investigator - Create Manual Alert
     And I am logging out
 
   Scenario: L2 Investigator - Create Manual Alert
-    When I log into NetReveal as "l2_investigator"
+    When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
@@ -46,8 +48,8 @@ Feature: L2 Investigator - Create Manual Alert
       | status     | Escalated            |
       | assignedTo | Tech L2 Investigator |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Create L2 Alert      |
-      | PerformedBy | Demo L2 Investigator |
+      | Action      | Create L2 Alert                           |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:

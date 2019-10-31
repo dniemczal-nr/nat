@@ -11,10 +11,10 @@ Feature: EBE000407-77
     Given I open NetReveal Environment
 
   Scenario: EBE000407-77 Check if Last Updated On date is updated after Reopen action (alert)
-    When I log into NetReveal as "l1_analyst_rpb"
+    When I log into NetReveal as "Demo L1 Analyst Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value              |
@@ -31,7 +31,7 @@ Feature: EBE000407-77
       | Comment | AutoTest |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "l1_supervisor_rpb"
+    When I log into NetReveal as "Demo L1 Supervisor Commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
@@ -44,5 +44,3 @@ Feature: EBE000407-77
     Then I assert that Last Updated On date is different
     And I am on Main Menu
     And I am logging out
-
-    #TODO: same thing for cases

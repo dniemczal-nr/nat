@@ -3,7 +3,6 @@ package com.netreveal.glue;
 import java.util.HashMap;
 import java.util.List;
 
-
 /* This class allows you to share data between steps.
  * USE IT CAREFULLY! */
 public class ScenarioDataContainer {
@@ -17,6 +16,7 @@ public class ScenarioDataContainer {
         alertIdB,
         alertBranch,
         analystNote,
+        branch,
         caseId,
         caseName,
         date,
@@ -115,5 +115,3 @@ public class ScenarioDataContainer {
         scenarioContainer.remove(property);
     }
 }
-
-

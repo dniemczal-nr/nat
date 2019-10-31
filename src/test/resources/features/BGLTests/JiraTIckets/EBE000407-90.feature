@@ -13,13 +13,12 @@ Feature: EBE000407-90
     Given I open NetReveal Environment
 
   Scenario: EBE000407-90 Check does user administrator has access to correct menu
-    When I log into NetReveal as "user_administrator"
+    When I log into NetReveal as "demo user administrator"
     And I am on Main Menu
     And I open menu item: "Administration->Session Management->Active Sessions"
     Then I assert that the title of the page contains: "Active Sessions"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Administration->Operations->Lock Manager"
     Then I assert that the title of the page contains: "Lock Manager"
     And I am on Main Menu
     And I am logging out
-    Then I am on the NetReveal LoginPage
