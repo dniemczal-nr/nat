@@ -102,7 +102,7 @@ Feature: Menu Check For L2 Profiles
     @MenuCheckForL2Profiles_EncoderUarOtherDepartment
     Examples:
       | user                                         | page                                     | title               |
-      | demo encoder uar other department commercial | My Work->My Alerts->Home                 | Homepage            |
+      | demo encoder uar other department commercial | My Work->Home                            | Homepage            |
       | demo encoder uar other department commercial | My Work->My Alerts->Create Level 2 Alert | Create Alert        |
       | demo encoder uar other department commercial | Back Office->Subjects->Customers         | Search Transactions |
       | demo encoder uar other department commercial | Back Office->Subjects->Connected Parties | Search Transactions |
