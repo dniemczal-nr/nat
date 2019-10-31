@@ -195,9 +195,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon")
     private WebElement caseDetailsReturnFromCaseAuditLogLink;
 
-    @FindBy(id = "EIM_CaseEntitiesAlertstab")
-    private WebElement currentAlertsTab;
-
     @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_processing")
     private WebElement processing;
 
@@ -216,9 +213,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "F_EIM_CaseTFFlagUpdatePopup__TF_FLAG")
     private WebElement tfFlagDropDown;
 
-    @FindBy(id = "F_EIM_CaseTFFlagUpdatePopupF_EIM_TFFlagSave10_spanicon")
-    private WebElement tfFlagSaveButton;
-
     @FindBy(id = "screenPopupContainer")
     private WebElement updateFiscalFlagPopup;
 
@@ -227,12 +221,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(id = "F_EIM_CaseFiscalFlagUpdatePopup__TF_FLAG")
     private WebElement fiscalFlagDropDown;
-
-    @FindBy(id = "F_EIM_CaseFiscalFlagUpdatePopupF_EIM_TFFlagSave10_spanicon")
-    private WebElement fiscalFlagSaveButton;
-
-    @FindBy(xpath = "div[contains(text(),'Processing...') or contains(text(),'En traitement...')]")
-    private WebElement processing;
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
@@ -830,16 +818,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (Exception e) {
             return false;
         }
-    }
-
-    public void selectTheFirstCurrentAlert() throws Exception {
-        waits.waitForElementToBeClickableAndClick(currentAlertsTab);
-        List<WebElement> currentAlerts = alertIdCasesTabBody.findElements(
-                By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
-        if (currentAlerts.isEmpty()) {
-            throw new Exception("Current Alerts Table is empty!");
-        }
-        currentAlerts.get(0).click();
     }
 
     public String getBranch() {

@@ -1755,13 +1755,6 @@ public class StepDefs {
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
     }
 
-    @When("^I search for and select the alert on New Escalated Automated Alerts L2$")
-    public void iSearchForAndSelectTheAlertOnNewEscalatedAutomatedAlertsL2() throws Exception {
-        homePage = HomePage.initHomePage();
-        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
-        homePage.selectAlertFromNewEscalatedAutomatedAlertsL2(alertId);
-    }
-
     @When("^I search for and select the alert on New Escalated Alerts L2$")
     public void iSearchForAndSelectTheAlertOnNewEscalatedAlertsL2() throws Exception {
         homePage = HomePage.initHomePage();
@@ -2678,7 +2671,7 @@ public class StepDefs {
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.branch));
     }
 
-    @And("^I am on case details page and I assert that branch of the case equals branch of the alert$")
+    @Then("^I am on case details page and I assert that branch of the case equals branch of the alert$")
     public void iAmOnCaseDetailsPageAndIAssertThatBranchOfTheCaseEqualsBranchOfTheAlert() throws  Exception {
         caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCaseAndAlertBranchEqual(
@@ -2705,4 +2698,3 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.userCanNotPerformAnyAction()).isTrue();
     }
 }
-
