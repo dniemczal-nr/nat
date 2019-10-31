@@ -24,10 +24,10 @@ Feature: L2 Investigator - Create Manual Alert
       | CA - Non Sensitive |
       | CA - Sensitive     |
     Then I assert that domain dropdown contains only options:
-      | UAR - External trigger |
+      | External trigger       |
       | UAR - Other Department |
       | UAR - Escalated BH     |
-      | UAR - Spontaneous      |
+      | UAR Spontaneous        |
     And I am on Main Menu
     And I am logging out
 
