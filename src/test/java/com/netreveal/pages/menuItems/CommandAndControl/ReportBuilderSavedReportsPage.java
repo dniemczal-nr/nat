@@ -20,11 +20,15 @@ public class ReportBuilderSavedReportsPage extends CommonNetRevealPage<ReportBui
     @FindBy(id = "Search")
     private WebElement searchButton;
 
+    @FindBy(id = "sys_cc_saved_reports_section_listTable")
+    private WebElement savedReportsResultsTable;
+
     public static ReportBuilderSavedReportsPage initReportBuilderSavedReportsPage() {
         return new ReportBuilderSavedReportsPage().get();
     }
 
     public boolean doesReportsTableContainsAnyRows() {
+        waits.waitForElementVisibility(savedReportsResultsTable);
         List<WebElement> rows = driver.findElements(By.xpath(
                 "//table[@id='sys_cc_saved_reports_section_listTable']"
                         + "/tbody/tr[contains(@id, 'sys_cc_saved_reports_sectionrow')]"));

@@ -101,7 +101,6 @@ Feature: Profile access
   Scenario: TC_ADMIN_SF_02
     When I log into NetReveal as "Administrateur SF"
     And I am on Main Menu
-    #Todo
     Then I assert that menu items are:
       | menuItem      | status      |
       | Customer data | not visible |

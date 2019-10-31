@@ -34,7 +34,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = sBackButtonString)
     private WebElement backButton;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
+    @FindBy(xpath = "//table[contains(@id, 'AlertsSearchResults_interactiveListTable')]")
     private WebElement alertsSearchResultsTable;
 
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
@@ -96,7 +96,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
     private WebElement alertStatus;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
+    @FindBy(xpath = "//div[contains(@id, 'AlertsSearchResults_interactiveListTable_processing')]")
     private WebElement processingField;
 
     @FindBy(id = "Rechercher_spanicon")

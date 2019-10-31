@@ -22,9 +22,11 @@ Feature: Filtering alerts by party type on All Alerts screen
       | field      | value      |
       | Date From  | 01/09/2009 |
       | Party Type | Corporate  |
-    #//TODO Then I assert that there is at least one alert found in the Matching Alerts section
+    Then I see at least: "1" rows in All Alerts section
     When I am providing and submitting a search criteria on All Alerts:
       | field      | value      |
       | Date From  | 01/09/2009 |
       | Party Type | Personal   |
-    #//TODO Then I assert that there is at least one alert found in the Matching Alerts section
+    Then I see at least: "1" rows in All Alerts section
+    And I am on Main Menu
+    And I am logging out

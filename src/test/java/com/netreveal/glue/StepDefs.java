@@ -108,6 +108,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
                         Config.getUserDataSmAdminPassword());
                 break;
+            case "qatestuser":
+                loginPage.loginToNetReveal(Config.getUserDataQaTestUserUsername(),
+                        Config.getUserDataQaTestUserPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
