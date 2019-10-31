@@ -211,7 +211,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public String selectTheFirstAlertFromNewAlertsL1Tab() throws Exception {
         List<WebElement> alerts = newAlertsL1TabBody.findElements(
-                By.xpath("tr/td[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
+                By.xpath(".//td[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
         if (alerts.isEmpty()) {
             throw new Exception("ERROR: New Alerts L1 table contains no alerts or the program couldn't find any!");
         }
