@@ -1410,6 +1410,12 @@ public class StepDefs {
         assertThat(reportBuilderSavedReportsPage.doesReportsTableContainsAnyRows()).isTrue();
     }
 
+    @Then("^I assert that ORGUNIT_CODE is restricted to one specific ORGUNIT on CDD Configuration details page$")
+    public void iAssertThatOrgUnitCodeIsRestrictedToOneSpecificOrgUnitOnCddConfigurationDetailsPage() {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.isOrgUnitCodeRestrictedToOneSpecific()).isTrue();
+    }
+
     @When("^I select \"(.*)\" view on All Alerts screen$")
     public void iSelectViewOnAllAlertsScreen(String viewType) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
