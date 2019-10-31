@@ -42,7 +42,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import static com.google.common.collect.Lists.newArrayList;
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
@@ -2249,7 +2248,7 @@ public class StepDefs {
     public void iAmOnNotificationInboxPageAndIAssertThatAssignedCasesAreCorrect() throws Exception {
         InboxPage inboxPage = InboxPage.initInboxPage();
         List<String> list = null;
-        ArrayList<String> listToCompare = newArrayList(
+        ArrayList<String> listToCompare = new ArrayList(
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdList, list)) ;
         assertThat(inboxPage.isAssignedCasesAreCorrect(listToCompare)).isTrue();
     }
