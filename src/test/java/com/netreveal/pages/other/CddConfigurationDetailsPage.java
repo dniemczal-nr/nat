@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
@@ -18,7 +19,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     @FindBy(id = "sys_sm_section_shared_list_detailssys_sm_button_manage_shared_list_data0_spanicon")
     private WebElement manageData;
 
-    @FindBy(xpath = "//a[img[@id=\"fInfoListsParentNode\"]]")
+    @FindBy(xpath = "//a[img[@id=\"bInfoListsParentNode\"]]")
     private WebElement expandList;
 
     @FindBy(xpath = "(//div[@class=\"shared-list-data-sort-wrapper\"])[1]")
@@ -29,6 +30,9 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
 
     @FindBy(id = "back")
     private WebElement backButton;
+
+    @FindBy(xpath = "//table[contains(@class, \"shared-list-data-table-wrapper\")]")
+    private WebElement sharedListDataTable;
 
     private void waitForListToLoad() {
         long startTime = System.currentTimeMillis();
@@ -164,5 +168,15 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
             return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
         }
         return false;
+    }
+
+    public boolean isOrgUnitCodeRestrictedToOneSpecific() {
+        List<WebElement> orgUnits = sharedListDataTable.findElements(By.xpath("//tr/td[3]"));
+        for (WebElement orgUnit : orgUnits) {
+            if (!orgUnit.getText().equals(orgUnits.get(0).getText())) {
+                return false;
+            }
+        }
+        return true;
     }
 }

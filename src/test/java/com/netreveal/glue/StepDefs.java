@@ -1409,4 +1409,10 @@ public class StepDefs {
     public void iAssertThatTableInTheSavedReportsSectionOnReportBuilderSavedReportsScreenContainsAnyData() {
         assertThat(reportBuilderSavedReportsPage.doesReportsTableContainsAnyRows()).isTrue();
     }
+
+    @Then("^I assert that ORGUNIT_CODE is restricted to one specific ORGUNIT on CDD Configuration details page$")
+    public void iAssertThatOrgUnitCodeIsRestrictedToOneSpecificOrgUnitOnCddConfigurationDetailsPage() {
+        cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
+        assertThat(cddConfigurationDetailsPage.isOrgUnitCodeRestrictedToOneSpecific()).isTrue();
+    }
 }

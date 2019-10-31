@@ -10,14 +10,25 @@ public class SharedListsManagementPage extends CommonNetRevealPage<SharedListsMa
         return new SharedListsManagementPage().get();
     }
 
-    @FindBy(xpath = "//tr[td[text()=\"En production pour le moment\"]]//a")
+    @FindBy(xpath = "//tr[td[text()=\"Currently in production\"]]//a")
     private WebElement productionConfiguration;
+
+    @FindBy(xpath = "//tr/td/a[contains(text(), 'Next')]")
+    private WebElement nextResultPage;
 
     public void openConfigurationDetails(String id) {
         driver.findElement(By.xpath("//a[text()=\"" + id + "\"]")).click();
     }
 
     public void openNewestConfigurationDetails() {
-        productionConfiguration.click();
+        boolean flag = false;
+        while (!flag) {
+            if (!utils.isElementPresent(productionConfiguration)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+            } else {
+                waits.waitForElementToBeClickableAndClick(productionConfiguration);
+                flag = true;
+            }
+        }
     }
 }
