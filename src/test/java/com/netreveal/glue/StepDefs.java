@@ -1411,9 +1411,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that ORGUNIT_CODE is restricted to one specific ORGUNIT on CDD Configuration details page$")
-    public void iAssertThatOrgUnitCodeIsRestrictedToOneSpecificOrgUnitOnCddConfigurationDetailsPage()
-            throws Exception {
+    public void iAssertThatOrgUnitCodeIsRestrictedToOneSpecificOrgUnitOnCddConfigurationDetailsPage() {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
-        assertThat(cddConfigurationDetailsPage.isOrgUnitCodeRestirctedToOneSpecific()).isTrue();
+        assertThat(cddConfigurationDetailsPage.isOrgUnitCodeRestrictedToOneSpecific()).isTrue();
     }
 }

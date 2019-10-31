@@ -170,7 +170,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         return false;
     }
 
-    public boolean isOrgUnitCodeRestirctedToOneSpecific() {
+    public boolean isOrgUnitCodeRestrictedToOneSpecific() {
         List<WebElement> orgUnits = sharedListDataTable.findElements(By.xpath("//tr/td[3]"));
         for (WebElement orgUnit : orgUnits) {
             if (!orgUnit.getText().equals(orgUnits.get(0).getText())) {
