@@ -3,7 +3,7 @@
 @FiscalFlagChange
 @BGL
 @BGLN
-@EBE000407-215
+@EBE000407-216
 
 Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Description:
@@ -84,11 +84,11 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I am logging out
 
     Examples:
-      | user                 | status                     | assignedTo |
-      | Test L2 Investigator | Suspicious Fact Analysis   | L2         |
-      | Test L2 Investigator | Awaiting information       | L2         |
-      | Test L2 Investigator | Update SAR / Investigation | L2         |
-      | Test L2 Investigator | SAR Ready                  | L2         |
+      | user                 | status                     | assignedTo        |
+      | Test L2 Investigator | Suspicious Fact Analysis   | Demo BGL group L2 |
+      | Test L2 Investigator | Awaiting information       | Demo BGL group L2 |
+      | Test L2 Investigator | Update SAR / Investigation | Demo BGL group L2 |
+      | Test L2 Investigator | SAR Ready                  | Demo BGL group L2 |
 
   Scenario Outline: Fiscal flag change for alerts (21-24)
     When I log into NetReveal as "<user>"
@@ -116,11 +116,11 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I am logging out
 
     Examples:
-      | user                 | status                     | assignedTo |
-      | Test L2 Investigator | Suspicious Fact Analysis   | L2         |
-      | Test L2 Investigator | Awaiting Information       | L2         |
-      | Test L2 Investigator | Update SAR / Investigation | L2         |
-      | Test L2 Investigator | SAR Ready                  | L2         |
+      | user                 | status                     | assignedTo        |
+      | Test L2 Investigator | Suspicious Fact Analysis   | Demo BGL group L2 |
+      | Test L2 Investigator | Awaiting Information       | Demo BGL group L2 |
+      | Test L2 Investigator | Update SAR / Investigation | Demo BGL group L2 |
+      | Test L2 Investigator | SAR Ready                  | Demo BGL group L2 |
 
   Scenario:  Fiscal flag change for cases - linked alert
     When I log into NetReveal as "Test L2 Investigator"
@@ -128,7 +128,7 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
     And I am on All Cases Page and I filter the list with Status "SAR Ready"
-    And I am on All Cases Page and I filter the list with user Assignee "L2"
+    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL group L2"
     And I am on All Cases Page and I select the first not locked case from the list
     Then I am on Case Details Page and I assert that fiscal flag change is not available
     When I am on Case Details page and I select the first alert from Current Alerts
