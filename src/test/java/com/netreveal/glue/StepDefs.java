@@ -550,12 +550,14 @@ public class StepDefs {
         }
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String customer : customerSourceUniqueIdList) {
-            assertThat(databaseConnection
-                    .getCustomerWithSourceUniqueIdFromCustomersTable(customer).matches(customer));
+            databaseConnection.waitForCustomerWithSourceUniqueIdFromCustomersTable(customer);
+            assertThat(databaseConnection.getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(customer))
+                    .isEqualTo(1);
         }
         for (String account : accountSourceUniqueIdList) {
-            assertThat(databaseConnection
-                    .getAccountWithSourceUniqueIdFromAccountsTable(account).matches(account));
+            databaseConnection.waitForAccountWithSourceUniqueIdFromAccountsTable(account);
+            assertThat(databaseConnection.getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(account))
+                    .isEqualTo(1);
         }
     }
 

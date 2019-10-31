@@ -288,34 +288,54 @@ public class DatabaseConnection {
         return resultCount;
     }
 
-    public String getCustomerWithSourceUniqueIdFromCustomersTable(String customerId) throws SQLException {
+    public int getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(String customerId) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "select CUSTOMER_ID from customers "
+        String strSelect = "select count(*) from customers "
                 + "where CUSTOMER_SOURCE_UNIQUE_ID = '"
                 + customerId + "'";
         ResultSet rset = stmt.executeQuery(strSelect);
-        String dbCustomer = null;
+        int dbCustomersCount = 0;
         while (rset.next()) {
-            dbCustomer = rset.getString("CUSTOMER_ID");
+            dbCustomersCount = rset.getInt("COUNT(*)");
         }
         closeConnection();
-        return dbCustomer;
+        return dbCustomersCount;
     }
 
-    public String getAccountWithSourceUniqueIdFromAccountsTable(String accountId) throws SQLException {
+    public int getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(String accountId) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "select ACCOUNT_ID from accounts "
+        String strSelect = "select count(*) from accounts "
                 + "where ACCOUNT_SOURCE_UNIQUE_ID = '"
                 + accountId + "'";
         ResultSet rset = stmt.executeQuery(strSelect);
-        String dbAccount = null;
+        int dbAccountsCount = 0;
         while (rset.next()) {
-            dbAccount = rset.getString("ACCOUNT_ID");
+            dbAccountsCount = rset.getInt("COUNT(*)");
         }
         closeConnection();
-        return dbAccount;
+        return dbAccountsCount;
+    }
+
+    public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) throws SQLException {
+        long waitTime = 3_600_000;
+        long timeout = System.currentTimeMillis() + waitTime;
+        while (System.currentTimeMillis() < timeout) {
+            if (getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(customerId) > 0) {
+                break;
+            }
+        }
+    }
+
+    public void waitForAccountWithSourceUniqueIdFromAccountsTable(String accountId) throws SQLException {
+        long waitTime = 3_600_000;
+        long timeout = System.currentTimeMillis() + waitTime;
+        while (System.currentTimeMillis() < timeout) {
+            if (getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(accountId) > 0) {
+                break;
+            }
+        }
     }
 
     public String getWLMRealTimeAlertStatusFromDb(String alertsID) throws SQLException {
