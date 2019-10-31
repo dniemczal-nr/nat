@@ -115,4 +115,12 @@ public class Config {
     public static String getUserDataSmAdminPassword() {
         return getProperty(sUserDataSmAdminPassword, false);
     }
+
+    public static String getUserDataQaTestUserUsername() {
+        return getProperty(sUserDataQaTestUserUsername, false);
+    }
+
+    public static String getUserDataQaTestUserPassword() {
+        return getProperty(sUserDataQaTestUserPassword, false);
+    }
 }

@@ -108,6 +108,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
                         Config.getUserDataSmAdminPassword());
                 break;
+            case "qatestuser":
+                loginPage.loginToNetReveal(Config.getUserDataQaTestUserUsername(),
+                        Config.getUserDataQaTestUserPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
@@ -1414,5 +1418,11 @@ public class StepDefs {
     public void iAssertThatOrgUnitCodeIsRestrictedToOneSpecificOrgUnitOnCddConfigurationDetailsPage() {
         cddConfigurationDetailsPage = CddConfigurationDetailsPage.initCddConfigurationDetailsPage();
         assertThat(cddConfigurationDetailsPage.isOrgUnitCodeRestrictedToOneSpecific()).isTrue();
+    }
+
+    @When("^I select \"(.*)\" view on All Alerts screen$")
+    public void iSelectViewOnAllAlertsScreen(String viewType) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseView(viewType);
     }
 }
