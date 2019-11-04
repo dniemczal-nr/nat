@@ -90,6 +90,7 @@ Feature: Priority flag change for cases (Suspicious Fact Analysis)
       | Test L2 Investigator | Update SAR / Investigation | Demo BGL group L2 |
       | Test L2 Investigator | SAR Ready                  | Demo BGL group L2 |
 
+  @EBE000407-236
   Scenario Outline: Fiscal flag change for alerts (21-24)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
