@@ -23,8 +23,12 @@ import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
+import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
+import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
+import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
+import com.netreveal.support.Workflows;
 import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -50,6 +54,9 @@ public class StepDefs {
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
+    private AssignAlertFindUserPage assignAlertFindUserPage;
+    private AssignAlertSelectReasonAndCommentPage assignAlertSelectReasonAndCommentPage;
+    private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private AssociatedPartiesPage associatedPartiesPage;
     private AssociatedPartiesDetailsPage associatedPartiesDetailsPage;
     private CaseDetailsPage caseDetailsPage;
@@ -84,6 +91,7 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
+    private Workflows workflows;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1424,5 +1432,41 @@ public class StepDefs {
     public void iSelectViewOnAllAlertsScreen(String viewType) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseView(viewType);
+    }
+
+    @When("^I select check box for first alert in Matching Alerts section on All Alerts$")
+    public void iSelectCheckBoxForFirstAlertInMatchingAlertsSectionOnAllAlerts() {
+        allAlertsPage.selectCheckBoxForFirstAlert();
+    }
+
+    @When("^I click on Assign button on All Alerts page$")
+    public void iClickOnAssignButtonOnAllAlertsPage() {
+        allAlertsPage.clickOnAssignButton();
+    }
+
+    @When("^I am searching and selecting user \"(.*)\" on Assign Alert workflow$")
+    public void iAmSearchingAndSelectingUserOnAssignAlertWorkflow(String nameOfUser) {
+        assignAlertFindUserPage = AssignAlertFindUserPage.initAssignAlertFindUserPage();
+        assignAlertFindUserPage.findAndSelectUser(nameOfUser);
+    }
+
+    @When("^I am entering a comment \"(.*)\" and submitting on Assign Alert workflow$")
+    public void iAmEnteringACommentAndSubmittingOnAssignAlertWorkflow(String text) {
+        assignAlertSelectReasonAndCommentPage =
+                AssignAlertSelectReasonAndCommentPage.initAssignAlertSelectReasonAndCommentPage();
+        assignAlertSelectReasonAndCommentPage.enterCommentAndClickSaveButton(text);
+    }
+
+    @When("^I am entering email address \"(.*)\" and sending a test message on Assign Alert workflow$")
+    public void iAmEnteringEmailAddressAndSendingATestMessageOnAssignAlertWorkflow(String email) {
+        assignAlertSendEmailPage = AssignAlertSendEmailPage.initAssignAlertSendEmailPage();
+        assignAlertSendEmailPage.enterEmailAddress(email);
+        assignAlertSendEmailPage.fillEmailBodyWithSampleText();
+        assignAlertSendEmailPage.clickSendButton();
+    }
+
+    @Then("^I assert that workflow action is completed successfully$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfully() {
+        assertThat(workflows.isWorkflowActionSuccessPresent()).isTrue();
     }
 }
