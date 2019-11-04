@@ -18,7 +18,6 @@ Feature: L2 Investigator - Create Manual Alert
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
-    #todo: lw0: domain list check and confirmation
     Then I assert that domain dropdown does not contain options:
       | CA - Non Sensitive |
       | CA - Sensitive     |
