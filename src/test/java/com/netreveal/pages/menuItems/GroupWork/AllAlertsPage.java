@@ -493,7 +493,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         By rowsSelector = By.xpath("//tr[@role = 'row' and @class]");
         try {
             List<WebElement> rowsList = driver.findElements(rowsSelector);
-            return rowsList.size() > 0;
+            return !rowsList.isEmpty();
         } catch (Exception e) {
             throw new NoSuchElementException(e.toString());
         }

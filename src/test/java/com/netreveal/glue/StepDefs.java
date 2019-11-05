@@ -1432,8 +1432,8 @@ public class StepDefs {
         allAlertsPage.chooseView(viewType);
     }
 
-    @When("^I select check box for first alert in Matching Alerts section on All Alerts$")
-    public void iSelectCheckBoxForFirstAlertInMatchingAlertsSectionOnAllAlerts() {
+    @When("^I select check box for first alert in Matching Alerts section on All Alerts Page$")
+    public void iSelectCheckBoxForFirstAlertInMatchingAlertsSectionOnAllAlertsPage() {
         allAlertsPage.selectCheckBoxForFirstAlert();
     }
 
