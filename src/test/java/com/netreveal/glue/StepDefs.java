@@ -28,7 +28,6 @@ import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndComme
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
-import com.netreveal.support.Workflows;
 import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -91,7 +90,6 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
-    private Workflows workflows;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1467,6 +1465,6 @@ public class StepDefs {
 
     @Then("^I assert that workflow action is completed successfully$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfully() {
-        assertThat(workflows.isWorkflowActionSuccessPresent()).isTrue();
+        assertThat(allAlertsPage.isWorkflowActionSuccessPresent()).isTrue();
     }
 }

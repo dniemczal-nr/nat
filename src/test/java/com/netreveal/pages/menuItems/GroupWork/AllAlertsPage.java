@@ -140,6 +140,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "INS_AlertsSearchResultsINS_AssignAlert_38_spanicon")
     private WebElement assignButton;
 
+    @FindBy (xpath = "//div[@class = 'success' "
+            + "and contains(normalize-space(text()), 'CFG-20009 - Workflow action completed.')]")
+    private WebElement workflowActionSuccess;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -470,7 +474,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectCheckBoxForFirstAlert() {
-        WebElement firstRowXpath = driver.findElement(By.xpath("//input[@value = '1000']"));
+        if (!processingField.isDisplayed()) {
+            waits.waitForElementVisibility(processingField);
+            waits.waitForElementInvisibility(processingField);
+        } else {
+            waits.waitForElementInvisibility(processingField);
+        }
+
+        WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
         if (checkIfAnyAlertsAreFound()) {
             waits.waitForElementToBeClickableAndClick(firstRowXpath);
         } else {
@@ -479,12 +490,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private boolean checkIfAnyAlertsAreFound() {
-        By rowsSelector = By.xpath("//tr[contains(@id, '100')]");
-        List<WebElement> rowsList = driver.findElements(rowsSelector);
-        return rowsList.size() > 0;
+        By rowsSelector = By.xpath("//tr[@role = 'row' and @class]");
+        try {
+            List<WebElement> rowsList = driver.findElements(rowsSelector);
+            return rowsList.size() > 0;
+        } catch (Exception e) {
+            throw new NoSuchElementException(e.toString());
+        }
     }
 
     public void clickOnAssignButton() {
         waits.waitForElementToBeClickableAndClick(assignButton);
+    }
+
+    public boolean isWorkflowActionSuccessPresent() {
+        try {
+            waits.waitForElementVisibility(workflowActionSuccess);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
