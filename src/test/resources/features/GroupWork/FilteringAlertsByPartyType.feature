@@ -4,7 +4,7 @@
 @NetReveal
 @NetRevealAxa
 @NetRevealNonSanity
-@P3
+@P4
 
 Feature: Filtering alerts by party type on All Alerts screen
 

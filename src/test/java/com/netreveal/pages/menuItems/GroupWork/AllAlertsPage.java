@@ -137,6 +137,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
     private WebElement expandViewDropDownButton;
 
+    @FindBy(id = "INS_AlertsSearchResultsINS_AssignAlert_38_spanicon")
+    private WebElement assignButton;
+
+    @FindBy (xpath = "//div[@class = 'success' "
+            + "and contains(normalize-space(text()), 'CFG-20009 - Workflow action completed.')]")
+    private WebElement workflowActionSuccess;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -464,5 +471,44 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 "//span[text() = '" + viewType + "']/ancestor::a[@id='EIM_buttonSection_14_context_alert"
                         + "INS_ContextSwitch_Alert_INSEIM_Toolbar_Item_ContextSwitch_Alert50']";
         driver.findElement(By.xpath(xpathToView)).click();
+    }
+
+    public void selectCheckBoxForFirstAlert() {
+        if (!processingField.isDisplayed()) {
+            waits.waitForElementVisibility(processingField);
+            waits.waitForElementInvisibility(processingField);
+        } else {
+            waits.waitForElementInvisibility(processingField);
+        }
+
+        WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
+        if (checkIfAnyAlertsAreFound()) {
+            waits.waitForElementToBeClickableAndClick(firstRowXpath);
+        } else {
+            System.out.println("No rows found.");
+        }
+    }
+
+    private boolean checkIfAnyAlertsAreFound() {
+        By rowsSelector = By.xpath("//tr[@role = 'row' and @class]");
+        try {
+            List<WebElement> rowsList = driver.findElements(rowsSelector);
+            return !rowsList.isEmpty();
+        } catch (Exception e) {
+            throw new NoSuchElementException(e.toString());
+        }
+    }
+
+    public void clickOnAssignButton() {
+        waits.waitForElementToBeClickableAndClick(assignButton);
+    }
+
+    public boolean isWorkflowActionSuccessPresent() {
+        try {
+            waits.waitForElementVisibility(workflowActionSuccess);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
