@@ -21,7 +21,11 @@ public class SearchUserPage extends CommonNetRevealPage<SearchUserPage> {
 
     public void searchForAndSelectTheUser(String user) {
         waits.waitForElementVisibility(nameTextInput);
-        nameTextInput.sendKeys(user.substring(0, 30) + "*");
+        if (user.length() > 32) {
+            nameTextInput.sendKeys(user.substring(0, 30) + "*");
+        } else {
+            nameTextInput.sendKeys(user);
+        }
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementVisibility(matchingUsersTabBody);
         waits.waitForElementToBeClickableAndClick(

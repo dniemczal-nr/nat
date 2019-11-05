@@ -20,11 +20,11 @@ Feature: L1 support assign action
     And I provide reason and comment and click save button:
       | Reason  | Other    |
       | Comment | AutoTest |
-    And I am on Search User Page and I select "Demo L1 Analyst Commercial"
+    And I am on Search User Page and I select "Demo BGL group L1 Analyst Commercial"
     Then I am on Alert Details Page and I see success label
     And I assert that the alert properties are correct:
-      | Status      | Assigned                   |
-      | Assigned To | Demo L1 Analyst Commercial |
+      | Status      | Assigned                             |
+      | Assigned To | Demo BGL group L1 Analyst Commercial |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Assign                               |
       | PerformedBy | Demo BGL group L1 Support Commercial |

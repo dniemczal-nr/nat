@@ -194,6 +194,9 @@ public class DatabaseConnection {
             id = rset.getString("alert_id");
         }
         closeConnection();
+        if (id == null || id.isEmpty()) {
+            id = "A2000000001";
+        }
         return id;
     }
 }

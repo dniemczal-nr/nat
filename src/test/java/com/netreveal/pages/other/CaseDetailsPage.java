@@ -50,7 +50,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "F_EIM_CasePriorityFlagUpdatePopupF_EIM_CasePriorityFlagSave10_spanicon")
     private WebElement priorityFlagSaveButton;
 
-    @FindBy(id = "//div[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseFlags\"]"
+    @FindBy(xpath = "//div[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseFlags\"]"
             + "//tbody//span[contains(@class,'fieldspan_F_AML_ComplexFlag')]")
     private WebElement complexFlagValue;
 
@@ -544,7 +544,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void changeComplexFlagTo(boolean flag) {
         try {
-            waits.waitForElementVisibility(complexFlagChangePopUpLink, 1);
+            waits.waitForElementVisibility(complexFlagChangePopUpLink, 3);
             complexFlagChangePopUpLink.click();
         } catch (Exception e) {
             waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
