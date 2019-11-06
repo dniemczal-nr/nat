@@ -3,8 +3,10 @@ package com.netreveal.support;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import static com.util.Config.*;
+import static org.awaitility.Awaitility.await;
 
 public class DatabaseConnection {
 
@@ -319,23 +321,17 @@ public class DatabaseConnection {
     }
 
     public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) throws SQLException {
-        long waitTime = 3_600_000;
-        long timeout = System.currentTimeMillis() + waitTime;
-        while (System.currentTimeMillis() < timeout) {
-            if (getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(customerId) > 0) {
-                break;
-            }
-        }
+        await()
+                .atMost(1, TimeUnit.HOURS)
+                .pollDelay(30, TimeUnit.SECONDS)
+                .until(() -> getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(customerId) > 0);
     }
 
     public void waitForAccountWithSourceUniqueIdFromAccountsTable(String accountId) throws SQLException {
-        long waitTime = 3_600_000;
-        long timeout = System.currentTimeMillis() + waitTime;
-        while (System.currentTimeMillis() < timeout) {
-            if (getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(accountId) > 0) {
-                break;
-            }
-        }
+        await()
+                .atMost(1, TimeUnit.HOURS)
+                .pollDelay(30, TimeUnit.SECONDS)
+                .until(() -> getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(accountId) > 0);
     }
 
     public String getWLMRealTimeAlertStatusFromDb(String alertsID) throws SQLException {

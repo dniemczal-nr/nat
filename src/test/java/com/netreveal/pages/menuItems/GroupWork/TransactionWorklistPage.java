@@ -2,7 +2,6 @@ package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.DatabaseConnection;
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -93,7 +92,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public List<WebElement> getListOfCheckNameFieldValues() {
-        Utils utils = new Utils();
         utils.maximiseSection(getAllMatchesSection);
         waits.waitForElementVisibility(highlightedText);
         return allMatchesSection.findElements(By

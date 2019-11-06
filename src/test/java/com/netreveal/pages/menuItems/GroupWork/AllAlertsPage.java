@@ -3,7 +3,6 @@ package com.netreveal.pages.menuItems.GroupWork;
 import com.netreveal.pages.AlertDetailsWlmSwiftPage;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -196,7 +195,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement alertsTable = getAlertsTableByView(getActualViewName());
         waitForProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
-        Utils utils = new Utils();
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"ALERT_IDENTIFIER\")]/a"));
     }
 

@@ -32,9 +32,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.*;
+import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
     private AccountsPage accountsPage;
@@ -465,13 +467,10 @@ public class StepDefs {
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         List<String> expectedChecks = table.asList(String.class);
-        long waitTime = 60_000;
-        long timeout = System.currentTimeMillis() + waitTime;
-        while (System.currentTimeMillis() < timeout) {
-            if (!databaseConnection.getSepaBatchAlertCheckNameFromDb(filename).isEmpty()) {
-                break;
-            }
-        }
+        await()
+                .atMost(1, TimeUnit.HOURS)
+                .pollDelay(30, TimeUnit.SECONDS)
+                .until(() -> !databaseConnection.getSepaBatchAlertIndexNameFromDb(filename).isEmpty());
         List<String> alertsChecks = databaseConnection.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
             assertThat(result).matches(index);
