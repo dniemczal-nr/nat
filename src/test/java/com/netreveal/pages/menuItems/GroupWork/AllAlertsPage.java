@@ -511,4 +511,22 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             return false;
         }
     }
+
+    public void iOpenAlertDetailsForAlertWithId(String alertId) {
+        String path = "//a[contains(text(), '" + alertId + "')]";
+        try {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        } catch (Exception e) {
+            throw new NoSuchElementException(e.toString());
+        }
+    }
+
+    public void iOpenAlertDetailsForFirstAlertFromList() {
+        String path = "(//tr[@role = 'row' and @class]/child::td/a)[1]";
+        try {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        } catch (Exception e) {
+            throw new NoSuchElementException(e.toString());
+        }
+    }
 }

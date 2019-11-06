@@ -79,6 +79,7 @@ public class StepDefs {
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
+    private CustomerOperationsPage customerOperationsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
@@ -1432,7 +1433,7 @@ public class StepDefs {
         allAlertsPage.chooseView(viewType);
     }
 
-    @When("^I select check box for first alert in Matching Alerts section on All Alerts Page$")
+    @When("^I select check box for first alert in Matching Alerts section on All Alerts page$")
     public void iSelectCheckBoxForFirstAlertInMatchingAlertsSectionOnAllAlertsPage() {
         allAlertsPage.selectCheckBoxForFirstAlert();
     }
@@ -1466,5 +1467,34 @@ public class StepDefs {
     @Then("^I assert that workflow action is completed successfully$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfully() {
         assertThat(allAlertsPage.isWorkflowActionSuccessPresent()).isTrue();
+    }
+
+    @When("^I go to details of alert: \"(.*)\" on All Alerts page$")
+    public void iGoToDetailsOfAlertOnAllAlertsPage(String alertId) {
+        allAlertsPage.iOpenAlertDetailsForAlertWithId(alertId);
+    }
+
+    @When("^I click on Operations button on Alert Details page$")
+    public void iClickOnOperationsButtonOnAlertDetailsPage() {
+        amlAlertDetailsPage.clickOnOperationsButton();
+    }
+
+    @When("^I go to details of alert from first row on All Alerts page$")
+    public void iGoToDetailsOfAlertFromFirstRowOnAllAlertsPage() {
+        allAlertsPage.iOpenAlertDetailsForFirstAlertFromList();
+    }
+
+    @When("^I click on first operation ID link on Alert Details page$")
+    public void iClickOnFirstOperationIDLinkOnAlertDetailsPage() {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.clickOnFirstOperationIdLink();
+    }
+
+    @Then("^I assert that drop down contains option with text on Operation Summary page$")
+    public void iAssertThatDropDownContainsOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        customerOperationsPage = CustomerOperationsPage.initCustomerOperationsPage();
+        assertThat(customerOperationsPage.checkIfDropDownContainsOption(list)).isTrue();
     }
 }
