@@ -300,16 +300,16 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             return alertIsVisible;
         }
 
-        public String selectTheFirstAlertFromNewAlertsL1Tab () throws Exception {
-            List<WebElement> alerts = newAlertsL1TabBody.findElements(
-                    By.xpath("tr/td[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
-            if (alerts.isEmpty()) {
-                throw new Exception("ERROR: New Alerts L1 table contains no alerts or the program couldn't find any!");
-            }
-            String alertId = alerts.get(0).getText();
-            alerts.get(0).click();
-            return alertId;
+    public String selectTheFirstAlertFromNewAlertsL1Tab() throws Exception {
+        List<WebElement> alerts = newAlertsL1TabBody.findElements(
+                By.xpath(".//td[@class='cell_F_AML_HomePageAlertIdentifier']/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("ERROR: New Alerts L1 table contains no alerts or the program couldn't find any!");
         }
+        String alertId = alerts.get(0).getText();
+        alerts.get(0).click();
+        return alertId;
+    }
 
         public boolean isAlertDisplayedCorrectly (String alertId, String tab) throws Exception {
             switch (tab.toLowerCase()) {

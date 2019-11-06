@@ -45,13 +45,13 @@ Feature: Complex flag change for cases
     And I am logging out
 
     Examples:
-      | user                        | caseStatus               | assignedTo |
-      | Test L2 Investigator        | Under Investigation      | L2         |
-      | Test L2 Investigator        | Suspicious Fact Analysis | L2         |
-      | Test L2 Investigator        | Awaiting Information     | L2         |
-      | Test L2 Investigator        | SAR Ready                | L2         |
-      | Test L2 Senior Investigator | 4 Eye                    | L2         |
-      | Test L3 Investigator        | SAR Review               | L3         |
+      | user                        | caseStatus               | assignedTo        |
+      | Test L2 Investigator        | Under Investigation      | Demo BGL group L2 |
+      | Test L2 Investigator        | Suspicious Fact Analysis | Demo BGL group L2 |
+      | Test L2 Investigator        | Awaiting Information     | Demo BGL group L2 |
+      | Test L2 Investigator        | SAR Ready                | Demo BGL group L2 |
+      | Test L2 Senior Investigator | 4 Eye                    | Demo BGL group L2 |
+      | Test L3 Investigator        | SAR Review               | Demo BGL group L3 |
 
 
 

@@ -13,21 +13,19 @@ Feature: L2 Investigator - Create Manual Alert
     Given I open NetReveal Environment
 
   Scenario: L2 Investigator - Create Manual Alert - Assert domain options
-    #todo: lw0: user correction
     When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
-    #todo: lw0: domain list check and confirmation
     Then I assert that domain dropdown does not contain options:
       | CA - Non Sensitive |
       | CA - Sensitive     |
     Then I assert that domain dropdown contains only options:
-      | UAR - External trigger |
-      | UAR - Other Department |
+      | External Triggers      |
       | UAR - Escalated BH     |
-      | UAR - Spontaneous      |
+      | UAR - Other Department |
+      | UAR Spontaneous        |
     And I am on Main Menu
     And I am logging out
 
