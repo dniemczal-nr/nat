@@ -320,14 +320,14 @@ public class DatabaseConnection {
         return dbAccountsCount;
     }
 
-    public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) throws SQLException {
+    public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) {
         await()
                 .atMost(1, TimeUnit.HOURS)
                 .pollDelay(30, TimeUnit.SECONDS)
                 .until(() -> getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(customerId) > 0);
     }
 
-    public void waitForAccountWithSourceUniqueIdFromAccountsTable(String accountId) throws SQLException {
+    public void waitForAccountWithSourceUniqueIdFromAccountsTable(String accountId) {
         await()
                 .atMost(1, TimeUnit.HOURS)
                 .pollDelay(30, TimeUnit.SECONDS)

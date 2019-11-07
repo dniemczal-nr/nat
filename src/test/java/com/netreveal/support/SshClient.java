@@ -49,25 +49,11 @@ public class SshClient {
         try {
             ssh.authPassword(username, password);
             SFTPClient sftpClient = ssh.newSFTPClient();
-
             await()
                     .atMost(1, TimeUnit.HOURS)
                     .pollDelay(30, TimeUnit.SECONDS)
                     .until(() -> sftpClient.ls(batchDirectory, (resource) -> resource.getName().contains(filename))
                             .isEmpty());
-
-        //            long waitTime = 3_600_000;
-        //            long timeout = System.currentTimeMillis() + waitTime;
-        //            while (System.currentTimeMillis() < timeout) {
-        //                List<RemoteResourceInfo> files =
-        //                        sftpClient.ls(batchDirectory, (resource) -> resource.getName().contains(filename));
-        //                if (files.isEmpty()) {
-        //                    break;
-        //
-        //                }
-        //            }
-
-
         } finally {
             ssh.disconnect();
             ssh.close();

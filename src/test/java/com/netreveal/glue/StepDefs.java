@@ -506,6 +506,12 @@ public class StepDefs {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         int desiredNumberOfResults = 1;
         for (Map<String, String> element : data) {
+            await()
+                    .atMost(10, TimeUnit.MINUTES)
+                    .pollDelay(30, TimeUnit.SECONDS)
+                    .until(() -> databaseConnection
+                            .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
+                                    element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == desiredNumberOfResults);
             assertThat(databaseConnection
                     .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
                             element.get("CHECK_TIME_PERIOD"), element.get("VALID"))).isEqualTo(desiredNumberOfResults);
