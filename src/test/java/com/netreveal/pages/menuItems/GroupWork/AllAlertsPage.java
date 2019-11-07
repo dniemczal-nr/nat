@@ -164,8 +164,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      * @param mapList
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
-        expandLinkedToLabel();
         expandSupplementaryAttributesLabel();
+        expandLinkedToLabel();
         try {
             for (Map<String, String> aList : mapList) {
                 String field = aList.get("field");
@@ -509,6 +509,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             return true;
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    public void iOpenAlertDetailsForAlertWithId(String alertId) {
+        String path = "//a[contains(text(), '" + alertId + "')]";
+        try {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        } catch (Exception e) {
+            throw new NoSuchElementException(e.toString());
+        }
+    }
+
+    public void iOpenAlertDetailsForFirstAlertFromList() {
+        String path = "(//tr[@role = 'row' and @class]/child::td/a)[1]";
+        try {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        } catch (Exception e) {
+            throw new NoSuchElementException(e.toString());
         }
     }
 }
