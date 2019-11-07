@@ -581,7 +581,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return driver.findElements(By.xpath("//tr[contains(@class,\"DTTT_selected selected\")]"));
     }
 
-    public String getAssignedAlertAssignee(String alertId) {
+    public String getUserAssignedToAlert(String alertId) {
         String viewName = getActualViewName();
         WebElement alertsTable = getAlertsTableByView(viewName);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));

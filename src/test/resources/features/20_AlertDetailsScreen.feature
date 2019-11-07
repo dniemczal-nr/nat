@@ -143,10 +143,10 @@ Feature: 20 Alert Details Screen
     And I go to Alert Details tab
     And I note down opened alertID
     And I provide outcome "Escalate to L2" for all matches
-    Then I see "Escalate" button in Key Actions section on Alert Details Screen
+    Then I see "Escalate" button in Key Actions section on Alert Details screen
     When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
-    Then The alert I've changed the status for is in status "<Status After>"
+    Then I assert that changed alert has now status "<Status After>"
     And I am on Main Menu
     And I log out
 
@@ -228,17 +228,17 @@ Feature: 20 Alert Details Screen
     Then I see "Release" button in Key Actions section on Alert Details screen
     When I go to EIM: screen by clicking on "Release" button
     And I select Get next alert Action on Save and save changes
-    And The alert I've changed the status for is in status "<Status After>"
+    Then I assert that changed alert has now status "<Status After>"
     And I am on Main Menu
     And I log out
 
     Examples:
       | User                                          | Status Before    | Status After     |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Released         |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Released         |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
-      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Released         |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Released         |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
 
   @ignore
   @20-14
@@ -269,7 +269,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
-    Then I cannot see "<Button>" button in Key Actions sections on Alert Details Screen
+    Then I cannot see "<Button>" button in Key Actions sections on Alert Details screen
     And I am on Main Menu
     And I log out
 

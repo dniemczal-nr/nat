@@ -318,7 +318,7 @@ public class DatabaseConnection {
         return dbAccount;
     }
 
-    public String getWLMRealTimeAlertStatusFromDb(String alertsID) throws SQLException {
+    public String getWlmRealTimeAlertStatusFromDb(String alertsID) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "select ws.name from alert_header ah, workflow_statuses ws "

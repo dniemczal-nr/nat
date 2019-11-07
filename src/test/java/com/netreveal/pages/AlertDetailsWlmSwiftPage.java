@@ -122,25 +122,19 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public boolean isKeyActionButtonDisplayedOnTopSection(String buttonText) {
         waits.waitForElementVisibility(topKeyActionSection);
         try {
-            return topKeyActionSection.findElement(By.linkText(buttonText)).isDisplayed();
+            return utils.isElementPresent(topKeyActionSection.findElement(By.linkText(buttonText)));
         } catch (Exception e) {
             return false;
         }
     }
 
     public boolean isKeyActionButtonDisplayedOnBottomSection(String buttonText) {
-        boolean isDisplayed;
-        if (utils.isElementPresent(bottomKeyActionSection)) {
-            waits.waitForElementVisibility(bottomKeyActionSection);
-            try {
-                isDisplayed = bottomKeyActionSection.findElement(By.linkText(buttonText)).isDisplayed();
-            } catch (Exception e) {
-                isDisplayed = false;
-            }
-        } else {
-            isDisplayed = false;
+        waits.waitForElementVisibility(bottomKeyActionSection);
+        try {
+            return utils.isElementPresent(bottomKeyActionSection.findElement(By.linkText(buttonText)));
+        } catch (Exception e) {
+            return false;
         }
-        return isDisplayed;
     }
 
     public String getAssignedToValue() {
@@ -211,14 +205,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     @Override
     public void clickKeyActionButton(String buttonText) {
-        if (utils.isElementPresent(bottomKeyActionSection)) {
-            waits.waitForElementVisibility(bottomKeyActionSection);
-            bottomKeyActionSection.findElement(By.linkText(buttonText)).click();
-        } else {
-            maximizeSection("top key section");
-            waits.waitForElementVisibility(topKeyActionSection);
-            topKeyActionSection.findElement(By.linkText(buttonText)).click();
-        }
+        waits.waitForElementVisibility(bottomKeyActionSection);
+        bottomKeyActionSection.findElement(By.linkText(buttonText)).click();
     }
 
     @Override
