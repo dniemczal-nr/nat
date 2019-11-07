@@ -18,6 +18,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     // AML__iAlertDetails_Manual_v32 -----------------------------------------------------------------------------------
+    @FindBy(xpath = "//div[@class='warning' and contains(text(),'EPF-00001')"
+            + " and contains(text(), 'You need to be assigned to alert in order to perform this action')]")
+    private WebElement alertEditionWarningLabel;
+
     @FindBy(xpath = "//div[@class='success' and contains(text(),'CFG-20009')"
             + " and contains(text(), 'Workflow action completed')]")
     private WebElement successLabel;
@@ -36,6 +40,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//a[@id=\"AML__PeopleAndDates_RO_v32\"]/img")
     private WebElement peopleAndDateSubsectionExpander;
+
+    @FindBy(xpath = "//a[@id=\"AML__iAlertDetails_ManualAlert_FlagsAndTypes\"]/img")
+    private WebElement flagsAndTypesSubsectionExpander;
 
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
     private WebElement alertAssignee;
@@ -81,6 +88,48 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML__SMAlertQANarrativeAML_QAPerformed(QA)(Reopen)2_spanicon")
     private WebElement qaPerformedButton;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_PriorityFlag ')]")
+    private WebElement alertPriorityFlag;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_RAPATFlag ')]")
+    private WebElement alertRapatFlag;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_TF_Flag ')]")
+    private WebElement alertTfFlag;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_FSIncidentFlag ')]")
+    private WebElement alertFsFlag;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight captionspan_BGL_EIM_BranchResult')]")
+    private WebElement alertBranch;
+
+    @FindBy(xpath = "//a[contains(@id, 'TFFlagUpdatePopup')]")
+    private WebElement updateTfFlagPopupImage;
+
+    @FindBy(id = "F_AML_AlertTFFlagUpdatePopup")
+    private WebElement updateTfFlagPopup;
+
+    @FindBy(id = "F_AML_AlertTFFlagUpdatePopupEIM_CustomerPersonalPEPSave_1_110_spanicon")
+    private WebElement updateTfFlagSaveButton;
+
+    @FindBy(id = "F_AML_AlertTFFlagUpdatePopup__TF_FLAG")
+    private WebElement tfFlagDropDown;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_Fiscal_Flag ')]")
+    private WebElement alertFiscalFlag;
+
+    @FindBy(xpath = "//a[contains(@id, 'FiscalFlagUpdatePopup')]")
+    private WebElement updateFiscalFlagPopupImage;
+
+    @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopup")
+    private WebElement updateFiscalFlagPopup;
+
+    @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopupEIM_CustomerPersonalPEPSave_1_110_spanicon")
+    private WebElement updateFiscalFlagSaveButton;
+
+    @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopup__TF_FLAG")
+    private WebElement fiscalFlagDropDown;
+
     @FindBy(xpath = "//span[contains(@id,'F_AML_AlertAssign') and contains(@id,'_spanicon')]")
     private WebElement assignKeyActionButton;
 
@@ -114,6 +163,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_BGL_EIM_BranchResult ')]")
     private WebElement branch;
+
+    @FindBy(id = "F_AML_uRequestForInfo_spanicon")
+    private WebElement requestInformationButton;
+
+    @FindBy(id = "F_AML_uInfoReceived_spanicon")
+    private WebElement infoResultButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32__AML__AlertDescription_Edit_v32")
+    private WebElement descriptionTextarea;
 
     // EIM_Alert_AuditLog ----------------------------------------------------------------------------------------------
     @FindBy(id = "EIM_AlertAuditLogs__ACTION")
@@ -186,6 +247,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(qaReviewTextArea);
         qaReviewTextArea.clear();
         qaReviewTextArea.sendKeys(analysisNote);
+    }
+
+    public String getNoteFromAnalysisTextarea() {
+        waits.waitForElementVisibility(qaReviewTextArea);
+        return qaReviewTextArea.getText();
     }
 
     public void saveAnalysisNote() {
@@ -284,6 +350,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public String getAlertBranch() {
+        try {
+            waits.waitForElementVisibility(alertBranch, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+            waits.waitForElementVisibility(alertBranch);
+        }
+        return alertBranch.getText();
+    }
+
     public String getCaseName() {
         try {
             return linkToCaseName.getText();
@@ -308,19 +384,39 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    /**
+     * method that verify Properties on CaseDetailsPages
+     *
+     * @param expectedData Description is a Map containing property name and value
+     */
     public boolean verifyAlertProperties(Map<String, String> expectedData) throws Exception {
         changeToAlertManagementTab();
         boolean alertCorrect = true;
         for (String key : expectedData.keySet()) {
             switch (key.toLowerCase()) {
                 case "status":
-                    alertCorrect = alertCorrect && verifyAlertStatus(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertStatus, expectedData.get(key));
                     break;
                 case "assigned to":
-                    alertCorrect = alertCorrect && verifyAlertAssignee(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertAssignee, expectedData.get(key));
                     break;
                 case "type/sub-type":
-                    alertCorrect = alertCorrect && verifyAlertTypeSubtype(expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertTypeSubtype, expectedData.get(key));
+                    break;
+                case "rapat flag":
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertRapatFlag, expectedData.get(key));
+                    break;
+                case "priority flag":
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertPriorityFlag, expectedData.get(key));
+                    break;
+                case "tf flag":
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertTfFlag, expectedData.get(key));
+                    break;
+                case "fiscal flag":
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertFiscalFlag, expectedData.get(key));
+                    break;
+                case "fs incident flag":
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertFsFlag, expectedData.get(key));
                     break;
                 default:
                     throw new Exception("Exception: Property not recognised!");
@@ -329,24 +425,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return alertCorrect;
     }
 
-    private boolean verifyAlertStatus(String expectedStatus) {
-        waits.waitForElementVisibility(alertStatus);
-        return alertStatus.getText().matches(expectedStatus);
-    }
-
-    private boolean verifyAlertAssignee(String expectedAssignee) {
+    private boolean verifyAlertProperty(WebElement propertyType,String flagExpectedValue) {
         try {
-            waits.waitForElementVisibility(alertAssignee, 1);
+            waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
         }
-        waits.waitForElementVisibility(alertAssignee);
-        return alertAssignee.getText().matches(expectedAssignee);
-    }
-
-    private boolean verifyAlertTypeSubtype(String expectedType) {
-        waits.waitForElementVisibility(alertTypeSubtype);
-        return alertTypeSubtype.getText().matches(expectedType);
+        waits.waitForElementVisibility(propertyType);
+        return propertyType.getText().matches(flagExpectedValue);
     }
 
     public void clickCloseAlertKeyActionButton() {
@@ -401,6 +487,82 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(assignKeyActionButton);
     }
 
+    public void clickRequestInformationButton() {
+        waits.waitForElementToBeClickableAndClick(requestInformationButton);
+    }
+
+    public void clickInfoResultButton() {
+        waits.waitForElementToBeClickableAndClick(infoResultButton);
+    }
+
+    public void clickAssignToMeKeyActionButton() {
+        waits.waitForElementToBeClickableAndClick(assignToMeKeyActionButton);
+    }
+
+    public void editProperties(Map<String, String> elements) throws Exception  {
+        for (String key : elements.keySet()) {
+            switch (key.toLowerCase()) {
+                case "tf flag":
+                    changeTfFlag(elements.get(key));
+                    break;
+                case "fiscal flag":
+                    changeFiscalFlag(elements.get(key));
+                    break;
+                default:
+                    throw new Exception("Exception: Element not recognised!");
+            }
+        }
+    }
+
+    private void changeTfFlag(String value) {
+        try {
+            waits.waitForElementVisibility(alertTfFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertTfFlag);
+        waits.waitForElementToBeClickableAndClick(updateTfFlagPopupImage);
+        waits.waitForElementVisibility(updateTfFlagPopup);
+        utils.selectElementByVisibleText(tfFlagDropDown, value);
+        waits.waitForElementToBeClickableAndClick(updateTfFlagSaveButton);
+    }
+
+    private void changeFiscalFlag(String value) {
+        try {
+            waits.waitForElementVisibility(alertFiscalFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+        }
+        waits.waitForElementVisibility(alertFiscalFlag);
+        waits.waitForElementToBeClickableAndClick(updateFiscalFlagPopupImage);
+        waits.waitForElementVisibility(updateFiscalFlagPopup);
+        utils.selectElementByVisibleText(fiscalFlagDropDown, value);
+        waits.waitForElementToBeClickableAndClick(updateFiscalFlagSaveButton);
+    }
+
+    public boolean isButtonDisplayed(String button) {
+        WebElement buttonName;
+        switch (button.toLowerCase()) {
+            case "save":
+                buttonName = saveButton;
+                break;
+            default:
+                return false;
+        }
+        return utils.isElementPresent(buttonName);
+    }
+
+    public boolean isAnalystNoteCorrect(String note) {
+        return getNoteFromAnalysisTextarea().equals(note);
+    }
+
+    public void editAlertDescription() {
+        waits.waitForElementVisibility(descriptionTextarea);
+        descriptionTextarea.clear();
+        descriptionTextarea.sendKeys("AutoTest - description edited");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
     public void clickLinkToCurrentCaseButton() {
         waits.waitForElementToBeClickableAndClick(linkToCurrentCaseActionButton);
     }
@@ -447,6 +609,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
         return fiscalFlagValue.getText();
     }
+    public boolean userCanNotPerformAnyAction() {
+        editAlertDescription();
+        waits.waitForElementVisibility(alertEditionWarningLabel);
+        return alertEditionWarningLabel.isDisplayed();
+    }
+}
 
     public String getBranch() {
         try {

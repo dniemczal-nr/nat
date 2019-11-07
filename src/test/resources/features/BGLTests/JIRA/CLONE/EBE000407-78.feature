@@ -32,7 +32,7 @@ Feature: EBE000407-78
       | Name              | Test                    |
       | Description       | AutoTest - EBE000407-78 |
       | Type/Sub-Type     | AML - SA Compliance     |
-      | Organization Unit | BNPP Fortis             |
+      | Organization Unit | BGL            |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I am logging out
@@ -51,6 +51,9 @@ Feature: EBE000407-78
     And I provide reason and comment and click save button:
       | Reason  | Linked to Existing Case (auto) |
       | Comment | AutoTest                       |
+    And I am on Main Menu
+    And I am logging out
+    And I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab

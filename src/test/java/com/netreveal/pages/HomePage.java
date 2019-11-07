@@ -1,11 +1,12 @@
 package com.netreveal.pages;
 
+import com.netreveal.glue.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class HomePage extends CommonNetRevealPage<HomePage> {
@@ -26,6 +27,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[@id=\"F_EIM_QAFlagging_interactiveListTable\"]/tbody")
     private WebElement qaFlaggingTabBody;
 
+    @FindBy(xpath = "//table[@id=\"F_EIM_QAAlerts_interactiveListTable\"]/tbody")
+    private WebElement qaAlertsTabBody;
+
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2tab")
     private WebElement newEscalatedAlertsL2Tab;
 
@@ -41,8 +45,17 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageNewEscalatedAlertsL2_listTable\"]/tbody")
     private WebElement newEscalatedAlertsL2TabBody;
 
+    @FindBy(xpath = "//table[@id=\"F_AML_HomePageNewEscalatedAutomatedAlertsL2_listTable\"]/tbody")
+    private WebElement newEscalatedAutomatedAlertsL2TabBody;
+
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageWorkloadCases_interactiveListTable\"]/tbody")
     private WebElement workloadL2L3TabBody;
+
+    @FindBy(xpath = "//table[@id=\"F_AML_HomePageChallengeCasestab\"]/tbody")
+    private WebElement challengeCasesTabBody;
+
+    @FindBy(id = "F_AML_HomePageChallengeCasestab")
+    private WebElement challengeCasesTab;
 
     @FindBy(id = "F_AML_HomePageNewAlertsL1tab")
     private WebElement newAlertsL1Tab;
@@ -59,6 +72,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_processing")
     private WebElement myActiveCasesProcessing;
 
+    @FindBy(id = "F_AML_HomePageWorkloadCases_interactiveListTable_processing")
+    private WebElement workloadCasesProcessing;
+
     @FindBy(id = "F_AML_HomePage4EyeCasestab")
     private WebElement fourEyesCasesTab;
 
@@ -68,11 +84,20 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageWorkloadCasestab")
     private WebElement workloadL2L3Tab;
 
+    @FindBy(id = "F_EIM_ClosedAlertstab")
+    private WebElement closedAlertsTab;
+
     @FindBy(id = "F_EIM_QAFlaggingtab")
     private WebElement qaFlaggingTab;
 
+    @FindBy(id = "F_EIM_QAAlertstab")
+    private WebElement qaAlertsTab;
+
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageActiveCases_interactiveListTable\"]/tbody")
     private WebElement myActiveCasesTabBody;
+
+    @FindBy(xpath = "//table[@id=\"F_EIM_ClosedAlerts_interactiveListTable\"]/tbody")
+    private WebElement closedAlertsTabBody;
 
     @FindBy(xpath = "//table[@id=\"F_AML_HomePage4EyeCases_interactiveListTable\"]/tbody")
     private WebElement fourEyesCasesTabBody;
@@ -92,8 +117,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
     private WebElement caseNameSarReviewCasesInputSearch;
 
-    @FindBy(xpath = "//td[contains(@id, 'CaseStatusResourceKey_filterCell' )]/select")
-    private WebElement searchCaseStatusDropdown;
+    @FindBy(xpath = "//td[contains(@id,'F_AML_HomePageCaseStatusResourceKey_filterCell')]/span/input")
+    private WebElement caseStatusInput;
 
     @FindBy(id = "sort2862_SortButton")
     private WebElement sortButtonNewEscalatedTab;
@@ -114,6 +139,36 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//img[@alt=\"Add to Minor Group\"]")
     private WebElement addToMinorGroupButton;
 
+    @FindBy(xpath = "//img[@alt=\"Link alert(s) to a new case\"]")
+    private WebElement linkAlertsToANewCaseButton;
+
+    @FindBy(xpath = "//img[@alt=\"Send Email\"]")
+    private WebElement sendEmailButton;
+
+    @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Branch')]")
+    private WebElement branchTableField;
+
+    @FindBy(xpath = "//th/a[contains(text(),'Branch')]")
+    private WebElement branchTableQueueVersionField;
+
+    @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Market')]")
+    private WebElement marketTableField;
+
+    @FindBy(xpath = "//th/a[contains(text(),'Market')]")
+    private WebElement marketTableQueueVersionField;
+
+    @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Business Line')]")
+    private WebElement businessLineTableField;
+
+    @FindBy(xpath = "//th/a[contains(text(),'Business Line')]")
+    private WebElement businessLineTableQueueVersionField;
+
+    @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Business Group')]")
+    private WebElement businessGroupTableField;
+
+    @FindBy(xpath = "//th/a[contains(text(),'Business Group')]")
+    private WebElement businessGroupTableQueueVersionField;
+
     @FindBy(xpath = "//img[@alt=\"Assign to user\"]")
     private WebElement assignToUserButton;
 
@@ -132,6 +187,10 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_EIM_WorkloadL1_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AlertId_2_2_3_filterCell_0")
     private WebElement workloadL1AlertIdInputSearch;
 
+    @FindBy(xpath = "//td[contains(@id,'Status')]/span/button@class="
+            + "'ui-button ui-widget ui-button-icon-only ui-corner-right ui-button-icon ui-combobox-button']")
+    private WebElement workloadL2L3StatusDropdownButton;
+
     public void selectAlertFromNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
             WebElement alert = newEscalatedAlertsL2Div.findElement(
@@ -142,72 +201,104 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
+    public void selectAlertFromNewAlertsL1(String alertId) throws Exception {
+        if (isAlertOnTheList(alertId, newAlertsL1TabDiv)) {
+            WebElement alert = newAlertsL1TabDiv.findElement(
+                    By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+            waits.waitForElementToBeClickableAndClick(alert);
+        } else {
+            throw new Exception("Could now find alert on New Alerts L1 List!");
+        }
+    }
+
+    public void selectAlertFromNewAlertsL1(ArrayList<String> alertId) throws Exception {
+        if (isAlertOnTheList(alertId.get(0), newAlertsL1TabDiv)) {
+            WebElement alert = newAlertsL1TabDiv.findElement(
+                    By.xpath(".//a[contains(text(),'" + alertId.get(0) + "')]"));
+            waits.waitForElementToBeClickableAndClick(alert);
+        } else {
+            throw new Exception("Could now find alert on New Alerts L1 List!");
+        }
+    }
+
     public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
             WebElement alert = newEscalatedAutomatedAlertsL2Div.findElement(
                     By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             waits.waitForElementToBeClickableAndClick(alert);
         } else {
+            throw new Exception("Could now find alert on New Escalated Automated Alerts L2 List!");
+        }
+    }
+    //todo refactor methods that selectAlert form table/queue --> arrayList version  + checking if alert is blocked
+
+    public void linkSelectedAlertToNewCaseOnNewEscalatedAlertsL2(String alertId) throws Exception {
+        if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
+            WebElement alertCheckbox = driver.findElement(
+                    By.xpath("//tbody/tr[td[@class='cell_F_AML_HomePageAlertIdentifier']]/td/input[@type='checkbox']"));
+            waits.waitForElementToBeClickableAndClick(alertCheckbox);
+            waits.waitForElementToBeClickableAndClick(linkAlertsToANewCaseButton);
+        } else {
             throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
         }
     }
 
-    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) throws Exception {
-        WebElement load = driver.findElement(By.xpath("//*[@id=\"load\"]"));
-        WebElement alert = null;
-        WebElement nextButton = null;
-        boolean alertIsVisible = false;
-        int watchdogLoopBreaker = 0;
-        while (!alertIsVisible) {
-            alert = null;
-            nextButton = null;
-            try {
-                if (watchdogLoopBreaker >= 5000) {
+        private boolean isAlertOnTheList (String alertId, WebElement contextDiv) throws Exception {
+            WebElement load = driver.findElement(By.xpath("//*[@id=\"load\"]"));
+            WebElement alert = null;
+            WebElement nextButton = null;
+            boolean alertIsVisible = false;
+            int watchdogLoopBreaker = 0;
+            while (!alertIsVisible) {
+                alert = null;
+                nextButton = null;
+                try {
+                    if (watchdogLoopBreaker >= 5000) {
+                        break;
+                    }
+                    if (driver.findElement(By.xpath("//div[@class='nodata']")).isDisplayed()) {
+                        // throw new Exception("The list contains no alerts!");
+                        break;
+                    }
+                } catch (Exception ignore) {
+                    //ignore exception - the list has alerts and search can proceed
+                }
+                try {
+                    waits.waitForElementInvisibility(load);
+                    WebElement tableBody = contextDiv.findElement(By.xpath(".//tbody"));
+                    waits.waitForElementVisibility(tableBody, 2);
+                } catch (Exception e) {
+                    //indicate if elements are already loaded, if not start over
+                    continue;
+                }
+                try {
+                    alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+                } catch (Exception ignore) {
+                    //ignore exception - could not find alert on this particular page
+                }
+                try {
+                    alertIsVisible = alert.isDisplayed();
+                    if (alertIsVisible) {
+                        break;
+                    }
+                } catch (Exception ignore) {
+                    // ignore exception - alert wasn't found. Search can proceed
+                }
+                try {
+                    nextButton = contextDiv.findElement(By.xpath(".//a[contains(@title,'Go To Next Page')]"));
+                } catch (Exception e) {
+                    // Could not find NEXT button => This is the last page => Alert is not on the list
                     break;
                 }
-                if (driver.findElement(By.xpath("//div[@class='nodata']")).isDisplayed()) {
-                    // throw new Exception("The list contains no alerts!");
-                    break;
+                try {
+                    waits.waitForElementToBeClickableAndClick(nextButton);
+                } catch (Exception e) {
+                    continue;
                 }
-            } catch (Exception ignore) {
-                //ignore exception - the list has alerts and search can proceed
+                watchdogLoopBreaker++;
             }
-            try {
-                waits.waitForElementInvisibility(load);
-                WebElement tableBody = contextDiv.findElement(By.xpath(".//tbody"));
-                waits.waitForElementVisibility(tableBody, 2);
-            } catch (Exception e) {
-                //indicate if elements are already loaded, if not start over
-                continue;
-            }
-            try {
-                alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
-            } catch (Exception ignore) {
-                //ignore exception - could not find alert on this particular page
-            }
-            try {
-                alertIsVisible = alert.isDisplayed();
-                if (alertIsVisible) {
-                    break;
-                }
-            } catch (Exception ignore) {
-                // ignore exception - alert wasn't found. Search can proceed
-            }
-            try {
-                nextButton = contextDiv.findElement(By.xpath(".//a[contains(@title,'Go To Next Page')]"));
-            } catch (Exception e) {
-                // Could not find NEXT button => This is the last page => Alert is not on the list
-                break;
-            }
-            try {
-                waits.waitForElementToBeClickableAndClick(nextButton);
-            } catch (Exception e) {
-                continue;
-            }
-            watchdogLoopBreaker++;
+            return alertIsVisible;
         }
-        return alertIsVisible;
-    }
 
     public String selectTheFirstAlertFromNewAlertsL1Tab() throws Exception {
         List<WebElement> alerts = newAlertsL1TabBody.findElements(
@@ -220,328 +311,448 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return alertId;
     }
 
-    public boolean isAlertDisplayedCorrectly(String alertId, String tab) throws Exception {
-        switch (tab.toLowerCase()) {
-            case "my active alerts":
-                waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
-                return isDisplayedOnMyActiveAlertsTab(alertId);
-            case "new escalated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
-                return isAlertOnTheList(alertId, newEscalatedAlertsL2Div);
-            case "new alerts l1":
-                waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
-                return isAlertOnTheList(alertId, newAlertsL1TabDiv);
-            default:
-                throw new InvalidArgumentException("Exception in: "
-                        + "I assert that the alert is correctly displayed on Home Page Sections"
-                        + "\nTab name " + tab + " not recognized!");
+        public boolean isAlertDisplayedCorrectly (String alertId, String tab) throws Exception {
+            switch (tab.toLowerCase()) {
+                case "my active alerts":
+                    waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
+                    return isDisplayedOnMyActiveAlertsTab(alertId);
+                case "new escalated alerts l2":
+                    waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
+                    return isAlertOnTheList(alertId, newEscalatedAlertsL2Div);
+                case "new escalated automated alerts l2":
+                    waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab);
+                    return isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div);
+                case "new alerts l1":
+                    waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
+                    return isAlertOnTheList(alertId, newAlertsL1TabDiv);
+                default:
+                    throw new InvalidArgumentException("Exception in: "
+                            + "I assert that the alert is correctly displayed on Home Page Sections"
+                            + "\nTab name " + tab + " not recognized!");
+            }
         }
-    }
 
-    public boolean isCaseDisplayedCorrectly(String caseName, String tab) throws InvalidArgumentException {
-        switch (tab.toLowerCase()) {
-            case "my active cases":
-                waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
-                waits.waitForElementVisibility(myActiveCasesTabBody);
-                return isCaseDisplayedOnMyActiveCasesTab(caseName);
-            case "4 eye cases":
-                waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
-                return isCaseDisplayedOnFourEyesCaseTab(caseName);
-            case "sar review cases":
-                waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
-                return isCaseDisplayedOnSarReviewCaseTab(caseName);
-            default:
-                throw new InvalidArgumentException("Exception in: "
-                        + "I assert that the case is correctly displayed on Home Page Sections"
-                        + "\nTab name " + tab + " not recognized!");
+        public boolean isCaseDisplayedCorrectly (String caseName, String tab) throws InvalidArgumentException {
+            switch (tab.toLowerCase()) {
+                case "my active cases":
+                    waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
+                    waits.waitForElementVisibility(myActiveCasesTabBody);
+                    return isCaseDisplayedOnMyActiveCasesTab(caseName);
+                case "4 eye cases":
+                    waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
+                    return isCaseDisplayedOnFourEyesCaseTab(caseName);
+                case "sar review cases":
+                    waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
+                    return isCaseDisplayedOnSarReviewCaseTab(caseName);
+                default:
+                    throw new InvalidArgumentException("Exception in: "
+                            + "I assert that the case is correctly displayed on Home Page Sections"
+                            + "\nTab name " + tab + " not recognized!");
+            }
         }
-    }
 
-    private boolean isDisplayedOnMyActiveAlertsTab(String alertId) {
-        waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
-        myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
-        waits.waitForElementVisibility(myActiveAlertsTabBody);
-        try {
-            return myActiveAlertsTabBody.findElement(
-                    By.xpath(".//a[contains(text(),'" + alertId + "')]")).isDisplayed();
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    /**
-     * method that click on section tab on homepage
-     *
-     * @param tabName Description Webelement on homepage
-     */
-    public void switchToSectionTab(String tabName) throws InvalidArgumentException {
-        switch (tabName.toLowerCase()) {
-            case "my active alerts":
-                waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
-                break;
-            case "new alerts l1":
-                waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
-                break;
-            case "new escalated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
-                break;
-            case "new escalated automated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab);
-                break;
-            case "my active cases":
-                waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
-                break;
-            case "workload l1":
-                waits.waitForElementToBeClickableAndClick(workloadL1Tab);
-                break;
-            case "sar review cases":
-                waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
-                break;
-            case "4eye cases":
-                waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
-                break;
-            case "workload l2/l3":
-                waits.waitForElementToBeClickableAndClick(workloadL2L3Tab);
-                break;
-            case "qa flagging":
-                waits.waitForElementToBeClickableAndClick(qaFlaggingTab);
-                break;
-            default:
-                throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
-        }
-    }
-
-    public String selectTheFirstAlertOnWorkloadL1Tab() throws Exception {
-        waits.waitForElementVisibility(workloadL1TabBody);
-        List<WebElement> alerts = workloadL1TabBody.findElements(
-                By.xpath(".//td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
-        if (alerts.isEmpty()) {
-            throw new Exception("Exception: "
-                    + "Workload L1 table contains no alerts or the program couldn't find any!");
-        }
-        String alertId = alerts.get(0).getText();
-        alerts.get(0).click();
-        return alertId;
-    }
-
-    public String selectAlertFromWorkloadL1(String alertId) throws Exception {
-        waits.waitForElementVisibility(workloadL1AlertIdInputSearch);
-        workloadL1AlertIdInputSearch.sendKeys(alertId);
-        return selectTheFirstAlertOnWorkloadL1Tab();
-    }
-
-    public String selectTheFirstAlertOnMyActiveAlertsTab() throws Exception {
-        waits.waitForElementVisibility(myActiveAlertsTabBody);
-        List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a"));
-        if (alerts.isEmpty()) {
-            throw new Exception("Exception: "
-                    + "My Active Alerts table contains no alerts or the program couldn't find any!");
-        }
-        String alertId = alerts.get(0).getText();
-        alerts.get(0).click();
-        return alertId;
-    }
-
-    public String selectTheFirstAlertOnQaFlaggingTab() throws Exception {
-        waits.waitForElementVisibility(qaFlaggingTabBody);
-        List<WebElement> alerts = qaFlaggingTabBody.findElements(By.xpath("tr/td/a"));
-        if (alerts.isEmpty()) {
-            throw new Exception("Exception: "
-                    + "Qa Flagging table contains no alerts or the program couldn't find any!");
-        }
-        String alertId = alerts.get(0).getText();
-        alerts.get(0).click();
-        return alertId;
-    }
-
-    public String selectAlertFromMyActiveAlerts(String alertId) throws Exception {
-        waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
-        myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
-        return selectTheFirstAlertOnMyActiveAlertsTab();
-    }
-
-    public String selectTheFirstAlertFromNewEscalatedAlertsL2Tab() throws Exception {
-        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
-        List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(By.xpath("tr/td/a"));
-        if (alerts.isEmpty()) {
-            throw new Exception("ERROR: New Escalated Alerts L2 table contains no alerts "
-                    + "or the program couldn't find any!");
-        }
-        String alertId = alerts.get(0).getText();
-        alerts.get(0).click();
-        return alertId;
-    }
-
-    public boolean isCaseDisplayedOnMyActiveCasesTab(String caseName) {
-        waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
-        caseNameMyActiveCasesInputSearch.clear();
-        caseNameMyActiveCasesInputSearch.sendKeys(caseName);
-        waits.waitForElementVisibility(myActiveCasesTabBody);
-        try {
-            return myActiveCasesTabBody.findElement(
-                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    public void selectCaseOnMyActiveCasesTab(String caseName) {
-        if (isCaseDisplayedOnMyActiveCasesTab(caseName)) {
-            myActiveCasesTabBody.findElement(
-                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).click();
-        }
-    }
-
-    public boolean isCaseDisplayedOnFourEyesCaseTab(String caseName) {
-        waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
-        caseNameFourEyesCasesInputSearch.clear();
-        caseNameFourEyesCasesInputSearch.sendKeys(caseName);
-        waits.waitForElementVisibility(fourEyesCasesTabBody);
-        try {
-            return fourEyesCasesTabBody.findElement(
-                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    public boolean isCaseDisplayedOnSarReviewCaseTab(String caseName) {
-        waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
-        caseNameSarReviewCasesInputSearch.clear();
-        caseNameSarReviewCasesInputSearch.sendKeys(caseName);
-        waits.waitForElementVisibility(sarReviewCasesTabBody);
-        try {
-            return sarReviewCasesTabBody.findElement(
-                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    public String getIdOfTheFirstAlertFromNewEscalatedAlertsL2() throws Exception {
-        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
-        List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(
-                By.xpath("//td[contains(@class,'cell_F_AML_HomePageAlertIdentifier')]/a"));
-        if (alerts.isEmpty()) {
-            throw new Exception("New Escalated Alerts L2 list is empty!");
-        }
-        return alerts.get(0).getText();
-    }
-
-    public void clickGetNextAlertButton() {
-        waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2GetNextAlertButton);
-    }
-
-    public String selectTheNewestAlertFromNewEscalatedAlertsL2Tab() {
-        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
-        waits.waitForElementToBeClickableAndClick(sortAlertAgeInDaysNewEscalatedAlerts);
-        waits.waitForElementToBeClickableAndClick(sortAlertIdentifierNewEscalatedAlerts);
-        waits.waitForElementToBeClickableAndClick(sortAlertIdentifierNewEscalatedAlerts);
-        waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
-        waits.waitForElementToBeClickableAndClick(sortButtonNewEscalatedTab);
-        driver.navigate().refresh();
-        String alertId = firstAlertNewEscalatedAlertsTab.getText();
-        waits.waitForElementToBeClickableAndClick(firstAlertNewEscalatedAlertsTab);
-        return alertId;
-    }
-
-    public void iSearchForAndSelectTheCaseOnMyActiveCasesTab(String caseName) {
-        waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
-        caseNameMyActiveCasesInputSearch.clear();
-        caseNameMyActiveCasesInputSearch.sendKeys(caseName);
-        waits.waitForElementInvisibility(myActiveCasesProcessing);
-        waits.waitForElementVisibility(myActiveCasesTabBody);
-        waits.waitForElementToBeClickableAndClick(myActiveCasesTabBody.findElement(
-                By.xpath(".//a[contains(text(),'" + caseName + "')]")));
-    }
-
-    public void iSearchForAndSelectTheCaseOnSarReviewCasesTab(String caseName) {
-        waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
-        caseNameSarReviewCasesInputSearch.clear();
-        caseNameSarReviewCasesInputSearch.sendKeys(caseName);
-        waits.waitForElementVisibility(sarReviewCasesTabBody);
-        waits.waitForElementToBeClickableAndClick(sarReviewCasesTabBody.findElement(
-                By.xpath(".//a[contains(text(),'" + caseName + "')]")));
-    }
-
-    public void iSearchForAndSelectTheCaseOnfourEyeCasesTab(String caseName) {
-        waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
-        caseNameFourEyesCasesInputSearch.clear();
-        caseNameFourEyesCasesInputSearch.sendKeys(caseName);
-        waits.waitForElementVisibility(fourEyesCasesTabBody);
-        waits.waitForElementToBeClickableAndClick(fourEyesCasesTabBody.findElement(
-                By.xpath(".//a[contains(text(),'" + caseName + "')]")));
-    }
-
-    public boolean isButtonDisplayed(String button) {
-        WebElement buttonName;
-        switch (button.toLowerCase()) {
-            case "link to minor group":
-                buttonName = linkToMinorGroupButton;
-                return utils.isElementPresent(buttonName);
-            case "add to minor group":
-                buttonName = addToMinorGroupButton;
-                return utils.isElementPresent(buttonName);
-            default:
+        private boolean isDisplayedOnMyActiveAlertsTab (String alertId){
+            waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
+            myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
+            waits.waitForElementVisibility(myActiveAlertsTabBody);
+            try {
+                return myActiveAlertsTabBody.findElement(
+                        By.xpath(".//a[contains(text(),'" + alertId + "')]")).isDisplayed();
+            } catch (Exception e) {
                 return false;
+            }
         }
-    }
 
-    public void searchCasesOnStatus(String caseStatus) {
-        waits.waitForElementVisibility(searchCaseStatusDropdown);
-        new Select(searchCaseStatusDropdown).selectByVisibleText(caseStatus);
-    }
-
-    public void markFirstFiveCasesOnWorkloadLLSection() {
-        int numberOfCases = 5;
-        int checkboxOrder = 2;
-        for (int i = 0; i < numberOfCases; i++) {
-            waits.waitForElementVisibility(workloadL2L3TabBody);
-            waits.waitForElementToBeClickableAndClick(workloadL2L3TabBody.findElement(
-                    By.xpath("(//input[@type='checkbox'])[" + checkboxOrder + "]")));
-            checkboxOrder++;
+        /**
+         * method that click on section tab on homepage
+         *
+         * @param tabName Description Webelement on homepage
+         */
+        public void switchToSectionTab (String tabName) throws InvalidArgumentException {
+            switch (tabName.toLowerCase()) {
+                case "my active alerts":
+                    waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
+                    break;
+                case "new alerts l1":
+                    waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
+                    break;
+                case "new escalated alerts l2":
+                    waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
+                    break;
+                case "new escalated automated alerts l2":
+                    waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab);
+                    break;
+                case "my active cases":
+                    waits.waitForElementToBeClickableAndClick(myActiveCasesTab);
+                    break;
+                case "workload l1":
+                    waits.waitForElementToBeClickableAndClick(workloadL1Tab);
+                    break;
+                case "sar review cases":
+                    waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
+                    break;
+                case "4 eye cases":
+                    waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
+                    break;
+                case "workload l2/l3":
+                    waits.waitForElementToBeClickableAndClick(workloadL2L3Tab);
+                    break;
+                case "qa flagging":
+                    waits.waitForElementToBeClickableAndClick(qaFlaggingTab);
+                    break;
+                case "qa alerts":
+                    waits.waitForElementToBeClickableAndClick(qaAlertsTab);
+                    break;
+                case "closed alerts":
+                    waits.waitForElementToBeClickableAndClick(closedAlertsTab);
+                    break;
+                case "challenge cases":
+                    waits.waitForElementToBeClickableAndClick(challengeCasesTab);
+                    break;
+                default:
+                    throw new InvalidArgumentException("ERROR: Tab name " + tabName + " not recognized!");
+            }
         }
-    }
 
-    public boolean checkFirstFiveCasesOnWorkloadLLSectionOwner(String userName) {
-        int numberOfCases = 5;
-        int order = 1;
-        boolean result = true;
-        waits.waitForElementVisibility(workloadL2L3TabBody);
-        while (result && numberOfCases > 0) {
-            result = workloadL2L3TabBody.findElement(
-                    By.xpath("(//td[@class=\" ASSIGNED_TO\"])[" + order + "]")).getText().matches(userName);
-            order++;
-            numberOfCases--;
+        public String selectTheFirstAlertOnWorkloadL1Tab () throws Exception {
+            waits.waitForElementVisibility(workloadL1TabBody);
+            List<WebElement> alerts = workloadL1TabBody.findElements(
+                    By.xpath(".//td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
+            if (alerts.isEmpty()) {
+                throw new Exception("Exception: "
+                        + "Workload L1 table contains no alerts or the program couldn't find any!");
+            }
+            String alertId = alerts.get(0).getText();
+            alerts.get(0).click();
+            return alertId;
         }
-        return result;
-    }
 
-    public void clickAssignToUserButton() {
-        waits.waitForElementToBeClickableAndClick(assignToUserButton);
-    }
+        public String selectAlertFromWorkloadL1 (String alertId) throws Exception {
+            waits.waitForElementVisibility(workloadL1AlertIdInputSearch);
+            workloadL1AlertIdInputSearch.sendKeys(alertId);
+            return selectTheFirstAlertOnWorkloadL1Tab();
+        }
 
-    // old code below --------------------------------------------------------------------------------------------------
-    // can cause errors! validate and refactor before use!
-    @Deprecated
-    public boolean isCreateNewAlertOptionPresent(String option) {
-        WebElement button20CreateNewAlert = driver.findElement(
-                By.id("EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20"));
-        WebElement button10CreateNewAlert = driver.findElement(
-                By.id("EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button10"));
-        try {
-            switch (option) {
-                case "AML":
-                    button10CreateNewAlert.isEnabled();
-                    return true;
-                case "AML - Activité suspecte":
-                    button20CreateNewAlert.isEnabled();
-                    return true;
+        public String selectTheFirstAlertOnMyActiveAlertsTab () throws Exception {
+            waits.waitForElementVisibility(myActiveAlertsTabBody);
+            List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a"));
+            if (alerts.isEmpty()) {
+                throw new Exception("Exception: "
+                        + "My Active Alerts table contains no alerts or the program couldn't find any!");
+            }
+            String alertId = alerts.get(0).getText();
+            alerts.get(0).click();
+            return alertId;
+        }
+
+        public String selectTheFirstAlertOnQaFlaggingTab () throws Exception {
+            waits.waitForElementVisibility(qaFlaggingTabBody);
+            List<WebElement> alerts = qaFlaggingTabBody.findElements(By.xpath("tr/td/a"));
+            if (alerts.isEmpty()) {
+                throw new Exception("Exception: "
+                        + "Qa Flagging table contains no alerts or the program couldn't find any!");
+            }
+            String alertId = alerts.get(0).getText();
+            alerts.get(0).click();
+            return alertId;
+        }
+
+        public String selectAlertFromMyActiveAlerts (String alertId) throws Exception {
+            waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
+            if (!myActiveAlertsAlertIdInputSearch.getText().contains(alertId)) {
+                myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
+            }
+            return selectTheFirstAlertOnMyActiveAlertsTab();
+        }
+
+        public String selectTheFirstAlertFromNewEscalatedAlertsL2Tab () throws Exception {
+            waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+            List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(By.xpath("tr/td/a"));
+            if (alerts.isEmpty()) {
+                throw new Exception("ERROR: New Escalated Alerts L2 table contains no alerts "
+                        + "or the program couldn't find any!");
+            }
+            String alertId = alerts.get(0).getText();
+            alerts.get(0).click();
+            return alertId;
+        }
+
+        public boolean isCaseDisplayedOnMyActiveCasesTab (String caseName){
+            waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
+            waits.waitForElementVisibility(myActiveCasesTabBody);
+            caseNameMyActiveCasesInputSearch.clear();
+            caseNameMyActiveCasesInputSearch.sendKeys(caseName);
+            waits.waitForElementInvisibility(myActiveCasesProcessing);
+            waits.waitForElementVisibility(myActiveCasesTabBody);
+            try {
+                return myActiveCasesTabBody.findElement(
+                        By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        public void selectCaseOnMyActiveCasesTab (String caseName){
+            if (isCaseDisplayedOnMyActiveCasesTab(caseName)) {
+                myActiveCasesTabBody.findElement(
+                        By.xpath(".//a[contains(text(),'" + caseName + "')]")).click();
+            }
+        }
+
+        public boolean isCaseDisplayedOnFourEyesCaseTab (String caseName){
+            waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
+            caseNameFourEyesCasesInputSearch.clear();
+            caseNameFourEyesCasesInputSearch.sendKeys(caseName);
+            waits.waitForElementVisibility(fourEyesCasesTabBody);
+            try {
+                return fourEyesCasesTabBody.findElement(
+                        By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        public boolean isCaseDisplayedOnSarReviewCaseTab (String caseName){
+            waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
+            caseNameSarReviewCasesInputSearch.clear();
+            caseNameSarReviewCasesInputSearch.sendKeys(caseName);
+            waits.waitForElementVisibility(sarReviewCasesTabBody);
+            try {
+                return sarReviewCasesTabBody.findElement(
+                        By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        public String getIdOfTheFirstAlertFromNewEscalatedAlertsL2 () throws Exception {
+            waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+            List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(
+                    By.xpath("//td[contains(@class,'cell_F_AML_HomePageAlertIdentifier')]/a"));
+            if (alerts.isEmpty()) {
+                throw new Exception("New Escalated Alerts L2 list is empty!");
+            }
+            return alerts.get(0).getText();
+        }
+
+        public void clickGetNextAlertButton () {
+            waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2GetNextAlertButton);
+        }
+
+        public String selectTheNewestAlertFromNewEscalatedAlertsL2Tab () {
+            waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+            waits.waitForElementToBeClickableAndClick(sortAlertAgeInDaysNewEscalatedAlerts);
+            waits.waitForElementToBeClickableAndClick(sortAlertIdentifierNewEscalatedAlerts);
+            waits.waitForElementToBeClickableAndClick(sortAlertIdentifierNewEscalatedAlerts);
+            waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+            waits.waitForElementToBeClickableAndClick(sortButtonNewEscalatedTab);
+            driver.navigate().refresh();
+            String alertId = firstAlertNewEscalatedAlertsTab.getText();
+            waits.waitForElementToBeClickableAndClick(firstAlertNewEscalatedAlertsTab);
+            return alertId;
+        }
+
+        public void iSearchForAndSelectTheCaseOnMyActiveCasesTab (String caseName){
+            waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
+            caseNameMyActiveCasesInputSearch.clear();
+            caseNameMyActiveCasesInputSearch.sendKeys(caseName);
+            waits.waitForElementInvisibility(myActiveCasesProcessing);
+            waits.waitForElementVisibility(myActiveCasesTabBody);
+            waits.waitForElementToBeClickableAndClick(myActiveCasesTabBody.findElement(
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")));
+        }
+
+        public void iSearchForAndSelectTheCaseOnSarReviewCasesTab (String caseName){
+            waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
+            caseNameSarReviewCasesInputSearch.clear();
+            caseNameSarReviewCasesInputSearch.sendKeys(caseName);
+            waits.waitForElementVisibility(sarReviewCasesTabBody);
+            waits.waitForElementToBeClickableAndClick(sarReviewCasesTabBody.findElement(
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")));
+        }
+
+        public void iSearchForAndSelectTheCaseOnfourEyeCasesTab (String caseName){
+            waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
+            caseNameFourEyesCasesInputSearch.clear();
+            caseNameFourEyesCasesInputSearch.sendKeys(caseName);
+            waits.waitForElementVisibility(fourEyesCasesTabBody);
+            waits.waitForElementToBeClickableAndClick(fourEyesCasesTabBody.findElement(
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")));
+        }
+
+        public boolean isButtonDisplayed (String button){
+            switch (button.toLowerCase()) {
+                case "link to minor group":
+                    return utils.isElementPresent(linkToMinorGroupButton);
+                case "add to minor group":
+                    return utils.isElementPresent(addToMinorGroupButton);
+                case "send email":
+                    return utils.isElementPresent(sendEmailButton);
                 default:
                     return false;
             }
-        } catch (Exception e) {
-            return false;
+        }
+
+        public boolean isButtonDisplayed (String sectionName, String button){
+            waitForTableBodyVisibility(sectionName);
+            switch (button.toLowerCase()) {
+                case "link to minor group":
+                    return utils.isElementPresent(linkToMinorGroupButton);
+                case "add to minor group":
+                    return utils.isElementPresent(addToMinorGroupButton);
+                case "send email":
+                    return utils.isElementPresent(sendEmailButton);
+                default:
+                    return false;
+            }
+        }
+
+        public boolean isFieldDisplayed (String sectionName, String field){
+            waitForTableBodyVisibility(sectionName);
+            switch (field.toLowerCase()) {
+                case "business line":
+                    if (!utils.isElementPresent(businessLineTableField)) {
+                        return utils.isElementPresent(businessLineTableQueueVersionField);
+                    } else {
+                        return utils.isElementPresent(businessLineTableField);
+                    }
+                case "branch":
+                    if (!utils.isElementPresent(branchTableField)) {
+                        return utils.isElementPresent(branchTableQueueVersionField);
+                    } else {
+                        return utils.isElementPresent(branchTableField);
+                    }
+                case "market":
+                    if (!utils.isElementPresent(marketTableField)) {
+                        return utils.isElementPresent(marketTableQueueVersionField);
+                    } else {
+                        return utils.isElementPresent(marketTableField);
+                    }
+                case "business group":
+                    if (!utils.isElementPresent(businessGroupTableField)) {
+                        return utils.isElementPresent(businessGroupTableQueueVersionField);
+                    } else {
+                        return utils.isElementPresent(businessGroupTableField);
+                    }
+                default:
+                    return false;
+            }
+        }
+
+        /**
+         * method that wait util table body is visible
+         *
+         * @param sectionName Description Webelement on homepage
+         */
+        public void waitForTableBodyVisibility (String sectionName) {
+            switch (sectionName.toLowerCase()) {
+                case "my active alerts":
+                    waits.waitForElementVisibility(myActiveAlertsTabBody);
+                    break;
+                case "new escalated alerts l2":
+                    waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
+                    break;
+                case "new alerts l1":
+                    waits.waitForElementVisibility(newAlertsL1TabBody);
+                    break;
+                case "qa flagging":
+                    waits.waitForElementVisibility(qaFlaggingTabBody);
+                    break;
+                case "qa alerts":
+                    waits.waitForElementVisibility(qaAlertsTabBody);
+                    break;
+                case "workload l1":
+                    waits.waitForElementVisibility(workloadL1TabBody);
+                    break;
+                case "workload l2/l3":
+                    waits.waitForElementVisibility(workloadL2L3TabBody);
+                    break;
+                case "my active cases":
+                    waits.waitForElementVisibility(myActiveCasesTabBody);
+                    break;
+                case "4 eye cases":
+                    waits.waitForElementVisibility(fourEyesCasesTabBody);
+                    break;
+                case "sar review cases":
+                    waits.waitForElementVisibility(sarReviewCasesTabBody);
+                    break;
+                case "challenge cases":
+                    waits.waitForElementVisibility(challengeCasesTabBody);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        public void searchCasesOnStatus (String caseStatus){
+            waits.waitForElementVisibility(workloadL2L3TabBody);
+            waits.waitForElementToBeClickableAndClick(workloadL2L3StatusDropdownButton);
+            waits.waitForElementToBeClickableAndClick(By.xpath("//span/ul/li/a[contains(text(),'" + caseStatus + "')]"));
+            waits.waitForElementInvisibility(workloadCasesProcessing);
+        }
+
+        public void markFirstFiveCasesOnWorkloadLLSection () {
+            waits.waitForElementVisibility(workloadL2L3TabBody);
+            int numberOfCases = 5;
+            int order = 1;
+            for (int i = 0; i < numberOfCases; i++) {
+                waits.waitForElementToBeClickableAndClick(workloadL2L3TabBody.findElement(
+                        By.xpath("(//td/input[@type='checkbox'])[" + order + "]")));
+                order++;
+            }
+            saveFirstFiveCaseNamesFromWorkloadLLSectionToListOnScenarioDataContainer();
+        }
+
+        public boolean checkFirstFiveCasesOnWorkloadLLSectionOwner (String userName){
+            int numberOfCases = 5;
+            int order = 1;
+            boolean result = true;
+            waits.waitForElementVisibility(workloadL2L3TabBody);
+            while (result && numberOfCases > 0) {
+                result = workloadL2L3TabBody.findElement(
+                        By.xpath("(//td[@class=\" ASSIGNED_TO\"])[" + order + "]")).getText().matches(userName);
+                order++;
+                numberOfCases--;
+            }
+            return result;
+        }
+
+        public void saveFirstFiveCaseNamesFromWorkloadLLSectionToListOnScenarioDataContainer () {
+            waits.waitForElementVisibility(workloadL2L3TabBody);
+            List<WebElement> caseNameWebElementsList = workloadL2L3TabBody.findElements(By.xpath("//td/a"));
+            ArrayList<String> caseNameList = new ArrayList<>();
+            for (int i = 0; i < 5; i++) {
+                caseNameList.add(caseNameWebElementsList.get(i).getText());
+            }
+            ScenarioDataContainer scenarioDataContainer = new ScenarioDataContainer();
+            scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertIdList, caseNameList);
+        }
+
+        public void clickAssignToUserButton () {
+            waits.waitForElementToBeClickableAndClick(assignToUserButton);
+        }
+
+        // old code below --------------------------------------------------------------------------------------------------
+        // can cause errors! validate and refactor before use!
+        @Deprecated
+        public boolean isCreateNewAlertOptionPresent (String option){
+            WebElement button20CreateNewAlert = driver.findElement(
+                    By.id("EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20"));
+            WebElement button10CreateNewAlert = driver.findElement(
+                    By.id("EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button10"));
+            try {
+                switch (option) {
+                    case "AML":
+                        button10CreateNewAlert.isEnabled();
+                        return true;
+                    case "AML - Activité suspecte":
+                        button20CreateNewAlert.isEnabled();
+                        return true;
+                    default:
+                        return false;
+                }
+            } catch (Exception e) {
+                return false;
+            }
         }
     }
-}

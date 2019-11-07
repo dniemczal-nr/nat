@@ -42,10 +42,10 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     @FindBy(id = "EIM_CaseFilter__EIM_SearchMyCaseCreatedOn__FROM")
     private WebElement createdBetweenFrom;
 
-    @FindBy(xpath = "//img[@alt=\"Link to Minor Group\"]")
+    @FindBy(xpath = "//img[@alt=\"Link to existing Minor Group\"]")
     private WebElement linkToMinorGroupButton;
 
-    @FindBy(xpath = "//img[@alt=\"Add to Minor Group\"]")
+    @FindBy(xpath = "//img[@alt=\"Create New Minor Group on selected Cases\"]")
     private WebElement addToMinorGroupButton;
 
     public Boolean checkOpenForColumn(String name) {

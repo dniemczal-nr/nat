@@ -2,17 +2,18 @@ package com.netreveal.support;
 
 public class CreateAlert {
 
+    private String alertCategory = "";
+    private String alertReason = "";
     private String description = "";
     private String domainType = "";
-    private String orgUnit = "";
-    private String alertCategory = "";
-    private String score = "";
-    private String alertReason = "";
-    private String reportedBy = "";
-    private String subAlertCategory = "";
     private String dueDate = "";
+    private String fiscalFlag = "";
+    private String orgUnit = "";
     private String priorityFlag = "";
     private String rapatFlag = "";
+    private String reportedBy = "";
+    private String score = "";
+    private String subAlertCategory = "";
     private String tfFlag = "";
 
     public String getDescription() {
@@ -61,6 +62,10 @@ public class CreateAlert {
 
     public String getTfFlag() {
         return tfFlag;
+    }
+
+    public String getFiscalFlag() {
+        return fiscalFlag;
     }
 
     public void setValues(String field, String value) {
