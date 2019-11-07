@@ -112,6 +112,9 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "INS_AlertSubjectDetailsINS_AlertSubjectOperations5_spanicon")
     private WebElement operationsButton;
 
+    @FindBy(xpath = "//table[@id = 'INS_SMAlertDetectionDetails_v45_interactiveListTable']/tbody/descendant::tr")
+    private WebElement firstRowOfAlertScoreTable;
+
     public String getUpdatedByValue() {
         return updatedBy.getText();
     }
@@ -311,8 +314,8 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     }
 
     public void clickOnFirstOperationIdLink() {
-        WebElement path = driver.findElement(By.xpath(
-                "(//td[contains(concat(' ',normalize-space(@class),' '),'DATASOURCE_RECORD_REF_ID')]/a)[1]"));
-        waits.waitForElementToBeClickableAndClick(path);
+        waits.waitForElementVisibility(firstRowOfAlertScoreTable);
+        driver.findElement(By.xpath(
+                "(//td[contains(concat(' ',normalize-space(@class),' '),'DATASOURCE_RECORD_REF_ID')]/a)[1]")).click();
     }
 }

@@ -1493,8 +1493,13 @@ public class StepDefs {
     @Then("^I assert that drop down contains option with text on Operation Summary page$")
     public void iAssertThatDropDownContainsOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
         customerOperationsPage = CustomerOperationsPage.initCustomerOperationsPage();
         assertThat(customerOperationsPage.checkIfDropDownContainsOption(list)).isTrue();
+    }
+
+    @Then("^I assert that drop down does not contain option with text on Operation Summary page$")
+    public void iAssertThatDropDownDoesNotContainOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(customerOperationsPage.checkIfDropDownContainsOption(list)).isFalse();
     }
 }

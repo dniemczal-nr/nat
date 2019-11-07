@@ -164,8 +164,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      * @param mapList
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
-        expandLinkedToLabel();
         expandSupplementaryAttributesLabel();
+        expandLinkedToLabel();
         try {
             for (Map<String, String> aList : mapList) {
                 String field = aList.get("field");

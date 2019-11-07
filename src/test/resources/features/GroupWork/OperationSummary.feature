@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 
-Feature: Tests changes on the Alert Details screen - operation summary
+Feature: Tests changes on Alert Details screen - operation summary
 
   Background:
     Given I open NetReveal Environment
@@ -16,7 +16,7 @@ Feature: Tests changes on the Alert Details screen - operation summary
 
   @TESTAUTOAI-301
   @AXAGC-187
-  Scenario:
+  Scenario: Check if drop downs items are added or hided correctly on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I am providing and submitting a search criteria on All Alerts:
@@ -31,12 +31,10 @@ Feature: Tests changes on the Alert Details screen - operation summary
       | drop down name   | drop down option |
       | Create New Case  | AML - Insurance  |
       | Create New Alert | AML - Insurance  |
-    #And I assert that drop down "Create New Alert" contains link with text "AML - Insurance" on Operation Summary page
-#    And I assert that drop down does not contain option with text
-#      | drop down name             | drop down option |
-#      | Go back to Alert->Subjects | Counterparties   |
-#      | Go back to Alert->Entities | Cards            |
-#      | Go back to Alert->Entities | Accounts         |
-#      | Go back to Alert->Entities | Transactions     |
-#      | Go back to Alert->Entities | CB Transactions  |
-#
+    And I assert that drop down does not contain option with text on Operation Summary page
+      | drop down name             | drop down option |
+      | Go back to Alert->Subjects | Counterparties   |
+      | Go back to Alert->Entities | Cards            |
+      | Go back to Alert->Entities | Accounts         |
+      | Go back to Alert->Entities | Transactions     |
+      | Go back to Alert->Entities | CB Transactions  |
