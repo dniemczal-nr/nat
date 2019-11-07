@@ -2,8 +2,6 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 import java.util.Map;
@@ -14,24 +12,6 @@ public class CustomerOperationsPage extends CommonNetRevealPage<CustomerOperatio
         return new CustomerOperationsPage().get();
     }
 
-    @FindBy(id = "EIM_EntityDetails_ToolbarEIM_Toolbar_Item_1684_button20_dd_icon")
-    private WebElement createNewCaseDropDownExpander;
-
-    @FindBy(id = "EIM_EntityDetails_ToolbarEIM_Toolbar_Item_1686_button30_dd_icon")
-    private WebElement createNewAlertDropDownExpander;
-
-    @FindBy(id = "EIM_EntityDetails_ToolbarEIM_Toolbar_Item_GoToAlertDetails110_dd_icon")
-    private WebElement goBackToAlertDropDownExpander;
-
-    @FindBy(id = "EIM_EntityDetails_ToolbarEIM_btnAlertDetails_SubjectsEIM_Toolbar_Item_GoToAlertDetails20_dd_icon")
-    private WebElement goBackToAlertDropDownSubjectsItem;
-
-    @FindBy(id = "EIM_EntityDetails_ToolbarEIM_btnAlertDetails_EntitiesEIM_Toolbar_Item_GoToAlertDetails30_dd_icon")
-    private WebElement goBackToAlertDropDownEntitiesItem;
-
-    @FindBy(xpath = "//img[@alt = 'Refresh']/ancestor::a[@accesskey = 'R']")
-    private WebElement refreshButton;
-
     public boolean checkIfDropDownContainsOption(List<Map<String, String>> mapList) {
         boolean result = false;
         try {
@@ -41,33 +21,20 @@ public class CustomerOperationsPage extends CommonNetRevealPage<CustomerOperatio
                 if (dropDownOption != null) {
                     switch (dropDownName) {
                         case "Create New Case":
-                            waits.waitForElementToBeClickableAndClick(createNewCaseDropDownExpander);
                             result = utils.isElementPresent(By.xpath(
-                                    "//span[contains(text(), '" + dropDownOption
-                                            + "') and contains(@id, 'CreateCase')]"));
-                            waits.waitForElementToBeClickableAndClick(refreshButton);
+                                    "//span[text() = '" + dropDownOption + "' and contains(@id, 'CreateCase')]"));
                             break;
                         case "Create New Alert":
-                            waits.waitForElementToBeClickableAndClick(createNewAlertDropDownExpander);
                             result = utils.isElementPresent(By.xpath(
-                                    "//span[contains(text(), '" + dropDownOption
-                                            + "') and contains(@id, 'CreateAlert')]"));
-                            waits.waitForElementToBeClickableAndClick(refreshButton);
+                                    "//span[text() = '" + dropDownOption + "' and contains(@id, 'CreateAlert')]"));
                             break;
                         case "Go back to Alert->Subjects":
-                            waits.waitForElementToBeClickableAndClick(goBackToAlertDropDownExpander);
-                            waits.waitForElementToBeClickableAndClick(goBackToAlertDropDownSubjectsItem);
-                            waits.waitForElementToBeClickableAndClick(refreshButton);
-                            result = utils.isElementPresent(By.xpath(
-                                    "//span[contains(text(), '" + dropDownOption
-                                            + "') and contains(@id, 'AlertDetails_Subjects')]"));
+                            result = utils.isElementPresent(By.xpath("//span[text() = "
+                                    + "'Subjects']/ancestor::li/descendant::span[text() = '" + dropDownOption + "']"));
                             break;
                         case "Go back to Alert->Entities":
-                            waits.waitForElementToBeClickableAndClick(goBackToAlertDropDownExpander);
-                            waits.waitForElementToBeClickableAndClick(goBackToAlertDropDownEntitiesItem);
-                            waits.waitForElementToBeClickableAndClick(refreshButton);
-                            result = utils.isElementPresent(By.xpath("//span[contains(text(), '" + dropDownOption
-                                    + "') and contains(@id, 'AlertDetails_Entities')]"));
+                            result = utils.isElementPresent(By.xpath("//span[text() = "
+                                    + "'Entities']/ancestor::li/descendant::span[text() = '" + dropDownOption + "']"));
                             break;
                         default:
                             result = false;
