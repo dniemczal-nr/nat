@@ -6,7 +6,7 @@ public class Constants {
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
     public static final String sDefaultAppHostname = "10.227.7.247";
-    public static final String sDefaultAppPort = "9080";
+    public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
