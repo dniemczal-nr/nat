@@ -467,7 +467,7 @@ public class StepDefs {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         List<String> expectedChecks = table.asList(String.class);
         await()
-                .atMost(1, TimeUnit.HOURS)
+                .atMost(10, TimeUnit.MINUTES)
                 .pollDelay(30, TimeUnit.SECONDS)
                 .until(() -> !databaseConnection.getSepaBatchAlertIndexNameFromDb(filename).isEmpty());
         List<String> alertsChecks = databaseConnection.getSepaBatchAlertCheckNameFromDb(filename);
@@ -500,14 +500,13 @@ public class StepDefs {
     @Then("^Jobs are finished and I am able to see following detection in SMBD_detection DB table$")
     public void jobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDbTable(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        int desiredNumberOfResults = 1;
         for (Map<String, String> element : data) {
             await()
                     .atMost(10, TimeUnit.MINUTES)
                     .pollDelay(30, TimeUnit.SECONDS)
                     .until(() -> new DatabaseConnection()
                             .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
-                                    element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == desiredNumberOfResults);
+                                    element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 1);
         }
     }
 
