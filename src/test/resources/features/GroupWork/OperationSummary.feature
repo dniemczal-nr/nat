@@ -18,6 +18,7 @@ Feature: Tests changes on Alert Details screen - operation summary
   @AXAGC-187
   Scenario: Check if drop downs items are added or hided correctly on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts screen
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I am providing and submitting a search criteria on All Alerts:
       | field         | value           |
@@ -43,6 +44,7 @@ Feature: Tests changes on Alert Details screen - operation summary
   @AXAGC-187
   Scenario: Check content of tabs on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts screen
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I am providing and submitting a search criteria on All Alerts:
       | field         | value           |
