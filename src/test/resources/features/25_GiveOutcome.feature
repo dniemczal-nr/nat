@@ -12,7 +12,6 @@ Feature: 25 Give Outcome
   Background:
     Given I open NetReveal Environment
 
-
   @25-1
   @OutcomeDropdown
   @Positive
