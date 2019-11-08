@@ -13,35 +13,8 @@ import java.util.List;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
-    @FindBy(id = "menu-item.group_work.path:menu-item.all_alerts.path")
-    private WebElement groupWorkAllAlerts;
-
-    @FindBy(id = "menu-item.group_work.path")
-    private WebElement groupWorkMenu;
-
     @FindBy(id = "cbp.logout")
     private WebElement logout;
-
-    @FindBy(id = "home.administration")
-    private WebElement administration;
-
-    @FindBy(id = "home.administration:home.administration.authentication")
-    private WebElement administrationAuthentication;
-
-    @FindBy(id = "home.administration:home.administration.authentication:base_usercreate.caption")
-    private WebElement administrationAuthenticationUserCreate;
-
-    @FindBy(id = "home.administration:home.administration.authentication:base_userlist.caption")
-    private WebElement administrationAuthenticationUserList;
-
-    @FindBy(id = "home.services")
-    private WebElement serviceManager;
-
-    @FindBy(id = "home.services:services.configuration")
-    private WebElement serviceConfig;
-
-    @FindBy(id = "home.services:send_test_message")
-    private WebElement sendTestMessage;
 
     @FindBy(id = "closeApplicationMenu")
     private WebElement closeMenuButton;

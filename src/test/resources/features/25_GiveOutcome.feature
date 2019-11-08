@@ -12,7 +12,6 @@ Feature: 25 Give Outcome
   Background:
     Given I open NetReveal Environment
 
-
   @25-1
   @OutcomeDropdown
   @Positive
@@ -89,7 +88,7 @@ Feature: 25 Give Outcome
     Then I note down opened alertID
     When I go to EIM: screen by clicking on "<Action>" button
     And I select Get next alert Action on Save and save changes
-    Then The alert I've changed the status for is in status "<Status After>"
+    Then I assert that changed alert has now status "<Status After>"
     When I am on Main Menu
     Then I log out
 
@@ -143,7 +142,7 @@ Feature: 25 Give Outcome
       | NSI - Individual mismatch   |
       | NSV - Entity not Vessel     |
       | Escalate to L2              |
-    Then I cannot see "Release" button in Key Actions sections on Alert Details Screen
+    Then I cannot see "Release" button in Key Actions sections on SWIFT Alert Details screen
     When I am on Main Menu
     Then I log out
 
@@ -181,7 +180,7 @@ Feature: 25 Give Outcome
     Then I note down opened alertID
     When I go to EIM: screen by clicking on "Escalate" button
     And I select Get next alert Action on Save and save changes
-    Then The alert I've changed the status for is in status "Pending 2"
+    Then I assert that changed alert has now status "Pending 2"
     When I am on Main Menu
     Then I log out
 
@@ -248,6 +247,6 @@ Feature: 25 Give Outcome
       | Active/Inactive        | Active                 |
       | Status                 | New                    |
     And I open the first not locked alert from the search results list
-    Then On Alert Details screen I don't see "Outcome" button
+    Then I don't see "Outcome" button on Alert Details screen
     When I am on Main Menu
     Then I log out

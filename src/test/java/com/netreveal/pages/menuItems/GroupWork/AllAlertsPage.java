@@ -9,7 +9,11 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.alertsIds;
+import static com.netreveal.support.ScenarioDataContainer.Property.numberOfAlertsUsed;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -528,7 +532,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void checkAlertsUnlockedNotAssignedToGivenAssignee(String assigneeName, int numberOfAlerts) {
         waitForProcessingToFinish();
-        scenarioDataContainer.putValue("numberOfAlerts", Integer.toString(numberOfAlerts));
+        scenarioDataContainer.putValue(numberOfAlertsUsed, Integer.toString(numberOfAlerts));
         for (int i = 0; i < numberOfAlerts; i++) {
             checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
         }
@@ -559,15 +563,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         action.click();
     }
 
-    public void saveCheckedAlertsId() {
-        int alerts = Integer.parseInt(scenarioDataContainer.getValue("numberOfAlerts"));
+    public void saveCheckedAlertsId() throws Exception {
+        int alerts = Integer.parseInt(scenarioDataContainer.getValue(numberOfAlertsUsed));
         List<WebElement> checkedRows = listOfCheckedRows();
+        List<String> checkedAlertsIds = new LinkedList<>();
         Collections.reverse(checkedRows);
         while (alerts > 0) {
             for (WebElement checkedRow : checkedRows) {
-                System.out.println(checkedRow.findElement(By.xpath(".//td[3]")).getText());
-                scenarioDataContainer.putValue("checkedAlertId" + alerts,
-                        checkedRow.findElement(By.xpath(".//td[3]")).getText());
+                checkedAlertsIds.add(checkedRow.findElement(By.xpath(".//td[3]")).getText());
                 alerts -= 1;
             }
             if (alerts > 0) {
@@ -577,13 +580,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 Collections.reverse(checkedRows);
             }
         }
+        scenarioDataContainer.putValue(alertsIds, checkedAlertsIds);
     }
 
     private List<WebElement> listOfCheckedRows() {
         return driver.findElements(By.xpath("//tr[contains(@class,\"DTTT_selected selected\")]"));
     }
 
-    public String getAssignedAlertAssignee(String alertId) {
+    public String getUserAssignedToAlert(String alertId) {
         String viewName = getActualViewName();
         WebElement alertsTable = getAlertsTableByView(viewName);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
