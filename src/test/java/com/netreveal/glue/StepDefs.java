@@ -187,6 +187,11 @@ public class StepDefs {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
+    @Then("^I see at least one alert in Matching Alerts section$")
+    public void iSeeAtLeastOneAlertInMatchingAlertsSection() {
+        assertThat(allAlertsPage.isAnyAlertDisplayed()).isTrue();
+    }
+
     @When("^I provide and submit a search criteria on All Alerts screen:$")
     public void iProvideAndSubmitASearchCriteriaOnAllAlertsScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
