@@ -694,8 +694,8 @@ public class StepDefs {
         allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
     }
 
-    @Then("^I note down selected Alert's IDs$")
-    public void iNoteDownSelectedAlertSIDs() throws Exception {
+    @Then("^I note down selected Alerts IDs$")
+    public void iNoteDownSelectedAlertsIds() throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.saveCheckedAlertsId();
     }
