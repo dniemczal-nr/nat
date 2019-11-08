@@ -3,15 +3,13 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -25,6 +23,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_CaseEntitiesRelatedAlertstab")
     private WebElement relatedAlertsTab;
 
+    @FindBy(xpath = "//table[@id=\"EIM_CaseEntitiesRelatedAlerts_interactiveListTable\"]/tbody")
+    private WebElement relatedAlertsTable;
+
+    @FindBy(id = "EIM_CaseEntitiesAlertstab")
+    private WebElement currentAlertsTab;
+
+    @FindBy(xpath = "//table[@id=\"EIM_CaseEntitiesAlerts_interactiveListTable\"]/tbody")
+    private WebElement currentAlertsTable;
+
+    @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next']")
+    private WebElement currentAlertsTableNextButton;
+
     @FindBy(id = "AML_CaseDetails_v32__ORGANIZATION_UNIT")
     private WebElement organizationUnitDropDown;
 
@@ -37,6 +47,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseFlags\"]"
             + "//tbody//span[contains(@class,'fieldspan_F_AML_PriorityFlag')]")
     private WebElement priorityFlagValue;
+
+    @FindBy(xpath = "//span[contains(@class, 'Fiscal')]")
+    private WebElement caseFiscalFlag;
 
     @FindBy(id = "popup_null__F_AML_PriorityFlag__F_EIM_CasePriorityFlagUpdatePopup")
     private WebElement priorityFlagChangePopUpLink;
@@ -131,7 +144,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_NarrativeSAREIM_UpdateSARNarrative1_spanicon")
     private WebElement sarSaveButton;
 
-    @FindBy(id = "F_EIM_uSarSignOff_spanicon")
+    @FindBy(xpath = "//span[contains(text(), 'SAR Sign Off')]")
     private WebElement sarSignOffButton;
 
     @FindBy(id = "F_EIM_u4eye_spanicon")
@@ -173,17 +186,41 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(text(), 'Close')]")
     private WebElement closeButton;
 
+    @FindBy(xpath = "//span[contains(text(), 'Rework')]")
+    private WebElement reworkButton;
+
+    @FindBy(id = "F_EIM_uInfoReceived_spanicon")
+    private WebElement infoResultButton;
+
     @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon")
     private WebElement caseDetailsReturnFromCaseAuditLogLink;
-
-    @FindBy(id = "EIM_CaseEntitiesAlertstab")
-    private WebElement currentAlertsTab;
 
     @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_processing")
     private WebElement processing;
 
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_BGL_EIM_BranchResult')]")
     private WebElement branch;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_TF_Flag ')]")
+    private WebElement caseTfFlag;
+
+    @FindBy(id = "screenPopupContainer")
+    private WebElement updateTfFlagPopup;
+
+    @FindBy(id = "popup_null__F_AML_TF_Flag__F_EIM_CaseTFFlagUpdatePopup")
+    private WebElement updateTfFlagPopupImage;
+
+    @FindBy(id = "F_EIM_CaseTFFlagUpdatePopup__TF_FLAG")
+    private WebElement tfFlagDropDown;
+
+    @FindBy(id = "screenPopupContainer")
+    private WebElement updateFiscalFlagPopup;
+
+    @FindBy(id = "popup_null__F_AML_TF_Flag__F_EIM_CaseFiscalFlagUpdatePopup")
+    private WebElement updateFiscalFlagPopupImage;
+
+    @FindBy(id = "F_EIM_CaseFiscalFlagUpdatePopup__TF_FLAG")
+    private WebElement fiscalFlagDropDown;
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
@@ -197,14 +234,24 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void selectTheFirstRelatedAlert() throws Exception {
         waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
         waits.waitForElementVisibility(
-                By.xpath("//table[@id=\"EIM_CaseEntitiesRelatedAlerts_interactiveListTable\"]/tbody"));
-        List<WebElement> relatedAlerts = driver.findElements(
-                By.xpath("//table[@id=\"EIM_CaseEntitiesRelatedAlerts_interactiveListTable\"]/tbody"
-                        + "//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
+                relatedAlertsTable);
+        List<WebElement> relatedAlerts = relatedAlertsTable.findElements(
+                By.xpath("//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
         if (relatedAlerts.isEmpty()) {
             throw new Exception("List of Related Alerts contains no rows!");
         }
         waits.waitForElementToBeClickableAndClick(relatedAlerts.get(0));
+    }
+
+    public void selectTheFirstCurrentAlert() throws Exception {
+        waits.waitForElementToBeClickableAndClick(currentAlertsTab);
+        waits.waitForElementVisibility(currentAlertsTable);
+        List<WebElement> currentAlerts = currentAlertsTable.findElements(
+                By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
+        if (currentAlerts.isEmpty()) {
+            throw new Exception("List of Current Alerts contains no rows!");
+        }
+        waits.waitForElementToBeClickableAndClick(currentAlerts.get(0));
     }
 
     public void click4EyeActionButton() {
@@ -319,9 +366,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     waits.waitForElementVisibility(successLabel);
                     note = getInvestigationNote();
                 } else {
-                    while (!note.equals(sectionName + " test narrative updated")) {
+                    String noteBeforeUpdate = getInvestigationNote();
+                    while (noteBeforeUpdate.equals(note)) {
                         investigationTextArea.clear();
-                        investigationTextArea.sendKeys(sectionName + " test narrative updated");
+                        investigationTextArea.sendKeys(note + " updated");
                         waits.waitForElementToBeClickableAndClick(investigationSaveButton);
                         waits.waitForElementVisibility(successLabel);
                         note = getInvestigationNote();
@@ -337,14 +385,37 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     waits.waitForElementVisibility(successLabel);
                     note = getSarNote();
                 } else {
-                    while (!note.equals(sectionName + " test narrative updated")) {
+                    String noteBeforeUpdate = getSarNote();
+                    while (noteBeforeUpdate.equals(note)) {
                         sarNarrativeTextArea.clear();
-                        sarNarrativeTextArea.sendKeys(sectionName + " test narrative updated");
+                        sarNarrativeTextArea.sendKeys(note + " updated");
                         waits.waitForElementToBeClickableAndClick(sarSaveButton);
                         waits.waitForElementVisibility(successLabel);
                         note = getSarNote();
                     }
                 }
+                break;
+            default:
+                note = "";
+                break;
+        }
+        return note;
+    }
+
+
+    public String iAmOnCaseDetailsPageAndICompleteSectionUsingMultilineString(String sectionName) {
+        waits.waitForElementVisibility(caseDetailsPageScreen);
+        String note = "";
+        switch (sectionName.toLowerCase()) {
+            case "sar":
+                waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
+                waits.waitForElementVisibility(sarNarrativeTextArea);
+                String text = sectionName + "\ntest narrative\n-------------";
+                text = text.replace("\n", Keys.chord(Keys.SHIFT, Keys.ENTER));
+                sarNarrativeTextArea.sendKeys(text);
+                waits.waitForElementToBeClickableAndClick(sarSaveButton);
+                waits.waitForElementVisibility(successLabel);
+                note = getSarNote();
                 break;
             default:
                 note = "";
@@ -379,11 +450,22 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "close":
                 waits.waitForElementToBeClickableAndClick(closeButton);
                 break;
+            case "rework":
+                waits.waitForElementToBeClickableAndClick(reworkButton);
+                break;
+            case "info result":
+                waits.waitForElementToBeClickableAndClick(infoResultButton);
+                break;
             default:
                 break;
         }
     }
 
+    /**
+     * method that verify Case Properties
+     *
+     * @param expectedData describe property and property value
+     */
     public boolean verifyCaseProperties(Map<String, String> expectedData) throws Exception {
         boolean caseCorrect = true;
         for (String key : expectedData.keySet()) {
@@ -400,11 +482,74 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 case "priority":
                     caseCorrect = caseCorrect && verifyCasePriority(expectedData.get(key));
                     break;
+                case "fiscal flag":
+                    caseCorrect = caseCorrect && verifyFiscalFlag(expectedData.get(key));
+                    break;
                 default:
                     throw new Exception("Exception: Property not recognised!");
             }
         }
         return caseCorrect;
+    }
+
+    /**
+     * method that collect from Linked Alerts from Current Alerts Table one of properties
+     */
+    public ArrayList<String> collectLinkedAlertsPropertyOnCaseDetailsPage(String propertyColumnClassName) {
+        waits.waitForElementToBeClickableAndClick(currentAlertsTab);
+        waits.waitForElementVisibility(currentAlertsTable);
+        ArrayList<String> linkedAlertsPropertyList = new ArrayList<>();
+        int numberOfAlertsOnPage = currentAlertsTable.findElements(
+                By.xpath("//td[@class='" + propertyColumnClassName + "']")).size();
+        for (int i = 0; i < numberOfAlertsOnPage; i++) {
+            linkedAlertsPropertyList.add(currentAlertsTable.findElement(
+                    By.xpath("(//td[@class='" + propertyColumnClassName + "'])[" + (i + 1) + "]")).getText());
+        }
+        while (utils.isElementPresent(currentAlertsTableNextButton)) {
+            waits.waitForElementToBeClickableAndClick(currentAlertsTableNextButton);
+            waits.waitForElementInvisibility(processing);
+            waits.waitForElementVisibility(currentAlertsTable);
+            numberOfAlertsOnPage = currentAlertsTable.findElements(
+                    By.xpath("//td[@class='" + propertyColumnClassName + "']")).size();
+            for (int i = 0; i < numberOfAlertsOnPage; i++) {
+                linkedAlertsPropertyList.add(currentAlertsTable.findElement(
+                        By.xpath("(//td[@class='" + propertyColumnClassName + "'])[" + (i + 1) + "]")).getText());
+            }
+        }
+        return linkedAlertsPropertyList;
+    }
+
+    /**
+     * method that check from Linked Alerts from Current Alerts Table one of properties
+     *
+     * @param expectedData Alert Property Description
+     */
+    public boolean verifyLinkedAlertsPropertiesOnCaseDetailsPage(Map<String, String> expectedData) throws Exception {
+        boolean alertCorrect = true;
+        String propertyColumnClassName;
+        ArrayList<String> propertyList = new ArrayList<>();
+        HashSet<String> uniqueSet = new HashSet<String>();
+        for (String key : expectedData.keySet()) {
+            switch (key.toLowerCase()) {
+                case "status":
+                    propertyColumnClassName = " STATUS_RESOURCE_KEY";
+                    break;
+                case "assigned to":
+                    propertyColumnClassName = " ASSIGNED_TO";
+                    break;
+                case "type/sub-type":
+                    propertyColumnClassName = " DOMAIN_CODE";
+                    break;
+                default:
+                    throw new Exception("Exception: Property not recognised!");
+            }
+            propertyList = collectLinkedAlertsPropertyOnCaseDetailsPage(propertyColumnClassName);
+            uniqueSet.addAll(propertyList);
+            if (!(uniqueSet.size() == 1 && uniqueSet.contains(expectedData.get(key)))) {
+                alertCorrect = alertCorrect && false;
+            }
+        }
+        return alertCorrect;
     }
 
     private boolean verifyCaseStatus(String expectedStatus) {
@@ -432,6 +577,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return casePriority.getText().matches(expectedType);
     }
 
+    private boolean verifyFiscalFlag(String expectedStatus) {
+        try {
+            waits.waitForElementVisibility(caseFiscalFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+        }
+        waits.waitForElementVisibility(caseFiscalFlag);
+        return caseFiscalFlag.getText().matches(expectedStatus);
+    }
+
     public void iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(String alertId) {
         waits.waitForElementVisibility(alertIdSarReviewCasesInputSearch);
         alertIdSarReviewCasesInputSearch.clear();
@@ -442,6 +597,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void goToAuditLogAndListActions() {
+        waits.waitForElementVisibility(auditLogLink);
         waits.waitForElementToBeClickableAndClick(auditLogLink);
         waits.waitForElementVisibility(fromDateAudiLogInput);
         fromDateAudiLogInput.clear();
@@ -486,6 +642,56 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(sarNarrativeSectionButton);
         waits.waitForElementVisibility(sarNarrativeTextArea);
         return sarNote.matches(getSarNote());
+    }
+
+    public void editProperties(Map<String, String> elements) throws Exception {
+        for (String key : elements.keySet()) {
+            switch (key.toLowerCase()) {
+                case "tf flag":
+                    changeTfFlag(elements.get(key));
+                    break;
+                case "fiscal flag":
+                    changeTfFlag(elements.get(key));
+                    break;
+                default:
+                    throw new Exception("Exception: Element not recognised!");
+            }
+        }
+    }
+
+    private void changeTfFlag(String value) {
+        try {
+            waits.waitForElementVisibility(caseTfFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+        }
+        waits.waitForElementVisibility(caseTfFlag);
+        waits.waitForElementToBeClickableAndClick(updateTfFlagPopupImage);
+        waits.waitForElementVisibility(updateTfFlagPopup);
+        utils.selectElementByVisibleText(tfFlagDropDown, value);
+        waits.waitForElementToBeClickableAndClick(tfFlagSaveButton);
+    }
+
+    private void changeFiscalFlag(String value) {
+        try {
+            waits.waitForElementVisibility(caseFiscalFlag, 1);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
+        }
+        waits.waitForElementVisibility(caseFiscalFlag);
+        waits.waitForElementToBeClickableAndClick(updateFiscalFlagPopupImage);
+        waits.waitForElementVisibility(updateFiscalFlagPopup);
+        utils.selectElementByVisibleText(fiscalFlagDropDown, value);
+        waits.waitForElementToBeClickableAndClick(fiscalFlagSaveButton);
+    }
+
+    public boolean isCaseAndAlertBranchEqual(String alertBranch) {
+        return alertBranch.equals(getCaseBranch());
+    }
+
+    //todo return statement
+    private String getCaseBranch() {
+        return null;
     }
 
     public boolean isAlertVisibleOnCurrentAlertsTab(String alertId) {
@@ -612,16 +818,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (Exception e) {
             return false;
         }
-    }
-
-    public void selectTheFirstCurrentAlert() throws Exception {
-        waits.waitForElementToBeClickableAndClick(currentAlertsTab);
-        List<WebElement> currentAlerts = alertIdCasesTabBody.findElements(
-                By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
-        if (currentAlerts.isEmpty()) {
-            throw new Exception("Current Alerts Table is empty!");
-        }
-        currentAlerts.get(0).click();
     }
 
     public String getBranch() {

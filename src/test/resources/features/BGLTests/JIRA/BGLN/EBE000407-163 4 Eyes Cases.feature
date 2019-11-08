@@ -1,0 +1,28 @@
+#mvn clean verify -Dtags="@EBE000407-163" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@BGL
+@BGLN
+@EBE000407-163
+@JIRA
+
+Feature: EBE000407-163 on 4 Eye Cases
+  Check if changes on 4 Eye Cases section are correctly displayed
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario: Check if changes on 4 Eye Cases section are correctly displayed
+    When I log into NetReveal as "l2_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And At Home Page I switch to "4 Eye Cases" tab
+    #After new BGL Build assertions need to be reversed
+    Then I am on homepage on "4 Eye Cases" section and I assert that button:
+      | Send Email          | is visible |
+      | Link to Minor Group | is not visible |
+      | Add to Minor Group  | is not visible |
+    And I am on Main Menu
+    And I am logging out
+
+  #TODO: complete after BGL Build
+  #L2 Senior Investigator

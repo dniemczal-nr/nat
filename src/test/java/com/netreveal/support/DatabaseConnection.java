@@ -3,6 +3,7 @@ package com.netreveal.support;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static com.util.Config.*;
 
@@ -79,6 +80,48 @@ public class DatabaseConnection {
         List<String> dbIndexNameResultList = new ArrayList<>();
         while (rset.next()) {
             String dbIndexName = rset.getString("INDEX_NAME");
+            dbIndexNameResultList.add(dbIndexName);
+        }
+        closeConnection();
+        return dbIndexNameResultList;
+    }
+
+    public List<String> getBranchList() throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT DISTINCT BRANCH_ID , BRANCH_NAME FROM BRANCH";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        while (rset.next()) {
+            String dbIndexName = rset.getString("BRANCH_ID") + " " + rset.getString("BRANCH_NAME");
+            dbIndexNameResultList.add(dbIndexName);
+        }
+        closeConnection();
+        return dbIndexNameResultList;
+    }
+
+    public List<String> getMarketList() throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT DISTINCT BGL_MARKET_NAME FROM BRANCH WHERE BGL_MARKET_NAME IS NOT NULL";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        while (rset.next()) {
+            String dbIndexName = rset.getString("BGL_MARKET_NAME");
+            dbIndexNameResultList.add(dbIndexName);
+        }
+        closeConnection();
+        return dbIndexNameResultList;
+    }
+
+    public ArrayList<String> getBusinessLineList() throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT BGL_BUSINESS_LINE_NAME FROM BRANCH WHERE BGL_BUSINESS_LINE_NAME IS NOT NULL";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        while (rset.next()) {
+            String dbIndexName = rset.getString("BGL_BUSINESS_LINE_NAME");
             dbIndexNameResultList.add(dbIndexName);
         }
         closeConnection();
@@ -199,4 +242,262 @@ public class DatabaseConnection {
         }
         return id;
     }
+}
+
+    public ArrayList<String> getAlertIdListFromAlertsListViewWithConditions(
+            Map<String, String> conditions) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE";
+        try {
+            for (String key : conditions.keySet()) {
+                switch (key.toLowerCase()) {
+                    case "alert source":
+                        strSelect = addToQueryAlertSourceCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "type/sub-type":
+                        strSelect = addToQueryDomainNameCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "fs flag":
+                        strSelect = addToQueryFsFlagCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "employee of bank":
+                        strSelect = addToQueryIsCustomerEmployeeOfBankCondition(
+                                strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "customer has any ongoing case":
+                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(
+                                strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "status":
+                        strSelect = addToQueryStatusCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    default:
+                        break;
+                }
+            }
+            System.out.println(strSelect);
+            ResultSet rset = stmt.executeQuery(strSelect + ";");
+            ArrayList<String> dbAlertIdList = new ArrayList<>();
+            while (rset.next()) {
+                String dbAlertId = rset.getString("ALERT_IDENTIFIER");
+                dbAlertIdList.add(dbAlertId);
+            }
+            closeConnection();
+            return dbAlertIdList;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public String getAlertIdFromAlertsListViewWithConditions(Map<String, String> conditions) throws SQLException {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE";
+        try {
+            for (String key : conditions.keySet()) {
+                switch (key.toLowerCase()) {
+                    case "source":
+                        strSelect = addToQueryAlertSourceCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "type/sub-type":
+                        strSelect = addToQueryDomainNameCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "fs flag":
+                        strSelect = addToQueryFsFlagCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "employee of bank":
+                        strSelect = addToQueryIsCustomerEmployeeOfBankCondition(
+                                strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "customer has any ongoing case":
+                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(
+                                strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "status":
+                        strSelect = addToQueryStatusCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    case "org unit":
+                        strSelect = addToQueryOrgunitCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
+                    default:
+                        break;
+                }
+            }
+            System.out.println(strSelect);
+            ResultSet rset = stmt.executeQuery(strSelect + " AND ROWNUM = 1");
+            String dbAlertId = null;
+            while (rset.next()) {
+                dbAlertId = rset.getString("ALERT_IDENTIFIER");
+            }
+            closeConnection();
+            return dbAlertId;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    private String addToQueryIsCustomerHasAnyOngoingCaseCondition(String strSelect, String condition) throws Exception {
+        String anyOngoingCase;
+        switch (condition.toLowerCase()) {
+            case "no":
+                anyOngoingCase = "AND CUSTOMER_SOURCE_REF_ID NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST"
+                        + " WHERE ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)";
+                break;
+            case "yes":
+                anyOngoingCase = "AND CUSTOMER_SOURCE_REF_ID IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST"
+                        + " WHERE ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)";
+                break;
+            default:
+                throw new Exception("Exception: Ongoing case param not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + anyOngoingCase;
+        } else {
+            strSelect = strSelect + " AND " + anyOngoingCase;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryFsFlagCondition(String strSelect, String condition) throws Exception {
+        String fsFlag;
+        switch (condition.toLowerCase()) {
+            case "no":
+                fsFlag = "CUSTOMER_SOURCE_REF_ID NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE "
+                        + "FS_INCIDENT_FLAG = 'Y')";
+                break;
+            case "yes":
+                fsFlag = "CUSTOMER_SOURCE_REF_ID IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE "
+                        + "FS_INCIDENT_FLAG = 'Y')";
+                break;
+            default:
+                throw new Exception("Exception: Fs Incident flag not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + fsFlag;
+        } else {
+            strSelect = strSelect + " AND " + fsFlag;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryIsCustomerEmployeeOfBankCondition(String strSelect, String condition) throws Exception {
+        String employeeOfBank;
+        switch (condition.toLowerCase()) {
+            case "no":
+                employeeOfBank = "ORGUNIT_CODE != 'FRTSLUSTF'";
+                break;
+            case "yes":
+                employeeOfBank = "ORGUNIT_CODE = 'FRTSLUSTF'";
+                break;
+            default:
+                throw new Exception("Exception: Employee of Bank parameter not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + employeeOfBank;
+        } else {
+            strSelect = strSelect + " AND " + employeeOfBank;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryAlertSourceCondition(String strSelect, String condition) throws Exception {
+        String alertSource;
+        switch (condition.toLowerCase()) {
+            case "manual":
+                alertSource = "SOURCE_SYSTEM = 'MANUAL'";
+                break;
+            case "external":
+                alertSource = "SOURCE_SYSTEM = 'EXTERNAL'";
+                break;
+            case "automated":
+                alertSource = "SOURCE_SYSTEM = 'SM'";
+                break;
+            case "batch bridge or automated":
+                alertSource = "(SOURCE_SYSTEM = 'EXTERNAL' OR SOURCE_SYSTEM = 'SM')";
+                break;
+            default:
+                throw new Exception("Exception: Alert Source not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + alertSource;
+        } else {
+            strSelect = strSelect + " AND " + alertSource;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryDomainNameCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "ca - non sensitive":
+                domainName = "DOMAIN_NAME ='CA - Non Sensitive'";
+                break;
+            case "ca - sensitive":
+                domainName = "DOMAIN_NAME ='CA - Sensitive'";
+                break;
+            case "uar – escalated bh":
+                domainName = "DOMAIN_NAME ='UAR – Escalated BH'";
+                break;
+            case "external trigger":
+                domainName = "DOMAIN_NAME ='External Trigger'";
+                break;
+            default:
+                throw new Exception("Exception: Type/sub-type not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryStatusCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "new":
+                domainName = "STATUS_NAME ='New'";
+                break;
+            case "linked":
+                domainName = "STATUS_NAME ='Linked'";
+                break;
+            case "escalated":
+                domainName = "STATUS_NAME ='Escalated'";
+                break;
+            default:
+                throw new Exception("Exception: Status not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryOrgunitCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "merchant":
+                domainName = "ORGUNIT ='Merchant'";
+                break;
+            case "commercial":
+                domainName = "ORGUNIT ='Commercial'";
+                break;
+            default:
+                throw new Exception("Exception: Orgunit not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
 }

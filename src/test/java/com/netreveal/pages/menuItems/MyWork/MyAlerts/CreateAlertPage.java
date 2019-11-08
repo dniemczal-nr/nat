@@ -64,6 +64,9 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(id = "F_AML__CreateAlertStep2_v32__TF_FLAG")
     private WebElement tfFlagDropDown;
 
+    @FindBy(id = "F_AML__CreateAlertStep2_v32__FISCAL_FLAG")
+    private WebElement fiscalFlagDropDown;
+
     public void searchForCustomerUsingId(String id) {
         waits.waitForElementVisibility(customerIDInputSearch);
         customerIDInputSearch.sendKeys(id);
@@ -76,6 +79,11 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         customers.get(0).click();
     }
 
+    /**
+     * method fill Step 2 on create alert workflow
+     *
+     *   @param alert describe new alert
+     */
     public void fillStep2NewAlertFields(CreateAlert alert) {
         waits.waitForElementVisibility(description);
         description.sendKeys(alert.getDescription());
@@ -96,6 +104,10 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         String tfFlag = alert.getTfFlag();
         if (!tfFlag.isEmpty()) {
             utils.selectElementByVisibleText(tfFlagDropDown, tfFlag);
+        }
+        String fiscalFlag = alert.getFiscalFlag();
+        if (!fiscalFlag.isEmpty()) {
+            utils.selectElementByVisibleText(fiscalFlagDropDown, tfFlag);
         }
     }
 
