@@ -32,9 +32,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.*;
+import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
     private AccountsPage accountsPage;
@@ -184,6 +186,11 @@ public class StepDefs {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
+    @Then("^I see at least one alert in Matching Alerts section$")
+    public void iSeeAtLeastOneAlertInMatchingAlertsSection() {
+        assertThat(allAlertsPage.isAnyAlertDisplayed()).isTrue();
+    }
+
     @When("^I provide and submit a search criteria on All Alerts screen:$")
     public void iProvideAndSubmitASearchCriteriaOnAllAlertsScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -300,7 +307,7 @@ public class StepDefs {
     }
 
     @Given("^I download Norkom.log file to \"(.*)\"$")
-    public void iDownloadNorkomLogToFolder(String savePath) throws IOException {
+    public void iDownloadNorkomLogTo(String savePath) throws IOException {
         Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
@@ -310,10 +317,9 @@ public class StepDefs {
 
     @Then("^I check if there is a word \"(.*)\" in the file \"(.*)\"$")
     public void iCheckIfThereIsAWordInTheFile(String word, String filePath) throws IOException {
-        Utils utils = new Utils();
         Path tempPath = Paths.get(filePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        assertThat(utils.isWordInTheFile(word, path)).isFalse();
+        assertThat(new Utils().isWordInTheFile(word, path)).isFalse();
     }
 
     @Given("^I have file \"(.*)\" available in SVN$")
@@ -421,10 +427,10 @@ public class StepDefs {
     public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
             throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
-        SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
         Path localPath = Paths.get("TestFiles/" + messageType);
-        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
+        new SvnClient()
+                .createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
         Files.createFile(Paths.get(localPath + "/" + filename + ".flag"));
         sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
         sshClient.uploadFileToTheServer(filename + ".flag", localPath.toString(), uploadDir);
@@ -460,6 +466,10 @@ public class StepDefs {
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         List<String> expectedChecks = table.asList(String.class);
+        await()
+                .atMost(10, TimeUnit.MINUTES)
+                .pollDelay(30, TimeUnit.SECONDS)
+                .until(() -> !databaseConnection.getSepaBatchAlertIndexNameFromDb(filename).isEmpty());
         List<String> alertsChecks = databaseConnection.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
             assertThat(result).matches(index);
@@ -475,29 +485,28 @@ public class StepDefs {
             throws IOException {
         uploadDir = SimpleSupport.setUploadDir(uploadDir);
         Path localPath = Paths.get("TestFiles/SMBD");
-        SvnClient svnClient = new SvnClient();
-        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
-        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnSmbdTestdataDirectory());
-        sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
+        new SvnClient().createTxtFileAndFillItFromSvn(filename, localPath, getSvnSmbdTestdataDirectory());
+        new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword())
+                .uploadFileToTheServer(filename, localPath.toString(), uploadDir);
     }
 
     @When("I run remote script \"(.*)\" from \"(.*)\" on SMBD server$")
     public void iRunRemoteScriptFromOnSMBDServer(String scriptName, String dir) throws IOException {
         dir = SimpleSupport.setUploadDir(dir);
-        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
-        sshClient.loginToRemoteServerAndRunScript(scriptName, dir);
+        new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword())
+                .loginToRemoteServerAndRunScript(scriptName, dir);
     }
 
     @Then("^Jobs are finished and I am able to see following detection in SMBD_detection DB table$")
-    public void jobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDbTable(DataTable table)
-            throws SQLException {
+    public void jobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDbTable(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        DatabaseConnection databaseConnection = new DatabaseConnection();
-        int desiredNumberOfResults = 1;
         for (Map<String, String> element : data) {
-            assertThat(databaseConnection
-                    .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
-                            element.get("CHECK_TIME_PERIOD"), element.get("VALID"))).isEqualTo(desiredNumberOfResults);
+            await()
+                    .atMost(10, TimeUnit.MINUTES)
+                    .pollDelay(30, TimeUnit.SECONDS)
+                    .until(() -> new DatabaseConnection()
+                            .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
+                                    element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 1);
         }
     }
 
@@ -527,8 +536,7 @@ public class StepDefs {
     }
 
     @Given("^I have the information about a Transaction made on Account of a Customer in the DB$")
-    public void iHaveTheInformationAboutATransactionMadeOnAccountOfACustomerInTheDb(DataTable table)
-            throws SQLException {
+    public void iHaveTheInformationAboutATransactionMadeOnAccountOfACustomerInTheDb(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         List<String> customerSourceUniqueIdList = new ArrayList<>();
         List<String> accountSourceUniqueIdList = new ArrayList<>();
@@ -538,12 +546,10 @@ public class StepDefs {
         }
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String customer : customerSourceUniqueIdList) {
-            assertThat(databaseConnection
-                    .getCustomerWithSourceUniqueIdFromCustomersTable(customer).matches(customer));
+            databaseConnection.waitForCustomerWithSourceUniqueIdFromCustomersTable(customer);
         }
         for (String account : accountSourceUniqueIdList) {
-            assertThat(databaseConnection
-                    .getAccountWithSourceUniqueIdFromAccountsTable(account).matches(account));
+            databaseConnection.waitForAccountWithSourceUniqueIdFromAccountsTable(account);
         }
     }
 
@@ -654,8 +660,7 @@ public class StepDefs {
 
     @Then("^On the screen I don't see \"(.*)\" link in Matching Alerts section$")
     public void onTheScreenIDonTSeeLinkInMatchingAlertsSection(String actionLink) {
-        Utils utils = new Utils();
-        assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
+        assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
     }
 
     @Then("^On \"(.*)\" All Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
@@ -672,8 +677,7 @@ public class StepDefs {
 
     @Then("^On the screen I see \"(.*)\" link in Matching Alerts section$")
     public void onTheScreenISeeLinkInMatchingAlertsSection(String actionLink) {
-        Utils utils = new Utils();
-        assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
+        assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
     }
 
     @When("^I select \"(.*)\" unlocked alerts without \"(.*)\" value in Assigned to column$")
@@ -752,8 +756,7 @@ public class StepDefs {
 
     @Then("^The alert I've changed the status for is in status \"(.*)\"$")
     public void theAlertIVeChangedTheStatusForIsInStatus(String status) throws SQLException {
-        DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsPage.scenarioDataContainer
+        assertThat(new DatabaseConnection().getWLMRealTimeAlertStatusFromDb(alertDetailsPage.scenarioDataContainer
                 .getValue("alertID"))).matches(status);
     }
 

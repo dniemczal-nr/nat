@@ -15,7 +15,7 @@
     <properties>
         <!-- Versions need to match those in Frameworkium-core -->
         <aspectj.version>1.9.2</aspectj.version>
-        <allure.version>2.7.0</allure.version>
+        <allure.version>2.13.0</allure.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
         <threads>1</threads>
         <tags>~@ignore</tags>
@@ -29,7 +29,7 @@
         <dependency>
             <groupId>com.github.frameworkium</groupId>
             <artifactId>frameworkium-core</artifactId>
-            <version>3.0.0-BETA1</version>
+            <version>3.0.0</version>
         </dependency>
         <dependency>
             <groupId>org.awaitility</groupId>

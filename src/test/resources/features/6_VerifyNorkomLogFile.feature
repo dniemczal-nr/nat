@@ -3,7 +3,6 @@
 @6
 @BasePlat
 @Logs
-@api
 
 Feature: 6 Verify the Norkom log file
 
