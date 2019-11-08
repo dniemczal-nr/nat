@@ -824,13 +824,13 @@ public class StepDefs {
     }
 
     @Then("^I see TSS alert in status \"(.*)\" on My Alerts screen")
-    public void iSeeTSSAlertInStatusOnMyAlertsScreen(String status) {
+    public void iSeeTssAlertInStatusOnMyAlertsScreen(String status) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
     }
 
     @Then("^I see TSS alert in status \"(.*)\" on All Alerts screen$")
-    public void iSeeTSSAlertInStatusOnAllAlertsScreen(String status) {
+    public void iSeeTssAlertInStatusOnAllAlertsScreen(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
     }
@@ -1007,11 +1007,11 @@ public class StepDefs {
         }
     }
 
-    @Then("^I cannot see \"(.*)\" button in Key Actions sections on Alert Details screen$")
+    @Then("^I cannot see \"(.*)\" button in Key Actions sections on SWIFT Alert Details screen$")
     public void iCannotSeeButtonInKeyActionsSectionsOnSwiftAlertDetailsScreen(String buttonText) {
-        alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        alertDetailsPage.maximizeSection("Top Key Section");
-        assertThat(alertDetailsPage.isKeyActionButtonDisplayed(buttonText)).isFalse();
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("Top Key Section");
+        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(buttonText)).isFalse();
     }
 
     @When("^I open the first not locked alert without provided outcomes from the search results list$")

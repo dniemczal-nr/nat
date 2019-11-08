@@ -143,7 +143,7 @@ Feature: 25 Give Outcome
       | NSI - Individual mismatch   |
       | NSV - Entity not Vessel     |
       | Escalate to L2              |
-    Then I cannot see "Release" button in Key Actions sections on Alert Details screen
+    Then I cannot see "Release" button in Key Actions sections on SWIFT Alert Details screen
     When I am on Main Menu
     Then I log out
 

@@ -269,7 +269,7 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active                 |
       | Status                 | <Status>               |
     And I open the first not locked alert from the search results list
-    Then I cannot see "<Button>" button in Key Actions sections on Alert Details screen
+    Then I cannot see "<Button>" button in Key Actions sections on SWIFT Alert Details screen
     And I am on Main Menu
     And I log out
 
