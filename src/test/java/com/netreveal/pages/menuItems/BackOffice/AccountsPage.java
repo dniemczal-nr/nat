@@ -9,7 +9,7 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(id = "EIM_SearchAccount__EIM_SearchAccountName")
     private WebElement accountNameField;
 
-    @FindBy(xpath = "//td[@class=\" ACCOUNT_NAME\"][1]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"ACCOUNT_NAME\")]")
     private WebElement firstMatchingAccountName;
 
     @FindBy(id = "Search_spanicon")

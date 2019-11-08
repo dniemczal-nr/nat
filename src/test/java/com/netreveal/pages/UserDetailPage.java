@@ -14,22 +14,22 @@ public class UserDetailPage extends CommonNetRevealPage<UserDetailPage> {
 
     private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";
 
-    @FindBy(css = "#base_UserDetailRolestab")
+    @FindBy(id = "base_UserDetailRolestab")
     private WebElement rolesTab;
 
-    @FindBy(css = "#base_UserDetailRolesbase_UserGrantRole10_spanicon")
+    @FindBy(id = "base_UserDetailRolesbase_UserGrantRole10_spanicon")
     private WebElement addNewRoleButton;
 
-    @FindBy(css = "#base_UserGrantNewRole__ROLE_ID")
+    @FindBy(id = "base_UserGrantNewRole__ROLE_ID")
     private WebElement roleDropdown;
 
-    @FindBy(css = "#base_UserGrantNewRole__DOMAIN_ID")
+    @FindBy(id = "base_UserGrantNewRole__DOMAIN_ID")
     private WebElement domainDropdown;
 
-    @FindBy(css = "#base_UserGrantNewRole__ORGANIZATION_ID")
+    @FindBy(id = "base_UserGrantNewRole__ORGANIZATION_ID")
     private WebElement organizationDropdown;
 
-    @FindBy(css = "#save")
+    @FindBy(id = "save_spanicon")
     private WebElement grantButton;
 
     private Waits waits = new Waits();
