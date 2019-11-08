@@ -69,6 +69,7 @@ public class StepDefs {
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
+    private CustomerOperationsPage customerOperationsPage;
     private CustomersPage customersPage;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
@@ -79,7 +80,8 @@ public class StepDefs {
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
-    private CustomerOperationsPage customerOperationsPage;
+    private OperationAlertDetailsPage operationAlertDetailsPage;
+    private OperationCaseDetailsPage operationCaseDetailsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
@@ -1501,5 +1503,46 @@ public class StepDefs {
     public void iAssertThatDropDownDoesNotContainOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         assertThat(customerOperationsPage.checkIfDropDownContainsOption(list)).isFalse();
+    }
+
+    @Then("^I assert that the fields for Operation Summary tab on Operation Summary Details page are:$")
+    public void iAssertThatTheFieldsForOperationSummaryTabOnOperationSummaryDetailsPageAre(DataTable dataTable) {
+        customerOperationsPage = CustomerOperationsPage.initCustomerOperationsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(customerOperationsPage.checkIfPageContainsFields(listOfFields)).isTrue();
+    }
+
+    @When("^I go to Alerts tab on Operation Summary Details page$")
+    public void iGoToAlertsTabOnOperationSummaryDetailsPage() {
+        customerOperationsPage.goToAlertsTab();
+    }
+
+    @Then("^I assert that section Alerts List is present on Operation Alert Details page$")
+    public void iAssertThatSectionAlertsListIsPresentOnOperationAlertDetailsPage() {
+        assertThat(operationAlertDetailsPage.isSectionAlertsListPresent()).isTrue();
+    }
+
+    @When("^I go to Cases tab on Operation Alert Details page$")
+    public void iGoToCasesTabOnOperationAlertDetailsPage() {
+        operationAlertDetailsPage.goToCasesTab();
+    }
+
+    @Then("^I assert that the fields for Alerts tab on Operation Alert Details page are:$")
+    public void iAssertThatTheFieldsForAlertsTabOnOperationAlertDetailsPageAre(DataTable dataTable) {
+        operationAlertDetailsPage = OperationAlertDetailsPage.initOperationAlertDetailsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(operationAlertDetailsPage.checkIfPageContainsFields(listOfFields)).isTrue();
+    }
+
+    @Then("^I assert that the fields for Cases tab on Operation Case Details page are:$")
+    public void iAssertThatTheFieldsForCasesTabOnOperationCaseDetailsPageAre(DataTable dataTable) {
+        operationCaseDetailsPage = OperationCaseDetailsPage.initOperationCaseDetailsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(operationCaseDetailsPage.checkIfPageContainsFields(listOfFields)).isTrue();
+    }
+
+    @Then("^I assert that section Cases List is present on Operation Case Details page$")
+    public void iAssertThatSectionCasesListIsPresentOnOperationCaseDetailsPage() {
+        assertThat(operationCaseDetailsPage.isSectionCasesListPresent()).isTrue();
     }
 }
