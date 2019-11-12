@@ -6,7 +6,6 @@ import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
-FYIimport org.openqa.selenium.WebElement;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -570,7 +569,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         }
     }
-}
 
     public boolean isOptionVisibleInDropdown(String dropdownName, String option) {
         boolean isOptionVisibleOnDropdown = false;
