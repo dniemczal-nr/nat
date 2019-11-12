@@ -25,7 +25,6 @@ import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1042,10 +1041,10 @@ public class StepDefs {
         caseDetailsPage.selectCaseAction(action, status);
     }
 
-    @Then("^I enter the comment on Action Comment Section for action \"(.*)\" on Case Details Page$")
-    public void iEnterTheCommentOnActionCommentSectionForActionOnCaseDetailsPage(String action) {
+    @Then("^I enter the comment on Action Comment Section on Case Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillCommentField(action);
+        caseDetailsPage.fillCommentField();
     }
 
     @Then("^The Case status should be: \"(.*)\"$")
@@ -1133,7 +1132,7 @@ public class StepDefs {
         assertThat(caseDetailsPage.isUpdateCaseDetailsButtonPresent()).isFalse();
     }
 
-    @And("^I am searching for all alerts in status \"(.*)\" on My Alerts Page$")
+    @When("^I am searching for all alerts in status \"(.*)\" on My Alerts Page$")
     public void iAmSearchingForAllAlertsInStatusOnMyAlertsPage(String status) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.fillDateFromField("01/05/2009");
@@ -1142,19 +1141,19 @@ public class StepDefs {
         myAlertsPage.clickSearch();
     }
 
-    @And("^I select the first available alert on My Alerts Page$")
-    public void iSelectTheFirstAvailableAlert() {
+    @When("^I select the first available alert on My Alerts Page$")
+    public void iSelectTheFirstAvailableAlertOnMyAlertsPage() {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.selectFirstAvailableAlert();
     }
 
-    @And("^I select key action type: \"(.*)\"$")
+    @When("^I select key action type: \"(.*)\"$")
     public void iSelectKeyActionType(String action) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectAlertAction(action);
     }
 
-    @And("^I am linking a Card to Alert on Alert Details Page$")
+    @When("^I am linking a Card to Alert on Alert Details Page$")
     public void iAmLinkingACardToAlertOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.getIntoCardsTab();
@@ -1163,41 +1162,40 @@ public class StepDefs {
         alertDetailsManualPage.clickSearch();
     }
 
-    @And("^I enter the comment on Action Comment Section for Action \"(.*)\" and choosing checkbox \"(.*)\" on "
-            + "Alert Details Page$")
-    public void iEnterTheCommentOnActionCommentSectionOnAlertDetailsPage(String action, String checkbox) {
+    @When("^I enter the comment on Action Comment Section and choosing checkbox \"(.*)\" on Alert Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionAndChoosingCheckboxOnAlertDetailsPage(String checkbox) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.fillCommentField(action);
+        alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseCheckbox(checkbox);
         alertDetailsManualPage.clickSave();
     }
 
-    @And("^I am getting Card ID from related Card$")
+    @When("^I am getting Card ID from related Card$")
     public void iAmGettingCardIDFromRelatedCard() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectFirstAvailableCard();
         alertDetailsManualPage.getCardId();
     }
 
-    @And("^I assert that entities that are linked to the selected alert are also linked to the case$")
+    @Then("^I assert that entities that are linked to the selected alert are also linked to the case$")
     public void iAssertThatEntitiesThatAreLinkedToTheSelectedAlertAreAlsoLinkedToTheCase() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getIntoCardsTab();
         assertThat(caseDetailsPage.isAppropriateCardIdPresent()).isTrue();
     }
 
-    @And("^I am going back to current Alert$")
+    @When("^I am going back to current Alert$")
     public void iAmGoingBackToCurrentAlert() {
         caseDetailsPage.goBackToCurrentAlert();
     }
 
-    @Then("^I asset that Alert status is \"(.*)\"$")
-    public void iAssetThatAlertStatusIs(String status) {
+    @Then("^I assert that Alert status is \"(.*)\"$")
+    public void iAssertThatAlertStatusIs(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    @And("^I select the first available alert on All Alerts Page$")
+    @When("^I select the first available alert on All Alerts Page$")
     public void iSelectTheFirstAvailableAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectFirstAvailableAlert();
@@ -1209,13 +1207,13 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.isCorrectButtonPresent(action)).isFalse();
     }
 
-    @And("^I am on Alert Details Page$")
+    @When("^I am on Alert Details Page$")
     public void iAmOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.manualAlertDetailsClick();
     }
 
-    @And("^I am searching for all AML Suspicious Activity alerts in status \"(.*)\" on My Alerts Page$")
+    @When("^I am searching for all AML Suspicious Activity alerts in status \"(.*)\" on My Alerts Page$")
     public void iAmSearchingForAllAMLSuspiciousActivityAlertsInStatusOnMyAlertsPage(String status) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.fillDateFromField("01/05/2009");
@@ -1225,7 +1223,7 @@ public class StepDefs {
         myAlertsPage.clickSearch();
     }
 
-    @And("^I am searching for all AML Suspicious Activity alerts in status \"(.*)\" on All Alerts Page$")
+    @When("^I am searching for all AML Suspicious Activity alerts in status \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAMLSuspiciousActivityAlertsInStatusOnAllAlertsPage(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
@@ -1236,7 +1234,7 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @And("^I am linking Alert to new Case \\(Mass Action\\)$")
+    @When("^I am linking Alert to new Case \\(Mass Action\\)$")
     public void iAmLinkingAlertToNewCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseFirstAlertCheckBox();
@@ -1244,7 +1242,7 @@ public class StepDefs {
         allAlertsPage.provideLinkActionComment();
     }
 
-    @And("^I am linking Alert to Existing Case$")
+    @When("^I am linking Alert to Existing Case$")
     public void iAmLinkingAlertToExistingCase() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillSearchCaseIdField("%C%");
@@ -1252,17 +1250,17 @@ public class StepDefs {
         allAlertsPage.selectFirstAvailableCase();
     }
 
-    @And("^I select alert and choose icon link Alert to existing Case \\(Mass Action\\)$")
+    @When("^I select alert and choose icon link Alert to existing Case \\(Mass Action\\)$")
     public void iSelectAlertAndChooseIconLinkAlertToExistingCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.chooseLinkAlertToExistingCaseIcon();
     }
 
-    @And("^I enter the comment on Action Comment Section for Action \"(.*)\" on Alert Details Page$")
-    public void iEnterTheCommentOnActionCommentSectionForActionOnAlertDetailsPage(String action) {
+    @When("^I enter the comment on Action Comment Section on Alert Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.fillCommentField(action);
+        alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.clickSave();
     }
 
@@ -1270,5 +1268,49 @@ public class StepDefs {
     public void iAssertThatIAmNotAbleToSelectIconTypeForMassActionAlertsOnAllAlertsPage(String iconType) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isCorrectIconPresent(iconType)).isFalse();
+    }
+
+    @When("^I select the first available case on All Cases Page$")
+    public void iSelectTheFirstAvailableCaseOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectFirstAvailableCase();
+    }
+
+    @When("^I link an Alert to Current Case on Case Details Page$")
+    public void iLinkAnAlertToCurrentCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAlertToCurrentCaseButton();
+        caseDetailsPage.fillSearchAlertIdField("%A%");
+        caseDetailsPage.clickSearch();
+        caseDetailsPage.selectFirstAvailableAlert();
+    }
+
+    @When("^I link a specific Alert to Current Case on Case Details Page - Mass Action$")
+    public void iLinkASpecificAlertToCurrentCaseOnCaseDetailsPageMassAction() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAlertToCurrentCaseButton();
+        caseDetailsPage.fillSearchAlertIdFieldWithSpecificId();
+        caseDetailsPage.clickSearch();
+        caseDetailsPage.selectFirstAvailableAlert();
+    }
+
+    @Then("^I assert that button \"(.*)\" is not displayed on Case Details Page$")
+    public void iAssertThatButtonIsNotDisplayedOnCaseDetailsPage(String buttonName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrectButtonPresent(buttonName)).isFalse();
+    }
+
+    @When("^I select alert and choose icon link Alert to current Case \\(Mass Action\\)$")
+    public void iSelectAlertAndChooseIconLinkAlertToCurrentCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseLinkAlertToCurentCaseIcon();
+    }
+
+    @Then("^I assert that warning is displayed and Alert status is still \"(.*)\"$")
+    public void iAssertThatWarningIsDisplayedAndAlertStatusIsStill(String status)  {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectWaringPresent()).isTrue();
     }
 }

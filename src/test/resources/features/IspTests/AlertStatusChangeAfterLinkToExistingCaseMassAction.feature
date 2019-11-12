@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckStatusChangeAfterLinkToExistingCaseMassActionFoUserWithoutPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterLinkToExistingCaseMassActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -12,7 +12,7 @@ Feature: Change Case Status Per User
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_17
-    @CheckStatusChangeAfterLinkToExistingCaseMassActionFoUserWithPermission
+    @CheckAlertStatusChangeAfterLinkToExistingCaseMassActionFoUserWithPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -26,10 +26,10 @@ Feature: Change Case Status Per User
     And I am searching for all AML Suspicious Activity alerts in status "To be Escalated to Case" on All Alerts Page
     And I select alert and choose icon link Alert to existing Case (Mass Action)
     And I am linking Alert to Existing Case
-    And I enter the comment on Action Comment Section for Action "Link to Existing Case" on Alert Details Page
+    And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that entities that are linked to the selected alert are also linked to the case
     And I am going back to current Alert
-    Then I asset that Alert status is "Linked"
+    Then I assert that Alert status is "Linked"
 
     Examples:
       | user        |
@@ -39,7 +39,7 @@ Feature: Change Case Status Per User
 
 
   @AML_ALERT_WORKFLOW_ACTION_17
-    @CheckStatusChangeAfterLinkToExistingCaseMassActionFoUserWithoutPermission
+    @CheckAlertStatusChangeAfterLinkToExistingCaseMassActionFoUserWithoutPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user without permissions
     When I log into NetReveal as "<user>"
     And I am on Main Menu

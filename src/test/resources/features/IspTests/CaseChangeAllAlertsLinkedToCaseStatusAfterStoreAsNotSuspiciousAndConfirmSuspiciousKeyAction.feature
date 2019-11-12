@@ -29,20 +29,20 @@ Feature: Change Case Status Per User
     And I am linking Alert to current Case
     And I am checking if Case has appropriate Alert with correct status "Linked" in Current Alerts tab
     And I select key action type: "<key action>" depending on the status "<status>"
-    And I enter the comment on Action Comment Section for action "<key action>" on Case Details Page
+    And I enter the comment on Action Comment Section on Case Details Page
     And The Case status should be: "<case status after action>"
     Then I am checking if Case has appropriate Alert with correct status "Linked Closed" in Current Alerts tab
 
     Examples:
-      | user        | status                     | key action              | case status after action |
+      | user        | status                     | case status after action |
      #AML_CASE_WORKFLOW_ACTION_12
-      | admin       | Proposed as Suspicious     | Store as Not Suspicious | Stored as Not Suspicious |
-#      | admin       | Proposed as Not Suspicious | Store as Not Suspicious | Stored as Not Suspicious |
-#      | aml_officer | Proposed as Suspicious     | Store as Not Suspicious | Stored as Not Suspicious |
-#      | aml_officer | Proposed as Not Suspicious | Store as Not Suspicious | Stored as Not Suspicious |
-#     #AML_CASE_WORKFLOW_ACTION_13
-#      | admin       | Proposed as Suspicious     | Confirm Suspicious      | Confirmed Suspicious     |
-#      | aml_officer | Proposed as Suspicious     | Confirm Suspicious      | Confirmed Suspicious     |
+      | admin       | Proposed as Suspicious     | Stored as Not Suspicious |
+      | admin       | Proposed as Not Suspicious | Stored as Not Suspicious |
+      | aml_officer | Proposed as Suspicious     | Stored as Not Suspicious |
+      | aml_officer | Proposed as Not Suspicious | Stored as Not Suspicious |
+     #AML_CASE_WORKFLOW_ACTION_13
+      | admin       | Proposed as Suspicious     | Confirmed Suspicious     |
+      | aml_officer | Proposed as Suspicious     | Confirmed Suspicious     |
 
 
   @AML_CASE_WORKFLOW_ACTION_12

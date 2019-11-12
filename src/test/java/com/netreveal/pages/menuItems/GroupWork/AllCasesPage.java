@@ -50,7 +50,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
     private WebElement searchCaseId;
 
-    @FindBy(xpath = "//td[@class=\"SELECT_CASE sorting_1\"]")
+    @FindBy(xpath = "//td[@class=\"CASE_NAME sorting_1\"]/a")
     private WebElement firstAvailableCase;
 
     public boolean isOrgUnitOptionPresent(String option) {

@@ -20,7 +20,7 @@ Feature: Change Case Status Per User
     And I am searching for all Cases in status "Under Investigation" on All Cases Page
     And I am clicking on Case Name to see Case Details
     And I select key action type: "<action type>" depending on the status "<action type>"
-    And I enter the comment on Action Comment Section for action "<action type>" on Case Details Page
+    And I enter the comment on Action Comment Section on Case Details Page
     Then The Case status should be: "<action type>"
 
     Examples:

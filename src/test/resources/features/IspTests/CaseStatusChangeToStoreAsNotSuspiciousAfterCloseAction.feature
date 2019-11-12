@@ -20,7 +20,7 @@ Feature: Change Case Status Per User
     And I am searching for all Cases in status "Case QA" on All Cases Page
     And I am clicking on Case Name to see Case Details
     And I select key action type: "Close" depending on the status "Case QA"
-    And I enter the comment on Action Comment Section for action "Close" on Case Details Page
+    And I enter the comment on Action Comment Section on Case Details Page
     Then The Case status should be: "Stored as Not Suspicious"
 
     Examples:

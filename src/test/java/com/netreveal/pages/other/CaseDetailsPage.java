@@ -48,6 +48,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML__uStoreAsNotSuspicious_spanicon")
     private WebElement storeAsNotSuspiciousButton;
 
+    @FindBy(id = "EIM_CaseEntitiesAlertsEIM_CaseEntitiesAlerts_LinkToCase3_spanicon")
+    private WebElement linkAnAlertToTheCaseButton;
+
     @FindBy(id = "AML__uAML__uStoreAsNotSuspicious2_spanicon")
     private WebElement storeAsNotSuspiciousButtonProposedAsSuspicious;
 
@@ -105,6 +108,21 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_buttonSection_1EIM_Toolbar_Item_GoToAlertDetails110_spanicon")
     private WebElement currentAlertButton;
 
+    @FindBy(id = "EIM_CaseEntitiesAlertsEIM_CaseEntitiesAlerts_LinkToCase3_spanicon")
+    private WebElement linkAlestToCurrentCaseButton;
+
+    @FindBy(id = "EIM_SearchAlertsToLink__EIM_LinkAlertId_1")
+    private WebElement searchAlertId;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//td[@class=\"SELECT_ALERT sorting_1\"]/a[contains(text(),\"A\")]")
+    private WebElement firstAvailableAlert;
+
+    @FindBy(xpath = "//textarea[contains(@id,'EIM_ReasonAndCommentEdit')]")
+    private WebElement commentFields;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     private String sampleText = "BEAST edit";
@@ -133,26 +151,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     /**
      *
      */
-    public void fillCommentField(String action) {
-        WebElement element;
-        switch (action.toLowerCase()) {
-            case "propose as suspicious":
-            case "propose as not suspicious":
-            case "close":
-            case "store as not suspicious":
-            case "confirm suspicious":
-                element = commentField;
-                break;
-            case "reopen":
-                element = reopenCommentField;
-                break;
-            default:
-                System.out.println("Action not found");
-                element = commentField;
-                break;
-        }
-        element.sendKeys("BEAST comment");
-        waits.waitForElementToBeClickableAndClick(saveButton);
+    public void fillCommentField() {
+        commentFields.sendKeys("BEAST comment");
     }
 
     /**
@@ -264,6 +264,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     return true;
                 }
                 break;
+            case "link an alert to the case":
+                if (utils.isElementPresent(linkAnAlertToTheCaseButton)) {
+                    return true;
+                }
+                break;
             default:
                 System.out.println("Action not found");
         }
@@ -331,5 +336,27 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void goBackToCurrentAlert() {
         waits.waitForElementToBeClickableAndClick(currentAlertButton);
+    }
+
+    public void clickLinkAlertToCurrentCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkAlestToCurrentCaseButton);
+    }
+
+    public void fillSearchAlertIdField(String id) {
+        searchAlertId.clear();
+        searchAlertId.sendKeys(id);
+    }
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public void fillSearchAlertIdFieldWithSpecificId() {
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
     }
 }

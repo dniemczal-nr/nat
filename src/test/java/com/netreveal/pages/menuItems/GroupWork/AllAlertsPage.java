@@ -164,6 +164,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_2EIM_MyAlert_LinkToExistingCase_2_27_spanicon")
     private WebElement linkAlertToExistingCaseButton;
 
+    @FindBy(id = "EIM_AlertsSearchResults_2EIM_LinkAlertToCurrentCase_1_26_spanicon")
+    private WebElement linkAlertToCurentCaseButton;
+
     @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
     private WebElement searchCaseId;
 
@@ -563,7 +566,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectAMLSuspiciousActivityType() {
         String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]"
-                    + "/option[contains(text(),\"AML - Suspicious Activity\")]";
+                + "/option[contains(text(),\"AML - Suspicious Activity\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -596,10 +599,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     return true;
                 }
                 break;
+            case "link to current case":
+                if (utils.isElementPresent(linkAlertToCurrentCaseButton)) {
+                    return true;
+                }
+                break;
             default:
                 System.out.println("Action not found");
                 break;
         }
         return false;
+    }
+
+    public void chooseLinkAlertToCurentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToCurentCaseButton);
     }
 }

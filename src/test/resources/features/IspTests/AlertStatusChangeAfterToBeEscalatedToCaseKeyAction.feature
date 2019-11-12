@@ -1,0 +1,54 @@
+#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterToBeEscalatedToCaseKeyActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetReveal
+@NetRevealNonSanity
+@NetRevealIsp
+@NetRevealIspAlerts
+@P3
+
+Feature: Change Case Status Per User
+
+  Background:
+    Given I open NetReveal Environment
+
+  @AML_ALERT_WORKFLOW_ACTION_09
+    @CheckAlertStatusChangeAfterToBeEscalatedToCaseKeyActionFoUserWithPermission
+  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for all AML Suspicious Activity alerts in status "Assigned" on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I select key action type: "To be Escalated to Case"
+    And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
+    Then I assert that Alert status is "To be Escalated to Case"
+
+    Examples:
+      | user        |
+      | admin       |
+      | aml_analyst |
+      | aml_officer |
+
+
+  @AML_ALERT_WORKFLOW_ACTION_09
+    @CheckAlertStatusChangeAfterToBeEscalatedToCaseKeyActionFoUserWithoutPermission
+  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for all AML Suspicious Activity alerts in status "Assigned" on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I am on Alert Details Page
+    Then I assert that I am not able to select key action type: "To be Escalated to Case" for Alert
+
+    Examples:
+      | user                           |
+      | aml_governance                 |
+      | aml_governance2                |
+      | group_delegate                 |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |
+      | reviewer                       |
+      | quality_assurance              |
+      | quality_assurance_local        |

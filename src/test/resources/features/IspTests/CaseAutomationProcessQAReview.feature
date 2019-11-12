@@ -20,7 +20,7 @@ Feature: Change Case Status Per User
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
     And I select key action type: "Store as Not Suspicious" depending on the status "<status>"
-    And I enter the comment on Action Comment Section for action "Store as Not Suspicious" on Case Details Page
+    And I enter the comment on Action Comment Section on Case Details Page
     And I am getting Case ID from main content
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

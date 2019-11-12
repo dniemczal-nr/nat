@@ -20,7 +20,7 @@ Feature: Change Case Status Per User
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
     And I select key action type: "Reopen" depending on the status "<status>"
-    And I enter the comment on Action Comment Section for action "Reopen" on Case Details Page
+    And I enter the comment on Action Comment Section on Case Details Page
     Then The Case status should be: "Under Investigation"
 
     Examples:

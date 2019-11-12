@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckStatusChangeAfterLinkToNewCaseMassActionFoUserWithoutPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterLinkToNewCaseMassActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -12,7 +12,7 @@ Feature: Change Case Status Per User
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_15
-    @CheckStatusChangeAfterLinkToNewCaseMassActionFoUserWithPermission
+    @CheckAlertStatusChangeAfterLinkToNewCaseMassActionFoUserWithPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -32,7 +32,7 @@ Feature: Change Case Status Per User
       | Type/Sub-Type | AML - Suspicious Activity  |
     Then I assert that entities that are linked to the selected alert are also linked to the case
     And I am going back to current Alert
-    Then I asset that Alert status is "Linked"
+    Then I assert that Alert status is "Linked"
 
     Examples:
       | user        |
@@ -42,7 +42,7 @@ Feature: Change Case Status Per User
 
 
   @AML_ALERT_WORKFLOW_ACTION_15
-    @CheckStatusChangeAfterLinkToNewCaseMassActionFoUserWithoutPermission
+    @CheckAlertStatusChangeAfterLinkToNewCaseMassActionFoUserWithoutPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user without permissions
     When I log into NetReveal as "<user>"
     And I am on Main Menu

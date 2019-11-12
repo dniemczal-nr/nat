@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckStatusChangeAfterLinkToNewCaseActionFoUserWithoutPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterLinkToNewCaseActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -12,7 +12,7 @@ Feature: Change Case Status Per User
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_14
-    @CheckStatusChangeAfterLinkToNewCaseActionFoUserWithPermission
+    @CheckAlertStatusChangeAfterLinkToNewCaseActionFoUserWithPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user with permissions
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -20,11 +20,11 @@ Feature: Change Case Status Per User
     And I am searching for all AML Suspicious Activity alerts in status "Assigned" on My Alerts Page
     And I select the first available alert on My Alerts Page
     And I select key action type: "To be Escalated to Case"
-    And I enter the comment on Action Comment Section for Action "To be Escalated to Case" and choosing checkbox "Stay on this alert" on Alert Details Page
+    And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     And I am linking a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
     And I select key action type: "Link to New Case"
-    And I enter the comment on Action Comment Section for Action "Link to New Case" and choosing checkbox "Go to case details" on Alert Details Page
+    And I enter the comment on Action Comment Section and choosing checkbox "Go to case details" on Alert Details Page
     And I create case with following data and save:
       | field         | value                      |
       | Name          | BEAST-TEST                 |
@@ -32,7 +32,7 @@ Feature: Change Case Status Per User
       | Type/Sub-Type | AML - Suspicious Activity  |
     Then I assert that entities that are linked to the selected alert are also linked to the case
     And I am going back to current Alert
-    Then I asset that Alert status is "Linked"
+    Then I assert that Alert status is "Linked"
 
     Examples:
       | user        |
@@ -42,7 +42,7 @@ Feature: Change Case Status Per User
 
 
   @AML_ALERT_WORKFLOW_ACTION_14
-    @CheckStatusChangeAfterLinkToNewCaseActionFoUserWithoutPermission
+    @CheckAlertStatusChangeAfterLinkToNewCaseActionFoUserWithoutPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
     When I log into NetReveal as "<user>"
     And I am on Main Menu
