@@ -14,7 +14,7 @@ Feature: Change Case Status Per User
   @AML_ALERT_WORKFLOW_ACTION_19
     @CheckAlertStatusChangeAfterLinkToCurrentCaseActionFoUserWithPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user with permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all AML Suspicious Activity alerts in status "To be Escalated to Case" on All Alerts Page
@@ -41,7 +41,7 @@ Feature: Change Case Status Per User
   @AML_ALERT_WORKFLOW_ACTION_19
     @CheckAlertStatusChangeAfterLinkToCurrentCaseActionFoUserWithoutPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user without permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first available case on All Cases Page
@@ -60,7 +60,7 @@ Feature: Change Case Status Per User
   @AML_ALERT_WORKFLOW_ACTION_19
     @CheckAlertStatusChangeAfterLinkToCurrentCaseActionFoUserWithoutPermissionBusinessGroup
   Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user without permissions - business group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
 

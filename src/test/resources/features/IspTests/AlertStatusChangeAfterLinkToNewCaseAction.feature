@@ -14,7 +14,7 @@ Feature: Change Case Status Per User
   @AML_ALERT_WORKFLOW_ACTION_14
     @CheckAlertStatusChangeAfterLinkToNewCaseActionFoUserWithPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user with permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I am searching for all AML Suspicious Activity alerts in status "Assigned" on My Alerts Page
@@ -44,7 +44,7 @@ Feature: Change Case Status Per User
   @AML_ALERT_WORKFLOW_ACTION_14
     @CheckAlertStatusChangeAfterLinkToNewCaseActionFoUserWithoutPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all AML Suspicious Activity alerts in status "To be Escalated to Case" on All Alerts Page

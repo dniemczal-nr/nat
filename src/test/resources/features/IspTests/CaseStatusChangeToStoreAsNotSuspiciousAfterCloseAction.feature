@@ -14,7 +14,7 @@ Feature: Change Case Status Per User
   @AML_CASE_WORKFLOW_ACTION_15
   @CheckStatusChangeAfterCloseActionFoUserWithPermission
   Scenario Outline: Checking if user with permissions can properly perform 'Close' Key Action
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" on All Cases Page
@@ -32,7 +32,7 @@ Feature: Change Case Status Per User
   @AML_CASE_WORKFLOW_ACTION_15
   @CheckStatusChangeAfterCloseActionFoUserWithoutPermissionBusinessGroup
   Scenario Outline: Checking if user without permissions can properly perform 'Close' Key Action - business group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
 
@@ -46,7 +46,7 @@ Feature: Change Case Status Per User
   @AML_CASE_WORKFLOW_ACTION_15
   @CheckStatusChangeAfterCloseActionFoUserWithoutPermissionOtherGroup
   Scenario Outline: Checking if user without permissions can properly perform 'Close' Key Action - other group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" on All Cases Page

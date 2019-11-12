@@ -14,10 +14,10 @@ Feature: Assign an Alert - Workflow QA.
   #Alert WF4 - Assign to me - accessed from EIM: Search Alerts
   @AssignToMeAlertForUserWithPermission
   Scenario Outline: Check if specified user is allowed to Assign an alert to himself on All Alerts screen
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts in status "New"
+    And I am searching for all alerts in status "New" on All Alerts Page
     And I assign one of alerts to me on All Alerts screen
     And I see successfully created or assigned Manual Alert with alert ID, status: "Assigned" and description on Manual Alert Details screen
 
@@ -30,7 +30,7 @@ Feature: Assign an Alert - Workflow QA.
   #Alert WF4 - Assign to me - accessed from EIM: Search Alerts
   @AssignToMeAlertForUserWithoutPermission
   Scenario Outline: Check if specified user is not allowed to Assign an alert to himself on All Alerts screen
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts in status "New" on All Alerts Page

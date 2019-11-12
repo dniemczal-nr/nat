@@ -13,7 +13,7 @@ Feature: Edit an Alert - Workflow QA.
 
   @EditAlertForUserWithPermission
   Scenario Outline: Check if specified user is allowed to Edit an alert
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching default alerts
@@ -27,7 +27,7 @@ Feature: Edit an Alert - Workflow QA.
 
   @EditAlertForUserWithoutPermission
   Scenario Outline: Check if specified user is not allowed to Edit an alert
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching default alerts

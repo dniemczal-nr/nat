@@ -15,7 +15,7 @@ Feature: Change Case Status Per User
     @CheckQAReviewAlertStatusChangeAfterToBeEscalatedToCaseKeyActionFoUserWithPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
     #in progress
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:

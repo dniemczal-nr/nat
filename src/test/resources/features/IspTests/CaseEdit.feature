@@ -14,7 +14,7 @@ Feature: Create Case Per User
   @AML_CASE_WORKFLOW_ACTION_7
   @EditCaseForUserWithPermission
   Scenario Outline: Checking if user with permissions can edit Case
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
@@ -44,7 +44,7 @@ Feature: Create Case Per User
   @AML_CASE_WORKFLOW_ACTION_7
   @EditCaseForUserWithPermissionBusinessGroup
   Scenario Outline: Checking if user without permissions can edit Case - business group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
 
@@ -58,7 +58,7 @@ Feature: Create Case Per User
   @AML_CASE_WORKFLOW_ACTION_7
   @EditCaseForUserWithPermissionOtherGroup
   Scenario Outline: CChecking if user without permissions can edit Case - other group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page

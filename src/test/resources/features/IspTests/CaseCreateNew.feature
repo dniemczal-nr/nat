@@ -14,7 +14,7 @@ Feature: Create Case Per User
   @AML_CASE_WORKFLOW_ACTION_1
   @CreateCaseForUserWithPermission
   Scenario Outline: Checking if user can create case depending on the permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
@@ -34,7 +34,7 @@ Feature: Create Case Per User
   @AML_CASE_WORKFLOW_ACTION_1
   @CreateCaseForUserWithoutPermission
   Scenario Outline: Checking if user can not create case depending on the permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I assert that case cannot be create
 

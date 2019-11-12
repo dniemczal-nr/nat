@@ -14,7 +14,7 @@ Feature: Change Case Status Per User
   @AML_ALERT_WORKFLOW_ACTION_11
     @CheckAlertStatusChangeAfterCloseAsNonSuspiciousKeyActionFoUserWithPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -40,7 +40,7 @@ Feature: Change Case Status Per User
   @AML_ALERT_WORKFLOW_ACTION_11
     @CheckAlertStatusChangeAfterCloseAsNonSuspiciousKeyActionFoUserWithoutPermissionManualAlerts
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -62,7 +62,7 @@ Feature: Change Case Status Per User
   @AML_ALERT_WORKFLOW_ACTION_11
     @CheckAlertStatusChangeAfterCloseAsNonSuspiciousKeyActionFoUserWithoutPermission
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all AML Suspicious Activity alerts in status "Assigned" on All Alerts Page

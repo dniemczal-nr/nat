@@ -1313,4 +1313,55 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
         assertThat(alertDetailsManualPage.isCorrectWaringPresent()).isTrue();
     }
+
+    @When("^I log into NetReveal as \"(.*)\" - ISP$")
+    public void iLogIntoNetRevealAsISP(String userType) {
+        switch (userType.toLowerCase()) {
+            case "admin":
+                loginPage.loginToNetRevealISP(Config.getUserDataAdminUsername());
+                break;
+            case "aml_analyst":
+                loginPage.loginToNetRevealISP(Config.getUserDataAmlAnalystUsername());
+                break;
+            case "aml_officer":
+                loginPage.loginToNetRevealISP(Config.getUserDataAmlOfficerUsername());
+                break;
+            case "aml_governance":
+                loginPage.loginToNetRevealISP(Config.getUserDataAmlGovernanceUsername());
+                break;
+            case "reviewer":
+                loginPage.loginToNetRevealISP(Config.getUserDataReviewerUsername());
+                break;
+            case "relationship_manager":
+                loginPage.loginToNetRevealISP(Config.getUserDataRelationshipManagerUsername());
+                break;
+            case "assistant_relationship_manager":
+                loginPage.loginToNetRevealISP(Config.getUserDataAssistantRelationshipManagerUsername());
+                break;
+            case "general_manager":
+                loginPage.loginToNetRevealISP(Config.getUserDataGeneralManagerUsername());
+                break;
+            case "aml_governance2":
+                loginPage.loginToNetRevealISP(Config.getUserDataAmlGovernance2Username());
+                break;
+            case "group_delegate":
+                loginPage.loginToNetRevealISP(Config.getUserDataGroupDelegateUsername());
+                break;
+            case "quality_assurance_local":
+                loginPage.loginToNetRevealISP(Config.getUserDataQualityAssuranceLocalUsername());
+                break;
+            case "quality_assurance":
+                loginPage.loginToNetRevealISP(Config.getUserDataQualityAssuranceUsername());
+                break;
+            case "it_administrator_monitoring":
+                loginPage.loginToNetRevealISP(Config.getUserDataItAdministratorMonitoringUsername());
+                break;
+            case "it_administrator_dispositive":
+                loginPage.loginToNetRevealISP(Config.getUserDataItAdministratorDispositiveUsername());
+                break;
+            default:
+                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
+                break;
+        }
+    }
 }

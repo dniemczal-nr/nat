@@ -10,7 +10,7 @@ Feature: NetReveal Menu Items test for AML Governance2
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "aml_governance2"
+    When I log into NetReveal as "aml_governance2" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu

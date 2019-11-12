@@ -14,7 +14,7 @@ Feature: Change Case Status Per User
   @AML_CASE_WORKFLOW_ACTION_14
   @CheckStatusChangeAfterQAReviewActionFoUserWithPermission
   Scenario Outline: Checking if case can update status after automatic cron action for users with permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
@@ -38,7 +38,7 @@ Feature: Change Case Status Per User
   @AML_CASE_WORKFLOW_ACTION_14
   @CheckStatusChangeAfterQAReviewActionFoUserWithoutPermissionBusinessGroup
   Scenario Outline: Checking if case can update status after automatic cron action for users without permissions from business group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
 
@@ -52,7 +52,7 @@ Feature: Change Case Status Per User
   @AML_CASE_WORKFLOW_ACTION_14
   @CheckStatusChangeAfterQAReviewActionFoUserWithoutPermissionOtherGroup
   Scenario Outline: Checking if case not update status after automatic cron action for users without permissions from others group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page

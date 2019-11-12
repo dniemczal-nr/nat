@@ -10,7 +10,7 @@ Feature: NetReveal Menu Items test for Group Delegate
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "group_delegate"
+    When I log into NetReveal as "group_delegate" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu

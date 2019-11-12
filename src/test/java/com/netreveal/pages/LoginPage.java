@@ -11,11 +11,17 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(css = "#username")
     private WebElement usernameField;
 
+    @FindBy(xpath = "//input[@name=\"swauserid\"]")
+    private WebElement usernameFieldISP;
+
     @FindBy(css = "#password")
     private WebElement passwordField;
 
     @FindBy(id = "loginButton")
     private WebElement loginButton;
+
+    @FindBy(xpath = "//input[@value=\"Login\"]")
+    private WebElement loginButtonISP;
 
     @FindBy(xpath = "/html/body/h1")
     private WebElement loginFormTitle;
@@ -25,6 +31,12 @@ public class LoginPage extends BasePage<LoginPage> {
 
     @FindBy(xpath = ("//button[@title='Search']"))
     private WebElement searchButton;
+
+    @FindBy(xpath = ("//a[contains(text(),'NetReveal')]"))
+    private WebElement netRevealHyperLinkISP;
+
+    @FindBy(xpath = ("//b[contains(text(),'swa Simulation Login Form')]"))
+    private WebElement swaSimulationLoginTextISP;
 
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
@@ -55,5 +67,14 @@ public class LoginPage extends BasePage<LoginPage> {
                 driver.quit();
             }
         }
+    }
+
+    public void loginToNetRevealISP(String userType) {
+        waits.waitForElementVisibility(swaSimulationLoginTextISP);
+        if (utils.isElementPresent(usernameFieldISP)) {
+            usernameFieldISP.sendKeys(userType);
+        }
+        loginButtonISP.click();
+        waits.waitForElementToBeClickableAndClick(netRevealHyperLinkISP);
     }
 }

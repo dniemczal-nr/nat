@@ -15,7 +15,7 @@ Feature: Change Case Status Per User
   @AML_CASE_WORKFLOW_ACTION_13
   @CheckCaseStatusChangeAndAllLinkedAlertsToCaseStatusFoUserWithPermission
   Scenario Outline: Checking if user with permissions can change case status depending on the permissions and all linked alerts statuses has changed
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
@@ -49,7 +49,7 @@ Feature: Change Case Status Per User
   @AML_CASE_WORKFLOW_ACTION_13
   @CheckCaseStatusChangeAndAllLinkedAlertsToCaseStatusFoUserWithoutPermissionBusinessGroup
   Scenario Outline: Checking if user without permissions can change case status depending on the permissions and all linked alerts statuses has changed - business group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
 
@@ -64,7 +64,7 @@ Feature: Change Case Status Per User
   @AML_CASE_WORKFLOW_ACTION_13
   @CheckCaseStatusChangeAndAllLinkedAlertsToCaseStatusFoUserWithoutPermissionOtherGroup
   Scenario Outline: Checking if user without permissions can change case status depending on the permissions and all linked alerts statuses has changed - other group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
