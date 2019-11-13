@@ -1514,16 +1514,19 @@ public class StepDefs {
 
     @When("^I go to Alerts tab on Operation Summary Details page$")
     public void iGoToAlertsTabOnOperationSummaryDetailsPage() {
+        customerOperationsPage = CustomerOperationsPage.initCustomerOperationsPage();
         customerOperationsPage.goToAlertsTab();
     }
 
     @Then("^I assert that section Alerts List is present on Operation Alert Details page$")
     public void iAssertThatSectionAlertsListIsPresentOnOperationAlertDetailsPage() {
+        operationAlertDetailsPage = OperationAlertDetailsPage.initOperationAlertDetailsPage();
         assertThat(operationAlertDetailsPage.isSectionAlertsListPresent()).isTrue();
     }
 
     @When("^I go to Cases tab on Operation Alert Details page$")
     public void iGoToCasesTabOnOperationAlertDetailsPage() {
+        operationAlertDetailsPage = OperationAlertDetailsPage.initOperationAlertDetailsPage();
         operationAlertDetailsPage.goToCasesTab();
     }
 
@@ -1543,6 +1546,37 @@ public class StepDefs {
 
     @Then("^I assert that section Cases List is present on Operation Case Details page$")
     public void iAssertThatSectionCasesListIsPresentOnOperationCaseDetailsPage() {
+        operationCaseDetailsPage = OperationCaseDetailsPage.initOperationCaseDetailsPage();
         assertThat(operationCaseDetailsPage.isSectionCasesListPresent()).isTrue();
+    }
+
+    @Then("^I assert that drop down contains option with text on Operation Alert Details page$")
+    public void iAssertThatDropDownContainsOptionWithTextOnOperationAlertDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(operationAlertDetailsPage.checkIfDropDownContainsOption(list)).isTrue();
+    }
+
+    @Then("^I assert that drop down does not contain option with text on Operation Alert Details page$")
+    public void iAssertThatDropDownDoesNotContainOptionWithTextOnOperationAlertDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(operationAlertDetailsPage.checkIfDropDownContainsOption(list)).isFalse();
+    }
+
+    @Then("^I assert that drop down contains option with text on Operation Case Details page$")
+    public void iAssertThatDropDownContainsOptionWithTextOnOperationCaseDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(operationCaseDetailsPage.checkIfDropDownContainsOption(list)).isTrue();
+    }
+
+    @Then("^I assert that drop down does not contain option with text on Operation Case Details page$")
+    public void iAssertThatDropDownDoesNotContainOptionWithTextOnOperationCaseDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(operationCaseDetailsPage.checkIfDropDownContainsOption(list)).isFalse();
+    }
+
+    @When("^I go to Cases tab on Operation Summary Details page$")
+    public void iGoToCasesTabOnOperationSummaryDetailsPage() {
+        customerOperationsPage = CustomerOperationsPage.initCustomerOperationsPage();
+        customerOperationsPage.goToCasesTab();
     }
 }

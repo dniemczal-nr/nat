@@ -39,21 +39,6 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Go back to Alert->Entities | Accounts         |
       | Go back to Alert->Entities | Transactions     |
       | Go back to Alert->Entities | CB Transactions  |
-
-  @TESTAUTOAI-301
-  @AXAGC-187
-  Scenario: Check content of tabs on Alert Details screen - operation summary
-    When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
-    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field         | value           |
-      | Date From     | 01/10/2009      |
-      | Type/Sub-Type | AML - Insurance |
-    And I go to details of alert from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
-    When I click on first operation ID link on Alert Details page
-    Then I assert that the screen ID of the page contains: "INS__iOperationSummaryDetails"
     And I assert that the fields for Operation Summary tab on Operation Summary Details page are:
       | Summary For:        |
       | Customer:           |
@@ -75,17 +60,72 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Intermediary ID:    |
       | Payment Method:     |
       | Source of Funds:    |
+
+  @TESTAUTOAI-302
+  @AXAGC-187
+  Scenario: Check content of tabs on Alert Details screen - operation summary
+    When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts screen
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value           |
+      | Date From     | 01/10/2009      |
+      | Type/Sub-Type | AML - Insurance |
+    And I go to details of alert from first row on All Alerts page
+    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    When I click on first operation ID link on Alert Details page
+    Then I assert that the screen ID of the page contains: "INS__iOperationSummaryDetails"
     When I go to Alerts tab on Operation Summary Details page
     Then I assert that the screen ID of the page contains: "INS_OperationAlertDetails"
-    Then I assert that the fields for Alerts tab on Operation Alert Details page are:
+    And I assert that section Alerts List is present on Operation Alert Details page
+    And I assert that drop down contains option with text on Operation Alert Details page
+      | drop down name                 | drop down option |
+      | Create New Case                | AML - Insurance  |
+      | Create New Alert               | AML - Insurance  |
+      | Link alert(s) to a new case    | AML - Insurance  |
+      | Create an Alert on Transaction | AML - Insurance  |
+    And I assert that drop down does not contain option with text on Operation Alert Details page
+      | drop down name             | drop down option |
+      | Go back to Alert->Subjects | Counterparties   |
+      | Go back to Alert->Entities | Cards            |
+      | Go back to Alert->Entities | Accounts         |
+      | Go back to Alert->Entities | Transactions     |
+      | Go back to Alert->Entities | CB Transactions  |
+    And I assert that the fields for Alerts tab on Operation Alert Details page are:
       | Alert For:     |
       | Customer:      |
       | Date of Birth: |
-    And I assert that section Alerts List is present on Operation Alert Details page
-    When I go to Cases tab on Operation Alert Details page
+
+  @TESTAUTOAI-303
+  @AXAGC-187
+  Scenario: Check content of tabs on Alert Details screen - operation summary
+    When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts screen
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value           |
+      | Date From     | 01/10/2009      |
+      | Type/Sub-Type | AML - Insurance |
+    And I go to details of alert from first row on All Alerts page
+    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    When I click on first operation ID link on Alert Details page
+    Then I assert that the screen ID of the page contains: "INS__iOperationSummaryDetails"
+    When I go to Cases tab on Operation Summary Details page
     Then I assert that the screen ID of the page contains: "INS_OperationCaseDetails"
+    And I assert that section Cases List is present on Operation Case Details page
+    And I assert that drop down contains option with text on Operation Case Details page
+      | drop down name                        | drop down option |
+      | Create New Case                       | AML - Insurance  |
+      | Create New Alert                      | AML - Insurance  |
+      | Create a new Case on this transaction | AML - Insurance  |
+    And I assert that drop down does not contain option with text on Operation Case Details page
+      | drop down name             | drop down option |
+      | Go back to Alert->Subjects | Counterparties   |
+      | Go back to Alert->Entities | Cards            |
+      | Go back to Alert->Entities | Accounts         |
+      | Go back to Alert->Entities | Transactions     |
+      | Go back to Alert->Entities | CB Transactions  |
     And I assert that the fields for Cases tab on Operation Case Details page are:
       | Case For:      |
       | Customer:      |
       | Date of Birth: |
-    And I assert that section Cases List is present on Operation Case Details page
