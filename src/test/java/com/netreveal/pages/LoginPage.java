@@ -20,6 +20,9 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "/html/body/h1")
     private WebElement loginFormTitle;
 
+    @FindBy(id = "loginUsernameLeft")
+    private WebElement loginUsernameLabel;
+
     @FindBy(xpath = "//div[@class='warning']")
     private WebElement warning;
 
@@ -46,6 +49,10 @@ public class LoginPage extends BasePage<LoginPage> {
 
     public String getLoginFormTitle() {
         return loginFormTitle.getText();
+    }
+
+    public String getLoginUsernameLabelText() {
+        return loginUsernameLabel.getText();
     }
 
     public void loginToNetReveal(String username, String password) {

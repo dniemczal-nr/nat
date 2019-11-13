@@ -20,9 +20,13 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "menu-item.group_work.path")
     private WebElement groupWorkMenu;
 
-    private static final String sLogoutString = "cbp.logout";
+    private static final String sLogoutString = "home.page:cbp.logout";
     @FindBy(id = sLogoutString)
     private WebElement logout;
+
+    private static final String sHomePageString = "home.page";
+    @FindBy(id = sHomePageString)
+    private WebElement homePage;
 
     @FindBy(id = "home.administration")
     private WebElement administration;
@@ -81,8 +85,10 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public LoginPage clickOnLogout() {
-        waits.waitForElementToBeClickable(logout);
+        waits.waitForElementToBeClickable(homePage);
         new Actions(driver)
+                .moveToElement(driver.findElement(By.id(sHomePageString)))
+                .pause(2000)
                 .moveToElement(driver.findElement(By.id(sLogoutString)))
                 .click()
                 .build().perform();

@@ -102,8 +102,8 @@ public class StepDefs {
 
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.getLoginFormTitle())
-                .contains("Login");
+        assertThat(loginPage.getLoginUsernameLabelText())
+                .contains("Username");
     }
 
     @When("^I log into NetReveal as \"(.*)\"$")
@@ -113,16 +113,8 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword());
                 break;
-            case "sm_admin":
-                loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
-                        Config.getUserDataSmAdminPassword());
-                break;
-            case "qatestuser":
-                loginPage.loginToNetReveal(Config.getUserDataQaTestUserUsername(),
-                        Config.getUserDataQaTestUserPassword());
-                break;
             default:
-                System.out.println("Enter the correct user type: [admin, investigator] " + userType);
+                System.out.println("Enter the correct user type: [admin] " + userType);
                 break;
         }
     }
