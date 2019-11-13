@@ -67,7 +67,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts screen
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    And I am providing and submitting a search criteria on All Alerts:
+    When I am providing and submitting a search criteria on All Alerts:
       | field         | value           |
       | Date From     | 01/10/2009      |
       | Type/Sub-Type | AML - Insurance |
@@ -102,7 +102,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts screen
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    And I am providing and submitting a search criteria on All Alerts:
+    When I am providing and submitting a search criteria on All Alerts:
       | field         | value           |
       | Date From     | 01/10/2009      |
       | Type/Sub-Type | AML - Insurance |
