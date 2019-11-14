@@ -242,7 +242,6 @@ public class DatabaseConnection {
         }
         return id;
     }
-}
 
     public ArrayList<String> getAlertIdListFromAlertsListViewWithConditions(
             Map<String, String> conditions) throws SQLException {

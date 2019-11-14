@@ -157,8 +157,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "BGL_AML_AlertFiscalUpdatePopupBGL_AML_FiscalFlagSave_Btn10_spanicon")
     private WebElement fiscalFlagSaveButton;
 
-    //todo: lw0: insert fiscal flag value ALERT //check on admin
-    @FindBy(id = "")
+    @FindBy(id = "//div[@id=\"AML__ManualAlertDetails_v32__AML__iAlertDetails_ManualAlert_FlagsAndTypes\"]"
+            + "//span[contains(@class,'fieldspan_BGL_AML_FiscalFlagResult')]")
     private WebElement fiscalFlagValue;
 
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_BGL_EIM_BranchResult ')]")
@@ -425,7 +425,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return alertCorrect;
     }
 
-    private boolean verifyAlertProperty(WebElement propertyType,String flagExpectedValue) {
+    private boolean verifyAlertProperty(WebElement propertyType, String flagExpectedValue) {
         try {
             waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
@@ -499,7 +499,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(assignToMeKeyActionButton);
     }
 
-    public void editProperties(Map<String, String> elements) throws Exception  {
+    public void editProperties(Map<String, String> elements) throws Exception {
         for (String key : elements.keySet()) {
             switch (key.toLowerCase()) {
                 case "tf flag":
@@ -609,12 +609,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
         return fiscalFlagValue.getText();
     }
+
     public boolean userCanNotPerformAnyAction() {
         editAlertDescription();
         waits.waitForElementVisibility(alertEditionWarningLabel);
         return alertEditionWarningLabel.isDisplayed();
     }
-}
 
     public String getBranch() {
         try {

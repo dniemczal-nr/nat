@@ -1449,6 +1449,13 @@ public class StepDefs {
         createAlertPage.selectFirstCustomerFromTheList();
     }
 
+    @Then("^The alert is created and I am on details page$")
+    public void theAlertIsCreatedAndIAmOnDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
+    }
+
     @Then("^The alert Y is created and I am on details page$")
     public void theAlertYIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2249,7 +2256,7 @@ public class StepDefs {
         InboxPage inboxPage = InboxPage.initInboxPage();
         List<String> list = null;
         ArrayList<String> listToCompare = new ArrayList(
-                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdList, list)) ;
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdList, list));
         assertThat(inboxPage.isAssignedCasesAreCorrect(listToCompare)).isTrue();
     }
 
@@ -2297,11 +2304,11 @@ public class StepDefs {
     }
 
     @Then("^I check are the following options available at Report Builder Page:$")
-        public void iCheckAreTheFollowingOptionsAvailableAtReportBuilderPage(DataTable dataTable) throws Exception {
-            reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
-            List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
-            assertThat(reportBuilderPage.areReportOptionsAvailable(data)).isTrue();
-        }
+    public void iCheckAreTheFollowingOptionsAvailableAtReportBuilderPage(DataTable dataTable) throws Exception {
+        reportBuilderPage = ReportBuilderPage.initReportBuilderPage();
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        assertThat(reportBuilderPage.areReportOptionsAvailable(data)).isTrue();
+    }
 
     @When("^I select the first alert from Workload L1$")
     public void iSelectTheFirstAlertFromWorkloadL1() throws Exception {
@@ -2671,7 +2678,7 @@ public class StepDefs {
     }
 
     @Then("^I am on case details page and I assert that branch of the case equals branch of the alert$")
-    public void iAmOnCaseDetailsPageAndIAssertThatBranchOfTheCaseEqualsBranchOfTheAlert() throws  Exception {
+    public void iAmOnCaseDetailsPageAndIAssertThatBranchOfTheCaseEqualsBranchOfTheAlert() throws Exception {
         caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCaseAndAlertBranchEqual(
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertBranch))).isTrue();
@@ -2695,5 +2702,11 @@ public class StepDefs {
     public void iAssertThatUserCanNotPerformAnyActionOnAlert() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.userCanNotPerformAnyAction()).isTrue();
+    }
+
+    @When("^I click Link Alert to New Case button from Key Actions$")
+    public void iClickLinkAlertToNewCaseButtonFromKeyActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkToNewCaseButton();
     }
 }
