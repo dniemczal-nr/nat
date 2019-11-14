@@ -1449,6 +1449,13 @@ public class StepDefs {
         createAlertPage.selectFirstCustomerFromTheList();
     }
 
+    @Then("^The alert is created and I am on details page$")
+    public void theAlertIsCreatedAndIAmOnDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
+    }
+
     @Then("^The alert Y is created and I am on details page$")
     public void theAlertYIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2695,5 +2702,11 @@ public class StepDefs {
     public void iAssertThatUserCanNotPerformAnyActionOnAlert() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.userCanNotPerformAnyAction()).isTrue();
+    }
+
+    @When("^I click Link Alert to New Case button from Key Actions$")
+    public void iClickLinkAlertToNewCaseButtonFromKeyActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkToNewCaseButton();
     }
 }
