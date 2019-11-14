@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 
-Feature: Tests changes on Alert Details screen - operation summary
+Feature: Tests changes for Alert Details -> Policy Details
 
   Background:
     Given I open NetReveal Environment
@@ -16,7 +16,7 @@ Feature: Tests changes on Alert Details screen - operation summary
 
   @TESTAUTOAI-304
   @AXAGC-187
-  Scenario: Check if drop downs items are added or hided correctly on Alert Details screen - operation summary
+  Scenario: Policy Details
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts screen
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
