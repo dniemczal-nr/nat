@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckQAReviewAlertStatusChangeAfterToBeEscalatedToCaseKeyActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_10_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -12,7 +12,7 @@ Feature: Change Case Status Per User
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_10
-    @CheckQAReviewAlertStatusChangeAfterToBeEscalatedToCaseKeyActionFoUserWithPermission
+    @AML_ALERT_WORKFLOW_ACTION_10_WITH_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
     #in progress
     When I log into NetReveal as "<user>" - ISP

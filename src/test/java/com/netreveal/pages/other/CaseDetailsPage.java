@@ -102,7 +102,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities_CardsEIM_btnEntities60_spanicon")
     private WebElement cardsTab;
 
-    @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities3_dd_icon")
+    private static final String sEentitiesButtonIdString = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities3"
+            + "_dd_icon";
+    @FindBy(id = sEentitiesButtonIdString)
     private WebElement entitiesButton;
 
     @FindBy(id = "EIM_buttonSection_1EIM_Toolbar_Item_GoToAlertDetails110_spanicon")
@@ -117,7 +119,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//td[@class=\"SELECT_ALERT sorting_1\"]/a[contains(text(),\"A\")]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_ALERT')]/a)[1]")
     private WebElement firstAvailableAlert;
 
     @FindBy(xpath = "//textarea[contains(@id,'EIM_ReasonAndCommentEdit')]")
@@ -151,6 +153,28 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     /**
      *
      */
+    public void fillCommentField(String action) {
+        WebElement element;
+        switch (action.toLowerCase()) {
+            case "propose as suspicious":
+            case "propose as not suspicious":
+            case "close":
+            case "store as not suspicious":
+            case "confirm suspicious":
+                element = commentField;
+                break;
+            case "reopen":
+                element = reopenCommentField;
+                break;
+            default:
+                System.out.println("Action not found");
+                element = commentField;
+                break;
+        }
+        element.sendKeys("BEAST comment");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
     public void fillCommentField() {
         commentFields.sendKeys("BEAST comment");
     }
@@ -316,25 +340,21 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private void selectOverlapFromEntitiesTab(WebElement action) {
         waits.waitForElementToBeClickable(entitiesButton);
         new Actions(driver)
-                .moveToElement(entitiesButton)
-                .pause(3000)
-                .moveToElement(action)
+                .moveToElement(driver.findElement(By.id(sEentitiesButtonIdString)))
                 .click(action)
-                .build()
-                .perform();
+                .build().perform();
     }
 
     public boolean isAppropriateCardIdPresent() {
         String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("cardId") + "')]";
         waits.waitForElementVisibility(getHeader());
-        waits.waitForElementVisibility(By.xpath(path));
         if (utils.isElementPresent(By.xpath(path))) {
             return true;
         }
         return false;
     }
 
-    public void goBackToCurrentAlert() {
+    public void clickCurrentAlertButton() {
         waits.waitForElementToBeClickableAndClick(currentAlertButton);
     }
 

@@ -4,14 +4,15 @@
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspAlerts
-@NetRevealIspAlertsCreate
+@P3
 
 Feature: Create an Alert - Workflow QA.
 
   Background:
     Given I open NetReveal Environment
 
-  @CreateAlertForUserWithPermission
+  @AML_ALERT_WORKFLOW_ACTION_02
+    @AML_ALERT_WORKFLOW_ACTION_02_WITH_PERMISSION
   Scenario Outline: Check if specified user is allowed to create an alert
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -28,7 +29,8 @@ Feature: Create an Alert - Workflow QA.
       | assistant_relationship_manager |
       | general_manager                |
 
-  @CreateAlertForUserWithoutPermission
+  @AML_ALERT_WORKFLOW_ACTION_02
+    @AML_ALERT_WORKFLOW_ACTION_02_WITHOUT_PERMISSION
   Scenario Outline: Check if specified user is not allowed to create an alert
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

@@ -12,7 +12,7 @@ Feature: Change Case Status Per User
     Given I open NetReveal Environment
 
   @AML_CASE_WORKFLOW_ACTION_14
-  @CheckStatusChangeAfterQAReviewActionFoUserWithPermission
+  @AML_CASE_WORKFLOW_ACTION_14_WITH_PERMISSION
   Scenario Outline: Checking if case can update status after automatic cron action for users with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -36,7 +36,7 @@ Feature: Change Case Status Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_14
-  @CheckStatusChangeAfterQAReviewActionFoUserWithoutPermissionBusinessGroup
+  @AML_CASE_WORKFLOW_ACTION_14_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if case can update status after automatic cron action for users without permissions from business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -50,7 +50,7 @@ Feature: Change Case Status Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_14
-  @CheckStatusChangeAfterQAReviewActionFoUserWithoutPermissionOtherGroup
+  @AML_CASE_WORKFLOW_ACTION_14_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if case not update status after automatic cron action for users without permissions from others group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

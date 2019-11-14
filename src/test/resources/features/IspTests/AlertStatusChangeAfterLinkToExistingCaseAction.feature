@@ -12,12 +12,12 @@ Feature: Change Case Status Per User
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_18
-    @CheckAlertStatusChangeAfterLinkToExistingCaseActionFoUserWithPermission
+    @AML_ALERT_WORKFLOW_ACTION_18_WITH_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to Existing Case Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all AML Suspicious Activity alerts in status "To be Escalated to Case" on All Alerts Page
+    And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I am linking a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
@@ -25,7 +25,7 @@ Feature: Change Case Status Per User
     And I am linking Alert to Existing Case
     And I enter the comment on Action Comment Section and choosing checkbox "Go to case details" on Alert Details Page
     Then I assert that entities that are linked to the selected alert are also linked to the case
-    And I am going back to current Alert
+    When I am going back to current Alert
     Then I assert that Alert status is "Linked"
 
     Examples:
@@ -36,12 +36,12 @@ Feature: Change Case Status Per User
 
 
   @AML_ALERT_WORKFLOW_ACTION_18
-    @CheckAlertStatusChangeAfterLinkToExistingCaseActionFoUserWithoutPermission
+    @AML_ALERT_WORKFLOW_ACTION_18_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all AML Suspicious Activity alerts in status "To be Escalated to Case" on All Alerts Page
+    And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I am on Alert Details Page
     Then I assert that I am not able to select key action type: "Link to Existing Case" for Alert

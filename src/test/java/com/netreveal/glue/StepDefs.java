@@ -1041,6 +1041,12 @@ public class StepDefs {
         caseDetailsPage.selectCaseAction(action, status);
     }
 
+    @Then("^I enter the comment on Action Comment Section for action \"(.*)\" on Case Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionForActionOnCaseDetailsPage(String action) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillCommentField(action);
+    }
+
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")
     public void iEnterTheCommentOnActionCommentSectionOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -1171,7 +1177,7 @@ public class StepDefs {
     }
 
     @When("^I am getting Card ID from related Card$")
-    public void iAmGettingCardIDFromRelatedCard() {
+    public void iAmGettingCardIdFromRelatedCard() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectFirstAvailableCard();
         alertDetailsManualPage.getCardId();
@@ -1186,7 +1192,7 @@ public class StepDefs {
 
     @When("^I am going back to current Alert$")
     public void iAmGoingBackToCurrentAlert() {
-        caseDetailsPage.goBackToCurrentAlert();
+        caseDetailsPage.clickCurrentAlertButton();
     }
 
     @Then("^I assert that Alert status is \"(.*)\"$")
@@ -1213,23 +1219,23 @@ public class StepDefs {
         alertDetailsManualPage.manualAlertDetailsClick();
     }
 
-    @When("^I am searching for all AML Suspicious Activity alerts in status \"(.*)\" on My Alerts Page$")
-    public void iAmSearchingForAllAMLSuspiciousActivityAlertsInStatusOnMyAlertsPage(String status) {
+    @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on My Alerts Page$")
+    public void iAmSearchingForAlertsInStatusAndTypeOnMyAlertsPage(String status, String type) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.fillDateFromField("01/05/2009");
         myAlertsPage.fillSearchAlertIdField("A%");
-        myAlertsPage.selectAMLSuspiciousActivityType();
+        myAlertsPage.selectType(type);
         myAlertsPage.selectStatus(status);
         myAlertsPage.clickSearch();
     }
 
-    @When("^I am searching for all AML Suspicious Activity alerts in status \"(.*)\" on All Alerts Page$")
-    public void iAmSearchingForAllAMLSuspiciousActivityAlertsInStatusOnAllAlertsPage(String status) {
+    @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAllAlertsInStatusAndTypeOnAllAlertsPage(String status, String type) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField("A%");
         allAlertsPage.openAdditionalAttributesSection();
-        allAlertsPage.selectAMLSuspiciousActivityType();
+        allAlertsPage.selectType(type);
         allAlertsPage.selectStatus(status);
         allAlertsPage.clickSearch();
     }

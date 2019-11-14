@@ -12,7 +12,7 @@ Feature: Create Case Per User
     Given I open NetReveal Environment
 
   @AML_CASE_WORKFLOW_ACTION_1
-  @CreateCaseForUserWithPermission
+  @AML_CASE_WORKFLOW_ACTION_1_WITH_PERMISSION
   Scenario Outline: Checking if user can create case depending on the permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -32,7 +32,7 @@ Feature: Create Case Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_1
-  @CreateCaseForUserWithoutPermission
+  @AML_CASE_WORKFLOW_ACTION_1_WITHOUT_PERMISSION
   Scenario Outline: Checking if user can not create case depending on the permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

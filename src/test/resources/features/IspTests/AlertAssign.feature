@@ -4,15 +4,15 @@
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspAlerts
-@NetRevealIspAlertsAssign
+@P3
 
 Feature: Assign an Alert - Workflow QA.
 
   Background:
     Given I open NetReveal Environment
 
-  #Alert WF4 - Assign to me - accessed from EIM: Search Alerts
-  @AssignToMeAlertForUserWithPermission
+  @AML_ALERT_WORKFLOW_ACTION_04
+    @AML_ALERT_WORKFLOW_ACTION_04_WITH_PERMISSION
   Scenario Outline: Check if specified user is allowed to Assign an alert to himself on All Alerts screen
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -27,8 +27,8 @@ Feature: Assign an Alert - Workflow QA.
       | aml_analyst |
       | aml_officer |
 
-  #Alert WF4 - Assign to me - accessed from EIM: Search Alerts
-  @AssignToMeAlertForUserWithoutPermission
+  @AML_ALERT_WORKFLOW_ACTION_04
+    @AML_ALERT_WORKFLOW_ACTION_04_WITHOUT_PERMISSION
   Scenario Outline: Check if specified user is not allowed to Assign an alert to himself on All Alerts screen
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

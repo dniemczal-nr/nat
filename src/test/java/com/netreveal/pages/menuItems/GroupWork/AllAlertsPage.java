@@ -24,11 +24,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "screenId")
     private WebElement footer;
 
-    @FindBy(id = "Search")
-    private WebElement searchButton;
-
     @FindBy(id = "Search_spanicon")
-    private WebElement searcherButton;
+    private WebElement searchButton;
 
     @FindBy(id = "back")
     private WebElement backButton;
@@ -155,7 +152,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//td[@class=\"ALERT_IDENTIFIER sorting_1\"]/a[contains(text(),\"A\")]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]"
+            + "/a[contains(text(),\"A\")])[1]")
     private WebElement firstAvailableAlert;
 
     @FindBy(id = "EIM_AlertsSearchResults_2EIM_Nutto_MyAlertCreateNewCaseLinkAlert_3_25_spanicon")
@@ -170,16 +168,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
     private WebElement searchCaseId;
 
-    @FindBy(xpath = "//td[@class=\"SELECT_CASE sorting_1\"]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CASE')])[1]")
     private WebElement firstAvailableCase;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
-        } else if (utils.isElementPresent(rechercherButton)) {
-            rechercherButton.click();
-        } else {
-            searcherButton.click();
         }
     }
 
@@ -564,9 +558,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 
-    public void selectAMLSuspiciousActivityType() {
+    public void selectType(String type) {
         String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]"
-                + "/option[contains(text(),\"AML - Suspicious Activity\")]";
+                + "/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

@@ -12,7 +12,7 @@ Feature: Assign To Me Case Per User
     Given I open NetReveal Environment
 
   @AML_CASE_WORKFLOW_ACTION_4
-  @AssignToMeCaseForUserWithPermission
+  @AML_CASE_WORKFLOW_ACTION_4_WITH_PERMISSION
   Scenario Outline: Checking if user with permissions can perform action 'Assign To Me'
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -30,7 +30,7 @@ Feature: Assign To Me Case Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_4
-  @AssignToMeCaseForUserWithoutPermissionInBusinessGroup
+  @AML_CASE_WORKFLOW_ACTION_4_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if user without permissions can perform action 'Assign To Me' - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -44,7 +44,7 @@ Feature: Assign To Me Case Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_4
-  @AssignToMeCaseForUserWithoutPermissionInOtherGroup
+  @AML_CASE_WORKFLOW_ACTION_4_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if user without permissions can perform action 'Assign To Me' - other group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

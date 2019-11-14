@@ -77,10 +77,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//td[@class=\"SELECT_CARD sorting_1\"]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CARD')]/a)[1]")
     private WebElement firtAvailableCard;
 
-    @FindBy(xpath = "//td[@class=\"CARD_NUMBER sorting_1\"]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CARD_NUMBER')]/a)[1]")
     private WebElement cardIdentifier;
 
     @FindBy(id = "EIM_EntityDetails_ToolbarEIM_Toolbar_Item_GoToAlertDetails110_spanicon")
@@ -325,9 +325,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isCorrectWaringPresent() {
-        if (utils.isElementPresent(warning)) {
-            return true;
-        }
-        return false;
+        return utils.isElementPresent(warning);
     }
 }

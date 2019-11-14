@@ -12,12 +12,12 @@ Feature: Change Case Status Per User
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_09
-    @CheckAlertStatusChangeAfterToBeEscalatedToCaseKeyActionFoUserWithPermission
+    @AML_ALERT_WORKFLOW_ACTION_09_WITH_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all AML Suspicious Activity alerts in status "Assigned" on All Alerts Page
+    And I am searching for alerts in status "Assigned", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I select key action type: "To be Escalated to Case"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
@@ -31,12 +31,12 @@ Feature: Change Case Status Per User
 
 
   @AML_ALERT_WORKFLOW_ACTION_09
-    @CheckAlertStatusChangeAfterToBeEscalatedToCaseKeyActionFoUserWithoutPermission
+    @AML_ALERT_WORKFLOW_ACTION_09_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all AML Suspicious Activity alerts in status "Assigned" on All Alerts Page
+    And I am searching for alerts in status "Assigned", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I am on Alert Details Page
     Then I assert that I am not able to select key action type: "To be Escalated to Case" for Alert
