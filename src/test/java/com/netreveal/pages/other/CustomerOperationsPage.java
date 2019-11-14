@@ -17,6 +17,9 @@ public class CustomerOperationsPage extends CommonNetRevealPage<CustomerOperatio
     @FindBy(id = "INS_ViewOperationAlertFortab")
     private WebElement alertsTab;
 
+    @FindBy(id = "INS_ViewOperationSummaryCasestab")
+    private WebElement casesTab;
+
     public boolean checkIfDropDownContainsOption(List<Map<String, String>> mapList) {
         boolean result = false;
         try {
@@ -66,5 +69,9 @@ public class CustomerOperationsPage extends CommonNetRevealPage<CustomerOperatio
 
     public void goToAlertsTab() {
         waits.waitForElementToBeClickableAndClick(alertsTab);
+    }
+
+    public void goToCasesTab() {
+        waits.waitForElementToBeClickableAndClick(casesTab);
     }
 }
