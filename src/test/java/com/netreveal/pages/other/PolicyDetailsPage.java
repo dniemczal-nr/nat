@@ -14,7 +14,6 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
         return new PolicyDetailsPage().get();
     }
 
-
     public boolean checkIfPageContainsTabs(List<String> listOfTabs) {
         boolean result = false;
         for (String element : listOfTabs) {
