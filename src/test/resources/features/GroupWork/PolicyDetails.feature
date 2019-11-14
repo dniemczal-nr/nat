@@ -16,7 +16,7 @@ Feature: Tests changes for Alert Details -> Policy Details
 
   @TESTAUTOAI-304
   @AXAGC-187
-  Scenario: Policy Details
+  Scenario:
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts screen
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
