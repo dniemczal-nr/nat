@@ -83,6 +83,7 @@ public class StepDefs {
     private OperationAlertDetailsPage operationAlertDetailsPage;
     private OperationCaseDetailsPage operationCaseDetailsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
+    private PolicyDetailsPage policyDetailsPage;
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
@@ -1578,5 +1579,46 @@ public class StepDefs {
     public void iGoToCasesTabOnOperationSummaryDetailsPage() {
         customerOperationsPage = CustomerOperationsPage.initCustomerOperationsPage();
         customerOperationsPage.goToCasesTab();
+    }
+
+    @When("^I click on tab Customer Policies on Alert Details page$")
+    public void iClickOnTabCustomerPoliciesOnAlertDetailsPage() {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.clickOnCustomerPoliciesTab();
+    }
+
+    @When("^I click on first policy ID link on Alert Details page$")
+    public void iClickOnFirstPolicyIDLinkOnAlertDetailsPage() {
+        amlAlertDetailsPage.clickOnFirstPolicyIdLink();
+    }
+
+    @Then("^I assert that the page contains tabs:$")
+    public void iAssertThatThePageContainsTabs(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        policyDetailsPage = PolicyDetailsPage.initPolicyDetailsPage();
+        assertThat(policyDetailsPage.checkIfPageContainsTabs(listOfTabs)).isTrue();
+    }
+
+    @Then("^I assert that drop down contains option with text on Policy Details page$")
+    public void iAssertThatDropDownContainsOptionWithTextOnPolicyDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> mapList = dataTable.asMaps(String.class, String.class);
+        assertThat(policyDetailsPage.checkIfDropDownContainsOption(mapList)).isTrue();
+    }
+
+    @Then("^I assert that drop down does not contain option with text on Policy Details page$")
+    public void iAssertThatDropDownDoesNotContainOptionWithTextOnPolicyDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> mapList = dataTable.asMaps(String.class, String.class);
+        assertThat(policyDetailsPage.checkIfDropDownContainsOption(mapList)).isFalse();
+    }
+
+    @Then("^I assert that field Primary Customer ID has a hyperlink as value on Policy Details page$")
+    public void iAssertThatFieldPrimaryCustomerIdHasAHyperlinkAsValueOnPolicyDetailsPage() {
+        assertThat(policyDetailsPage.checkIfFieldPrimaryCustomerIdHasHyperlinkAsValue()).isTrue();
+    }
+
+    @Then("^I assert that for below fields dates are in format DD/MM/YYYY:$")
+    public void iAssertThatForBelowFieldsDatesAreInFormatDdMmYyyy(DataTable dataTable) {
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(policyDetailsPage.utils.checkDateFormat(policyDetailsPage.getDates(listOfFields))).isTrue();
     }
 }
