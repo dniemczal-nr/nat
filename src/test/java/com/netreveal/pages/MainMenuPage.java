@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -15,7 +16,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "menu-item.group_work.path")
     private WebElement groupWorkMenu;
 
-    @FindBy(id = "cbp.logout")
+    private static final String sLogout = "cbp.logout";
+    @FindBy(id = sLogout)
     private WebElement logout;
 
     @FindBy(id = "home.administration")
@@ -51,7 +53,8 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
-    @FindBy(css = "#dd-trigger")
+    private static final String sMainMenuButton = "#dd-trigger";
+    @FindBy(css = sMainMenuButton)
     private WebElement mainMenuButton;
 
     @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
@@ -67,7 +70,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public void goToMainMenuSection() {
         waits.waitForElementToBeClickable(mainMenuButton);
         new Actions(driver)
-                .moveToElement(mainMenuButton)
+                .moveToElement(driver.findElement(By.cssSelector(sMainMenuButton)))
                 .click()
                 .build().perform();
         waits.waitForElementVisibility(mainMenuHeader);
@@ -76,7 +79,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public LoginPage clickOnLogout() {
         waits.waitForElementToBeClickable(logout);
         new Actions(driver)
-                .moveToElement(logout)
+                .moveToElement(driver.findElement(By.id(sLogout)))
                 .click()
                 .build().perform();
         return new LoginPage().get();

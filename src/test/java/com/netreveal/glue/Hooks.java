@@ -6,7 +6,7 @@ import cucumber.api.java.Before;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
-import static com.frameworkium.core.ui.tests.BaseUITest.getWebDriver;
+import static com.frameworkium.core.ui.UITestLifecycle.*;
 
 public class Hooks {
 
@@ -21,10 +21,10 @@ public class Hooks {
     public void embedScreenshot(Scenario scenario) {
         if (scenario.isFailed()) {
             try {
-                byte[] screenshot = ((TakesScreenshot) getWebDriver())
+                byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
                 scenario.embed(screenshot, "image/png");
-                byte[] source = getWebDriver().getPageSource().getBytes();
+                byte[] source = get().getWebDriver().getPageSource().getBytes();
                 scenario.embed(source, "text/html");
             } catch (Exception e) {
                 e.printStackTrace();
