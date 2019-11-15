@@ -12,7 +12,7 @@ import java.util.List;
 public class ReportBuilderSavedReportsPage extends CommonNetRevealPage<ReportBuilderSavedReportsPage> {
 
     @FindBy(id = "sys_cc_search_reports_section__SEARCH_CHANNEL_ID")
-    private WebElement channelDropDown;
+    private WebElement channelDropdown;
 
     @FindBy(id = "sys_cc_search_reports_sectiontab")
     private WebElement savedReportsTab;
@@ -39,9 +39,9 @@ public class ReportBuilderSavedReportsPage extends CommonNetRevealPage<ReportBui
         }
     }
 
-    public void selectOptionFromChannelDropDown(String option) {
-        waits.waitForElementToBeClickable(channelDropDown);
-        new Select(channelDropDown).selectByVisibleText(option);
+    public void selectOptionFromChannelDropdown(String option) {
+        waits.waitForElementToBeClickable(channelDropdown);
+        new Select(channelDropdown).selectByVisibleText(option);
     }
 
     public void selectSavedReportsTab() {

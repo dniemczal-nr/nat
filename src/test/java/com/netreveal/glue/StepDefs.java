@@ -1557,7 +1557,7 @@ public class StepDefs {
         assertThat(operationAlertDetailsPage.checkIfDropdownContainsOption(list)).isTrue();
     }
 
-    @Then("^I assert that dropddown does not contain option with text on Operation Alert Details page$")
+    @Then("^I assert that dropdown does not contain option with text on Operation Alert Details page$")
     public void iAssertThatDropdownDoesNotContainOptionWithTextOnOperationAlertDetailsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         assertThat(operationAlertDetailsPage.checkIfDropdownContainsOption(list)).isFalse();
@@ -1620,5 +1620,21 @@ public class StepDefs {
     public void iAssertThatForBelowFieldsDatesAreInFormatDdMmYyyy(DataTable dataTable) {
         List<String> listOfFields = dataTable.asList(String.class);
         assertThat(policyDetailsPage.utils.checkDateFormat(policyDetailsPage.getDates(listOfFields))).isTrue();
+    }
+
+    @When("^I click on tab Policy Intermediary Details on Policy Details page$")
+    public void iClickOnTabPolicyIntermediaryDetailsOnPolicyDetailsPage() {
+        policyDetailsPage = PolicyDetailsPage.initPolicyDetailsPage();
+        policyDetailsPage.clickOnPolicyIntermediaryDetailsTab();
+    }
+
+    @Then("^I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page$")
+    public void iAssertThatPolicyIntermediaryDetailsTabIsASecondTabInThatSectionOnPolicyDetailsPage() {
+        assertThat(policyDetailsPage.checkIfPolicyIntermediaryDetailsTabIsASecondTab()).isTrue();
+    }
+
+    @Then("^I assert that field \"([^\"]*)\" has a hyperlink as value on Policy Details page$")
+    public void iAssertThatFieldHasAHyperlinkAsValueOnPolicyDetailsPage(String fieldName) {
+        assertThat(policyDetailsPage.checkIfFieldHasHyperlinkAsValue(fieldName)).isTrue();
     }
 }

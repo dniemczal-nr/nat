@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,13 +14,17 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
         return new PolicyDetailsPage().get();
     }
 
+    private WebElement getPolicyIntermediaryDetailsTab() {
+        return policyIntermediaryDetailsTab;
+    }
+
+    @FindBy(id = "INS_IntermediaryPolicyDetailstab")
+    private WebElement policyIntermediaryDetailsTab;
+
     public boolean checkIfPageContainsTabs(List<String> listOfTabs) {
         boolean result = false;
         for (String element : listOfTabs) {
             result = utils.isElementPresent(By.xpath("//a[text() = '" + element + "']"));
-            if (!result) {
-                return false;
-            }
         }
         return result;
     }
@@ -60,7 +65,17 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
                 "//label[text() = 'Primary Customer ID:']/ancestor::td/span[contains(@class, 'pairRight')]"));
     }
 
-    public List<String> getDates (List < String > listOfDates) {
+    public boolean checkIfFieldHasHyperlinkAsValue(String fieldName) {
+        String path = "//label[text() = '" + fieldName + "']/ancestor::td/span[contains(@class, 'pairRight')]";
+        waits.waitForElementVisibility(driver.findElement(By.xpath(path)));
+        if (driver.findElement(By.xpath(path)).toString().length() > 1) {
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            throw new IllegalStateException();
+        }
+    }
+
+    public List<String> getDates(List<String> listOfDates) {
         List<String> listOfDatesToReturn = new ArrayList<String>();
         WebElement dateField;
         for (String element : listOfDates) {
@@ -79,5 +94,15 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
             }
         }
         return listOfDatesToReturn;
+    }
+
+    public void clickOnPolicyIntermediaryDetailsTab() {
+        waits.waitForElementToBeClickableAndClick(policyIntermediaryDetailsTab);
+    }
+
+    public boolean checkIfPolicyIntermediaryDetailsTabIsASecondTab() {
+        String nameOfSecondTab = driver.findElement(By.xpath(
+                "(//div[@id = 'outerSectionINS_PolicyDetailsContractSummary']//li)[2]")).getText();
+        return nameOfSecondTab.equals(getPolicyIntermediaryDetailsTab().getText());
     }
 }
