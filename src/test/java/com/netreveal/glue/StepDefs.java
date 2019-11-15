@@ -1633,7 +1633,7 @@ public class StepDefs {
         assertThat(policyDetailsPage.checkIfPolicyIntermediaryDetailsTabIsASecondTab()).isTrue();
     }
 
-    @Then("^I assert that field \"([^\"]*)\" has a hyperlink as value on Policy Details page$")
+    @Then("^I assert that field \"(.*)\" has a hyperlink as value on Policy Details page$")
     public void iAssertThatFieldHasAHyperlinkAsValueOnPolicyDetailsPage(String fieldName) {
         assertThat(policyDetailsPage.checkIfFieldHasHyperlinkAsValue(fieldName)).isTrue();
     }
