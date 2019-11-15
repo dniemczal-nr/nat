@@ -30,6 +30,8 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -84,6 +86,7 @@ public class StepDefs {
     private OperationCaseDetailsPage operationCaseDetailsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private PolicyDetailsPage policyDetailsPage;
+    private PolicySearchPage policySearchPage;
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
@@ -1636,5 +1639,16 @@ public class StepDefs {
     @Then("^I assert that field \"(.*)\" has a hyperlink as value on Policy Details page$")
     public void iAssertThatFieldHasAHyperlinkAsValueOnPolicyDetailsPage(String fieldName) {
         assertThat(policyDetailsPage.checkIfFieldHasHyperlinkAsValue(fieldName)).isTrue();
+    }
+
+    @When("^I go to details of policy from first row on Policy Search page$")
+    public void iGoToDetailsOfPolicyFromFirstRowOnPolicySearchPage() {
+        policySearchPage = PolicySearchPage.initPolicySearchPage();
+        policySearchPage.iOpenPolicyDetailsOfFirstPolicyFromList();
+    }
+
+    @And("^I assert that \"(.*)\" is \"(.*)\" in order for section \"(.*)\" on Policy Details page$")
+    public void iAssertThatIsInOrderForSectionOnPolicyDetailsPage(String tabName, String orderNo, String sectionName) {
+        policySearchPage.checkOrderOfTabForSection(tabName, orderNo, sectionName);
     }
 }

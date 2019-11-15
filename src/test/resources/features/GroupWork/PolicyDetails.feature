@@ -85,3 +85,18 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page
     And I assert that field "Intermediary Institution Name:" has a hyperlink as value on Policy Details page
+
+  @TESTAUTOAI-305
+  @AXAGC-187
+  Scenario Outline:
+    When I open menu item: "Back Office->Policies"
+    Then I assert that the screen ID of the page contains: "INS_PolicySearch"
+    When I go to details of policy from first row on Policy Search page
+    Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
+    And I assert that "<tab name>" is "<no. in order>" in order for section "<section name>" on Policy Details page
+    Examples:
+      | tab name                | no. in order | section name    |
+      | Operations              | 1            | Operations List |
+      | Beneficiary List        | 2            | Operations List |
+      | Policy Operations       | 3            | Operations List |
+      | Policy Current Monitors | 2            | Policy Monitor  |
