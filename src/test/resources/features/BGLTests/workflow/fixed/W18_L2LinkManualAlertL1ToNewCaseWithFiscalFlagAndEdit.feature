@@ -5,7 +5,9 @@
 @BGLN
 @workflow
 @EBE000407-181
-  
+  #todo: lw0 added ignore
+@ignore
+
 Feature: L2, link manual alert (L1) with fiscal flag to new case
   Description: L2, link manual alert (L1) with fiscal flag to new case
 
@@ -77,7 +79,7 @@ Feature: L2, link manual alert (L1) with fiscal flag to new case
     When I am on Main Menu
     And I open menu item: "Home Page"
     Then I assert that the alert is correctly displayed on Home Page Sections:
-      | New Escalated Automated Alerts L2  | Not Visible |
+      | New Escalated Automated Alerts L2 | Not Visible |
     And I assert that the case is correctly displayed on Home Page Sections:
       | My Active Cases | Visible |
     When I am on Main Menu
@@ -99,22 +101,22 @@ Feature: L2, link manual alert (L1) with fiscal flag to new case
     And At Home Page I switch to "My Active Alerts" tab
     And I search for and select the alert on My Active Alerts
     And I am on Alert Details Page and I edit:
-       | Fiscal Flag   | Yes |
+      | Fiscal Flag | Yes |
     #todo: wkow: map Fiscal Flag after BGL Build
     Then I assert that the alert properties are correct:
-       | Fiscal Flag   | Yes |
+      | Fiscal Flag | Yes    |
     #todo: wkow: map Fiscal Flag after BGL Build
-      | Status  | Linked |
+      | Status      | Linked |
     When I am on Alert Details Page and I go to attached case
-   And I am on case details page and I edit:
-       | Fiscal Flag   | Yes |
+    And I am on case details page and I edit:
+      | Fiscal Flag | Yes |
     And I assert that case properties are correct:
       | Fiscal Flag | Yes                 |
       | Status      | Under Investigation |
     And I am on Case Details page and select the first alert from Current Alerts tab
     And I assert that the alert properties are correct:
      # | Fiscal Flag   | Yes |
-      | Status  | Linked |
+      | Status | Linked |
     And I am on Main Menu
     And I am logging out
 
