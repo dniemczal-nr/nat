@@ -104,6 +104,9 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "AML__ManualAlertDetails_v32__AML__AlertReportedBy_Edit_v32")
     private WebElement reportedBy;
 
+    @FindBy(id = "INS_SMAlertCustomerPolicies_v46tab")
+    private WebElement customerPoliciesTab;
+
     private static final String sFirstActionString = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]"
             + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a[1]";
     @FindBy(xpath = sFirstActionString)
@@ -112,8 +115,12 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "INS_AlertSubjectDetailsINS_AlertSubjectOperations5_spanicon")
     private WebElement operationsButton;
 
-    @FindBy(xpath = "//table[@id = 'INS_SMAlertDetectionDetails_v45_interactiveListTable']/tbody/descendant::tr")
+    @FindBy(xpath = "//tr[contains(@id, 'INS_SMAlertCustomerPolicies')]")
     private WebElement firstRowOfAlertScoreTable;
+
+    @FindBy(xpath = "//table[@id = 'INS_SMAlertCustomerPolicies_v46_listTable']/tbody/descendant::tr"
+            + "[contains(@id, 'INS_SMAlertCustomerPolicies')]")
+    private WebElement firstRowOfCustomerPoliciesTable;
 
     public String getUpdatedByValue() {
         return updatedBy.getText();
@@ -317,5 +324,15 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
         waits.waitForElementVisibility(firstRowOfAlertScoreTable);
         driver.findElement(By.xpath(
                 "(//td[contains(concat(' ',normalize-space(@class),' '),'DATASOURCE_RECORD_REF_ID')]/a)[1]")).click();
+    }
+
+    public void clickOnCustomerPoliciesTab() {
+        waits.waitForElementToBeClickableAndClick(customerPoliciesTab);
+    }
+
+    public void clickOnFirstPolicyIdLink() {
+        waits.waitForElementVisibility(firstRowOfAlertScoreTable);
+        driver.findElement(By.xpath(
+                "(//td[contains(concat(' ',normalize-space(@class),' '),'cell_INS_AlertPolicySrcID')]/a)[1]")).click();
     }
 }
