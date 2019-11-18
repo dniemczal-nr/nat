@@ -1,0 +1,71 @@
+#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterLinkToCurrentCaseActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetReveal
+@NetRevealNonSanity
+@NetRevealIsp
+@NetRevealIspAlerts
+@P3
+
+Feature: Change Case Status Per User
+
+  Background:
+    Given I open NetReveal Environment
+
+  @AML_ALERT_WORKFLOW_ACTION_19
+    @AML_ALERT_WORKFLOW_ACTION_19_WITH_PERMISSION
+  Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user with permissions
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I am getting Alert ID from main content
+    And I am linking a Card to Alert on Alert Details Page
+    And I am getting Card ID from related Card
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I select the first available case on All Cases Page
+    And I link a specific Alert to Current Case on Case Details Page - Mass Action
+    And I enter the comment on Action Comment Section on Alert Details Page
+    Then I assert that entities that are linked to the selected alert are also linked to the case
+    When I am going back to current Alert
+    Then I assert that Alert status is "Linked"
+
+    Examples:
+      | user        |
+      | admin       |
+      | aml_analyst |
+      | aml_officer |
+
+
+  @AML_ALERT_WORKFLOW_ACTION_19
+    @AML_ALERT_WORKFLOW_ACTION_19_WITHOUT_PERMISSION
+  Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user without permissions
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I select the first available case on All Cases Page
+    Then I assert that button "Link an Alert to the Case" is not displayed on Case Details Page
+
+    Examples:
+      | user                           |
+      | aml_governance                 |
+      | aml_governance2                |
+      | group_delegate                 |
+      | reviewer                       |
+      | quality_assurance              |
+      | quality_assurance_local        |
+
+
+  @AML_ALERT_WORKFLOW_ACTION_19
+    @AML_ALERT_WORKFLOW_ACTION_19_WITHOUT_PERMISSION_BUSINESS_GROUP
+  Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user without permissions - business group
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    Then I am not able to access all cases as business group accessed from a Home Page
+
+    Examples:
+      | user                           |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

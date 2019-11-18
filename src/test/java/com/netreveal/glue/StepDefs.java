@@ -22,8 +22,7 @@ import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.other.*;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -79,6 +78,8 @@ public class StepDefs {
     private TransactionsPage transactionsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
+    private SqlInstructions sqlInstructions;
+    private NetRevealDatabase netRevealDatabase;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -498,7 +499,7 @@ public class StepDefs {
         assertThat(eimCounterpartPage.checkOpenForColumn(name)).isTrue();
     }
 
-    @When("^I am searching for all alerts in status \"(.*)\"$")
+    @When("^I am searching for all alerts in status \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAlertsInStatus(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
@@ -1046,6 +1047,12 @@ public class StepDefs {
         caseDetailsPage.fillCommentField(action);
     }
 
+    @Then("^I enter the comment on Action Comment Section on Case Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillCommentField();
+    }
+
     @Then("^The Case status should be: \"(.*)\"$")
     public void theCaseStatusShouldBe(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -1080,7 +1087,7 @@ public class StepDefs {
     @When("^I am linking Alert to current Case$")
     public void iAmLinkingAlertToCurrentCase() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlert();
+        allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.linkAlertToCurrentCase();
         allAlertsPage.provideLinkActionComment();
     }
@@ -1129,5 +1136,238 @@ public class StepDefs {
     public void iAssertThatThereIsNoUpdateCaseDetailsButtonOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isUpdateCaseDetailsButtonPresent()).isFalse();
+    }
+
+    @When("^I am searching for all alerts in status \"(.*)\" on My Alerts Page$")
+    public void iAmSearchingForAllAlertsInStatusOnMyAlertsPage(String status) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.fillDateFromField("01/05/2009");
+        myAlertsPage.fillSearchAlertIdField("A%");
+        myAlertsPage.selectStatus(status);
+        myAlertsPage.clickSearch();
+    }
+
+    @When("^I select the first available alert on My Alerts Page$")
+    public void iSelectTheFirstAvailableAlertOnMyAlertsPage() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.selectFirstAvailableAlert();
+    }
+
+    @When("^I select key action type: \"(.*)\"$")
+    public void iSelectKeyActionType(String action) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAlertAction(action);
+    }
+
+    @When("^I am linking a Card to Alert on Alert Details Page$")
+    public void iAmLinkingACardToAlertOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getIntoCardsTab();
+        alertDetailsManualPage.clickLinkACardToTheAlertButton();
+        alertDetailsManualPage.fillSearchCaseNameField("%C%");
+        alertDetailsManualPage.clickSearch();
+    }
+
+    @When("^I enter the comment on Action Comment Section and choosing checkbox \"(.*)\" on Alert Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionAndChoosingCheckboxOnAlertDetailsPage(String checkbox) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseCheckbox(checkbox);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("^I am getting Card ID from related Card$")
+    public void iAmGettingCardIdFromRelatedCard() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstAvailableCard();
+        alertDetailsManualPage.getCardId();
+    }
+
+    @Then("^I assert that entities that are linked to the selected alert are also linked to the case$")
+    public void iAssertThatEntitiesThatAreLinkedToTheSelectedAlertAreAlsoLinkedToTheCase() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getIntoCardsTab();
+        assertThat(caseDetailsPage.isAppropriateCardIdPresent()).isTrue();
+    }
+
+    @When("^I am going back to current Alert$")
+    public void iAmGoingBackToCurrentAlert() {
+        caseDetailsPage.clickCurrentAlertButton();
+    }
+
+    @Then("^I assert that Alert status is \"(.*)\"$")
+    public void iAssertThatAlertStatusIs(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @When("^I select the first available alert on All Alerts Page$")
+    public void iSelectTheFirstAvailableAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstAvailableAlert();
+    }
+
+    @Then("^I assert that I am not able to select key action type: \"(.*)\" for Alert$")
+    public void iAssertThatIAmNotAbleToSelectKeyActionTypeForAlert(String action) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectButtonPresent(action)).isFalse();
+    }
+
+    @When("^I am on Alert Details Page$")
+    public void iAmOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.manualAlertDetailsClick();
+    }
+
+    @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on My Alerts Page$")
+    public void iAmSearchingForAlertsInStatusAndTypeOnMyAlertsPage(String status, String type) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.fillDateFromField("01/05/2009");
+        myAlertsPage.fillSearchAlertIdField("A%");
+        myAlertsPage.selectType(type);
+        myAlertsPage.selectStatus(status);
+        myAlertsPage.clickSearch();
+    }
+
+    @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAllAlertsInStatusAndTypeOnAllAlertsPage(String status, String type) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField("A%");
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectType(type);
+        allAlertsPage.selectStatus(status);
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I am linking Alert to new Case \\(Mass Action\\)$")
+    public void iAmLinkingAlertToNewCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.linkAlertToNewCase();
+        allAlertsPage.provideLinkActionComment();
+    }
+
+    @When("^I am linking Alert to Existing Case$")
+    public void iAmLinkingAlertToExistingCase() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillSearchCaseIdField("%C%");
+        allAlertsPage.clickSearch();
+        allAlertsPage.selectFirstAvailableCase();
+    }
+
+    @When("^I select alert and choose icon link Alert to existing Case \\(Mass Action\\)$")
+    public void iSelectAlertAndChooseIconLinkAlertToExistingCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseLinkAlertToExistingCaseIcon();
+    }
+
+    @When("^I enter the comment on Action Comment Section on Alert Details Page$")
+    public void iEnterTheCommentOnActionCommentSectionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @Then("^I assert that I am not able to select icon type: \"(.*)\" for Mass Action Alerts on All Alerts Page$")
+    public void iAssertThatIAmNotAbleToSelectIconTypeForMassActionAlertsOnAllAlertsPage(String iconType) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isCorrectIconPresent(iconType)).isFalse();
+    }
+
+    @When("^I select the first available case on All Cases Page$")
+    public void iSelectTheFirstAvailableCaseOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectFirstAvailableCase();
+    }
+
+    @When("^I link an Alert to Current Case on Case Details Page$")
+    public void iLinkAnAlertToCurrentCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAlertToCurrentCaseButton();
+        caseDetailsPage.fillSearchAlertIdField("%A%");
+        caseDetailsPage.clickSearch();
+        caseDetailsPage.selectFirstAvailableAlert();
+    }
+
+    @When("^I link a specific Alert to Current Case on Case Details Page - Mass Action$")
+    public void iLinkASpecificAlertToCurrentCaseOnCaseDetailsPageMassAction() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAlertToCurrentCaseButton();
+        caseDetailsPage.fillSearchAlertIdFieldWithSpecificId();
+        caseDetailsPage.clickSearch();
+        caseDetailsPage.selectFirstAvailableAlert();
+    }
+
+    @Then("^I assert that button \"(.*)\" is not displayed on Case Details Page$")
+    public void iAssertThatButtonIsNotDisplayedOnCaseDetailsPage(String buttonName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrectButtonPresent(buttonName)).isFalse();
+    }
+
+    @When("^I select alert and choose icon link Alert to current Case \\(Mass Action\\)$")
+    public void iSelectAlertAndChooseIconLinkAlertToCurrentCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseLinkAlertToCurentCaseIcon();
+    }
+
+    @Then("^I assert that warning is displayed and Alert status is still \"(.*)\"$")
+    public void iAssertThatWarningIsDisplayedAndAlertStatusIsStill(String status)  {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectWaringPresent()).isTrue();
+    }
+
+    @When("^I log into NetReveal as \"(.*)\" - ISP$")
+    public void iLogIntoNetRevealAsISP(String userType) {
+        switch (userType.toLowerCase()) {
+            case "admin":
+                loginPage.loginToNetRevealISP(Config.getUserDataAdminUsername());
+                break;
+            case "aml_analyst":
+                loginPage.loginToNetRevealISP(Config.getUserDataAmlAnalystUsername());
+                break;
+            case "aml_officer":
+                loginPage.loginToNetRevealISP(Config.getUserDataAmlOfficerUsername());
+                break;
+            case "aml_governance":
+                loginPage.loginToNetRevealISP(Config.getUserDataAmlGovernanceUsername());
+                break;
+            case "reviewer":
+                loginPage.loginToNetRevealISP(Config.getUserDataReviewerUsername());
+                break;
+            case "relationship_manager":
+                loginPage.loginToNetRevealISP(Config.getUserDataRelationshipManagerUsername());
+                break;
+            case "assistant_relationship_manager":
+                loginPage.loginToNetRevealISP(Config.getUserDataAssistantRelationshipManagerUsername());
+                break;
+            case "general_manager":
+                loginPage.loginToNetRevealISP(Config.getUserDataGeneralManagerUsername());
+                break;
+            case "aml_governance2":
+                loginPage.loginToNetRevealISP(Config.getUserDataAmlGovernance2Username());
+                break;
+            case "group_delegate":
+                loginPage.loginToNetRevealISP(Config.getUserDataGroupDelegateUsername());
+                break;
+            case "quality_assurance_local":
+                loginPage.loginToNetRevealISP(Config.getUserDataQualityAssuranceLocalUsername());
+                break;
+            case "quality_assurance":
+                loginPage.loginToNetRevealISP(Config.getUserDataQualityAssuranceUsername());
+                break;
+            case "it_administrator_monitoring":
+                loginPage.loginToNetRevealISP(Config.getUserDataItAdministratorMonitoringUsername());
+                break;
+            case "it_administrator_dispositive":
+                loginPage.loginToNetRevealISP(Config.getUserDataItAdministratorDispositiveUsername());
+                break;
+            default:
+                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
+                break;
+        }
     }
 }

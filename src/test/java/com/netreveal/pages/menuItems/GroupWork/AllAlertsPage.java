@@ -24,7 +24,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "screenId")
     private WebElement footer;
 
-    @FindBy(id = "Search")
+    @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
     @FindBy(id = "back")
@@ -140,6 +140,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name='checkedRow3927']")
     private WebElement checkboxButtonOnMatchingAlertsSection;
 
+    @FindBy(xpath = "//input[@name='checkedRow3697']")
+    private WebElement checkboxButtonOnMatchingAlertsSection2;
+
     @FindBy(id = "EIM_AlertsSearchResults_2EIM_LinkAlertToCurrentCase_1_26_spanicon")
     private WebElement linkAlertToCurrentCaseButton;
 
@@ -149,11 +152,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]"
+            + "/a[contains(text(),\"A\")])[1]")
+    private WebElement firstAvailableAlert;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2EIM_Nutto_MyAlertCreateNewCaseLinkAlert_3_25_spanicon")
+    private WebElement linkAlertToNewCaseButton;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2EIM_MyAlert_LinkToExistingCase_2_27_spanicon")
+    private WebElement linkAlertToExistingCaseButton;
+
+    @FindBy(id = "EIM_AlertsSearchResults_2EIM_LinkAlertToCurrentCase_1_26_spanicon")
+    private WebElement linkAlertToCurentCaseButton;
+
+    @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
+    private WebElement searchCaseId;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CASE')])[1]")
+    private WebElement firstAvailableCase;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
-        } else {
-            rechercherButton.click();
         }
     }
 
@@ -325,8 +345,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        waits.waitForElementToBeClickable(activeFlag);
-        utils.selectElementByVisibleText(activeFlag, "Active");
         waits.waitForElementToBeClickable(alertStatus);
         utils.selectElementByVisibleText(alertStatus, status);
     }
@@ -523,8 +541,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void chooseFirstAlert() {
-        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection);
+    public void chooseFirstAlertCheckBox() {
+        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection2);
     }
 
     public void linkAlertToCurrentCase() {
@@ -534,5 +552,60 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void provideLinkActionComment() {
         commentField.sendKeys("BEAST comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public void selectType(String type) {
+        String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]"
+                + "/option[contains(text(),\"" + type + "\")]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void linkAlertToNewCase() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
+    }
+
+    public void fillSearchCaseIdField(String id) {
+        searchCaseId.clear();
+        searchCaseId.sendKeys(id);
+    }
+
+    public void selectFirstAvailableCase() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+    }
+
+    public void chooseLinkAlertToExistingCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToExistingCaseButton);
+    }
+
+    public boolean isCorrectIconPresent(String iconType) {
+        switch (iconType.toLowerCase()) {
+            case "link to new case":
+                if (utils.isElementPresent(linkAlertToNewCaseButton)) {
+                    return true;
+                }
+                break;
+            case "link to existing case":
+                if (utils.isElementPresent(linkAlertToExistingCaseButton)) {
+                    return true;
+                }
+                break;
+            case "link to current case":
+                if (utils.isElementPresent(linkAlertToCurrentCaseButton)) {
+                    return true;
+                }
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+        return false;
+    }
+
+    public void chooseLinkAlertToCurentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToCurentCaseButton);
     }
 }

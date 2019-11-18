@@ -10,14 +10,13 @@ Feature: NetReveal Menu Items test for Group Delegate
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "group_delegate"
+    When I log into NetReveal as "group_delegate" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
     And I open menu item: "<page>"
     Then I assert that the title of the page contains: "<title>"
-    And I am on Main Menu
-    And I am logging out
+
     Examples:
       | page                                                                      | title                                      |
       | My Work->Home                                                             | EIM                                        |

@@ -8,14 +8,15 @@ public class Constants {
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
     //Todo
-    public static final String sDefaultAppHostname = "10.227.6.185";
+    public static final String sDefaultAppHostname = "10.227.12.182";
     public static final String sDefaultAppPort = "8080";
-    public static final String appsLoginURL = "/netreveal/login.do";
+    public static final String appsLoginURL = "/netreveal/swa.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
-    public static final String sDBConnectionString = "IspDbConnectionString";
-    public static final String sDBUsername = "IspDbUsername";
-    public static final String sDBPassword = "IspDbPassword";
+    public static final String sDBConnectionString = "DbConnectionString";
+    public static final String sDBUsername = "DbUsername";
+    public static final String sDBPassword = "DbPassword";
+    public static final String sDBDriverName = "DbDriverName";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
@@ -25,6 +26,7 @@ public class Constants {
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
     //ISP
+    public static final String sProjectName = "ProjectName";
     public static final String sUserDataAmlAnalystUsername = "userDataAmlAnalystUsername";
     public static final String sUserDataAmlOfficerUsername = "userDataAmlOfficerUsername";
     public static final String sUserDataAmlGovernanceUsername = "userDataAmlGovernanceUsername";

@@ -12,17 +12,15 @@ Feature: Create Case Per User
     Given I open NetReveal Environment
 
   @AML_CASE_WORKFLOW_ACTION_7
-  @EditCaseForUserWithPermission
+  @AML_CASE_WORKFLOW_ACTION_7_WITH_PERMISSION
   Scenario Outline: Checking if user with permissions can edit Case
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
     And I am updating description area with text on Case Details Page
     Then I assert that description area contains text entered during the edition on Case Details Page
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user        | status                     |
@@ -44,12 +42,11 @@ Feature: Create Case Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_7
-  @EditCaseForUserWithPermissionBusinessGroup
+  @AML_CASE_WORKFLOW_ACTION_7_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if user without permissions can edit Case - business group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    And I am logging out
 
     Examples:
       | user                           |
@@ -59,16 +56,14 @@ Feature: Create Case Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_7
-  @EditCaseForUserWithPermissionOtherGroup
+  @AML_CASE_WORKFLOW_ACTION_7_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: CChecking if user without permissions can edit Case - other group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
     Then I assert that there is no Update Case Details Button on Case Details Page
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                    | status                     |

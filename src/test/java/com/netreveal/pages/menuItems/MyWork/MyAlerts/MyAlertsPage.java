@@ -57,7 +57,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(id = "EIM_MyAlertsSearch_6__EIM_FilterMyAlertsIDentifier_6")
     private WebElement searchAlertId;
 
-    @FindBy(id = "EIM_MyAlertsSearch_6__EIM_SearchMyAlertCreatedBetween_6__FROM")
+    @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertCreatedBetween_1__FROM")
     private WebElement createdBetweenFrom;
 
     @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell\"]"
@@ -70,6 +70,18 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//div[@id=\"EIM_Description_PopupScenarioName\"]"
             + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
     private WebElement scenarioNamePopupMessage;
+
+    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
+    private WebElement supplementaryAttributesLabel;
+
+    @FindBy(id = "EIM_MyAlertsSearch_6__STATUS_ID")
+    private WebElement alertStatus;
+
+    @FindBy(xpath = "//li[@class=\"live_button\"]")
+    private WebElement myAlertsSerachMaximiseWindow;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstAvailableAlert;
 
     @FindBy(id = "EIM_MyAlertsSearch_6__DOMAIN_ID")
     private WebElement typeSubTypeDropDown;
@@ -284,6 +296,24 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForElementInvisibility(processingField);
         waits.waitForElementVisibility(By.xpath(listXpath));
         return driver.findElements(By.xpath(listXpath));
+    }
+
+    public void selectStatus(String status) {
+        String path = "//select[@id=\"EIM_MyAlertsSearch_6__STATUS_ID\"]/option[contains(text(),\"" + status + "\")]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void selectType(String type) {
+        String path = "//select[@id=\"EIM_MyAlertsSearch_6__DOMAIN_ID\"]/option[contains(text(),\"" + type + "\")]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void openSearchMyAlertsWindow() {
+        waits.waitForElementToBeClickableAndClick(myAlertsSerachMaximiseWindow);
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 
     public void maximiseSearchWindow() {

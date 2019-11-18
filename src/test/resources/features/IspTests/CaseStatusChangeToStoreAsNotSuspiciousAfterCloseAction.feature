@@ -12,18 +12,16 @@ Feature: Change Case Status Per User
     Given I open NetReveal Environment
 
   @AML_CASE_WORKFLOW_ACTION_15
-  @CheckStatusChangeAfterCloseActionFoUserWithPermission
+  @AML_CASE_WORKFLOW_ACTION_15_WITH_PERMISSION
   Scenario Outline: Checking if user with permissions can properly perform 'Close' Key Action
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" on All Cases Page
     And I am clicking on Case Name to see Case Details
     And I select key action type: "Close" depending on the status "Case QA"
-    And I enter the comment on Action Comment Section for action "Close" on Case Details Page
+    And I enter the comment on Action Comment Section on Case Details Page
     Then The Case status should be: "Stored as Not Suspicious"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user              |
@@ -32,12 +30,11 @@ Feature: Change Case Status Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_15
-  @CheckStatusChangeAfterCloseActionFoUserWithoutPermissionBusinessGroup
+  @AML_CASE_WORKFLOW_ACTION_15_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if user without permissions can properly perform 'Close' Key Action - business group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    And I am logging out
 
     Examples:
       | user                           |
@@ -47,16 +44,14 @@ Feature: Change Case Status Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_15
-  @CheckStatusChangeAfterCloseActionFoUserWithoutPermissionOtherGroup
+  @AML_CASE_WORKFLOW_ACTION_15_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if user without permissions can properly perform 'Close' Key Action - other group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" on All Cases Page
     And I am clicking on Case Name to see Case Details
     Then I am not able to select key action type: "Close"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                    |

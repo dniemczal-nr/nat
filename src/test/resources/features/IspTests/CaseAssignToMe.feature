@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AssignToMeCaseForUserWithoutPermissionInOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AssignToMeCaseForUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -12,16 +12,14 @@ Feature: Assign To Me Case Per User
     Given I open NetReveal Environment
 
   @AML_CASE_WORKFLOW_ACTION_4
-  @AssignToMeCaseForUserWithPermission
+  @AML_CASE_WORKFLOW_ACTION_4_WITH_PERMISSION
   Scenario Outline: Checking if user with permissions can perform action 'Assign To Me'
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Assign To Me text to assign Case
     Then I assert that Case is Assigned to "<assignment>"
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user        | status                     | assignment      |
@@ -32,12 +30,11 @@ Feature: Assign To Me Case Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_4
-  @AssignToMeCaseForUserWithoutPermissionInBusinessGroup
+  @AML_CASE_WORKFLOW_ACTION_4_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if user without permissions can perform action 'Assign To Me' - business group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
-    And I am logging out
 
     Examples:
       | user                           |
@@ -47,15 +44,13 @@ Feature: Assign To Me Case Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_4
-  @AssignToMeCaseForUserWithoutPermissionInOtherGroup
+  @AML_CASE_WORKFLOW_ACTION_4_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if user without permissions can perform action 'Assign To Me' - other group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     Then I am not able to assign cases to me accessed from a All Cases Page
-    When I am on Main Menu
-    Then I am logging out
 
     Examples:
       | user                    | status                     |

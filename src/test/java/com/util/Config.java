@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
-import static com.util.Constants.sUserDataItAdministratorMonitoringPassword;
+import static com.util.Constants.sDBDriverName;
 
 public class Config {
 
@@ -62,6 +62,10 @@ public class Config {
         return loginURL;
     }
 
+    public static String getProjectName() {
+        return getProperty(sProjectName, false);
+    }
+
     public static String getDBConnectString() {
         return getProperty(sDBConnectionString, false);
     }
@@ -72,6 +76,10 @@ public class Config {
 
     public static String getDBPassword() {
         return getProperty(sDBPassword, false);
+    }
+
+    public static String getDBDriverName() {
+        return getProperty(sDBDriverName, false);
     }
 
     public static String getAppHostName() {
@@ -153,6 +161,14 @@ public class Config {
         return getProperty(sUserDataQualityAssuranceUsername, false);
     }
 
+    public static String getUserDataItAdministratorMonitoringUsername() {
+        return getProperty(sUserDataItAdministratorMonitoringUsername, false);
+    }
+
+    public static String getUserDataItAdministratorDispositiveUsername() {
+        return getProperty(sUserDataItAdministratorDispositiveUsername, false);
+    }
+
     public static String getUserDataAmlAnalystPassword() {
         return getProperty(sUserDataAmlAnalystPassword, false);
     }
@@ -197,16 +213,8 @@ public class Config {
         return getProperty(sUserDataQualityAssurancePassword, false);
     }
 
-    public static String getUserDataItAdministratorMonitoringUsername() {
-        return getProperty(sUserDataItAdministratorMonitoringUsername, false);
-    }
-
     public static String getUserDataItAdministratorMonitoringPassword() {
         return getProperty(sUserDataItAdministratorMonitoringPassword, false);
-    }
-
-    public static String getUserDataItAdministratorDispositiveUsername() {
-        return getProperty(sUserDataItAdministratorDispositiveUsername, false);
     }
 
     public static String getUserDataItAdministratorDispositivePassword() {
