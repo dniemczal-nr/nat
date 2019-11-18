@@ -1645,7 +1645,7 @@ public class StepDefs {
         policySearchPage.iOpenPolicyDetailsOfFirstPolicyFromList();
     }
 
-    @When("^I go to tab with label \"([^\"]*)\" on Policy Details page$")
+    @When("^I go to tab with label \"(.*)\" on Policy Details page$")
     public void iGoToTabWithLabelOnPolicyDetailsPage(String tabName) {
         policyDetailsPage = PolicyDetailsPage.initPolicyDetailsPage();
         policyDetailsPage.goToTab(tabName);
