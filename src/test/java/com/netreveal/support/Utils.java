@@ -392,6 +392,21 @@ public class Utils extends BasePage<Utils> {
         return isDateCorrect;
     }
 
+    public boolean checkDateFormat(List<String> dates) {
+        List<Integer> list;
+        boolean isDateCorrect = false;
+        for (String element : dates) {
+            try {
+                list = splitDate(element);
+                LocalDate.of(list.get(2), list.get(1), list.get(0));
+                isDateCorrect = true;
+            } catch (Exception dateTimeException) {
+                throw new IllegalArgumentException(dateTimeException);
+            }
+        }
+        return isDateCorrect;
+    }
+
     public Map<String, Integer> sortMapByValue(Map<String, Integer> mapToSort) {
         return mapToSort.entrySet()
                 .stream()

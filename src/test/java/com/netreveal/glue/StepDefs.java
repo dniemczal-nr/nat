@@ -30,7 +30,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -84,6 +83,7 @@ public class StepDefs {
     private OperationAlertDetailsPage operationAlertDetailsPage;
     private OperationCaseDetailsPage operationCaseDetailsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
+    private PolicyDetailsPage policyDetailsPage;
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
@@ -387,41 +387,41 @@ public class StepDefs {
         amlAlertDetailsPage.selectAlertAction(action, simpleSupport.getAlertDetails());
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Alerts Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllAlertsPage(String option) {
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list All Alerts Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropownListAllAlertsPage(String option) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Alerts Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyAlertsPage(String option) {
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list My Alerts Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListMyAlertsPage(String option) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         assertThat(myAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
             + "Alert Details Manual Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAlertDetailsManualPage(String option) {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListAlertDetailsManualPage(String option) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
             + "Create Alert Page \"(.*)\"$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListCreateAlertPage(String option,
                                                                                                  String screenNumber) {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         assertThat(createAlertPage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Cases Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllCasesPage(String option) {
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list All Cases Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListAllCasesPage(String option) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         assertThat(allCasesPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Cases Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyCasesPage(String option) {
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list My Cases Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListMyCasesPage(String option) {
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
         assertThat(myActiveCasesPage.isOrgUnitOptionPresent(option)).isFalse();
     }
@@ -442,8 +442,8 @@ public class StepDefs {
         transactionsPage.clickLinkTransactionToCase();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list Search Case Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListSearchCasePage(String option) {
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list Search Case Page$")
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListSearchCasePage(String option) {
         searchCasePage = SearchCasePage.initSearchCasePage();
         assertThat(searchCasePage.isOrgUnitOptionPresent(option)).isFalse();
     }
@@ -514,9 +514,9 @@ public class StepDefs {
         assertThat(counterpartsFSGsDetailPage.isSearchForTransactionsMaximized()).isTrue();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
             + "Create Case Page \"(.*)\"$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateCasePage(String option,
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListCreateCasePage(String option,
                                                                                                 String screenNumber) {
         createCasePage = CreateCasePage.initCreateCasePage();
         assertThat(createCasePage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
@@ -531,43 +531,43 @@ public class StepDefs {
         createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
             + "All Minor Group Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllMinorGroupPage(String option) {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListAllMinorGroupPage(String option) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         assertThat(allMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
             + "My Minor Group Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyMinorGroupPage(String option) {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListMyMinorGroupPage(String option) {
         myMinorGroupsPage = MyMinorGroupsPage.initMyMinorGroupsPage();
         assertThat(myMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
             + "Create Minor Group Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateMinorGroupPage(String option) {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListCreateMinorGroupPage(String option) {
         createMinorGroupPage = CreateMinorGroupPage.initCreateMyMinorGroupsPage();
         assertThat(createMinorGroupPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
             + "Counterparts / FSGs Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCounterpartsFSGsPage(String option) {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListCounterpartsFSGsPage(String option) {
         counterpartsFSGs = CounterpartsFSGs.initCounterpartsFSGs();
         assertThat(counterpartsFSGs.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
             + "Transactions Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListTransactionsPage(String option) {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListTransactionsPage(String option) {
         transactionsPage = TransactionsPage.initTransactionsPage();
         assertThat(transactionsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is \"(.*)\" on the label Create New Alert drop down list on Home Page$")
-    public void iAssertThatTheOptionIsOnTheLabelCreateNewAlertDropDownListOnHomePage(String option, String isVisible) {
+    @Then("^I assert that the \"(.*)\" option is \"(.*)\" on the label Create New Alert dropdown list on Home Page$")
+    public void iAssertThatTheOptionIsOnTheLabelCreateNewAlertDropdownListOnHomePage(String option, String isVisible) {
         homePage = HomePage.initHomePage();
         if (isVisible.startsWith("visible")) {
             assertThat(homePage.isCreateNewAlertOptionPresent(option)).isTrue();
@@ -780,9 +780,9 @@ public class StepDefs {
         assertThat(mainMenuPage.areMenuItemsPresent(dataTable)).isTrue();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
+    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
             + "Case Details Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCaseDetailsPage(String option) {
+    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListCaseDetailsPage(String option) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
@@ -1413,9 +1413,9 @@ public class StepDefs {
         reportBuilderSavedReportsPage.selectSavedReportsTab();
     }
 
-    @Then("^I select option \"(.*)\" from Channel drop down list and search on Report Builder - Saved Reports screen$")
-    public void iSelectOptionFromChannelDropDownListAndSearchOnReportBuilderSavedReportsScreen(String option) {
-        reportBuilderSavedReportsPage.selectOptionFromChannelDropDown(option);
+    @Then("^I select option \"(.*)\" from Channel dropdown list and search on Report Builder - Saved Reports screen$")
+    public void iSelectOptionFromChannelDropdownListAndSearchOnReportBuilderSavedReportsScreen(String option) {
+        reportBuilderSavedReportsPage.selectOptionFromChannelDropdown(option);
         reportBuilderSavedReportsPage.clickSearchButton();
     }
 
@@ -1493,17 +1493,17 @@ public class StepDefs {
         amlAlertDetailsPage.clickOnFirstOperationIdLink();
     }
 
-    @Then("^I assert that drop down contains option with text on Operation Summary page$")
-    public void iAssertThatDropDownContainsOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
+    @Then("^I assert that dropdown contains option with text on Operation Summary page$")
+    public void iAssertThatDropdownContainsOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         customerOperationsPage = CustomerOperationsPage.initCustomerOperationsPage();
-        assertThat(customerOperationsPage.checkIfDropDownContainsOption(list)).isTrue();
+        assertThat(customerOperationsPage.checkIfDropdownContainsOption(list)).isTrue();
     }
 
-    @Then("^I assert that drop down does not contain option with text on Operation Summary page$")
-    public void iAssertThatDropDownDoesNotContainOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
+    @Then("^I assert that dropdown does not contain option with text on Operation Summary page$")
+    public void iAssertThatDropdownDoesNotContainOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        assertThat(customerOperationsPage.checkIfDropDownContainsOption(list)).isFalse();
+        assertThat(customerOperationsPage.checkIfDropdownContainsOption(list)).isFalse();
     }
 
     @Then("^I assert that the fields for Operation Summary tab on Operation Summary Details page are:$")
@@ -1551,28 +1551,28 @@ public class StepDefs {
         assertThat(operationCaseDetailsPage.isSectionCasesListPresent()).isTrue();
     }
 
-    @Then("^I assert that drop down contains option with text on Operation Alert Details page$")
-    public void iAssertThatDropDownContainsOptionWithTextOnOperationAlertDetailsPage(DataTable dataTable) {
+    @Then("^I assert that dropdown contains option with text on Operation Alert Details page$")
+    public void iAssertThatDropdownContainsOptionWithTextOnOperationAlertDetailsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        assertThat(operationAlertDetailsPage.checkIfDropDownContainsOption(list)).isTrue();
+        assertThat(operationAlertDetailsPage.checkIfDropdownContainsOption(list)).isTrue();
     }
 
-    @Then("^I assert that drop down does not contain option with text on Operation Alert Details page$")
-    public void iAssertThatDropDownDoesNotContainOptionWithTextOnOperationAlertDetailsPage(DataTable dataTable) {
+    @Then("^I assert that dropdown does not contain option with text on Operation Alert Details page$")
+    public void iAssertThatDropdownDoesNotContainOptionWithTextOnOperationAlertDetailsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        assertThat(operationAlertDetailsPage.checkIfDropDownContainsOption(list)).isFalse();
+        assertThat(operationAlertDetailsPage.checkIfDropdownContainsOption(list)).isFalse();
     }
 
-    @Then("^I assert that drop down contains option with text on Operation Case Details page$")
-    public void iAssertThatDropDownContainsOptionWithTextOnOperationCaseDetailsPage(DataTable dataTable) {
+    @Then("^I assert that dropdown contains option with text on Operation Case Details page$")
+    public void iAssertThatDropdownContainsOptionWithTextOnOperationCaseDetailsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        assertThat(operationCaseDetailsPage.checkIfDropDownContainsOption(list)).isTrue();
+        assertThat(operationCaseDetailsPage.checkIfDropdownContainsOption(list)).isTrue();
     }
 
-    @Then("^I assert that drop down does not contain option with text on Operation Case Details page$")
-    public void iAssertThatDropDownDoesNotContainOptionWithTextOnOperationCaseDetailsPage(DataTable dataTable) {
+    @Then("^I assert that dropdown does not contain option with text on Operation Case Details page$")
+    public void iAssertThatDropdownDoesNotContainOptionWithTextOnOperationCaseDetailsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        assertThat(operationCaseDetailsPage.checkIfDropDownContainsOption(list)).isFalse();
+        assertThat(operationCaseDetailsPage.checkIfDropdownContainsOption(list)).isFalse();
     }
 
     @When("^I go to Cases tab on Operation Summary Details page$")
@@ -1581,14 +1581,71 @@ public class StepDefs {
         customerOperationsPage.goToCasesTab();
     }
 
-    @Then("^I assert that drop down contains option with text on All Alerts page$")
+    @When("^I click on tab Customer Policies on Alert Details page$")
+    public void iClickOnTabCustomerPoliciesOnAlertDetailsPage() {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        amlAlertDetailsPage.clickOnCustomerPoliciesTab();
+    }
+
+    @When("^I click on first policy ID link on Alert Details page$")
+    public void iClickOnFirstPolicyIdLinkOnAlertDetailsPage() {
+        amlAlertDetailsPage.clickOnFirstPolicyIdLink();
+    }
+
+    @Then("^I assert that the page contains tabs:$")
+    public void iAssertThatThePageContainsTabs(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        policyDetailsPage = PolicyDetailsPage.initPolicyDetailsPage();
+        assertThat(policyDetailsPage.checkIfPageContainsTabs(listOfTabs)).isTrue();
+    }
+
+    @Then("^I assert that dropdown contains option with text on Policy Details page$")
+    public void iAssertThatDropdownContainsOptionWithTextOnPolicyDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> mapList = dataTable.asMaps(String.class, String.class);
+        assertThat(policyDetailsPage.checkIfDropdownContainsOption(mapList)).isTrue();
+    }
+
+    @Then("^I assert that dropdown does not contain option with text on Policy Details page$")
+    public void iAssertThatDropdownDoesNotContainOptionWithTextOnPolicyDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> mapList = dataTable.asMaps(String.class, String.class);
+        assertThat(policyDetailsPage.checkIfDropdownContainsOption(mapList)).isFalse();
+    }
+
+    @Then("^I assert that field Primary Customer ID has a hyperlink as value on Policy Details page$")
+    public void iAssertThatFieldPrimaryCustomerIdHasAHyperlinkAsValueOnPolicyDetailsPage() {
+        assertThat(policyDetailsPage.checkIfFieldPrimaryCustomerIdHasHyperlinkAsValue()).isTrue();
+    }
+
+    @Then("^I assert that for below fields dates are in format DD/MM/YYYY:$")
+    public void iAssertThatForBelowFieldsDatesAreInFormatDdMmYyyy(DataTable dataTable) {
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(policyDetailsPage.utils.checkDateFormat(policyDetailsPage.getDates(listOfFields))).isTrue();
+    }
+
+    @When("^I click on tab Policy Intermediary Details on Policy Details page$")
+    public void iClickOnTabPolicyIntermediaryDetailsOnPolicyDetailsPage() {
+        policyDetailsPage = PolicyDetailsPage.initPolicyDetailsPage();
+        policyDetailsPage.clickOnPolicyIntermediaryDetailsTab();
+    }
+
+    @Then("^I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page$")
+    public void iAssertThatPolicyIntermediaryDetailsTabIsASecondTabInThatSectionOnPolicyDetailsPage() {
+        assertThat(policyDetailsPage.checkIfPolicyIntermediaryDetailsTabIsASecondTab()).isTrue();
+    }
+
+    @Then("^I assert that field \"(.*)\" has a hyperlink as value on Policy Details page$")
+    public void iAssertThatFieldHasAHyperlinkAsValueOnPolicyDetailsPage(String fieldName) {
+        assertThat(policyDetailsPage.checkIfFieldHasHyperlinkAsValue(fieldName)).isTrue();
+    }
+
+    @Then("^I assert that dropdown contains option with text on All Alerts page$")
     public void iAssertThatDropDownContainsOptionWithTextOnAllAlertsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.checkIfDropDownContainsOption(list)).isTrue();
     }
 
-    @Then("^I assert that drop down does not contain option with text on All Alerts page$")
+    @Then("^I assert that dropdown does not contain option with text on All Alerts page$")
     public void iAssertThatDropDownDoesNotContainOptionWithTextOnAllAlertsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         assertThat(allAlertsPage.checkIfDropDownContainsOption(list)).isFalse();
@@ -1601,7 +1658,7 @@ public class StepDefs {
         assertThat(allAlertsPage.checkIfPageContainsFields(listOfFields)).isTrue();
     }
 
-    @And("^I assert that the elements are displayed on list table on All Alerts page:$")
+    @Then("^I assert that the elements are displayed on list table on All Alerts page:$")
     public void iAssertThatTheElementsAreDisplayedOnListTableOnAllAlertsPage(DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         List<String> listOfFields = dataTable.asList(String.class);
