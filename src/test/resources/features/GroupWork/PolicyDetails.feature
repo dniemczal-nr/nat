@@ -1,5 +1,5 @@
 #mvn clean verify -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-303" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
 @NetReveal
@@ -17,17 +17,9 @@ Feature: Tests changes for Alert Details -> Policy Details
   @TESTAUTOAI-304
   @AXAGC-187
   Scenario:
-    When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
-    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field         | value           |
-      | Date From     | 01/10/2009      |
-      | Type/Sub-Type | AML - Insurance |
-    And I go to details of alert from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
-    When I click on tab Customer Policies on Alert Details page
-    And I click on first policy ID link on Alert Details page
+    When I open menu item: "Back Office->Policies"
+    Then I assert that the screen ID of the page contains: "INS_PolicySearch"
+    When I go to details of policy from first row on Policy Search page
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     And I assert that the page contains tabs:
       | Policy Details              |
@@ -48,7 +40,6 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Surrender Date:                 |
       | Beneficiary Clause Last Update: |
       | Last Value Date:                |
-      | Policy Duration:                |
       | Subscription Date:              |
       | Last Reimbursement Date:        |
       | Inception Date:                 |
@@ -59,17 +50,9 @@ Feature: Tests changes for Alert Details -> Policy Details
   @TESTAUTOAI-305
   @AXAGC-187
   Scenario:
-    When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
-    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field         | value           |
-      | Date From     | 01/10/2009      |
-      | Type/Sub-Type | AML - Insurance |
-    And I go to details of alert from first row on All Alerts page
-    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
-    When I click on tab Customer Policies on Alert Details page
-    And I click on first policy ID link on Alert Details page
+    When I open menu item: "Back Office->Policies"
+    Then I assert that the screen ID of the page contains: "INS_PolicySearch"
+    When I go to details of policy from first row on Policy Search page
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     When I click on tab Policy Intermediary Details on Policy Details page
     And I assert that dropdown contains option with text on Policy Details page
@@ -85,3 +68,23 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page
     And I assert that field "Intermediary Institution Name:" has a hyperlink as value on Policy Details page
+
+  @TESTAUTOAI-306
+  @AXAGC-187
+  @AXAGC-303
+  Scenario:
+    When I open menu item: "Back Office->Policies"
+    Then I assert that the screen ID of the page contains: "INS_PolicySearch"
+    When I go to details of policy from first row on Policy Search page
+    Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
+    When I go to tab with label "Policy Intermediary Details" on Policy Details page
+    And I assert that section Monitor Policy is placed at the bottom of Policy Details page
+    And I assert that placement order of tab for section is equal to on Policy Details page
+      | tab name                | no. in order | section name    |
+      | Operations              | 1            | Operations List |
+      | Beneficiary List        | 2            | Operations List |
+      | Policy Operations       | 3            | Operations List |
+      | Policy Current Monitors | 2            | Policy Monitor  |
+    And I assert that field Hint contains following text on Policy Details page:
+      | To remove monitor, set the New Expiry Date to the current date/time.     |
+      | To add or extend monitor, set the New Expiry Date to a future date/time. |

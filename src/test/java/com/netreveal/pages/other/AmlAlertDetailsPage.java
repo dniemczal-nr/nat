@@ -115,7 +115,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
     @FindBy(id = "INS_AlertSubjectDetailsINS_AlertSubjectOperations5_spanicon")
     private WebElement operationsButton;
 
-    @FindBy(xpath = "//tr[contains(@id, 'INS_SMAlertCustomerPolicies')]")
+    @FindBy(xpath = "(//tr[@role = 'row' and (contains(@class, 'odd'))])[1]")
     private WebElement firstRowOfAlertScoreTable;
 
     @FindBy(xpath = "//table[@id = 'INS_SMAlertCustomerPolicies_v46_listTable']/tbody/descendant::tr"

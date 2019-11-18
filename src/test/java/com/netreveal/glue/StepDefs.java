@@ -84,6 +84,7 @@ public class StepDefs {
     private OperationCaseDetailsPage operationCaseDetailsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private PolicyDetailsPage policyDetailsPage;
+    private PolicySearchPage policySearchPage;
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
@@ -1636,6 +1637,33 @@ public class StepDefs {
     @Then("^I assert that field \"(.*)\" has a hyperlink as value on Policy Details page$")
     public void iAssertThatFieldHasAHyperlinkAsValueOnPolicyDetailsPage(String fieldName) {
         assertThat(policyDetailsPage.checkIfFieldHasHyperlinkAsValue(fieldName)).isTrue();
+    }
+
+    @When("^I go to details of policy from first row on Policy Search page$")
+    public void iGoToDetailsOfPolicyFromFirstRowOnPolicySearchPage() {
+        policySearchPage = PolicySearchPage.initPolicySearchPage();
+        policySearchPage.iOpenPolicyDetailsOfFirstPolicyFromList();
+    }
+
+    @When("^I go to tab with label \"(.*)\" on Policy Details page$")
+    public void iGoToTabWithLabelOnPolicyDetailsPage(String tabName) {
+        policyDetailsPage = PolicyDetailsPage.initPolicyDetailsPage();
+        policyDetailsPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that section Monitor Policy is placed at the bottom of Policy Details page$")
+    public void iAssertThatSectionMonitorPolicyIsPlacedAtTheBottomOfPolicyDetailsPage() {
+        assertThat(policyDetailsPage.checkIfPolicyMonitorSectionIsPlacedLast()).isTrue();
+    }
+
+    @Then("^I assert that field Hint contains following text on Policy Details page:$")
+    public void iAssertThatFieldHintContainsFollowingTextOnPolicyDetailsPage(DataTable dataTable) {
+        assertThat(policyDetailsPage.checkContentOfHintField(dataTable)).isTrue();
+    }
+
+    @Then("^I assert that placement order of tab for section is equal to on Policy Details page$")
+    public void iAssertThatPlacementOrderOfTabForSectionIsEqualToOnPolicyDetailsPage(DataTable dataTable) {
+        assertThat(policyDetailsPage.checkOrderOfTabForSection(dataTable)).isTrue();
     }
 
     @Then("^I assert that dropdown contains option with text on All Alerts page$")
