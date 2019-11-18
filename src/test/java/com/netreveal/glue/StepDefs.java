@@ -30,6 +30,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1578,5 +1579,32 @@ public class StepDefs {
     public void iGoToCasesTabOnOperationSummaryDetailsPage() {
         customerOperationsPage = CustomerOperationsPage.initCustomerOperationsPage();
         customerOperationsPage.goToCasesTab();
+    }
+
+    @Then("^I assert that drop down contains option with text on All Alerts page$")
+    public void iAssertThatDropDownContainsOptionWithTextOnAllAlertsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfDropDownContainsOption(list)).isTrue();
+    }
+
+    @Then("^I assert that drop down does not contain option with text on All Alerts page$")
+    public void iAssertThatDropDownDoesNotContainOptionWithTextOnAllAlertsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(allAlertsPage.checkIfDropDownContainsOption(list)).isFalse();
+    }
+
+    @Then("^I assert that the fields on All Alerts page are:$")
+    public void iAssertThatTheFieldsOnAllAlertsPageAre(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(allAlertsPage.checkIfPageContainsFields(listOfFields)).isTrue();
+    }
+
+    @And("^I assert that the elements are displayed on list table on All Alerts page:$")
+    public void iAssertThatTheElementsAreDisplayedOnListTableOnAllAlertsPage(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(allAlertsPage.checkIfElementsAreDisplayedOnListTable(listOfFields)).isTrue();
     }
 }

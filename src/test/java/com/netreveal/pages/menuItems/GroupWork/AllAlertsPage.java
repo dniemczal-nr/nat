@@ -529,4 +529,77 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             throw new NoSuchElementException(e.toString());
         }
     }
+
+    public boolean checkIfDropDownContainsOption(List<Map<String, String>> mapList) {
+        boolean result = false;
+        try {
+            for (Map<String, String> aList : mapList) {
+                String dropDownName = aList.get("drop down name");
+                String dropDownOption = aList.get("drop down option");
+                if (dropDownOption != null) {
+                    switch (dropDownName) {
+                        case "Create New Case":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropDownOption + "' and contains(@id, 'CreateCase')]"));
+                            break;
+                        case "Create New Alert":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropDownOption + "' and contains(@id, 'CreateAlert')]"));
+                            break;
+                        case "Go back to Alert->Subjects":
+                            result = utils.isElementPresent(By.xpath("//span[text() = "
+                                    + "'Subjects']/ancestor::li/descendant::span[text() = '" + dropDownOption + "']"));
+                            break;
+                        case "Go back to Alert->Entities":
+                            result = utils.isElementPresent(By.xpath("//span[text() = "
+                                    + "'Entities']/ancestor::li/descendant::span[text() = '" + dropDownOption + "']"));
+                            break;
+                        case "Type/Sub-Type":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropDownOption
+                                            + "' and contains(@id, 'INS_AlertsSearch__DOMAIN_ID')]"));
+                            break;
+                        case "Link alert(s) to a new case":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropDownOption
+                                            + "' and contains(@id, 'INS_AlertsSearchResultsINS')]"));
+                            break;
+                        case "Organization Unit":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropDownOption
+                                            + "' and contains(@id, 'INS_AlertsSearch__ORGUNIT_ID')]"));
+                            break;
+                        default:
+                            result = false;
+                            break;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            throw new NoSuchElementException();
+        }
+        return result;
+    }
+
+    public boolean checkIfPageContainsFields(List<String> listOfFields) {
+        boolean result = false;
+        for (String element : listOfFields) {
+            result = utils.isElementPresent(By.xpath("//label[text() = '" + element + "']"));
+            if (!result) {
+                return false;
+            }
+        }
+        return result;
+    }
+
+    public boolean checkIfElementsAreDisplayedOnListTable(List<String> listOfColumns)  {
+        boolean result = false;
+        for (String element : listOfColumns) {
+            result = utils.isElementPresent(By.xpath("//span[contains(text(), '" + element + "')]"));
+            if (!result) {
+                return false;
+            }
+        }
+        return result;
+    }
 }
