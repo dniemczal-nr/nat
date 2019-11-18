@@ -30,8 +30,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1647,8 +1645,24 @@ public class StepDefs {
         policySearchPage.iOpenPolicyDetailsOfFirstPolicyFromList();
     }
 
-    @And("^I assert that \"(.*)\" is \"(.*)\" in order for section \"(.*)\" on Policy Details page$")
-    public void iAssertThatIsInOrderForSectionOnPolicyDetailsPage(String tabName, String orderNo, String sectionName) {
-        policySearchPage.checkOrderOfTabForSection(tabName, orderNo, sectionName);
+    @When("^I go to tab with label \"([^\"]*)\" on Policy Details page$")
+    public void iGoToTabWithLabelOnPolicyDetailsPage(String tabName) {
+        policyDetailsPage = PolicyDetailsPage.initPolicyDetailsPage();
+        policyDetailsPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that section Monitor Policy is placed at the bottom of Policy Details page$")
+    public void iAssertThatSectionMonitorPolicyIsPlacedAtTheBottomOfPolicyDetailsPage() {
+        assertThat(policyDetailsPage.checkIfPolicyMonitorSectionIsPlacedLast()).isTrue();
+    }
+
+    @Then("^I assert that field Hint contains following text on Policy Details page:$")
+    public void iAssertThatFieldHintContainsFollowingTextOnPolicyDetailsPage(DataTable dataTable) {
+        assertThat(policyDetailsPage.checkContentOfHintField(dataTable)).isTrue();
+    }
+
+    @Then("^I assert that placement order of tab for section is equal to on Policy Details page$")
+    public void iAssertThatPlacementOrderOfTabForSectionIsEqualToOnPolicyDetailsPage(DataTable dataTable) {
+        assertThat(policyDetailsPage.checkOrderOfTabForSection(dataTable)).isTrue();
     }
 }
