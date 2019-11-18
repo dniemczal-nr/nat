@@ -129,5 +129,3 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Case For:      |
       | Customer:      |
       | Date of Birth: |
-
-

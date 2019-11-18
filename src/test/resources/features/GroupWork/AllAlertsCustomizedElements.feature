@@ -27,7 +27,7 @@ Feature: Tests changes on All Alerts screen
       | Create New Alert            | AML - Insurance  |
       | Type/Sub-Type               | AML - Insurance  |
       | Link alert(s) to a new case | AML - Insurance  |
-#      | Organization Unit           | Europe             |
+#      | Organization Unit           | Europe             | - waiting for data
     And I assert that the fields on All Alerts page are:
       | Policy Holder Name: |
       | Policy ID:          |
