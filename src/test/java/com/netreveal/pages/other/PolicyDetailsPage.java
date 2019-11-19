@@ -26,6 +26,9 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
     @FindBy(id = "outerSectionINS_PolicyMonitor")
     private WebElement policyMonitorSection;
 
+    @FindBy(id = "INS_PolicyOperations")
+    private WebElement policyOperationsSection;
+
     @FindBy(xpath = "//span[contains(@class, 'pairRight') and contains(@class, 'fieldspan_INS__MonitorPolicyHint')]")
     private WebElement hintFieldValue;
 
@@ -132,9 +135,7 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
 
     private String appendTwoStrings(DataTable dataTable) {
         List<String> listOfStrings = new ArrayList<>(dataTable.asList(String.class));
-        //TODO: remove that comment:
-        //return listOfStrings.get(0) + " " + listOfStrings.get(1);
-        return listOfStrings.get(0) + listOfStrings.get(1);
+        return listOfStrings.get(0) + " " + listOfStrings.get(1);
     }
 
     public boolean checkContentOfHintField(DataTable dataTable) {
@@ -168,5 +169,20 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
             }
         }
         return result;
+    }
+
+    public boolean isPolicyOperationsSectionPresent() {
+        return utils.isElementPresent(policyOperationsSection);
+    }
+
+    public boolean doesValueInColumnOperationIdHasHyperlink() throws NoSuchFieldException {
+        if (!utils.isElementPresent(By.xpath("//span[@class = 'prepended']"))) {
+            try {
+                return utils.isElementPresent(By.xpath("(//td[@class = 'dc-table-column _1']/a)[1]"));
+            } catch (Exception e) {
+                throw new NoSuchFieldException(e.toString());
+            }
+        }
+        return false;
     }
 }

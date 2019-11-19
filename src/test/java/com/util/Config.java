@@ -62,15 +62,15 @@ public class Config {
     }
 
     public static String getDBConnectString() {
-        return getProperty(sDBConnectionString, true);
+        return getProperty(sDBConnectionString, false);
     }
 
     public static String getDBUserName() {
-        return getProperty(sDBUsername, true);
+        return getProperty(sDBUsername, false);
     }
 
     public static String getDBPassword() {
-        return getProperty(sDBPassword, true);
+        return getProperty(sDBPassword, false);
     }
 
     public static String getAppHostName() {
@@ -78,7 +78,7 @@ public class Config {
         return appHostName;
     }
 
-    public static String getAppPort() {
+    private static String getAppPort() {
         String port;
         if (properties.equals(sDefaultPropertyFilePath)) {
             port = appPort;

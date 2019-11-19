@@ -88,3 +88,23 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I assert that field Hint contains following text on Policy Details page:
       | To remove monitor, set the New Expiry Date to the current date/time.     |
       | To add or extend monitor, set the New Expiry Date to a future date/time. |
+
+  @TESTAUTOAI-307
+  @AXAGC-187
+  Scenario:
+    When I open menu item: "Back Office->Policies"
+    Then I assert that the screen ID of the page contains: "INS_PolicySearch"
+    When I go to details of policy from first row on Policy Search page
+    Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
+    When I go to tab with label "Policy Intermediary Details" on Policy Details page
+    Then I assert that placement order of tab for section is equal to on Policy Details page
+      | tab name                | no. in order | section name    |
+      | Policy Operations       | 3            | Operations List |
+    When I go to tab with label "Policy Operations" on Policy Details page
+    Then I assert that Policy Operations section is present on Policy Details page
+    And I assert that value in column Operation ID inside Policy Operations section has link on Policy Details Page
+
+    @databasetest
+    Scenario:
+      When I open and close database connection
+      

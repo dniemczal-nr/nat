@@ -16,7 +16,6 @@ import java.util.NoSuchElementException;
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
-
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
