@@ -97,7 +97,6 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
-    private DatabaseOperations databaseOperations;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1710,6 +1709,7 @@ public class StepDefs {
 
     @When("^I open and close database connection$")
     public void iOpenAndCloseDatabaseConnection() throws SQLException {
+        DatabaseOperations databaseOperations = new DatabaseOperations();
         databaseOperations.openConnection();
         databaseOperations.closeConnection();
     }

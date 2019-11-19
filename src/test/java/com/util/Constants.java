@@ -10,9 +10,9 @@ public class Constants {
     public static final String appsLoginURL = "/netreveal/login.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
-    public static final String sDBConnectionString = "AXAGCQA-UI.DBConnectionString";
-    public static final String sDBUsername = "AXAGCQA-UI.DBUsername";
-    public static final String sDBPassword = "AXAGCQA-UI.DBPassword";
+    public static final String sDBConnectionString = "DBConnectionString";
+    public static final String sDBUsername = "DBUsername";
+    public static final String sDBPassword = "DBPassword";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
