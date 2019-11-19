@@ -530,7 +530,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public boolean checkIfDropDownContainsOption(List<Map<String, String>> mapList) {
+    public boolean checkIfDropdownContainsOption(List<Map<String, String>> mapList) {
         boolean result = false;
         try {
             for (Map<String, String> aList : mapList) {
