@@ -107,4 +107,3 @@ Feature: Tests changes for Alert Details -> Policy Details
     @databasetest
     Scenario:
       When I open and close database connection
-      
