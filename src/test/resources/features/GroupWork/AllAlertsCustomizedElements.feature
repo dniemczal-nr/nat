@@ -22,7 +22,7 @@ Feature: Tests changes on All Alerts screen
     Then I assert that the title of the page contains: "INS: Search Alerts"
     And I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that dropdown contains option with text on All Alerts page
-      | drop down name              | drop down option |
+      | dropdown name               | dropdown option  |
       | Create New Case             | AML - Insurance  |
       | Create New Alert            | AML - Insurance  |
       | Type/Sub-Type               | AML - Insurance  |
