@@ -1667,27 +1667,27 @@ public class StepDefs {
     }
 
     @Then("^I assert that dropdown contains option with text on All Alerts page$")
-    public void iAssertThatDropDownContainsOptionWithTextOnAllAlertsPage(DataTable dataTable) {
+    public void iAssertThatDropdownContainsOptionWithTextOnAllAlertsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.checkIfDropDownContainsOption(list)).isTrue();
     }
 
     @Then("^I assert that dropdown does not contain option with text on All Alerts page$")
-    public void iAssertThatDropDownDoesNotContainOptionWithTextOnAllAlertsPage(DataTable dataTable) {
+    public void iAssertThatDropdownDoesNotContainOptionWithTextOnAllAlertsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         assertThat(allAlertsPage.checkIfDropDownContainsOption(list)).isFalse();
     }
 
-    @Then("^I assert that the fields on All Alerts page are:$")
-    public void iAssertThatTheFieldsOnAllAlertsPageAre(DataTable dataTable) {
+    @Then("^I assert that fields on All Alerts page are:$")
+    public void iAssertThatFieldsOnAllAlertsPageAre(DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         List<String> listOfFields = dataTable.asList(String.class);
         assertThat(allAlertsPage.checkIfPageContainsFields(listOfFields)).isTrue();
     }
 
-    @Then("^I assert that the elements are displayed on list table on All Alerts page:$")
-    public void iAssertThatTheElementsAreDisplayedOnListTableOnAllAlertsPage(DataTable dataTable) {
+    @Then("^I assert that elements are displayed on list table on All Alerts page:$")
+    public void iAssertThatElementsAreDisplayedOnListTableOnAllAlertsPage(DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         List<String> listOfFields = dataTable.asList(String.class);
         assertThat(allAlertsPage.checkIfElementsAreDisplayedOnListTable(listOfFields)).isTrue();
