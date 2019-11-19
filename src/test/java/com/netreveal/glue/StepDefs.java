@@ -1665,4 +1665,31 @@ public class StepDefs {
     public void iAssertThatPlacementOrderOfTabForSectionIsEqualToOnPolicyDetailsPage(DataTable dataTable) {
         assertThat(policyDetailsPage.checkOrderOfTabForSection(dataTable)).isTrue();
     }
+
+    @Then("^I assert that dropdown contains option with text on All Alerts page$")
+    public void iAssertThatDropdownContainsOptionWithTextOnAllAlertsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkIfDropdownContainsOption(list)).isTrue();
+    }
+
+    @Then("^I assert that dropdown does not contain option with text on All Alerts page$")
+    public void iAssertThatDropdownDoesNotContainOptionWithTextOnAllAlertsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(allAlertsPage.checkIfDropdownContainsOption(list)).isFalse();
+    }
+
+    @Then("^I assert that fields on All Alerts page are:$")
+    public void iAssertThatFieldsOnAllAlertsPageAre(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(allAlertsPage.checkIfPageContainsFields(listOfFields)).isTrue();
+    }
+
+    @Then("^I assert that elements are displayed on list table on All Alerts page:$")
+    public void iAssertThatElementsAreDisplayedOnListTableOnAllAlertsPage(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(allAlertsPage.checkIfElementsAreDisplayedOnListTable(listOfFields)).isTrue();
+    }
 }
