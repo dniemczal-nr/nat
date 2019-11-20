@@ -41,7 +41,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[@id=\"AML__PeopleAndDates_RO_v32\"]/img")
     private WebElement peopleAndDateSubsectionExpander;
 
-    @FindBy(xpath = "//a[@id=\"AML__iAlertDetails_ManualAlert_FlagsAndTypes\"]/img")
+    @FindBy(xpath = "//a[contains(@id,\"FlagsAndTypes\")]/img")
     private WebElement flagsAndTypesSubsectionExpander;
 
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
@@ -115,7 +115,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_AlertTFFlagUpdatePopup__TF_FLAG")
     private WebElement tfFlagDropDown;
 
-    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_Fiscal_Flag ')]")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_BGL_AML_FiscalFlagResult ')]")
     private WebElement alertFiscalFlag;
 
     @FindBy(xpath = "//a[contains(@id, 'FiscalFlagUpdatePopup')]")
@@ -123,6 +123,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopup")
     private WebElement updateFiscalFlagPopup;
+
+    @FindBy(id = "popup_null__BGL_AML_FiscalFlagResult__BGL_AML_AlertFiscalUpdatePopup")
+    private WebElement updateFiscalFlagPopupLink;
 
     @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopupEIM_CustomerPersonalPEPSave_1_110_spanicon")
     private WebElement updateFiscalFlagSaveButton;
@@ -250,8 +253,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public String getNoteFromAnalysisTextarea() {
-        waits.waitForElementVisibility(qaReviewTextArea);
-        return qaReviewTextArea.getText();
+        waits.waitForElementVisibility(textareaAnalysisTab);
+        return textareaAnalysisTab.getText();
     }
 
     public void saveAnalysisNote() {
@@ -429,10 +432,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         try {
             waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
         }
         waits.waitForElementVisibility(propertyType);
-        return propertyType.getText().matches(flagExpectedValue);
+        System.out.println("!!!!!" + propertyType.getText() + "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+        String property = propertyType.getText();
+        if (property.equals(" ")) {
+            property = "Empty";
+        }
+        return property.matches(flagExpectedValue);
     }
 
     public void clickCloseAlertKeyActionButton() {

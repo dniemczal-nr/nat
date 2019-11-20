@@ -459,7 +459,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public String selectAlertFromMyActiveAlerts(String alertId) throws Exception {
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
-        if (!myActiveAlertsAlertIdInputSearch.getText().contains(alertId)) {
+        myActiveAlertsAlertIdInputSearch.clear();
+        if (myActiveAlertsAlertIdInputSearch.getText().isEmpty()) {
             myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
         }
         return selectTheFirstAlertOnMyActiveAlertsTab();

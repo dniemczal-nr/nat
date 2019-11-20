@@ -1759,6 +1759,7 @@ public class StepDefs {
     public void iSearchForAndSelectTheAlertOnNewAlertsL1() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.selectAlertFromNewAlertsL1(alertId);
     }
 
     @When("^I search for and select the alert on New Escalated Alerts L2$")

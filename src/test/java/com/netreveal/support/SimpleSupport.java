@@ -67,7 +67,7 @@ public class SimpleSupport {
     }
 
     public String getDateString(Date date) {
-        DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+        DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
         return dateFormat.format(date);
     }
 

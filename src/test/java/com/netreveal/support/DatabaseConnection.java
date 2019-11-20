@@ -264,8 +264,8 @@ public class DatabaseConnection {
                         strSelect = addToQueryIsCustomerEmployeeOfBankCondition(
                                 strSelect, conditions.get(key).toLowerCase());
                         break;
-                    case "customer has any ongoing case":
-                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(
+                    case "ongoing case":
+                        strSelect = addToQueryIsAlertHasAnyOngoingCaseCondition(
                                 strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "status":
@@ -294,7 +294,7 @@ public class DatabaseConnection {
     public String getAlertIdFromAlertsListViewWithConditions(Map<String, String> conditions) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE";
+        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST_FORTIS WHERE";
         try {
             for (String key : conditions.keySet()) {
                 switch (key.toLowerCase()) {
@@ -311,8 +311,8 @@ public class DatabaseConnection {
                         strSelect = addToQueryIsCustomerEmployeeOfBankCondition(
                                 strSelect, conditions.get(key).toLowerCase());
                         break;
-                    case "customer has any ongoing case":
-                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(
+                    case "ongoing case":
+                        strSelect = addToQueryIsAlertHasAnyOngoingCaseCondition(
                                 strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "status":
@@ -340,16 +340,14 @@ public class DatabaseConnection {
         }
     }
 
-    private String addToQueryIsCustomerHasAnyOngoingCaseCondition(String strSelect, String condition) throws Exception {
+    private String addToQueryIsAlertHasAnyOngoingCaseCondition(String strSelect, String condition) throws Exception {
         String anyOngoingCase;
         switch (condition.toLowerCase()) {
             case "no":
-                anyOngoingCase = "AND CUSTOMER_SOURCE_REF_ID NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST"
-                        + " WHERE ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)";
+                anyOngoingCase = "CASE_IDENTIFIER IS NULL";
                 break;
             case "yes":
-                anyOngoingCase = "AND CUSTOMER_SOURCE_REF_ID IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST"
-                        + " WHERE ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)";
+                anyOngoingCase = "CASE_IDENTIFIER IS NOT NULL";
                 break;
             default:
                 throw new Exception("Exception: Ongoing case param not recognised!");
@@ -366,12 +364,10 @@ public class DatabaseConnection {
         String fsFlag;
         switch (condition.toLowerCase()) {
             case "no":
-                fsFlag = "CUSTOMER_SOURCE_REF_ID NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE "
-                        + "FS_INCIDENT_FLAG = 'Y')";
+                fsFlag = "(FS_INCIDENT_FLAG != 'Y' or FS_INCIDENT_FLAG IS NULL)";
                 break;
             case "yes":
-                fsFlag = "CUSTOMER_SOURCE_REF_ID IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE "
-                        + "FS_INCIDENT_FLAG = 'Y')";
+                fsFlag = "FS_INCIDENT_FLAG = 'Y'";
                 break;
             default:
                 throw new Exception("Exception: Fs Incident flag not recognised!");
@@ -413,11 +409,8 @@ public class DatabaseConnection {
             case "external":
                 alertSource = "SOURCE_SYSTEM = 'EXTERNAL'";
                 break;
-            case "automated":
+            case "sm":
                 alertSource = "SOURCE_SYSTEM = 'SM'";
-                break;
-            case "batch bridge or automated":
-                alertSource = "(SOURCE_SYSTEM = 'EXTERNAL' OR SOURCE_SYSTEM = 'SM')";
                 break;
             default:
                 throw new Exception("Exception: Alert Source not recognised!");
@@ -457,24 +450,24 @@ public class DatabaseConnection {
     }
 
     private String addToQueryStatusCondition(String strSelect, String condition) throws Exception {
-        String domainName;
+        String statusName;
         switch (condition.toLowerCase()) {
             case "new":
-                domainName = "STATUS_NAME ='New'";
+                statusName = "STATUS_NAME ='New'";
                 break;
             case "linked":
-                domainName = "STATUS_NAME ='Linked'";
+                statusName = "STATUS_NAME ='Linked'";
                 break;
             case "escalated":
-                domainName = "STATUS_NAME ='Escalated'";
+                statusName = "STATUS_NAME ='Escalated'";
                 break;
             default:
                 throw new Exception("Exception: Status not recognised!");
         }
         if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
-            strSelect = strSelect + " " + domainName;
+            strSelect = strSelect + " " + statusName;
         } else {
-            strSelect = strSelect + " AND " + domainName;
+            strSelect = strSelect + " AND " + statusName;
         }
         return strSelect;
     }
