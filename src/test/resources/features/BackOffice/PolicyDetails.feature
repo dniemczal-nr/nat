@@ -54,10 +54,10 @@ Feature: Tests changes for Alert Details -> Policy Details
   Scenario:
     When I open menu item: "Back Office->Policies"
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
-    When I go to details of policy from first row on Policy Search page
+    When I go to details of policy that has also intermediary institution linked on Policy Search page
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     When I click on tab Policy Intermediary Details on Policy Details page
-    And I assert that dropdown contains option with text on Policy Details page
+    Then I assert that dropdown contains option with text on Policy Details page
       | drop down name   | drop down option |
       | Create New Case  | AML - Insurance  |
       | Create New Alert | AML - Insurance  |
@@ -82,7 +82,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     When I go to details of policy from first row on Policy Search page
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     When I go to tab with label "Policy Intermediary Details" on Policy Details page
-    And I assert that section Monitor Policy is placed at the bottom of Policy Details page
+    Then I assert that section Monitor Policy is placed at the bottom of Policy Details page
     And I assert that placement order of tab for section is equal to on Policy Details page
       | tab name                | no. in order | section name    |
       | Operations              | 1            | Operations List |

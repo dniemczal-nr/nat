@@ -1714,4 +1714,12 @@ public class StepDefs {
         policySearchPage = PolicySearchPage.initPolicySearchPage();
         policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(databaseOperations.getPolicyLinkedToAnyOperation());
     }
+
+    @When("^I go to details of policy that has also intermediary institution linked on Policy Search page$")
+    public void iGoToDetailsOfPolicyThatHasAlsoIntermediaryInstitutionLinkedOnPolicySearchPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        policySearchPage = PolicySearchPage.initPolicySearchPage();
+        policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(
+                databaseOperations.getPolicyWithLinkedIntermediaryInstitution());
+    }
 }

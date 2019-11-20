@@ -37,4 +37,17 @@ public class DatabaseOperations {
         closeConnection();
         return policyId;
     }
+
+    public String getPolicyWithLinkedIntermediaryInstitution() throws SQLException {
+        openConnection();
+        String selectQuery = "select policy_id from policies where intermediary_id is not null fetch first 1 rows only";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String policyId = "";
+        while (resultSet.next()) {
+            policyId = resultSet.getString(1);
+        }
+        closeConnection();
+        return policyId;
+    }
 }
