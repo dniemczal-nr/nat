@@ -1706,11 +1706,4 @@ public class StepDefs {
             throws NoSuchFieldException {
         assertThat(policyDetailsPage.doesValueInColumnOperationIdHasHyperlink()).isTrue();
     }
-
-    @When("^I open and close database connection$")
-    public void iOpenAndCloseDatabaseConnection() throws SQLException {
-        DatabaseOperations databaseOperations = new DatabaseOperations();
-        databaseOperations.openConnection();
-        databaseOperations.closeConnection();
-    }
 }

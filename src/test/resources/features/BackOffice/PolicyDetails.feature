@@ -103,7 +103,3 @@ Feature: Tests changes for Alert Details -> Policy Details
     When I go to tab with label "Policy Operations" on Policy Details page
     Then I assert that Policy Operations section is present on Policy Details page
     And I assert that value in column Operation ID inside Policy Operations section has link on Policy Details Page
-
-    @databasetest
-    Scenario:
-      When I open and close database connection
