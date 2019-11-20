@@ -1712,7 +1712,6 @@ public class StepDefs {
     public void iGoToDetailsOfPolicyFetchedFromDatabaseOnPolicySearchPage() throws SQLException {
         databaseOperations = new DatabaseOperations();
         policySearchPage = PolicySearchPage.initPolicySearchPage();
-        String policyId = databaseOperations.getPolicyLinkedToAnyOperation();
-        policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(policyId);
+        policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(databaseOperations.getPolicyLinkedToAnyOperation());
     }
 }

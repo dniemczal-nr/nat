@@ -17,7 +17,7 @@ public class PolicySearchPage extends CommonNetRevealPage<PolicySearchPage> {
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
-    
+
     public void iOpenPolicyDetailsOfFirstPolicyFromList() {
         String path = "(//tr[@role = 'row' and @class]/child::td/a)[1]";
         try {
