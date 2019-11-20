@@ -73,6 +73,7 @@ public class StepDefs {
     private CreateUserPage createUserPage;
     private CustomerOperationsPage customerOperationsPage;
     private CustomersPage customersPage;
+    private DatabaseOperations databaseOperations;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
@@ -1705,5 +1706,13 @@ public class StepDefs {
     public void iAssertThatValueInColumnOperationIdInsidePolicyOperationsSectionHasLinkOnPolicyDetailsPage()
             throws NoSuchFieldException {
         assertThat(policyDetailsPage.doesValueInColumnOperationIdHasHyperlink()).isTrue();
+    }
+
+    @When("^I go to details of policy fetched from database on Policy Search Page$")
+    public void iGoToDetailsOfPolicyFetchedFromDatabaseOnPolicySearchPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        policySearchPage = PolicySearchPage.initPolicySearchPage();
+        String policyId = databaseOperations.getPolicyLinkedToAnyOperation();
+        policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(policyId);
     }
 }

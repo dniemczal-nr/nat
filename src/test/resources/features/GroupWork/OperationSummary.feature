@@ -60,6 +60,8 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Intermediary ID:    |
       | Payment Method:     |
       | Source of Funds:    |
+    And I am on Main Menu
+    And I am logging out
 
   @TESTAUTOAI-302
   @AXAGC-187
@@ -95,6 +97,8 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Alert For:     |
       | Customer:      |
       | Date of Birth: |
+    And I am on Main Menu
+    And I am logging out
 
   @TESTAUTOAI-303
   @AXAGC-187
@@ -129,3 +133,5 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Case For:      |
       | Customer:      |
       | Date of Birth: |
+    And I am on Main Menu
+    And I am logging out

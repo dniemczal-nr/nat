@@ -176,6 +176,7 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
     }
 
     public boolean doesValueInColumnOperationIdHasHyperlink() throws NoSuchFieldException {
+        waits.waitForElementVisibility(By.xpath("(//table[@id = 'dcDataTable']//tr[@class = 'dc-table-row'])[1]"));
         if (!utils.isElementPresent(By.xpath("//span[@class = 'prepended']"))) {
             try {
                 return utils.isElementPresent(By.xpath("(//td[@class = 'dc-table-column _1']/a)[1]"));

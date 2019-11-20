@@ -35,3 +35,5 @@ Feature: Tests changes on All Alerts screen
     And I assert that elements are displayed on list table on All Alerts page:
       | Party Type |
       | Compare    |
+    And I am on Main Menu
+    And I am logging out
