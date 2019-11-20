@@ -100,7 +100,7 @@ Feature: Tests changes for Alert Details -> Policy Details
   Scenario:
     When I open menu item: "Back Office->Policies"
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
-    When I go to details of policy fetched from database on Policy Search Page
+    When I go to details of policy that is linked to operation on Policy Search Page
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     When I go to tab with label "Policy Intermediary Details" on Policy Details page
     Then I assert that placement order of tab for section is equal to on Policy Details page

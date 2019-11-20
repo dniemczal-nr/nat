@@ -1708,8 +1708,8 @@ public class StepDefs {
         assertThat(policyDetailsPage.doesValueInColumnOperationIdHasHyperlink()).isTrue();
     }
 
-    @When("^I go to details of policy fetched from database on Policy Search Page$")
-    public void iGoToDetailsOfPolicyFetchedFromDatabaseOnPolicySearchPage() throws SQLException {
+    @When("^I go to details of policy that is linked to operation on Policy Search Page$")
+    public void iGoToDetailsOfPolicyThatIsLinkedToOperationOnPolicySearchPage() throws SQLException {
         databaseOperations = new DatabaseOperations();
         policySearchPage = PolicySearchPage.initPolicySearchPage();
         policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(databaseOperations.getPolicyLinkedToAnyOperation());
