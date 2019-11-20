@@ -4,6 +4,7 @@
 @MenuCheckForProfiles
 @BGL
 @BGLN
+@ok
 
 Feature: Menu Check For L2 Profiles
 

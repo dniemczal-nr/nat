@@ -5,6 +5,7 @@
 @BGLN
 @workflow
 @EBE000407-224
+@todo
 
 Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Assign the Alert
 #  Description:  Encoder UAR Other Department Creates alert manually via My Work->My Alerts->Create Level 2 Alert
@@ -45,11 +46,11 @@ Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Ass
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that the alert properties are correct:
-      | status     | Escalated            |
-      | assignedTo | Tech L2 Investigator |
+      | status      | Escalated            |
+      | assigned To | Tech L2 Investigator |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Create L2 Alert                                        |
-      | PerformedBy | Demo BGL group Encoder UAR other department Commercial |
+      | Action       | Create L2 Alert                                        |
+      | Performed By | Demo BGL group Encoder UAR other department Commercial |
     And I am on Main Menu
     And I am logging out
 

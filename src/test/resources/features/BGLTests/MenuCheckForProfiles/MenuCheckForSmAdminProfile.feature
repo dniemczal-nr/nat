@@ -5,6 +5,7 @@
 @BGL
 @BGLN
 @EBE000407-203
+@ok
 
 Feature: Menu Check For SM Admin Profile
 

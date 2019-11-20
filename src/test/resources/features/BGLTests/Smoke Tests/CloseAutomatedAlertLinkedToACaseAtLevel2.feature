@@ -3,6 +3,7 @@
 @CloseAutomatedAlertLinkedToACaseAtLevel2
 @BGL
 @P0
+@todo
 
 Feature: Close automated alert linked to a case @ level 2
   Description: Smoke Tests P0

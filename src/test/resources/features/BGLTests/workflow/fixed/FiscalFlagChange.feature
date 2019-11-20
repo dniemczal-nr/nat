@@ -5,6 +5,8 @@
 @BGLN
 @EBE000407-216
 
+@ignore
+
 Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Description:
 

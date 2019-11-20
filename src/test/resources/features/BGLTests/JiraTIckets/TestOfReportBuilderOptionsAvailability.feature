@@ -4,6 +4,8 @@
 @BGL
 @BGLN
 @JIRA
+  #todo: lw0: ignore. Reshape after NR-side changes
+@ignore
 
 Feature: Check of Report Builder options availability
   Description: Check the options for Category, Dimension and Series in Report Builder

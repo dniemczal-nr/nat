@@ -3,6 +3,7 @@
 @EBE000407-92
 @BGL
 @JIRA
+@ok
 
 Feature: EBE000407-92
   Description: When updating the Priority Flag at case level (under investigation), the system gives an error message.
@@ -28,7 +29,6 @@ Feature: EBE000407-92
       | field       | value    |
       | Name        | AutoTest |
       | Description | AutoTest |
-     # | Type/Sub-Type | AML - SA Compliance |
     Then The case is created and I am on alert details page
     And I am on Alert Details Page and I go to attached case
     And I am on Case Details page and I change priority flag to "yes"

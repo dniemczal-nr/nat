@@ -3,6 +3,7 @@
 @EBE000407-67
 @BGL
 @JIRA
+@ok
 
 Feature: EBE000407-67
   Description: Steps to reproduce issue:
@@ -17,7 +18,7 @@ Feature: EBE000407-67
     Given I open NetReveal Environment
 
   Scenario: EBE000407-67 Check navigation through cases and linked alerts
-    When I log into NetReveal as "Demo L1 Support Commercial"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases

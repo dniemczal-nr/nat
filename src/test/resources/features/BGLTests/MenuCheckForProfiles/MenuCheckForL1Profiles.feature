@@ -5,6 +5,7 @@
 @BGL
 @BGLN
 @EBE000407-204
+@ok
 
 Feature: Menu Check For L1 Profiles
 

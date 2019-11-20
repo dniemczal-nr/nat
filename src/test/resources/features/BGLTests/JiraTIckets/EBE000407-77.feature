@@ -3,6 +3,7 @@
 @EBE000407-77
 @BGL
 @JIRA
+@todo
 
 Feature: EBE000407-77
   Description: Alert / Case aging not updated when performing the action "Reopen"
@@ -25,7 +26,7 @@ Feature: EBE000407-77
     Then The alert is created and I am on details page
     Then I am on Alert Details Page and I assign the alert to myself
     Then I am on Alert Details Page and I complete Analysis section
-    And I click close button from Key Actions
+    And I am on Alert Details Page and I click close button from Key Actions
     Then I provide reason and comment and click save button:
       | Reason  | Other    |
       | Comment | AutoTest |

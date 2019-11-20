@@ -8,6 +8,8 @@
 @EBE000407-214
 @EBE000407-218
 
+@todo
+
 Feature: L1 Analyst, check Fs Incident flag, can not perform any action
   Alert requirements for EBE000407-213: CA Sensitive, customer has no ongoing case customer case,
   no Fs incident customer, no employee of the bank customer(noEOB customer)
@@ -26,9 +28,9 @@ Feature: L1 Analyst, check Fs Incident flag, can not perform any action
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     Then I assert that the alert properties are correct:
-      | Type/sub-type    | CA Sensitive         |
-      | Status           | Escalated            |
-      | AssignedTo       | Tech L2 Investigator |
+      | Type/sub-type | CA Sensitive         |
+      | Status        | Escalated            |
+      | AssignedTo    | Tech L2 Investigator |
       #| Fs incident flag | Yes                  |
     And I assert that user can not perform any action on alert
     And I am on Main Menu
@@ -41,9 +43,9 @@ Feature: L1 Analyst, check Fs Incident flag, can not perform any action
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     Then I assert that the alert properties are correct:
-      | Type/sub-type    | CA Sensitive         |
-      | Status           | Escalated            |
-      | AssignedTo       | Tech L2 Investigator |
+      | Type/sub-type | CA Sensitive         |
+      | Status        | Escalated            |
+      | AssignedTo    | Tech L2 Investigator |
      # | Fs incident flag | Yes                  |
     And I assert that user can not perform any action on alert
     And I am on Main Menu
@@ -56,9 +58,9 @@ Feature: L1 Analyst, check Fs Incident flag, can not perform any action
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     Then I assert that the alert properties are correct:
-      | Type/sub-type    | CA - Non Sensitive   |
-      | Status           | Escalated            |
-      | AssignedTo       | Tech L2 Investigator |
+      | Type/sub-type | CA - Non Sensitive   |
+      | Status        | Escalated            |
+      | AssignedTo    | Tech L2 Investigator |
       #| Fs incident flag | Yes                  |
     And I assert that user can not perform any action on alert
     And I am on Main Menu

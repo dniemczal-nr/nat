@@ -3,6 +3,7 @@
 @CreateManualAlertUarExternalTrigger
 @BGL
 @P0
+@todo
 
 Feature: Create Manual Alert (UAR External Trigger)
   Description: Smoke Tests P0
@@ -11,10 +12,10 @@ Feature: Create Manual Alert (UAR External Trigger)
     Given I open NetReveal Environment
 
   Scenario: B.1 - Manual Alert Creation - Assert Alert Category Options
-    When I log into NetReveal as "L2_Investigator"
+    When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     Then I assert that there are 2 options on the Alert Category drop down list BGL Create Alert Page
     And I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:
@@ -24,10 +25,10 @@ Feature: Create Manual Alert (UAR External Trigger)
     And I am logging out
 
   Scenario: B.1 - Manual Alert Creation
-    When I log into NetReveal as "L2_Investigator"
+    When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field       | value                                                     |
@@ -39,8 +40,8 @@ Feature: Create Manual Alert (UAR External Trigger)
       | status     | Escalated            |
       | assignedTo | Tech L2 Investigator |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Create L2 Alert      |
-      | PerformedBy | Demo L2 Investigator |
+      | Action      | Create L2 Alert                |
+      | PerformedBy | Demo BGL group L2 Investigator |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:

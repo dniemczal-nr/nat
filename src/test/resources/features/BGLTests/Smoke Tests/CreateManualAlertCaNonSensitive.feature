@@ -3,6 +3,7 @@
 @CreateManualAlertCaNonSensitive
 @BGL
 @P0
+@ok
 
 Feature: Create Manual Alert (CA Non Sensitive)
   Description: Smoke Tests P0
@@ -11,10 +12,10 @@ Feature: Create Manual Alert (CA Non Sensitive)
     Given I open NetReveal Environment
 
   Scenario: D.1 - Manual Alert Creation
-    When I log into NetReveal as "l1_analyst_rpb"
+    When I log into NetReveal as "demo l1 analyst commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value                                                 |
@@ -24,14 +25,13 @@ Feature: Create Manual Alert (CA Non Sensitive)
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that new alert properties are correct:
-      | status     | New                |
-      | assignedTo | Tech L1 Analyst CB |
+      | status     | New             |
+      | assignedTo | Tech L1 Analyst |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Create Alert        |
-      | PerformedBy | Demo L1 Analyst RPB |
+      | Action      | Create Alert                         |
+      | PerformedBy | Demo BGL group L1 Analyst Commercial |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
-    #The next step will fail, because alert is assigned to L1 Analyst CB, not RPB
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Not Visible |
       | New Alerts L1    | Visible     |

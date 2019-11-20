@@ -3,6 +3,7 @@
 @EBE000407-90
 @BGL
 @JIRA
+@ok
 
 Feature: EBE000407-90
   Description: User Administration Group must have a permission to:

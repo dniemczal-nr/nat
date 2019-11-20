@@ -4,6 +4,8 @@
 @BGL
 @BGLN
 @EBE000407-176
+  #todo: lw0: later or cancel
+@ignore
 
 Feature: External Alert Generation
   Description: Test for generation of external alerts through Batch process

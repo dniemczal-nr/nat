@@ -4,6 +4,7 @@
 @BGL
 @JIRA
 @Fortis
+@ok
 
 
 Feature: EBE000407-133

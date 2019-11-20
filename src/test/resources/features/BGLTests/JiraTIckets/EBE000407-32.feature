@@ -3,6 +3,7 @@
 @BGL
 @EBE000407-32
 @JIRA
+@ok
 
 Feature: EBE000407-32
   Description: When a user clicks on “assign to”, the user to whom the case/alert has been assigned is indicated

@@ -106,7 +106,7 @@ public class StepDefs {
     }
 
     @When("^I log into NetReveal as \"(.*)\"$")
-    public void iLogIntoNetRevealAs(String userType) {
+    public void iLogIntoNetRevealAs(String userType) throws Exception {
         switch (userType.toLowerCase()) {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
@@ -695,8 +695,9 @@ public class StepDefs {
                         Config.getUserDataTestUsersPassword());
                 break;
             default:
-                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
-                break;
+                throw new Exception("USER NOT RECOGNIZED " + userType);
+                //System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
+                //break;
         }
     }
 

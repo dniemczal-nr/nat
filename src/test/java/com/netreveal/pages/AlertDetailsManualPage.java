@@ -41,7 +41,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[@id=\"AML__PeopleAndDates_RO_v32\"]/img")
     private WebElement peopleAndDateSubsectionExpander;
 
-    @FindBy(xpath = "//a[@id=\"AML__iAlertDetails_ManualAlert_FlagsAndTypes\"]/img")
+    @FindBy(xpath = "//a[@id=\"F_AML_FlagsAndTypes\"]/img")
     private WebElement flagsAndTypesSubsectionExpander;
 
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
@@ -250,8 +250,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public String getNoteFromAnalysisTextarea() {
-        waits.waitForElementVisibility(qaReviewTextArea);
-        return qaReviewTextArea.getText();
+        waits.waitForElementVisibility(textareaAnalysisTab);
+        return textareaAnalysisTab.getText();
     }
 
     public void saveAnalysisNote() {
@@ -429,6 +429,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         try {
             waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
         }
         waits.waitForElementVisibility(propertyType);

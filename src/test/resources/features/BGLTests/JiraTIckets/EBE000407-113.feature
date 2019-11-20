@@ -3,6 +3,7 @@
 @BGL
 @EBE000407-113
 @JIRA
+@todo
 
 Feature: EBE000407-113
   Description: Defect: the column “Assigned to” in the audit log is not correct when performing the action “escalate”
@@ -25,7 +26,7 @@ Feature: EBE000407-113
     Then The alert is created and I am on details page
     When I am on Alert Details Page and I assign the alert to myself
     And I am on Alert Details Page and I complete Analysis section
-    And I click Escalate button from Key Actions
+    And I am on Alert Detail Page and I click Escalate button from Key Actions
     And I provide reason and comment and click save button:
       | Reason  | Deemed suspicious by Level 1 |
       | Comment | AutoTest EBE000407-113       |

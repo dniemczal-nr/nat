@@ -4,6 +4,7 @@
 @BGLN
 @Screens
 @S3AllAlertsScreenResultsArrayCheck
+@todo
 
 Feature: S3 Check criteria on All Alerts Screen
 
@@ -44,17 +45,17 @@ Feature: S3 Check criteria on All Alerts Screen
     And I am on Main Menu
     And I am logging out
 
-@AllAlertsBusinessLine
-Scenario: Check Business Line criteria and perform search on the criteria
-  When I find in database Business Line list
-  Then I am on "all alerts" page and I assert that "business Line" dropdown contains only options from database table
-  And I am providing and submitting a search criteria on All Alerts:
-    | field         | value |
-    | Business Line |       |
-  Then I am on "all alerts" page and I assert that matching alerts properties are correct:
-    | Business Line |  |
-  And I am on Main Menu
-  And I am logging out
+  @AllAlertsBusinessLine
+  Scenario: Check Business Line criteria and perform search on the criteria
+    When I find in database Business Line list
+    Then I am on "all alerts" page and I assert that "business Line" dropdown contains only options from database table
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value |
+      | Business Line |       |
+    Then I am on "all alerts" page and I assert that matching alerts properties are correct:
+      | Business Line |  |
+    And I am on Main Menu
+    And I am logging out
 
   @AllAlertsBusinessGroup
   Scenario: Check Business Group is not visible
