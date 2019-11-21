@@ -50,4 +50,20 @@ public class DatabaseOperations {
         closeConnection();
         return policyId;
     }
+
+    public String getAlertWithLinkedOperationId() throws SQLException {
+        openConnection();
+        String selectQuery = "SELECT alert_identifier FROM ALERT_HEADER WHERE CUSTOMER_ID IN("
+                + "SELECT DISTINCT CUSTOMER_ID FROM OPERATIONS) AND ALERT_KEY IN("
+                + "SELECT DISTINCT alert_key FROM ALERT_REASONS WHERE datasource_name = 'Operation')"
+                + " fetch first 1 rows only";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String alertId = "";
+        while (resultSet.next()) {
+            alertId = resultSet.getString(1);
+        }
+        closeConnection();
+        return alertId;
+    }
 }

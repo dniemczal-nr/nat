@@ -21,10 +21,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts screen
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field         | value           |
-      | Date From     | 01/10/2009      |
-      | Type/Sub-Type | AML - Insurance |
+    When I am searching for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
     When I click on first operation ID link on Alert Details page
@@ -71,10 +68,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts screen
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
-      | field         | value           |
-      | Date From     | 01/10/2009      |
-      | Type/Sub-Type | AML - Insurance |
+    When I am searching for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
     When I click on first operation ID link on Alert Details page
@@ -96,7 +90,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Go back to Alert->Entities | Transactions     |
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that the fields for Alerts tab on Operation Alert Details page are:
-      | Alert For:     |
+      | Alerts For:    |
       | Customer:      |
       | Date of Birth: |
     And I am on Main Menu
@@ -109,10 +103,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts screen
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
-      | field         | value           |
-      | Date From     | 01/10/2009      |
-      | Type/Sub-Type | AML - Insurance |
+    When I am searching for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
     When I click on first operation ID link on Alert Details page
@@ -133,8 +124,27 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Go back to Alert->Entities | Transactions     |
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that the fields for Cases tab on Operation Case Details page are:
-      | Case For:      |
+      | Cases For:     |
       | Customer:      |
       | Date of Birth: |
+    And I am on Main Menu
+    And I am logging out
+
+  @FromAXAWithLove
+  @TESTAUTOAI-318
+  @AXAGC-225
+  Scenario: Check content of Operation Summary tab on Alert Details screen - operation summary
+    When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts screen
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I am providing and submitting a search criteria on All Alerts:
+      | field         | value           |
+      | Date From     | 01/10/2009      |
+      | Type/Sub-Type | AML - Insurance |
+    And I go to details of alert from first row on All Alerts page
+    Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    And I assert that there are tabs with below labels on Alert Details page:
+      | Subject Details   |
+      | Customer Policies |
     And I am on Main Menu
     And I am logging out

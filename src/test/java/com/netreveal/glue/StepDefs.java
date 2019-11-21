@@ -1722,4 +1722,20 @@ public class StepDefs {
         policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(
                 databaseOperations.getPolicyWithLinkedIntermediaryInstitution());
     }
+
+    @When("^I am searching for alert that has linked operation ID on All Alerts page$")
+    public void iAmSearchingForAlertThatHasLinkedOperationIdOnAllAlertsPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.iOpenDetailsOfAlertFetchedFromDatabase(databaseOperations.getAlertWithLinkedOperationId());
+    }
+
+    @Then("^I assert that there are tabs with below labels on Alert Details page:$")
+    public void iAssertThatThereAreTabsWithBelowLabelsOnAlertDetailsPage(DataTable dataTable) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(amlAlertDetailsPage.areTabsPresent(listOfFields)).isTrue();
+    }
+
+
 }

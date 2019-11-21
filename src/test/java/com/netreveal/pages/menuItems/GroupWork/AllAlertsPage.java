@@ -601,4 +601,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         return result;
     }
+
+    public void iOpenDetailsOfAlertFetchedFromDatabase(String alertId) {
+        waits.waitForElementVisibility(searchAlertId);
+        dateFrom.clear();
+        searchAlertId.clear();
+        searchAlertId.sendKeys(alertId);
+        searchButton.click();
+    }
 }

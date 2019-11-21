@@ -15,6 +15,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am on Main Menu
 
   @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-304
   @AXAGC-187
   Scenario:
@@ -51,6 +52,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am logging out
 
   @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-305
   @AXAGC-187
   Scenario:
@@ -76,6 +78,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am logging out
 
   @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-306
   @AXAGC-187
   @AXAGC-303
@@ -98,6 +101,8 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am on Main Menu
     And I am logging out
 
+  @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-307
   @AXAGC-187
   Scenario:
@@ -107,8 +112,8 @@ Feature: Tests changes for Alert Details -> Policy Details
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     When I go to tab with label "Policy Intermediary Details" on Policy Details page
     Then I assert that placement order of tab for section is equal to on Policy Details page
-      | tab name                | no. in order | section name    |
-      | Policy Operations       | 3            | Operations List |
+      | tab name          | no. in order | section name    |
+      | Policy Operations | 3            | Operations List |
     When I go to tab with label "Policy Operations" on Policy Details page
     Then I assert that Policy Operations section is present on Policy Details page
     And I assert that value in column Operation ID inside Policy Operations section has link on Policy Details Page
