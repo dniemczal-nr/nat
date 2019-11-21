@@ -14,6 +14,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @FromAXAWithLove
   @TESTAUTOAI-301
   @AXAGC-187
   Scenario: Check content of Operation Summary tab on Alert Details screen - operation summary
@@ -63,6 +64,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I am on Main Menu
     And I am logging out
 
+  @FromAXAWithLove
   @TESTAUTOAI-302
   @AXAGC-187
   Scenario: Check content of Alerts tab on Alert Details screen - operation summary
@@ -100,6 +102,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I am on Main Menu
     And I am logging out
 
+  @FromAXAWithLove
   @TESTAUTOAI-303
   @AXAGC-187
   Scenario: Check content of Cases tab on Alert Details screen - operation summary

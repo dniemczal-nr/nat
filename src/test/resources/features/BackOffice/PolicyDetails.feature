@@ -14,6 +14,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @FromAXAWithLove
   @TESTAUTOAI-304
   @AXAGC-187
   Scenario:
@@ -49,6 +50,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am on Main Menu
     And I am logging out
 
+  @FromAXAWithLove
   @TESTAUTOAI-305
   @AXAGC-187
   Scenario:
@@ -73,6 +75,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am on Main Menu
     And I am logging out
 
+  @FromAXAWithLove
   @TESTAUTOAI-306
   @AXAGC-187
   @AXAGC-303
