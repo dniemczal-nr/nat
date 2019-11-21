@@ -14,6 +14,7 @@ Feature: Tests changes on All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @FromAXAWithLove
   @TESTAUTOAI-300
   @AXAGC-187
   Scenario: Check if drop downs items are added correctly on All Alerts screen

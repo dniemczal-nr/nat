@@ -11,6 +11,8 @@ Feature: Visibility of out of the box any saved reports by other user than admin
   Background:
     Given I open NetReveal Environment
 
+  @FromAXAWithLove
+  @TESTAUTOAI-287
   @AXAGC-170
   Scenario Outline:
     When I log into NetReveal as "<user>"
