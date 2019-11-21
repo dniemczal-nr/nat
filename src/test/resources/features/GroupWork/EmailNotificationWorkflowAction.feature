@@ -14,6 +14,8 @@ Feature: E-mail notification workflow action
     And I am on Main Menu
 
   @AXAGC-195
+  @TESTAUTOAI-286
+  @FromAXAWithLove
   Scenario:
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts screen

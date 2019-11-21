@@ -10,6 +10,9 @@ Feature: CDD Shared Lists Access
   Background:
     Given I open NetReveal Environment
 
+  @FromAXAWithLove
+  @FistfulOfCommits
+  @TESTAUTOAI-286
   @AXAGC-51
   Scenario Outline: CDD Shared Lists Access - no org unit filtering (AXA GC)
     When I log into NetReveal as "admin"

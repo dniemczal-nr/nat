@@ -13,7 +13,9 @@ Feature: Filtering alerts by party type on All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @FromAXAWithLove
   @AXAGC-3
+  @TESTAUTOAI-288
   Scenario:
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts screen

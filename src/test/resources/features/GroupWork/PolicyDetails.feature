@@ -14,6 +14,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @FromAXAWithLove
   @TESTAUTOAI-304
   @AXAGC-187
   Scenario:
@@ -47,6 +48,7 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Last Advance Date:              |
       | Last Withdrawal Date:           |
 
+  @FromAXAWithLove
   @TESTAUTOAI-305
   @AXAGC-187
   Scenario:
@@ -69,6 +71,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page
     And I assert that field "Intermediary Institution Name:" has a hyperlink as value on Policy Details page
 
+  @FromAXAWithLove
   @TESTAUTOAI-306
   @AXAGC-187
   @AXAGC-303
