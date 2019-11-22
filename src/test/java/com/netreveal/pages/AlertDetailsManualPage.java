@@ -41,8 +41,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[@id=\"AML__PeopleAndDates_RO_v32\"]/img")
     private WebElement peopleAndDateSubsectionExpander;
 
-    @FindBy(xpath = "//a[@id=\"AML__iAlertDetails_ManualAlert_FlagsAndTypes\" or "
-            + "contains(@id,\"F_AML_FlagsAndTypes\")]/img")
+    @FindBy(xpath = "//a[contains(@id,\"FlagsAndTypes\")]/img[@class='SectionDivider']")
     private WebElement flagsAndTypesSubsectionExpander;
 
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")

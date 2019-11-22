@@ -466,6 +466,27 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return alertId;
     }
 
+    public String selectTheFirstNonLockedAlertOnMyActiveAlertsTab() throws Exception {
+        waits.waitForElementVisibility(myActiveAlertsTabBody);
+        List<WebElement> rows = myActiveAlertsTabBody.findElements(By.xpath(".//tr[@role='row']"));
+        if (rows.isEmpty()) {
+            throw new Exception("Exception: "
+                    + "My Active Alerts table contains no alerts or the program couldn't find any!");
+        }
+        WebElement alert = null;
+        for (WebElement row : rows) {
+            try {
+                row.findElement(By.xpath(".//img[@alt='Row locked']"));
+            } catch (NoSuchElementException e) {
+                alert = row.findElement(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
+                break;
+            }
+        }
+        String alertId = alert.getText();
+        alert.click();
+        return alertId;
+    }
+
     public String selectTheFirstAlertOnQaFlaggingTab() throws Exception {
         waits.waitForElementVisibility(qaFlaggingTabBody);
         List<WebElement> alerts = qaFlaggingTabBody.findElements(By.xpath("tr/td/a"));
