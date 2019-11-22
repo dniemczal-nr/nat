@@ -5,6 +5,7 @@
 @BGLN
 @workflow
 @EBE000407-206
+@todo
 
 
 Feature: L2, edit escalated manual alert (L1) with fiscal flag
@@ -28,7 +29,7 @@ Feature: L2, edit escalated manual alert (L1) with fiscal flag
     Then The alert is created and I am on details page
     When I am on Alert Details Page and I assign the alert to myself
     And I am on Alert Details Page and I complete Analysis section
-    And I click Escalate button from Key Actions
+    And I am on Alert Detail Page and I click Escalate button from Key Actions
     And I provide reason and comment and click save button:
       | Reason  | Deemed suspicious by Level 1 |
       | Comment | AutoTest                     |

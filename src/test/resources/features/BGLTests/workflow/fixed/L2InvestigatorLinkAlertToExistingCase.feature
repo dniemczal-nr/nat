@@ -5,6 +5,7 @@
 @BGLN
 @workflow
 @EBE000407-178
+@ok
 
 Feature: L2 Investigator - Link Alert To Existing Case
   Description: L2 Investigator Creates alert manually and links it to new case
@@ -30,7 +31,7 @@ Feature: L2 Investigator - Link Alert To Existing Case
     Then I assert that the list of searched cases is empty for all the status options except for:
       | Under Investigation        |
       | Awaiting Information       |
-      | Suspicious Fact Analysis   |
+      | Suspicious Facts Analysis  |
       | Update SAR / Investigation |
     And I am on Main Menu
     And I am logging out

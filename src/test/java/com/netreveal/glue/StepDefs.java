@@ -1700,7 +1700,7 @@ public class StepDefs {
     @When("^I select the first alert from New Alerts L1$")
     public void iSelectTheFirstAlertFromNewAlertsL1() throws Exception {
         homePage = HomePage.initHomePage();
-        String alertId = homePage.selectTheFirstAlertFromNewAlertsL1Tab();
+        String alertId = homePage.selectTheFirstNotLockedAlertFromNewAlertsL1Tab();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 

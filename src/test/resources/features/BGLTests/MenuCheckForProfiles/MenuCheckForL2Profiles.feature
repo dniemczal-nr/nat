@@ -112,9 +112,3 @@ Feature: Menu Check For L2 Profiles
       | demo encoder uar other department commercial | Back Office->Transactions                | Search Transactions |
       | demo encoder uar other department commercial | Back Office->Exempted Customers          | Exempted Customers  |
       | demo encoder uar other department commercial | Back Office->Exempted Accounts           | Exempted Accounts   |
-    #todo: users and menuitems
-
-
-
-
-

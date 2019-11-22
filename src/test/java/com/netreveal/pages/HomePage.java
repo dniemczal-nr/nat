@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import com.netreveal.glue.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -308,6 +309,26 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
         String alertId = alerts.get(0).getText();
         alerts.get(0).click();
+        return alertId;
+    }
+
+    public String selectTheFirstNotLockedAlertFromNewAlertsL1Tab() throws Exception {
+        List<WebElement> rows = newAlertsL1TabBody.findElements(
+                By.xpath(".//tr[contains(@id,'F_AML_HomePageNewAlertsL1row')]"));
+        if (rows.isEmpty()) {
+            throw new Exception("ERROR: New Alerts L1 table contains no alerts or the program couldn't find any!");
+        }
+        WebElement alert = null;
+        for (WebElement row : rows) {
+            try {
+                row.findElement(By.xpath(".//img[@alt='Row locked']"));
+            } catch (NoSuchElementException e) {
+                alert = row.findElement(By.xpath(".//td[contains(@class,'HomePageAlertIdentifier')]/a"));
+                break;
+            }
+        }
+        String alertId = alert.getText();
+        alert.click();
         return alertId;
     }
 

@@ -5,6 +5,7 @@
 @BGLN
 @workflow
 @EBE000407-211
+@todo
 
 Feature: L1 Analyst, search --> assign to me -->close
   Alert requirements: CA Non Sensitive,
@@ -25,13 +26,13 @@ Feature: L1 Analyst, search --> assign to me -->close
     And I search for and select the alert on New Alerts L1
     #todo wkow, , map alert cat, business line, market, branch, fiscal flag
     Then I assert that the alert properties are correct:
-      | Type/sub-type  | CA - Non Sensitive   |
+      | Type/sub-type | CA - Non Sensitive |
       # | Alert Category | Norkom               |
       # | Business Line  | to fill              |
       # | Branch         | to fill              |
       # | Market         | to fill              |
       # | Fiscal flag    | No                   |
-      | AssignedTo     | Tech L1 Analyst |
+      | AssignedTo    | Tech L1 Analyst    |
     When I am on Alert Details Page and I assign the alert to myself
     Then I assert that the alert properties are correct:
       | Status      | Assigned                             |
@@ -67,7 +68,7 @@ Feature: L1 Analyst, search --> assign to me -->close
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
-      | My Active Alerts | Not Visible     |
+      | My Active Alerts | Not Visible |
     And I am on Main Menu
     And I am logging out
 
