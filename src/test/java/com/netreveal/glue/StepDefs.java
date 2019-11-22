@@ -1736,6 +1736,4 @@ public class StepDefs {
         List<String> listOfFields = dataTable.asList(String.class);
         assertThat(amlAlertDetailsPage.areTabsPresent(listOfFields)).isTrue();
     }
-
-
 }
