@@ -26,6 +26,7 @@ import com.netreveal.pages.other.*;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
+import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -37,6 +38,7 @@ import cucumber.api.java.en.When;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -71,6 +73,7 @@ public class StepDefs {
     private CreateUserPage createUserPage;
     private CustomerOperationsPage customerOperationsPage;
     private CustomersPage customersPage;
+    private DatabaseOperations databaseOperations;
     private EimCounterpartPage eimCounterpartPage;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
@@ -1666,6 +1669,11 @@ public class StepDefs {
         assertThat(policyDetailsPage.checkOrderOfTabForSection(dataTable)).isTrue();
     }
 
+    @Then("^I assert that Policy Operations section is present on Policy Details page$")
+    public void iAssertThatPolicyOperationsSectionIsPresentOnPolicyDetailsPage() {
+        assertThat(policyDetailsPage.isPolicyOperationsSectionPresent()).isTrue();
+    }
+
     @Then("^I assert that dropdown contains option with text on All Alerts page$")
     public void iAssertThatDropdownContainsOptionWithTextOnAllAlertsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -1691,5 +1699,41 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         List<String> listOfFields = dataTable.asList(String.class);
         assertThat(allAlertsPage.checkIfElementsAreDisplayedOnListTable(listOfFields)).isTrue();
+    }
+
+    @Then("^I assert that value in column Operation ID inside Policy Operations section has link on Policy "
+            + "Details Page$")
+    public void iAssertThatValueInColumnOperationIdInsidePolicyOperationsSectionHasLinkOnPolicyDetailsPage()
+            throws NoSuchFieldException {
+        assertThat(policyDetailsPage.doesValueInColumnOperationIdHasHyperlink()).isTrue();
+    }
+
+    @When("^I go to details of policy that is linked to operation on Policy Search Page$")
+    public void iGoToDetailsOfPolicyThatIsLinkedToOperationOnPolicySearchPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        policySearchPage = PolicySearchPage.initPolicySearchPage();
+        policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(databaseOperations.getPolicyLinkedToAnyOperation());
+    }
+
+    @When("^I go to details of policy that has also intermediary institution linked on Policy Search page$")
+    public void iGoToDetailsOfPolicyThatHasAlsoIntermediaryInstitutionLinkedOnPolicySearchPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        policySearchPage = PolicySearchPage.initPolicySearchPage();
+        policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(
+                databaseOperations.getPolicyWithLinkedIntermediaryInstitution());
+    }
+
+    @When("^I am searching for alert that has linked operation ID on All Alerts page$")
+    public void iAmSearchingForAlertThatHasLinkedOperationIdOnAllAlertsPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.iOpenDetailsOfAlertFetchedFromDatabase(databaseOperations.getAlertWithLinkedOperationId());
+    }
+
+    @Then("^I assert that there are tabs with below labels on Alert Details page:$")
+    public void iAssertThatThereAreTabsWithBelowLabelsOnAlertDetailsPage(DataTable dataTable) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(amlAlertDetailsPage.areTabsPresent(listOfFields)).isTrue();
     }
 }

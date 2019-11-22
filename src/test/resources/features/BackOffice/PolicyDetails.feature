@@ -15,6 +15,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am on Main Menu
 
   @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-304
   @AXAGC-187
   Scenario:
@@ -47,17 +48,20 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Last Single Premium Date:       |
       | Last Advance Date:              |
       | Last Withdrawal Date:           |
+    And I am on Main Menu
+    And I am logging out
 
   @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-305
   @AXAGC-187
   Scenario:
     When I open menu item: "Back Office->Policies"
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
-    When I go to details of policy from first row on Policy Search page
+    When I go to details of policy that has also intermediary institution linked on Policy Search page
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     When I click on tab Policy Intermediary Details on Policy Details page
-    And I assert that dropdown contains option with text on Policy Details page
+    Then I assert that dropdown contains option with text on Policy Details page
       | drop down name   | drop down option |
       | Create New Case  | AML - Insurance  |
       | Create New Alert | AML - Insurance  |
@@ -70,8 +74,11 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page
     And I assert that field "Intermediary Institution Name:" has a hyperlink as value on Policy Details page
+    And I am on Main Menu
+    And I am logging out
 
   @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-306
   @AXAGC-187
   @AXAGC-303
@@ -81,7 +88,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     When I go to details of policy from first row on Policy Search page
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     When I go to tab with label "Policy Intermediary Details" on Policy Details page
-    And I assert that section Monitor Policy is placed at the bottom of Policy Details page
+    Then I assert that section Monitor Policy is placed at the bottom of Policy Details page
     And I assert that placement order of tab for section is equal to on Policy Details page
       | tab name                | no. in order | section name    |
       | Operations              | 1            | Operations List |
@@ -91,3 +98,24 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I assert that field Hint contains following text on Policy Details page:
       | To remove monitor, set the New Expiry Date to the current date/time.     |
       | To add or extend monitor, set the New Expiry Date to a future date/time. |
+    And I am on Main Menu
+    And I am logging out
+
+  @FromAXAWithLove
+  @FistfulOfCommits
+  @TESTAUTOAI-307
+  @AXAGC-187
+  Scenario:
+    When I open menu item: "Back Office->Policies"
+    Then I assert that the screen ID of the page contains: "INS_PolicySearch"
+    When I go to details of policy that is linked to operation on Policy Search Page
+    Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
+    When I go to tab with label "Policy Intermediary Details" on Policy Details page
+    Then I assert that placement order of tab for section is equal to on Policy Details page
+      | tab name          | no. in order | section name    |
+      | Policy Operations | 3            | Operations List |
+    When I go to tab with label "Policy Operations" on Policy Details page
+    Then I assert that Policy Operations section is present on Policy Details page
+    And I assert that value in column Operation ID inside Policy Operations section has link on Policy Details Page
+    And I am on Main Menu
+    And I am logging out

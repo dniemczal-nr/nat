@@ -335,4 +335,15 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
         driver.findElement(By.xpath(
                 "(//td[contains(concat(' ',normalize-space(@class),' '),'cell_INS_AlertPolicySrcID')]/a)[1]")).click();
     }
+
+    public boolean areTabsPresent(List<String> listOfFields) {
+        boolean result = false;
+        for (String element : listOfFields) {
+            result = utils.isElementPresent(By.xpath("//a[text() = '" + element + "']"));
+            if (!result) {
+                return false;
+            }
+        }
+        return result;
+    }
 }

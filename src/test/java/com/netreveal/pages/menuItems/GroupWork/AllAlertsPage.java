@@ -16,7 +16,6 @@ import java.util.NoSuchElementException;
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
-
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -601,5 +600,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         }
         return result;
+    }
+
+    public void iOpenDetailsOfAlertFetchedFromDatabase(String alertId) {
+        waits.waitForElementVisibility(searchAlertId);
+        dateFrom.clear();
+        searchAlertId.clear();
+        searchAlertId.sendKeys(alertId);
+        searchButton.click();
     }
 }
