@@ -1,6 +1,8 @@
 package com.netreveal.support;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import static com.util.Config.*;
 
@@ -65,5 +67,17 @@ public class DatabaseOperations {
         }
         closeConnection();
         return alertId;
+    }
+
+    public List<String> getOrgUnitsAssignedToUser() throws SQLException {
+        openConnection();
+        String selectQuery = ""; //TODO: pass the correct query here
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        List<String> listOfOrgUnits = new ArrayList<>();
+        while (resultSet.next()) {
+            listOfOrgUnits.add(resultSet.getString("ORGUNIT_ID"));
+        }
+        return listOfOrgUnits;
     }
 }

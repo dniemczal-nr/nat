@@ -14,9 +14,9 @@ import java.util.NoSuchElementException;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
-public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage> {
-    public static AmlAlertDetailsPage initAmlAlertDetailsPage() {
-        return new AmlAlertDetailsPage().get();
+public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
+    public static AlertDetailsPage initAlertDetailsPage() {
+        return new AlertDetailsPage().get();
     }
 
     private static final String sAssignAlertString = "AML__uAssignAlert_spanicon";

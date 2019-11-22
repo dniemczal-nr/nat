@@ -54,7 +54,7 @@ public class StepDefs {
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
-    private AmlAlertDetailsPage amlAlertDetailsPage;
+    private AlertDetailsPage alertDetailsPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSelectReasonAndCommentPage assignAlertSelectReasonAndCommentPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
@@ -359,13 +359,13 @@ public class StepDefs {
 
     @Then("^The alert status should be \"(.*)\"$")
     public void theAlertStatusShouldBe(String status) {
-        amlAlertDetailsPage.selectManagementOfTheAlertTab();
-        assertThat(amlAlertDetailsPage.getAlertStatus().contains(status)).isTrue();
+        alertDetailsPage.selectManagementOfTheAlertTab();
+        assertThat(alertDetailsPage.getAlertStatus().contains(status)).isTrue();
     }
 
     @Then("^The alert is assigned to: \"(.*)\"$")
     public void theAlertIsAssignedTo(String user) {
-        assertThat(amlAlertDetailsPage.getAssignedTo().contains(user)).isTrue();
+        assertThat(alertDetailsPage.getAssignedTo().contains(user)).isTrue();
     }
 
     @When("^I click on \"(.*)\" alert link on All Alerts$")
@@ -375,20 +375,20 @@ public class StepDefs {
 
     @Then("^I assert that there is \"(.*)\" button displayed$")
     public void iAssertThatThereIsButtonDisplayed(String buttonName) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        assertThat(amlAlertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
     }
 
     @When("^I select action type: \"(.*)\"$")
     public void iSelectActionType(String action) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectAlertAction(action);
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectAlertAction(action);
     }
 
     @When("^I select action type: \"(.*)\" to save$")
     public void iSelectActionTypeToSave(String action) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectAlertAction(action, simpleSupport.getAlertDetails());
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectAlertAction(action, simpleSupport.getAlertDetails());
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list All Alerts Page$")
@@ -695,10 +695,10 @@ public class StepDefs {
                 alertEntitiesPage.getFirstAccountingOriginDate())).isTrue();
     }
 
-    @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list on aml Alert Details Page$")
-    public void iSelectValueFromDropdownListOnAmlAlertDetailsPage(String value, String dropdownName) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectElementFromDropdown(amlAlertDetailsPage.hoverOverDropdown(dropdownName), value);
+    @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list on Alert Details Page$")
+    public void iSelectValueFromDropdownListOnAlertDetailsPage(String value, String dropdownName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectElementFromDropdown(alertDetailsPage.hoverOverDropdown(dropdownName), value);
     }
 
     @When("^I click on \"(.*)\" transaction link on Transactions")
@@ -793,24 +793,24 @@ public class StepDefs {
 
     @When("^I open Alert Management tab on the Alert details screen$")
     public void iOpenAlertManagementTabOnTheAlertDetailsScreen() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectManagementOfTheAlertTab();
-        amlAlertDetailsPage.openPeoplesAndDates();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectManagementOfTheAlertTab();
+        alertDetailsPage.openPeoplesAndDates();
     }
 
     @Then("^I save value of \"(.*)\" field on Alert details screen$")
     public void iSaveValueOfFieldOnAlertDetailsScreen(String userValueType) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         simpleSupport = new SimpleSupport();
         switch (userValueType) {
             case "Assigné à":
-                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getAssignedToValue());
+                simpleSupport.setAlertDetails(userValueType, alertDetailsPage.getAssignedToValue());
                 break;
             case "Mis à jour par":
-                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getUpdatedByValue());
+                simpleSupport.setAlertDetails(userValueType, alertDetailsPage.getUpdatedByValue());
                 break;
             case "Assigné par":
-                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getAssignedByValue());
+                simpleSupport.setAlertDetails(userValueType, alertDetailsPage.getAssignedByValue());
                 break;
             default:
                 break;
@@ -819,19 +819,19 @@ public class StepDefs {
 
     @Then("^I assert that \"(.*)\" user haven't change$")
     public void iAssertThatUserHaventChange(String userValueType) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectManagementOfTheAlertTab();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectManagementOfTheAlertTab();
         switch (userValueType) {
             case "Assigné à":
-                assertThat(amlAlertDetailsPage.getAssignedToValue()
+                assertThat(alertDetailsPage.getAssignedToValue()
                         .equals(simpleSupport.getAlertDetails().getAssignedTo())).isTrue();
                 break;
             case "Mis à jour par":
-                assertThat(amlAlertDetailsPage.getUpdatedByValue()
+                assertThat(alertDetailsPage.getUpdatedByValue()
                         .equals(simpleSupport.getAlertDetails().getUpdatedBy())).isTrue();
                 break;
             case "Assigné par":
-                assertThat(amlAlertDetailsPage.getAssignedByValue()
+                assertThat(alertDetailsPage.getAssignedByValue()
                         .equals(simpleSupport.getAlertDetails().getAssignedBy())).isTrue();
                 break;
             default:
@@ -853,8 +853,8 @@ public class StepDefs {
 
     @When("^I save Alert ID from alert details page$")
     public void iSaveAlertIdFromAlertDetailsPage() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.saveAlertId();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.saveAlertId();
     }
 
     @Then("^I assert that the alert with ID \"(.*)\" is in the list with status \"(.*)\"$")
@@ -873,14 +873,14 @@ public class StepDefs {
 
     @Then("^I assert that access to Alert actions is forbidden$")
     public void iAssertThatAccessToAlertActionsIsForbidden() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        assertThat(amlAlertDetailsPage.isAccessToAlertActionsForbidden()).isTrue();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isAccessToAlertActionsForbidden()).isTrue();
     }
 
     @Then("^I assert that modification of alert fields is forbidden$")
     public void iAssertThatModificationOfAlertFieldsIsForbidden() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        assertThat(amlAlertDetailsPage.isAccessToAlertModificationForbidden()).isTrue();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isAccessToAlertModificationForbidden()).isTrue();
     }
 
     @When("^I open first available case$")
@@ -1483,7 +1483,7 @@ public class StepDefs {
 
     @When("^I click on Operations button on Alert Details page$")
     public void iClickOnOperationsButtonOnAlertDetailsPage() {
-        amlAlertDetailsPage.clickOnOperationsButton();
+        alertDetailsPage.clickOnOperationsButton();
     }
 
     @When("^I go to details of alert from first row on All Alerts page$")
@@ -1493,8 +1493,8 @@ public class StepDefs {
 
     @When("^I click on first operation ID link on Alert Details page$")
     public void iClickOnFirstOperationIDLinkOnAlertDetailsPage() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.clickOnFirstOperationIdLink();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnFirstOperationIdLink();
     }
 
     @Then("^I assert that dropdown contains option with text on Operation Summary page$")
@@ -1587,13 +1587,13 @@ public class StepDefs {
 
     @When("^I click on tab Customer Policies on Alert Details page$")
     public void iClickOnTabCustomerPoliciesOnAlertDetailsPage() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.clickOnCustomerPoliciesTab();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnCustomerPoliciesTab();
     }
 
     @When("^I click on first policy ID link on Alert Details page$")
     public void iClickOnFirstPolicyIdLinkOnAlertDetailsPage() {
-        amlAlertDetailsPage.clickOnFirstPolicyIdLink();
+        alertDetailsPage.clickOnFirstPolicyIdLink();
     }
 
     @Then("^I assert that the page contains tabs:$")
@@ -1732,8 +1732,35 @@ public class StepDefs {
 
     @Then("^I assert that there are tabs with below labels on Alert Details page:$")
     public void iAssertThatThereAreTabsWithBelowLabelsOnAlertDetailsPage(DataTable dataTable) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<String> listOfFields = dataTable.asList(String.class);
-        assertThat(amlAlertDetailsPage.areTabsPresent(listOfFields)).isTrue();
+        assertThat(alertDetailsPage.areTabsPresent(listOfFields)).isTrue();
+    }
+
+    @Then("^I assert that dropdown contains option with text on My Alerts page$")
+    public void iAssertThatDropdownContainsOptionWithTextOnMyAlertsPage(DataTable dataTable) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(myAlertsPage.checkIfDropdownContainsOption(list)).isTrue();
+    }
+
+    @When("^I select \"(.*)\" view on My Alerts page$")
+    public void iSelectViewOnMyAlertsPage(String viewType) {
+        myAlertsPage.chooseView(viewType);
+    }
+
+    @Then("^I assert that dropdown Organization Unit options are equal to list fetched from database "
+            + "on My Alerts page$")
+    public void iAssertThatDropdownOrganizationUnitOptionsAreEqualToListFetchedFromDatabaseOnMyAlertsPage()
+            throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        assertThat(myAlertsPage.compareOrganizationUnitDropdownOptionsWithOrgUnitsFromDatabase(
+                databaseOperations.getOrgUnitsAssignedToUser())).isTrue();
+    }
+
+    @Then("^I assert that fields on My Alerts page are:$")
+    public void iAssertThatFieldsOnMyAlertsPageAre(DataTable dataTable) {
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(myAlertsPage.checkIfPageContainsFields(listOfFields)).isTrue();
     }
 }
