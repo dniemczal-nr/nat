@@ -10,7 +10,7 @@ Feature: Checking if it is possible to search based on main alert attributes usi
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "aml_analyst"
+    When I log into NetReveal as "aml_analyst" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 

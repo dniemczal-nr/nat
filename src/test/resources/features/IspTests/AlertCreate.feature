@@ -4,16 +4,17 @@
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspAlerts
-@NetRevealIspAlertsCreate
+@P3
 
 Feature: Create an Alert - Workflow QA.
 
   Background:
     Given I open NetReveal Environment
 
-  @CreateAlertForUserWithPermission
+  @AML_ALERT_WORKFLOW_ACTION_02
+    @AML_ALERT_WORKFLOW_ACTION_02_WITH_PERMISSION
   Scenario Outline: Check if specified user is allowed to create an alert
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I choose group: "AML Quality Assurance Group", fill description: "An alert description" and score: "1"
@@ -28,9 +29,10 @@ Feature: Create an Alert - Workflow QA.
       | assistant_relationship_manager |
       | general_manager                |
 
-  @CreateAlertForUserWithoutPermission
+  @AML_ALERT_WORKFLOW_ACTION_02
+    @AML_ALERT_WORKFLOW_ACTION_02_WITHOUT_PERMISSION
   Scenario Outline: Check if specified user is not allowed to create an alert
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I "am not" able to create a manual alert on the home page
 

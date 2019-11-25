@@ -12,15 +12,15 @@ Feature: Change Case Status Per User
     Given I open NetReveal Environment
 
   @AML_CASE_WORKFLOW_ACTION_10
-  @CheckStatusChangeAfterReopenActionFoUserWithPermission
+  @AML_CASE_WORKFLOW_ACTION_10_WITH_PERMISSION
   Scenario Outline: Checking if user with permissions can properly perform 'Reopen' Key Action
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
     And I select key action type: "Reopen" depending on the status "<status>"
-    And I enter the comment on Action Comment Section for action "Reopen" on Case Details Page
+    And I enter the comment on Action Comment Section on Case Details Page
     Then The Case status should be: "Under Investigation"
 
     Examples:
@@ -34,9 +34,9 @@ Feature: Change Case Status Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_10
-  @CheckStatusChangeAfterReopenActionFoUserWithoutPermissionBusinessGroup
+  @AML_CASE_WORKFLOW_ACTION_10_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if user without permissions can properly perform 'Reopen' Key Action - business group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
 
@@ -48,9 +48,9 @@ Feature: Change Case Status Per User
 
 
   @AML_CASE_WORKFLOW_ACTION_10
-  @CheckStatusChangeAfterReopenActionFoUserWithoutPermissionOtherGroup
+  @AML_CASE_WORKFLOW_ACTION_10_WITHOUT_PERMISSION_OTHER_GROUP
   Scenario Outline: Checking if user without permissions can properly perform 'Reopen' Key Action - other group
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page

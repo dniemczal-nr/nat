@@ -25,7 +25,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[@id=\"AML__uAssingAlert(Triage)_spanicon\"]")
     private WebElement firstAction;
 
-    @FindBy(id = "AML__uToBeEscalatedToCaseFromAssigned_spanicon")
+    @FindBy(xpath = "//span[contains(text(),'To be Escalated to Case')]")
     private WebElement toBeEscalatedToCase;
 
     @FindBy(id = "AML__uLinkAlertToNewCaseFromToBeEscalatedToCase_spanicon")
@@ -33,6 +33,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(id = "AML__uLinkAlerttoExistingCaseFromToBeEscalatedToCase_spanicon")
     private WebElement linkToExistingCase;
+
+    @FindBy(id = "AML__uLinkAlerttoCurrentCaseFromToBeEscalatedToCase_spanicon")
+    private WebElement linkToCurrentCase;
+
+    @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
+    private WebElement closeAsNonSuspicious;
 
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30_dd_icon")
     private WebElement entitiesButton;
@@ -71,10 +77,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//td[@class=\"SELECT_CARD sorting_1\"]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CARD')]/a)[1]")
     private WebElement firtAvailableCard;
 
-    @FindBy(xpath = "//td[@class=\"CARD_NUMBER sorting_1\"]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CARD_NUMBER')]/a)[1]")
     private WebElement cardIdentifier;
 
     @FindBy(id = "EIM_EntityDetails_ToolbarEIM_Toolbar_Item_GoToAlertDetails110_spanicon")
@@ -86,14 +92,29 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(text(),'To be Escalated to Case')]")
     private WebElement keyActionToBeEscalatedToCase;
 
+    @FindBy(xpath = "//a[contains(text(),'Closed Non Suspicious')]")
+    private WebElement keyActionClosedNonSuspicious;
+
+    @FindBy(xpath = "//a[contains(text(),'New')]")
+    private WebElement keyActionNew;
+
+    @FindBy(xpath = "//a[contains(text(),'Assigned')]")
+    private WebElement keyActionAssigned;
+
     @FindBy(id = "AML__uLinkAlertToNewCaseFromToBeEscalatedToCase_spanicon")
     private WebElement linkToNewExistingCaseButton;
+
+    @FindBy(id = "AML__uLinkAlerttoCurrentCaseFromToBeEscalatedToCase_spanicon")
+    private WebElement linkToCurrentCaseButton;
 
     @FindBy(id = "AML__uReopenToBeEscalatedToCase_spanicon")
     private WebElement reopenButton;
 
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement manualAlertDetails;
+
+    @FindBy(xpath = "//div[@class=\"warning\"]")
+    private WebElement warning;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
@@ -129,6 +150,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(backButton);
     }
 
+    /**
+     *
+     */
     public void selectAlertAction(String action) {
         switch (action.toLowerCase()) {
             case "to be escalated to case":
@@ -143,6 +167,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "link to existing case":
                 waits.waitForElementToBeClickableAndClick(linkToExistingCase);
+                break;
+            case "link to current case":
+                waits.waitForElementToBeClickableAndClick(linkToCurrentCase);
+                break;
+            case "close as non suspicious":
+                waits.waitForElementToBeClickableAndClick(closeAsNonSuspicious);
                 break;
             default:
                 System.out.println("Action not found");
@@ -176,7 +206,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 .perform();
     }
 
-    public void fillCommentField(String action) {
+    public void fillCommentField() {
         commentFields.sendKeys("BEAST comment");
     }
 
@@ -238,6 +268,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     return true;
                 }
                 break;
+            case "closed non suspicious":
+                if (keyActionClosedNonSuspicious.getText().equals("Closed Non Suspicious: Key Actions")) {
+                    return true;
+                }
+                break;
+            case "new":
+                if (keyActionNew.getText().equals("New: Key Actions")) {
+                    return true;
+                }
+                break;
+            case "assigned":
+                if (keyActionAssigned.getText().equals("Assigned: Key Actions")) {
+                    return true;
+                }
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -253,11 +298,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     return true;
                 }
                 break;
+            case "link to current case":
+                if (utils.isElementPresent(linkToCurrentCaseButton)) {
+                    return true;
+                }
+                break;
             case "reopen":
                 if (utils.isElementPresent(reopenButton)) {
                     return true;
                 }
                 break;
+            case "close as non suspicious":
+                if (utils.isElementPresent(closeAsNonSuspicious)) {
+                    return true;
+                }
+                break;
+
             default:
                 System.out.println("Action not found");
         }
@@ -266,5 +322,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void manualAlertDetailsClick() {
         waits.waitForElementToBeClickableAndClick(manualAlertDetails);
+    }
+
+    public boolean isCorrectWaringPresent() {
+        return utils.isElementPresent(warning);
     }
 }

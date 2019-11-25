@@ -4,16 +4,17 @@
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspAlerts
-@NetRevealIspAlertsEdit
+@P3
 
 Feature: Edit an Alert - Workflow QA.
 
   Background:
     Given I open NetReveal Environment
 
-  @EditAlertForUserWithPermission
+  @AML_ALERT_WORKFLOW_ACTION_03
+    @AML_ALERT_WORKFLOW_ACTION_03_WITH_PERMISSION
   Scenario Outline: Check if specified user is allowed to Edit an alert
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching default alerts
@@ -25,9 +26,10 @@ Feature: Edit an Alert - Workflow QA.
       | aml_analyst |
       | aml_officer |
 
-  @EditAlertForUserWithoutPermission
+  @AML_ALERT_WORKFLOW_ACTION_03
+    @AML_ALERT_WORKFLOW_ACTION_03_WITH_PERMISSION
   Scenario Outline: Check if specified user is not allowed to Edit an alert
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching default alerts

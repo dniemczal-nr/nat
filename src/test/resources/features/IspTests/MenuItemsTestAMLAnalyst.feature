@@ -10,7 +10,7 @@ Feature: NetReveal Menu Items test for AML Analyst
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "aml_analyst"
+    When I log into NetReveal as "aml_analyst" - ISP
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu

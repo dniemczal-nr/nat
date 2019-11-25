@@ -80,7 +80,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//li[@class=\"live_button\"]")
     private WebElement myAlertsSerachMaximiseWindow;
 
-    @FindBy(xpath = "//td[@class=\"ALERT_IDENTIFIER sorting_1\"]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
 
     @FindBy(id = "EIM_MyAlertsSearch_6__DOMAIN_ID")
@@ -303,9 +303,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public void selectAMLSuspiciousActivityType() {
-        String path = "//select[@id=\"EIM_MyAlertsSearch_6__DOMAIN_ID\"]/option[contains(text(),\"AML - "
-                + "Suspicious Activity\")]";
+    public void selectType(String type) {
+        String path = "//select[@id=\"EIM_MyAlertsSearch_6__DOMAIN_ID\"]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -414,4 +413,3 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
     }
 }
-
