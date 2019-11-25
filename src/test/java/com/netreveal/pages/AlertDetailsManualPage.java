@@ -38,10 +38,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32')]")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//a[@id=\"AML__PeopleAndDates_RO_v32\"]/img")
+    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
     private WebElement peopleAndDateSubsectionExpander;
 
-    @FindBy(xpath = "//a[contains(@id,\"FlagsAndTypes\")]/img")
+    @FindBy(xpath = "//a[contains(@id,\"FlagsAndTypes\")]")
     private WebElement flagsAndTypesSubsectionExpander;
 
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
@@ -428,7 +428,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return alertCorrect;
     }
 
-    private boolean verifyAlertProperty(WebElement propertyType, String flagExpectedValue) {
+    private boolean verifyAlertProperty(WebElement propertyType, String expectedValue) {
         try {
             waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
@@ -436,12 +436,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
         }
         waits.waitForElementVisibility(propertyType);
-        System.out.println("!!!!!" + propertyType.getText() + "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
         String property = propertyType.getText();
         if (property.equals(" ")) {
             property = "Empty";
         }
-        return property.matches(flagExpectedValue);
+        return property.matches(expectedValue);
     }
 
     public void clickCloseAlertKeyActionButton() {

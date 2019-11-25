@@ -492,4 +492,14 @@ public class DatabaseConnection {
         return strSelect;
     }
 
+    public String getAlertCategory(String alertId) throws Exception {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT ALERT_CATEGORY_DESC FROM V_ALERT_DETAILS_AML_FORTIS"
+                + " WHERE ALERT_IDENTIFIER=" + alertId;
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbAlertCategory = rset.getString("ALERT_CATEGORY_DESC");
+        closeConnection();
+        return dbAlertCategory;
+    }
 }

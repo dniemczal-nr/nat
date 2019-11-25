@@ -10,8 +10,6 @@ Feature: L1 Analyst, search --> assign to me -->close
 
   Background:
     Given I open NetReveal Environment
-
-  Scenario: L1 Analyst, search --> assign to me -->close
     When I find in database alert:
       | Org Unit         | Commercial         |
       | Employee of bank | No                 |
@@ -20,6 +18,8 @@ Feature: L1 Analyst, search --> assign to me -->close
       | Ongoing case     | No                 |
       | Status           | New                |
     And I log into NetReveal as "l1_analyst_commercial"
+
+  Scenario: L1 Analyst, search --> check alert properties
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "New Alerts L1" tab
@@ -27,12 +27,20 @@ Feature: L1 Analyst, search --> assign to me -->close
     #todo wkow, , map alert cat, business line, market, branch, fiscal flag --> after fix by Marteen
     Then I assert that the alert properties are correct:
       | Type/sub-type | CA - Non Sensitive |
-      # | Alert Category | Norkom               |
       # | Business Line  | to fill              |
       # | Branch         | to fill              |
       # | Market         | to fill              |
       | Assigned To   | Tech L1 Analyst    |
       | Fiscal flag   | Empty              |
+    Then I assert on database that alert category equals "Norkom"
+    And I am on Main Menu
+    And I am logging out
+
+  Scenario: L1 Analyst, search --> assign to me -->close
+    When I am on Main Menu
+    And I open menu item: "My Work->Home"
+    And At Home Page I switch to "New Alerts L1" tab
+    And I search for and select the alert on New Alerts L1
     When I am on Alert Details Page and I assign the alert to myself
     Then I assert that the alert properties are correct:
       | Status      | Assigned                             |
@@ -76,7 +84,7 @@ Feature: L1 Analyst, search --> assign to me -->close
     And I am logging out
     When I log into NetReveal as "l1_analyst_commercial"
     Then I assert that the alert is correctly displayed on Home Page Sections:
-      | My Active Alerts | Not Visible     |
+      | My Active Alerts | Not Visible |
     And I am on Main Menu
     And I am logging out
 

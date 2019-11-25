@@ -2710,4 +2710,11 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkToNewCaseButton();
     }
+
+    @Then("^I assert on database that alert category equals \"(.*)\"$")
+    public void iAssertOnDatabaseThatAlertCategoryEquals(String alertCategory) throws Exception {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        assertThat(databaseConnection.getAlertCategory(alertId).equals(alertCategory)).isTrue();
+    }
 }
