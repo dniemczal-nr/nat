@@ -1,5 +1,6 @@
 #mvn clean verify -Dtags="@6" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #this test will be ignored until following ticket won't be resolved -> https://support.ai.baesystems.com/browse/EBE000320-779
+
 @6
 @BasePlat
 @Logs
