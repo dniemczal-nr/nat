@@ -5,6 +5,7 @@
 @BGLN
 @workflow
 @EBE000407-175
+@ok
 
 Feature: L2 Investigator - Link Alert To New Case
   Description: L2 Investigator Creates alert manually and links it to new case
@@ -27,7 +28,6 @@ Feature: L2 Investigator - Link Alert To New Case
   Scenario: L2 Investigator - Link Alert To new Case - Assert type options
     When I click Link Alert to New Case button from Key Actions
     And I am on Create Case Page and I asserts that following domain options are available:
-      | AML - SA Compliance      |
       | CA - Non Sensitive       |
       | CA - Sensitive           |
       | UAR - Other Department   |

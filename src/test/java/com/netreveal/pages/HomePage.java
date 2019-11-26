@@ -72,6 +72,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_processing")
     private WebElement myActiveCasesProcessing;
 
+    @FindBy(id = "F_EIM_MyAlertsSearchResults_interactiveListTable_processing")
+    private WebElement myAlertsProcessing;
+
     @FindBy(id = "F_AML_HomePageWorkloadCases_interactiveListTable_processing")
     private WebElement workloadCasesProcessing;
 
@@ -355,6 +358,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
         myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
         waits.waitForElementVisibility(myActiveAlertsTabBody);
+        waits.waitForElementInvisibility(myAlertsProcessing);
         try {
             return myActiveAlertsTabBody.findElement(
                     By.xpath(".//a[contains(text(),'" + alertId + "')]")).isDisplayed();

@@ -7,6 +7,7 @@
 @workflow
 @EBE000407-174
 @EBE000407-118
+@ok
 
 Feature: L2 Investigator clicks MyWork>Get Next Alert L2
   Description: The GET NEXT functionality at Level 2

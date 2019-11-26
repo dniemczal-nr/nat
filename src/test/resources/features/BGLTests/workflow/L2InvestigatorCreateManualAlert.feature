@@ -5,6 +5,7 @@
 @BGLN
 @workflow
 @EBE000407-173
+@ok
 
 Feature: L2 Investigator - Create Manual Alert
   Description: L2 Investigator Creates alert manually via My Work->My Alerts->Create Level 2 Alert
@@ -22,10 +23,10 @@ Feature: L2 Investigator - Create Manual Alert
       | CA - Non Sensitive |
       | CA - Sensitive     |
     Then I assert that domain dropdown contains only options:
-      | External Triggers      |
-      | UAR - Escalated BH     |
-      | UAR - Other Department |
-      | UAR Spontaneous        |
+      | UAR - External Triggers |
+      | UAR - Escalated BH      |
+      | UAR - Other Department  |
+      | UAR - Spontaneous       |
     And I am on Main Menu
     And I am logging out
 
@@ -38,7 +39,7 @@ Feature: L2 Investigator - Create Manual Alert
     And I fill the step2 fields with the following data:
       | field         | value                                            |
       | Description   | AutoTest - L2 Investigator - Create Manual Alert |
-      | Type/Sub-Type | External Triggers                                |
+      | Type/Sub-Type | UAR - Escalated BH                               |
       | Score         | 8888                                             |
     And I click save button to create new alert
     Then The alert is created and I am on details page
