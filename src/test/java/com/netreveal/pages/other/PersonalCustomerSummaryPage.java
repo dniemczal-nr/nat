@@ -103,7 +103,7 @@ public class PersonalCustomerSummaryPage extends CommonNetRevealPage<PersonalCus
 
     public void selectTab(String tab) {
         WebElement element = driver.findElement(
-                By.xpath("//ul[@class=\"tabs multipleTabs\"]//a[contains(text(),\"" + tab + "\")]"));
+                By.xpath("//ul[@class='tabs multipleTabs']//a[contains(text(),'" + tab + "')]"));
         waits.waitForElementToBeClickableAndClick(element);
     }
 

@@ -72,6 +72,7 @@ public class StepDefs {
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
     private CustomerOperationsPage customerOperationsPage;
+    private CustomerOperationsPersonalPage customerOperationsPersonalPage;
     private CustomersPage customersPage;
     private DatabaseOperations databaseOperations;
     private EimCounterpartPage eimCounterpartPage;
@@ -1762,5 +1763,48 @@ public class StepDefs {
     public void iAssertThatFieldsOnMyAlertsPageAre(DataTable dataTable) {
         List<String> listOfFields = dataTable.asList(String.class);
         assertThat(myAlertsPage.checkIfPageContainsFields(listOfFields)).isTrue();
+    }
+
+    @Then("^I go to details of customer from first row on All Alerts page$")
+    public void iGoToDetailsOfCustomerFromFirstRowOnAllAlertsPage() {
+        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
+    }
+
+    @Then("^I assert that following tabs are present on Customer Operations Personal page:$")
+    public void iAssertThatFollowingTabsArePresentOnCustomerOperationsPersonalPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
+        assertThat(customerOperationsPersonalPage.isTabPresent(listOfTabs)).isTrue();
+    }
+
+    @Then("^I assert that following tabs are not present on Customer Operations Personal page:$")
+    public void iAssertThatFollowingTabsAreNotPresentOnCustomerOperationsPersonalPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
+        assertThat(customerOperationsPersonalPage.isTabPresent(listOfTabs)).isFalse();
+    }
+
+    @Then("^I assert that values of fields Operations For and Customer Category are in correct format on "
+            + "Customer Operations Personal page$")
+    public void iAssertThatValuesOfFieldsOperationsForAndCustomerCategoryAreInCorrectFormatOnCustomerOpsPersonalPage()
+            throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        assertThat(customerOperationsPersonalPage.areValuesForOperationsForAndCustomerCategoryCorrect(
+                databaseOperations.getNameOfCustomerAndCategoryCodeIfCustomerHasOperations())).isTrue();
+    }
+
+    @Then("^I assert that following sections are present on Customer Operations Personal page:$")
+    public void iAssertThatFollowingSectionsArePresentOnCustomerOperationsPersonalPage(DataTable dataTable) {
+        List<String> sectionsList = dataTable.asList(String.class);
+        for (String section : sectionsList) {
+            assertThat(customerOperationsPersonalPage.isSectionPresent(section)).isTrue();
+        }
+    }
+
+    @Then("^I assert that date of Operation Date is set to \"(.*)\" days from today's date on "
+            + "Customer Operations Personal page$")
+    public void iAssertThatDateOfOperationDateIsSetToDaysFromTodaysDateOnCustomerOperationsPersonalPage(int days) {
+        customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
+        assertThat(customerOperationsPersonalPage.isPreSetDateCorrect(days)).isTrue();
     }
 }
