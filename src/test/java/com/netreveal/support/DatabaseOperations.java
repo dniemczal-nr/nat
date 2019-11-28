@@ -86,10 +86,10 @@ public class DatabaseOperations {
 
     public Map<String, String> getNameOfCustomerAndCategoryCodeIfCustomerHasOperations() throws SQLException {
         openConnection();
-        String selectQuery = "SELECT customer_name, customer_category_code, customer_source_ref_id, customer_type_code "
-                + "FROM ALERT_HEADER WHERE CUSTOMER_ID IN(SELECT DISTINCT CUSTOMER_ID FROM OPERATIONS) AND "
-                + "ALERT_KEY IN (SELECT DISTINCT alert_key FROM ALERT_REASONS WHERE datasource_name = 'Operation') "
-                + "fetch first 1 rows only";
+        String selectQuery = "select c.customer_name, c.customer_category_code, c.customer_source_ref_id, "
+                + "c.customer_type_code FROM customers c where c.customer_id = ("
+                + "select o.customer_id from operations o where o.operation_id = ("
+                + "select (max(o.operation_id)) from operations o))";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         Map<String, String> hashMap = new HashMap<>();
@@ -101,5 +101,20 @@ public class DatabaseOperations {
         }
         closeConnection();
         return hashMap;
+    }
+
+    public String getCustomerIdWhoHasMostOperations() throws SQLException {
+        openConnection();
+        String selectQuery = "select c.customer_source_ref_id from customers c where c.customer_id = ("
+                + "select o.customer_id from operations o where o.operation_id = ("
+                + "SELECT (max(o.operation_id)) from operations o))";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String customerId = "";
+        while (resultSet.next()) {
+            customerId = resultSet.getString(1);
+        }
+        closeConnection();
+        return customerId;
     }
 }

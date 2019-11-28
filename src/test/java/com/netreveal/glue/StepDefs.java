@@ -1774,14 +1774,18 @@ public class StepDefs {
     public void iAssertThatFollowingTabsArePresentOnCustomerOperationsPersonalPage(DataTable dataTable) {
         List<String> listOfTabs = dataTable.asList(String.class);
         customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
-        assertThat(customerOperationsPersonalPage.isTabPresent(listOfTabs)).isTrue();
+        for (String element : listOfTabs) {
+            assertThat(customerOperationsPersonalPage.isTabPresent(element)).isTrue();
+        }
     }
 
     @Then("^I assert that following tabs are not present on Customer Operations Personal page:$")
     public void iAssertThatFollowingTabsAreNotPresentOnCustomerOperationsPersonalPage(DataTable dataTable) {
         List<String> listOfTabs = dataTable.asList(String.class);
         customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
-        assertThat(customerOperationsPersonalPage.isTabPresent(listOfTabs)).isFalse();
+        for (String element : listOfTabs) {
+            assertThat(customerOperationsPersonalPage.isTabPresent(element)).isFalse();
+        }
     }
 
     @Then("^I assert that values of fields Operations For and Customer Category are in correct format on "
@@ -1806,5 +1810,44 @@ public class StepDefs {
     public void iAssertThatDateOfOperationDateIsSetToDaysFromTodaysDateOnCustomerOperationsPersonalPage(int days) {
         customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
         assertThat(customerOperationsPersonalPage.isPreSetDateCorrect(days)).isTrue();
+    }
+
+    @Then("^I assert that section Customer Operations contains following fields or table titles on Customer Operations "
+            + "Personal page:$")
+    public void iAssertThatSectionCustomerOperationsContainsFollowingFieldsOrTableTitlesOnCustomerOpsPersonalPage(
+            DataTable dataTable) {
+        List<String> fields = dataTable.asList(String.class);
+        for (String field : fields) {
+            assertThat(customerOperationsPersonalPage.isFieldPresent(field)).isTrue();
+        }
+    }
+
+    @Then("^I assert that listed operations have hyperlinks on Customer Operations Personal page$")
+    public void iAssertThatListedOperationsHaveHyperlinksOnCustomerOperationsPersonalPage() {
+        assertThat(customerOperationsPersonalPage.isOperationHyperlinkPresent()).isTrue();
+    }
+
+    @Then("^I assert that button to export to CSV is present on Customer Operations Personal page$")
+    public void iAssertThatButtonToExportToCsvIsPresentOnCustomerOperationsPersonalPage() {
+        assertThat(customerOperationsPersonalPage.isButtonExportToCsvPresent()).isTrue();
+    }
+
+    @When("^I search for customer that has highest number of operations on Customer Search page$")
+    public void iSearchForCustomerThatHasHighestNumberOfOperationsOnCustomerSearchPage() throws SQLException {
+        customersPage = CustomersPage.initCustomersPage();
+        databaseOperations = new DatabaseOperations();
+        customersPage.searchCustomerIdField(databaseOperations.getCustomerIdWhoHasMostOperations());
+    }
+
+    @When("^I click on first customer name link on Customer Search page$")
+    public void iClickOnFirstCustomerNameLinkOnCustomerSearchPage() {
+        customersPage.iOpenDetailsOfCustomerFromFirstRow();
+    }
+
+    @When("^I am providing and submitting a search criteria on Customer Operations Personal page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCustomerOperationsPersonalPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        customerOperationsPersonalPage.fillSearchForOperationsFields(list);
+        customerOperationsPersonalPage.clickSearch();
     }
 }

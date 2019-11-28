@@ -8,7 +8,6 @@ import org.openqa.selenium.support.FindBy;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -71,70 +70,64 @@ public class CustomerOperationsPersonalPage extends CommonNetRevealPage<Customer
     @FindBy(id = "INS_CustOpsSearchPersonal__INS_CustomerOpsSearchPersonal_searchFrom__FROM")
     private WebElement operationDateBetweenFrom;
 
-    public boolean isTabPresent(List<String> tabsList) {
-        Boolean[] arrayHelper = new Boolean[tabsList.size()];
-        for (int i = 0; i <= tabsList.size(); i++) {
-            switch (tabsList.get(i)) {
-                case "Summary":
-                    arrayHelper[i] = utils.isElementPresent(summaryTab);
-                    break;
-                case "Transactions":
-                    arrayHelper[i] = utils.isElementPresent(transactionsTab);
-                    break;
-                case "Alerts":
-                    arrayHelper[i] = utils.isElementPresent(alertsTab);
-                    break;
-                case "Content":
-                    arrayHelper[i] = utils.isElementPresent(contentTab);
-                    break;
-                case "Subjects":
-                    arrayHelper[i] = utils.isElementPresent(subjectsTab);
-                    break;
-                case "CDD Risk":
-                    arrayHelper[i] = utils.isElementPresent(cddRiskTab);
-                    break;
-                case "Exemptions":
-                    arrayHelper[i] = utils.isElementPresent(exemptionsTab);
-                    break;
-                case "Monitors":
-                    arrayHelper[i] = utils.isElementPresent(monitorsTab);
-                    break;
-                case "Events":
-                    arrayHelper[i] = utils.isElementPresent(eventsTab);
-                    break;
-                case "Audit Log":
-                    arrayHelper[i] = utils.isElementPresent(auditLogTab);
-                    break;
-                case "Web Events":
-                    arrayHelper[i] = utils.isElementPresent(webEventsTab);
-                    break;
-                case "Applications":
-                    arrayHelper[i] = utils.isElementPresent(applicationsTab);
-                    break;
-                case "Networks":
-                    arrayHelper[i] = utils.isElementPresent(networkTab);
-                    break;
-                case "CB Transactions":
-                    arrayHelper[i] = utils.isElementPresent(By.xpath(
-                            "//li/a[not(contains(@id, 'menu')) and text() = 'CB Transactions']"));
-                    break;
-                case "Accounts":
-                    arrayHelper[i] = utils.isElementPresent(By.xpath(
-                            "//li/a[not(contains(@id, 'menu')) and text() = 'Accounts']"));
-                    break;
-                case "Cards":
-                    arrayHelper[i] = utils.isElementPresent(By.xpath(
-                            "//li/a[not(contains(@id, 'menu')) and text() = 'Cards']"));
-                    break;
-                default:
-                    break;
-            }
+    @FindBy(id = "INS_CustomerOperationsCrossFilterForm")
+    private WebElement crossFilterFormAsSection;
+
+    @FindBy(id = "INS_CustOpsSearchPersonal__INS_Operation_ID")
+    private WebElement operationId;
+
+    @FindBy(id = "Search")
+    private WebElement searchButton;
+
+    @FindBy(id = "dcDataCount")
+    private WebElement noOfRecordsSelected;
+
+    public boolean isTabPresent(String tab) {
+        switch (tab) {
+            case "Summary":
+                return utils.isElementPresent(summaryTab);
+            case "Transactions":
+                return utils.isElementPresent(transactionsTab);
+            case "Alerts":
+                return utils.isElementPresent(alertsTab);
+            case "Content":
+                return utils.isElementPresent(contentTab);
+            case "Subjects":
+                return utils.isElementPresent(subjectsTab);
+            case "CDD Risk":
+                return utils.isElementPresent(cddRiskTab);
+            case "Exemptions":
+                return utils.isElementPresent(exemptionsTab);
+            case "Monitors":
+                return utils.isElementPresent(monitorsTab);
+            case "Events":
+                return utils.isElementPresent(eventsTab);
+            case "Audit Log":
+                return utils.isElementPresent(auditLogTab);
+            case "Web Events":
+                return utils.isElementPresent(webEventsTab);
+            case "Applications":
+                return utils.isElementPresent(applicationsTab);
+            case "Network":
+                return utils.isElementPresent(networkTab);
+            case "CB Transactions":
+                return utils.isElementPresent(By.xpath(
+                        "//li/a[not(contains(@id, 'menu')) and text() = 'CB Transactions']"));
+            case "Accounts":
+                return utils.isElementPresent(By.xpath(
+                        "//li/a[not(contains(@id, 'menu')) and text() = 'Accounts']"));
+            case "Cards":
+                return utils.isElementPresent(By.xpath(
+                        "//li/a[not(contains(@id, 'menu')) and text() = 'Cards']"));
+            default:
+                return false;
         }
-        return Arrays.stream(arrayHelper).allMatch(Boolean::valueOf);
     }
 
     public boolean areValuesForOperationsForAndCustomerCategoryCorrect(Map<String, String> mapFromDatabase) {
-        String correctFormatOfCustomerCategory = mapFromDatabase.get("customer_category");
+        String customerCategory = mapFromDatabase.get("customer_category").toLowerCase();
+        String correctFormatOfCustomerCategory = customerCategory.substring(0, 1).toUpperCase()
+                + customerCategory.substring(1);
         String correctFormatOfOperationsFor;
         if (mapFromDatabase.get("customer_type").equals("P")) {
             correctFormatOfOperationsFor = "Personal Customer: " + mapFromDatabase.get("customer_name") + ": "
@@ -153,6 +146,8 @@ public class CustomerOperationsPersonalPage extends CommonNetRevealPage<Customer
                 return utils.isElementPresent(searchForOperationsSection);
             case "Customer Operations":
                 return utils.isElementPresent(customerOperationsSection);
+            case "Cross Filter Form":
+                return utils.isElementPresent(crossFilterFormAsSection);
             default:
                 return false;
         }
@@ -164,5 +159,48 @@ public class CustomerOperationsPersonalPage extends CommonNetRevealPage<Customer
         LocalDate preSetDate = dateTimeFormatter.parse(stringDate, LocalDate::from);
         LocalDate targetDate = LocalDate.now(ZoneId.systemDefault()).plusDays(days);
         return preSetDate.compareTo(targetDate) == 0;
+    }
+
+    public boolean isFieldPresent(String field) {
+        waits.waitForElementVisibility(noOfRecordsSelected);
+        String path = "//span[contains(concat(' ',normalize-space(text()),' '), '" + field + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isOperationHyperlinkPresent() {
+        String path = "(//table[@id = 'dcDataTable']//tr[@class = 'dc-table-row'])[1]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isButtonExportToCsvPresent() {
+        String path = "//a[@class = 'dcExportToCsvButton rightGroup']";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void fillSearchForOperationsFields(List<Map<String, String>> mapList) {
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Operation ID":
+                        waits.waitForElementVisibility(operationId);
+                        operationId.clear();
+                        operationId.sendKeys(value);
+                        break;
+                    case "Operation Date Between From":
+                        waits.waitForElementVisibility(operationDateBetweenFrom);
+                        operationDateBetweenFrom.clear();
+                        operationDateBetweenFrom.sendKeys(value);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
     }
 }
