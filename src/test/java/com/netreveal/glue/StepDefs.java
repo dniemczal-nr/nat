@@ -50,11 +50,11 @@ public class StepDefs {
     private AccountDetailsPage accountDetailsPage;
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
+    private AlertDetailsPage alertDetailsPage;
     private AlertEntitiesPage alertEntitiesPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
-    private AlertDetailsPage alertDetailsPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSelectReasonAndCommentPage assignAlertSelectReasonAndCommentPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;

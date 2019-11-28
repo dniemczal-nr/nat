@@ -28,6 +28,6 @@ Feature: Changes on the screen My Active Alerts
       | Link alert(s) to a new case | AML - Insurance  |
     When I select "Insurance" view on My Alerts page
     #Then I assert that dropdown Organization Unit options are equal to list fetched from database on My Alerts page
-    And I assert that fields on My Alerts page are:
+    Then I assert that fields on My Alerts page are:
       | Policy ID:          |
       | Policy Holder Name: |
