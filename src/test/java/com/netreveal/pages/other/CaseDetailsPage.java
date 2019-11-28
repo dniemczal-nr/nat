@@ -125,6 +125,28 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//textarea[contains(@id,'EIM_ReasonAndCommentEdit')]")
     private WebElement commentFields;
 
+    @FindBy(id = "EIM_CaseEntitiesRelatedAlertstab")
+    private WebElement relatedAlertsTab;
+
+    @FindBy(xpath = "//input[@value=\"status.ToBeEscalatedToCase.resource_key\"]")
+    private WebElement toBeEscalatedToCaseOptionInRelatedAlertsTab;
+
+    @FindBy(xpath = "(//input[@name=\"checkedRow2780\"])[1]")
+    private WebElement firstCheckboxInRelatedAlertsTab;
+
+    @FindBy(xpath = "//img[@alt=\"Link selected alert(s) to the current case\"]")
+    private WebElement linkAlertToCurrentCaseIcon;
+
+    @FindBy(id = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstAlert;
+
+    @FindBy(id = "EIM_CaseEntitiesAlertstab")
+    private WebElement currentAlertTab;
+
+    @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_EIM_CaseEntitiesAlerts_AlertID_filterCell_0")
+    private WebElement searchFieldInRelatedAlertsSection;
+
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     private String sampleText = "BEAST edit";
@@ -378,5 +400,45 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void fillSearchAlertIdFieldWithSpecificId() {
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+    }
+
+    public void clickOnRelatedAlertsTab() {
+        waits.waitForElementToBeClickableAndClick(relatedAlertsTab);
+    }
+
+    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        new Select(elementDropdown).selectByVisibleText(value);
+    }
+
+    public void clickOnFirstCheckboxInRelatedAlertsTab() {
+        waits.waitForElementToBeClickableAndClick(firstCheckboxInRelatedAlertsTab);
+    }
+
+    public void clickLinkAlertToCurrentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToCurrentCaseIcon);
+    }
+
+    public void getAlertIdFromFirstAlertInRelatedAlertsTab() {
+        waits.waitForElementVisibility(firstAlert);
+        String alertId = firstAlert.getText();
+        scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    public boolean isStoredAlerIdPresent() {
+        String xpath = "//td[contains(concat('',normalize-space(@class),''),'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("alertId") + "')]";
+        return utils.isElementPresent(By.xpath(xpath));
+    }
+
+    public void clickCurrentAlertTab() {
+        waits.waitForElementToBeClickableAndClick(currentAlertTab);
+    }
+
+    public void clickOnSearchFieldInRelatedAlertsSection() {
+        waits.waitForElementToBeClickableAndClick(searchFieldInRelatedAlertsSection);
+    }
+
+    public void provideStoredIdToSearchFieldInRelatedAlertsSection() {
+        searchFieldInRelatedAlertsSection.sendKeys(scenarioDataContainer.getValue("alertId"));
     }
 }

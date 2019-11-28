@@ -110,6 +110,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch_ISP__STATUS_ID")
     private WebElement alertStatus;
 
+    @FindBy(id = "EIM_AlertsSearch_ISP__ACTIVE_FLAG")
+    private WebElement activeInactiveStatus;
+
     @FindBy(xpath = "//td[@class=' ALERT_IDENTIFIER']//descendant::a[1]")
     private WebElement alertIdentifier;
 
@@ -170,6 +173,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CASE')])[1]")
     private WebElement firstAvailableCase;
+
+    @FindBy(xpath = "(//a[contains(text(),'Manual Alert Details')]")
+    private WebElement alertDetailsHeader;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -345,7 +351,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        waits.waitForElementToBeClickable(alertStatus);
+        String path = "//select[@id=\"EIM_AlertsSearch_ISP__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
+        waits.waitForElementToBeClickable(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, "Active");
+        if (!utils.isElementPresent(By.xpath(path))) {
+            utils.selectElementByVisibleText(activeFlag, "Inactive");
+        }
+        waits.waitForElementToBeClickable(By.xpath(path));
         utils.selectElementByVisibleText(alertStatus, status);
     }
 
@@ -607,5 +619,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void chooseLinkAlertToCurentCaseIcon() {
         waits.waitForElementToBeClickableAndClick(linkAlertToCurentCaseButton);
+    }
+
+    public boolean isAlertDetailsPresent() {
+        return utils.isElementPresent(alertDetailsHeader);
+    }
+
+    public boolean isAlertIdentifierHyperlinkPresent() {
+        return utils.isElementPresent(firstAvailableAlert);
     }
 }
