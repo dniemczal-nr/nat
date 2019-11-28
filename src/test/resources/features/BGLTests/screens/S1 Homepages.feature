@@ -4,6 +4,7 @@
 @BGLN
 @Screens
 @S1CheckColumnsButtonsHomepages
+@ok
 
 Feature: S1 Check columns and buttons on homepages
 
@@ -77,9 +78,9 @@ Feature: S1 Check columns and buttons on homepages
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "Workload L1" tab
     Then I am on homepage on "Workload L1" section and I assert that table field:
-      | Branch        | is visible |
-      | Market        | is visible |
-      | Business Line | is visible |
+     | Branch        | is hidden |
+     | Market        | is hidden |
+     | Business Line | is hidden |
     Then I am on homepage on "Workload L1" section and I assert that button:
       | Send Email | is not visible |
     And I am on Main Menu
@@ -136,10 +137,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab
-    Then I am on homepage on "My Active Cases" section and I assert that table field:
-      | Branch        | is visible |
-      | Market        | is visible |
-      | Business Line | is visible |
     Then I am on homepage on "My Active Cases" section and I assert that button:
       | Send Email          | is not visible |
       | Link to Minor Group | is not visible |
@@ -153,10 +150,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "4 Eye Cases" tab
-    Then I am on homepage on "4 Eye Cases" section and I assert that table field:
-      | Branch        | is visible |
-      | Market        | is visible |
-      | Business Line | is visible |
     Then I am on homepage on "4 Eye Cases" section and I assert that button:
       | Send Email          | is not visible |
       | Link to Minor Group | is not visible |
@@ -170,10 +163,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "Sar Review Cases" tab
-    Then I am on homepage on "Sar Review Cases" section and I assert that table field:
-      | Branch        | is visible |
-      | Market        | is visible |
-      | Business Line | is visible |
     Then I am on homepage on "Sar Review Cases" section and I assert that button:
       | Send Email          | is not visible |
       | Link to Minor Group | is not visible |
@@ -187,10 +176,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "Workload L2/L3" tab
-    Then I am on homepage on "Workload L2/L3" section and I assert that table field:
-      | Branch        | is visible |
-      | Market        | is visible |
-      | Business Line | is visible |
     Then I am on homepage on "Workload L2/L3" section and I assert that button:
       | Send Email          | is not visible |
       | Link to Minor Group | is not visible |
@@ -204,10 +189,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "Challenge Cases" tab
-    Then I am on homepage on "Challenge Cases" section and I assert that table field:
-      | Branch        | is visible |
-      | Market        | is visible |
-      | Business Line | is visible |
     Then I am on homepage on "Challenge Cases" section and I assert that button:
       | Send Email          | is not visible |
       | Link to Minor Group | is not visible |

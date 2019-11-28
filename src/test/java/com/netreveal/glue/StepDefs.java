@@ -2267,6 +2267,8 @@ public class StepDefs {
         for (String field : fields.keySet()) {
             if (fields.get(field).toLowerCase().equals("is visible")) {
                 assertThat(homePage.isFieldDisplayed(sectionName, field)).isTrue();
+            } else if (fields.get(field).toLowerCase().equals("is hidden"))  {
+                assertThat(homePage.isFieldHidden(sectionName, field)).isTrue();
             } else {
                 assertThat(homePage.isFieldDisplayed(sectionName, field)).isFalse();
             }
