@@ -50,11 +50,11 @@ public class StepDefs {
     private AccountDetailsPage accountDetailsPage;
     private AccountsPage accountsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
+    private AlertDetailsPage alertDetailsPage;
     private AlertEntitiesPage alertEntitiesPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
-    private AmlAlertDetailsPage amlAlertDetailsPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSelectReasonAndCommentPage assignAlertSelectReasonAndCommentPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
@@ -72,6 +72,7 @@ public class StepDefs {
     private CreateMinorGroupPage createMinorGroupPage;
     private CreateUserPage createUserPage;
     private CustomerOperationsPage customerOperationsPage;
+    private CustomerOperationsPersonalPage customerOperationsPersonalPage;
     private CustomersPage customersPage;
     private DatabaseOperations databaseOperations;
     private EimCounterpartPage eimCounterpartPage;
@@ -359,13 +360,13 @@ public class StepDefs {
 
     @Then("^The alert status should be \"(.*)\"$")
     public void theAlertStatusShouldBe(String status) {
-        amlAlertDetailsPage.selectManagementOfTheAlertTab();
-        assertThat(amlAlertDetailsPage.getAlertStatus().contains(status)).isTrue();
+        alertDetailsPage.selectManagementOfTheAlertTab();
+        assertThat(alertDetailsPage.getAlertStatus().contains(status)).isTrue();
     }
 
     @Then("^The alert is assigned to: \"(.*)\"$")
     public void theAlertIsAssignedTo(String user) {
-        assertThat(amlAlertDetailsPage.getAssignedTo().contains(user)).isTrue();
+        assertThat(alertDetailsPage.getAssignedTo().contains(user)).isTrue();
     }
 
     @When("^I click on \"(.*)\" alert link on All Alerts$")
@@ -375,20 +376,20 @@ public class StepDefs {
 
     @Then("^I assert that there is \"(.*)\" button displayed$")
     public void iAssertThatThereIsButtonDisplayed(String buttonName) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        assertThat(amlAlertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isButtonDisplayed(buttonName)).isTrue();
     }
 
     @When("^I select action type: \"(.*)\"$")
     public void iSelectActionType(String action) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectAlertAction(action);
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectAlertAction(action);
     }
 
     @When("^I select action type: \"(.*)\" to save$")
     public void iSelectActionTypeToSave(String action) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectAlertAction(action, simpleSupport.getAlertDetails());
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectAlertAction(action, simpleSupport.getAlertDetails());
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list All Alerts Page$")
@@ -695,10 +696,10 @@ public class StepDefs {
                 alertEntitiesPage.getFirstAccountingOriginDate())).isTrue();
     }
 
-    @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list on aml Alert Details Page$")
-    public void iSelectValueFromDropdownListOnAmlAlertDetailsPage(String value, String dropdownName) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectElementFromDropdown(amlAlertDetailsPage.hoverOverDropdown(dropdownName), value);
+    @When("^I select value: \"(.*)\" from \"(.*)\" dropdown list on Alert Details Page$")
+    public void iSelectValueFromDropdownListOnAlertDetailsPage(String value, String dropdownName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectElementFromDropdown(alertDetailsPage.hoverOverDropdown(dropdownName), value);
     }
 
     @When("^I click on \"(.*)\" transaction link on Transactions")
@@ -793,24 +794,24 @@ public class StepDefs {
 
     @When("^I open Alert Management tab on the Alert details screen$")
     public void iOpenAlertManagementTabOnTheAlertDetailsScreen() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectManagementOfTheAlertTab();
-        amlAlertDetailsPage.openPeoplesAndDates();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectManagementOfTheAlertTab();
+        alertDetailsPage.openPeoplesAndDates();
     }
 
     @Then("^I save value of \"(.*)\" field on Alert details screen$")
     public void iSaveValueOfFieldOnAlertDetailsScreen(String userValueType) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         simpleSupport = new SimpleSupport();
         switch (userValueType) {
             case "Assigné à":
-                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getAssignedToValue());
+                simpleSupport.setAlertDetails(userValueType, alertDetailsPage.getAssignedToValue());
                 break;
             case "Mis à jour par":
-                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getUpdatedByValue());
+                simpleSupport.setAlertDetails(userValueType, alertDetailsPage.getUpdatedByValue());
                 break;
             case "Assigné par":
-                simpleSupport.setAlertDetails(userValueType, amlAlertDetailsPage.getAssignedByValue());
+                simpleSupport.setAlertDetails(userValueType, alertDetailsPage.getAssignedByValue());
                 break;
             default:
                 break;
@@ -819,19 +820,19 @@ public class StepDefs {
 
     @Then("^I assert that \"(.*)\" user haven't change$")
     public void iAssertThatUserHaventChange(String userValueType) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.selectManagementOfTheAlertTab();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectManagementOfTheAlertTab();
         switch (userValueType) {
             case "Assigné à":
-                assertThat(amlAlertDetailsPage.getAssignedToValue()
+                assertThat(alertDetailsPage.getAssignedToValue()
                         .equals(simpleSupport.getAlertDetails().getAssignedTo())).isTrue();
                 break;
             case "Mis à jour par":
-                assertThat(amlAlertDetailsPage.getUpdatedByValue()
+                assertThat(alertDetailsPage.getUpdatedByValue()
                         .equals(simpleSupport.getAlertDetails().getUpdatedBy())).isTrue();
                 break;
             case "Assigné par":
-                assertThat(amlAlertDetailsPage.getAssignedByValue()
+                assertThat(alertDetailsPage.getAssignedByValue()
                         .equals(simpleSupport.getAlertDetails().getAssignedBy())).isTrue();
                 break;
             default:
@@ -853,8 +854,8 @@ public class StepDefs {
 
     @When("^I save Alert ID from alert details page$")
     public void iSaveAlertIdFromAlertDetailsPage() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.saveAlertId();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.saveAlertId();
     }
 
     @Then("^I assert that the alert with ID \"(.*)\" is in the list with status \"(.*)\"$")
@@ -873,14 +874,14 @@ public class StepDefs {
 
     @Then("^I assert that access to Alert actions is forbidden$")
     public void iAssertThatAccessToAlertActionsIsForbidden() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        assertThat(amlAlertDetailsPage.isAccessToAlertActionsForbidden()).isTrue();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isAccessToAlertActionsForbidden()).isTrue();
     }
 
     @Then("^I assert that modification of alert fields is forbidden$")
     public void iAssertThatModificationOfAlertFieldsIsForbidden() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        assertThat(amlAlertDetailsPage.isAccessToAlertModificationForbidden()).isTrue();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isAccessToAlertModificationForbidden()).isTrue();
     }
 
     @When("^I open first available case$")
@@ -1483,7 +1484,7 @@ public class StepDefs {
 
     @When("^I click on Operations button on Alert Details page$")
     public void iClickOnOperationsButtonOnAlertDetailsPage() {
-        amlAlertDetailsPage.clickOnOperationsButton();
+        alertDetailsPage.clickOnOperationsButton();
     }
 
     @When("^I go to details of alert from first row on All Alerts page$")
@@ -1493,8 +1494,8 @@ public class StepDefs {
 
     @When("^I click on first operation ID link on Alert Details page$")
     public void iClickOnFirstOperationIDLinkOnAlertDetailsPage() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.clickOnFirstOperationIdLink();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnFirstOperationIdLink();
     }
 
     @Then("^I assert that dropdown contains option with text on Operation Summary page$")
@@ -1587,13 +1588,13 @@ public class StepDefs {
 
     @When("^I click on tab Customer Policies on Alert Details page$")
     public void iClickOnTabCustomerPoliciesOnAlertDetailsPage() {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
-        amlAlertDetailsPage.clickOnCustomerPoliciesTab();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnCustomerPoliciesTab();
     }
 
     @When("^I click on first policy ID link on Alert Details page$")
     public void iClickOnFirstPolicyIdLinkOnAlertDetailsPage() {
-        amlAlertDetailsPage.clickOnFirstPolicyIdLink();
+        alertDetailsPage.clickOnFirstPolicyIdLink();
     }
 
     @Then("^I assert that the page contains tabs:$")
@@ -1732,8 +1733,121 @@ public class StepDefs {
 
     @Then("^I assert that there are tabs with below labels on Alert Details page:$")
     public void iAssertThatThereAreTabsWithBelowLabelsOnAlertDetailsPage(DataTable dataTable) {
-        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<String> listOfFields = dataTable.asList(String.class);
-        assertThat(amlAlertDetailsPage.areTabsPresent(listOfFields)).isTrue();
+        assertThat(alertDetailsPage.areTabsPresent(listOfFields)).isTrue();
+    }
+
+    @Then("^I assert that dropdown contains option with text on My Alerts page$")
+    public void iAssertThatDropdownContainsOptionWithTextOnMyAlertsPage(DataTable dataTable) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(myAlertsPage.checkIfDropdownContainsOption(list)).isTrue();
+    }
+
+    @When("^I select \"(.*)\" view on My Alerts page$")
+    public void iSelectViewOnMyAlertsPage(String viewType) {
+        myAlertsPage.chooseView(viewType);
+    }
+
+    @Then("^I assert that dropdown Organization Unit options are equal to list fetched from database "
+            + "on My Alerts page$")
+    public void iAssertThatDropdownOrganizationUnitOptionsAreEqualToListFetchedFromDatabaseOnMyAlertsPage()
+            throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        assertThat(myAlertsPage.compareOrganizationUnitDropdownOptionsWithOrgUnitsFromDatabase(
+                databaseOperations.getOrgUnitsAssignedToUser())).isTrue();
+    }
+
+    @Then("^I assert that fields on My Alerts page are:$")
+    public void iAssertThatFieldsOnMyAlertsPageAre(DataTable dataTable) {
+        List<String> listOfFields = dataTable.asList(String.class);
+        assertThat(myAlertsPage.checkIfPageContainsFields(listOfFields)).isTrue();
+    }
+
+    @Then("^I go to details of customer from first row on All Alerts page$")
+    public void iGoToDetailsOfCustomerFromFirstRowOnAllAlertsPage() {
+        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
+    }
+
+    @Then("^I assert that following tabs are present on Customer Operations Personal page:$")
+    public void iAssertThatFollowingTabsArePresentOnCustomerOperationsPersonalPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
+        for (String element : listOfTabs) {
+            assertThat(customerOperationsPersonalPage.isTabPresent(element)).isTrue();
+        }
+    }
+
+    @Then("^I assert that following tabs are not present on Customer Operations Personal page:$")
+    public void iAssertThatFollowingTabsAreNotPresentOnCustomerOperationsPersonalPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
+        for (String element : listOfTabs) {
+            assertThat(customerOperationsPersonalPage.isTabPresent(element)).isFalse();
+        }
+    }
+
+    @Then("^I assert that values of fields Operations For and Customer Category are in correct format on "
+            + "Customer Operations Personal page$")
+    public void iAssertThatValuesOfFieldsOperationsForAndCustomerCategoryAreInCorrectFormatOnCustomerOpsPersonalPage()
+            throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        assertThat(customerOperationsPersonalPage.areValuesForOperationsForAndCustomerCategoryCorrect(
+                databaseOperations.getNameOfCustomerAndCategoryCodeIfCustomerHasOperations())).isTrue();
+    }
+
+    @Then("^I assert that following sections are present on Customer Operations Personal page:$")
+    public void iAssertThatFollowingSectionsArePresentOnCustomerOperationsPersonalPage(DataTable dataTable) {
+        List<String> sectionsList = dataTable.asList(String.class);
+        for (String section : sectionsList) {
+            assertThat(customerOperationsPersonalPage.isSectionPresent(section)).isTrue();
+        }
+    }
+
+    @Then("^I assert that date of Operation Date is set to \"(.*)\" days from today's date on "
+            + "Customer Operations Personal page$")
+    public void iAssertThatDateOfOperationDateIsSetToDaysFromTodaysDateOnCustomerOperationsPersonalPage(int days) {
+        customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
+        assertThat(customerOperationsPersonalPage.isPreSetDateCorrect(days)).isTrue();
+    }
+
+    @Then("^I assert that section Customer Operations contains following fields or table titles on Customer Operations "
+            + "Personal page:$")
+    public void iAssertThatSectionCustomerOperationsContainsFollowingFieldsOrTableTitlesOnCustomerOpsPersonalPage(
+            DataTable dataTable) {
+        List<String> fields = dataTable.asList(String.class);
+        for (String field : fields) {
+            assertThat(customerOperationsPersonalPage.isFieldPresent(field)).isTrue();
+        }
+    }
+
+    @Then("^I assert that listed operations have hyperlinks on Customer Operations Personal page$")
+    public void iAssertThatListedOperationsHaveHyperlinksOnCustomerOperationsPersonalPage() {
+        assertThat(customerOperationsPersonalPage.isOperationHyperlinkPresent()).isTrue();
+    }
+
+    @Then("^I assert that button to export to CSV is present on Customer Operations Personal page$")
+    public void iAssertThatButtonToExportToCsvIsPresentOnCustomerOperationsPersonalPage() {
+        assertThat(customerOperationsPersonalPage.isButtonExportToCsvPresent()).isTrue();
+    }
+
+    @When("^I search for customer that has highest number of operations on Customer Search page$")
+    public void iSearchForCustomerThatHasHighestNumberOfOperationsOnCustomerSearchPage() throws SQLException {
+        customersPage = CustomersPage.initCustomersPage();
+        databaseOperations = new DatabaseOperations();
+        customersPage.searchCustomerIdField(databaseOperations.getCustomerIdWhoHasMostOperations());
+    }
+
+    @When("^I click on first customer name link on Customer Search page$")
+    public void iClickOnFirstCustomerNameLinkOnCustomerSearchPage() {
+        customersPage.iOpenDetailsOfCustomerFromFirstRow();
+    }
+
+    @When("^I am providing and submitting a search criteria on Customer Operations Personal page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnCustomerOperationsPersonalPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        customerOperationsPersonalPage.fillSearchForOperationsFields(list);
+        customerOperationsPersonalPage.clickSearch();
     }
 }

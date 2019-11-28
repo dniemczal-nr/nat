@@ -9,7 +9,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.List;
+import java.util.*;
 
 public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public static MyAlertsPage initMyAlertsPage() {
@@ -32,7 +32,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement descriptionLabel;
 
-    @FindBy(id = "EIM_MyAlertsSearch__ORGUNIT_ID")
+    @FindBy(id = "INS_MyAlertsSearch__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
     @FindBy(id = "Rechercher_spanicon")
@@ -69,6 +69,18 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//div[@id=\"EIM_Description_PopupScenarioName\"]"
             + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
     private WebElement scenarioNamePopupMessage;
+
+    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
+    private WebElement expandViewDropDownButton;
+
+    @FindBy(xpath = "//a[@title = 'Maximise']")
+    private WebElement maximiseButton;
+
+    @FindBy(id = "INS_FilterMyAlertsDetails")
+    private WebElement coreAttributesExpander;
+
+    @FindBy(id = "INS_FilterMyAlertsLinkedTo")
+    private WebElement linkedToExpander;
 
     public Boolean checkOpenForColumn(String name) {
         return ageInDaysColumn.getText().equals(name);
@@ -116,7 +128,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
         waits.waitForElementToBeClickable(descriptionCheckbox);
         new Actions(driver).moveToElement(driver.findElement(By.xpath(sDescriptionCheckbox)))
-                .moveByOffset(-300,0)
+                .moveByOffset(-300, 0)
                 .pause(1000)
                 .click()
                 .pause(2000)
@@ -193,5 +205,88 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForElementInvisibility(processingField);
         waits.waitForElementVisibility(By.xpath(listXpath));
         return driver.findElements(By.xpath(listXpath));
+    }
+
+    public boolean checkIfDropdownContainsOption(List<Map<String, String>> mapList) {
+        if (utils.isElementPresent(maximiseButton)) {
+            waits.waitForElementToBeClickableAndClick(maximiseButton);
+        }
+        if (utils.isElementPresent(By.xpath(
+                "//a[@id = 'INS_FilterMyAlertsDetails']/img[@src='/netreveal/imgs/plus.gif']"))) {
+            waits.waitForElementToBeClickableAndClick(coreAttributesExpander);
+        }
+        boolean result = false;
+        try {
+            for (Map<String, String> aList : mapList) {
+                String dropdownName = aList.get("drop down name");
+                String dropdownOption = aList.get("drop down option");
+                if (dropdownOption != null) {
+                    switch (dropdownName) {
+                        case "Create New Case":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'CreateCase')]"));
+                            break;
+                        case "Create New Alert":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'CreateAlert')]"));
+                            break;
+                        case "Go back to Alert->Subjects":
+                            result = utils.isElementPresent(By.xpath("//span[text() = "
+                                    + "'Subjects']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
+                            break;
+                        case "Go back to Alert->Entities":
+                            result = utils.isElementPresent(By.xpath("//span[text() = "
+                                    + "'Entities']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
+                            break;
+                        case "Create a new Case on this transaction":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'CaseLinkTxn')]"));
+                            break;
+                        case "Link alert(s) to a new case":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'LinkAlert')]"));
+                            break;
+                        default:
+                            result = false;
+                            break;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            throw new NoSuchElementException();
+        }
+        return result;
+    }
+
+    public void chooseView(String viewType) {
+        waits.waitForElementVisibility(expandViewDropDownButton);
+        expandViewDropDownButton.click();
+        String xpathToView =
+                "//span[text() = '" + viewType + "']/ancestor::a[@id='EIM_buttonSection_14_context_alert"
+                        + "INS_ContextSwitch_Alert_INSEIM_Toolbar_Item_ContextSwitch_Alert50']";
+        driver.findElement(By.xpath(xpathToView)).click();
+    }
+
+    public boolean compareOrganizationUnitDropdownOptionsWithOrgUnitsFromDatabase(List<String> databaseList) {
+        List<WebElement> listOfOptionsAsWebElements = driver.findElements(By.xpath(
+                "//select[@id = 'INS_MyAlertsSearch__ORGUNIT_ID']/option[not(contains(@selected, 'selected'))]"));
+        List<String> listOfOptionsAsStrings = new ArrayList<>();
+        for (WebElement element : listOfOptionsAsWebElements) {
+            listOfOptionsAsStrings.add(element.getText());
+        }
+        Collections.sort(listOfOptionsAsStrings);
+        Collections.sort(databaseList);
+        return listOfOptionsAsStrings.equals(databaseList);
+    }
+
+    public boolean checkIfPageContainsFields(List<String> listOfFields) {
+        boolean result = false;
+        for (String element : listOfFields) {
+            result = utils.isElementPresent(By.xpath("//label[text() = '" + element + "']"));
+            if (!result) {
+                return false;
+            }
+        }
+        return result;
     }
 }

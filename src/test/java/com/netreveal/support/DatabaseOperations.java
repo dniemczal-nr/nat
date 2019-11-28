@@ -1,6 +1,10 @@
 package com.netreveal.support;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import static com.util.Config.*;
 
@@ -65,5 +69,52 @@ public class DatabaseOperations {
         }
         closeConnection();
         return alertId;
+    }
+
+    public List<String> getOrgUnitsAssignedToUser() throws SQLException {
+        openConnection();
+        String selectQuery = ""; //TODO: pass the correct query here
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        List<String> listOfOrgUnits = new ArrayList<>();
+        while (resultSet.next()) {
+            listOfOrgUnits.add(resultSet.getString("ORGUNIT_ID")); //TODO: enter correct orgunit name column
+        }
+        closeConnection();
+        return listOfOrgUnits;
+    }
+
+    public Map<String, String> getNameOfCustomerAndCategoryCodeIfCustomerHasOperations() throws SQLException {
+        openConnection();
+        String selectQuery = "select c.customer_name, c.customer_category_code, c.customer_source_ref_id, "
+                + "c.customer_type_code FROM customers c where c.customer_id = ("
+                + "select o.customer_id from operations o where o.operation_id = ("
+                + "select (max(o.operation_id)) from operations o))";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        Map<String, String> hashMap = new HashMap<>();
+        while (resultSet.next()) {
+            hashMap.put("customer_name", resultSet.getString("CUSTOMER_NAME"));
+            hashMap.put("customer_category", resultSet.getString("CUSTOMER_CATEGORY_CODE"));
+            hashMap.put("customer_id", resultSet.getString("CUSTOMER_SOURCE_REF_ID"));
+            hashMap.put("customer_type", resultSet.getString("CUSTOMER_TYPE_CODE"));
+        }
+        closeConnection();
+        return hashMap;
+    }
+
+    public String getCustomerIdWhoHasMostOperations() throws SQLException {
+        openConnection();
+        String selectQuery = "select c.customer_source_ref_id from customers c where c.customer_id = ("
+                + "select o.customer_id from operations o where o.operation_id = ("
+                + "SELECT (max(o.operation_id)) from operations o))";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String customerId = "";
+        while (resultSet.next()) {
+            customerId = resultSet.getString(1);
+        }
+        closeConnection();
+        return customerId;
     }
 }

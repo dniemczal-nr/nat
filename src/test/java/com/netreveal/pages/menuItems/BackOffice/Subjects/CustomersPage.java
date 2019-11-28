@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public static CustomersPage initCustomersPage() {
@@ -59,17 +60,15 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
             String value = aList.get("value");
             if (value != null) {
                 switch (field) {
-                    case "ID Client":
+                    case "Customer ID":
                         waits.waitForElementVisibility(searchCustomerSourceRefId);
                         searchCustomerSourceRefId.sendKeys(customers.getCustomerId());
                         break;
-                    case "Account Number":
-                    case "Nom du client":
+                    case "Customer Name":
                         waits.waitForElementVisibility(customerName);
                         customerName.sendKeys(customers.getCustomerName());
                         break;
                     case "Customer Type":
-                    case "Type personne":
                         waits.waitForElementVisibility(customerType);
                         utils.selectElementByVisibleText(customerType, customers.getCustomerType());
                         break;
@@ -80,7 +79,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         }
     }
 
-    public void openAdditionalAttributesSection() {
+    private void openAdditionalAttributesSection() {
         if (!customerType.isDisplayed()) {
             otherCustomerAttributesPartition.click();
         }
@@ -148,5 +147,21 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public void openCustomerWithId(String idValue) {
         waits.waitForElementToBeClickable(firstCustomerLink);
         driver.findElement(By.xpath("//td/a[contains(text(),\"" + idValue + "\")]")).click();
+    }
+
+    public void searchCustomerIdField(String customerId) {
+        waits.waitForElementToBeClickable(searchCustomerSourceRefId);
+        searchCustomerSourceRefId.click();
+        searchCustomerSourceRefId.sendKeys(customerId);
+        searchButton.click();
+    }
+
+    public void iOpenDetailsOfCustomerFromFirstRow() {
+        String path = "(//tr[@role = 'row' and @class]/child::td/a)[1]";
+        try {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        } catch (Exception e) {
+            throw new NoSuchElementException(e.toString());
+        }
     }
 }

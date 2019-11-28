@@ -35,7 +35,7 @@ Feature: Checking correct format date
       | Date From |       |
     Then I assert that Creation Date from All Alerts screen is in correct format
     When I click on "1" alert link on All Alerts
-    And I select value: "Transactions" from "Entités" dropdown list on aml Alert Details Page
+    And I select value: "Transactions" from "Entités" dropdown list on Alert Details Page
     Then I assert that Accounting Date from Alert Entities for first transaction is in correct format
     And I am on Main Menu
     And I am logging out
