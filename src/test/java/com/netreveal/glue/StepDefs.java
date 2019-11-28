@@ -2169,6 +2169,7 @@ public class StepDefs {
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
                 databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
+        System.out.println(databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
     }
 
     @Then("^I find in database Business Line list and I assert that list is not empty$")

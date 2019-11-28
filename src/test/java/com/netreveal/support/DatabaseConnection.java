@@ -326,6 +326,9 @@ public class DatabaseConnection {
                     case "org unit":
                         strSelect = addToQueryOrgunitCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
+                    case "assigned to":
+                        strSelect = addToQueryAssignedToCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     default:
                         break;
                 }
@@ -490,8 +493,28 @@ public class DatabaseConnection {
             case "commercial":
                 domainName = "ORGUNIT ='Commercial'";
                 break;
+            case "employee":
+                domainName = "ORGUNIT ='Employees'";
+                break;
             default:
                 throw new Exception("Exception: Orgunit not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryAssignedToCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "tech l2 investigator":
+                domainName = "ASSIGNED_TO ='Tech L2 Investigator'";
+                break;
+            default:
+                throw new Exception("Exception: Owner not recognised!");
         }
         if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
             strSelect = strSelect + " " + domainName;
