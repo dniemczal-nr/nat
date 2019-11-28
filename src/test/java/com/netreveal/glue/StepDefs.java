@@ -48,6 +48,7 @@ import static com.util.Config.getLoginURL;
 public class StepDefs {
     private ScenarioDataContainer scenarioDataContainer;
 
+
     public StepDefs(ScenarioDataContainer scenarioDataContainer) {
         this.scenarioDataContainer = scenarioDataContainer;
     }
@@ -2170,25 +2171,28 @@ public class StepDefs {
                 databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
     }
 
-    @When("^I find in database Business Line list$")
-    public void iFindInDatabaseBusinessLineList() throws SQLException {
+    @Then("^I find in database Business Line list and I assert that list is not empty$")
+    public void iFindInDatabaseBusinessLineListAndIAssertThatListIsNotEmpty() throws Exception {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,
-                databaseConnection.getBusinessLineList());
+        List<String> list = databaseConnection.getBusinessLineList();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,list);
+        assertThat(list.isEmpty()).isFalse();
     }
 
-    @When("^I find in database Branch list$")
+    @Then("^I find in database Branch list and I assert that list is not empty$")
     public void iFindInDatabaseBranchList() throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,
-                databaseConnection.getBranchList());
+        List<String> list = databaseConnection.getBranchList();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,list);
+        assertThat(list.isEmpty()).isFalse();
     }
 
-    @When("^I find in database BGL market list$")
+    @Then("^I find in database BGL market list and I assert that list is not empty$")
     public void iFindInDatabaseBglMarketList() throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,
-                databaseConnection.getMarketList());
+        List<String> list = databaseConnection.getMarketList();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,list);
+        assertThat(list.isEmpty()).isFalse();
     }
 
     @When("^I find in database alerts:$")
@@ -2359,8 +2363,9 @@ public class StepDefs {
         switch (pageName.toLowerCase()) {
             case "all alerts":
                 allAlertsPage = AllAlertsPage.initAllAlertsPage();
+                List<String> oType = new ArrayList<String>();
                 List<String> list = scenarioDataContainer.getValue(
-                        ScenarioDataContainer.Property.propertyList, new ArrayList<String>());
+                        ScenarioDataContainer.Property.propertyList, oType);
                 for (String element : list) {
                     System.out.println(element);
                 }

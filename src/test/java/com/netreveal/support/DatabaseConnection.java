@@ -89,15 +89,15 @@ public class DatabaseConnection {
     public List<String> getBranchList() throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "SELECT DISTINCT BRANCH_ID , BRANCH_NAME FROM BRANCH";
+        String strSelect = "select distinct BRANCH_ID , BRANCH_NAME from branch";
         ResultSet rset = stmt.executeQuery(strSelect);
-        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        ArrayList<String> dbBranchResultList = new ArrayList<>();
         while (rset.next()) {
-            String dbIndexName = rset.getString("BRANCH_ID") + " " + rset.getString("BRANCH_NAME");
-            dbIndexNameResultList.add(dbIndexName);
+            String dbBranchName = rset.getString("BRANCH_ID") + " " + rset.getString("BRANCH_NAME");
+            dbBranchResultList.add(dbBranchName);
         }
         closeConnection();
-        return dbIndexNameResultList;
+        return dbBranchResultList;
     }
 
     public List<String> getMarketList() throws SQLException {
@@ -105,27 +105,32 @@ public class DatabaseConnection {
         Statement stmt = connection.createStatement();
         String strSelect = "SELECT DISTINCT BGL_MARKET_NAME FROM BRANCH WHERE BGL_MARKET_NAME IS NOT NULL";
         ResultSet rset = stmt.executeQuery(strSelect);
-        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        ArrayList<String> dbMarketNameResultList = new ArrayList<>();
         while (rset.next()) {
-            String dbIndexName = rset.getString("BGL_MARKET_NAME");
-            dbIndexNameResultList.add(dbIndexName);
+            String dbMarketName = rset.getString("BGL_MARKET_NAME");
+            dbMarketNameResultList.add(dbMarketName);
         }
         closeConnection();
-        return dbIndexNameResultList;
+        return dbMarketNameResultList;
     }
 
-    public ArrayList<String> getBusinessLineList() throws SQLException {
+    public boolean listIsEmpty(ArrayList<String> list) {
+        return list.isEmpty();
+    }
+
+    public List<String> getBusinessLineList() throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "SELECT BGL_BUSINESS_LINE_NAME FROM BRANCH WHERE BGL_BUSINESS_LINE_NAME IS NOT NULL";
+        String strSelect = "select distinct BGL_BUSINESS_LINE_NAME from branch "
+                + "WHERE BGL_BUSINESS_LINE_NAME IS NOT NULL";
         ResultSet rset = stmt.executeQuery(strSelect);
-        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        ArrayList<String> dbBusinessLineResultList = new ArrayList<>();
         while (rset.next()) {
-            String dbIndexName = rset.getString("BGL_BUSINESS_LINE_NAME");
-            dbIndexNameResultList.add(dbIndexName);
+            String dbBusinessLine = rset.getString("BGL_BUSINESS_LINE_NAME");
+            dbBusinessLineResultList.add(dbBusinessLine);
         }
         closeConnection();
-        return dbIndexNameResultList;
+        return dbBusinessLineResultList;
     }
 
     public Long getNumberOfAlertsGeneratedByOneBatchMessage(String filename) throws SQLException {

@@ -4,23 +4,18 @@
 @BGLN
 @Screens
 @S2AllAlertsScreenCriteriaCheck
+@ok
 
 Feature: S2 Check criteria on All Alerts Screen
 
   Background:
     Given I open NetReveal Environment
 
-
   @AllAlertsKYCSegment
-
   Scenario: Check KYC Segment criteria and perform search on the criteria
     When I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I am on homepage on "New Alerts L1" section and I assert that table field:
-      | Business Line        | is visible |
-      | Market        | is visible |
-      | Business Line | is visible |
     And I am providing and submitting a search criteria on All Alerts:
       | field       | value                            |
       | KYC Segment | PEP - Politically Exposed Person |
@@ -31,7 +26,10 @@ Feature: S2 Check criteria on All Alerts Screen
 
 @AllAlertsBusinessLine
 Scenario: Check Business Line criteria and perform search on the criteria
-  When I find in database Business Line list
+  When I log into NetReveal as "l1_analyst_commercial"
+  And I am on Main Menu
+  And I open menu item: "Group Work->All Alerts"
+  Then I find in database Business Line list and I assert that list is not empty
   Then I am on "all alerts" page and I assert that "business Line" dropdown contains only options from database table
   And I am providing and submitting a search criteria on All Alerts:
     | field         | value |
@@ -43,30 +41,45 @@ Scenario: Check Business Line criteria and perform search on the criteria
 
   @AllAlertsBusinessGroup
   Scenario: Check Business Group is not visible
+    When I log into NetReveal as "l1_analyst_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     Then I am on "all alerts" page and I assert that "business group" field is not visible
     And I am on Main Menu
     And I am logging out
 
   @AllAlertsQ24
   Scenario: Check Business Group is not visible
+    When I log into NetReveal as "l1_analyst_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     Then I am on "all alerts" page and I assert that "q24" field is not visible
     And I am on Main Menu
     And I am logging out
 
   @AllAlertsRapatFlag
   Scenario: Check Business Group is not visible
+    When I log into NetReveal as "l1_analyst_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     Then I am on "all alerts" page and I assert that "rapat flag" field is not visible
     And I am on Main Menu
     And I am logging out
 
   @AllAlertsSubCategory
   Scenario: Check Business Group is not visible
+    When I log into NetReveal as "l1_analyst_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     Then I am on "all alerts" page and I assert that "sub-category" field is not visible
     And I am on Main Menu
     And I am logging out
 
   @AllAlertsFiscalFlag
   Scenario: Check KYC Segment criteria and perform search on the criteria
+    When I log into NetReveal as "l1_analyst_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     Then I am on "all alerts" page and I assert that "fiscal flag" dropdown contains only options:
       | Yes   |
       | Empty |
@@ -86,9 +99,12 @@ Scenario: Check Business Line criteria and perform search on the criteria
 
   @AllAlertsBranch
   Scenario: Check KYC Segment criteria and perform search on the criteria
-    When I find in database Branch list
-    Then I am on "all alerts" page and I assert that "branch" dropdown contains only options from database table
-    And I am providing and submitting a search criteria on All Alerts:
+    When I log into NetReveal as "l1_analyst_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I find in database Branch list and I assert that list is not empty
+    And I am on "all alerts" page and I assert that "branch" dropdown contains only options from database table
+    When I am providing and submitting a search criteria on All Alerts:
       | field  | value              |
       | branch | 000010 BRANCH 0010 |
     Then I am on "all alerts" page and I assert that matching alerts properties are correct:
@@ -98,9 +114,12 @@ Scenario: Check Business Line criteria and perform search on the criteria
 
   @AllAlertsMarket
   Scenario: Check KYC Segment criteria and perform search on the criteria
-    When I find in database BGL market list
-    Then I am on "all alerts" page and I assert that "market" dropdown contains only options from database table
-    And I am providing and submitting a search criteria on All Alerts:
+    When I log into NetReveal as "l1_analyst_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I find in database BGL market list and I assert that list is not empty
+    And I am on "all alerts" page and I assert that "market" dropdown contains only options from database table
+    When I am providing and submitting a search criteria on All Alerts:
       | field  | value |
       | market |       |
     Then I am on "all alerts" page and I assert that matching alerts properties are correct:
@@ -110,6 +129,9 @@ Scenario: Check Business Line criteria and perform search on the criteria
 
   @AllAlertsOrgUnit
   Scenario: Check KYC Segment criteria and perform search on the criteria
+    When I log into NetReveal as "l1_analyst_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     Then I am on "all alerts" page and I assert that "org unit" dropdown contains only options:
       | FRTSLUCML |
       | Shared    |
