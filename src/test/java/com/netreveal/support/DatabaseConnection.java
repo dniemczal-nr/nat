@@ -264,8 +264,8 @@ public class DatabaseConnection {
                         strSelect = addToQueryIsCustomerEmployeeOfBankCondition(
                                 strSelect, conditions.get(key).toLowerCase());
                         break;
-                    case "ongoing case":
-                        strSelect = addToQueryIsAlertHasAnyOngoingCaseCondition(
+                    case "customer has any ongoing case":
+                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(
                                 strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "status":
@@ -311,8 +311,8 @@ public class DatabaseConnection {
                         strSelect = addToQueryIsCustomerEmployeeOfBankCondition(
                                 strSelect, conditions.get(key).toLowerCase());
                         break;
-                    case "ongoing case":
-                        strSelect = addToQueryIsAlertHasAnyOngoingCaseCondition(
+                    case "customer has any ongoing case":
+                        strSelect = addToQueryIsCustomerHasAnyOngoingCaseCondition(
                                 strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "status":
@@ -340,14 +340,16 @@ public class DatabaseConnection {
         }
     }
 
-    private String addToQueryIsAlertHasAnyOngoingCaseCondition(String strSelect, String condition) throws Exception {
+    private String addToQueryIsCustomerHasAnyOngoingCaseCondition(String strSelect, String condition) throws Exception {
         String anyOngoingCase;
         switch (condition.toLowerCase()) {
             case "no":
-                anyOngoingCase = "CASE_IDENTIFIER IS NULL";
+                anyOngoingCase = "customer_source_ref_id IN  (SELECT customer_source_ref_id FROM V_ALERTS_LIST_Fortis "
+                        + "group by customer_source_ref_id having count(case_name) = 0)";
                 break;
             case "yes":
-                anyOngoingCase = "CASE_IDENTIFIER IS NOT NULL";
+                anyOngoingCase = "customer_source_ref_id IN  (SELECT customer_source_ref_id FROM V_ALERTS_LIST_Fortis "
+                        + "group by customer_source_ref_id having count(case_name) > 0)";;
                 break;
             default:
                 throw new Exception("Exception: Ongoing case param not recognised!");
@@ -384,10 +386,12 @@ public class DatabaseConnection {
         String employeeOfBank;
         switch (condition.toLowerCase()) {
             case "no":
-                employeeOfBank = "ORGUNIT_CODE != 'FRTSLUSTF'";
+                employeeOfBank = "customer_source_ref_id IN  "
+                        + "(Select customer_source_ref_id from customers where orgunit_code != 'FRTSLUSTF')";
                 break;
             case "yes":
-                employeeOfBank = "ORGUNIT_CODE = 'FRTSLUSTF'";
+                employeeOfBank = "customer_source_ref_id IN  "
+                        + "(Select customer_source_ref_id from customers where orgunit_code = 'FRTSLUSTF')";
                 break;
             default:
                 throw new Exception("Exception: Employee of Bank parameter not recognised!");

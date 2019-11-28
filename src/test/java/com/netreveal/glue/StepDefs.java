@@ -2166,7 +2166,6 @@ public class StepDefs {
     public void iFindInDatabaseAlert(DataTable dataTable) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
-        System.out.println(databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
                 databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
     }

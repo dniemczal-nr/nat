@@ -42,7 +42,7 @@ Feature: S1 Check columns and buttons on homepages
 
   @HomepageQaAlertsSection
   Scenario: Check if changes on QA Alerts section are correctly displayed
-    When I log into NetReveal as "l1_quality_reviewer_commercial"
+    When I log into NetReveal as "l1_qa_reviewer_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "qa alerts" tab
@@ -57,7 +57,7 @@ Feature: S1 Check columns and buttons on homepages
 
   @HomepageQaFlaggingAlertsSection
   Scenario: Check if changes on QA Flagging section are correctly displayed
-    When I log into NetReveal as "l1_quality_reviewer_commercial"
+    When I log into NetReveal as "l1_qa_reviewer_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "QA Flagging" tab

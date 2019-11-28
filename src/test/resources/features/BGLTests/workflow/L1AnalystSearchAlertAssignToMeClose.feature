@@ -6,17 +6,17 @@
 @workflow
 @EBE000407-211
 
-Feature: L1 Analyst, search --> assign to me -->close
+Feature: L1 Analyst, search --> assign to me --> close
 
   Background:
     Given I open NetReveal Environment
     When I find in database alert:
-      | Org Unit         | Commercial         |
-      | Employee of bank | No                 |
-      | Type/sub-type    | CA - Non Sensitive |
-      | Fs flag          | No                 |
-      | Ongoing case     | No                 |
-      | Status           | New                |
+      | Org Unit                      | Commercial         |
+      | Employee of bank              | No                 |
+      | Type/sub-type                 | CA - Non Sensitive |
+      | Fs flag                       | No                 |
+      | customer has any ongoing case | No                 |
+      | Status                        | New                |
     And I log into NetReveal as "l1_analyst_commercial"
 
   Scenario: L1 Analyst, search --> check alert properties
