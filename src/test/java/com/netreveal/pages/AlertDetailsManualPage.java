@@ -38,10 +38,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32')]")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
+    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]/img")
     private WebElement peopleAndDateSubsectionExpander;
 
-    @FindBy(xpath = "//a[contains(@id,\"FlagsAndTypes\")]")
+    @FindBy(xpath = "//a[contains(@id,\"FlagsAndTypes\")]/img")
     private WebElement flagsAndTypesSubsectionExpander;
 
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
@@ -429,11 +429,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     private boolean verifyAlertProperty(WebElement propertyType, String expectedValue) {
-        try {
-            waits.waitForElementVisibility(propertyType, 1);
-        } catch (Exception e) {
+        waits.waitForElementVisibility(propertyType, 1);
+        while (!utils.isElementPresent(propertyType)) {
             waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+            waits.waitForElementVisibility(propertyType,4);
         }
         waits.waitForElementVisibility(propertyType);
         String property = propertyType.getText();

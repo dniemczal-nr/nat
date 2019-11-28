@@ -5,10 +5,9 @@
 @BGLN
 @workflow
 @EBE000407-224
+@ok
 
-Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Assign the Alert
-#  Description:  Encoder UAR Other Department Creates alert manually via My Work->My Alerts->Create Level 2 Alert
-#                L2 Investigator assign the alert to himself
+Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Assign to me the Alert
 
   Background:
     Given I open NetReveal Environment
@@ -17,7 +16,7 @@ Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Ass
     When I log into NetReveal as "encoder_uar_other_department_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     Then I assert that domain dropdown does not contain options:
       | CA - Non Sensitive     |
@@ -35,7 +34,7 @@ Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Ass
     When I log into NetReveal as "encoder_uar_other_department_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
+    And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value                                                                    |
@@ -46,7 +45,7 @@ Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Ass
     Then The alert is created and I am on details page
     And I assert that the alert properties are correct:
       | status     | Escalated            |
-      | assignedTo | Tech L2 Investigator |
+      #| assignedTo | Tech L2 Investigator |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert                                        |
       | PerformedBy | Demo BGL group Encoder UAR other department Commercial |

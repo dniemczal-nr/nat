@@ -1454,7 +1454,8 @@ public class StepDefs {
     public void theAlertIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
+        String alertId = alertDetailsManualPage.getAlertId();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
     @Then("^The alert Y is created and I am on details page$")
