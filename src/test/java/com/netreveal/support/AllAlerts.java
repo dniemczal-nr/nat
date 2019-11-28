@@ -42,11 +42,11 @@ public class AllAlerts {
     }
 
     public String getTypeSubType() {
-        return typeSubType;
+        return Optional.ofNullable(typeSubType).orElse("");
     }
 
     public String getAlertSource() {
-        return alertSource;
+        return Optional.ofNullable(alertSource).orElse("");
     }
 
     public String getCreatedBetweenFrom() {
