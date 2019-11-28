@@ -177,6 +177,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement alertDetailsHeader;
 
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();

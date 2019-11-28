@@ -1428,6 +1428,7 @@ public class StepDefs {
         caseDetailsPage.clickOnSearchFieldInRelatedAlertsSection();
         caseDetailsPage.provideStoredIdToSearchFieldInRelatedAlertsSection();
     }
+    
 
     @When("^I open AML Alerts Tab on Alert Details Page$")
     public void iOpenAmlAlertsTabOnAlertDetailsPage() {
