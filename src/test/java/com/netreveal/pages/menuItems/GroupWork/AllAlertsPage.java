@@ -174,7 +174,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CASE')])[1]")
     private WebElement firstAvailableCase;
 
-    @FindBy(xpath = "(//a[contains(text(),'Manual Alert Details')]")
+    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement alertDetailsHeader;
 
     public void clickSearch() {

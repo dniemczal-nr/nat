@@ -1430,7 +1430,7 @@ public class StepDefs {
     }
 
     @When("^I open AML Alerts Tab on Alert Details Page$")
-    public void iOpenAMLAlertsTabOnAlertDetailsPage() {
+    public void iOpenAmlAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOpenAmlAlertsTab();
     }
