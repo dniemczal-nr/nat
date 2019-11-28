@@ -6,7 +6,6 @@
     <version>1.69.1</version>
     <name>NetReveal BEAST</name>
     <description>NetReveal BEAST</description>
-
     <scm>
         <connection>ssh://git@10.37.0.35:7999/testautoai/bae-sbe.git</connection>
         <developerConnection>ssh://git@10.37.0.35:7999/testautoai/beast.git</developerConnection>

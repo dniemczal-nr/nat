@@ -44,6 +44,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Reopen')]")
     private WebElement reopen;
 
+    @FindBy(xpath = "//span[contains(text(),'Unlink')]")
+    private WebElement unlink;
+
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30_dd_icon")
     private WebElement entitiesButton;
 
@@ -207,6 +210,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "reopen":
                 waits.waitForElementToBeClickableAndClick(reopen);
+                break;
+            case "unlink":
+                waits.waitForElementToBeClickableAndClick(unlink);
                 break;
             default:
                 System.out.println("Action not found");
