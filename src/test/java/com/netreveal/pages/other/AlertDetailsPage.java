@@ -119,16 +119,16 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
             + "[contains(@id, 'INS_SMAlertCustomerPolicies')]")
     private WebElement firstRowOfCustomerPoliciesTable;
 
-    @FindBy(xpath = "//tr/td[@class=' DATASOURCE_RECORD_REF_ID']/a")
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'DATASOURCE_RECORD_REF_ID']/a")
     private WebElement operationIdColumnHyperlink;
 
-    @FindBy(xpath = "//tr/td[@class=' POLICY_SOURCE_REF_ID']/a")
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'POLICY_SOURCE_REF_ID']/a")
     private WebElement policyIdColumnHyperlink;
 
-    @FindBy(xpath = "//tr/td[@class=' POLICY_HOLDER_NAME']")
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'POLICY_HOLDER_NAME']")
     private WebElement policyNameColumn;
 
-    @FindBy(xpath = "//tr/td[@class=' PROFILE_VIEWER']")
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'PROFILE_VIEWER']")
     private WebElement policyViewerColumn;
 
     public String getUpdatedByValue() {
