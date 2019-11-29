@@ -76,6 +76,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageWorkloadCases_interactiveListTable_processing")
     private WebElement workloadCasesProcessing;
 
+    @FindBy(id = "load")
+    private WebElement processing;
+
     @FindBy(id = "F_AML_HomePage4EyeCasestab")
     private WebElement fourEyesCasesTab;
 
@@ -313,6 +316,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public String selectTheFirstNotLockedAlertFromNewAlertsL1Tab() throws Exception {
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(newAlertsL1TabBody);
         List<WebElement> rows = newAlertsL1TabBody.findElements(
                 By.xpath(".//tr[contains(@id,'F_AML_HomePageNewAlertsL1row')]"));
         if (rows.isEmpty()) {
@@ -445,6 +450,28 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
         String alertId = alerts.get(0).getText();
         alerts.get(0).click();
+        return alertId;
+    }
+
+    public String selectTheFirstNonLockedAlertFromWorkloadL1Tab() throws Exception {
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(workloadL1TabBody);
+        List<WebElement> rows = workloadL1TabBody.findElements(
+                By.xpath(".//tr[contains(@role,'row')]"));
+        if (rows.isEmpty()) {
+            throw new Exception("ERROR: Workload L1 table contains no alerts or the program couldn't find any!");
+        }
+        WebElement alert = null;
+        for (WebElement row : rows) {
+            try {
+                row.findElement(By.xpath(".//img[@alt='Row locked']"));
+            } catch (NoSuchElementException e) {
+                alert = row.findElement(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
+                break;
+            }
+        }
+        String alertId = alert.getText();
+        alert.click();
         return alertId;
     }
 

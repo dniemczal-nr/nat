@@ -5,6 +5,7 @@ public class CreateCase {
     private String description;
     private String domainType;
     private String orgUnit;
+    private String category;
 
     public String getName() {
         return name;
@@ -16,6 +17,10 @@ public class CreateCase {
 
     public String getDomainType() {
         return domainType;
+    }
+
+    public String getCategory() {
+        return category;
     }
 
     public String getOrgUnit() {
@@ -35,6 +40,9 @@ public class CreateCase {
                 break;
             case "Organization Unit":
                 orgUnit = value;
+                break;
+            case "Category":
+                category = value;
                 break;
             default:
                 break;

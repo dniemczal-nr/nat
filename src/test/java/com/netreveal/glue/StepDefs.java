@@ -1731,7 +1731,7 @@ public class StepDefs {
         simpleSupport.setCreateCaseList(list);
         createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(),
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
-        createCasePage.clickContinueButton();
+        createCasePage.clickContinueButton(simpleSupport.getCreateCase());
         createCasePage.clickSaveButton();
     }
 
@@ -2314,7 +2314,7 @@ public class StepDefs {
     @When("^I select the first alert from Workload L1$")
     public void iSelectTheFirstAlertFromWorkloadL1() throws Exception {
         homePage = HomePage.initHomePage();
-        String alertId = homePage.selectTheFirstAlertOnWorkloadL1Tab();
+        String alertId = homePage.selectTheFirstNonLockedAlertFromWorkloadL1Tab();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 

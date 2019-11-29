@@ -29,6 +29,7 @@ Feature: EBE000407-92
       | field       | value    |
       | Name        | AutoTest |
       | Description | AutoTest |
+      | Category    | Externe  |
     Then The case is created and I am on alert details page
     And I am on Alert Details Page and I go to attached case
     And I am on Case Details page and I change priority flag to "yes"

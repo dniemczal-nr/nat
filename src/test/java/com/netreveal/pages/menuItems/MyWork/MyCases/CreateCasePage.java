@@ -23,6 +23,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(id = "EIM_CreateCase_1__DOMAIN_ID")
     private WebElement domainType;
 
+    @FindBy(id = "AML__CreateCaseStep2_v32__DOM_REP_REASON_CODE_PARENT")
+    private WebElement category;
+
     @FindBy(id = "EIM_CreateCase_1__ORGANIZATION_UNIT")
     private WebElement organizationUnitDropDown;
 
@@ -79,8 +82,16 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         }
     }
 
-    public void clickContinueButton() {
+    private void filCreateCaseFields2(CreateCase createCase) {
+        if (createCase.getCategory() != null && !createCase.getCategory().isEmpty()) {
+            waits.waitForElementVisibility(category);
+            selectElementByVisibleText(category, createCase.getCategory());
+        }
+    }
+
+    public void clickContinueButton(CreateCase createCase) {
         waits.waitForElementToBeClickableAndClick(continueButton);
+        filCreateCaseFields2(createCase);
     }
 
     public void clickSaveButton() {

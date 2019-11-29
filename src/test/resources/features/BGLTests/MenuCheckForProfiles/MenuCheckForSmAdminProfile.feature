@@ -20,16 +20,16 @@ Feature: Menu Check For SM Admin Profile
     And I am on Main Menu
     And I am logging out
     Examples:
-      | page                                     | title                 |
-      | Change Password                          | BGL                   |
-      | Group Work->Alerts Technical Closure     | Request Alert Closure |
-      | Back Office->Subjects->Customers         | Search Subjects       |
-      | Back Office->Subjects->Connected Parties | Search Subjects       |
-      | Back Office->Subjects->Counterparties    | Search Subjects       |
-      | Back Office->Accounts                    | Search Accounts       |
-      | Back Office->Transactions                | Search Transactions   |
-      | Back Office->Exempted Customers          | Exempted Customers    |
-      | Back Office->Exempted Accounts           | Exempted Accounts     |
-      | Dashboards->Alerts Dashboard             | Alerts Dashboard      |
-      | Dashboards->Cases Dashboard              | Cases Dashboard       |
-      | Dashboards->Detection Dashboard          | Detection Dashboard   |
+      | page                                      | title                 |
+      | Change Password                           | BGL                   |
+      | Group Work->Alerts Technical Closure      | Request Alert Closure |
+      | Back Office->Subjects->Customers          | Search Subjects       |
+      | Back Office->Subjects->Associated Parties | Search Subjects       |
+      | Back Office->Subjects->Counterparties     | Search Subjects       |
+      | Back Office->Accounts                     | Search Accounts       |
+      | Back Office->Transactions                 | Search Transactions   |
+      | Back Office->Exempted Customers           | Exempted Customers    |
+      | Back Office->Exempted Accounts            | Exempted Accounts     |
+      | Dashboards->Alerts Dashboard              | Alerts Dashboard      |
+      | Dashboards->Cases Dashboard               | Cases Dashboard       |
+      | Dashboards->Detection Dashboard           | Detection Dashboard   |

@@ -102,13 +102,13 @@ Feature: Menu Check For L2 Profiles
     @EBE000407-208
     @MenuCheckForL2Profiles_EncoderUarOtherDepartment
     Examples:
-      | user                                         | page                                     | title               |
-      | demo encoder uar other department commercial | My Work->Home                            | Homepage            |
-      | demo encoder uar other department commercial | My Work->My Alerts->Create Level 2 Alert | Create Alert        |
-      | demo encoder uar other department commercial | Back Office->Subjects->Customers         | Search Transactions |
-      | demo encoder uar other department commercial | Back Office->Subjects->Connected Parties | Search Transactions |
-      | demo encoder uar other department commercial | Back Office->Subjects->Counterparties    | Search Transactions |
-      | demo encoder uar other department commercial | Back Office->Accounts                    | Accounts            |
-      | demo encoder uar other department commercial | Back Office->Transactions                | Search Transactions |
-      | demo encoder uar other department commercial | Back Office->Exempted Customers          | Exempted Customers  |
-      | demo encoder uar other department commercial | Back Office->Exempted Accounts           | Exempted Accounts   |
+      | user                                         | page                                      | title               |
+      | demo encoder uar other department commercial | My Work->Home                             | Homepage            |
+      | demo encoder uar other department commercial | My Work->My Alerts->Create Level 2 Alert  | Create Alert        |
+      | demo encoder uar other department commercial | Back Office->Subjects->Customers          | Search Transactions |
+      | demo encoder uar other department commercial | Back Office->Subjects->Associated Parties | Search Transactions |
+      | demo encoder uar other department commercial | Back Office->Subjects->Counterparties     | Search Transactions |
+      | demo encoder uar other department commercial | Back Office->Accounts                     | Accounts            |
+      | demo encoder uar other department commercial | Back Office->Transactions                 | Search Transactions |
+      | demo encoder uar other department commercial | Back Office->Exempted Customers           | Exempted Customers  |
+      | demo encoder uar other department commercial | Back Office->Exempted Accounts            | Exempted Accounts   |
