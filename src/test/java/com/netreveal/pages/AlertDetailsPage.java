@@ -20,6 +20,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "AML__iAlertDetails_SM_v45":
                 alertDetailsPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
                 break;
+            case "AML__iAlertDetails":
+                alertDetailsPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+                break;
             default:
                 System.out.println("Can't find alert details page implementation ");
                 throw new IllegalStateException();

@@ -87,14 +87,16 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(id = "AML__AddNote_PopUp_v32AML__AddNote_Save_v3220_spanicon")
     private WebElement saveNoteButton;
 
-    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32\"]//form/table/tbody/tr[1]/td[1]/span[2]")
+    @FindBy(xpath = "//table[contains(@id,\"AML_AlertsDetails_AMLOpenForCust_v45_interactiveListTable\")]"
+            + "//td[contains(@class,\"ALERT_IDENTIFIER\")]")
     private WebElement alertsId;
 
-    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32\"]//form/table/tbody/tr[2]/td[1]/span[2]")
+    @FindBy(xpath = "//table[contains(@id,\"AML_AlertsDetails_AMLOpenForCust_v45_interactiveListTable\")]"
+            + "//td[contains(@class,\"STATUS_RESOURCE_KEY\")]")
     private WebElement alertsStatus;
 
-    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32__AML__PeopleAndDates_RO_v32\"]"
-            + "/table/tbody/tr[2]/td[2]/span[2]")
+    @FindBy(xpath = "//table[contains(@id,\"AML_AlertsDetails_AMLOpenForCust_v45_interactiveListTable\")]"
+            + "//td[contains(@class,\"ASSIGNED_TO\")]")
     private WebElement assignedTo;
 
     @FindBy(id = "AML__PeopleAndDates_RO_v32")
@@ -105,6 +107,15 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
     private WebElement tasksButton;
+
+    @FindBy(xpath = "//textarea[contains(@id,\"EIM_ReasonAndCommentEdit\")]")
+    private WebElement workflowAddComment;
+
+    @FindBy(xpath = "//select[@name=\"REASON_CODE\"]")
+    private WebElement assignChooseReason;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement saveButton;
 
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 
@@ -172,6 +183,12 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
                 + "//img[(contains(@src, 'minus'))]"))) {
             peopleAndDatesDivider.click();
         }
+    }
+
+    public void assignFillMandatoryFields() {
+        waits.waitForElementVisibility(workflowAddComment);
+        workflowAddComment.sendKeys("test01");
+        saveButton.click();
     }
 
     @Override

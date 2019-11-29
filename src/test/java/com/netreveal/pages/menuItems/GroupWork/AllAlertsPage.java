@@ -3,6 +3,7 @@ package com.netreveal.pages.menuItems.GroupWork;
 import com.netreveal.pages.AlertDetailsWlmSwiftPage;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
+import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -88,28 +89,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "WLM_AlertsSearch__AT_DATASOURCE_ID")
     private WebElement dataSourceDropDownWLM;
 
-    @FindBy(xpath = "//table[@id=\"NORD_EIM_AlertsSearchResult_interactiveListTable\"]//tbody")
+    @FindBy(xpath = "//table[contains(@id,\"EIM_AlertsSearchResult_interactiveListTable\")]/tbody")
     private WebElement genericViewTable;
 
-    @FindBy(xpath = "//table[@id=\"NORDWLM_AlertsSearchResults_interactiveListTable\"]//tbody")
+    @FindBy(xpath = "//table[contains(@id,\"WLM_AlertsSearchResults_interactiveListTable\")]/tbody")
     private WebElement wlmViewTable;
 
-    @FindBy(id = "NORD_EIM_AlertsSearchResult_interactiveListTable_previous")
+    @FindBy(xpath = "//table[contains(@id,\"EIM_AlertsSearchResult_interactiveListTable_previous\")]")
     private WebElement previousPageGeneric;
 
-    @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_previous")
+    @FindBy(xpath = "//table[contains(@id,\"WLM_AlertsSearchResults_interactiveListTable_previous\")]")
     private WebElement previousPageWlm;
 
-    @FindBy(id = "NORD_EIM_AlertsSearchResult_interactiveListTable_next")
+    @FindBy(xpath = "//table[contains(@id,\"EIM_AlertsSearchResult_interactiveListTable_next\")]")
     private WebElement nextPageGeneric;
 
-    @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_next")
+    @FindBy(xpath = "//table[contains(@id,\"WLM_AlertsSearchResults_interactiveListTable_next\")]")
     private WebElement nextPageWlm;
 
-    @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_processing")
+    @FindBy(xpath = "//table[contains(@id,\"WLM_AlertsSearchResults_interactiveListTable_processing\")]")
     private WebElement processingFieldWlm;
 
-    @FindBy(id = "NORD_EIM_AlertsSearchResult_interactiveListTable_processing")
+    @FindBy(xpath = "//table[contains(@id,\"EIM_AlertsSearchResult_interactiveListTable_processing\")]")
     private WebElement processingFieldGeneric;
 
     @FindBy(id = "EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35_spanicon")
@@ -172,7 +173,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon")
     private WebElement createNewAlertButtonToolbar;
 
-    @FindBy(id = "NORDWLM_AlertsSearchResults_interactiveListTable_WLM_MessageIDSearch_filterCell_0")
+    @FindBy(xpath = "//td[contains(@id,\"WLM_AlertsSearchResults_interactiveListTable_WLM_MessageIDSearch_"
+            + "filterCell\")]")
     private WebElement messageIdTextBoxWLM;
 
     @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next ui-state-disabled']")
@@ -357,11 +359,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         try {
             switch (getActualViewName()) {
                 case "View: Generic":
-                    waits.waitForElementVisibility(processingFieldGeneric);
+                    waits.waitForElementVisibility(processingFieldGeneric, 15);
                     waits.waitForElementInvisibility(processingFieldGeneric);
                     break;
                 case "View: Watch List Manager":
-                    waits.waitForElementVisibility(processingFieldWlm);
+                    waits.waitForElementVisibility(processingFieldWlm, 15);
                     waits.waitForElementInvisibility(processingFieldWlm);
                     break;
                 default:
@@ -482,7 +484,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         boolean found = false;
         while (!found) {
             findUnlockedAlert(getActualViewName());
-            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM: Alert\")]"));
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM:\")]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
                 driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
             } else {
@@ -655,5 +657,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         }
         return isPresent;
+    }
+
+    public void searchForAnAlertByAlreadyStoredIdWlmView(String active) {
+        waits.waitForElementVisibility(typeSubTypeDropDownWLM);
+        wlmAlertIdTextBox.sendKeys(ScenarioDataContainer.getInstance().getValue("alertID"));
+        selectElementByVisibleText(activeInactiveDropDownWLM, active);
+        searchButton.click();
     }
 }

@@ -214,13 +214,13 @@ public class StepDefs {
     public void iAssertThatTheTitleOfThePageContains(String title) {
         Utils utils = new Utils();
         if (!title.equals("")) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+            assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
                 || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+            assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else {
             mainMenuPage.closeMenu();
-            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
+            assertThat((commonNetRevealPage.getFooter().getText()).contains("NRK-HOM"));
         }
     }
 
@@ -539,11 +539,11 @@ public class StepDefs {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String customer : customerSourceUniqueIdList) {
             assertThat(databaseConnection
-                    .getCustomerWithSourceUniqueIdFromCustomersTable(customer).matches(customer));
+                    .getCustomerWithSourceUniqueIdFromCustomersTable(customer)).matches(customer);
         }
         for (String account : accountSourceUniqueIdList) {
             assertThat(databaseConnection
-                    .getAccountWithSourceUniqueIdFromAccountsTable(account).matches(account));
+                    .getAccountWithSourceUniqueIdFromAccountsTable(account)).matches(account);
         }
     }
 
@@ -769,7 +769,7 @@ public class StepDefs {
 
     @Then("^I see that \"(.*)\" is displayed in Assigned To field$")
     public void iSeeThatIsDisplayedInAssignedToField(String assignee) {
-        assertThat(alertDetailsPage.getAssignedToValue().matches(assignee));
+        assertThat(alertDetailsPage.getAssignedToValue()).matches(assignee);
     }
 
     @Then("^The alert is still in status \"(.*)\"$")
@@ -808,7 +808,7 @@ public class StepDefs {
     @Then("^I can see logged user's \"(.*)\" in Assigned To field on Alert Details tab$")
     public void iCanSeeLoggedUserSAndInAssignedToFieldOnAlertDetailsTab(String name) {
         alertDetailsPage.openTab("Alert Details");
-        assertThat(alertDetailsPage.getAssignedToValue().contains(name));
+        assertThat(alertDetailsPage.getAssignedToValue()).contains(name);
     }
 
     @Then("^On Alert Details screen I don't see \"(.*)\" on toolbar$")
@@ -1025,4 +1025,21 @@ public class StepDefs {
         allAlertsPage.openUnlockedAlertWithoutOutcome();
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
+
+    @When("^I fill all mandatory fields on EIM: screen and click Save button$")
+    public void iFillAllMandatoryFieldsOnEIMScreenAndClickSaveButton() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.assignFillMandatoryFields();
+    }
+
+    @When("^I store alert identifier$")
+    public void iStoreAlertIdentifier() {
+        alertDetailsPage.saveAlertsId();
+    }
+
+    @When("^I search for an alert by previously stored alert identifier, \"(.*)\"$")
+    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifier(String active) {
+        allAlertsPage.searchForAnAlertByAlreadyStoredIdWlmView(active);
+    }
+
 }
