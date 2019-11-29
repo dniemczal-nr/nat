@@ -48,6 +48,7 @@ import static com.util.Config.getLoginURL;
 public class StepDefs {
     private ScenarioDataContainer scenarioDataContainer;
 
+
     public StepDefs(ScenarioDataContainer scenarioDataContainer) {
         this.scenarioDataContainer = scenarioDataContainer;
     }
@@ -1454,7 +1455,8 @@ public class StepDefs {
     public void theAlertIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
+        String alertId = alertDetailsManualPage.getAlertId();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
     }
 
     @Then("^The alert Y is created and I am on details page$")
@@ -1760,6 +1762,7 @@ public class StepDefs {
     public void iSearchForAndSelectTheAlertOnNewAlertsL1() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        homePage.selectAlertFromNewAlertsL1(alertId);
     }
 
     @When("^I search for and select the alert on New Escalated Alerts L2$")
@@ -2166,30 +2169,33 @@ public class StepDefs {
     public void iFindInDatabaseAlert(DataTable dataTable) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
-        System.out.println(databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
                 databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
+        System.out.println(databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
     }
 
-    @When("^I find in database Business Line list$")
-    public void iFindInDatabaseBusinessLineList() throws SQLException {
+    @Then("^I find in database Business Line list and I assert that list is not empty$")
+    public void iFindInDatabaseBusinessLineListAndIAssertThatListIsNotEmpty() throws Exception {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,
-                databaseConnection.getBusinessLineList());
+        List<String> list = databaseConnection.getBusinessLineList();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,list);
+        assertThat(list.isEmpty()).isFalse();
     }
 
-    @When("^I find in database Branch list$")
+    @Then("^I find in database Branch list and I assert that list is not empty$")
     public void iFindInDatabaseBranchList() throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,
-                databaseConnection.getBranchList());
+        List<String> list = databaseConnection.getBranchList();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,list);
+        assertThat(list.isEmpty()).isFalse();
     }
 
-    @When("^I find in database BGL market list$")
+    @Then("^I find in database BGL market list and I assert that list is not empty$")
     public void iFindInDatabaseBglMarketList() throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,
-                databaseConnection.getMarketList());
+        List<String> list = databaseConnection.getMarketList();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,list);
+        assertThat(list.isEmpty()).isFalse();
     }
 
     @When("^I find in database alerts:$")
@@ -2268,6 +2274,8 @@ public class StepDefs {
         for (String field : fields.keySet()) {
             if (fields.get(field).toLowerCase().equals("is visible")) {
                 assertThat(homePage.isFieldDisplayed(sectionName, field)).isTrue();
+            } else if (fields.get(field).toLowerCase().equals("is hidden"))  {
+                assertThat(homePage.isFieldHidden(sectionName, field)).isTrue();
             } else {
                 assertThat(homePage.isFieldDisplayed(sectionName, field)).isFalse();
             }
@@ -2358,8 +2366,9 @@ public class StepDefs {
         switch (pageName.toLowerCase()) {
             case "all alerts":
                 allAlertsPage = AllAlertsPage.initAllAlertsPage();
+                List<String> oType = new ArrayList<String>();
                 List<String> list = scenarioDataContainer.getValue(
-                        ScenarioDataContainer.Property.propertyList, new ArrayList<String>());
+                        ScenarioDataContainer.Property.propertyList, oType);
                 for (String element : list) {
                     System.out.println(element);
                 }
@@ -2709,5 +2718,12 @@ public class StepDefs {
     public void iClickLinkAlertToNewCaseButtonFromKeyActions() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkToNewCaseButton();
+    }
+
+    @Then("^I assert on database that alert category equals \"(.*)\"$")
+    public void iAssertOnDatabaseThatAlertCategoryEquals(String alertCategory) throws Exception {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        assertThat(databaseConnection.getAlertCategory(alertId).equals(alertCategory)).isTrue();
     }
 }

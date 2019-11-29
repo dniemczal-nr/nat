@@ -38,7 +38,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32')]")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//a[@id=\"AML__PeopleAndDates_RO_v32\"]/img")
+    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]/img")
     private WebElement peopleAndDateSubsectionExpander;
 
     @FindBy(xpath = "//div[contains(@class,'SectionDivider')]/a[@id='F_AML_FlagsAndTypes']"
@@ -118,7 +118,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_AlertTFFlagUpdatePopup__TF_FLAG")
     private WebElement tfFlagDropDown;
 
-    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_Fiscal_Flag ')]")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_BGL_AML_FiscalFlagResult ')]")
     private WebElement alertFiscalFlag;
 
     @FindBy(xpath = "//a[contains(@id, 'FiscalFlagUpdatePopup')]")
@@ -126,6 +126,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopup")
     private WebElement updateFiscalFlagPopup;
+
+    @FindBy(id = "popup_null__BGL_AML_FiscalFlagResult__BGL_AML_AlertFiscalUpdatePopup")
+    private WebElement updateFiscalFlagPopupLink;
 
     @FindBy(id = "F_AML_AlertFiscalFlagUpdatePopupEIM_CustomerPersonalPEPSave_1_110_spanicon")
     private WebElement updateFiscalFlagSaveButton;

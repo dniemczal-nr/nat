@@ -18,8 +18,8 @@ Feature: EBE000407-32
     And I select the first alert from Workload L1
     And I am on Alert Details Page and I click Assign key action button
     And I provide reason and comment and click save button:
-      | Reason  | Reallocation |
-      | Comment | AutoTest     |
+      | Reason  | Alert Ready For Treatment |
+      | Comment | AutoTest                  |
     And I am on Search User Page and I select "Demo BGL group L1 Analyst Commercial"
     Then I am on Alert Details Page and I see success label
     And I assert that action is visible in audit log and has correct data:

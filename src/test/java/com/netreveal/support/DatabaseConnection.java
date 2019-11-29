@@ -89,15 +89,15 @@ public class DatabaseConnection {
     public List<String> getBranchList() throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "SELECT DISTINCT BRANCH_ID , BRANCH_NAME FROM BRANCH";
+        String strSelect = "select distinct BRANCH_ID , BRANCH_NAME from branch";
         ResultSet rset = stmt.executeQuery(strSelect);
-        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        ArrayList<String> dbBranchResultList = new ArrayList<>();
         while (rset.next()) {
-            String dbIndexName = rset.getString("BRANCH_ID") + " " + rset.getString("BRANCH_NAME");
-            dbIndexNameResultList.add(dbIndexName);
+            String dbBranchName = rset.getString("BRANCH_ID") + " " + rset.getString("BRANCH_NAME");
+            dbBranchResultList.add(dbBranchName);
         }
         closeConnection();
-        return dbIndexNameResultList;
+        return dbBranchResultList;
     }
 
     public List<String> getMarketList() throws SQLException {
@@ -105,27 +105,32 @@ public class DatabaseConnection {
         Statement stmt = connection.createStatement();
         String strSelect = "SELECT DISTINCT BGL_MARKET_NAME FROM BRANCH WHERE BGL_MARKET_NAME IS NOT NULL";
         ResultSet rset = stmt.executeQuery(strSelect);
-        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        ArrayList<String> dbMarketNameResultList = new ArrayList<>();
         while (rset.next()) {
-            String dbIndexName = rset.getString("BGL_MARKET_NAME");
-            dbIndexNameResultList.add(dbIndexName);
+            String dbMarketName = rset.getString("BGL_MARKET_NAME");
+            dbMarketNameResultList.add(dbMarketName);
         }
         closeConnection();
-        return dbIndexNameResultList;
+        return dbMarketNameResultList;
     }
 
-    public ArrayList<String> getBusinessLineList() throws SQLException {
+    public boolean listIsEmpty(ArrayList<String> list) {
+        return list.isEmpty();
+    }
+
+    public List<String> getBusinessLineList() throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "SELECT BGL_BUSINESS_LINE_NAME FROM BRANCH WHERE BGL_BUSINESS_LINE_NAME IS NOT NULL";
+        String strSelect = "select distinct BGL_BUSINESS_LINE_NAME from branch "
+                + "WHERE BGL_BUSINESS_LINE_NAME IS NOT NULL";
         ResultSet rset = stmt.executeQuery(strSelect);
-        ArrayList<String> dbIndexNameResultList = new ArrayList<>();
+        ArrayList<String> dbBusinessLineResultList = new ArrayList<>();
         while (rset.next()) {
-            String dbIndexName = rset.getString("BGL_BUSINESS_LINE_NAME");
-            dbIndexNameResultList.add(dbIndexName);
+            String dbBusinessLine = rset.getString("BGL_BUSINESS_LINE_NAME");
+            dbBusinessLineResultList.add(dbBusinessLine);
         }
         closeConnection();
-        return dbIndexNameResultList;
+        return dbBusinessLineResultList;
     }
 
     public Long getNumberOfAlertsGeneratedByOneBatchMessage(String filename) throws SQLException {
@@ -294,7 +299,7 @@ public class DatabaseConnection {
     public String getAlertIdFromAlertsListViewWithConditions(Map<String, String> conditions) throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST WHERE";
+        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST_FORTIS WHERE";
         try {
             for (String key : conditions.keySet()) {
                 switch (key.toLowerCase()) {
@@ -321,6 +326,9 @@ public class DatabaseConnection {
                     case "org unit":
                         strSelect = addToQueryOrgunitCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
+                    case "assigned to":
+                        strSelect = addToQueryAssignedToCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     default:
                         break;
                 }
@@ -344,12 +352,12 @@ public class DatabaseConnection {
         String anyOngoingCase;
         switch (condition.toLowerCase()) {
             case "no":
-                anyOngoingCase = "AND CUSTOMER_SOURCE_REF_ID NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST"
-                        + " WHERE ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)";
+                anyOngoingCase = "customer_source_ref_id IN  (SELECT customer_source_ref_id FROM V_ALERTS_LIST_Fortis "
+                        + "group by customer_source_ref_id having count(case_name) = 0)";
                 break;
             case "yes":
-                anyOngoingCase = "AND CUSTOMER_SOURCE_REF_ID IN (SELECT CUSTOMER_SOURCE_REF_ID FROM V_CASES_LIST"
-                        + " WHERE ACTIVE_FLAG='Y' GROUP BY CUSTOMER_SOURCE_REF_ID)";
+                anyOngoingCase = "customer_source_ref_id IN  (SELECT customer_source_ref_id FROM V_ALERTS_LIST_Fortis "
+                        + "group by customer_source_ref_id having count(case_name) > 0)";;
                 break;
             default:
                 throw new Exception("Exception: Ongoing case param not recognised!");
@@ -366,12 +374,10 @@ public class DatabaseConnection {
         String fsFlag;
         switch (condition.toLowerCase()) {
             case "no":
-                fsFlag = "CUSTOMER_SOURCE_REF_ID NOT IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE "
-                        + "FS_INCIDENT_FLAG = 'Y')";
+                fsFlag = "(FS_INCIDENT_FLAG != 'Y' or FS_INCIDENT_FLAG IS NULL)";
                 break;
             case "yes":
-                fsFlag = "CUSTOMER_SOURCE_REF_ID IN (SELECT CUSTOMER_SOURCE_REF_ID FROM CUSTOMERS WHERE "
-                        + "FS_INCIDENT_FLAG = 'Y')";
+                fsFlag = "FS_INCIDENT_FLAG = 'Y'";
                 break;
             default:
                 throw new Exception("Exception: Fs Incident flag not recognised!");
@@ -388,10 +394,12 @@ public class DatabaseConnection {
         String employeeOfBank;
         switch (condition.toLowerCase()) {
             case "no":
-                employeeOfBank = "ORGUNIT_CODE != 'FRTSLUSTF'";
+                employeeOfBank = "customer_source_ref_id IN  "
+                        + "(Select customer_source_ref_id from customers where orgunit_code != 'FRTSLUSTF')";
                 break;
             case "yes":
-                employeeOfBank = "ORGUNIT_CODE = 'FRTSLUSTF'";
+                employeeOfBank = "customer_source_ref_id IN  "
+                        + "(Select customer_source_ref_id from customers where orgunit_code = 'FRTSLUSTF')";
                 break;
             default:
                 throw new Exception("Exception: Employee of Bank parameter not recognised!");
@@ -413,11 +421,8 @@ public class DatabaseConnection {
             case "external":
                 alertSource = "SOURCE_SYSTEM = 'EXTERNAL'";
                 break;
-            case "automated":
+            case "sm":
                 alertSource = "SOURCE_SYSTEM = 'SM'";
-                break;
-            case "batch bridge or automated":
-                alertSource = "(SOURCE_SYSTEM = 'EXTERNAL' OR SOURCE_SYSTEM = 'SM')";
                 break;
             default:
                 throw new Exception("Exception: Alert Source not recognised!");
@@ -457,24 +462,24 @@ public class DatabaseConnection {
     }
 
     private String addToQueryStatusCondition(String strSelect, String condition) throws Exception {
-        String domainName;
+        String statusName;
         switch (condition.toLowerCase()) {
             case "new":
-                domainName = "STATUS_NAME ='New'";
+                statusName = "STATUS_NAME ='New'";
                 break;
             case "linked":
-                domainName = "STATUS_NAME ='Linked'";
+                statusName = "STATUS_NAME ='Linked'";
                 break;
             case "escalated":
-                domainName = "STATUS_NAME ='Escalated'";
+                statusName = "STATUS_NAME ='Escalated'";
                 break;
             default:
                 throw new Exception("Exception: Status not recognised!");
         }
         if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
-            strSelect = strSelect + " " + domainName;
+            strSelect = strSelect + " " + statusName;
         } else {
-            strSelect = strSelect + " AND " + domainName;
+            strSelect = strSelect + " AND " + statusName;
         }
         return strSelect;
     }
@@ -488,6 +493,9 @@ public class DatabaseConnection {
             case "commercial":
                 domainName = "ORGUNIT ='Commercial'";
                 break;
+            case "employee":
+                domainName = "ORGUNIT ='Employees'";
+                break;
             default:
                 throw new Exception("Exception: Orgunit not recognised!");
         }
@@ -499,4 +507,31 @@ public class DatabaseConnection {
         return strSelect;
     }
 
+    private String addToQueryAssignedToCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "tech l2 investigator":
+                domainName = "ASSIGNED_TO ='Tech L2 Investigator'";
+                break;
+            default:
+                throw new Exception("Exception: Owner not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
+    public String getAlertCategory(String alertId) throws Exception {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT ALERT_CATEGORY_DESC FROM V_ALERT_DETAILS_AML_FORTIS"
+                + " WHERE ALERT_IDENTIFIER=" + alertId;
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbAlertCategory = rset.getString("ALERT_CATEGORY_DESC");
+        closeConnection();
+        return dbAlertCategory;
+    }
 }

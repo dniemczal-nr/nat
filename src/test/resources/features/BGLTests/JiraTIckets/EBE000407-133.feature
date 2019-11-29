@@ -30,6 +30,7 @@ Feature: EBE000407-133
       | field       | value                    |
       | Name        | Test                     |
       | Description | AutoTest - EBE000407-133 |
+      | Category    | Externe                  |
     Then The case is created and I am on alert details page
     And I assert that action is visible in audit log and has correct data:
       | Action      | Link to New Case                          |

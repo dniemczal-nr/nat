@@ -52,7 +52,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//table[@id=\"F_AML_HomePageWorkloadCases_interactiveListTable\"]/tbody")
     private WebElement workloadL2L3TabBody;
 
-    @FindBy(xpath = "//table[@id=\"F_AML_HomePageChallengeCasestab\"]/tbody")
+    @FindBy(xpath = "//table[@id=\"F_AML_HomePageChallengeCases_interactiveListTable\"]/tbody")
     private WebElement challengeCasesTabBody;
 
     @FindBy(id = "F_AML_HomePageChallengeCasestab")
@@ -72,6 +72,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_processing")
     private WebElement myActiveCasesProcessing;
+
+    @FindBy(id = "F_EIM_MyAlertsSearchResults_interactiveListTable_processing")
+    private WebElement myAlertsProcessing;
 
     @FindBy(id = "F_AML_HomePageWorkloadCases_interactiveListTable_processing")
     private WebElement workloadCasesProcessing;
@@ -152,17 +155,29 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Branch')]")
     private WebElement branchTableField;
 
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_12')]/span[contains(text(),'Branch')]")
+    private WebElement branchShowOrHideColumnsField;
+
     @FindBy(xpath = "//th/a[contains(text(),'Branch')]")
     private WebElement branchTableQueueVersionField;
 
     @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Market')]")
     private WebElement marketTableField;
 
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_20')]/span[contains(text(),'Market')]")
+    private WebElement marketShowOrHideColumnsField;
+
     @FindBy(xpath = "//th/a[contains(text(),'Market')]")
     private WebElement marketTableQueueVersionField;
 
     @FindBy(xpath = "//th/div[@class='DataTables_sort_wrapper' and contains(text(),'Business Line')]")
     private WebElement businessLineTableField;
+
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_13')]/span[contains(text(),'Business Line')]")
+    private WebElement businessLineShowOrHideColumnsField;
+
+    @FindBy(xpath = "//a[contains(@id,'_interactiveListTable_8')]")
+    private WebElement showOrHideColumnsButton;
 
     @FindBy(xpath = "//th/a[contains(text(),'Business Line')]")
     private WebElement businessLineTableQueueVersionField;
@@ -201,7 +216,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             waits.waitForElementToBeClickableAndClick(alert);
         } else {
-            throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
+            throw new Exception("Could now find alert on New Escalated Alerts L2 List!:" + alertId);
         }
     }
 
@@ -318,6 +333,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public String selectTheFirstNotLockedAlertFromNewAlertsL1Tab() throws Exception {
         waits.waitForElementInvisibility(processing);
         waits.waitForElementVisibility(newAlertsL1TabBody);
+        waits.waitForElementVisibility(newAlertsL1TabBody.findElement(By.id("F_AML_HomePageNewAlertsL1row0")));
         List<WebElement> rows = newAlertsL1TabBody.findElements(
                 By.xpath(".//tr[contains(@id,'F_AML_HomePageNewAlertsL1row')]"));
         if (rows.isEmpty()) {
@@ -381,6 +397,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
         myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
         waits.waitForElementVisibility(myActiveAlertsTabBody);
+        waits.waitForElementInvisibility(myAlertsProcessing);
         try {
             return myActiveAlertsTabBody.findElement(
                     By.xpath(".//a[contains(text(),'" + alertId + "')]")).isDisplayed();
@@ -528,7 +545,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public String selectAlertFromMyActiveAlerts(String alertId) throws Exception {
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
-        if (!myActiveAlertsAlertIdInputSearch.getText().contains(alertId)) {
+        myActiveAlertsAlertIdInputSearch.clear();
+        if (myActiveAlertsAlertIdInputSearch.getText().isEmpty()) {
             myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
         }
         return selectTheFirstAlertOnMyActiveAlertsTab();
@@ -703,6 +721,29 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 } else {
                     return utils.isElementPresent(businessGroupTableField);
                 }
+            default:
+                return false;
+        }
+    }
+
+    public boolean isFieldHidden(String sectionName, String field) {
+        waitForTableBodyVisibility(sectionName);
+        switch (field.toLowerCase()) {
+            case "business line":
+                if (!utils.isElementPresent(businessLineShowOrHideColumnsField)) {
+                    waits.waitForElementToBeClickableAndClick(showOrHideColumnsButton);
+                }
+                return utils.isElementPresent(businessLineShowOrHideColumnsField);
+            case "branch":
+                if (!utils.isElementPresent(branchShowOrHideColumnsField)) {
+                    waits.waitForElementToBeClickableAndClick(showOrHideColumnsButton);
+                }
+                return utils.isElementPresent(branchShowOrHideColumnsField);
+            case "market":
+                if (!utils.isElementPresent(marketShowOrHideColumnsField)) {
+                    waits.waitForElementToBeClickableAndClick(showOrHideColumnsButton);
+                }
+                return utils.isElementPresent(marketShowOrHideColumnsField);
             default:
                 return false;
         }
