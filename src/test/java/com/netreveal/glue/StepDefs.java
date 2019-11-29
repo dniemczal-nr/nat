@@ -1850,4 +1850,31 @@ public class StepDefs {
         customerOperationsPersonalPage.fillSearchForOperationsFields(list);
         customerOperationsPersonalPage.clickSearch();
     }
+
+    @Then("^I assert that dropdown contains option with text on Alerts Details page$")
+    public void iAssertThatDropdownContainsOptionWithTextOnAlertDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.checkIfDropdownContainsOption(list)).isTrue();
+    }
+
+    @Then("^I assert that dropdown do not contains option with text on Alerts Details page$")
+    public void iAssertThatDropdownDontContainsOptionWithTextOnAlertDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.checkIfDropdownContainsOption(list)).isFalse();
+    }
+
+    @Then("^I assert that following columns are present on Alert Details page:$")
+    public void iAssertThatFollowingColumnsArePresentOnAlertDetailsPage(DataTable dataTable) {
+        List<String> sectionsList = dataTable.asList(String.class);
+        for (String section : sectionsList) {
+            assertThat(alertDetailsPage.isColumnPresent(section)).isTrue();
+        }
+    }
+
+    @Then("^I assert that Operation button is present on Alert Details page$")
+    public void iAssertThatOperationsButtonIsPresentOnAlertDetailsPage() {
+        assertThat(alertDetailsPage.isOperationButtonPresent()).isTrue();
+    }
 }

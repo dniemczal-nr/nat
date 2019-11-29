@@ -7,10 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.List;
-import java.util.NoSuchElementException;
+import java.util.*;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
@@ -121,6 +118,18 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//table[@id = 'INS_SMAlertCustomerPolicies_v46_listTable']/tbody/descendant::tr"
             + "[contains(@id, 'INS_SMAlertCustomerPolicies')]")
     private WebElement firstRowOfCustomerPoliciesTable;
+
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'DATASOURCE_RECORD_REF_ID']/a")
+    private WebElement operationIdColumnHyperlink;
+
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'POLICY_SOURCE_REF_ID']/a")
+    private WebElement policyIdColumnHyperlink;
+
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'POLICY_HOLDER_NAME']")
+    private WebElement policyNameColumn;
+
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'PROFILE_VIEWER']")
+    private WebElement policyViewerColumn;
 
     public String getUpdatedByValue() {
         return updatedBy.getText();
@@ -266,6 +275,57 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public boolean checkIfDropdownContainsOption(List<Map<String, String>> mapList) {
+        boolean result = false;
+        try {
+            for (Map<String, String> aList : mapList) {
+                String dropdownName = aList.get("dropdown name");
+                String dropdownOption = aList.get("dropdown option");
+                if (dropdownOption != null) {
+                    switch (dropdownName) {
+                        case "Create New Case":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'CreateCase')]"));
+                            break;
+                        case "Create New Alert":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'CreateAlert')]"));
+                            break;
+                        case "Subjects":
+                            result = utils.isElementPresent(By.xpath("//span[text() = "
+                                    + "'Subjects']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
+                            break;
+                        case "Entities":
+                            result = utils.isElementPresent(By.xpath("//span[text() = "
+                                    + "'Entities']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
+                            break;
+                        case "Type/Sub-Type":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropdownOption
+                                            + "' and contains(@id, 'INS_AlertsSearch__DOMAIN_ID')]"));
+                            break;
+                        case "Link alert(s) to a new case":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropdownOption
+                                            + "' and contains(@id, 'INS_AlertsSearchResultsINS')]"));
+                            break;
+                        case "Organization Unit":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//span[text() = '" + dropdownOption
+                                            + "' and contains(@id, 'INS_AlertsSearch__ORGUNIT_ID')]"));
+                            break;
+                        default:
+                            result = false;
+                            break;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            throw new NoSuchElementException();
+        }
+        return result;
+    }
+
     public WebElement hoverOverDropdown(String dropdownName) {
         WebElement dropdown;
         switch (dropdownName) {
@@ -345,5 +405,24 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
             }
         }
         return result;
+    }
+
+    public boolean isColumnPresent(String columnName) {
+        switch (columnName) {
+            case "Operation ID":
+                return utils.isElementPresent(operationIdColumnHyperlink);
+            case "Policy ID":
+                return utils.isElementPresent(policyIdColumnHyperlink);
+            case "Policy Name":
+                return utils.isElementPresent(policyNameColumn);
+            case "Policy Viewer":
+                return utils.isElementPresent(policyViewerColumn);
+            default:
+                return false;
+        }
+    }
+
+    public boolean isOperationButtonPresent() {
+        return utils.isElementPresent(operationsButton);
     }
 }
