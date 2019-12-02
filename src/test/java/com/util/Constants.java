@@ -27,6 +27,30 @@ public class Constants {
     public static final String sUserDataSmAdminUsername = "userDataSmAdminUsername";
     public static final String sUserDataSmAdminPassword = "userDataSmAdminPassword";
 
+    public static final String sUserDataTestAsiaAmlInvUsername = "userDataTestAsiaAmlInvUsername";
+    public static final String sUserDataTestAsiaAmlInvPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAsiaAmlSupUsername = "userDataTestAsiaAmlSupUsername";
+    public static final String sUserDataTestAsiaAmlSupPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAsiaCddInvUsername = "userDataTestAsiaCddInvUsername";
+    public static final String sUserDataTestAsiaCddInvPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAsiaCddSupUsername = "userDataTestAsiaCddSupUsername";
+    public static final String sUserDataTestAsiaCddSupPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestGlobalAdminUsername = "userDataTestGlobalAdminUsername";
+    public static final String sUserDataTestGlobalAdminPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAsiaUserAdminUsername = "userDataTestAsiaUserAdminUsername";
+    public static final String sUserDataTestAsiaUserAdminPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAsiaInvestigatorWlmUsername = "userDataTestAsiaInvestigatorWlmUsername";
+    public static final String sUserDataTestAsiaInvestigatorWlmPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAsiaWlmSupUsername = "userDataTestAsiaWlmSupUsername";
+    public static final String sUserDataTestAsiaWlmSupPassword = "userDataTestPassword";
+
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
     public static final String serverQAHostName = "10.227.7.247";

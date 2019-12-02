@@ -15,7 +15,6 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am on Main Menu
 
   @FromAXAWithLove
-  @FistfulOfCommits
   @TESTAUTOAI-304
   @AXAGC-187
   Scenario:
@@ -52,7 +51,6 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am logging out
 
   @FromAXAWithLove
-  @FistfulOfCommits
   @TESTAUTOAI-305
   @AXAGC-187
   Scenario:
@@ -102,7 +100,6 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am logging out
 
   @FromAXAWithLove
-  @FistfulOfCommits
   @TESTAUTOAI-307
   @AXAGC-187
   Scenario:
