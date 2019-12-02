@@ -413,7 +413,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for an alert by previously stored alert identifier
-    Then I see alert in status "<Status>" on All Alerts screen
+    Then I see alert in status "<StatusAfter>" on All Alerts screen
     When I am on Main Menu
     Then I log out
 
