@@ -32,9 +32,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
 import static com.util.Config.*;
+import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
     private AccountsPage accountsPage;
@@ -184,6 +187,11 @@ public class StepDefs {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
+    @Then("^I see at least one alert in Matching Alerts section$")
+    public void iSeeAtLeastOneAlertInMatchingAlertsSection() {
+        assertThat(allAlertsPage.isAnyAlertDisplayed()).isTrue();
+    }
+
     @When("^I provide and submit a search criteria on All Alerts screen:$")
     public void iProvideAndSubmitASearchCriteriaOnAllAlertsScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -300,7 +308,7 @@ public class StepDefs {
     }
 
     @Given("^I download Norkom.log file to \"(.*)\"$")
-    public void iDownloadNorkomLogToFolder(String savePath) throws IOException {
+    public void iDownloadNorkomLogTo(String savePath) throws IOException {
         Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
@@ -310,10 +318,9 @@ public class StepDefs {
 
     @Then("^I check if there is a word \"(.*)\" in the file \"(.*)\"$")
     public void iCheckIfThereIsAWordInTheFile(String word, String filePath) throws IOException {
-        Utils utils = new Utils();
         Path tempPath = Paths.get(filePath);
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
-        assertThat(utils.isWordInTheFile(word, path)).isFalse();
+        assertThat(new Utils().isWordInTheFile(word, path)).isFalse();
     }
 
     @Given("^I have file \"(.*)\" available in SVN$")
@@ -421,10 +428,10 @@ public class StepDefs {
     public void iPutBatchNamedFromSVNDirWithItsCorrespondingFlagFile(String messageType, String filename, String dir)
             throws IOException {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
-        SvnClient svnClient = new SvnClient();
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
         Path localPath = Paths.get("TestFiles/" + messageType);
-        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
+        new SvnClient()
+                .createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
         Files.createFile(Paths.get(localPath + "/" + filename + ".flag"));
         sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
         sshClient.uploadFileToTheServer(filename + ".flag", localPath.toString(), uploadDir);
@@ -460,6 +467,10 @@ public class StepDefs {
             String filename, String index, DataTable table) throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         List<String> expectedChecks = table.asList(String.class);
+        await()
+                .atMost(10, TimeUnit.MINUTES)
+                .pollDelay(30, TimeUnit.SECONDS)
+                .until(() -> !databaseConnection.getSepaBatchAlertIndexNameFromDb(filename).isEmpty());
         List<String> alertsChecks = databaseConnection.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : databaseConnection.getSepaBatchAlertIndexNameFromDb(filename)) {
             assertThat(result).matches(index);
@@ -475,29 +486,28 @@ public class StepDefs {
             throws IOException {
         uploadDir = SimpleSupport.setUploadDir(uploadDir);
         Path localPath = Paths.get("TestFiles/SMBD");
-        SvnClient svnClient = new SvnClient();
-        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
-        svnClient.createTxtFileAndFillItFromSvn(filename, localPath, getSvnSmbdTestdataDirectory());
-        sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
+        new SvnClient().createTxtFileAndFillItFromSvn(filename, localPath, getSvnSmbdTestdataDirectory());
+        new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword())
+                .uploadFileToTheServer(filename, localPath.toString(), uploadDir);
     }
 
     @When("I run remote script \"(.*)\" from \"(.*)\" on SMBD server$")
     public void iRunRemoteScriptFromOnSMBDServer(String scriptName, String dir) throws IOException {
         dir = SimpleSupport.setUploadDir(dir);
-        SshClient sshClient = new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword());
-        sshClient.loginToRemoteServerAndRunScript(scriptName, dir);
+        new SshClient(getNordeaSmbdHostname(), getNordeaSmbdUsername(), getNordeaSmbdPassword())
+                .loginToRemoteServerAndRunScript(scriptName, dir);
     }
 
     @Then("^Jobs are finished and I am able to see following detection in SMBD_detection DB table$")
-    public void jobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDbTable(DataTable table)
-            throws SQLException {
+    public void jobsAreFinishedAndIAmAbleToSeeFollowingDetectionInSmbdDetectionDbTable(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
-        DatabaseConnection databaseConnection = new DatabaseConnection();
-        int desiredNumberOfResults = 1;
         for (Map<String, String> element : data) {
-            assertThat(databaseConnection
-                    .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
-                            element.get("CHECK_TIME_PERIOD"), element.get("VALID"))).isEqualTo(desiredNumberOfResults);
+            await()
+                    .atMost(10, TimeUnit.MINUTES)
+                    .pollDelay(30, TimeUnit.SECONDS)
+                    .until(() -> new DatabaseConnection()
+                            .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
+                                    element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 1);
         }
     }
 
@@ -527,8 +537,7 @@ public class StepDefs {
     }
 
     @Given("^I have the information about a Transaction made on Account of a Customer in the DB$")
-    public void iHaveTheInformationAboutATransactionMadeOnAccountOfACustomerInTheDb(DataTable table)
-            throws SQLException {
+    public void iHaveTheInformationAboutATransactionMadeOnAccountOfACustomerInTheDb(DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         List<String> customerSourceUniqueIdList = new ArrayList<>();
         List<String> accountSourceUniqueIdList = new ArrayList<>();
@@ -538,12 +547,10 @@ public class StepDefs {
         }
         DatabaseConnection databaseConnection = new DatabaseConnection();
         for (String customer : customerSourceUniqueIdList) {
-            assertThat(databaseConnection
-                    .getCustomerWithSourceUniqueIdFromCustomersTable(customer)).matches(customer);
+            databaseConnection.waitForCustomerWithSourceUniqueIdFromCustomersTable(customer);
         }
         for (String account : accountSourceUniqueIdList) {
-            assertThat(databaseConnection
-                    .getAccountWithSourceUniqueIdFromAccountsTable(account)).matches(account);
+            databaseConnection.waitForAccountWithSourceUniqueIdFromAccountsTable(account);
         }
     }
 
@@ -617,21 +624,21 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
-    @When("^I switch My Active Alerts screen view to \"(.*)\"$")
-    public void iSwitchMyActiveAlertsScreenViewTo(String viewName) {
+    @When("^I switch My Alerts screen view to \"(.*)\"$")
+    public void iSwitchMyAlertsScreenViewTo(String viewName) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.changeView(viewName);
         assertThat(myActiveAlertsPage.getActualViewName()).containsMatch(viewName);
     }
 
-    @Then("^On \"(.*)\" My Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
-    public void onMyAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
+    @Then("^I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on My Alerts screen$")
+    public void iDontSeeButtonInMatchingAlertsSectionOnViewOnMyAlertsScreen(String actionButton, String viewName) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
     }
 
-    @Then("^On My Alerts screen I don't see \"(.*)\" button in Toolbar section$")
-    public void onMyAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
+    @Then("^I don't see \"(.*)\" button in Toolbar section on My Alerts screen$")
+    public void iDontSeeButtonInToolbarSectionOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
     }
@@ -642,8 +649,8 @@ public class StepDefs {
         allAlertsPage.changeView(viewName);
     }
 
-    @Then("^On Alert Details screen I see \"(.*)\" button in Key Actions section$")
-    public void onAlertDetailsScreenISeeButtonInKeyActionsSection(String button) {
+    @Then("^I see \"(.*)\" button in Key Actions section on Alert Details screen$")
+    public void iSeeButtonInKeyActionsSectionOnAlertDetailsScreen(String button) {
         assertThat(alertDetailsPage.isKeyActionButtonDisplayed(button)).isTrue();
     }
 
@@ -652,28 +659,26 @@ public class StepDefs {
         alertDetailsPage.clickKeyActionButton(button);
     }
 
-    @Then("^On the screen I don't see \"(.*)\" link in Matching Alerts section$")
-    public void onTheScreenIDonTSeeLinkInMatchingAlertsSection(String actionLink) {
-        Utils utils = new Utils();
-        assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
+    @Then("^I don't see \"(.*)\" link in Matching Alerts section$")
+    public void iDontSeeLinkInMatchingAlertsSection(String actionLink) {
+        assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
     }
 
-    @Then("^On \"(.*)\" All Alerts screen I don't see \"(.*)\" button in Matching Alerts section$")
-    public void onAllAlertsScreenIDonTSeeButtonInMatchingAlertsSection(String viewName, String actionButton) {
+    @Then("^I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on All Alerts screen$")
+    public void iDontSeeButtonInMatchingAlertsSectionOnViewOnAllAlertsScreen(String actionButton, String viewName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
     }
 
-    @Then("^On All Alerts screen I don't see \"(.*)\" button in Toolbar section$")
-    public void onAllAlertsScreenIDonTSeeButtonInToolbarSection(String actionButton) {
+    @Then("^I don't see \"(.*)\" button in Toolbar section on All Alerts screen$")
+    public void iDontSeeButtonInToolbarSectionOnAllAlertsScreen(String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
     }
 
-    @Then("^On the screen I see \"(.*)\" link in Matching Alerts section$")
-    public void onTheScreenISeeLinkInMatchingAlertsSection(String actionLink) {
-        Utils utils = new Utils();
-        assertThat(utils.checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
+    @Then("^I see \"(.*)\" link in Matching Alerts section$")
+    public void iSeeLinkInMatchingAlertsSection(String actionLink) {
+        assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
     }
 
     @When("^I select \"(.*)\" unlocked alerts without \"(.*)\" value in Assigned to column$")
@@ -689,8 +694,8 @@ public class StepDefs {
         allAlertsPage.checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
     }
 
-    @Then("^I note down selected Alert's IDs$")
-    public void iNoteDownSelectedAlertSIDs() {
+    @Then("^I note down selected Alerts IDs$")
+    public void iNoteDownSelectedAlertsIds() throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.saveCheckedAlertsId();
     }
@@ -733,14 +738,12 @@ public class StepDefs {
 
     @Then("^Previously assigned alerts are assigned to \"(.*)\" in Assigned to column and they are in status \"(.*)\"$")
     public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreStillInStatus(
-            String userName, String status) {
+            String userName, String status) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
-        int numberOfAlerts = Integer.parseInt(allAlertsPage.scenarioDataContainer.getValue("numberOfAlerts"));
-        for (int i = 1; i <= numberOfAlerts; i++) {
-            String alertID = allAlertsPage.scenarioDataContainer.getValue("checkedAlertId" + Integer.toString(i));
-            assertThat(allAlertsPage.getAssignedAlertAssignee(alertID)).matches(userName);
-            assertThat(allAlertsPage.getAssignedAlertStatus(alertID)).matches(status);
+        for (Object alertId: allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
+            assertThat(allAlertsPage.getUserAssignedToAlert(alertId.toString())).matches(userName);
+            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).matches(status);
         }
     }
 
@@ -750,11 +753,11 @@ public class StepDefs {
         eimActionEscalatePage.selectGetNextAlert();
     }
 
-    @Then("^The alert I've changed the status for is in status \"(.*)\"$")
-    public void theAlertIVeChangedTheStatusForIsInStatus(String status) throws SQLException {
+    @Then("^I assert that changed alert has now status \"(.*)\"$")
+    public void iAssertThatChangedAlertHasNowStatus(String status) throws Exception {
         DatabaseConnection databaseConnection = new DatabaseConnection();
-        assertThat(databaseConnection.getWLMRealTimeAlertStatusFromDb(alertDetailsPage.scenarioDataContainer
-                .getValue("alertID"))).matches(status);
+        assertThat(databaseConnection.getWlmRealTimeAlertStatusFromDb(alertDetailsPage.scenarioDataContainer
+                .getValue(alertId))).matches(status);
     }
 
     @When("^I go to Search EIM User screen by clicking on Assign button$")
@@ -773,8 +776,8 @@ public class StepDefs {
     }
 
     @Then("^The alert is still in status \"(.*)\"$")
-    public void theAlertIsStillInStatus(String status) {
-        assertThat(alertDetailsPage.scenarioDataContainer.getValue("alertStatus")).matches(status);
+    public void theAlertIsStillInStatus(String status) throws Exception {
+        assertThat(alertDetailsPage.scenarioDataContainer.getValue(alertStatus)).matches(status);
     }
 
     @When("^I go to Notes tab$")
@@ -811,8 +814,8 @@ public class StepDefs {
         assertThat(alertDetailsPage.getAssignedToValue()).contains(name);
     }
 
-    @Then("^On Alert Details screen I don't see \"(.*)\" on toolbar$")
-    public void onAlertDetailsScreenIDonTSeeOnToolbar(String buttonName) {
+    @Then("^I don't see \"(.*)\" on toolbar on Alert Details screen$")
+    public void iDontSeeOnToolbarOnAlertDetailsScreen(String buttonName) {
         assertThat(alertDetailsPage.isButtonOnToolbarVisible(buttonName)).isFalse();
     }
 
@@ -826,20 +829,14 @@ public class StepDefs {
         alertDetailsPage.saveAlertsId();
     }
 
-    @Then("^On My Alerts screen I see TSS alert in status \"(.*)\"$")
-    public void onMyAlertsScreenISeeTSSAlertInStatus(String status) {
-        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
-    }
-
-    @Then("^On All Alerts screen I see alert in status \"(.*)\"$")
-    public void onAllAlertsScreenISeeAlertInStatus(String status) {
+    @Then("^I see alert in status \"(.*)\" on All Alerts screen$")
+    public void iSeeAlertInStatusOnAllAlertsScreen(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
     }
 
-    @Then("^On Alert Details screen I don't see \"(.*)\" button$")
-    public void onAlertDetailsScreenIDonTSeeButton(String buttonName) {
+    @Then("^I don't see \"(.*)\" button on Alert Details screen$")
+    public void iDontSeeButtonOnAlertDetailsScreen(String buttonName) {
         assertThat(alertDetailsPage.isElementPresent(buttonName)).isFalse();
     }
 
@@ -915,8 +912,8 @@ public class StepDefs {
         assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isFalse();
     }
 
-    @When("^On My Active Alerts screen I set Created Between From date to \"(.*)\"$")
-    public void onMyActiveAlertsScreenISetCreatedBetweenFromDateTo(String date) {
+    @When("^I set Created Between From date to \"(.*)\" on My Alerts screen$")
+    public void iSetCreatedBetweenFromDateToOnMyAlertsScreen(String date) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.enterSearchCriteria(date);
     }
@@ -1010,14 +1007,11 @@ public class StepDefs {
         }
     }
 
-    @Then("^I cannot see \"(.*)\" button in Key Actions sections on Alert Details Screen$")
-    public void iCannotSeeButtonInKeyActionsSectionsOnAlertDetailsScreen(String buttonText) {
+    @Then("^I cannot see \"(.*)\" button in Key Actions sections on SWIFT Alert Details screen$")
+    public void iCannotSeeButtonInKeyActionsSectionsOnSwiftAlertDetailsScreen(String buttonText) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         alertDetailsWlmSwiftPage.maximizeSection("Top Key Section");
-        if (alertDetailsWlmSwiftPage.isElementPresent("Bottom Key Action Section")) {
-            assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(buttonText)).isFalse();
-        }
-        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayedOnTopSection(buttonText)).isFalse();
+        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(buttonText)).isFalse();
     }
 
     @When("^I open the first not locked alert without provided outcomes from the search results list$")
@@ -1038,8 +1032,7 @@ public class StepDefs {
     }
 
     @When("^I search for an alert by previously stored alert identifier$")
-    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifier() {
+    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifier() throws Exception {
         allAlertsPage.searchForAnAlertByAlreadyStoredIdWlmView();
     }
-
 }

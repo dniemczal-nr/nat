@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@SMBD" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0422
+#mvn clean verify -Dtags="@SMBDProcessing" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0422
 
 @13
 @AML
@@ -27,7 +27,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
       | CB01d Transactions to or from countries known for corruption | EBE000320-535_UQ_ACCT_CB01d_01 | Weekly            | 1     |
     When I search for the customer: "EBE000320-535_RF_CUST_CB01d_01" and I click on the value in Name column to go to EIM: Customer screen
     And I open the Alerts tab
-    And I click on the Alert Identifier value with description "CB01e" to open alert displayed on the list
+    And I click on the Alert Identifier value with description "CB01" to open alert displayed on the list
     Then I can see the following detection in Alert Score section:
       | Time Period | Scenario Name                                                | Account ID                     |
       | Weekly      | CB01d Transactions to or from countries known for corruption | EBE000320-535_RF_ACCT_CB01d_01 |

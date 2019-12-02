@@ -10,7 +10,10 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -18,48 +21,46 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return new AllAlertsPage().get();
     }
 
-    @FindBy(id = "Search")
+    @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(id = "EIM_AlertsSearch__DOMAIN_ID")
+    @FindBy(xpath = "//select[contains(@id, \"EIM_AlertsSearch__DOMAIN_ID\")]")
     private WebElement typeSubTypeDropDown;
 
-    @FindBy(id = "WLM_AlertsSearch__DOMAIN_ID")
+    @FindBy(xpath = "//select[contains(@id, \"WLM_AlertsSearch__DOMAIN_ID\")]")
     private WebElement typeSubTypeDropDownWLM;
 
-    @FindBy(id = "EIM_AlertsSearch__SOURCE_SYSTEM")
+    @FindBy(xpath = "//select[contains(@id, \"EIM_AlertsSearch__SOURCE_SYSTEM\")]")
     private WebElement alertSourceDropDown;
 
-    @FindBy(id = "WLM_AlertsSearch__SOURCE_SYSTEM")
+    @FindBy(xpath = "//select[contains(@id, \"WLM_AlertsSearch__SOURCE_SYSTEM\")]")
     private WebElement alertSourceDropDownWLM;
 
-    @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
+    @FindBy(xpath = "//select[contains(@id, \"EIM_AlertsSearch__ORGUNIT_ID\")]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(id = "WLM_AlertsSearch__ORGUNIT_ID")
-    private WebElement organizationUnitDropDownWLM;
-
-    @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
+    @FindBy(xpath = "//input[contains(@id, \"EIM_AlertsSearch__EIM_SMAlertScenario\")]")
     private WebElement scenarioTextbox;
 
-    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
+    @FindBy(xpath = "//a[contains(@id, \"EIM__AllAlerts_SupplementaryAttr\")]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(id = "WLM_AlertsSearch_SupplementaryAttr_Static")
+    @FindBy(xpath = "//a[contains(@id, \"WLM_AlertsSearch_SupplementaryAttr\")]")
     private WebElement getSupplementaryAttributesLabelWLM;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_spanicon")
+    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert\")]")
     private WebElement viewButton;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
+    @FindBy(xpath = "//span[contains(@class, \"ddbutton_menu  iconbutton iconbuttonTopLevel\")]//a[contains"
+            + "(@id, \"dd_icon\")]")
     private WebElement showPossibleViewsButton;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_ContextSwitch_Alert1_"
-            + "spanicon")
+    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_"
+            + "Item_ContextSwitch_Alert\")]")
     private WebElement genericViewButton;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_Item_ContextSwitch_Alert100"
-            + "_spanicon")
+    @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertWLM_ContextSwitch_Alert_WLMEIM_Toolbar_"
+            + "Item_ContextSwitch_Alert\")]")
     private WebElement watchListManagerViewButton;
 
     @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
@@ -74,19 +75,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_AlertID")
     private WebElement wlmAlertIdTextBox;
 
-    @FindBy(id = "EIM_AlertsSearch__ACTIVE_FLAG")
+    @FindBy(xpath = "//select[contains(@id,\"EIM_AlertsSearch__ACTIVE_FLAG\")]")
     private WebElement activeInactiveDropDown;
 
-    @FindBy(id = "WLM_AlertsSearch__ACTIVE_FLAG")
+    @FindBy(xpath = "//select[contains(@id,\"WLM_AlertsSearch__ACTIVE_FLAG\")]")
     private WebElement activeInactiveDropDownWLM;
 
-    @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
+    @FindBy(xpath = "//select[contains(@id,\"EIM_AlertsSearch__STATUS_ID\")]")
     private WebElement statusDropDown;
 
-    @FindBy(id = "WLM_AlertsSearch__STATUS_ID")
+    @FindBy(xpath = "//select[contains(@id,\"WLM_AlertsSearch__STATUS_ID\")]")
     private WebElement statusDropDownWLM;
 
-    @FindBy(id = "WLM_AlertsSearch__AT_DATASOURCE_ID")
+    @FindBy(xpath = "//select[contains(@id,\"WLM_AlertsSearch__AT_DATASOURCE_ID\")]")
     private WebElement dataSourceDropDownWLM;
 
     @FindBy(xpath = "//table[contains(@id,\"EIM_AlertsSearchResult_interactiveListTable\")]/tbody")
@@ -113,66 +114,65 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//table[contains(@id,\"EIM_AlertsSearchResult_interactiveListTable_processing\")]")
     private WebElement processingFieldGeneric;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"NORD_EIM_AlertsSearchResultEIM_Nutto_MyAlertCreateNewCaseLinkAlert\")]")
     private WebElement linkToANewCaseButtonGeneric;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_LinkToExistingCase_27_spanicon")
-    private WebElement linkToAnExistingCaseButtonGeneric;
-
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_LinkAlertToCurrentCase_16_spanicon")
-    private WebElement linkToTheCurrentCaseButtonGeneric;
-
-    @FindBy(id = "EIM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon")
-    private WebElement addNoteButtonGeneric;
-
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_Email_33_spanicon")
-    private WebElement sendEmailButtonGeneric;
-
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon")
-    private WebElement sendNotificationButtonGeneric;
-
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_CreateNewTask_34_spanicon")
-    private WebElement createNewTaskButtonGeneric;
-
-    @FindBy(id = "WLM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_350_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"NORDWLM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert\")]")
     private WebElement linkToANewCaseButtonWlm;
 
-    @FindBy(id = "WLM_AlertsSearchResultsEIM_MyAlert_LinkToExistingCase_270_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"NORD_EIM_AlertsSearchResultEIM_MyAlert_LinkToExistingCase\")]")
+    private WebElement linkToAnExistingCaseButtonGeneric;
+
+    @FindBy(xpath = "//span[contains(@id,\"NORDWLM_AlertsSearchResultsEIM_MyAlert_LinkToExistingCase\")]")
     private WebElement linkToAnExistingCaseButtonWlm;
 
-    @FindBy(id = "WLM_AlertsSearchResultsEIM_LinkAlertToCurrentCase_160_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"NORD_EIM_AlertsSearchResultEIM_LinkAlertToCurrentCase\")]")
+    private WebElement linkToTheCurrentCaseButtonGeneric;
+
+    @FindBy(xpath = "//span[contains(@id,\"NORDWLM_AlertsSearchResultsEIM_LinkAlertToCurrentCase\")]")
     private WebElement linkToTheCurrentCaseButtonWlm;
 
-    @FindBy(id = "NORDWLM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"NORD_EIM_AlertsSearchResultEIM__AlertsList_AddNote_Popup\")]")
+    private WebElement addNoteButtonGeneric;
+
+    @FindBy(xpath = "//span[contains(@id,\"NORDWLM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup\")]")
     private WebElement addNoteButtonWlm;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon")
-    private WebElement sendNotificationButtonWlm;
+    @FindBy(xpath = "//span[contains(@id,\"NORD_EIM_AlertsSearchResultEIM_MyAlert_Email\")]")
+    private WebElement sendEmailButtonGeneric;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_MyAlert_Email_33_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"NORDWLM_AlertsSearchResultsEIM_MyAlert_Email\")]")
     private WebElement sendEmailButtonWlm;
 
-    @FindBy(id = "EIM_AlertsSearchResultsEIM_CreateNewTask_34_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"NORD_EIM_AlertsSearchResultEIM_AlertSearchNotify\")]")
+    private WebElement sendNotificationButtonGeneric;
+
+    @FindBy(xpath = "//span[contains(@id,\"NORDWLM_AlertsSearchResultsEIM_AlertSearchNotify\")]")
+    private WebElement sendNotificationButtonWlm;
+
+    @FindBy(xpath = "//span[contains(@id,\"NORD_EIM_AlertsSearchResultEIM_CreateNewTask\")]")
+    private WebElement createNewTaskButtonGeneric;
+
+    @FindBy(xpath = "//span[contains(@id,\"NORDWLM_AlertsSearchResultsEIM_CreateNewTask\")]")
     private WebElement createNewTaskButtonWlm;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683_button50_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1683\")]")
     private WebElement myCasesButtonToolbar;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button20_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1684\")]")
     private WebElement createNewCaseButtonToolbar;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon")
-    private WebElement myAlertsButtonToolbar;
-
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685\")]")
     private WebElement myTasksButtonToolbar;
 
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon")
-    private WebElement myNotificationsButtonToolbar;
-
-    @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686_button30_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1686\")]")
     private WebElement createNewAlertButtonToolbar;
 
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688\")]")
+    private WebElement myAlertsButtonToolbar;
+
+    @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690\")]")
+    private WebElement myNotificationsButtonToolbar;
     @FindBy(xpath = "//td[contains(@id,\"WLM_AlertsSearchResults_interactiveListTable_WLM_MessageIDSearch_"
             + "filterCell\")]")
     private WebElement messageIdTextBoxWLM;
@@ -192,6 +192,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waitForProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return alertsTable.findElements(By.xpath(".//tr"));
+    }
+
+    public boolean isAnyAlertDisplayed() {
+        WebElement alertsTable = getAlertsTableByView(getActualViewName());
+        waitForProcessingToFinish();
+        waits.waitForElementVisibility(alertsTable);
+        return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"ALERT_IDENTIFIER\")]/a"));
     }
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
@@ -524,7 +531,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void checkAlertsUnlockedNotAssignedToGivenAssignee(String assigneeName, int numberOfAlerts) {
         waitForProcessingToFinish();
-        scenarioDataContainer.putValue("numberOfAlerts", Integer.toString(numberOfAlerts));
+        scenarioDataContainer.putValue(numberOfAlertsUsed, Integer.toString(numberOfAlerts));
         for (int i = 0; i < numberOfAlerts; i++) {
             checkAlertUnlockedNotAssignedToGivenAssignee(assigneeName);
         }
@@ -555,15 +562,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         action.click();
     }
 
-    public void saveCheckedAlertsId() {
-        int alerts = Integer.parseInt(scenarioDataContainer.getValue("numberOfAlerts"));
+    public void saveCheckedAlertsId() throws Exception {
+        int alerts = Integer.parseInt(scenarioDataContainer.getValue(numberOfAlertsUsed));
         List<WebElement> checkedRows = listOfCheckedRows();
+        List<String> checkedAlertsIds = new LinkedList<>();
         Collections.reverse(checkedRows);
         while (alerts > 0) {
             for (WebElement checkedRow : checkedRows) {
-                System.out.println(checkedRow.findElement(By.xpath(".//td[3]")).getText());
-                scenarioDataContainer.putValue("checkedAlertId" + alerts,
-                        checkedRow.findElement(By.xpath(".//td[3]")).getText());
+                checkedAlertsIds.add(checkedRow.findElement(By.xpath(".//td[3]")).getText());
                 alerts -= 1;
             }
             if (alerts > 0) {
@@ -573,13 +579,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 Collections.reverse(checkedRows);
             }
         }
+        scenarioDataContainer.putValue(alertsIds, checkedAlertsIds);
     }
 
     private List<WebElement> listOfCheckedRows() {
         return driver.findElements(By.xpath("//tr[contains(@class,\"DTTT_selected selected\")]"));
     }
 
-    public String getAssignedAlertAssignee(String alertId) {
+    public String getUserAssignedToAlert(String alertId) {
         String viewName = getActualViewName();
         WebElement alertsTable = getAlertsTableByView(viewName);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
@@ -659,9 +666,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return isPresent;
     }
 
-    public void searchForAnAlertByAlreadyStoredIdWlmView() {
+    public void searchForAnAlertByAlreadyStoredIdWlmView() throws Exception {
         waits.waitForElementVisibility(typeSubTypeDropDownWLM);
-        wlmAlertIdTextBox.sendKeys(ScenarioDataContainer.getInstance().getValue("alertID"));
+        wlmAlertIdTextBox.sendKeys(ScenarioDataContainer.getInstance().getValue(alertId));
         selectElementByVisibleText(activeInactiveDropDownWLM, "");
         selectElementByVisibleText(typeSubTypeDropDownWLM, "");
         selectElementByVisibleText(alertSourceDropDownWLM, "");

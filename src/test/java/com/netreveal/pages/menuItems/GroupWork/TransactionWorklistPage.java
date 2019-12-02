@@ -17,21 +17,27 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
     private WebElement maximiseAndMinimiseButton;
 
+    @FindBy(xpath = "//div[contains(@id, \"outerSectionWLM_AlertDetailsMessageDetails_EimInt\")]")
+    private WebElement messageDetailsSection;
+
+    @FindBy(xpath = "//div[contains(@id, \"outerSectionWLM_AlertDetailsAllMatches_EimInt\")]")
+    private WebElement getAllMatchesSection;
+
     @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
     private WebElement messageTextField;
 
-    @FindBy(id = "WLM_TransactionWorklist_Parameters__WLM_Work_TransRef_EimInt_v46")
+    @FindBy(xpath = "//input[contains(@id, \"WLM_TransactionWorklist_Parameters__WLM_Work_TransRef_EimInt\")]")
     private WebElement transactionReferenceField;
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
-            + "//span[@class='platformHighlighted']")
+    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+            + "(@id, \"interactiveListTable\")]//span[@class=\"platformHighlighted\"]")
     private WebElement highlightedText;
 
-    @FindBy(xpath = "//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
-            + "//span[@class=' CHECK_NAME']")
+    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+            + "(@id, \"interactiveListTable\")]//td[contains(@class, \"CHECK_NAME\")]")
     private WebElement alertDetailsCheckName;
 
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable")
@@ -43,7 +49,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_next")
     private WebElement nextPage;
 
-    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable")
+    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+            + "(@id, \"interactiveListTable\")]")
     private WebElement allMatchesSection;
 
     @FindBy(id = "Send_spanicon")
@@ -64,8 +71,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         waits.waitForElementVisibility(alertsSearchResultsTable);
         waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
         return alertsSearchResultsTable.findElements(By
-                .xpath("//table[@id='WLM_TransactionWorklist_SelectedTransactions_interactiveListTable']"
-                        + "//td[@class=' REFERENCE']"));
+                .xpath("//table[@id=\"WLM_TransactionWorklist_SelectedTransactions_interactiveListTable\"]"
+                        + "//td[@class=\" REFERENCE\"]"));
     }
 
     public void clickSearchedRealTimeAlertHyperlink(String transactionReference) throws SQLException {
@@ -85,16 +92,17 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public List<WebElement> getListOfCheckNameFieldValues() {
+        utils.maximiseSection(getAllMatchesSection);
         waits.waitForElementVisibility(highlightedText);
         return allMatchesSection.findElements(By
-                .xpath("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
-                        + "//td[@class=' CHECK_NAME']"));
+                .xpath("//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+                        + "(@id, \"interactiveListTable\")]//td[contains(@class, \"CHECK_NAME\")]"));
     }
 
     public List<WebElement> getListOfMatchDataFieldValues() {
         waits.waitForElementVisibility(highlightedText);
         return allMatchesSection.findElements(By
-                .xpath("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']"
-                        + "//span[@class='platformHighlighted']"));
+                .xpath("//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+                        + "(@id, \"interactiveListTable\")]//span[@class='platformHighlighted']"));
     }
 }

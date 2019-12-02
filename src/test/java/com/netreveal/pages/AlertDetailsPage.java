@@ -5,6 +5,9 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+import static com.netreveal.support.ScenarioDataContainer.Property.alertStatus;
+
 public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends CommonNetRevealPage<T> {
 
     public static AlertDetailsPage initAlertDetailsPage() {
@@ -60,11 +63,11 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public abstract void maximizeSection(String section);
 
     public void saveAlertsId() {
-        scenarioDataContainer.putValue("alertID", getAlertsId());
+        scenarioDataContainer.putValue(alertId, getAlertsId());
     }
 
     public void saveAlertsStatus() {
-        scenarioDataContainer.putValue("alertStatus", getAlertsStatus());
+        scenarioDataContainer.putValue(alertStatus, getAlertsStatus());
     }
 
     void waitForProcessingToFinish() {

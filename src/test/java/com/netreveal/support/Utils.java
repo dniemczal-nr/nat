@@ -41,7 +41,6 @@ import javax.xml.xpath.XPathFactory;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
-
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -49,9 +48,6 @@ public class Utils extends BasePage<Utils> {
     private Waits waits = new Waits();
 
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
-
-    public Utils() {
-    }
 
     public String getVariable(String variable) {
         return replacementContainer.get(variable);
