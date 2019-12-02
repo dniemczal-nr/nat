@@ -1026,13 +1026,13 @@ public class StepDefs {
         alertDetailsAmlPage.assignFillMandatoryFields();
     }
 
-    @When("^I store alert identifier$")
-    public void iStoreAlertIdentifier() {
+    @When("^I store alert identifier on Alert Details screen$")
+    public void iStoreAlertIdentifierOnAlertDetailsScreen() {
         alertDetailsPage.saveAlertsId();
     }
 
-    @When("^I search for an alert by previously stored alert identifier$")
-    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifier() throws Exception {
+    @When("^I search for an alert by previously stored alert identifier on All Alerts screen$")
+    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifierOnAllAlertsScreen() throws Exception {
         allAlertsPage.searchForAnAlertByAlreadyStoredIdWlmView();
     }
 }
