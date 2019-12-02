@@ -10,7 +10,6 @@ Feature: CDD Shared Lists Access
   Background:
     Given I open NetReveal Environment
 
-  @FromAXAWithLove
   @FistfulOfCommits
   @TESTAUTOAI-286
   @AXAGC-51

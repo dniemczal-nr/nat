@@ -1472,8 +1472,8 @@ public class StepDefs {
         assignAlertSendEmailPage.clickSendButton();
     }
 
-    @Then("^I assert that workflow action is completed successfully$")
-    public void iAssertThatWorkflowActionIsCompletedSuccessfully() {
+    @Then("^I assert that workflow action is completed successfully on All Alerts page$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnAllAlertsPage() {
         assertThat(allAlertsPage.isWorkflowActionSuccessPresent()).isTrue();
     }
 
