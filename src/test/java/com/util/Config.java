@@ -123,4 +123,36 @@ public class Config {
     public static String getUserDataQaTestUserPassword() {
         return getProperty(sUserDataQaTestUserPassword, false);
     }
+
+    public static String getUserDataTestAsiaAmlInvUsername() { return getProperty(sUserDataTestAsiaAmlInvUsername, false); }
+
+    public static String getUserDataTestAsiaAmlInvPassword() { return getProperty(sUserDataTestAsiaAmlInvPassword, false); }
+
+    public static String getUserDataTestAsiaAmlSupUsername() { return getProperty(sUserDataTestAsiaAmlSupUsername, false); }
+
+    public static String getUserDataTestAsiaAmlSupPassword() { return getProperty(sUserDataTestAsiaAmlSupPassword, false); }
+
+    public static String getUserDataTestAsiaCddInvUsername() { return getProperty(sUserDataTestAsiaCddInvUsername, false); }
+
+    public static String getUserDataTestAsiaCddInvPassword() { return getProperty(sUserDataTestAsiaCddInvPassword, false); }
+
+    public static String getUserDataTestAsiaCddSupUsername()  { return getProperty(sUserDataTestAsiaCddSupUsername, false); }
+
+    public static String getUserDataTestAsiaCddSupPassword()  { return getProperty(sUserDataTestAsiaCddSupPassword, false); }
+
+    public static String getUserDataTestGlobalAdminUsername() { return getProperty(sUserDataTestGlobalAdminUsername, false); }
+
+    public static String getUserDataTestGlobalAdminPassword() { return getProperty(sUserDataTestGlobalAdminPassword, false); }
+
+    public static String getUserDataTestAsiaUserAdminUsername() { return getProperty(sUserDataTestAsiaUserAdminUsername, false); }
+
+    public static String getUserDataTestAsiaUserAdminPassword() { return getProperty(sUserDataTestAsiaUserAdminPassword, false); }
+
+    public static String getUserDataTestAsiaInvestigatorWlmUsername() { return getProperty(sUserDataTestAsiaInvestigatorWlmUsername, false); }
+
+    public static String getUserDataTestAsiaInvestigatorWlmPassword() { return getProperty(sUserDataTestAsiaInvestigatorWlmPassword, false); }
+
+    public static String getUserDataTestAsiaWlmSupUsername() { return getProperty(sUserDataTestAsiaWlmSupUsername, false); }
+
+    public static String getUserDataTestAsiaWlmSupPassword() { return getProperty(sUserDataTestAsiaWlmSupPassword, false); }
 }
