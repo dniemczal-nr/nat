@@ -8,10 +8,10 @@ import java.util.List;
 
 public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlManualPage> {
 
-    @FindBy(xpath = "//div[contains(@class, 'success')]")
+    @FindBy(xpath = "//div[contains(@class, \"success\")]")
     private WebElement successLabel;
 
-    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_EIM_SMAlertSummary_Identifier')]")
+    @FindBy(xpath = "//span[contains(@class, \"pairRight fieldspan_AML__AlertIdentifier_RO\")]")
     private WebElement alertId;
 
     @FindBy(id = "AML__PeopleAndDates_RO_v32")
@@ -34,8 +34,8 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     }
 
     private void openPeopleAndDatesSection() {
-        if (utils.isElementPresent(By.xpath("//*[@id=\"AML__PeopleAndDates_RO_v32\"]"
-                + "//img[(contains(@src, 'minus'))]"))) {
+        if (utils.isElementPresent(By.xpath("//a[contains(@id,\"AML__PeopleAndDates_RO_v32\")]"
+                + "//img[(contains(@src, \"plus\"))]"))) {
             peopleAndDatesDivider.click();
         }
     }
