@@ -28,4 +28,10 @@ public class Constants {
     public static final String sUserDataSmAdminPassword = "userDataSmAdminPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
+
+    public static final String serverQAHostName = "10.227.7.247";
+    public static final String serverQAPortKey = "22";
+    public static final String serverQAUserName = "centos";
+    public static final String serverQAPassword = "norkom098";
+    public static final String serverKnownHostsSSHKeys = "/resources/config/known_hosts";
 }

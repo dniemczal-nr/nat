@@ -27,6 +27,7 @@ import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
 import com.netreveal.support.DatabaseOperations;
+import com.netreveal.support.ServerOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -45,6 +46,8 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
+import static com.util.Constants.sDefaultAppHostname;
+import static com.util.Constants.sDefaultAppPort;
 
 public class StepDefs {
     private AccountDetailsPage accountDetailsPage;
@@ -92,6 +95,7 @@ public class StepDefs {
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
+    private ServerOperations serverOperations;
     private SharedListsManagementPage sharedListsManagementPage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
@@ -1876,5 +1880,11 @@ public class StepDefs {
     @Then("^I assert that Operation button is present on Alert Details page$")
     public void iAssertThatOperationsButtonIsPresentOnAlertDetailsPage() {
         assertThat(alertDetailsPage.isOperationButtonPresent()).isTrue();
+    }
+
+    @Then("^I assert that file from server confirms e-mail was sent$")
+    public void iAssertThatFileFromServerConfirmsEMailWasSent() {
+        serverOperations.configureAuthentication("centos", System.getProperty(sDefaultAppHostname),
+                Integer.getInteger(System.getProperty(sDefaultAppPort)));
     }
 }
