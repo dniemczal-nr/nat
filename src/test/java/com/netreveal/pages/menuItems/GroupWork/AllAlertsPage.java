@@ -659,10 +659,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return isPresent;
     }
 
-    public void searchForAnAlertByAlreadyStoredIdWlmView(String active) {
+    public void searchForAnAlertByAlreadyStoredIdWlmView() {
         waits.waitForElementVisibility(typeSubTypeDropDownWLM);
         wlmAlertIdTextBox.sendKeys(ScenarioDataContainer.getInstance().getValue("alertID"));
-        selectElementByVisibleText(activeInactiveDropDownWLM, active);
+        selectElementByVisibleText(activeInactiveDropDownWLM, "");
+        selectElementByVisibleText(typeSubTypeDropDownWLM, "");
+        selectElementByVisibleText(alertSourceDropDownWLM, "");
         searchButton.click();
     }
 }

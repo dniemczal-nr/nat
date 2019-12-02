@@ -1,9 +1,6 @@
-#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#mvn clean verify -Dtags="@20-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0623
+#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0599
 
 @20
-@WLM
-@Permissions
 @AlertDetailsScreen
 
 Feature: 20 Alert Details Screen
@@ -13,6 +10,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-1
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @Visibility
@@ -51,6 +50,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-2
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @Screens
@@ -83,6 +84,8 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Supervisor |
 
   @20-9
+  @WLM
+  @Permissions
   @Visibility
   @Screens
   @TssLevel1
@@ -120,6 +123,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-11
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @TssLevel1
@@ -161,6 +166,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-12
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @TssLevel1
@@ -202,6 +209,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-13
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @Workflows
@@ -243,6 +252,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-14
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @TssLevel1
@@ -296,6 +307,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-15
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @TssLevel1
@@ -332,6 +345,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-16
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @Permissions
@@ -364,3 +379,81 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    |
       | WLM Real-Time L1 Investigator 4-eyes Required |
+
+  @20-17
+  @AML
+  @NetReveal
+  @P1
+  @AlertDetailsScreen
+  @ActionCloseAsSuspicious
+  @ActionCloseAsNonSuspicious
+  @ChangingStatus
+  @Positive
+  @Functional
+  Scenario Outline: <Action> changes active Aml Suspicious Activity Alert status to <StatusAfter>
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                     |
+      | Created Between (From) | 01/01/2000                |
+      | Active/Inactive        | Active                    |
+      | Status                 | <StatusBefore>            |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "Assign" button
+    And I fill all mandatory fields on EIM: screen and click Save button
+    And I search for "admin lastname" Name in Find User section
+    And I select "admin lastname" from search results list in Matching Users section
+    And I click on link with text: "Alert Management"
+    And I store alert identifier
+    Then I see that "admin lastname" is displayed in Assigned To field
+    When I go to EIM: screen by clicking on "<Action>" button
+    And I fill all mandatory fields on EIM: screen and click Save button
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search for an alert by previously stored alert identifier
+    Then On All Alerts screen I see alert in status "<StatusAfter>"
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | Action                  | StatusBefore | StatusAfter           |
+      | Close as Suspicious     | New          | Closed Suspicious     |
+      | Close as Non Suspicious | New          | Closed Non Suspicious |
+
+  @20-18
+  @AML
+  @NetReveal
+  @P1
+  @AlertDetailsScreen
+  @ActionReopen
+  @ChangingStatus
+  @Positive
+  @Functional
+  Scenario Outline: <Action> changes inactive Aml Suspicious Activity Alert status to <Status>
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                     |
+      | Created Between (From) | 01/01/2000                |
+      | Active/Inactive        | Inactive                  |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+    And I open the first not locked alert from the search results list
+    And I click on link with text: "Alert Management"
+    And I store alert identifier
+    And I go to EIM: screen by clicking on "<Action>" button
+    And I fill all mandatory fields on EIM: screen and click Save button
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search for an alert by previously stored alert identifier
+    Then On All Alerts screen I see alert in status "<Status>"
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | Action | Status |
+      | Reopen | Triage |

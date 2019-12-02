@@ -832,8 +832,8 @@ public class StepDefs {
         assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
     }
 
-    @Then("^On All Alerts screen I see TSS alert in status \"(.*)\"$")
-    public void onAllAlertsScreenISeeTSSAlertInStatus(String status) {
+    @Then("^On All Alerts screen I see alert in status \"(.*)\"$")
+    public void onAllAlertsScreenISeeAlertInStatus(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
     }
@@ -1037,9 +1037,9 @@ public class StepDefs {
         alertDetailsPage.saveAlertsId();
     }
 
-    @When("^I search for an alert by previously stored alert identifier, \"(.*)\"$")
-    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifier(String active) {
-        allAlertsPage.searchForAnAlertByAlreadyStoredIdWlmView(active);
+    @When("^I search for an alert by previously stored alert identifier$")
+    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifier() {
+        allAlertsPage.searchForAnAlertByAlreadyStoredIdWlmView();
     }
 
 }
