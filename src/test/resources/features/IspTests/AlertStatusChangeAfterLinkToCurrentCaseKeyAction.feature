@@ -59,7 +59,7 @@ Feature: Change Alert Status - Link To Current Case KA
 
   @AML_ALERT_WORKFLOW_ACTION_20
     @AML_ALERT_WORKFLOW_ACTION_20_WITHOUT_PERMISSION_BUSINESS_GROUP
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
+  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -69,7 +69,7 @@ Feature: Change Alert Status - Link To Current Case KA
       | Alert Source  | SM                        |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
       | field         | value                     |
