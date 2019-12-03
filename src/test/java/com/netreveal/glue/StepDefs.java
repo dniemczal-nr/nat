@@ -1314,7 +1314,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that warning is displayed and Alert status is still \"(.*)\"$")
-    public void iAssertThatWarningIsDisplayedAndAlertStatusIsStill(String status)  {
+    public void iAssertThatWarningIsDisplayedAndAlertStatusIsStill(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
         assertThat(alertDetailsManualPage.isCorrectWaringPresent()).isTrue();
@@ -1369,5 +1369,69 @@ public class StepDefs {
                 System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
                 break;
         }
+    }
+
+    @Then("^I assert that I can not go to Alert Details Page by clicking Alert Identifier$")
+    public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifier() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAlertIdentifierHyperlinkPresent()).isFalse();
+    }
+
+    @When("^I select first alert and choose icon Close as Non Suspicious \\(Mass Action\\)$")
+    public void iSelectFirstAlertAndChooseIconCloseAsNonSuspiciousMassAction() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.chooseFirstAlertCheckBox();
+        alertDetailsManualPage.closeAlertAsNonSuspicious();
+        alertDetailsManualPage.fillCloseAsNonSuspiciousCommentSecion();
+        alertDetailsManualPage.clickSaveForCloseAsNonSuspicious();
+    }
+
+    @When("^I navigate to Related Alerts tab on Case Details Page$")
+    public void iNavigateToRelatedAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickOnRelatedAlertsTab();
+    }
+
+    @When("^I link first Alert to Current Case from Related Alerts tab on Case Details Page$")
+    public void iLinkFirstAlertToCurrentCaseFromRelatedAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickOnFirstCheckboxInRelatedAlertsTab();
+        caseDetailsPage.clickLinkAlertToCurrentCaseIcon();
+    }
+
+    @When("^I am getting Alert ID from first Alert in Related Alerts tab on Case Details Page$")
+    public void iAmGettingAlertIDFromFirstAlertInRelatedAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getAlertIdFromFirstAlertInRelatedAlertsTab();
+    }
+
+    @Then("^I assert that storage Alert is not displayed in Related Alerts Tab on Case Detail Page$")
+    public void iAssertThatStorageAlertIsNotDisplayedInRelatedAlertsTabOnCaseDetailPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isStoredAlerIdPresent()).isFalse();
+    }
+
+    @When("^I am going to Current Alerts tab$")
+    public void iAmGoingToCurrentAlertsTab() {
+        caseDetailsPage.clickCurrentAlertTab();
+    }
+
+    @Then("^I assert that storage Alert is displayed in Current Alerts Tab on Case Detail Page$")
+    public void iAssertThatStorageAlertIsDisplayedInCurrentAlertsTabOnCaseDetailPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isStoredAlerIdPresent()).isTrue();
+    }
+
+    @When("^I search Alert with specific Alert Identifier on Related Alerts Section on Case Details Page$")
+    public void iSearchAlertWithSpecificAlertIdentifierOnRelatedAlertsSectionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickOnSearchFieldInRelatedAlertsSection();
+        caseDetailsPage.provideStoredIdToSearchFieldInRelatedAlertsSection();
+    }
+
+    @When("^I open AML Alerts Tab on Alert Details Page$")
+    public void iOpenAmlAlertsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOpenAmlAlertsTab();
     }
 }
