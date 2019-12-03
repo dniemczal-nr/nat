@@ -5,6 +5,7 @@
 @NetrevealIsp
 @NetrevealIspBasePlatform
 @NetrevealIspMenuItems
+@Ignore
 
 Feature: NetReveal Menu Items test for Group Delegate
 

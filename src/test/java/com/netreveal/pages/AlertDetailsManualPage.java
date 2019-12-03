@@ -353,7 +353,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     return true;
                 }
                 break;
-
             default:
                 System.out.println("Action not found");
         }

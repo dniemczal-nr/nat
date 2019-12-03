@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterLinkToCurrentCaseKeyActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_20_WITHOUT_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -6,7 +6,7 @@
 @NetRevealIspAlerts
 @P3
 
-Feature: Change Case Status Per User
+Feature: Change Alert Status - Link To Current Case KA
 
   Background:
     Given I open NetReveal Environment
@@ -45,7 +45,6 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
-    And I am on Alert Details Page
     Then I assert that I am not able to select key action type: "Link to Current Case" for Alert
 
     Examples:
@@ -56,6 +55,32 @@ Feature: Change Case Status Per User
       | reviewer                       |
       | quality_assurance              |
       | quality_assurance_local        |
+
+
+  @AML_ALERT_WORKFLOW_ACTION_20
+    @AML_ALERT_WORKFLOW_ACTION_20_WITHOUT_PERMISSION_BUSINESS_GROUP
+  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value                     |
+      | Type/Sub-Type | AML - Suspicious Activity |
+      | Alert Source  | SM                        |
+    And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
+    Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value                     |
+      | Type/Sub-Type | AML - Suspicious Activity |
+      | Alert Source  | MANUAL                    |
+    And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    Then I assert that I am not able to select key action type: "Link to Current Case" for Alert
+
+    Examples:
+      | user                           |
       | relationship_manager           |
       | assistant_relationship_manager |
       | general_manager                |
