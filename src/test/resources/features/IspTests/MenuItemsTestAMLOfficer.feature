@@ -6,6 +6,7 @@
 @NetrevealIspBasePlatform
 @NetrevealIspMenuItems
 @Officer
+@Ignore
 
 Feature: NetReveal Menu Items test for AML Officer
 

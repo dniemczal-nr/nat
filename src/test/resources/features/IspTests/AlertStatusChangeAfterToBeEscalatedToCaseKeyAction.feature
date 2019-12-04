@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterToBeEscalatedToCaseKeyActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_09_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity

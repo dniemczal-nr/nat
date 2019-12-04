@@ -6,6 +6,7 @@
 @NetrevealIspBasePlatform
 @NetrevealIspMenuItems
 @Analyst
+@Ignore
 
 Feature: NetReveal Menu Items test for AML Analyst
 

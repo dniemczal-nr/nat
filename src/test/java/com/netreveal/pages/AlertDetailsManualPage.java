@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -39,6 +40,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
     private WebElement closeAsNonSuspicious;
+
+    @FindBy(xpath = "//span[contains(text(),'Reopen')]")
+    private WebElement reopen;
+
+    @FindBy(xpath = "//span[contains(text(),'Unlink')]")
+    private WebElement unlink;
 
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30_dd_icon")
     private WebElement entitiesButton;
@@ -116,6 +123,33 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
+    @FindBy(xpath = "(//input[@name='checkedRow3212'])[1]")
+    private WebElement checkboxButtonOnOpenAmlAlertsSection;
+
+    @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLAlertsCloseAsNonSuspiciousAML_OpenAMLALertsKey"
+            + "Actions10_spanicon")
+    private WebElement closeAsNonSuspiciousTab;
+
+    private static final String sKeyActionTabIdString = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLALertsKey"
+            + "Actions100_dd_icon";
+    @FindBy(id = sKeyActionTabIdString)
+    private WebElement keyActionTab;
+
+    @FindBy(id = "AML__CloseAsNonSuspiciousPopUp__AML_Comment_v45")
+    private WebElement closeAsNonSuspiciousCommentField;
+
+    @FindBy(id = "AML__CloseAsNonSuspiciousPopUpAML__CloseAsNonSuspiciousSave10_spanicon")
+    private WebElement saveForCloseAsNonSuspicious;
+
+    @FindBy(id = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstAlert;
+
+    @FindBy(xpath = "(//ul[@id=\"ui-id-2\"]/li[@class=\"ui-menu-item\"]/a[contains(text(),'New')]")
+    private WebElement statusNewFromListExpander;
+
+    @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45tab")
+    private WebElement openAmlAlertsTab;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -173,6 +207,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "close as non suspicious":
                 waits.waitForElementToBeClickableAndClick(closeAsNonSuspicious);
+                break;
+            case "reopen":
+                waits.waitForElementToBeClickableAndClick(reopen);
+                break;
+            case "unlink":
+                waits.waitForElementToBeClickableAndClick(unlink);
                 break;
             default:
                 System.out.println("Action not found");
@@ -313,7 +353,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     return true;
                 }
                 break;
-
             default:
                 System.out.println("Action not found");
         }
@@ -326,5 +365,43 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isCorrectWaringPresent() {
         return utils.isElementPresent(warning);
+    }
+
+    public void chooseFirstAlertCheckBox() {
+        waits.waitForElementToBeClickableAndClick(checkboxButtonOnOpenAmlAlertsSection);
+    }
+
+    public void closeAlertAsNonSuspicious() {
+        selectOverlapFromKeyActionTab(closeAsNonSuspiciousTab);
+    }
+
+    private void selectOverlapFromKeyActionTab(WebElement action) {
+        waits.waitForElementToBeClickable(keyActionTab);
+        new Actions(driver)
+                .moveToElement(driver.findElement(By.id(sKeyActionTabIdString)))
+                .click(action)
+                .build().perform();
+    }
+
+    public void fillCloseAsNonSuspiciousCommentSecion() {
+        waits.waitForElementVisibility(closeAsNonSuspiciousCommentField);
+        closeAsNonSuspiciousCommentField.sendKeys("BEAST comment");
+    }
+
+    public void clickSaveForCloseAsNonSuspicious() {
+        waits.waitForElementToBeClickableAndClick(saveForCloseAsNonSuspicious);
+    }
+
+    public void getAlertIdAlertIdentifier() {
+        String alertId = firstAlert.getText();
+        scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    public void selectStatusNewFromStaustList() {
+        waits.waitForElementToBeClickableAndClick(statusNewFromListExpander);
+    }
+
+    public void clickOpenAmlAlertsTab() {
+        waits.waitForElementToBeClickableAndClick(openAmlAlertsTab);
     }
 }

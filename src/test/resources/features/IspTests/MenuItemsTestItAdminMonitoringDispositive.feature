@@ -6,6 +6,7 @@
 @NetrevealIspBasePlatform
 @NetrevealIspMenuItems
 @Monitoring
+@Ignore
 
 Feature: NetReveal Menu Items test for IT admin monitoring/dispositive
 
