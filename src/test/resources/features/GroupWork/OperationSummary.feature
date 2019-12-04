@@ -14,7 +14,6 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-  @ignore
   @FromAXAWithLove
   @TESTAUTOAI-301
   @AXAGC-187
@@ -98,7 +97,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I am on Main Menu
     And I am logging out
 
-  @ignore
+
   @FromAXAWithLove
   @TESTAUTOAI-303
   @AXAGC-187
