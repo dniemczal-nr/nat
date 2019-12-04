@@ -1,10 +1,11 @@
-#mvn clean verify -Dtags="@NetrevealIspBasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@Governance2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetrevealIsp
 @NetrevealIspBasePlatform
 @NetrevealIspMenuItems
+@Governance2
 
 Feature: NetReveal Menu Items test for AML Governance2
 
@@ -19,7 +20,7 @@ Feature: NetReveal Menu Items test for AML Governance2
 
     Examples:
       | page                                                                      | title                                      |
-      | My Work->Home                                                             | EIM                                        |
+      | My Work->Home                                                             | ISP HomePage                               |
       | My Work->My Notifications->Inbox                                          | EIM: Notifications                         |
       | My Work->My Notifications->Sent Items                                     | EIM: Notifications                         |
       | Group Work->All Alerts                                                    | EIM: Search Alerts                         |
@@ -53,7 +54,7 @@ Feature: NetReveal Menu Items test for AML Governance2
       | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                               |
       | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                         |
       | Administration->Queuing and Routing->Reload Configuration                 |                                            |
-      | Optimization->AML Optimization->Detection Analysis                        |AML Optimization : Detection Analysis       |
-      | Optimization->AML Optimization->Scenario Analysis                         |AML Optimization : Scenario Analysis        |
-      | Optimization->AML Optimization->Parameter Optimization                    |Parameter Optimization                      |
-      | Optimization->AML Optimization->Simulation                                |AML Optimization: Simulation                |
+      | Optimization->AML Optimization->Detection Analysis                        | AML Optimization : Detection Analysis      |
+      | Optimization->AML Optimization->Scenario Analysis                         | AML Optimization : Scenario Analysis       |
+      | Optimization->AML Optimization->Parameter Optimization                    | Parameter Optimization                     |
+      | Optimization->AML Optimization->Simulation                                | AML Optimization: Simulation               |

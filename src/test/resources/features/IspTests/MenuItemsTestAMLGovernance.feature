@@ -1,10 +1,11 @@
-#mvn clean verify -Dtags="@NetrevealIspBasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@Governance" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetrevealIsp
 @NetrevealIspBasePlatform
 @NetrevealIspMenuItems
+@Governance
 
 Feature: NetReveal Menu Items test for AML Governance/Audit
 
@@ -19,7 +20,7 @@ Feature: NetReveal Menu Items test for AML Governance/Audit
 
     Examples:
       | page                                                                      | title                                      |
-      | My Work->Home                                                             | EIM                                        |
+      | My Work->Home                                                             | ISP HomePage                               |
       | My Work->My Notifications->Inbox                                          | EIM: Notifications                         |
       | My Work->My Notifications->Sent Items                                     | EIM: Notifications                         |
       | Group Work->All Alerts                                                    | EIM: Search Alerts                         |

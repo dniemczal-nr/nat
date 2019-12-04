@@ -1,10 +1,11 @@
-#mvn clean verify -Dtags="@NetrevealIspBasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@Officer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetrevealIsp
 @NetrevealIspBasePlatform
 @NetrevealIspMenuItems
+@Officer
 
 Feature: NetReveal Menu Items test for AML Officer
 
@@ -19,7 +20,7 @@ Feature: NetReveal Menu Items test for AML Officer
 
     Examples:
       | page                                         | title                        |
-      | My Work->Home                                | EIM                          |
+      | My Work->Home                                | ISP HomePage                 |
       | My Work->My Alerts->My Active Alerts         | EIM: My Alerts               |
       | My Work->My Alerts->Create Alert             | EIM: Create Alert            |
       | My Work->Get Next Alert                      |                              |
