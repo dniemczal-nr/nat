@@ -135,7 +135,7 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
 
     private String appendTwoStrings(DataTable dataTable) {
         List<String> listOfStrings = new ArrayList<>(dataTable.asList(String.class));
-        return listOfStrings.get(0) + listOfStrings.get(1);
+        return listOfStrings.get(0) + " " + listOfStrings.get(1);
     }
 
     public boolean checkContentOfHintField(DataTable dataTable) {
