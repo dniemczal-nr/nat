@@ -9,9 +9,9 @@
 Feature: E-mail notification workflow action
 
   Background:
-    Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
+#    Given I open NetReveal Environment
+#    When I log into NetReveal as "admin"
+#    And I am on Main Menu
 
   @AXAGC-195
   @TESTAUTOAI-286
@@ -33,3 +33,7 @@ Feature: E-mail notification workflow action
     And I assert that file from server confirms e-mail was sent
     And I am on Main Menu
     And I am logging out
+
+    @servertest
+    Scenario:
+    Then I assert that file from server confirms e-mail was sent

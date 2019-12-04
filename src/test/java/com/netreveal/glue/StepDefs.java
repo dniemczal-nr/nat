@@ -46,8 +46,6 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
-import static com.util.Constants.sDefaultAppHostname;
-import static com.util.Constants.sDefaultAppPort;
 
 public class StepDefs {
     private AccountDetailsPage accountDetailsPage;
@@ -1916,7 +1914,7 @@ public class StepDefs {
 
     @Then("^I assert that file from server confirms e-mail was sent$")
     public void iAssertThatFileFromServerConfirmsEMailWasSent() {
-        serverOperations.configureAuthentication("centos", System.getProperty(sDefaultAppHostname),
-                Integer.getInteger(System.getProperty(sDefaultAppPort)));
+        serverOperations = new ServerOperations();
+        serverOperations.connectToRemoteHostAndExecuteCommand(serverOperations.configureAuthentication());
     }
 }
