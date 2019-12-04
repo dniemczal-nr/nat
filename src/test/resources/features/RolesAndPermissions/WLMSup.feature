@@ -7,6 +7,7 @@
 @NetRevealSanity
 @P1
 @MenuItemsAccess
+@UserRolesAccess
 
 Feature: NetReveal Menu Items test
 
