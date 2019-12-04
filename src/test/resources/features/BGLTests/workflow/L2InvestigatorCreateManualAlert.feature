@@ -5,7 +5,6 @@
 @BGLN
 @workflow
 @EBE000407-173
-@ok
 
 Feature: L2 Investigator - Create Manual Alert
   Description: L2 Investigator Creates alert manually via My Work->My Alerts->Create Level 2 Alert

@@ -4,7 +4,6 @@
 @BGLN
 @Screens
 @S1CheckColumnsButtonsHomepages
-@ok
 
 Feature: S1 Check columns and buttons on homepages
 
@@ -78,9 +77,9 @@ Feature: S1 Check columns and buttons on homepages
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "Workload L1" tab
     Then I am on homepage on "Workload L1" section and I assert that table field:
-     | Branch        | is hidden |
-     | Market        | is hidden |
-     | Business Line | is hidden |
+      | Branch        | is hidden |
+      | Market        | is hidden |
+      | Business Line | is hidden |
     Then I am on homepage on "Workload L1" section and I assert that button:
       | Send Email | is not visible |
     And I am on Main Menu

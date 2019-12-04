@@ -349,7 +349,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             }
         }
         String alertId = alert.getText();
-        alert.click();
+        waits.waitForElementToBeClickableAndClick(alert);
         return alertId;
     }
 

@@ -3,7 +3,6 @@
 @CloseAlertCaNonSensitive
 @BGL
 @P0
-@ok
 
 Feature: Close an alert (CA - Non sensitive)
   Description: Smoke Tests P0

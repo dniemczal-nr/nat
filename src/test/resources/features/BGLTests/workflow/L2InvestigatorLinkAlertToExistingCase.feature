@@ -5,7 +5,6 @@
 @BGLN
 @workflow
 @EBE000407-178
-@ok
 
 Feature: L2 Investigator - Link Alert To Existing Case
   Description: L2 Investigator Creates alert manually and links it to new case

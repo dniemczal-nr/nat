@@ -5,7 +5,6 @@
 @BGLN
 @workflow
 @EBE000407-175
-@ok
 
 Feature: L2 Investigator - Link Alert To New Case
   Description: L2 Investigator Creates alert manually and links it to new case
@@ -49,6 +48,7 @@ Feature: L2 Investigator - Link Alert To New Case
       | status        | Linked                                    |
       | assigned To   | Demo BGL group L2 Investigator Commercial |
       | Type/Sub-Type | External Triggers                         |
+      | Category      | Externe                                   |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Link to New Case                          |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
@@ -112,16 +112,16 @@ Feature: L2 Investigator - Link Alert To New Case
     And I am on Main Menu
     And I am logging out
 
-    Scenario: Assert branch inheritance
-      When I am on Alert Details Page and I check branch
-      When I click Link Alert to New Case button from Key Actions
-      And I create a new case with the following data:
-        | field         | value                             |
-        | Name          | Test                              |
-        | Description   | AutoTest - Link alert to new case |
-        | Type/Sub-Type | External Triggers                 |
-      Then The case is created and I am on alert details page
-      When I am on Alert Details Page and I go to attached case
-      Then I am on Case Details Page and I assert that case branch is the same as alerts
-      And I am on Main Menu
-      And I am logging out
+  Scenario: Assert branch inheritance
+    When I am on Alert Details Page and I check branch
+    When I click Link Alert to New Case button from Key Actions
+    And I create a new case with the following data:
+      | field         | value                             |
+      | Name          | Test                              |
+      | Description   | AutoTest - Link alert to new case |
+      | Type/Sub-Type | External Triggers                 |
+    Then The case is created and I am on alert details page
+    When I am on Alert Details Page and I go to attached case
+    Then I am on Case Details Page and I assert that case branch is the same as alerts
+    And I am on Main Menu
+    And I am logging out

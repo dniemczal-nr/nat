@@ -44,7 +44,7 @@ Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Ass
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that the alert properties are correct:
-      | status     | Escalated            |
+      | status | Escalated |
       #| assignedTo | Tech L2 Investigator |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert                                        |
@@ -64,7 +64,7 @@ Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Ass
     And I assert that action is visible in audit log and has correct data:
       | Action      | Assign to me                              |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
-      | ToStatus    | Assigned                                  |
+      | ToStatus    | Escalated                                 |
       | AssignedTo  | Demo BGL group L2 Investigator Commercial |
     And I am on Main Menu
     And I am logging out

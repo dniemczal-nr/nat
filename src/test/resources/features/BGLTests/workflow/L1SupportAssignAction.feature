@@ -5,7 +5,6 @@
 @BGLN
 @workflow
 @EBE000407-172
-@ok
 
 Feature: L1 support assign action
   Description: L1 support assign action

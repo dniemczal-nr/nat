@@ -4,7 +4,6 @@
 @BGLN
 @Screens
 @S2AllAlertsScreenCriteriaCheck
-@ok
 
 Feature: S2 Check criteria on All Alerts Screen
 

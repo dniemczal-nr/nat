@@ -5,7 +5,6 @@
 @BGLN
 @workflow
 @EBE000407-179
-@ok
 
 Feature: L2 Investigator - Link Alert To Current Case
   Description: L2 Investigator Creates alert manually and links it to current case
@@ -18,10 +17,10 @@ Feature: L2 Investigator - Link Alert To Current Case
     And I search for a customer using Customer ID: "CUST*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value             |
-      | Description   | AutoTest          |
-      | Type/Sub-Type | External Triggers |
-      | Score         | 8888              |
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     When I click Link Alert to New Case button from Key Actions
@@ -29,7 +28,8 @@ Feature: L2 Investigator - Link Alert To Current Case
       | field         | value                    |
       | Name          | Test                     |
       | Description   | AutoTest - Existing Case |
-      | Type/Sub-Type | External Triggers        |
+      | Type/Sub-Type | UAR - External Triggers  |
+      | Category      | Externe                  |
     Then The case is created and I am on alert details page
     And I click on case name link and go to case details page
     When I am on Main Menu
@@ -37,10 +37,10 @@ Feature: L2 Investigator - Link Alert To Current Case
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value             |
-      | Description   | AutoTest          |
-      | Type/Sub-Type | External Triggers |
-      | Score         | 8888              |
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
     And I click save button to create new alert
     Then The alert is created and I am on details page
 
