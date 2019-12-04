@@ -14,6 +14,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @ignore
   @FromAXAWithLove
   @TESTAUTOAI-301
   @AXAGC-187
@@ -38,26 +39,27 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Go back to Alert->Entities | Transactions     |
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that the fields for Operation Summary tab on Operation Summary Details page are:
-      | Summary For:        |
-      | Customer:           |
-      | Date of Birth:      |
-      | Customer ID:        |
-      | Policy ID:          |
-      | Operation Type :    |
-      | Operation Channel : |
-      | Base Amount:        |
-      | Currency:           |
-      | Original Amount:    |
-      | Original Currency:  |
-      | OrgUnit Code:       |
-      | Branch ID:          |
-      | Account Number:     |
-      | IBAN:               |
-      | BIC:                |
-      | Foreign Flag:       |
-      | Intermediary ID:    |
-      | Payment Method:     |
-      | Source of Funds:    |
+      | Summary For:       |
+      | Customer:          |
+      | Date of Birth:     |
+      | Customer ID:       |
+      | Policy ID:         |
+      | Operation Type:    |
+      | Operation Channel: |
+      | Base Amount:       |
+      | Currency:          |
+      | Original Amount:   |
+      | Original Currency: |
+      | OrgUnit Code:      |
+      | Branch ID:         |
+      | Account Number:    |
+      | Credit or Debit?:  |
+      | IBAN:              |
+      | BIC:               |
+      | Foreign Flag:      |
+      | Intermediary ID:   |
+      | Payment Method:    |
+      | Source of Funds:   |
     And I am on Main Menu
     And I am logging out
 
@@ -96,6 +98,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I am on Main Menu
     And I am logging out
 
+  @ignore
   @FromAXAWithLove
   @TESTAUTOAI-303
   @AXAGC-187
