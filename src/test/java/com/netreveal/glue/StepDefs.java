@@ -1467,8 +1467,8 @@ public class StepDefs {
         assertThat(cddConfigurationDetailsPage.isOrgUnitCodeRestrictedToOneSpecific()).isTrue();
     }
 
-    @When("^I select \"(.*)\" view on All Alerts screen$")
-    public void iSelectViewOnAllAlertsScreen(String viewType) {
+    @When("^I select \"(.*)\" view on All Alerts page$")
+    public void iSelectViewOnAllAlertsPage(String viewType) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseView(viewType);
     }
@@ -1908,5 +1908,21 @@ public class StepDefs {
     @Then("^I assert that Operation button is present on Alert Details page$")
     public void iAssertThatOperationsButtonIsPresentOnAlertDetailsPage() {
         assertThat(alertDetailsPage.isOperationButtonPresent()).isTrue();
+    }
+
+    @When("^I select check box for first two alerts in Matching Alerts section on All Alerts page$")
+    public void iSelectCheckBoxForFirstTwoAlertsInMatchingAlertsSectionOnAllAlertsPage() {
+        allAlertsPage.selectCheckBoxesForFirstTwoAlerts();
+    }
+
+    @When("^I click Compare button on All Alerts page$")
+    public void iClickCompareButtonOnAllAlertsPage() {
+        allAlertsPage.clickOnCompareButton();
+    }
+
+    @Then("^I assert I receive following message on All Alerts page:$")
+    public void iAssertIReceiveFollowingMessageOnAllAlertsPage(DataTable dataTable) {
+        String expectedMessage = dataTable.toString();
+        assertThat(allAlertsPage.compareStringWithWarningMessage(expectedMessage)).isTrue();
     }
 }

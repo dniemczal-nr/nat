@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 
-Feature: Tests changes on Alert Details screen
+Feature: Tests changes on Alert Details page
 
   Background:
     Given I open NetReveal Environment
@@ -17,9 +17,9 @@ Feature: Tests changes on Alert Details screen
   @FromAXAWithLove
   @TESTAUTOAI-298
   @AXAGC-187
-  Scenario: Check content of Alert Details screen
+  Scenario: Check content of Alert Details page
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
+    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I am searching for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
