@@ -1920,9 +1920,10 @@ public class StepDefs {
         allAlertsPage.clickOnCompareButton();
     }
 
-    @Then("^I assert I receive following message on All Alerts page:$")
-    public void iAssertIReceiveFollowingMessageOnAllAlertsPage(DataTable dataTable) {
-        String expectedMessage = dataTable.toString();
+    @Then("^I assert I receive following warning message on All Alerts page:$")
+    public void iAssertIReceiveFollowingWarningMessageOnAllAlertsPage(DataTable dataTable) {
+        List<String> message = dataTable.asList(String.class);
+        String expectedMessage = message.get(0);
         assertThat(allAlertsPage.compareStringWithWarningMessage(expectedMessage)).isTrue();
     }
 }

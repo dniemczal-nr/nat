@@ -17,7 +17,7 @@ Feature: Tests alert comparison feature
   @FromAXAWithLove
   @TESTAUTOAI-334
   @AXAGC-34
-  Scenario: Trying to compare not WLM alerts
+  Scenario: Trying to compare other alerts than WLM
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -27,7 +27,7 @@ Feature: Tests alert comparison feature
       | Type/Sub-Type | AML - Insurance |
     And I select check box for first two alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
-    Then I assert I receive following message on All Alerts page:
+    Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
 
   @FromAXAWithLove
@@ -42,7 +42,7 @@ Feature: Tests alert comparison feature
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
     And I click Compare button on All Alerts page
-    Then I assert I receive following message on All Alerts page:
+    Then I assert I receive following warning message on All Alerts page:
       | CFG-10033 - No items are selected. |
 
   @FromAXAWithLove
@@ -58,7 +58,7 @@ Feature: Tests alert comparison feature
       | Type/Sub-Type | WLM        |
     And I select check box for first alert in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
-    Then I assert I receive following message on All Alerts page:
+    Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
 
   @FromAXAWithLove
