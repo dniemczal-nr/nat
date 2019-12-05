@@ -96,7 +96,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Date of Birth: |
     And I am on Main Menu
     And I am logging out
-    
+
   @FromAXAWithLove
   @TESTAUTOAI-303
   @AXAGC-187
