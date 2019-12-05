@@ -19,7 +19,7 @@ Feature: Tests changes on All Alerts screen
   @AXAGC-187
   Scenario: Check if drop downs items are added correctly on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
+    And I select "Insurance" view on All Alerts page
     Then I assert that the title of the page contains: "INS: Search Alerts"
     And I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that dropdown contains option with text on All Alerts page
