@@ -9,17 +9,16 @@ import java.io.InputStream;
 public class ServerOperations {
     public Session configureAuthentication() {
         JSch jsch = new JSch();
-        Session session = null;
-        String privateKeyPath = new File("src/test/resources/certs/asd").getAbsolutePath();
+        Session session;
+        String privateKeyPath = new File("src/test/resources/certs/PRJ-AXAGC-keypair.ppk").getAbsolutePath();
         System.out.println(privateKeyPath);
         try {
-            jsch.addIdentity(privateKeyPath);
+            jsch.addIdentity(privateKeyPath, Config.getServerQASSHPassword());
             String path = new File("src/test/resources/config/known_hosts").getAbsolutePath();
             System.out.println(path);
             jsch.setKnownHosts(path);
             session = jsch.getSession(Config.getServerQAUserName(), Config.getServerQAHostName());
-            session.setPassword(Config.getServerQAPassword());
-            session.setConfig("PreferredAuthentications", "publickey,password");
+            session.setConfig("PreferredAuthentications", "publickey");
             java.util.Properties config = new java.util.Properties();
             config.put("StrictHostKeyChecking", "yes");
             session.setConfig(config);
@@ -30,7 +29,7 @@ public class ServerOperations {
     }
 
     public void connectToRemoteHostAndExecuteCommand(Session session) {
-        String command = "touch /tmp/qatest.out";
+        String command = "ls";
         try {
             session.connect();
             Channel channel = session.openChannel("exec");
@@ -63,6 +62,7 @@ public class ServerOperations {
                     System.out.println(ee.toString());
                 }
             }
+
             channel.disconnect();
             session.disconnect();
         } catch (Exception e) {

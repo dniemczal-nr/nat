@@ -1911,10 +1911,4 @@ public class StepDefs {
     public void iAssertThatOperationsButtonIsPresentOnAlertDetailsPage() {
         assertThat(alertDetailsPage.isOperationButtonPresent()).isTrue();
     }
-
-    @Then("^I assert that file from server confirms e-mail was sent$")
-    public void iAssertThatFileFromServerConfirmsEMailWasSent() {
-        serverOperations = new ServerOperations();
-        serverOperations.connectToRemoteHostAndExecuteCommand(serverOperations.configureAuthentication());
-    }
 }

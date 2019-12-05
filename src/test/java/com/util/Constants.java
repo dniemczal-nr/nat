@@ -54,8 +54,6 @@ public class Constants {
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
     public static final String serverQAHostName = "AXAGCQA-UI.serverIP";
-    public static final String serverQAPortKey = "AXAGCQA-UI.serverPort";
     public static final String serverQAUserName = "AXAGCQA-UI.serverUserName";
-    public static final String serverQAPassword = "AXAGCQA-UI.serverUserPassword";
-    public static final String serverQASSHKey = "AXAGCQA-UI.serverQASSHKey";
+    public static final String serverQASSHPassword = "AXAGCQA-UI.serverQASSHPassword";
 }

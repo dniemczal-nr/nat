@@ -1,5 +1,4 @@
-#mvn clean verify -Dtags="@servertest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@servertest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=trueó
+#mvn clean verify -Dtags="@TESTAUTOAI-286" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
 @NetReveal
@@ -10,9 +9,9 @@
 Feature: E-mail notification workflow action
 
   Background:
-#    Given I open NetReveal Environment
-#    When I log into NetReveal as "admin"
-#    And I am on Main Menu
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
 
   @AXAGC-195
   @TESTAUTOAI-286
@@ -31,10 +30,5 @@ Feature: E-mail notification workflow action
     And I am entering email address "centos@localhost.ld" and sending a test message on Assign Alert workflow
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
-    And I assert that file from server confirms e-mail was sent
     And I am on Main Menu
     And I am logging out
-
-  @servertest
-  Scenario:
-    Then I assert that file from server confirms e-mail was sent

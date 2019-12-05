@@ -192,19 +192,11 @@ public class Config {
         return getProperty(serverQAUserName, false);
     }
 
-    public static String getServerQAPassword() {
-        return getProperty(serverQAPassword, false);
+    public static String getServerQASSHPassword() {
+        return getProperty(serverQASSHPassword, false);
     }
 
     public static String getServerQAHostName() {
         return getProperty(serverQAHostName, false);
-    }
-
-    public static String getServerQAPortKey() {
-        return getProperty(serverQAPortKey, false);
-    }
-
-    public static String getServerQASSHKey() {
-        return getProperty(serverQASSHKey, false);
     }
 }
