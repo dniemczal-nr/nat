@@ -10,7 +10,7 @@
 @UserRolesAccess
 @ignore
 
-Feature: NetReveal Menu Items test
+Feature: NetReveal User Roles Access test - WLM Sup
 
   Background:
     Given I open NetReveal Environment
