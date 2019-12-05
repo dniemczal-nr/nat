@@ -27,6 +27,7 @@ import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
 import com.netreveal.support.DatabaseOperations;
+import com.netreveal.support.ServerOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -92,6 +93,7 @@ public class StepDefs {
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
+    private ServerOperations serverOperations;
     private SharedListsManagementPage sharedListsManagementPage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;

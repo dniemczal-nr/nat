@@ -187,4 +187,16 @@ public class Config {
     public static String getUserDataTestAsiaWlmSupPassword() {
         return getProperty(sUserDataTestAsiaWlmSupPassword, false);
     }
+
+    public static String getServerQAUserName() {
+        return getProperty(serverQAUserName, false);
+    }
+
+    public static String getServerQASSHPassword() {
+        return getProperty(serverQASSHPassword, false);
+    }
+
+    public static String getServerQAHostName() {
+        return getProperty(serverQAHostName, false);
+    }
 }
