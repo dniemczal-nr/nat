@@ -1926,4 +1926,9 @@ public class StepDefs {
         String expectedMessage = message.get(0);
         assertThat(allAlertsPage.compareStringWithWarningMessage(expectedMessage)).isTrue();
     }
+
+    @When("^I select check box for first three alerts in Matching Alerts section on All Alerts page$")
+    public void iSelectCheckBoxForFirstThreeAlertsInMatchingAlertsSectionOnAllAlertsPage() {
+        allAlertsPage.selectCheckBoxesForFirstThreeAlerts();
+    }
 }

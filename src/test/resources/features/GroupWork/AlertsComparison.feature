@@ -64,6 +64,21 @@ Feature: Tests alert comparison feature
   @FromAXAWithLove
   @TESTAUTOAI-334
   @AXAGC-34
+  Scenario: Comparing WLM alerts selecting more than two alerts
+    When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts page
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I am providing and submitting a search criteria on All Alerts:
+      | field         | value      |
+      | Date From     | 01/10/2009 |
+      | Type/Sub-Type | WLM        |
+    And I select check box for first three alerts in Matching Alerts section on All Alerts page
+    And I click Compare button on All Alerts page
+    Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
+
+  @FromAXAWithLove
+  @TESTAUTOAI-334
+  @AXAGC-34
   Scenario: Comparing WLM alerts selecting two alerts
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
