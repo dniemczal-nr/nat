@@ -8,6 +8,7 @@
 @P1
 @MenuItemsAccess
 @UserRolesAccess
+@ignore
 
 Feature: NetReveal Menu Items test
 

@@ -13,7 +13,7 @@ Feature: NetReveal Menu Items test
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_asia_investigator_wlm"
+    When I log into NetReveal as "inveurope"
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu

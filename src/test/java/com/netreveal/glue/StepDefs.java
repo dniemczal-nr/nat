@@ -129,36 +129,63 @@ public class StepDefs {
                 break;
             case "test_asia_aml_inv":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlInvUsername(),
-                        Config.getUserDataTestAsiaAmlInvPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_aml_sup":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlSupUsername(),
-                        Config.getUserDataTestAsiaAmlSupPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_cdd_inv":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaCddInvUsername(),
-                        Config.getUserDataTestAsiaCddInvPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_cdd_sup":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaCddSupUsername(),
-                        Config.getUserDataTestAsiaCddSupPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_global_admin":
                 loginPage.loginToNetReveal(Config.getUserDataTestGlobalAdminUsername(),
-                        Config.getUserDataTestGlobalAdminPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_user_admin":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaUserAdminUsername(),
-                        Config.getUserDataTestAsiaUserAdminPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_investigator_wlm":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaInvestigatorWlmUsername(),
-                        Config.getUserDataTestAsiaInvestigatorWlmPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_wlm_sup":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaWlmSupUsername(),
-                        Config.getUserDataTestAsiaWlmSupPassword());
+                        Config.getUserDataTestPassword());
                 break;
+            case "axagcinvasia":
+                loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlInvUsername(),
+                        Config.getUserDataTestPassword());
+            case "axagcgfcc":
+                loginPage.loginToNetReveal(Config.getUserDataTestGlobalAdminUsername(),
+                        Config.getUserDataTestPassword());
+            case "testasianuseradmin":
+                loginPage.loginToNetReveal(Config.getUserDataTestAsiaUserAdminUsername(),
+                        Config.getUserDataTestPassword());
+            case "axagcuseradmeu":
+                loginPage.loginToNetReveal(Config.getUserDataTestEuropeUserAdminUsername(),
+                        Config.getUserDataTestPassword());
+            case "europeconfigadmin":
+                loginPage.loginToNetReveal(Config.getUserDataTestEuropeConfigAdminUsername(),
+                        Config.getUserDataTestPassword());
+            case "indonesiainvestigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaAmlInvUsername(),
+                        Config.getUserDataTestPassword());
+            case "testinvestigatorwlm":
+                loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaWlmInvUsername(),
+                        Config.getUserDataTestPassword());
+            case "amleuropeinv":
+                loginPage.loginToNetReveal(Config.getUserDataTestEuropeAmlInvUsername(),
+                        Config.getUserDataTestPassword());
+            case "inveurope":
+                loginPage.loginToNetReveal(Config.getUserDataTestEuropeCddInvUsername(),
+                        Config.getUserDataTestPassword());
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;

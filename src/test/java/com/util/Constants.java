@@ -51,5 +51,28 @@ public class Constants {
     public static final String sUserDataTestAsiaWlmSupUsername = "userDataTestAsiaWlmSupUsername";
     public static final String sUserDataTestAsiaWlmSupPassword = "userDataTestPassword";
 
+    public static final String sUserDataTestEuropeUserAdminUsername = "userDataTestEuropeUserAdminUsername";
+    public static final String sUserDataTestEuropeUserAdminPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestEuropeConfigAdminUsername = "userDataTestEuropeConfigAdminUsername";
+    public static final String sUserDataTestEuropeConfigAdminPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestIndonesiaAmlInvUsername = "userDataTestIndonesiaAmlInvUsername";
+    public static final String sUserDataTestIndonesiaAmlInvPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestIndonesiaWlmInvUsername = "userDataTestIndonesiaWlmInvUsername";
+    public static final String sUserDataTestIndonesiaWlmInvPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestEuropeAmlInvUsername = "userDataTestEuropeAmlInvUsername";
+    public static final String sUserDataTestEuropeAmlInvPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestEuropeCddInvUsername = "userDataTestEuropeCddInvUsername";
+    public static final String sUserDataTestEuropeCddInvPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestEuropeWlmInvUsername = "userDataTestEuropeWlmInvUsername";
+    public static final String sUserDataTestEuropeWlmInvPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestPassword = "userDataTestPassword";
+
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 }

@@ -187,4 +187,48 @@ public class Config {
     public static String getUserDataTestAsiaWlmSupPassword() {
         return getProperty(sUserDataTestAsiaWlmSupPassword, false);
     }
+
+    public static String getUserDataTestEuropeUserAdminUsername() {
+        return getProperty(sUserDataTestEuropeUserAdminUsername, false);
+    }
+
+    public static String getUserDataTestEuropeUserAdminPassword() {
+        return getProperty(sUserDataTestEuropeUserAdminPassword, false);
+    }
+
+    public static String getUserDataTestEuropeConfigAdminUsername() {
+        return getProperty(sUserDataTestEuropeConfigAdminUsername, false);
+    }
+
+    public static String getUserDataTestEuropeConfigAdminPassword() {
+        return getProperty(sUserDataTestEuropeConfigAdminPassword, false);
+    }
+
+    public static String getUserDataTestIndonesiaAmlInvUsername() {
+        return getProperty(sUserDataTestIndonesiaAmlInvUsername, false);
+    }
+
+    public static String getUserDataTestIndonesiaAmlInvPassword() {
+        return getProperty(sUserDataTestIndonesiaAmlInvPassword, false);
+    }
+
+    public static String getUserDataTestIndonesiaWlmInvUsername() {
+        return getProperty(sUserDataTestIndonesiaWlmInvUsername, false);
+    }
+
+    public static String getUserDataTestEuropeAmlInvUsername() {
+        return getProperty(sUserDataTestEuropeAmlInvUsername, false);
+    }
+
+    public static String getUserDataTestEuropeCddInvUsername() {
+        return getProperty(sUserDataTestEuropeCddInvUsername, false);
+    }
+
+    public static String getUserDataTestEuropeWlmInvUsername() {
+        return getProperty(sUserDataTestEuropeWlmInvUsername, false);
+    }
+
+    public static String getUserDataTestPassword() {
+        return getProperty(sUserDataTestPassword, false);
+    }
 }
