@@ -177,6 +177,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement alertDetailsHeader;
 
+    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_paginate")
+    private WebElement previousNextButton;
+
+    @FindBy(id = "clear_spanicon")
+    private WebElement clearButton;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -628,4 +634,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public boolean isAlertIdentifierHyperlinkPresent() {
         return utils.isElementPresent(firstAvailableAlert);
     }
+
+    public boolean isAppropriateAlertIdPresent() {
+        String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')]";
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 360000) {
+            driver.navigate().refresh();
+            waits.waitForElementVisibility(previousNextButton);
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void clickClearButtonToClearSearchCriteria() {
+        waits.waitForElementToBeClickableAndClick(clearButton);
+    }
+
+    public boolean isAppropriateWarningPresent(String warningId) {
+        String path = "//div[contains(text(),'" + warningId + "')]";
+        waits.waitForElementVisibility(getHeader());
+        if (utils.isElementPresent(By.xpath(path))) {
+            return true;
+        }
+        return false;
+    }
+
 }

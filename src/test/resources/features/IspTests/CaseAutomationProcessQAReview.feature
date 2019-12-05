@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckStatusChangeAfterQAReviewActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_14_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -19,7 +19,7 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I am clicking on Case Name to see Case Details
-    And I select key action type: "Store as Not Suspicious" depending on the status "<status>"
+    And I am clicking on key action type: "Store as Not Suspicious" depending on the status "<status>"
     And I enter the comment on Action Comment Section on Case Details Page
     And I am getting Case ID from main content
     And I am on Main Menu

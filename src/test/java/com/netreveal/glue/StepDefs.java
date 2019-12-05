@@ -1035,8 +1035,8 @@ public class StepDefs {
         allCasesPage.clickOnCaseName();
     }
 
-    @Then("^I select key action type: \"(.*)\" depending on the status \"(.*)\"$")
-    public void iSelectKeyActionTypeDependingOnTheStatus(String action, String status) {
+    @Then("^I am clicking on key action type: \"(.*)\" depending on the status \"(.*)\"$")
+    public void iAmClickingOnKeyActionTypeDependingOnTheStatus(String action, String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectCaseAction(action, status);
     }
@@ -1051,6 +1051,7 @@ public class StepDefs {
     public void iEnterTheCommentOnActionCommentSectionOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.fillCommentField();
+        caseDetailsPage.clickSave();
     }
 
     @Then("^The Case status should be: \"(.*)\"$")
@@ -1433,5 +1434,23 @@ public class StepDefs {
     public void iOpenAmlAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOpenAmlAlertsTab();
+    }
+
+    @Then("^I assert that Alert with correct ID is displayed on All Alert Page$")
+    public void iAssertThatAlertWithCorrectIDIsDisplayedOnAllAlertPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAppropriateAlertIdPresent()).isTrue();
+    }
+
+    @When("^I am clearing search criteria on All Alerts Page$")
+    public void iAmClearingSearchCriteriaOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickClearButtonToClearSearchCriteria();
+    }
+
+    @Then("^I assert that warning with id \"(.*)\" is displayed on Alert Details Page$")
+    public void iAssertThatWarningWithIdIsDisplayedOnAlertDetailsPage(String warningId) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(allAlertsPage.isAppropriateWarningPresent(warningId)).isTrue();
     }
 }

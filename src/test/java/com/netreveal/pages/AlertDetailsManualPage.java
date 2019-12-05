@@ -404,4 +404,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickOpenAmlAlertsTab() {
         waits.waitForElementToBeClickableAndClick(openAmlAlertsTab);
     }
+
+    public boolean isCorrectStatusForCronePresent(String status) {
+        String path = "//a[contains(text(),'" + status + "')]";
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 360000) {
+            driver.navigate().refresh();
+            waits.waitForElementVisibility(getHeader());
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
