@@ -162,30 +162,39 @@ public class StepDefs {
             case "axagcinvasia":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlInvUsername(),
                         Config.getUserDataTestPassword());
+                break;
             case "axagcgfcc":
                 loginPage.loginToNetReveal(Config.getUserDataTestGlobalAdminUsername(),
                         Config.getUserDataTestPassword());
+                break;
             case "testasianuseradmin":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaUserAdminUsername(),
                         Config.getUserDataTestPassword());
+                break;
             case "axagcuseradmeu":
                 loginPage.loginToNetReveal(Config.getUserDataTestEuropeUserAdminUsername(),
                         Config.getUserDataTestPassword());
+                break;
             case "europeconfigadmin":
                 loginPage.loginToNetReveal(Config.getUserDataTestEuropeConfigAdminUsername(),
                         Config.getUserDataTestPassword());
+                break;
             case "indonesiainvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaAmlInvUsername(),
                         Config.getUserDataTestPassword());
+                break;
             case "testinvestigatorwlm":
                 loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaWlmInvUsername(),
                         Config.getUserDataTestPassword());
+                break;
             case "amleuropeinv":
                 loginPage.loginToNetReveal(Config.getUserDataTestEuropeAmlInvUsername(),
                         Config.getUserDataTestPassword());
+                break;
             case "inveurope":
                 loginPage.loginToNetReveal(Config.getUserDataTestEuropeCddInvUsername(),
                         Config.getUserDataTestPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
