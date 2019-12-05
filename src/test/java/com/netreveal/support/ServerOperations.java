@@ -10,7 +10,7 @@ public class ServerOperations {
     public Session configureAuthentication() {
         JSch jsch = new JSch();
         Session session = null;
-        String privateKeyPath = new File("src/test/resources/certs/PRJ-AXAGC-keypair.ppk").getAbsolutePath();
+        String privateKeyPath = new File("src/test/resources/certs/asd").getAbsolutePath();
         System.out.println(privateKeyPath);
         try {
             jsch.addIdentity(privateKeyPath);

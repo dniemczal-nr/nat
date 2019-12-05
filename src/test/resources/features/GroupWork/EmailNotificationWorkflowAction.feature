@@ -1,4 +1,5 @@
-#mvn clean verify -Dtags="@AXAGC-195" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@servertest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@servertest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=trueó
 
 @GroupWork
 @NetReveal
@@ -34,6 +35,6 @@ Feature: E-mail notification workflow action
     And I am on Main Menu
     And I am logging out
 
-    @servertest
-    Scenario:
+  @servertest
+  Scenario:
     Then I assert that file from server confirms e-mail was sent
