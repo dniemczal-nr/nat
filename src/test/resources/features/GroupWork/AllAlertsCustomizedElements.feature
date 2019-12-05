@@ -39,7 +39,6 @@ Feature: Tests changes on All Alerts screen
     And I am on Main Menu
     And I am logging out
 
-  @ignore
   @FromAXAWithLove
   @TESTAUTOAI-316
   @AXAGC-187
