@@ -10,39 +10,52 @@ import java.sql.SQLException;
 import java.util.List;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
-    @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
-    private WebElement maximiseAndMinimiseButton;
-    @FindBy(xpath = "//div[contains(@id, \"outerSectionWLM_AlertDetailsMessageDetails_EimInt\")]")
-    private WebElement messageDetailsSection;
-    @FindBy(xpath = "//div[contains(@id, \"outerSectionWLM_AlertDetailsAllMatches_EimInt\")]")
-    private WebElement getAllMatchesSection;
-    @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
-    private WebElement messageTextField;
-    @FindBy(xpath = "//input[contains(@id, \"WLM_TransactionWorklist_Parameters__WLM_Work_TransRef_EimInt\")]")
-    private WebElement transactionReferenceField;
-    @FindBy(id = "Search_spanicon")
-    private WebElement searchButton;
-    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
-            + "(@id, \"interactiveListTable\")]//span[@class=\"platformHighlighted\"]")
-    private WebElement highlightedText;
-    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
-            + "(@id, \"interactiveListTable\")]//td[contains(@class, \"CHECK_NAME\")]")
-    private WebElement alertDetailsCheckName;
-    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable")
-    private WebElement alertsSearchResultsTable;
-    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_processing")
-    private WebElement alertSearchResultsTableProcessing;
-    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_next")
-    private WebElement nextPage;
-    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
-            + "(@id, \"interactiveListTable\")]")
-    private WebElement allMatchesSection;
-    @FindBy(id = "Send_spanicon")
-    private WebElement sendButton;
 
     public static TransactionWorklistPage initTransactionWorklistPage() {
         return new TransactionWorklistPage().get();
     }
+
+    @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
+    private WebElement maximiseAndMinimiseButton;
+
+    @FindBy(xpath = "//div[contains(@id, \"outerSectionWLM_AlertDetailsMessageDetails_EimInt\")]")
+    private WebElement messageDetailsSection;
+
+    @FindBy(xpath = "//div[contains(@id, \"outerSectionWLM_AlertDetailsAllMatches_EimInt\")]")
+    private WebElement getAllMatchesSection;
+
+    @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
+    private WebElement messageTextField;
+
+    @FindBy(xpath = "//input[contains(@id, \"WLM_TransactionWorklist_Parameters__WLM_Work_TransRef_EimInt\")]")
+    private WebElement transactionReferenceField;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+            + "(@id, \"interactiveListTable\")]//span[@class=\"platformHighlighted\"]")
+    private WebElement highlightedText;
+
+    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+            + "(@id, \"interactiveListTable\")]//td[contains(@class, \"CHECK_NAME\")]")
+    private WebElement alertDetailsCheckName;
+
+    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable")
+    private WebElement alertsSearchResultsTable;
+
+    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_processing")
+    private WebElement alertSearchResultsTableProcessing;
+
+    @FindBy(id = "WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_next")
+    private WebElement nextPage;
+
+    @FindBy(xpath = "//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
+            + "(@id, \"interactiveListTable\")]")
+    private WebElement allMatchesSection;
+
+    @FindBy(id = "Send_spanicon")
+    private WebElement sendButton;
 
     private void maximiseTransactionWorklistParametersSection() {
         waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);
