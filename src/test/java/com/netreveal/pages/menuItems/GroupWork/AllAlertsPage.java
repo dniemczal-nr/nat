@@ -479,18 +479,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectCheckBoxForFirstAlert() {
-        if (!processingField.isDisplayed()) {
-            waits.waitForElementVisibility(processingField);
-            waits.waitForElementInvisibility(processingField);
-        } else {
-            waits.waitForElementInvisibility(processingField);
-        }
-
-        WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
-        if (checkIfAnyAlertsAreFound()) {
-            waits.waitForElementToBeClickableAndClick(firstRowXpath);
-        } else {
-            System.out.println("No rows found.");
+        long startTime = System.currentTimeMillis();
+        String path = "(//tbody/tr[@role = 'row'])[1] | //tbody//td[text() = 'No records found']";
+        while (!utils.isElementPresent(By.xpath(path)) || (System.currentTimeMillis() - startTime) < 5000) {
+            try {
+                waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(
+                        "(//input/ancestor::td[@class = ' check'])[1]")));
+            } catch (Exception ignored) {
+            }
         }
     }
 
@@ -654,7 +650,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return result;
     }
 
-    public boolean checkIfElementsAreDisplayedOnListTable(List<String> listOfColumns)  {
+    public boolean checkIfElementsAreDisplayedOnListTable(List<String> listOfColumns) {
         boolean result = false;
         for (String element : listOfColumns) {
             result = utils.isElementPresent(By.xpath("//span[contains(text(), '" + element + "')]"));
