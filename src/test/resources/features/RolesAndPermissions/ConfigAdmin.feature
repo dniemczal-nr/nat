@@ -88,10 +88,10 @@ Feature: NetReveal User Roles Access test - Config Admin
       | Scenario Manager->System Log                                              | System Log                                      |
       | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations              |
 
-      | Scenario Manager-AML Insurance->Scenario Manager                          | Configurations                                  |
-      | Scenario Manager-AML Insurance->Scenario Manager Java Application         |                                                 |
-      | Scenario Manager-AML Insurance->Shared List Management                    | AML - Insurance Configurations                  |
-      | Scenario Manager-AML Insurance->Refresh                                   |                                                 |
+      | Scenario Manager - AML Insurance->Scenario Manager                        | Configurations                                  |
+      | Scenario Manager - AML Insurance->Scenario Manager Java Application       |                                                 |
+      | Scenario Manager - AML Insurance->Shared List Management                  | AML - Insurance Configurations                  |
+      | Scenario Manager - AML Insurance->Refresh                                 |                                                 |
 
       | Scenario Manager - CDD->Risk Model Administration->Risk Models            | Risk Model Manager                              |
       | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                              |
@@ -178,10 +178,10 @@ Feature: NetReveal User Roles Access test - Config Admin
       | Scenario Manager->System Log                                              | System Log                                      |
       | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations              |
 
-      | Scenario Manager-AML Insurance->Scenario Manager                          | Configurations                                  |
-      | Scenario Manager-AML Insurance->Scenario Manager Java Application         |                                                 |
-      | Scenario Manager-AML Insurance->Shared List Management                    | AML - Insurance Configurations                  |
-      | Scenario Manager-AML Insurance->Refresh                                   |                                                 |
+      | Scenario Manager - AML Insurance->Scenario Manager                        | Configurations                                  |
+      | Scenario Manager - AML Insurance->Scenario Manager Java Application       |                                                 |
+      | Scenario Manager - AML Insurance->Shared List Management                  | AML - Insurance Configurations                  |
+      | Scenario Manager - AML Insurance->Refresh                                 |                                                 |
 
       | Scenario Manager - CDD->Risk Model Administration->Risk Models            | Risk Model Manager                              |
       | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                              |
