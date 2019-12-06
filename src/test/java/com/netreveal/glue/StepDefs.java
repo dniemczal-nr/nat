@@ -53,6 +53,7 @@ public class StepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
     private AlertDetailsPage alertDetailsPage;
     private AlertEntitiesPage alertEntitiesPage;
+    private AlertsComparisonPage alertsComparisonPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;

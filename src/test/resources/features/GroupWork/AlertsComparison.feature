@@ -14,7 +14,7 @@ Feature: Tests alert comparison feature
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-  @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Trying to compare other alerts than WLM
@@ -30,7 +30,7 @@ Feature: Tests alert comparison feature
     Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
 
-  @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Trying to compare WLM alerts without selecting any alert
@@ -45,7 +45,7 @@ Feature: Tests alert comparison feature
     Then I assert I receive following warning message on All Alerts page:
       | CFG-10033 - No items are selected. |
 
-  @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Trying to compare WLM alerts selecting only one alert
@@ -61,7 +61,7 @@ Feature: Tests alert comparison feature
     Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
 
-  @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Comparing WLM alerts selecting more than two alerts
@@ -76,7 +76,7 @@ Feature: Tests alert comparison feature
     And I click Compare button on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
 
-  @FromAXAWithLove
+  @FistfulOfCommits
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Comparing WLM alerts selecting two alerts
