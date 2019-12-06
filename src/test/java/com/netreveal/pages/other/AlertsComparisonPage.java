@@ -15,13 +15,68 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
         boolean result = true;
         String path;
         List<WebElement> sections;
-
         for (String element : sectionsList) {
-            path = "//h3/a[text() = '" + element + "']";
+            path = "//h3/a[contains(text(), '" + element + "')]";
             sections = driver.findElements(By.xpath(path));
             result &= (sections.size() == 2);
         }
-
         return result;
+    }
+
+    public boolean areFieldsPresentForAllAlertDetailsSections(List<String> fieldsList) {
+        String leftSectionPath;
+        String rightSectionPath;
+        for (String element : fieldsList) {
+            leftSectionPath =
+                    "//div[@id = 'outerSectionAXA_GC_Alert_LeftComparison']//label[text() = '"
+                            + element + "']";
+            rightSectionPath =
+                    "//div[@id = 'outerSectionAXA_GC_Alert_RightComparison']//label[text() = '"
+                            + element.trim() + "']";
+            if (!utils.isElementPresent(By.xpath(leftSectionPath))) {
+                return false;
+            } else if (!utils.isElementPresent(By.xpath(rightSectionPath))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean areFieldsPresentForAllDetailsCustomerSections(List<String> fieldsList) {
+        String leftSectionPath;
+        String rightSectionPath;
+        for (String element : fieldsList) {
+            leftSectionPath =
+                    "//div[@id = 'outerSectionAXA_GC_Customer_LeftComparison']//label[text() = '"
+                            + element + "']";
+            rightSectionPath =
+                    "//div[@id = 'outerSectionAXA_GC_Customer_RightComparison']//label[text() = '"
+                            + element + "']";
+            if (!utils.isElementPresent(By.xpath(leftSectionPath))) {
+                return false;
+            } else if (!utils.isElementPresent(By.xpath(rightSectionPath))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean areFieldsPresentForCustomerAlertDataSections(List<String> fieldsList) {
+        String leftSectionPath;
+        String rightSectionPath;
+        for (String element : fieldsList) {
+            leftSectionPath =
+                    "//div[@id = 'outerSectionAXA_GC_AlertCustomer_LeftComparison']//label[text() = '"
+                            + element + "']";
+            rightSectionPath =
+                    "//div[@id = 'outerSectionAXA_GC_AlertCustomer_RightComparison']//label[text() = '"
+                            + element + "']";
+            if (!utils.isElementPresent(By.xpath(leftSectionPath))) {
+                return false;
+            } else if (!utils.isElementPresent(By.xpath(rightSectionPath))) {
+                return false;
+            }
+        }
+        return true;
     }
 }

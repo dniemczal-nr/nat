@@ -90,3 +90,71 @@ Feature: Tests alert comparison feature
     And I select check box for first two alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
+    And I assert that below sections are duplicated on Alerts Comparison page:
+      | All Alert Details    |
+      | All Details Customer |
+      | Customer Alert Data  |
+      | Correspondences      |
+      | Watch List           |
+    And I assert that All Alert Details sections are containing following fields on Alerts Comparison page:
+      | Alert Identifier:  |
+      | Creation Date:     |
+      | Original Score:    |
+      | Scenario:          |
+      | Priority:          |
+      | Case ID:           |
+      | Case Name:         |
+      | Group:             |
+      | Employee:          |
+      | Status:            |
+      | Modification Date: |
+      | Assigned To:       |
+      | Source of Alert:   |
+      | Customer:          |
+      | Customer Segment:  |
+      | Org.Unit:          |
+      | Correspondence:    |
+    And I assert that All Details Customer sections are containing following fields on Alerts Comparison page:
+      | Customer ID:                  |
+      | Name:                         |
+      | Suffix:                       |
+      | First Name:                   |
+      | Sort Code:                    |
+      | Nationality:                  |
+      | Country/Place of Birth:       |
+      | Country of Residence:         |
+      | Residence in Foreign Country: |
+      | Tax Number:                   |
+      | Occupation:                   |
+      | Organization Unit:            |
+      | Segment:                      |
+      | Incorporation Date:           |
+      | Employee:                     |
+      | Acquisition Date:             |
+      | Customer#:                    |
+      | Branch Name:                  |
+      | Address:                      |
+      | Last Name:                    |
+      | Date of Birth:                |
+      | Gender:                       |
+      | Special attention Requested:  |
+      | Customer Status:              |
+      | Employer:                     |
+      | Monitored:                    |
+      | Exempted:                      |
+      | Pep Flag:                     |
+      | Blacklisted:                  |
+      | Cancelled Date:               |
+    And I assert that Customer Alert Data sections are containing following fields on Alerts Comparison page:
+      | Name:           |
+      | City:           |
+      | Country:        |
+      | Date of Birth:  |
+      | Type Code:      |
+      | Role:           |
+      | Party Type:     |
+      | Address:        |
+      | Country Code:   |
+      | Place of Birth: |
+      | Source:         |
+      | Org.Unit:       |
