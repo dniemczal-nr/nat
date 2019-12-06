@@ -12,22 +12,27 @@ import java.util.List;
 
 public class LoginPage extends BasePage<LoginPage> {
 
-    protected Waits waits = new Waits();
-    @FindBy(css = "#username")
-    private WebElement usernameField;
-    @FindBy(css = "#password")
-    private WebElement passwordField;
-    @FindBy(id = "loginButton")
-    private WebElement loginButton;
-    @FindBy(xpath = "/html/body/h1")
-    private WebElement loginFormTitle;
-    @FindBy(xpath = "//div[@class='warning']")
-    private WebElement warning;
-    private Utils utils = new Utils();
-
     public static LoginPage initLoginPage() {
         return new LoginPage();
     }
+
+    @FindBy(css = "#username")
+    private WebElement usernameField;
+
+    @FindBy(css = "#password")
+    private WebElement passwordField;
+
+    @FindBy(id = "loginButton")
+    private WebElement loginButton;
+
+    @FindBy(xpath = "/html/body/h1")
+    private WebElement loginFormTitle;
+
+    @FindBy(xpath = "//div[@class='warning']")
+    private WebElement warning;
+
+    private Utils utils = new Utils();
+    protected Waits waits = new Waits();
 
     private void fillUsernameAndPassword(String username, String password) {
         waits.waitForElementVisibility(usernameField);
