@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-195" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TESTAUTOAI-286" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
 @NetReveal

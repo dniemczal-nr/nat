@@ -1,0 +1,27 @@
+package com.netreveal.pages.other;
+
+import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+
+import java.util.List;
+
+public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPage> {
+    public static AlertsComparisonPage initAlertsComparisonPage() {
+        return new AlertsComparisonPage().get();
+    }
+
+    public boolean areDuplicatedSectionsPresent(List<String> sectionsList) {
+        boolean result = true;
+        String path;
+        List<WebElement> sections;
+
+        for (String element : sectionsList) {
+            path = "//h3/a[text() = '" + element + "']";
+            sections = driver.findElements(By.xpath(path));
+            result &= (sections.size() == 2);
+        }
+
+        return result;
+    }
+}

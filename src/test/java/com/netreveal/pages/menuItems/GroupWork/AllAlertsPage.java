@@ -504,11 +504,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
         WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
         WebElement secondRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[2]"));
-        if (checkIfAtLeastTwoAlertsAreFound()) {
+        if (checkIfAlertsAreFound(2)) {
             waits.waitForElementToBeClickableAndClick(firstRowXpath);
             waits.waitForElementToBeClickableAndClick(secondRowXpath);
         } else {
             System.out.println("Search did not return at least two rows.");
+        }
+    }
+
+    public void selectCheckBoxesForFirstThreeAlerts() {
+        if (!processingField.isDisplayed()) {
+            waits.waitForElementVisibility(processingField);
+            waits.waitForElementInvisibility(processingField);
+        } else {
+            waits.waitForElementInvisibility(processingField);
+        }
+
+        WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
+        WebElement secondRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[2]"));
+        WebElement thirdRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[3]"));
+        if (checkIfAlertsAreFound(3)) {
+            waits.waitForElementToBeClickableAndClick(firstRowXpath);
+            waits.waitForElementToBeClickableAndClick(secondRowXpath);
+            waits.waitForElementToBeClickableAndClick(thirdRowXpath);
+        } else {
+            System.out.println("Search did not return at least three rows.");
         }
     }
 
@@ -522,11 +542,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    private boolean checkIfAtLeastTwoAlertsAreFound() {
+    private boolean checkIfAlertsAreFound(int numberOfAlerts) {
         By rowsSelector = By.xpath("//tr[@role = 'row' and @class]");
         try {
             List<WebElement> rowsList = driver.findElements(rowsSelector);
-            return rowsList.size() >= 2;
+            return rowsList.size() >= numberOfAlerts;
         } catch (Exception e) {
             throw new IllegalStateException(e.toString());
         }

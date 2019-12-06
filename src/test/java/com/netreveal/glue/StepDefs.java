@@ -27,6 +27,7 @@ import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
 import com.netreveal.support.DatabaseOperations;
+import com.netreveal.support.ServerOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -52,6 +53,7 @@ public class StepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
     private AlertDetailsPage alertDetailsPage;
     private AlertEntitiesPage alertEntitiesPage;
+    private AlertsComparisonPage alertsComparisonPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
@@ -92,6 +94,7 @@ public class StepDefs {
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
+    private ServerOperations serverOperations;
     private SharedListsManagementPage sharedListsManagementPage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
@@ -1925,5 +1928,10 @@ public class StepDefs {
         List<String> message = dataTable.asList(String.class);
         String expectedMessage = message.get(0);
         assertThat(allAlertsPage.compareStringWithWarningMessage(expectedMessage)).isTrue();
+    }
+
+    @When("^I select check box for first three alerts in Matching Alerts section on All Alerts page$")
+    public void iSelectCheckBoxForFirstThreeAlertsInMatchingAlertsSectionOnAllAlertsPage() {
+        allAlertsPage.selectCheckBoxesForFirstThreeAlerts();
     }
 }
