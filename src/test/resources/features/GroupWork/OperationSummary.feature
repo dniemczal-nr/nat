@@ -19,7 +19,7 @@ Feature: Tests changes on Alert Details screen - operation summary
   @AXAGC-187
   Scenario: Check content of Operation Summary tab on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
+    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I am searching for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
@@ -67,7 +67,7 @@ Feature: Tests changes on Alert Details screen - operation summary
   @AXAGC-187
   Scenario: Check content of Alerts tab on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
+    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I am searching for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
@@ -96,13 +96,13 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Date of Birth: |
     And I am on Main Menu
     And I am logging out
-    
+
   @FromAXAWithLove
   @TESTAUTOAI-303
   @AXAGC-187
   Scenario: Check content of Cases tab on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
+    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I am searching for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
@@ -136,7 +136,7 @@ Feature: Tests changes on Alert Details screen - operation summary
   @AXAGC-225
   Scenario: Check content of Operation Summary tab on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
+    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I am providing and submitting a search criteria on All Alerts:
       | field         | value           |

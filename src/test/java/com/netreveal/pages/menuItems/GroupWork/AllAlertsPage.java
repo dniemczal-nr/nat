@@ -139,9 +139,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "INS_AlertsSearchResultsINS_AssignAlert_38_spanicon")
     private WebElement assignButton;
 
-    @FindBy (xpath = "//div[@class = 'success' "
+    @FindBy(xpath = "//div[@class = 'success' "
             + "and contains(normalize-space(text()), 'CFG-20009 - Workflow action completed.')]")
     private WebElement workflowActionSuccess;
+
+    @FindBy(id = "INS_AlertsSearchResultsAXA_GC_Alert_Compare9")
+    private WebElement compareButton;
+
+    @FindBy(xpath = "//div[@class = 'warning']")
+    private WebElement warningMessage;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -488,6 +494,44 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void selectCheckBoxesForFirstTwoAlerts() {
+        if (!processingField.isDisplayed()) {
+            waits.waitForElementVisibility(processingField);
+            waits.waitForElementInvisibility(processingField);
+        } else {
+            waits.waitForElementInvisibility(processingField);
+        }
+
+        WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
+        WebElement secondRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[2]"));
+        if (checkIfAlertsAreFound(2)) {
+            waits.waitForElementToBeClickableAndClick(firstRowXpath);
+            waits.waitForElementToBeClickableAndClick(secondRowXpath);
+        } else {
+            System.out.println("Search did not return at least two rows.");
+        }
+    }
+
+    public void selectCheckBoxesForFirstThreeAlerts() {
+        if (!processingField.isDisplayed()) {
+            waits.waitForElementVisibility(processingField);
+            waits.waitForElementInvisibility(processingField);
+        } else {
+            waits.waitForElementInvisibility(processingField);
+        }
+
+        WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
+        WebElement secondRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[2]"));
+        WebElement thirdRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[3]"));
+        if (checkIfAlertsAreFound(3)) {
+            waits.waitForElementToBeClickableAndClick(firstRowXpath);
+            waits.waitForElementToBeClickableAndClick(secondRowXpath);
+            waits.waitForElementToBeClickableAndClick(thirdRowXpath);
+        } else {
+            System.out.println("Search did not return at least three rows.");
+        }
+    }
+
     private boolean checkIfAnyAlertsAreFound() {
         By rowsSelector = By.xpath("//tr[@role = 'row' and @class]");
         try {
@@ -495,6 +539,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             return !rowsList.isEmpty();
         } catch (Exception e) {
             throw new NoSuchElementException(e.toString());
+        }
+    }
+
+    private boolean checkIfAlertsAreFound(int numberOfAlerts) {
+        By rowsSelector = By.xpath("//tr[@role = 'row' and @class]");
+        try {
+            List<WebElement> rowsList = driver.findElements(rowsSelector);
+            return rowsList.size() >= numberOfAlerts;
+        } catch (Exception e) {
+            throw new IllegalStateException(e.toString());
         }
     }
 
@@ -617,5 +671,22 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         searchAlertId.clear();
         searchAlertId.sendKeys(alertId);
         searchButton.click();
+    }
+
+    public void clickOnCompareButton() {
+        try {
+            waits.waitForElementToBeClickableAndClick(compareButton);
+        } catch (Exception e) {
+            throw new NoSuchElementException(e.toString());
+        }
+    }
+
+    public boolean compareStringWithWarningMessage(String expectedMessage) {
+        if (utils.isElementPresent(warningMessage)) {
+            String appMessage = warningMessage.getText().trim();
+            return expectedMessage.equals(appMessage);
+        } else {
+            throw new NoSuchElementException();
+        }
     }
 }

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-195" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TESTAUTOAI-286" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
 @NetReveal
@@ -18,7 +18,7 @@ Feature: E-mail notification workflow action
   @FromAXAWithLove
   Scenario:
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts screen
+    And I select "Insurance" view on All Alerts page
     And I am providing and submitting a search criteria on All Alerts:
       | field         | value           |
       | Date From     | 01/10/2009      |

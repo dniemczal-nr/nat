@@ -27,6 +27,7 @@ import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
 import com.netreveal.support.DatabaseOperations;
+import com.netreveal.support.ServerOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -52,6 +53,7 @@ public class StepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
     private AlertDetailsPage alertDetailsPage;
     private AlertEntitiesPage alertEntitiesPage;
+    private AlertsComparisonPage alertsComparisonPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
@@ -92,6 +94,7 @@ public class StepDefs {
     private ReportBuilderSavedReportsPage reportBuilderSavedReportsPage;
     private SearchCasePage searchCasePage;
     private SendTestMessagePage sendTestMessagePage;
+    private ServerOperations serverOperations;
     private SharedListsManagementPage sharedListsManagementPage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
@@ -1503,8 +1506,8 @@ public class StepDefs {
         assertThat(cddConfigurationDetailsPage.isOrgUnitCodeRestrictedToOneSpecific()).isTrue();
     }
 
-    @When("^I select \"(.*)\" view on All Alerts screen$")
-    public void iSelectViewOnAllAlertsScreen(String viewType) {
+    @When("^I select \"(.*)\" view on All Alerts page$")
+    public void iSelectViewOnAllAlertsPage(String viewType) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseView(viewType);
     }
@@ -1944,5 +1947,27 @@ public class StepDefs {
     @Then("^I assert that Operation button is present on Alert Details page$")
     public void iAssertThatOperationsButtonIsPresentOnAlertDetailsPage() {
         assertThat(alertDetailsPage.isOperationButtonPresent()).isTrue();
+    }
+
+    @When("^I select check box for first two alerts in Matching Alerts section on All Alerts page$")
+    public void iSelectCheckBoxForFirstTwoAlertsInMatchingAlertsSectionOnAllAlertsPage() {
+        allAlertsPage.selectCheckBoxesForFirstTwoAlerts();
+    }
+
+    @When("^I click Compare button on All Alerts page$")
+    public void iClickCompareButtonOnAllAlertsPage() {
+        allAlertsPage.clickOnCompareButton();
+    }
+
+    @Then("^I assert I receive following warning message on All Alerts page:$")
+    public void iAssertIReceiveFollowingWarningMessageOnAllAlertsPage(DataTable dataTable) {
+        List<String> message = dataTable.asList(String.class);
+        String expectedMessage = message.get(0);
+        assertThat(allAlertsPage.compareStringWithWarningMessage(expectedMessage)).isTrue();
+    }
+
+    @When("^I select check box for first three alerts in Matching Alerts section on All Alerts page$")
+    public void iSelectCheckBoxForFirstThreeAlertsInMatchingAlertsSectionOnAllAlertsPage() {
+        allAlertsPage.selectCheckBoxesForFirstThreeAlerts();
     }
 }

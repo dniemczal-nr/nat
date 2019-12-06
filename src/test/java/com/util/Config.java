@@ -231,4 +231,16 @@ public class Config {
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }
+
+    public static String getServerQAUserName() {
+        return getProperty(serverQAUserName, false);
+    }
+
+    public static String getServerQASSHPassword() {
+        return getProperty(serverQASSHPassword, false);
+    }
+
+    public static String getServerQAHostName() {
+        return getProperty(serverQAHostName, false);
+    }
 }

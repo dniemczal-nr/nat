@@ -75,4 +75,8 @@ public class Constants {
     public static final String sUserDataTestPassword = "userDataTestPassword";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
+
+    public static final String serverQAHostName = "AXAGCQA-UI.serverIP";
+    public static final String serverQAUserName = "AXAGCQA-UI.serverUserName";
+    public static final String serverQASSHPassword = "AXAGCQA-UI.serverQASSHPassword";
 }
