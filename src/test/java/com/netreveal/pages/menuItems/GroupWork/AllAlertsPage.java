@@ -655,10 +655,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public boolean isAppropriateWarningPresent(String warningId) {
         String path = "//div[contains(text(),'" + warningId + "')]";
         waits.waitForElementVisibility(getHeader());
-        if (utils.isElementPresent(By.xpath(path))) {
-            return true;
-        }
-        return false;
+        return utils.isElementPresent(By.xpath(path));
     }
-
 }

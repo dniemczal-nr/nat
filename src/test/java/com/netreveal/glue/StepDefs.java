@@ -1437,7 +1437,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that Alert with correct ID is displayed on All Alert Page$")
-    public void iAssertThatAlertWithCorrectIDIsDisplayedOnAllAlertPage() {
+    public void iAssertThatAlertWithCorrectIdIsDisplayedOnAllAlertPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAppropriateAlertIdPresent()).isTrue();
     }
