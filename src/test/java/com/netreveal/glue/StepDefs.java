@@ -1970,4 +1970,32 @@ public class StepDefs {
     public void iSelectCheckBoxForFirstThreeAlertsInMatchingAlertsSectionOnAllAlertsPage() {
         allAlertsPage.selectCheckBoxesForFirstThreeAlerts();
     }
+
+    @Then("^I assert that below sections are duplicated on Alerts Comparison page:$")
+    public void iAssertThatBelowSectionsAreDuplicatedOnAlertsComparisonPage(DataTable dataTable) {
+        alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
+        List<String> sectionsList = dataTable.asList(String.class);
+        assertThat(alertsComparisonPage.areDuplicatedSectionsPresent(sectionsList)).isTrue();
+    }
+
+    @Then("^I assert that All Alert Details sections are containing following fields on Alerts Comparison page:$")
+    public void iAssertThatAllAlertDetailsSectionsAreContainingFollowingFieldsOnAlertsComparisonPage(
+            DataTable dataTable) {
+        List<String> fieldsList = dataTable.asList(String.class);
+        assertThat(alertsComparisonPage.areFieldsPresentForAllAlertDetailsSections(fieldsList)).isTrue();
+    }
+
+    @Then("^I assert that All Details Customer sections are containing following fields on Alerts Comparison page:$")
+    public void iAssertThatAllDetailsCustomerSectionsAreContainingFollowingFieldsOnAlertsComparisonPage(
+            DataTable dataTable) {
+        List<String> fieldsList = dataTable.asList(String.class);
+        assertThat(alertsComparisonPage.areFieldsPresentForAllDetailsCustomerSections(fieldsList)).isTrue();
+    }
+
+    @Then("^I assert that Customer Alert Data sections are containing following fields on Alerts Comparison page:$")
+    public void iAssertThatCustomerAlertDataSectionsAreContainingFollowingFieldsOnAlertsComparisonPage(
+            DataTable dataTable) {
+        List<String> fieldsList = dataTable.asList(String.class);
+        assertThat(alertsComparisonPage.areFieldsPresentForCustomerAlertDataSections(fieldsList)).isTrue();
+    }
 }
