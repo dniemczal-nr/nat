@@ -141,7 +141,7 @@ Feature: Tests alert comparison feature
       | Customer Status:              |
       | Employer:                     |
       | Monitored:                    |
-      | Exempted:                      |
+      | Exempted:                     |
       | Pep Flag:                     |
       | Blacklisted:                  |
       | Cancelled Date:               |
