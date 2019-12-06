@@ -132,35 +132,71 @@ public class StepDefs {
                 break;
             case "test_asia_aml_inv":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlInvUsername(),
-                        Config.getUserDataTestAsiaAmlInvPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_aml_sup":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlSupUsername(),
-                        Config.getUserDataTestAsiaAmlSupPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_cdd_inv":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaCddInvUsername(),
-                        Config.getUserDataTestAsiaCddInvPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_cdd_sup":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaCddSupUsername(),
-                        Config.getUserDataTestAsiaCddSupPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_global_admin":
                 loginPage.loginToNetReveal(Config.getUserDataTestGlobalAdminUsername(),
-                        Config.getUserDataTestGlobalAdminPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_user_admin":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaUserAdminUsername(),
-                        Config.getUserDataTestAsiaUserAdminPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_investigator_wlm":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaInvestigatorWlmUsername(),
-                        Config.getUserDataTestAsiaInvestigatorWlmPassword());
+                        Config.getUserDataTestPassword());
                 break;
             case "test_asia_wlm_sup":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaWlmSupUsername(),
-                        Config.getUserDataTestAsiaWlmSupPassword());
+                        Config.getUserDataTestPassword());
+                break;
+            case "axagcinvasia":
+                loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlInvUsername(),
+                        Config.getUserDataTestPassword());
+                break;
+            case "axagcgfcc":
+                loginPage.loginToNetReveal(Config.getUserDataTestGlobalAdminUsername(),
+                        Config.getUserDataTestPassword());
+                break;
+            case "testasianuseradmin":
+                loginPage.loginToNetReveal(Config.getUserDataTestAsiaUserAdminUsername(),
+                        Config.getUserDataTestPassword());
+                break;
+            case "axagcuseradmeu":
+                loginPage.loginToNetReveal(Config.getUserDataTestEuropeUserAdminUsername(),
+                        Config.getUserDataTestPassword());
+                break;
+            case "europeconfigadmin":
+                loginPage.loginToNetReveal(Config.getUserDataTestEuropeConfigAdminUsername(),
+                        Config.getUserDataTestPassword());
+                break;
+            case "indonesiainvestigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaAmlInvUsername(),
+                        Config.getUserDataTestPassword());
+                break;
+            case "testinvestigatorwlm":
+                loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaWlmInvUsername(),
+                        Config.getUserDataTestPassword());
+                break;
+            case "amleuropeinv":
+                loginPage.loginToNetReveal(Config.getUserDataTestEuropeAmlInvUsername(),
+                        Config.getUserDataTestPassword());
+                break;
+            case "inveurope":
+                loginPage.loginToNetReveal(Config.getUserDataTestEuropeCddInvUsername(),
+                        Config.getUserDataTestPassword());
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);

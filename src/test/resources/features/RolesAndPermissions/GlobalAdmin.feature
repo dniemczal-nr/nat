@@ -9,11 +9,12 @@
 @MenuItemsAccess
 @UserRolesAccess
 
-Feature: NetReveal Menu Items test
+Feature: NetReveal User Roles Access test - Global Admin
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_global_admin"
+#    When I log into NetReveal as "test_global_admin"
+    When I log into NetReveal as "axagcgfcc"
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu

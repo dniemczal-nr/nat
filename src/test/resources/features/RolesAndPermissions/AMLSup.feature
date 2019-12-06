@@ -9,7 +9,7 @@
 @MenuItemsAccess
 @UserRolesAccess
 
-Feature: NetReveal Menu Items test
+Feature: NetReveal User Roles Access test - AML Sup
 
   Background:
     Given I open NetReveal Environment
