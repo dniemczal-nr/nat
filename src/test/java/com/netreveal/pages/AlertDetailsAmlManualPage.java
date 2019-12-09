@@ -12,16 +12,34 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     private WebElement successLabel;
 
     @FindBy(xpath = "//span[contains(@class, \"pairRight fieldspan_AML__AlertIdentifier_RO\")]")
-    private WebElement alertId;
-
-    @FindBy(id = "AML__PeopleAndDates_RO_v32")
-    private WebElement peopleAndDatesDivider;
+    private WebElement alertsId;
 
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
     private WebElement toolbarCreateNewCaseButton;
 
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
+
+    @FindBy(xpath = "//div[contains(@id,\"SectionAML__ManualAlertDetails\")])")
+    private WebElement manualAlertDetailsSection;
+
+    @FindBy(xpath = "//textarea[contains(@id,\"EIM_ReasonAndCommentEdit\")]")
+    private WebElement addCommentField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement addCommentSaveButton;
+
+    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__Status\")]")
+    private WebElement alertsStatus;
+
+    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__AssignedTo\")]")
+    private WebElement assignedTo;
+
+    @FindBy(xpath = "//a[contains(@id,\"AML__PeopleAndDates_RO\")]")
+    private WebElement peopleAndDatesDivider;
+
+    @FindBy(id = "outerSectionEIM_AlertKeyAction")
+    private WebElement keyActionSection;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -30,14 +48,28 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     }
 
     public boolean verifyAlertCreatedSuccessfully() {
-        return alertId.getText().startsWith("A") && successLabel.getText().matches(succesLabelCorrect);
+        return alertsId.getText().startsWith("A") && successLabel.getText().matches(succesLabelCorrect);
+    }
+
+    private void openManualAlertDetailsSection() {
+        if (utils.isElementPresent(By.xpath("//div[contains(@id,\"SectionAML__ManualAlertDetails\")]//"
+                + "a[@title=\"Maximise\"]"))) {
+            manualAlertDetailsSection.click();
+        }
     }
 
     private void openPeopleAndDatesSection() {
-        if (utils.isElementPresent(By.xpath("//a[contains(@id,\"AML__PeopleAndDates_RO_v32\")]"
-                + "//img[(contains(@src, \"plus\"))]"))) {
+        if (utils.isElementPresent(By.xpath("//a[contains(@id,\"AML__PeopleAndDates_RO\")]"
+                + "//img[contains(@src, \"plus\")]"))) {
             peopleAndDatesDivider.click();
         }
+    }
+
+    @Override
+    public void workflowAddComment() {
+        waits.waitForElementVisibility(addCommentField);
+        addCommentField.sendKeys("test01");
+        addCommentSaveButton.click();
     }
 
     @Override
@@ -76,21 +108,30 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
 
     @Override
     public String getAlertsId() {
-        return null;
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(alertsId);
+        return alertsId.getText();
     }
 
     @Override
     public String getAlertsStatus() {
-        return null;
+        openManualAlertDetailsSection();
+        openPeopleAndDatesSection();
+        waits.waitForElementVisibility(alertsStatus);
+        return alertsStatus.getText();
     }
 
     @Override
     public String getAssignedToValue() {
-        return null;
+        openPeopleAndDatesSection();
+        waits.waitForElementVisibility(assignedTo);
+        return assignedTo.getText();
     }
 
     @Override
     public void clickKeyActionButton(String buttonText) {
+        waits.waitForElementVisibility(keyActionSection);
+        keyActionSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
     }
 
     @Override

@@ -106,13 +106,10 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     private WebElement tasksButton;
 
     @FindBy(xpath = "//textarea[contains(@id,\"EIM_ReasonAndCommentEdit\")]")
-    private WebElement workflowAddComment;
-
-    @FindBy(xpath = "//select[@name=\"REASON_CODE\"]")
-    private WebElement assignChooseReason;
+    private WebElement addCommentField;
 
     @FindBy(id = "Save_spanicon")
-    private WebElement saveButton;
+    private WebElement addCommentSaveButton;
 
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 
@@ -177,15 +174,16 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     private void openPeopleAndDatesSection() {
         if (utils.isElementPresent(By.xpath("//a[contains(@id,\"AML__PeopleAndDates_RO\")]"
-                + "//img[(contains(@src, \"plus\"))]"))) {
+                + "//img[contains(@src, \"plus\")]"))) {
             peopleAndDatesDivider.click();
         }
     }
 
-    public void assignFillMandatoryFields() {
-        waits.waitForElementVisibility(workflowAddComment);
-        workflowAddComment.sendKeys("test01");
-        saveButton.click();
+    @Override
+    public void workflowAddComment() {
+        waits.waitForElementVisibility(addCommentField);
+        addCommentField.sendKeys("test01");
+        addCommentSaveButton.click();
     }
 
     @Override
@@ -215,6 +213,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @Override
     public String getAlertsId() {
+        openTab("Alert Management");
         waits.waitForElementVisibility(alertsId);
         return alertsId.getText();
     }

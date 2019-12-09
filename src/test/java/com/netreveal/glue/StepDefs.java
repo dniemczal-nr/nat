@@ -1020,10 +1020,10 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
-    @When("^I fill all mandatory fields on EIM: screen and click Save button$")
-    public void iFillAllMandatoryFieldsOnEIMScreenAndClickSaveButton() {
+    @When("^I add comment in Action Comment Section and click Save button$")
+    public void iAddCommentInActionCommentSectionAndClickSaveButton() {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
-        alertDetailsAmlPage.assignFillMandatoryFields();
+        alertDetailsAmlPage.workflowAddComment();
     }
 
     @When("^I store alert identifier on Alert Details screen$")

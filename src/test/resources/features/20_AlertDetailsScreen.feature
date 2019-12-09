@@ -242,8 +242,8 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User                                          | Status Before    | Status After     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
+      | User                                      | Status Before | Status After     |
+      | WLM Real-Time L1 Investigator (4-eyes ON) | New           | Review Requested |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Released         |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Released         |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
@@ -389,7 +389,7 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @Positive
   @Functional
-  Scenario Outline: <Action> changes active Aml Suspicious Activity Alert status to <StatusAfter>
+  Scenario Outline: <Action> changes active Aml Suspicious Activity Alert status to <Status>
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -398,30 +398,30 @@ Feature: 20 Alert Details Screen
       | field                  | value                     |
       | Created Between (From) | 01/01/2000                |
       | Active/Inactive        | Active                    |
-      | Status                 | <StatusBefore>            |
+      | Status                 | New                       |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked alert from the search results list
     And I go to EIM: screen by clicking on "Assign" button
-    And I fill all mandatory fields on EIM: screen and click Save button
+    And I add comment in Action Comment Section and click Save button
     And I search for "admin lastname" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section
-    And I click on link with text: "Alert Management"
     And I store alert identifier on Alert Details screen
     Then I see that "admin lastname" is displayed in Assigned To field
     When I go to EIM: screen by clicking on "<Action>" button
-    And I fill all mandatory fields on EIM: screen and click Save button
+    And I add comment in Action Comment Section and click Save button
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for an alert by previously stored alert identifier on All Alerts screen
-    Then I see alert in status "<StatusAfter>" on All Alerts screen
+    Then I see alert in status "<Status>" on All Alerts screen
     When I am on Main Menu
     Then I log out
 
     Examples:
-      | Action                  | StatusBefore | StatusAfter           |
-      | Close as Suspicious     | New          | Closed Suspicious     |
-      | Close as Non Suspicious | New          | Closed Non Suspicious |
+      | Action                  | Status                |
+      | Close as Suspicious     | Closed Suspicious     |
+      | Close as Non Suspicious | Closed Non Suspicious |
 
+  @ignore
   @20-18
   @AML
   @NetReveal
@@ -442,10 +442,9 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Inactive                  |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked alert from the search results list
-    And I click on link with text: "Alert Management"
     And I store alert identifier on Alert Details screen
     And I go to EIM: screen by clicking on "<Action>" button
-    And I fill all mandatory fields on EIM: screen and click Save button
+    And I add comment in Action Comment Section and click Save button
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for an alert by previously stored alert identifier on All Alerts screen
