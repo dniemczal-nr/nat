@@ -7,7 +7,14 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class LoginPage extends BasePage<LoginPage> {
+
+    public static LoginPage initLoginPage() {
+        return new LoginPage();
+    }
 
     @FindBy(css = "#username")
     private WebElement usernameField;
@@ -24,16 +31,15 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "//div[@class='warning']")
     private WebElement warning;
 
-    protected Waits waits = new Waits();
     private Utils utils = new Utils();
+    protected Waits waits = new Waits();
 
     private void fillUsernameAndPassword(String username, String password) {
+        waits.waitForElementVisibility(usernameField);
+        usernameField.clear();
         usernameField.sendKeys(username);
+        passwordField.clear();
         passwordField.sendKeys(password);
-    }
-
-    public static LoginPage initLoginPage() {
-        return new LoginPage();
     }
 
     public LoginPage open(String website) {
@@ -44,6 +50,35 @@ public class LoginPage extends BasePage<LoginPage> {
         return loginFormTitle.getText();
     }
 
+    private List<Thread> getLoginWaitThreads() {
+        List<Thread> threads = new ArrayList<>();
+        threads.add(new Thread(() -> waits.waitForElementVisibility(By.xpath("//div[@class='warning']"), 100), "fail"));
+        threads.add(new Thread(() -> waits.waitForElementVisibility(By.xpath("//button[@title='Search']")), "success"));
+        threads.forEach(t -> {
+            t.setUncaughtExceptionHandler((thread, ignored) -> {
+            });
+            t.start();
+        });
+        return threads;
+    }
+
+    private boolean wasLoginSuccessful() {
+        List<Thread> threads = getLoginWaitThreads();
+        while (true) {
+            for (Thread t : threads) {
+                if (!t.isAlive()) {
+                    threads.remove(t);
+                    threads.get(0).interrupt();
+                    return t.getName().equals("success");
+                }
+            }
+        }
+    }
+
+    /**
+     * @deprecated Replaced by {@link #loginToNetReveal(String username, String password, int tries)}
+     */
+    @Deprecated
     public void loginToNetReveal(String username, String password) {
         if (!(utils.isElementPresent(By.xpath("//button[@title='Search']")))) {
             fillUsernameAndPassword(username, password);
@@ -52,6 +87,19 @@ public class LoginPage extends BasePage<LoginPage> {
                 System.out.println("Login Failed.");
                 driver.quit();
             }
+        }
+    }
+
+    public void loginToNetReveal(String username, String password, int tries) {
+        boolean success = false;
+        while (!success && tries > 0) {
+            fillUsernameAndPassword(username, password);
+            loginButton.click();
+            success = wasLoginSuccessful();
+            tries -= 1;
+        }
+        if (!success) {
+            throw new IllegalStateException("Login Failed");
         }
     }
 }
