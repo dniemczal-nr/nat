@@ -15,7 +15,7 @@ Feature: EBE000407-78
   Scenario: Check if priority change after link to existing case PEP's alert
     When I find in database in table customers first PEP's customer Id
     And I find in database in table customers first non PEP's and non EoB customer Id
-    And I log into NetReveal as "L2_Investigator"
+    And I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using non PEP's and non EoB customer Id
@@ -31,8 +31,7 @@ Feature: EBE000407-78
       | field             | value                   |
       | Name              | Test                    |
       | Description       | AutoTest - EBE000407-78 |
-      | Type/Sub-Type     | AML - SA Compliance     |
-      | Organization Unit | BGL            |
+      | Type/Sub-Type     | UAR - Escalated BH     |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I am logging out

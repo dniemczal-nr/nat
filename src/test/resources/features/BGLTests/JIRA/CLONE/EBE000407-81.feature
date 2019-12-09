@@ -12,7 +12,7 @@ Feature: EBE000407-81
     Given I open NetReveal Environment
 
   Scenario: I check if only one notification is visible in notification Inbox
-    When I log into NetReveal as "L2_Support"
+    When I log into NetReveal as "l2_support_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "Workload L2/L3" tab
