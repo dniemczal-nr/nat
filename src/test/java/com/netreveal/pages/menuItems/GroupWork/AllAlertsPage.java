@@ -479,14 +479,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectCheckBoxForFirstAlert() {
-        if (!processingField.isDisplayed()) {
+        try {
             waits.waitForElementVisibility(processingField);
-            waits.waitForElementInvisibility(processingField);
-        } else {
+        } catch (Exception ignore) {
+            //ignore
+        } finally {
             waits.waitForElementInvisibility(processingField);
         }
 
-        WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
+        String firstRowXpathString = "(//input/ancestor::td[@class = ' check'])[1]";
+        WebElement firstRowXpath = driver.findElement(By.xpath(firstRowXpathString));
         if (checkIfAnyAlertsAreFound()) {
             waits.waitForElementToBeClickableAndClick(firstRowXpath);
         } else {
