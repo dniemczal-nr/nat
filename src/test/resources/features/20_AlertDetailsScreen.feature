@@ -1,9 +1,6 @@
-#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#mvn clean verify -Dtags="@20-11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0623
+#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0599
 
 @20
-@WLM
-@Permissions
 @AlertDetailsScreen
 
 Feature: 20 Alert Details Screen
@@ -13,6 +10,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-1
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @Visibility
@@ -51,6 +50,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-2
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @Screens
@@ -83,6 +84,8 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Supervisor |
 
   @20-9
+  @WLM
+  @Permissions
   @Visibility
   @Screens
   @TssLevel1
@@ -119,6 +122,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-11
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @TssLevel1
@@ -160,6 +165,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-12
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @TssLevel1
@@ -201,6 +208,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-13
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @Workflows
@@ -233,8 +242,8 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User                                          | Status Before    | Status After     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
+      | User                                      | Status Before | Status After     |
+      | WLM Real-Time L1 Investigator (4-eyes ON) | New           | Review Requested |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Released         |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Released         |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
@@ -242,6 +251,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-14
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @TssLevel1
@@ -295,6 +306,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-15
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @TssLevel1
@@ -331,6 +344,8 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-16
+  @WLM
+  @Permissions
   @NetReveal
   @P2
   @Permissions
@@ -363,3 +378,80 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    |
       | WLM Real-Time L1 Investigator 4-eyes Required |
+
+  @20-17
+  @AML
+  @NetReveal
+  @P1
+  @AlertDetailsScreen
+  @ActionCloseAsSuspicious
+  @ActionCloseAsNonSuspicious
+  @ChangingStatus
+  @Positive
+  @Functional
+  Scenario Outline: <Action> changes active Aml Suspicious Activity Alert status to <Status>
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                     |
+      | Created Between (From) | 01/01/2000                |
+      | Active/Inactive        | Active                    |
+      | Status                 | New                       |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "Assign" button
+    And I add comment in Action Comment Section and click Save button
+    And I search for "admin lastname" Name in Find User section
+    And I select "admin lastname" from search results list in Matching Users section
+    And I store alert identifier on Alert Details screen
+    Then I see that "admin lastname" is displayed in Assigned To field
+    When I go to EIM: screen by clicking on "<Action>" button
+    And I add comment in Action Comment Section and click Save button
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search for an alert by previously stored alert identifier on All Alerts screen
+    Then I see alert in status "<Status>" on All Alerts screen
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | Action                  | Status                |
+      | Close as Suspicious     | Closed Suspicious     |
+      | Close as Non Suspicious | Closed Non Suspicious |
+
+  @ignore
+  @20-18
+  @AML
+  @NetReveal
+  @P1
+  @AlertDetailsScreen
+  @ActionReopen
+  @ChangingStatus
+  @Positive
+  @Functional
+  Scenario Outline: <Action> changes inactive Aml Suspicious Activity Alert status to <Status>
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                     |
+      | Created Between (From) | 01/01/2000                |
+      | Active/Inactive        | Inactive                  |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+    And I open the first not locked alert from the search results list
+    And I store alert identifier on Alert Details screen
+    And I go to EIM: screen by clicking on "<Action>" button
+    And I add comment in Action Comment Section and click Save button
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search for an alert by previously stored alert identifier on All Alerts screen
+    Then I see alert in status "<Status>" on All Alerts screen
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | Action | Status |
+      | Reopen | Triage |

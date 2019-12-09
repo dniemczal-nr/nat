@@ -4,16 +4,42 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class AlertDetailsAmlManualPage extends CommonNetRevealPage<AlertDetailsAmlManualPage> {
+import java.util.List;
 
-    @FindBy(xpath = "//div[contains(@class, 'success')]")
+public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlManualPage> {
+
+    @FindBy(xpath = "//div[contains(@class, \"success\")]")
     private WebElement successLabel;
 
-    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AlertIdentifier_RO_v32')]")
-    private WebElement alertId;
+    @FindBy(xpath = "//span[contains(@class, \"pairRight fieldspan_AML__AlertIdentifier_RO\")]")
+    private WebElement alertsId;
 
-    @FindBy(id = "AML__PeopleAndDates_RO_v32")
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
+    private WebElement toolbarCreateNewCaseButton;
+
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
+    private WebElement toolbarMyCases;
+
+    @FindBy(xpath = "//div[contains(@id,\"SectionAML__ManualAlertDetails\")])")
+    private WebElement manualAlertDetailsSection;
+
+    @FindBy(xpath = "//textarea[contains(@id,\"EIM_ReasonAndCommentEdit\")]")
+    private WebElement addCommentField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement addCommentSaveButton;
+
+    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__Status\")]")
+    private WebElement alertsStatus;
+
+    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__AssignedTo\")]")
+    private WebElement assignedTo;
+
+    @FindBy(xpath = "//a[contains(@id,\"AML__PeopleAndDates_RO\")]")
     private WebElement peopleAndDatesDivider;
+
+    @FindBy(id = "outerSectionEIM_AlertKeyAction")
+    private WebElement keyActionSection;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -22,13 +48,97 @@ public class AlertDetailsAmlManualPage extends CommonNetRevealPage<AlertDetailsA
     }
 
     public boolean verifyAlertCreatedSuccessfully() {
-        return alertId.getText().startsWith("A") && successLabel.getText().matches(succesLabelCorrect);
+        return alertsId.getText().startsWith("A") && successLabel.getText().matches(succesLabelCorrect);
+    }
+
+    private void openManualAlertDetailsSection() {
+        if (utils.isElementPresent(By.xpath("//div[contains(@id,\"SectionAML__ManualAlertDetails\")]//"
+                + "a[@title=\"Maximise\"]"))) {
+            manualAlertDetailsSection.click();
+        }
     }
 
     private void openPeopleAndDatesSection() {
-        if (utils.isElementPresent(By.xpath("//*[@id=\"AML__PeopleAndDates_RO_v32\"]"
-                + "//img[(contains(@src, 'minus'))]"))) {
+        if (utils.isElementPresent(By.xpath("//a[contains(@id,\"AML__PeopleAndDates_RO\")]"
+                + "//img[contains(@src, \"plus\")]"))) {
             peopleAndDatesDivider.click();
         }
+    }
+
+    @Override
+    public void workflowAddComment() {
+        waits.waitForElementVisibility(addCommentField);
+        addCommentField.sendKeys("test01");
+        addCommentSaveButton.click();
+    }
+
+    @Override
+    public void addNote(String note) {
+    }
+
+    @Override
+    public boolean isButtonOnToolbarVisible(String buttonName) {
+        return false;
+    }
+
+    @Override
+    public boolean isKeyActionButtonDisplayed(String buttonText) {
+        return false;
+    }
+
+    @Override
+    public boolean isTabPresent(String tabName) {
+        return false;
+    }
+
+    @Override
+    public boolean isElementPresent(String element) {
+        return false;
+    }
+
+    @Override
+    public boolean findProvidedNotesText(String text) {
+        return false;
+    }
+
+    @Override
+    public List<WebElement> getRelatedAlerts() {
+        return null;
+    }
+
+    @Override
+    public String getAlertsId() {
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(alertsId);
+        return alertsId.getText();
+    }
+
+    @Override
+    public String getAlertsStatus() {
+        openManualAlertDetailsSection();
+        openPeopleAndDatesSection();
+        waits.waitForElementVisibility(alertsStatus);
+        return alertsStatus.getText();
+    }
+
+    @Override
+    public String getAssignedToValue() {
+        openPeopleAndDatesSection();
+        waits.waitForElementVisibility(assignedTo);
+        return assignedTo.getText();
+    }
+
+    @Override
+    public void clickKeyActionButton(String buttonText) {
+        waits.waitForElementVisibility(keyActionSection);
+        keyActionSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
+    }
+
+    @Override
+    public void openTab(String tabName) {
+    }
+
+    @Override
+    public void maximizeSection(String section) {
     }
 }

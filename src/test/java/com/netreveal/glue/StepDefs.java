@@ -222,13 +222,13 @@ public class StepDefs {
     public void iAssertThatTheTitleOfThePageContains(String title) {
         Utils utils = new Utils();
         if (!title.equals("")) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+            assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
                 || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
+            assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else {
             mainMenuPage.closeMenu();
-            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
+            assertThat((commonNetRevealPage.getFooter().getText()).contains("NRK-HOM"));
         }
     }
 
@@ -774,7 +774,7 @@ public class StepDefs {
 
     @Then("^I see that \"(.*)\" is displayed in Assigned To field$")
     public void iSeeThatIsDisplayedInAssignedToField(String assignee) {
-        assertThat(alertDetailsPage.getAssignedToValue().matches(assignee));
+        assertThat(alertDetailsPage.getAssignedToValue()).matches(assignee);
     }
 
     @Then("^The alert is still in status \"(.*)\"$")
@@ -813,7 +813,7 @@ public class StepDefs {
     @Then("^I can see logged user's \"(.*)\" in Assigned To field on Alert Details tab$")
     public void iCanSeeLoggedUserSAndInAssignedToFieldOnAlertDetailsTab(String name) {
         alertDetailsPage.openTab("Alert Details");
-        assertThat(alertDetailsPage.getAssignedToValue().contains(name));
+        assertThat(alertDetailsPage.getAssignedToValue()).contains(name);
     }
 
     @Then("^I don't see \"(.*)\" on toolbar on Alert Details screen$")
@@ -831,14 +831,8 @@ public class StepDefs {
         alertDetailsPage.saveAlertsId();
     }
 
-    @Then("^I see TSS alert in status \"(.*)\" on My Alerts screen")
-    public void iSeeTssAlertInStatusOnMyAlertsScreen(String status) {
-        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
-    }
-
-    @Then("^I see TSS alert in status \"(.*)\" on All Alerts screen$")
-    public void iSeeTssAlertInStatusOnAllAlertsScreen(String status) {
+    @Then("^I see alert in status \"(.*)\" on All Alerts screen$")
+    public void iSeeAlertInStatusOnAllAlertsScreen(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
     }
@@ -1026,6 +1020,22 @@ public class StepDefs {
     public void iOpenTheFirstNotLockedAlertWithoutProvidedOutcomesFromTheSearchResultsList() {
         allAlertsPage.openUnlockedAlertWithoutOutcome();
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+    }
+
+    @When("^I add comment in Action Comment Section and click Save button$")
+    public void iAddCommentInActionCommentSectionAndClickSaveButton() {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.workflowAddComment();
+    }
+
+    @When("^I store alert identifier on Alert Details screen$")
+    public void iStoreAlertIdentifierOnAlertDetailsScreen() {
+        alertDetailsPage.saveAlertsId();
+    }
+
+    @When("^I search for an alert by previously stored alert identifier on All Alerts screen$")
+    public void iSearchForAnAlertByPreviouslyStoredAlertIdentifierOnAllAlertsScreen() throws Exception {
+        allAlertsPage.searchForAnAlertByAlreadyStoredIdWlmView();
     }
 
     @Then("^Customer with ID \"(.*)\" have following alert:$")

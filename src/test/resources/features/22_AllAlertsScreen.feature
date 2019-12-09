@@ -79,7 +79,7 @@ Feature: 22 All Alerts Screen
       | Status                 | <Status>               |
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
-    Then I see TSS alert in status "<Status>" on All Alerts screen
+    Then I see alert in status "<Status>" on All Alerts screen
     And I am on Main Menu
     And I log out
 
