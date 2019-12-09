@@ -3,6 +3,7 @@ package com.netreveal.support;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import static org.awaitility.Awaitility.await;
@@ -278,7 +279,8 @@ public class Queries {
     public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) {
         await()
                 .atMost(1, TimeUnit.HOURS)
-                .pollDelay(30, TimeUnit.SECONDS)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(5, TimeUnit.MINUTES)
                 .until(() -> getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(customerId) > 0);
     }
 
@@ -300,7 +302,8 @@ public class Queries {
     public void waitForAccountWithSourceUniqueIdFromAccountsTable(String accountId) {
         await()
                 .atMost(1, TimeUnit.HOURS)
-                .pollDelay(30, TimeUnit.SECONDS)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(5, TimeUnit.MINUTES)
                 .until(() -> getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(accountId) > 0);
     }
 
@@ -334,22 +337,25 @@ public class Queries {
         return dbAlertStatus;
     }
 
-    public void waitForAlertGenerationForCustomer(String customerId) {
+    public void waitForAlertGenerationForCustomer(String customerId, Map<String, String> parameters) {
         await().atMost(1, TimeUnit.HOURS)
-                .pollDelay(5, TimeUnit.SECONDS)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(2, TimeUnit.MINUTES)
-                .until(() -> getNumberOfAlertsOfCustomer(customerId) > 0);
+                .until(() -> getNumberOfAlertsOfCustomer(customerId, parameters) > 0);
     }
 
-    private int getNumberOfAlertsOfCustomer(String customerId) throws SQLException {
-        String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
+    private int getNumberOfAlertsOfCustomer(String customerId, Map<String, String> parameters) throws SQLException {
+        String strSelect = "SELECT COUNT(*) FROM ALERT_HEADER ah \n"
+                + "join alert_reasons ar on ar.ALERT_KEY = ah.ALERT_KEY \n"
                 + "WHERE ah.customer_id = ? \n"
-                + "AND ah.source_system = 'SM'";
-
+                + "AND ah.source_system = ? \n"
+                + "AND REASON_NAME = ?";
         int alertCount = 0;
         try (Connection connection = DatabaseConnection.getConnection()) {
             PreparedStatement stmt = connection.prepareStatement(strSelect);
             stmt.setString(1, customerId);
+            stmt.setString(2, parameters.get("Source system"));
+            stmt.setString(3, parameters.get("Alert Reason"));
             ResultSet rset = stmt.executeQuery();
             while (rset.next()) {
                 alertCount = rset.getInt("COUNT(*)");

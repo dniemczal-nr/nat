@@ -469,7 +469,8 @@ public class StepDefs {
         List<String> expectedChecks = table.asList(String.class);
         await()
                 .atMost(10, TimeUnit.MINUTES)
-                .pollDelay(30, TimeUnit.SECONDS)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(30, TimeUnit.SECONDS)
                 .until(() -> !queries.getSepaBatchAlertIndexNameFromDb(filename).isEmpty());
         List<String> alertsChecks = queries.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : queries.getSepaBatchAlertIndexNameFromDb(filename)) {
@@ -504,7 +505,8 @@ public class StepDefs {
         for (Map<String, String> element : data) {
             await()
                     .atMost(10, TimeUnit.MINUTES)
-                    .pollDelay(30, TimeUnit.SECONDS)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(1, TimeUnit.MINUTES)
                     .until(() -> new Queries()
                             .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
                                     element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 1);
@@ -1026,8 +1028,9 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
     }
 
-    @Then("^Customer with ID \"(.*)\" have an SM alert$")
-    public void customerWithIdHaveAnSMAlert(String customerId) {
-        new Queries().waitForAlertGenerationForCustomer(customerId);
+    @Then("^Customer with ID \"(.*)\" have following alert:$")
+    public void customerWithIdHaveAnSMAlert(String customerId, DataTable dataTable) {
+        Map<String, String> parameters = dataTable.asMaps(String.class, String.class).get(0);
+        new Queries().waitForAlertGenerationForCustomer(customerId, parameters);
     }
 }
