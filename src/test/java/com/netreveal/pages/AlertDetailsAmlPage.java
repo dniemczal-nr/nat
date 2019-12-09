@@ -72,39 +72,44 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(id = "EIM_AlertKeyAction")
     private WebElement keyActionSection;
 
-    @FindBy(id = "AML__Notes_v32tab")
+    @FindBy(xpath = "//a[contains(@id,\"AML__Notes\")][contains(@id,\"tab\")]")
     private WebElement notesTab;
 
-    @FindBy(id = "AML__SMAlertManagement_v32tab")
+    @FindBy(xpath = "//a[contains(@id,\"AML__SMAlertManagement\")][contains(@id,\"tab\")]")
     private WebElement alertManagement;
 
-    @FindBy(id = "AML__Notes_v32AML__AddNote_v3210_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"AML__Notes\")][contains(@id,\"AML__AddNote\")]")
     private WebElement addNoteIcon;
 
-    @FindBy(id = "AML__AddNote_PopUp_v32__AML__Note_Edit_v32")
+    @FindBy(xpath = "//textarea[contains(@id,\"AML__AddNote_PopUp\")][contains(@id,\"AML__Note_Edit\")]")
     private WebElement addNotePopupText;
 
-    @FindBy(id = "AML__AddNote_PopUp_v32AML__AddNote_Save_v3220_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"AML__AddNote_PopUp\")][contains(@id,\"AddNote_Save\")]")
     private WebElement saveNoteButton;
 
-    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32\"]//form/table/tbody/tr[1]/td[1]/span[2]")
+    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__AlertIdentifier\")]")
     private WebElement alertsId;
 
-    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32\"]//form/table/tbody/tr[2]/td[1]/span[2]")
+    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__Status\")]")
     private WebElement alertsStatus;
 
-    @FindBy(xpath = "//*[@id=\"AML__SMAlertManagement_v32__AML__PeopleAndDates_RO_v32\"]"
-            + "/table/tbody/tr[2]/td[2]/span[2]")
+    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__AssignedTo\")]")
     private WebElement assignedTo;
 
-    @FindBy(id = "AML__PeopleAndDates_RO_v32")
+    @FindBy(xpath = "//a[contains(@id,\"AML__PeopleAndDates_RO\")]")
     private WebElement peopleAndDatesDivider;
 
-    @FindBy(id = "AML__Notes_v32_listTable")
+    @FindBy(xpath = "//table[contains(@id,\"AML__Notes\")][contains(@id,\"listTable\")]")
     private WebElement notesTable;
 
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
     private WebElement tasksButton;
+
+    @FindBy(xpath = "//textarea[contains(@id,\"EIM_ReasonAndCommentEdit\")]")
+    private WebElement addCommentField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement addCommentSaveButton;
 
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 
@@ -168,10 +173,17 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     private void openPeopleAndDatesSection() {
-        if (utils.isElementPresent(By.xpath("//*[@id=\"AML__PeopleAndDates_RO_v32\"]"
-                + "//img[(contains(@src, 'minus'))]"))) {
+        if (utils.isElementPresent(By.xpath("//a[contains(@id,\"AML__PeopleAndDates_RO\")]"
+                + "//img[contains(@src, \"plus\")]"))) {
             peopleAndDatesDivider.click();
         }
+    }
+
+    @Override
+    public void workflowAddComment() {
+        waits.waitForElementVisibility(addCommentField);
+        addCommentField.sendKeys("test01");
+        addCommentSaveButton.click();
     }
 
     @Override
@@ -201,6 +213,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @Override
     public String getAlertsId() {
+        openTab("Alert Management");
         waits.waitForElementVisibility(alertsId);
         return alertsId.getText();
     }
@@ -263,7 +276,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @Override
     public boolean findProvidedNotesText(String text) {
-        String sNotesTableXpath = "//*[@id=\"AML__Notes_v32_listTable\"]";
+        String sNotesTableXpath = "//table[contains(@id,\"AML__Notes\")][contains(@id,\"listTable\")]";
         waits.waitForElementVisibility(By.xpath(sNotesTableXpath));
         int rowNum = 2;
         boolean found = false;

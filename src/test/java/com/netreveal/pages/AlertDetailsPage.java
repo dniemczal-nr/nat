@@ -23,6 +23,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "AML__iAlertDetails_SM_v45":
                 alertDetailsPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
                 break;
+            case "AML__iAlertDetails_Manual_v32":
+                alertDetailsPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+                break;
             default:
                 System.out.println("Can't find alert details page implementation ");
                 throw new IllegalStateException();
@@ -58,6 +61,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public abstract void openTab(String tabName);
 
     public abstract void maximizeSection(String section);
+
+    public abstract void workflowAddComment();
 
     public void saveAlertsId() {
         scenarioDataContainer.putValue(alertId, getAlertsId());

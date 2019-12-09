@@ -102,6 +102,12 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable_processing")
     private WebElement wlmProcessing;
 
+    @FindBy(xpath = "//textarea[contains(@id,\"WLM__ReasonAndCommentEdit\")]")
+    private WebElement addCommentField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement addCommentSaveButton;
+
 
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
@@ -283,6 +289,13 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
             default:
                 throw new InvalidArgumentException("Can't find section to maximize");
         }
+    }
+
+    @Override
+    public void workflowAddComment() {
+        waits.waitForElementVisibility(addCommentField);
+        addCommentField.sendKeys("test01");
+        addCommentSaveButton.click();
     }
 
     public int getNumberOfMatches() {
