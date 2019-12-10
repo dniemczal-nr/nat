@@ -25,7 +25,7 @@ Feature: Tests alert comparison feature
       | field         | value           |
       | Date From     | 01/10/2009      |
       | Type/Sub-Type | AML - Insurance |
-    And I select check box for first two alerts in Matching Alerts section on All Alerts page
+    And I select check box for first "2" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
@@ -87,7 +87,7 @@ Feature: Tests alert comparison feature
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
-    And I select check box for first two alerts in Matching Alerts section on All Alerts page
+    And I select check box for first "2" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
     And I assert that below sections are duplicated on Alerts Comparison page:
@@ -158,6 +158,39 @@ Feature: Tests alert comparison feature
       | Place of Birth: |
       | Source:         |
       | Org.Unit:       |
+    And I assert that Watch List sections are containing following fields on Alerts Comparison page:
+      | UID:                    |
+      | Last Name:              |
+      | First Name:             |
+      | Aliases:                |
+      | Alternative Spelling:   |
+      | Category:               |
+      | Title:                  |
+      | Sub Category:           |
+      | Position:               |
+      | Age:                    |
+      | Dob:                    |
+      | Dobs:                   |
+      | Place of Birth:         |
+      | Deceased:               |
+      | Passports:              |
+      | SSN:                    |
+      | Identification numbers: |
+      | Locations:              |
+      | Countries:              |
+      | Citizenship:            |
+      | E/I:                    |
+      | Further Information:    |
+      | Keywords:               |
+      | Linked To:              |
+      | Companies:              |
+      | External Sources:       |
+      | Entered:                |
+      | Updated:                |
+      | Editor:                 |
+      | Age Date(As of Date):   |
+    And I assert that there are text areas next to Further Information fields on Alerts Comparison page
+    And I assert that there is section Alert Comparison Summary on Alerts Comparison page
 
   @FistfulOfCommits
   @TESTAUTOAI-334
