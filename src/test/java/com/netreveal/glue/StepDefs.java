@@ -1997,7 +1997,7 @@ public class StepDefs {
     @Then("^I assert that Alert Comparison Summary table contains saved alert id on Alerts Comparison page$")
     public void iAssertThatAlertComparisonSummaryTableContainsSavedAlertIdOnAlertsComparisonPage() throws Exception {
         alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
-        assertThat(alertsComparisonPage.areAlertIdPresentForAlertComparisonSummaryTableSection()).isTrue();
+        assertThat(alertsComparisonPage.areAlertIdsPresentForAlertComparisonSummaryTableSection()).isTrue();
     }
 
     @Then("^I assert that Watch List sections are containing following fields on Alerts Comparison page:$")

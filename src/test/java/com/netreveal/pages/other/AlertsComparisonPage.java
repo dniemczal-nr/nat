@@ -93,7 +93,7 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
         return true;
     }
 
-    public boolean areAlertIdPresentForAlertComparisonSummaryTableSection() throws Exception {
+    public boolean areAlertIdsPresentForAlertComparisonSummaryTableSection() throws Exception {
         List<String> alertIds = scenarioDataContainer.getValues(ScenarioDataContainer.Property.alertId);
 
         String alertIdColumnPath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]";

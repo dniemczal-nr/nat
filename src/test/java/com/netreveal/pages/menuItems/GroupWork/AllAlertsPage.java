@@ -481,7 +481,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectCheckBoxesForFirstAlerts(int numberOfAlerts) {
         processingWait();
-
         if (checkIfAlertsAreFound(numberOfAlerts)) {
             for (int i = 1; i <= numberOfAlerts; i++) {
                 WebElement alertCheck = driver.findElement(
@@ -494,14 +493,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void saveAlertIdentifierValuesForAlerts(int numberOfAlerts) {
-        List<String> alertIdentifierValueList = new ArrayList<>();
+        List<String> alertIds = new ArrayList<>();
         if (checkIfAlertsAreFound(numberOfAlerts)) {
             for (int i = 1; i <= numberOfAlerts; i++) {
                 WebElement rowXpath = driver.findElement(
                         By.xpath("(//a/ancestor::td[@class = ' ALERT_IDENTIFIER'])[" + i + "]/a"));
-                alertIdentifierValueList.add(rowXpath.getText());
+                alertIds.add(rowXpath.getText());
             }
-            scenarioDataContainer.putValue(alertId, alertIdentifierValueList);
+            scenarioDataContainer.putValue(alertId, alertIds);
         }
     }
 
@@ -666,8 +665,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void processingWait() {
         try {
             waits.waitForElementVisibility(processingField);
-        } catch (Exception ignore) {
-            //ignore
         } finally {
             waits.waitForElementInvisibility(processingField);
         }
