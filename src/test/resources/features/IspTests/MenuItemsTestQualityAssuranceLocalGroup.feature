@@ -1,11 +1,12 @@
-#mvn clean verify -Dtags="@NetrevealIspBasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@QualityAssurance" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
-@NetrevealIsp
-@NetrevealIspBasePlatform
-@NetrevealIspMenuItems
+@NetRevealIsp
+@NetRevealIspBasePlatform
+@NetRevealIspMenuItems
 @Ignore
+@QualityAssurance
 
 Feature: NetReveal Menu Items test for Quality Assurance (local/group)
 
@@ -20,12 +21,12 @@ Feature: NetReveal Menu Items test for Quality Assurance (local/group)
 
     Examples:
       | page                                         | title                        |
-      | My Work->Home                                | EIM                          |
+      | My Work->Home                                | ISP HomePage                 |
       | My Work->My Alerts->My Active Alerts         | EIM: My Alerts               |
       | My Work->My Cases->My Active Cases           | EIM: My Cases                |
-      | My Work->My Cases->Create Case               | EIM: Create Case             |
-      | My Work->My Minor Groups->My Minor Groups    | EIM: My Minor Groups         |
-      | My Work->My Minor Groups->Create Minor Group | EIM: Create Minor Group      |
+      #| My Work->My Cases->Create Case               | EIM: Create Case             |
+      #| My Work->My Minor Groups->My Minor Groups    | EIM: My Minor Groups         |
+      #| My Work->My Minor Groups->Create Minor Group | EIM: Create Minor Group      |
       | My Work->My Tasks->Daily View                | EIM: My Tasks                |
       | My Work->My Tasks->Weekly View               | EIM: My Tasks                |
       | My Work->My Tasks->Overdue                   | EIM: My Tasks                |

@@ -2,9 +2,9 @@
 
 @NetReveal
 @NetRevealNonSanity
-@NetrevealIsp
-@NetrevealIspBasePlatform
-@NetrevealIspMenuItems
+@NetRevealIsp
+@NetRevealIspBasePlatform
+@NetRevealIspMenuItems
 @Manager
 @Ignore
 
