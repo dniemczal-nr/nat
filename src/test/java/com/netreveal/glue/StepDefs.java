@@ -1998,4 +1998,20 @@ public class StepDefs {
         List<String> fieldsList = dataTable.asList(String.class);
         assertThat(alertsComparisonPage.areFieldsPresentForCustomerAlertDataSections(fieldsList)).isTrue();
     }
+
+    @Then("^I assert that Watch List sections are containing following fields on Alerts Comparison page:$")
+    public void iAssertThatWatchListSectionsAreContainingFollowingFieldsOnAlertsComparisonPage(DataTable dataTable) {
+        List<String> fieldsList = dataTable.asList(String.class);
+        assertThat(alertsComparisonPage.areFieldsPresentForWatchListSections(fieldsList)).isTrue();
+    }
+
+    @Then("^I assert that there are text areas next to Further Information fields on Alerts Comparison page$")
+    public void iAssertThatThereAreTextAreasNextToFurtherInformationFieldsOnAlertsComparisonPage() {
+        assertThat(alertsComparisonPage.areTextAreasPresent()).isTrue();
+    }
+
+    @Then("^I assert that there is section Alert Comparison Summary on Alerts Comparison page$")
+    public void iAssertThatThereIsSectionAlertComparisonSummaryOnAlertsComparisonPage() {
+        assertThat(alertsComparisonPage.isAlertComparisonSummarySectionPresent()).isTrue();
+    }
 }
