@@ -158,3 +158,36 @@ Feature: Tests alert comparison feature
       | Place of Birth: |
       | Source:         |
       | Org.Unit:       |
+    And I assert that Watch List sections are containing following fields on Alerts Comparison page:
+      | UID:                    |
+      | Last Name:              |
+      | First Name:             |
+      | Aliases:                |
+      | Alternative Spelling:   |
+      | Category:               |
+      | Title:                  |
+      | Sub Category:           |
+      | Position:               |
+      | Age:                    |
+      | Dob:                    |
+      | Dobs:                   |
+      | Place of Birth:         |
+      | Deceased:               |
+      | Passports:              |
+      | SSN:                    |
+      | Identification numbers: |
+      | Locations:              |
+      | Countries:              |
+      | Citizenship:            |
+      | E/I:                    |
+      | Further Information:    |
+      | Keywords:               |
+      | Linked To:              |
+      | Companies:              |
+      | External Sources:       |
+      | Entered:                |
+      | Updated:                |
+      | Editor:                 |
+      | Age Date(As of Date):   |
+    And I assert that there are text areas next to Further Information fields on Alerts Comparison page
+    And I assert that there is section Alert Comparison Summary on Alerts Comparison page

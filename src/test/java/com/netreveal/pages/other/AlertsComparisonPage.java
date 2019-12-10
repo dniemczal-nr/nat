@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
@@ -10,6 +11,17 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     public static AlertsComparisonPage initAlertsComparisonPage() {
         return new AlertsComparisonPage().get();
     }
+
+    @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),'pairRight "
+            + "fieldspan_AXA_GC_wc_FurtherInfo_Compare ')]/textarea")
+    private WebElement textareaForFurtherInformationLeft;
+
+    @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),'pairRight "
+            + "fieldspan_AXA_GC_wc_FurtherInfo_Compare_1 ')]/textarea")
+    private WebElement textareaForFurtherInformationRight;
+
+    @FindBy(id = "outerSectionAXA_GC_AlertsComparisonResults")
+    private WebElement alertComparisonSummarySection;
 
     public boolean areDuplicatedSectionsPresent(List<String> sectionsList) {
         boolean result = true;
@@ -78,5 +90,31 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
             }
         }
         return true;
+    }
+
+    public boolean areFieldsPresentForWatchListSections(List<String> fieldsList) {
+        String leftSectionPath;
+        String rightSectionPath;
+        for (String element : fieldsList) {
+            leftSectionPath =
+                    "//div[@id = 'AXA_GC_WCList_LeftComparison']//label[text() = '" + element + "']";
+            rightSectionPath =
+                    "//div[@id = 'outerSectionAXA_GC_WCList_RightComparison']//label[text() = '" + element + "']";
+            if (!utils.isElementPresent(By.xpath(leftSectionPath))) {
+                return false;
+            } else if (!utils.isElementPresent(By.xpath(rightSectionPath))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean areTextAreasPresent() {
+        boolean result = utils.isElementPresent(textareaForFurtherInformationLeft);
+        return result & utils.isElementPresent(textareaForFurtherInformationRight);
+    }
+
+    public boolean isAlertComparisonSummarySectionPresent() {
+       return utils.isElementPresent(alertComparisonSummarySection);
     }
 }
