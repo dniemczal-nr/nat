@@ -5,7 +5,7 @@
 @NetRevealIsp
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
-@Ignore
+@ignore
 @QualityAssurance
 
 Feature: NetReveal Menu Items test for Quality Assurance (local/group)

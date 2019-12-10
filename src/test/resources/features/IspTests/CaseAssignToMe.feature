@@ -1,12 +1,12 @@
 #mvn clean verify -Dtags="@test" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #there is no "Assign to Me" option - Tests do not work
-  
+
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspCases
 @P3
-@Ignore
+@ignore
 
 Feature: Assign To Me Case Per User
 

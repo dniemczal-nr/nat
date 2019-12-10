@@ -6,7 +6,7 @@
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
 @Manager
-@Ignore
+@ignore
 
 Feature: NetReveal Menu Items test for AssistantRM/RM/GM
 

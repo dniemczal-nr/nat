@@ -5,7 +5,7 @@
 @NetrevealIsp
 @NetrevealIspBasePlatform
 @NetrevealIspMenuItems
-@Ignore
+@ignore
 
 Feature: NetReveal Menu Items test for Reviewer
 
