@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -74,6 +75,21 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
             if (!utils.isElementPresent(By.xpath(leftSectionPath))) {
                 return false;
             } else if (!utils.isElementPresent(By.xpath(rightSectionPath))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean areAlertIdPresentForAlertComparisonSummaryTableSection() throws Exception {
+        List<String> alertIds = scenarioDataContainer.getValues(ScenarioDataContainer.Property.alertId);
+
+        String alertIdColumnPath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]";
+        waits.waitForElementVisibility(By.xpath(alertIdColumnPath));
+
+        for (String alertId : alertIds) {
+            String alertIdElementPath = "//a[contains(text(),'" + alertId + "')]";
+            if (!utils.isElementPresent(By.xpath(alertIdColumnPath + alertIdElementPath))) {
                 return false;
             }
         }
