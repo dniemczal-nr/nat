@@ -1512,11 +1512,6 @@ public class StepDefs {
         allAlertsPage.chooseView(viewType);
     }
 
-    @When("^I select check box for first alert in Matching Alerts section on All Alerts page$")
-    public void iSelectCheckBoxForFirstAlertInMatchingAlertsSectionOnAllAlertsPage() {
-        allAlertsPage.selectCheckBoxForFirstAlert();
-    }
-
     @When("^I click on Assign button on All Alerts page$")
     public void iClickOnAssignButtonOnAllAlertsPage() {
         allAlertsPage.clickOnAssignButton();
@@ -1949,11 +1944,6 @@ public class StepDefs {
         assertThat(alertDetailsPage.isOperationButtonPresent()).isTrue();
     }
 
-    @When("^I select check box for first two alerts in Matching Alerts section on All Alerts page$")
-    public void iSelectCheckBoxForFirstTwoAlertsInMatchingAlertsSectionOnAllAlertsPage() {
-        allAlertsPage.selectCheckBoxesForFirstTwoAlerts();
-    }
-
     @When("^I click Compare button on All Alerts page$")
     public void iClickCompareButtonOnAllAlertsPage() {
         allAlertsPage.clickOnCompareButton();
@@ -1966,9 +1956,14 @@ public class StepDefs {
         assertThat(allAlertsPage.compareStringWithWarningMessage(expectedMessage)).isTrue();
     }
 
-    @When("^I select check box for first three alerts in Matching Alerts section on All Alerts page$")
-    public void iSelectCheckBoxForFirstThreeAlertsInMatchingAlertsSectionOnAllAlertsPage() {
-        allAlertsPage.selectCheckBoxesForFirstThreeAlerts();
+    @When("^I select check box for first \"(.*)\" alerts in Matching Alerts section on All Alerts page$")
+    public void iSelectCheckBoxForFirstAlertsInMatchingAlertsSectionOnAllAlertsPage(int numberOfAlerts) {
+        allAlertsPage.selectCheckBoxesForFirstAlerts(numberOfAlerts);
+    }
+
+    @When("^I save alert identifier values for first \"(.*)\" alerts in Matching Alerts section on All Alerts page$")
+    public void iSaveAlertIdentifierValuesForFirstAlertsInMatchingAlertsSectionOnAllAlertsPage(int numberOfAlerts) {
+        allAlertsPage.saveAlertIdentifierValuesForAlerts(numberOfAlerts);
     }
 
     @Then("^I assert that below sections are duplicated on Alerts Comparison page:$")
@@ -1997,6 +1992,12 @@ public class StepDefs {
             DataTable dataTable) {
         List<String> fieldsList = dataTable.asList(String.class);
         assertThat(alertsComparisonPage.areFieldsPresentForCustomerAlertDataSections(fieldsList)).isTrue();
+    }
+
+    @Then("^I assert that Alert Comparison Summary table contains saved alert id on Alerts Comparison page$")
+    public void iAssertThatAlertComparisonSummaryTableContainsSavedAlertIdOnAlertsComparisonPage() throws Exception {
+        alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
+        assertThat(alertsComparisonPage.areAlertIdsPresentForAlertComparisonSummaryTableSection()).isTrue();
     }
 
     @Then("^I assert that Watch List sections are containing following fields on Alerts Comparison page:$")

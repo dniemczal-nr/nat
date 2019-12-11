@@ -25,7 +25,7 @@ Feature: Tests alert comparison feature
       | field         | value           |
       | Date From     | 01/10/2009      |
       | Type/Sub-Type | AML - Insurance |
-    And I select check box for first two alerts in Matching Alerts section on All Alerts page
+    And I select check box for first "2" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
@@ -56,7 +56,7 @@ Feature: Tests alert comparison feature
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
-    And I select check box for first alert in Matching Alerts section on All Alerts page
+    And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
@@ -72,7 +72,7 @@ Feature: Tests alert comparison feature
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
-    And I select check box for first three alerts in Matching Alerts section on All Alerts page
+    And I select check box for first "3" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
 
@@ -87,7 +87,7 @@ Feature: Tests alert comparison feature
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
-    And I select check box for first two alerts in Matching Alerts section on All Alerts page
+    And I select check box for first "2" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
     And I assert that below sections are duplicated on Alerts Comparison page:
@@ -191,3 +191,20 @@ Feature: Tests alert comparison feature
       | Age Date(As of Date):   |
     And I assert that there are text areas next to Further Information fields on Alerts Comparison page
     And I assert that there is section Alert Comparison Summary on Alerts Comparison page
+
+  @FistfulOfCommits
+  @TESTAUTOAI-334
+  @AXAGC-34
+  @Test123
+  Scenario: Comparing WLM alerts selecting two alerts and checking correctness of section
+    When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts page
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I am providing and submitting a search criteria on All Alerts:
+      | field         | value      |
+      | Date From     | 01/10/2009 |
+      | Type/Sub-Type | WLM        |
+    And I select check box for first "2" alerts in Matching Alerts section on All Alerts page
+    And I save alert identifier values for first "2" alerts in Matching Alerts section on All Alerts page
+    And I click Compare button on All Alerts page
+    Then I assert that Alert Comparison Summary table contains saved alert id on Alerts Comparison page

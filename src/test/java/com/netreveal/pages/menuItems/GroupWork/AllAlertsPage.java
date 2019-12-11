@@ -9,6 +9,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -478,59 +479,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         driver.findElement(By.xpath(xpathToView)).click();
     }
 
-    public void selectCheckBoxForFirstAlert() {
-        try {
-            waits.waitForElementVisibility(processingField);
-        } catch (Exception ignore) {
-            //ignore
-        } finally {
-            waits.waitForElementInvisibility(processingField);
-        }
-
-        String firstRowXpathString = "(//input/ancestor::td[@class = ' check'])[1]";
-        WebElement firstRowXpath = driver.findElement(By.xpath(firstRowXpathString));
-        if (checkIfAnyAlertsAreFound()) {
-            waits.waitForElementToBeClickableAndClick(firstRowXpath);
+    public void selectCheckBoxesForFirstAlerts(int numberOfAlerts) {
+        processingWait();
+        if (checkIfAlertsAreFound(numberOfAlerts)) {
+            for (int i = 1; i <= numberOfAlerts; i++) {
+                WebElement alertCheck = driver.findElement(
+                        By.xpath("(//input/ancestor::td[@class = ' check'])[" + i + "]"));
+                waits.waitForElementToBeClickableAndClick(alertCheck);
+            }
         } else {
-            System.out.println("No rows found.");
+            System.out.println("Search did not return at least " + numberOfAlerts + " rows.");
         }
     }
 
-    public void selectCheckBoxesForFirstTwoAlerts() {
-        if (!processingField.isDisplayed()) {
-            waits.waitForElementVisibility(processingField);
-            waits.waitForElementInvisibility(processingField);
-        } else {
-            waits.waitForElementInvisibility(processingField);
-        }
-
-        WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
-        WebElement secondRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[2]"));
-        if (checkIfAlertsAreFound(2)) {
-            waits.waitForElementToBeClickableAndClick(firstRowXpath);
-            waits.waitForElementToBeClickableAndClick(secondRowXpath);
-        } else {
-            System.out.println("Search did not return at least two rows.");
-        }
-    }
-
-    public void selectCheckBoxesForFirstThreeAlerts() {
-        if (!processingField.isDisplayed()) {
-            waits.waitForElementVisibility(processingField);
-            waits.waitForElementInvisibility(processingField);
-        } else {
-            waits.waitForElementInvisibility(processingField);
-        }
-
-        WebElement firstRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[1]"));
-        WebElement secondRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[2]"));
-        WebElement thirdRowXpath = driver.findElement(By.xpath("(//input/ancestor::td[@class = ' check'])[3]"));
-        if (checkIfAlertsAreFound(3)) {
-            waits.waitForElementToBeClickableAndClick(firstRowXpath);
-            waits.waitForElementToBeClickableAndClick(secondRowXpath);
-            waits.waitForElementToBeClickableAndClick(thirdRowXpath);
-        } else {
-            System.out.println("Search did not return at least three rows.");
+    public void saveAlertIdentifierValuesForAlerts(int numberOfAlerts) {
+        List<String> alertIds = new ArrayList<>();
+        if (checkIfAlertsAreFound(numberOfAlerts)) {
+            for (int i = 1; i <= numberOfAlerts; i++) {
+                WebElement rowXpath = driver.findElement(
+                        By.xpath("(//a/ancestor::td[@class = ' ALERT_IDENTIFIER'])[" + i + "]/a"));
+                alertIds.add(rowXpath.getText());
+            }
+            scenarioDataContainer.putValue(alertId, alertIds);
         }
     }
 
@@ -689,6 +659,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             return expectedMessage.equals(appMessage);
         } else {
             throw new NoSuchElementException();
+        }
+    }
+
+    public void processingWait() {
+        try {
+            waits.waitForElementVisibility(processingField);
+        } finally {
+            waits.waitForElementInvisibility(processingField);
         }
     }
 }

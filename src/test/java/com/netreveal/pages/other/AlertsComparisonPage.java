@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -92,6 +93,21 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
         return true;
     }
 
+    public boolean areAlertIdsPresentForAlertComparisonSummaryTableSection() throws Exception {
+        List<String> alertIds = scenarioDataContainer.getValues(ScenarioDataContainer.Property.alertId);
+
+        String alertIdColumnPath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]";
+        waits.waitForElementVisibility(By.xpath(alertIdColumnPath));
+
+        for (String alertId : alertIds) {
+            String alertIdElementPath = "//a[contains(text(),'" + alertId + "')]";
+            if (!utils.isElementPresent(By.xpath(alertIdColumnPath + alertIdElementPath))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public boolean areFieldsPresentForWatchListSections(List<String> fieldsList) {
         String leftSectionPath;
         String rightSectionPath;
@@ -115,6 +131,6 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     }
 
     public boolean isAlertComparisonSummarySectionPresent() {
-       return utils.isElementPresent(alertComparisonSummarySection);
+        return utils.isElementPresent(alertComparisonSummarySection);
     }
 }
