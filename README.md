@@ -58,19 +58,28 @@ The layout looks something like this
 +-- src/
 |    +-- test/
 |        +-- java/
-|        |   +-- com.netreveal.common/
-|        |       +-- glue/
-|        |       |   +--NetRevealStepDefs.java
-|        |       +-- pages/
-|        |           +--AbstractPageObjectClass.java
-|        |   +-- com.netreveal.version/
-|        |       +-- glue/
-|        |       |   +--NetRevealStepDefs.java
-|        |       +-- pages/
-|        |           +--PageObjectClass.java
+|        |   +-- com/
+|        |       +-- netreveal/
+|        |       |   +-- glue/
+|        |       |   |   +-- StepDefs.java
+|        |       |   |   +-- Hooks.java
+|        |       |   +-- pages/
+|        |       |   |   +-- FunctionalitySpecificDirectory/
+|        |       |   |       +-- FunctionalitySpecificPageObjectClass.java
+|        |       |   |   +-- CommonPageObjectClass.java
+|        |       |   +-- support/
+|        |       |       +-- SupportClass.java
+|        |       +-- util/
+|        |           +-- Config.java
+|        |           +-- Constants.java
+|        |           +-- ChromeOptionsImpl.java
 |        +-- resources/
-|            +-- features.environment.version/
-|            |	+-- Feature_file.feature
+|            +-- config/
+|            |   +-- environment.properties
+|            +-- features/
+|                +-- FunctionalitySpecificDirectory/
+|                |   +-- FunctionalitySpecificFeatureFile.feature
+|                +-- CommonFeatureFile.feature
 +-- pom.xml
 ```
 

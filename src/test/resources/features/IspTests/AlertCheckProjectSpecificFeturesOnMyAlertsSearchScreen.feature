@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealNonSanity
-@NetrevealIsp
+@NetRevealIsp
 @NetRevealIspAlerts
 @MyAlertsScreen
 

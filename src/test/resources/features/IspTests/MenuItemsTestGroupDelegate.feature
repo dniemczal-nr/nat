@@ -1,11 +1,12 @@
-#mvn clean verify -Dtags="@NetrevealIspBasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@Delegate" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
-@NetrevealIsp
-@NetrevealIspBasePlatform
-@NetrevealIspMenuItems
-@Ignore
+@NetRevealIsp
+@NetRevealIspBasePlatform
+@NetRevealIspMenuItems
+@Delegate
+@ignore
 
 Feature: NetReveal Menu Items test for Group Delegate
 
@@ -20,7 +21,7 @@ Feature: NetReveal Menu Items test for Group Delegate
 
     Examples:
       | page                                                                      | title                                      |
-      | My Work->Home                                                             | EIM                                        |
+      | My Work->Home                                                             | ISP HomePage                               |
       | My Work->My Notifications->Inbox                                          | EIM: Notifications                         |
       | My Work->My Notifications->Sent Items                                     | EIM: Notifications                         |
       | Group Work->All Alerts                                                    | EIM: Search Alerts                         |
