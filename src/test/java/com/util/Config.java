@@ -56,7 +56,7 @@ public class Config {
     }
 
     public static String getServerIp() {
-        return sDefaultAppHostname;
+        return sBatchServerIp;
     }
 
     public static String getLoginURL() {

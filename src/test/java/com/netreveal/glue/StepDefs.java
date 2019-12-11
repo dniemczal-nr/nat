@@ -2178,7 +2178,7 @@ public class StepDefs {
     public void iFindInDatabaseBusinessLineListAndIAssertThatListIsNotEmpty() throws Exception {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         List<String> list = databaseConnection.getBusinessLineList();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,list);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList, list);
         assertThat(list.isEmpty()).isFalse();
     }
 
@@ -2186,7 +2186,7 @@ public class StepDefs {
     public void iFindInDatabaseBranchList() throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         List<String> list = databaseConnection.getBranchList();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,list);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList, list);
         assertThat(list.isEmpty()).isFalse();
     }
 
@@ -2194,7 +2194,7 @@ public class StepDefs {
     public void iFindInDatabaseBglMarketList() throws SQLException {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         List<String> list = databaseConnection.getMarketList();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList,list);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.propertyList, list);
         assertThat(list.isEmpty()).isFalse();
     }
 
@@ -2274,7 +2274,7 @@ public class StepDefs {
         for (String field : fields.keySet()) {
             if (fields.get(field).toLowerCase().equals("is visible")) {
                 assertThat(homePage.isFieldDisplayed(sectionName, field)).isTrue();
-            } else if (fields.get(field).toLowerCase().equals("is hidden"))  {
+            } else if (fields.get(field).toLowerCase().equals("is hidden")) {
                 assertThat(homePage.isFieldHidden(sectionName, field)).isTrue();
             } else {
                 assertThat(homePage.isFieldDisplayed(sectionName, field)).isFalse();
@@ -2527,7 +2527,7 @@ public class StepDefs {
     @When("^I wait for files to be processed$")
     public void iWaitForFilesToBeProcessed() {
         try {
-            Thread.sleep(75 * 1000L);
+            Thread.sleep(5 * 60 * 1000L);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
@@ -2545,20 +2545,8 @@ public class StepDefs {
     @Given("^Prepare external alerts data file$")
     public void prepareExternalAlertsDataFile() throws SQLException, IOException {
         String newAlertId = ExternalAlertDataFileBuilder.prepareExternalAlertsBatchFile(
-                (new DatabaseConnection()).getTheHighestExternalAlertId(), true);
+                (new DatabaseConnection()).getTheHighestExternalAlertId());
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, newAlertId);
-    }
-
-    @Given("^Prepare external alerts data file - file correct: \"(.*)\"$")
-    public void prepareExternalAlertsDataFileFileCorrect(String fileCorrect) throws SQLException, IOException {
-        if (fileCorrect.toLowerCase().equals("yes")) {
-            String newAlertId = ExternalAlertDataFileBuilder.prepareExternalAlertsBatchFile(
-                    (new DatabaseConnection()).getTheHighestExternalAlertId(), true);
-            scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, newAlertId);
-        } else {
-            String newAlertId = ExternalAlertDataFileBuilder.prepareExternalAlertsBatchFile(
-                    (new DatabaseConnection()).getTheHighestExternalAlertId(), false);
-        }
     }
 
     @When("^I am on Case Details page and I change TF flag to \"(.*)\"$")
@@ -2725,5 +2713,14 @@ public class StepDefs {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         assertThat(databaseConnection.getAlertCategory(alertId).equals(alertCategory)).isTrue();
+    }
+
+    @Then("^I am on All Alerts Page and I search for proceeded External Alert$")
+    public void iAmOnAllAlertsPageAndISearchForProceededExternalAlert() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        allAlertsPage.fillSearchAlertIdField(alertId);
+        allAlertsPage.clickSearch();
+        allAlertsPage.selectSearchedAlertFromTheList(alertId);
     }
 }

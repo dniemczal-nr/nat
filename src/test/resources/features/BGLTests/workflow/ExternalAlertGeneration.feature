@@ -4,35 +4,20 @@
 @BGL
 @BGLN
 @EBE000407-176
-  #todo: lw0: later or cancel
-@ignore
+@ok
 
-Feature: External Alert Generation
-  Description: Test for generation of external alerts through Batch process
+Feature: External Alerts - Batch Bridge
 
-  Scenario: External Alerts generation - Batch bridge - file CORRECT
-    Given Prepare external alerts data file - file correct: "yes"
-    When I start generation of external alerts
-    And I wait for files to be processed
-    Then I assert that files were properly processed - file correct: "yes"
+  Background:
+    Given I open NetReveal Environment
 
-  Scenario: External Alerts generation - Batch bridge - file INCORRECT
-    Given Prepare external alerts data file - file correct: "no"
-    When I start generation of external alerts
-    And I wait for files to be processed
-    Then I assert that files were properly processed - file correct: "no"
-
-  Scenario: External Alerts generation - App-side visibility
-    Given Prepare external alerts data file - file correct: "yes"
-    When I start generation of external alerts
-    And I wait for files to be processed
-    Then I assert that files were properly processed - file correct: "yes"
-    When I open NetReveal Environment
-    And I log into NetReveal as "admin"
+  Scenario: External alerts
+    When Prepare external alerts data file
+    And I start generation of external alerts
+    Then I wait for files to be processed
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for an alert with ID on all alerts page
-    Then I select searched alert on All Alerts Page
-
-  # todo: lw0: test in developmnet
-  # todo: lw0: app side cehcks?
+    Then I am on All Alerts Page and I search for proceeded External Alert
+    And I am on Main Menu
+    And I am logging out

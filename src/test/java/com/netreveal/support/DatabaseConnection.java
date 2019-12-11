@@ -230,12 +230,13 @@ public class DatabaseConnection {
     public String getTheHighestExternalAlertId() throws SQLException {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "select alert_id"
-                + " from(select alert_identifier as alert_id"
-                + " from v_alerts_list"
-                + " where source_system = 'EXTERNAL'"
-                + " order by alert_identifier desc)"
-                + " where rownum=1";
+        String strSelect = "select alert_id "
+                + "from(select alert_identifier as alert_id "
+                + "from v_alerts_list "
+                + "where source_system = 'EXTERNAL' "
+                + "and alert_identifier like 'A99%' "
+                + "order by alert_identifier desc) "
+                + "where rownum=1";
         ResultSet rset = stmt.executeQuery(strSelect);
         String id = null;
         while (rset.next()) {
@@ -243,7 +244,7 @@ public class DatabaseConnection {
         }
         closeConnection();
         if (id == null || id.isEmpty()) {
-            id = "A2000000001";
+            id = "NULL";
         }
         return id;
     }

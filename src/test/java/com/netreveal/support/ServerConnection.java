@@ -40,7 +40,7 @@ public class ServerConnection {
     }
 
     private void downloadEndOfDayFileFromServer(SFTPClient sftp) throws IOException {
-        sftp.get("/opt/BGL_FRONT/data/acquisition/endofday.txt",
+        sftp.get("/opt/BGL_BATCH/data/acquisition/endofday.txt",
                 "./target");
     }
 
@@ -76,12 +76,12 @@ public class ServerConnection {
     private void pushExternalAlertsFileToServer(SFTPClient sftp, String endOfDay)
             throws IOException {
         sftp.put("./target/EXTERNAL_ALERT.txt",
-                "/opt/BGL_FRONT/data/acquisition/waiting/EXTERNAL_ALERT_" + endOfDay + ".txt");
+                "/opt/BGL_BATCH/data/acquisition/waiting/EXTERNAL_ALERT_" + endOfDay + ".txt");
     }
 
     private void pushEndOfDayFileToServer(SFTPClient sftp) throws IOException {
         sftp.put("./target/endofday.txt",
-                "/opt/BGL_FRONT/data/acquisition/endofday.txt");
+                "/opt/BGL_BATCH/data/acquisition/endofday.txt");
     }
 
     public boolean isFileProcessedCorrectly() throws Exception {
