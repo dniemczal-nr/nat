@@ -12,7 +12,8 @@ public class ScenarioDataContainer {
         return instance;
     }
 
-    private ScenarioDataContainer(){}
+    private ScenarioDataContainer() {
+    }
 
     private HashMap<String, String> container = new HashMap<>();
 

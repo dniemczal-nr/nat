@@ -1,11 +1,12 @@
-#mvn clean verify -Dtags="@NetrevealIspBasePlatform" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@Analyst" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
-@NetrevealIsp
-@NetrevealIspBasePlatform
-@NetrevealIspMenuItems
-@Ignore
+@NetRevealIsp
+@NetRevealIspBasePlatform
+@NetRevealIspMenuItems
+@Analyst
+@ignore
 
 Feature: NetReveal Menu Items test for AML Analyst
 
@@ -20,9 +21,9 @@ Feature: NetReveal Menu Items test for AML Analyst
 
     Examples:
       | page                                         | title                    |
-      | My Work->Home                                | EIM                      |
+      | My Work->Home                                | ISP HomePage             |
       | My Work->My Alerts->My Active Alerts         | EIM: My Alerts           |
-      | My Work->My Alerts->Create Alert             | EIM: Create Alert        |
+      | My Work->My Alerts->Create Alert             | Search EIM User          |
       | My Work->Get Next Alert                      |                          |
       | My Work->My Cases->My Active Cases           | EIM: My Cases            |
       | My Work->My Cases->Create Case               | EIM: Create Case         |
@@ -32,6 +33,9 @@ Feature: NetReveal Menu Items test for AML Analyst
       | My Work->My Tasks->Daily View                | EIM: My Tasks            |
       | My Work->My Tasks->Weekly View               | EIM: My Tasks            |
       | My Work->My Tasks->Overdue                   | EIM: My Tasks            |
+      | My Work->My Delegated Tasks->Daily View      | EIM: My Delegated Tasks  |
+      | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks  |
+      | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks  |
       | My Work->My Notifications->Inbox             | EIM: Notifications       |
       | My Work->My Notifications->Sent Items        | EIM: Notifications       |
       | Group Work->All Alerts                       | EIM: Search Alerts       |

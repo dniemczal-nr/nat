@@ -21,22 +21,28 @@ public class CucumberZephyrListener implements Formatter, Reporter {
     private Throwable latestError;
 
     @Override
-    public void syntaxError(String s, String s1, List<String> list, String s2, Integer integer) {}
+    public void syntaxError(String s, String s1, List<String> list, String s2, Integer integer) {
+    }
 
     @Override
-    public void uri(String s) {}
+    public void uri(String s) {
+    }
 
     @Override
-    public void feature(Feature feature) {}
+    public void feature(Feature feature) {
+    }
 
     @Override
-    public void scenario(Scenario scenario) {}
+    public void scenario(Scenario scenario) {
+    }
 
     @Override
-    public void scenarioOutline(ScenarioOutline scenarioOutline) {}
+    public void scenarioOutline(ScenarioOutline scenarioOutline) {
+    }
 
     @Override
-    public void examples(Examples examples) {}
+    public void examples(Examples examples) {
+    }
 
     @Override
     public void startOfScenarioLifeCycle(Scenario scenario) {
@@ -90,28 +96,36 @@ public class CucumberZephyrListener implements Formatter, Reporter {
     }
 
     @Override
-    public void background(Background background) {}
+    public void background(Background background) {
+    }
 
     @Override
-    public void step(Step step) {}
+    public void step(Step step) {
+    }
 
     @Override
-    public void done() {}
+    public void done() {
+    }
 
     @Override
-    public void close() {}
+    public void close() {
+    }
 
     @Override
-    public void eof() {}
+    public void eof() {
+    }
 
     @Override
-    public void before(Match match, Result result) {}
+    public void before(Match match, Result result) {
+    }
 
     @Override
-    public void after(Match match, Result result) {}
+    public void after(Match match, Result result) {
+    }
 
     @Override
-    public void match(Match match) {}
+    public void match(Match match) {
+    }
 
     @Override
     public void result(Result result) {
@@ -135,9 +149,11 @@ public class CucumberZephyrListener implements Formatter, Reporter {
     }
 
     @Override
-    public void embedding(String s, byte[] bytes) {}
+    public void embedding(String s, byte[] bytes) {
+    }
 
     @Override
-    public void write(String s) {}
+    public void write(String s) {
+    }
 
 }
