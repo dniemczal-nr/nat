@@ -1,0 +1,33 @@
+#mvn clean verify -Dtags="@TESTAUTOAI-300" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@GroupWork
+@NetReveal
+@NetRevealAxa
+@NetRevealNonSanity
+@P2
+
+Feature: Tests changes on All Alerts screen
+
+  Background:
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
+  @EnterTheDragon
+  @TESTAUTOAI-323
+  @AXAGC-322
+  @R-446
+  Scenario: Check if drop downs items are added correctly on All Alerts screen
+    When I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value      |
+      | Date From     | 01/10/2009 |
+      | Type/Sub-Type | WLM        |
+    And I go to details of alert from first row on All Alerts page
+    Then I assert that the screen ID of the page contains: "WLM__SLAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    And I click Escalate button on WLM Alert Details page
+    Then I assert that status is changed to Escalated
+    And I assert that alert has no assignee
+#    And I assert that alert is now in L2 queue - to_do

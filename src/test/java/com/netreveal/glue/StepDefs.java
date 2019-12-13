@@ -102,6 +102,7 @@ public class StepDefs {
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private UserDetailPage userDetailPage;
     private UsersPage usersPage;
+    private WlmAlertDetailsPage wlmAlertDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -2014,5 +2015,32 @@ public class StepDefs {
     @Then("^I assert that there is section Alert Comparison Summary on Alerts Comparison page$")
     public void iAssertThatThereIsSectionAlertComparisonSummaryOnAlertsComparisonPage() {
         assertThat(alertsComparisonPage.isAlertComparisonSummarySectionPresent()).isTrue();
+    }
+
+    @Then("^I assert that there is section Key Actions on WLM Alert Details page$")
+    public void iAssertThatThereIsSectionKeyActionsOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.isKeyActionSectionPresent()).isTrue();
+    }
+
+    @Then("^I click Escalate button on WLM Alert Details page$")
+    public void iClickEscalateButtonOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage.clickEscalateButton();
+    }
+
+    @Then("^I assert that status is changed to Escalated$")
+    public void iAssertThatStatusIsChangedToEscalated() {
+        assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
+        assertThat(wlmAlertDetailsPage.getKeyActionTabText()).contains("Escalated: Key Actions");
+    }
+
+    @Then("^I assert that alert has no assignee$")
+    public void iAssertThatAlertHasNoAssignee() {
+        assertThat(wlmAlertDetailsPage.isAnyAlertAssigned()).isFalse();
+    }
+
+    @Then("^I assert that alert is now in L2 queue$")
+    public void iAssertThatAlertIsNowInL2Queue() {
+
     }
 }
