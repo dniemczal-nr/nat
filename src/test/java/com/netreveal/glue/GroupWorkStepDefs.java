@@ -259,6 +259,7 @@ public class GroupWorkStepDefs {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         assertThat(allMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
+
     @Then("^The alert status should be \"(.*)\"$")
     public void theAlertStatusShouldBe(String status) {
         alertDetailsPage.selectManagementOfTheAlertTab();
