@@ -2041,6 +2041,5 @@ public class StepDefs {
 
     @Then("^I assert that alert is now in L2 queue$")
     public void iAssertThatAlertIsNowInL2Queue() {
-
     }
 }

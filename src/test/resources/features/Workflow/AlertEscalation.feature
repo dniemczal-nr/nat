@@ -27,7 +27,7 @@ Feature: Tests changes on All Alerts screen
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__SLAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
-    And I click Escalate button on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
     Then I assert that status is changed to Escalated
     And I assert that alert has no assignee
 #    And I assert that alert is now in L2 queue - to_do

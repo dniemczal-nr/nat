@@ -48,6 +48,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     public boolean isAnyAlertAssigned() {
         waits.waitForElementToBeClickable(relatedAlertsTab);
         relatedAlertsTab.click();
+        waits.waitForElementVisibility(noDataRelatedAlertsTable);
         return utils.isElementPresent(noDataRelatedAlertsTable);
     }
 }
