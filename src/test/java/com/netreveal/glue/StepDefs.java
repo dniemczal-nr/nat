@@ -2042,4 +2042,8 @@ public class StepDefs {
     @Then("^I assert that alert is now in L2 queue$")
     public void iAssertThatAlertIsNowInL2Queue() {
     }
+
+    @Then("^I assert that alert is assigned to user test_coe_investigator in database$")
+    public void iAssertThatAlertIsAssignedToUserTest_coe_investigatorInDatabase() {
+    }
 }

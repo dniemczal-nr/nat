@@ -117,4 +117,17 @@ public class DatabaseOperations {
         closeConnection();
         return customerId;
     }
+
+    public String getUserIdConnectedToSelectedAlertId() throws SQLException {
+        openConnection();
+        String selectQuery = "select ww_assigned_to from alert_header where alert_identifier = 'WSB190722000000049032'";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String customerId = "";
+        while (resultSet.next()) {
+            customerId = resultSet.getString(1);
+        }
+        closeConnection();
+        return customerId;
+    }
 }
