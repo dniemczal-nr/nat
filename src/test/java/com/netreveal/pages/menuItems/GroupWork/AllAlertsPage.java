@@ -669,4 +669,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementInvisibility(processingField);
         }
     }
+
+    public void filterStatusOfMatchingAlerts(String alertStatus) {
+        //sendkeys i click na strzałeczkę od dropdowna
+    }
 }
