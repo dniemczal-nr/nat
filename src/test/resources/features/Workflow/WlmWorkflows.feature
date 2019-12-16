@@ -6,6 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
+@ignore
 
 Feature: Tests for WLM workflows
 
@@ -14,10 +15,10 @@ Feature: Tests for WLM workflows
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-    Scenario:
-      When I open menu item: "Group Work->All Alerts"
-      And I am providing and submitting a search criteria on All Alerts:
-        | field         | value      |
-        | Date From     | 01/10/2009 |
-        | Type/Sub-Type | WLM        |
-      And I filter found matching alerts by Status "<text>" on All Alerts page
+  Scenario:
+    When I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value      |
+      | Date From     | 01/10/2009 |
+      | Type/Sub-Type | WLM        |
+    And I filter found matching alerts by Status "<text>" on All Alerts page
