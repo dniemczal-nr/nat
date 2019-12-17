@@ -36,6 +36,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
             + "//tr[contains(@id, 'HeaderRow')]")
     private WebElement allMatchesHeaderRow;
 
+    @FindBy(id = "WLM__uBatchAlertDisprove(New)_v46_EimInt_spanicon")
+    private WebElement disproveButton;
+
     private CommonNetRevealPage commonNetRevealPage;
     private MainMenuPage mainMenuPage;
 
@@ -69,13 +72,37 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
                 "//tr[contains(@id, 'WLM_BatchMatchResult')]"));
         List<WebElement> individualScoreDetailsMatchesXpath = driver.findElements(By.xpath(
                 "//tr[contains(@id, 'WLM_AlertKeyInformation_ScoreDetails')]"));
-        while (allMatchesRowsXpath.size() < 2 && individualScoreDetailsMatchesXpath.size() < 2) {
-            waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(), 'Close')]"));
-            iOpenMenuItem("My Work->Get Next Alert");
+        if (allMatchesRowsXpath.size() == 1 && individualScoreDetailsMatchesXpath.size() == 1) {
+            waits.waitForElementToBeClickableAndClick(disproveButton);
+            performDisproveWorkflow();
+        } else if (allMatchesRowsXpath.size() < 2) {
+            excludeIndividualScoreAlerts();
+            performDisproveWorkflow();
+        } else {
+            for (int i = 1; i <= allMatchesRowsXpath.size(); i++) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(
+                        "(//td[@class = 'cell_WLM_MatchSummary_Link_Limited_v47']/a)[" + i + "]"));
+                excludeIndividualScoreAlerts();
+                performDisproveWorkflow();
+            }
         }
     }
 
-    public void iOpenMenuItem(String pageName) {
-        commonNetRevealPage = mainMenuPage.goToPage(pageName);
+    private void excludeIndividualScoreAlerts() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("(//input[@name = 'allbox'])[2]"));
+        waits.waitForElementToBeClickableAndClick(By.xpath("(//span[text() = 'Exclude'])[2]"));
+    }
+
+    private void performDisproveWorkflow() {
+        String commentFieldOnExcludeWorkflowXpath = "//textarea[contains(@id, 'ExcludeReasonComment')]";
+        WebElement commentField = driver.findElement(By.xpath(commentFieldOnExcludeWorkflowXpath));
+        commentField.sendKeys("auto test");
+        waits.waitForElementToBeClickableAndClick(By.id("Save_spanicon"));
+    }
+
+    public boolean isStatusOfAlertCorrect(String statusOfAlert) {
+        String path = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47']"
+                + "//a[text() = '" + statusOfAlert + ": Key Actions']";
+        return utils.isElementPresent(By.xpath(path));
     }
 }

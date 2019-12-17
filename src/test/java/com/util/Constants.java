@@ -79,4 +79,7 @@ public class Constants {
     public static final String serverQAHostName = "AXAGCQA-UI.serverIP";
     public static final String serverQAUserName = "AXAGCQA-UI.serverUserName";
     public static final String serverQASSHPassword = "AXAGCQA-UI.serverQASSHPassword";
+
+    public static final String sUserDataTestCoeAnalystUsername = "userDataTestCoeAnalyst";
+    public static final String sUserDataTestCoeAnalystPassword = "userDataTestPassword";
 }
