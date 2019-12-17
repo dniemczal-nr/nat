@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -50,5 +51,11 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         relatedAlertsTab.click();
         waits.waitForElementVisibility(noDataRelatedAlertsTable);
         return utils.isElementPresent(noDataRelatedAlertsTable);
+    }
+
+    public boolean isStatusOfAlertCorrect(String statusOfAlert) {
+        String path = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47']"
+                + "//a[text() = '" + statusOfAlert + ": Key Actions']";
+        return utils.isElementPresent(By.xpath(path));
     }
 }

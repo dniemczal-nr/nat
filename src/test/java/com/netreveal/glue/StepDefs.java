@@ -2028,10 +2028,10 @@ public class StepDefs {
         wlmAlertDetailsPage.clickEscalateButton();
     }
 
-    @Then("^I assert that status is changed to Escalated$")
-    public void iAssertThatStatusIsChangedToEscalated() {
+    @Then("^I assert that status of alert is changed to \"(.*)\" on WLM Alert Details page$")
+    public void iAssertThatStatusOfAlertIsChangedToOnWlmAlertDetailsPage(String statusOfAlert) {
         assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
-        assertThat(wlmAlertDetailsPage.getKeyActionTabText()).contains("Escalated: Key Actions");
+        assertThat(wlmAlertDetailsPage.getKeyActionTabText()).startsWith(statusOfAlert);
     }
 
     @Then("^I assert that alert has no assignee$")
@@ -2044,6 +2044,12 @@ public class StepDefs {
     }
 
     @Then("^I assert that alert is assigned to user test_coe_investigator in database$")
-    public void iAssertThatAlertIsAssignedToUserTest_coe_investigatorInDatabase() {
+    public void iAssertThatAlertIsAssignedToUserTest_coe_investigatorInDatabase() throws SQLException {
+        assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId()).startsWith("test_coe_investigator");
+    }
+
+    @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
+    public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
+        assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
     }
 }
