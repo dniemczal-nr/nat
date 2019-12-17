@@ -123,11 +123,11 @@ public class DatabaseOperations {
         String selectQuery = "select ww_assigned_to from alert_header where alert_identifier = 'WSB190722000000049032'";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
-        String customerId = "";
+        String ww_assigned_to = "";
         while (resultSet.next()) {
-            customerId = resultSet.getString(1);
+            ww_assigned_to = result;Set.getString(1);
         }
         closeConnection();
-        return customerId;
+        return ww_assigned_to;
     }
 }
