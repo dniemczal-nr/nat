@@ -149,6 +149,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalystUserName(),
                         Config.getUserDataTestCoeAnalystUserPassword());
                 break;
+            case "test_coe_investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
+                        Config.getUserDataTestCoeInvestigatorUserPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;

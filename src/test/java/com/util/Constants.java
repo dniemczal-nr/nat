@@ -82,4 +82,7 @@ public class Constants {
 
     public static final String sUserDataTestCoeAnalystUsername = "userDataTestCoeAnalyst";
     public static final String sUserDataTestCoeAnalystPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestCoeInvestigatorUsername = "userDataTestCoeInvestigator";
+    public static final String sUserDataTestCoeInvestigatorPassword = "userDataTestPassword";
 }
