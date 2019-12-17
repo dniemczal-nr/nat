@@ -16,7 +16,7 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
         try {
             Class.forName(Config.getDBDriverName());
         } catch (Exception e) {
-            System.out.println("RRR: error loadDbDriver");
+            System.out.println("Error loadDbDriver");
             ErrHandler.handleErr(e);
         }
     }

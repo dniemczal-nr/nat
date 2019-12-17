@@ -322,6 +322,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getCaseIdFromMainContent() {
+        waits.waitForElementVisibility(getHeader());
         String caseId = caseIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("caseId", caseId);
     }
@@ -440,5 +441,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void provideStoredIdToSearchFieldInRelatedAlertsSection() {
         searchFieldInRelatedAlertsSection.sendKeys(scenarioDataContainer.getValue("alertId"));
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }
