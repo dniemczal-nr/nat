@@ -107,6 +107,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = sEentitiesButtonIdString)
     private WebElement entitiesButton;
 
+    @FindBy(id = "EIM_CaseEntitiesCards_interactiveListTable_info")
+    private WebElement endOfTableWithMatchingCards;
+
     @FindBy(id = "EIM_buttonSection_1EIM_Toolbar_Item_GoToAlertDetails110_spanicon")
     private WebElement currentAlertButton;
 
@@ -371,6 +374,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public boolean isAppropriateCardIdPresent() {
         String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("cardId") + "')]";
         waits.waitForElementVisibility(getHeader());
+        waits.waitForElementVisibility(endOfTableWithMatchingCards);
         if (utils.isElementPresent(By.xpath(path))) {
             return true;
         }

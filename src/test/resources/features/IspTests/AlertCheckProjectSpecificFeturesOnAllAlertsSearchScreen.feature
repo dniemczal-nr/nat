@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AllAlertsScreen" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@SCREEN_4_1_ALL_ALERTS_ADDING_COLUMN_TO_SORT" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -14,7 +14,8 @@ Feature: Checking if it is possible to search based on main alert attributes usi
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 
-  @AlertReason
+  @SCREEN_4_1_ALL_ALERTS
+    @SCREEN_4_1_ALL_ALERTS_SUB_SEARCHER_FILTRATION_AND_SORTING
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value            |
@@ -27,25 +28,22 @@ Feature: Checking if it is possible to search based on main alert attributes usi
     Then I see at least: "2" rows in All Alerts section
     When I add the "<column>" column to the result section on all alerts
     Then I dynamically filter based on All Alerts:
-      | field                | value                  |
-      | Customer Risk Rate   | High                   |
-      | Branch               |                        |
-      | Relationship Manager |                        |
-      | Case Status          | Under Investigation    |
-      | Case Reason          | Irrelevant Regroupment |
-      | PEP                  |                        |
-      | RCA                  |                        |
-    Examples:
-      | column               |
-      | Customer Risk Rate   |
-      | Branch               |
-      | Relationship Manager |
-      | Case Status          |
-      | Case Reason          |
-      | PEP                  |
-      | RCA                  |
+      | field    | value    |
+      | <column> | <value2> |
 
-  @ColumnsOnResultSection
+    Examples:
+      | column               | value2              |
+      | Case Reason          | Doubt               |
+      | Customer Risk Rate   | High                |
+      | Case Status          | Under Investigation |
+      | Branch               |                     |
+      | Relationship Manager |                     |
+      | PEP                  |                     |
+      | RCA                  |                     |
+
+
+  @SCREEN_4_1_ALL_ALERTS
+  @SCREEN_4_1_ALL_ALERTS_ADDING_COLUMN_TO_SORT
   Scenario Outline: A test for NetReveal to test adding new columns to result section
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value      |

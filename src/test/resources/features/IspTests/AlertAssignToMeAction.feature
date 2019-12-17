@@ -6,7 +6,7 @@
 @NetRevealIspAlerts
 @P3
 
-Feature: Assign an Alert - Workflow QA.
+Feature: Assign to me an Alert - Workflow QA.
 
   Background:
     Given I open NetReveal Environment
