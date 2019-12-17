@@ -1,11 +1,9 @@
 #mvn clean verify -Dtags="@L1CreateManualAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L1CreateManualAlert
-@BGL
-@BGLN
-@workflow
 @EBE000407-172
-@ok
+@BGL
+@workflow
 
 Feature: L1, Create a manual alert (L1)
   Description: L1, Create a manual alert (L1).

@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@L1SupportAssignAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L1SupportAssignAction
-@BGL
-@BGLN
-@workflow
 @EBE000407-172
+@BGL
+@workflow
 
 Feature: L1 support assign action
   Description: L1 support assign action

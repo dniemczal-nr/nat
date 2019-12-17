@@ -2,10 +2,9 @@
 
 @FiscalFlagChange
 @BGL
-@BGLN
 @EBE000407-216
-
 @ignore
+  #ignore - cannot guarantee case existance in the system
 
 Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Description:

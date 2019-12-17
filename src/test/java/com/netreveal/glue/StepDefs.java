@@ -25,6 +25,7 @@ import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -2722,5 +2723,9 @@ public class StepDefs {
         allAlertsPage.fillSearchAlertIdField(alertId);
         allAlertsPage.clickSearch();
         allAlertsPage.selectSearchedAlertFromTheList(alertId);
+    }
+
+    @And("^dupa$")
+    public void dupa() {
     }
 }

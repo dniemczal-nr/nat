@@ -1,8 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-81" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@FORTIS
 @EBE000407-81
+@BGL
+@FORTIS_CLONE
 
 Feature: EBE000407-81
   After mass assigning couple of cases to user only one notification is visible in Notification inbox
@@ -29,7 +29,7 @@ Feature: EBE000407-81
     And I open menu item: "My Work->My Notifications->Inbox"
     And I am on notifications inbox page and I open first notification
     Then I am on notification inbox page and I assert that notification text is correct:
-      |A new case was assigned to you. For details please check tab 'Linked to Case(s)'.|
+      | A new case was assigned to you. For details please check tab 'Linked to Case(s)'. |
     And I am  on notification inbox page and I assert that assigned cases are correct
     And I am on Main Menu
     And I am logging out

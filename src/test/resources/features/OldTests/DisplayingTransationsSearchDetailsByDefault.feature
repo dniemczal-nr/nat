@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealNonSanity
+
 
 Feature: Displaying the transactions search window
 

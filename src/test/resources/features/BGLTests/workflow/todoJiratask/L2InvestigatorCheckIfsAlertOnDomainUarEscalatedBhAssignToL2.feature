@@ -1,10 +1,10 @@
 #mvn clean verify -Dtags="@L2InvestigatorCheckIfsAlertOnDomainUarEscalatedBhAssignToL2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorCheckIfsAlertOnDomainUarEscalatedBhAssignToL2
-@BGL
-@BGLN
-@workflow
 @EBE000407-sth12
+@BGL
+@workflow
+@todo
 
 Feature: L2 Investigator, search --> assign to me
   Alert description: Uar - Escalated BH, External, Escalated

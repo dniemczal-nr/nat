@@ -1,14 +1,14 @@
 #mvn clean verify -Dtags="@L2InvestigatorCreateCaseWithMultipleAlertsCloseCaseViaChallenge" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorCreateCaseWithMultipleAlertsCloseCaseViaChallenge
-@BGL
-@BGLN
-@workflow
 @EBE000407-sth17
+@BGL
+@workflow
+@todo
 
 Feature: L2 Investigator, search --> assign to me
   Description:  L2 Investigator check alert X properties
-                L2 Investigator link alert X to new case
+  L2 Investigator link alert X to new case
 
   Background:
     Given I open NetReveal Environment
@@ -18,8 +18,8 @@ Feature: L2 Investigator, search --> assign to me
       | Customer has any ongoing case | No           |
       | Fs Flag                       | Yes          |
     And I find in database customer:
-      | Customer has any ongoing case | No           |
-      | Fs Flag                       | Yes          |
+      | Customer has any ongoing case | No  |
+      | Fs Flag                       | Yes |
 
   Scenario: L2 Investigator - check alert X properties
     When I log into NetReveal as "l2_investigator_commercial"

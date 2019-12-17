@@ -1,8 +1,6 @@
 #mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealNonSanity
-@CorrectName
-@AllAlerts
+
 
 Feature: Checking if the "Intervenant Status" field contains description of a status instead of status code
 

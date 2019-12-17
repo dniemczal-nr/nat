@@ -1,7 +1,6 @@
 #mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealNonSanity
-@P2
+
 
 Feature: Checking if Top Level Scenario Manager menu items + Refresh options are hidden
 

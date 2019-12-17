@@ -2,8 +2,7 @@
 
 @EBE000407-67
 @BGL
-@JIRA
-@ok
+@FORTIS_CLONE
 
 Feature: EBE000407-67
   Description: Steps to reproduce issue:

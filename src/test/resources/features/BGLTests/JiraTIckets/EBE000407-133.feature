@@ -2,10 +2,7 @@
 
 @EBE000407-133
 @BGL
-@JIRA
-@Fortis
-@ok
-
+@FORTIS_CLONE
 
 Feature: EBE000407-133
   Description: Check Reason in audit log for linking the alert to new case

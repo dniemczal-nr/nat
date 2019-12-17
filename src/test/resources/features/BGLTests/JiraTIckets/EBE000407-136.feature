@@ -2,7 +2,7 @@
 
 @EBE000407-136
 @BGL
-@JIRA
+@FORTIS_CLONE
 @todo
 
 Feature: EBE000407-136

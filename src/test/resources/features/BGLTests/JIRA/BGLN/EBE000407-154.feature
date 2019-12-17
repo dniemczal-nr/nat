@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-154" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
 @EBE000407-154
-@JIRA
+@BGL
+@todo
 
 Feature: EBE000407-154
   Check if changes on Closed Alerts section are correctly displayed

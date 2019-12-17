@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-150" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
 @EBE000407-150
-@JIRA
+@BGL
+@todo
 
 Feature: EBE000407-150
   Check if changes on My Active Alerts section are correctly displayed

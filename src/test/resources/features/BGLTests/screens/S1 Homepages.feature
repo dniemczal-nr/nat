@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@S1CheckColumnsButtonsHomepages" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
-@Screens
 @S1CheckColumnsButtonsHomepages
+@BGL
+@Screens
 
 Feature: S1 Check columns and buttons on homepages
 

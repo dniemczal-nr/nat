@@ -1,13 +1,10 @@
 #mvn clean verify -Dtags="@L2InvestigatorCaseAnalysis" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorCaseAnalysis
-@BGL
-@BGLN
-@workflow
 @EBE000407-199
-
-  #todo lw0: remove ignore when done
-@ignore
+@BGL
+@workflow
+@todo
 
 Feature: L2 Investigator - Suspicious Fact Analysis (Case)
   Description: L2 Investigator creates an alert and links it to new case, then do Analysis

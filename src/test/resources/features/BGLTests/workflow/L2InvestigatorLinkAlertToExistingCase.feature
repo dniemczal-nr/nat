@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@L2InvestigatorLinkAlertToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorLinkAlertToExistingCase
-@BGL
-@BGLN
-@workflow
 @EBE000407-178
+@BGL
+@workflow
 
 Feature: L2 Investigator - Link Alert To Existing Case
   Description: L2 Investigator Creates alert manually and links it to new case

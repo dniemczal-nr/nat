@@ -3,8 +3,6 @@
 @MenuCheckForL3Profiles
 @MenuCheckForProfiles
 @BGL
-@BGLN
-@ok
 
 Feature: Menu Check For L3 Profiles
 

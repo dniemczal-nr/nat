@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealNonSanity
+
 
 Feature: The value "Ouverte depuis (en jrs)" should be present in the list
 

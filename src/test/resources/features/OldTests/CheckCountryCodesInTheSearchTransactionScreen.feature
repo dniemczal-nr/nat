@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@NetRevealNonSanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealNonSanity
+
 
 Feature: Checking if bank country code was added to columns and fields in the search transaction screen
 

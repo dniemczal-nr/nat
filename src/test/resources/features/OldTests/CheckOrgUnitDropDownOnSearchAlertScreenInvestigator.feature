@@ -1,8 +1,6 @@
 #mvn clean verify -Dtags="@AllAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealNonSanity
-@CorrectName
-@AllAlerts
+
 
 Feature: Checking if the "Shared" option is not available on the Organization Unit drop-down list
 

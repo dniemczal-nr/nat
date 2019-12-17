@@ -1,13 +1,11 @@
 #mvn clean verify -Dtags="@L1AnalystCheckFsIncidentFlagCanNotPerformAnyActionOnEscalatedAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L1AnalystCheckFsIncidentFlagCanNotPerformAnyActionOnEscalatedAlert
-@BGL
-@BGLN
-@workflow
 @EBE000407-213
 @EBE000407-214
 @EBE000407-218
-
+@BGL
+@workflow
 @todo
 
 Feature: L1 Analyst, check Fs Incident flag, can not perform any action

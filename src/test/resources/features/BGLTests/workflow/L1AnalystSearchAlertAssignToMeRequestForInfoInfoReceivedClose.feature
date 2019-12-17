@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@L1AnalystSearchAlertAssignToMeRequestForInfoInfoReceivedClose" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L1AnalystSearchAlertAssignToMeRequestForInfoInfoReceivedClose
-@BGL
-@BGLN
-@workflow
 @EBE000407-212
+@BGL
+@workflow
 @todo
 
 Feature: L1 Analyst, search --> assign to me -->request for information-->info received-->close

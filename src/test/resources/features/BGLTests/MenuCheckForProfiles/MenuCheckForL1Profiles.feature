@@ -2,10 +2,8 @@
 
 @MenuCheckForL1Profiles
 @MenuCheckForProfiles
-@BGL
-@BGLN
 @EBE000407-204
-@ok
+@BGL
 
 Feature: Menu Check For L1 Profiles
 

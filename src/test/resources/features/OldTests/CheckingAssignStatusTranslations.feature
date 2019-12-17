@@ -1,7 +1,6 @@
 #mvn clean verify -Dtags="@Translation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealNonSanity
-@Translation
+
 
 Feature: Checking correct translations
 

@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@L2InvestigatorLinkAlertToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorLinkAlertToCurrentCase
-@BGL
-@BGLN
-@workflow
 @EBE000407-179
+@BGL
+@workflow
 
 Feature: L2 Investigator - Link Alert To Current Case
   Description: L2 Investigator Creates alert manually and links it to current case

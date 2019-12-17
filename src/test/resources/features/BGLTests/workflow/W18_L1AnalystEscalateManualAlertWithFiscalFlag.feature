@@ -1,13 +1,11 @@
 #mvn clean verify -Dtags="@L1AnalystEscalateManualAlertWithFiscalFlag" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L1AnalystEscalateManualAlertWithFiscalFlag
-@BGL
-@BGLN
-@workflow
 @EBE000407-206
 @EBE000407-181
-  #todo: lw0 added ignore
-@ignore
+@BGL
+@workflow
+@todo
 
 Feature: L1 Analyst, escalate manual alert (L1) with fiscal flag
   Description: L1 Analyst, escalate manual alert (L1) with fiscal flag

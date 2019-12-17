@@ -2,9 +2,8 @@
 
 @TestOfReportBuilderOptionsAvailability
 @BGL
-@BGLN
-@JIRA
 @ignore
+  #ignore - there were changes to the module and this test is no longer valid
 
 Feature: Check of Report Builder options availability
   Description: Check the options for Category, Dimension and Series in Report Builder

@@ -2,9 +2,7 @@
 
 @ExternalAlertGeneration
 @BGL
-@BGLN
 @EBE000407-176
-@ok
 
 Feature: External Alerts - Batch Bridge
 

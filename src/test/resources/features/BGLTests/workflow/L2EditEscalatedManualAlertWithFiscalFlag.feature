@@ -1,12 +1,10 @@
 #mvn clean verify -Dtags="@L2AssignEditEscalatedManualAlertWithFiscalFlag" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2AssignEditEscalatedManualAlertWithFiscalFlag
-@BGL
-@BGLN
-@workflow
 @EBE000407-206
+@BGL
+@workflow
 @todo
-
 
 Feature: L2, edit escalated manual alert (L1) with fiscal flag
   Description: L2, edit escalated manual alert (L1) with fiscal flag
@@ -71,6 +69,3 @@ Feature: L2, edit escalated manual alert (L1) with fiscal flag
     #todo: wkow: implement after BGL Build
     And I am on Main Menu
     And I am logging out
-
-
-

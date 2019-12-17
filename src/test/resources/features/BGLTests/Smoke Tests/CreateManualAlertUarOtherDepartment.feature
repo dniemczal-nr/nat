@@ -3,7 +3,6 @@
 @CreateManualAlertUAROtherDepartment
 @BGL
 @P0
-@ok
 
 Feature: Create Manual Alert (UAR – Other Department)
   Description: Smoke Tests P0

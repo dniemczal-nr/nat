@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-113" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
 @EBE000407-113
-@JIRA
-@todo
+@BGL
+@FORTIS_CLONE
 
 Feature: EBE000407-113
   Description: Defect: the column “Assigned to” in the audit log is not correct when performing the action “escalate”

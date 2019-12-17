@@ -1,16 +1,17 @@
 #mvn clean verify -Dtags="@L2InvestigatorXCaseCreationSuspiciousFactAnalysisL2InvestigatorYRework" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorXCaseCreationSuspiciousFactAnalysisL2InvestigatorYRework
-@BGL
-@BGLN
-@workflow
 @EBE000407-sth17
+@BGL
+@workflow
+@todo
+
 
 Feature: L2 Investigator, case creation with multiple alerts, close via
   Description:  L2 Investigator X check alert properties
-                L2 Investigator X link alert to new case
-                L2 Investigator X Analysis
-                L2 Investigator Y Rework
+  L2 Investigator X link alert to new case
+  L2 Investigator X Analysis
+  L2 Investigator Y Rework
 
 
   Background:
@@ -65,7 +66,7 @@ Feature: L2 Investigator, case creation with multiple alerts, close via
     And I assert that the alert properties are correct:
       | Status        | Linked                                    |
       | Assigned To   | Demo BGL group L2 Investigator Commercial |
-      | Type/sub-type | Ca - Non Sensitive                      |
+      | Type/sub-type | Ca - Non Sensitive                        |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Link to New Case                          |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |

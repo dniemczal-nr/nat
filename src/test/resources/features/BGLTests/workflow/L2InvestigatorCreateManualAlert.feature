@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@L2InvestigatorCreateManualAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorCreateManualAlert
-@BGL
-@BGLN
-@workflow
 @EBE000407-173
+@BGL
+@workflow
 
 Feature: L2 Investigator - Create Manual Alert
   Description: L2 Investigator Creates alert manually via My Work->My Alerts->Create Level 2 Alert

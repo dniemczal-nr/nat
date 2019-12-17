@@ -1,9 +1,9 @@
 #mvn clean verify -Dtags="@EBE000407-168" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
 @EBE000407-168
-@JIRA
+@BGL
+@todo
+
 
 Feature: EBE000407-168
   Check if changes on Search Alerts screen are correctly displayed
@@ -17,7 +17,7 @@ Feature: EBE000407-168
     And I open menu item: "Group Work->All Alerts"
         #After new BGL Build assertions need to be reversed
     Then I am on homepage on "4 Eye Cases" section and I assert that table field:
-      | Send Email          | is visible |
+      | Send Email          | is visible     |
       | Link to Minor Group | is not visible |
       | Add to Minor Group  | is not visible |
     And I am on Main Menu

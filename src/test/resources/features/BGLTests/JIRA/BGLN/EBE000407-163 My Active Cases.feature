@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-163" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
 @EBE000407-163
-@JIRA
+@BGL
+@todo
 
 Feature: EBE000407-163 on My Active Cases
   Check if changes on My Active Cases section are correctly displayed
@@ -18,7 +17,7 @@ Feature: EBE000407-163 on My Active Cases
     And At Home Page I switch to "My Active Cases" tab
     #After new BGL Build assertions need to be reversed
     Then I am on homepage on "My Active Cases" section and I assert that button:
-      | Send Email          | is visible |
+      | Send Email          | is visible     |
       | Link to Minor Group | is not visible |
       | Add to Minor Group  | is not visible |
     And I am on Main Menu

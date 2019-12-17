@@ -3,7 +3,6 @@
 @CreateManualAlertCaNonSensitive
 @BGL
 @P0
-@ok
 
 Feature: Create Manual Alert (CA Non Sensitive)
   Description: Smoke Tests P0

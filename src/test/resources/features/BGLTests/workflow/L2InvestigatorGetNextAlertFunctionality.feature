@@ -1,12 +1,10 @@
 #mvn clean verify -Dtags="@L2GetNextAlertFunctionality" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2GetNextAlertFunctionality
-@BGL
-@BGLN
-@JIRA
-@workflow
 @EBE000407-174
 @EBE000407-118
+@BGL
+@workflow
 
 Feature: L2 Investigator clicks MyWork>Get Next Alert L2
   Description: The GET NEXT functionality at Level 2

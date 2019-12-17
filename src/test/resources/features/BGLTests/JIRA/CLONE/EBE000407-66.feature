@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-66" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@FORTIS
 @EBE000407-66
-@JIRA
+@BGL
+@FORTIS_CLONE
 
 Feature: EBE000407-66
   Buttons Link To Minor Group  and Add To Minor Group are not visible on My Case Page for L2.investigator

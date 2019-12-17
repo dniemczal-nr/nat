@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-151" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
 @EBE000407-151
-@JIRA
+@BGL
+@todo
 
 Feature: EBE000407-151
   Check if changes on QA Alerts section are correctly displayed

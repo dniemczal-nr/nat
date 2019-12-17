@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-152" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
 @EBE000407-152
-@JIRA
+@BGL
+@todo
 
 Feature: EBE000407-152
   Check if changes on QA Flagging section are correctly displayed
@@ -18,8 +17,8 @@ Feature: EBE000407-152
     And At Home Page I switch to "QA Flagging" tab
     #After new BGL Build assertions need to be reversed
     Then I am on homepage on "QA Flagging" section and I assert that table field:
-      | Branch        | is not visible |
-      | Market        | is not visible |
+      | Branch | is not visible |
+      | Market | is not visible |
     #After new BGL Build assertions need to be reversed
     Then I am on homepage on "QA Flagging" section and I assert that button:
       | Send Email | is visible |

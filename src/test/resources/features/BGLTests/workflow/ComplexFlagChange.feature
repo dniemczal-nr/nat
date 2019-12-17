@@ -1,11 +1,10 @@
 #mvn clean verify -Dtags="@ComplexFlagChange" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ComplexFlagChange
-@BGL
-@BGLN
 @EBE000407-210
-  #todo: lw0: cannot gurantee cases existance in the system
+@BGL
 @ignore
+  #ignore - cannot gurantee case existance in the system
 
 Feature: Complex flag change for cases
   Description:

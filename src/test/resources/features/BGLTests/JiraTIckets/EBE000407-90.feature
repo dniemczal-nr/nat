@@ -2,8 +2,7 @@
 
 @EBE000407-90
 @BGL
-@JIRA
-@ok
+@FORTIS_CLONE
 
 Feature: EBE000407-90
   Description: User Administration Group must have a permission to:

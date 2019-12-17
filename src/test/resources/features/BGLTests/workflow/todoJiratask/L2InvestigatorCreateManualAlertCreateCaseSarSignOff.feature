@@ -1,15 +1,16 @@
 #mvn clean verify -Dtags="@L2InvestigatorCreateManualAlertCreateCaseSarSignOff" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorCreateManualAlertCreateCaseSarSignOff
-@BGL
-@BGLN
-@workflow
 @EBE000407-sth15
+@BGL
+@workflow
+@todo
+
 
 Feature: L2 Investigator, create manual alert, create new case, SAR Sign Off
   Description:  L2 Investigator check alert properties
-                L2 Investigator create manual alert
-                L2 Investigator SAR Sign Off
+  L2 Investigator create manual alert
+  L2 Investigator SAR Sign Off
 
   Background:
     Given I open NetReveal Environment
@@ -51,7 +52,7 @@ Feature: L2 Investigator, create manual alert, create new case, SAR Sign Off
       | Type/Sub-Type | UAR - Other Department |
     # | Branch         | to fill              |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Create Alert                         |
+      | Action      | Create Alert                              |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
@@ -165,18 +166,18 @@ Feature: L2 Investigator, create manual alert, create new case, SAR Sign Off
     When I am on case details page and I complete "SAR" section
     Then I assert that action is visible in case audit log and has correct data:
       | Action  | Update SAR narrative |
-      | Comment | SAR test narrative |
+      | Comment | SAR test narrative   |
     When I am on case details page and select "SAR Sign Off" button
     Then I assert that New Case properties are correct:
-      | Assigned To   | Tech L3 Investigator |
-      | Status        | SAR Review           |
-      | Type/Sub-Type | UAR - Other Department  |
+      | Assigned To   | Tech L3 Investigator   |
+      | Status        | SAR Review             |
+      | Type/Sub-Type | UAR - Other Department |
     And I am on case details page and  assert that linked alerts properties are correct:
       | Status | Linked |
     And I am on case details page and  assert that linked alerts properties are correct:
       | Assigned to | Tech L3 Investigator |
     And I am on case details page and  assert that linked alerts properties are correct:
-      | Type/sub-type | UAR - Other Department  |
+      | Type/sub-type | UAR - Other Department |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the case is correctly displayed on Home Page Sections:

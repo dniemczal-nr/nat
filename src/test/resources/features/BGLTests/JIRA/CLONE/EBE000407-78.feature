@@ -1,8 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-78" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
 @EBE000407-78
-@JIRA
+@BGL
+@FORTIS_CLONE
 
 Feature: EBE000407-78
   Priority of a case with "normal" proirity is updated when
@@ -32,7 +32,7 @@ Feature: EBE000407-78
       | Name              | Test                    |
       | Description       | AutoTest - EBE000407-78 |
       | Type/Sub-Type     | AML - SA Compliance     |
-      | Organization Unit | BGL            |
+      | Organization Unit | BGL                     |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I am logging out

@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@PriorityFlagChange" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @PriorityFlagChange
-@BGL
-@BGLN
 @EBE000407-215
+@BGL
 @todo
 
 Feature: Priority flag change for cases (Suspicious Fact Analysis)

@@ -2,8 +2,7 @@
 
 @EBE000407-92
 @BGL
-@JIRA
-@ok
+@FORTIS_CLONE
 
 Feature: EBE000407-92
   Description: When updating the Priority Flag at case level (under investigation), the system gives an error message.

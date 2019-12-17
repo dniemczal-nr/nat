@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@L2InvestigatorLinkAlertToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorLinkAlertToNewCase
-@BGL
-@BGLN
-@workflow
 @EBE000407-175
+@BGL
+@workflow
 
 Feature: L2 Investigator - Link Alert To New Case
   Description: L2 Investigator Creates alert manually and links it to new case

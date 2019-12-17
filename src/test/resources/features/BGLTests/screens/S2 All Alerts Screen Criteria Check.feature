@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@S2AllAlertsScreenCriteriaCheck" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
-@Screens
 @S2AllAlertsScreenCriteriaCheck
-
+@BGL
+@Screens
+  
 Feature: S2 Check criteria on All Alerts Screen
 
   Background:
@@ -23,20 +22,20 @@ Feature: S2 Check criteria on All Alerts Screen
     And I am on Main Menu
     And I am logging out
 
-@AllAlertsBusinessLine
-Scenario: Check Business Line criteria and perform search on the criteria
-  When I log into NetReveal as "l1_analyst_commercial"
-  And I am on Main Menu
-  And I open menu item: "Group Work->All Alerts"
-  Then I find in database Business Line list and I assert that list is not empty
-  Then I am on "all alerts" page and I assert that "business Line" dropdown contains only options from database table
-  And I am providing and submitting a search criteria on All Alerts:
-    | field         | value |
-    | Business Line |       |
-  Then I am on "all alerts" page and I assert that matching alerts properties are correct:
-    | Business Line |  |
-  And I am on Main Menu
-  And I am logging out
+  @AllAlertsBusinessLine
+  Scenario: Check Business Line criteria and perform search on the criteria
+    When I log into NetReveal as "l1_analyst_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I find in database Business Line list and I assert that list is not empty
+    Then I am on "all alerts" page and I assert that "business Line" dropdown contains only options from database table
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value |
+      | Business Line |       |
+    Then I am on "all alerts" page and I assert that matching alerts properties are correct:
+      | Business Line |  |
+    And I am on Main Menu
+    And I am logging out
 
   @AllAlertsBusinessGroup
   Scenario: Check Business Group is not visible

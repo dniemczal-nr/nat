@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-140" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
 @EBE000407-140
-@JIRA
+@BGL
+@todo
 
 Feature: EBE000407-140
   Check if Exemption Summary Screens are displayed

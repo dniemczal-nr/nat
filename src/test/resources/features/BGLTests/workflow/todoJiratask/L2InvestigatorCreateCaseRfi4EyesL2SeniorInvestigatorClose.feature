@@ -1,19 +1,19 @@
 #mvn clean verify -Dtags="@L2InvestigatorCreateCaseRfi4EyesL2SeniorInvestigatorClose" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorCreateCaseRfi4EyesL2SeniorInvestigatorClose
-@BGL
-@BGLN
-@workflow
 @EBE000407-sth13
+@BGL
+@workflow
+@todo
 
 Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investigator, close
   Description:  L2 Investigator check alert properties
-                L2 Investigator link alert to new case
-                L2 Investigator request for information
-                L2 Investigator info received
-                L2 Investigator 4 Eye Review
-                L2 Senior Investigator action assign to me
-                L2 Senior Investigator close
+  L2 Investigator link alert to new case
+  L2 Investigator request for information
+  L2 Investigator info received
+  L2 Investigator 4 Eye Review
+  L2 Senior Investigator action assign to me
+  L2 Senior Investigator close
 
   Background:
     Given I open NetReveal Environment
@@ -26,9 +26,9 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
     And I search for and select the alert on New Escalated Alerts L2
     Then I assert that the alert properties are correct:
-      | Status      | Escalated            |
-      | Assigned To | Tech L2 Investigator |
-      | Type/sub-type  | UAR - Escalated BH   |
+      | Status        | Escalated            |
+      | Assigned To   | Tech L2 Investigator |
+      | Type/sub-type | UAR - Escalated BH   |
       # | Alert Category | Métiers              |
       # | Business Line  | to fill              |
       # | Branch         | to fill              |
@@ -115,7 +115,7 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
-      | My Active Cases | Visible     |
+      | My Active Cases | Visible |
     And I am on Main Menu
     And I am logging out
 
@@ -157,7 +157,7 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
-      | My Active Cases | Visible     |
+      | My Active Cases | Visible |
     And I am on Main Menu
     And I am logging out
 
@@ -238,10 +238,10 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
       | Reason  | Confirmed Irrelevant |
       | Comment | AutoTest             |
     Then I assert that action is visible in case audit log and has correct data:
-      | Action      | Close                       |
-      | PerformedBy | Demo BGL group L2 Senior Investigator Commercial|
-      | Comment     | AutoTest - AutoTest         |
-      | Reason      | Confirmed Irrelevant        |
+      | Action      | Close                                            |
+      | PerformedBy | Demo BGL group L2 Senior Investigator Commercial |
+      | Comment     | AutoTest - AutoTest                              |
+      | Reason      | Confirmed Irrelevant                             |
     And I assert that action is visible in case audit log and has correct data:
       | Action  | Update Case Investigation            |
       | Comment | Investigation test narrative updated |
@@ -249,8 +249,8 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
       | Action  | Update SAR Narrative               |
       | Comment | SAR test narrative updated updated |
     And I assert that case properties are correct:
-      | Assigned To | Demo BGL group L2 Senior Investigator Commercial|
-      | Status      | Closed                      |
+      | Assigned To | Demo BGL group L2 Senior Investigator Commercial |
+      | Status      | Closed                                           |
     And I am on case details page and  assert that linked alerts properties are correct:
       | Assigned To | Demo BGL group L2 Senior Investigator Commercial |
     And I am on case details page and  assert that linked alerts properties are correct:

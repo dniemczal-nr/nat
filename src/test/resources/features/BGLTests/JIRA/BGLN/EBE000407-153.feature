@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-153" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
 @EBE000407-153
-@JIRA
+@BGL
+@todo
 
 Feature: EBE000407-153
   Check if changes on Workload L1 section are correctly displayed

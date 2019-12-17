@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-80" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@FORTIS
 @EBE000407-80
-@JIRA
+@BGL
+@FORTIS_CLONE
 
 Feature: EBE000407-80
 

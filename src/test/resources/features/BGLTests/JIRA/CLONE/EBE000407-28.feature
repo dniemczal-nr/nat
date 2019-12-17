@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-28" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@FORTIS
 @EBE000407-28
-@JIRA
+@BGL
+@FORTIS_CLONE
 
 Feature: EBE000407-28
   Create manual alert and assert that Rapat/TF/Priority flags and Priority Status are visible in audit log
@@ -13,7 +12,7 @@ Feature: EBE000407-28
     Given I open NetReveal Environment
 
   Scenario: Create manual alert and check audit log flags and priority info
-    When I log into NetReveal as "L2_Investigator"
+    When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"

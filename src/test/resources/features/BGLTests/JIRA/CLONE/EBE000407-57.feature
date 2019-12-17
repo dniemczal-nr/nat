@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-57" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@FORTIS
 @EBE000407-57
-@JIRA
+@BGL
+@FORTIS_CLONE
 
 Feature: EBE000407-57
   Check if EIM Investigator UI Guide is available for investigators

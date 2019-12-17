@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-32" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
 @EBE000407-32
-@JIRA
-@ok
+@BGL
+@FORTIS_CLONE
 
 Feature: EBE000407-32
   Description: When a user clicks on “assign to”, the user to whom the case/alert has been assigned is indicated

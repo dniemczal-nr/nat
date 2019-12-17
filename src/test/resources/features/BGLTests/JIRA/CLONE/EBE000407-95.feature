@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-95" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@FORTIS
 @EBE000407-95
-@JIRA
+@BGL
+@FORTIS_CLONE
 
 Feature: EBE000407-95
   Check if QA Flag is added with value: Y  after QA Review

@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@L1AnalystSearchAlertAssignToMeClose" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L1AnalystSearchAlertAssignToMeClose
-@BGL
-@BGLN
-@workflow
 @EBE000407-211
+@BGL
+@workflow
 
 Feature: L1 Analyst, search --> assign to me --> close
 

@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@EBE000407-157" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@BGL
-@BGLN
 @EBE000407-157
-@JIRA
+@BGL
+@todo
 
 Feature: EBE000407-157
   Check if changes on New Alerts L1 section are correctly displayed

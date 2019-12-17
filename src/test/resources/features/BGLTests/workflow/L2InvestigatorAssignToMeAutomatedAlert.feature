@@ -1,12 +1,11 @@
 #mvn clean verify -Dtags="@L2InvestigatorAssignToMeAutomatedAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorAssignToMeAutomatedAlert
-@BGL
-@BGLN
-@workflow
 @EBE000407-213
 @EBE000407-214
 @EBE000407-218
+@BGL
+@workflow
 @todo
 
 Feature: L2 Investigator, 'assign to me' automated alert

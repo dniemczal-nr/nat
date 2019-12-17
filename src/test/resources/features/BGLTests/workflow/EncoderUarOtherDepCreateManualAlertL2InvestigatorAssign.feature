@@ -1,11 +1,9 @@
 #mvn clean verify -Dtags="@EncoderUarOtherDepCreateManualAlertL2InvestigatorAssign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @EncoderUarOtherDepCreateManualAlertL2InvestigatorAssign
-@BGL
-@BGLN
-@workflow
 @EBE000407-224
-@ok
+@BGL
+@workflow
 
 Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Assign to me the Alert
 

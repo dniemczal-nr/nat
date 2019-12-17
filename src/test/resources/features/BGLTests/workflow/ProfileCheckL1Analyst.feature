@@ -1,13 +1,9 @@
 #mvn clean verify -Dtags="@ProfileCheckL1Analyst" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ProfileCheckL1Analyst
-@BGL
-@BGLN
 @EBE000407-226
+@BGL
 @todo
-
-  #todo: lw0 remove ignore when done
-@ignore
 
 Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Description:
