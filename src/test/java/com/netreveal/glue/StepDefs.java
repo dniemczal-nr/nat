@@ -561,6 +561,7 @@ public class StepDefs {
 
     @Then("^I save alert identifier value for open alert on WLM Alert Details page$")
     public void iSaveAlertIdentifierValueForOpenAlertOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.saveAlertIdValue();
     }
 
