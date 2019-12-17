@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 
-Feature: Tests changes on All Alerts screen
+Feature: Tests roles and work flows in managing WLM alert queues
 
   Background:
     Given I open NetReveal Environment
@@ -28,6 +28,15 @@ Feature: Tests changes on All Alerts screen
     Then I assert that the screen ID of the page contains: "WLM__SLAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
     When I click Escalate button on WLM Alert Details page
-    Then I assert that status is changed to Escalated
-    And I assert that alert has no assignee
+    Then I assert that status is changed to Escalated on WLM Alert Details page
+    And I assert that alert has no assignee on WLM Alert Details page
 #    And I assert that alert is now in L2 queue - to_do
+
+  @EnterTheDragon
+  @TESTAUTOAI-333
+  @AXAGC-320
+  @R-444
+  Scenario: As a CoE Alert Analyst I want to mark false-positive WLM alerts as part of my investigation
+    When I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I select all matches and click on Exclude button on WLM Alert Details page
