@@ -32,6 +32,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -2039,17 +2040,19 @@ public class StepDefs {
         assertThat(wlmAlertDetailsPage.isAnyAlertAssigned()).isFalse();
     }
 
-    @Then("^I assert that alert is now in L2 queue$")
-    public void iAssertThatAlertIsNowInL2Queue() {
-    }
-
-    @Then("^I assert that alert is assigned to user test_coe_investigator in database$")
-    public void iAssertThatAlertIsAssignedToUserTest_coe_investigatorInDatabase() throws SQLException {
-        assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId()).startsWith("test_coe_investigator");
+    @Then("^I assert that alert is assigned to user \"(.*)\" in database$")
+    public void iAssertThatAlertIsAssignedToUserTest_coe_investigatorInDatabase(String user) throws Exception {
+        assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId(wlmAlertDetailsPage.getAlertIdValue()))
+                .startsWith(user);
     }
 
     @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
     public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
         assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
+    }
+
+    @And("^I save alert identifier value for open alert on WLM Alert Details page$")
+    public void iSaveAlertIdentifierValueForOpenAlertOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage.saveAlertIdValue();
     }
 }

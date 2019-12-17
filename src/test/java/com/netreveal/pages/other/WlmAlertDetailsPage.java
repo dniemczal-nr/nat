@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+
 public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage> {
     public static WlmAlertDetailsPage initWlmAlertDetailsPage() {
         return new WlmAlertDetailsPage().get();
@@ -19,8 +21,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "AXA_GC__uEscalateUnassigned_spanicon")
     private WebElement escalateButton;
 
-    @FindBy(xpath = "//div[@class = 'success' "
-            + "and contains(normalize-space(text()), 'CFG-20009 - Workflow action completed.')]")
+    @FindBy(xpath = "//div[@class = 'success'")
     private WebElement workflowActionSuccess;
 
     @FindBy(id = "WLM_RelatedAlerts_Subject_EimInt_v47tab")
@@ -57,5 +58,15 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         String path = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47']"
                 + "//a[text() = '" + statusOfAlert + ": Key Actions']";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void saveAlertIdValue() {
+        String[] splitedHeader = getHeader().getText().split(" : ");
+        String alertIdValue = splitedHeader[splitedHeader.length - 1];
+        scenarioDataContainer.putValue(alertId, alertIdValue);
+    }
+
+    public String getAlertIdValue() throws Exception {
+        return scenarioDataContainer.getValue(alertId);
     }
 }
