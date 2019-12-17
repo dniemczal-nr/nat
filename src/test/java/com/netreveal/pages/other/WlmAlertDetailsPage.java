@@ -1,8 +1,12 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.MainMenuPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.List;
 
 public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage> {
     public static WlmAlertDetailsPage initWlmAlertDetailsPage() {
@@ -28,6 +32,13 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//div[@class = \"nodata\"]")
     private WebElement noDataRelatedAlertsTable;
 
+    @FindBy(xpath = "//table[@id = 'WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable']"
+            + "//tr[contains(@id, 'HeaderRow')]")
+    private WebElement allMatchesHeaderRow;
+
+    private CommonNetRevealPage commonNetRevealPage;
+    private MainMenuPage mainMenuPage;
+
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
     }
@@ -50,5 +61,21 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         relatedAlertsTab.click();
         waits.waitForElementVisibility(noDataRelatedAlertsTable);
         return utils.isElementPresent(noDataRelatedAlertsTable);
+    }
+
+    public void excludeAllMatches() {
+        waits.waitForElementVisibility(allMatchesHeaderRow);
+        List<WebElement> allMatchesRowsXpath = driver.findElements(By.xpath(
+                "//tr[contains(@id, 'WLM_BatchMatchResult')]"));
+        List<WebElement> individualScoreDetailsMatchesXpath = driver.findElements(By.xpath(
+                "//tr[contains(@id, 'WLM_AlertKeyInformation_ScoreDetails')]"));
+        while (allMatchesRowsXpath.size() < 2 && individualScoreDetailsMatchesXpath.size() < 2) {
+            waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(), 'Close')]"));
+            iOpenMenuItem("My Work->Get Next Alert");
+        }
+    }
+
+    public void iOpenMenuItem(String pageName) {
+        commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 }

@@ -484,9 +484,4 @@ public class GroupWorkStepDefs {
     public void iAssertThatThereIsSectionAlertComparisonSummaryOnAlertsComparisonPage() {
         assertThat(alertsComparisonPage.isAlertComparisonSummarySectionPresent()).isTrue();
     }
-
-    @When("^I filter found matching alerts by Status \"(.*)\" on All Alerts page$")
-    public void iFilterFoundMatchingAlertsByStatusOnAllAlertsPage(String alertStatus) {
-        allAlertsPage.filterStatusOfMatchingAlerts(alertStatus);
-    }
 }

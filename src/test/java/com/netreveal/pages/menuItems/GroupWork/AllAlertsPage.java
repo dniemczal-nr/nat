@@ -662,15 +662,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void processingWait() {
+    private void processingWait() {
         try {
             waits.waitForElementVisibility(processingField);
         } finally {
             waits.waitForElementInvisibility(processingField);
         }
-    }
-
-    public void filterStatusOfMatchingAlerts(String alertStatus) {
-        //sendkeys i click na strzałeczkę od dropdowna
     }
 }

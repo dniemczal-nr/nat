@@ -553,4 +553,10 @@ public class StepDefs {
     @Then("^I assert that alert is now in L2 queue$")
     public void iAssertThatAlertIsNowInL2Queue() {
     }
+
+    @When("^I select all matches and click on Exclude button on WLM Alert Details page$")
+    public void iSelectAllMatchesAndClickOnExcludeButtonOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.excludeAllMatches();
+    }
 }
