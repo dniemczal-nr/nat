@@ -143,6 +143,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestEuropeCddInvUsername(),
                         Config.getUserDataTestPassword());
                 break;
+            case "test_coe_analyst":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalystUserName(),
+                        Config.getUserDataTestCoeAnalystUserPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
@@ -558,5 +562,15 @@ public class StepDefs {
     public void iSelectAllMatchesAndClickOnExcludeButtonOnWLMAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.excludeAllMatches();
+    }
+
+    @Then("^I assert that workflow action is completed successfully on WLM Alert Details page$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnWlmAlertDetailsPage() {
+        assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
+    }
+
+    @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
+    public void iAssertThatStatusOfTheAlertIsOnWLMAlertDetailsPage(String statusOfAlert) {
+        assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
     }
 }

@@ -30,5 +30,5 @@ Feature: E-mail notification workflow action
     And I am entering email address "centos@localhost.ld" and sending a test message on Assign Alert workflow
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
-    And I am on Main Menu
+    Then I am on Main Menu
     And I am logging out
