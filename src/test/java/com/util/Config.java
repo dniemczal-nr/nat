@@ -243,6 +243,7 @@ public class Config {
     public static String getUserDataTestCoeInvestigatorUserPassword() {
         return getProperty(sUserDataTestCoeInvestigatorPassword, false);
     }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }
