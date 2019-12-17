@@ -5,8 +5,9 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@ignore
 
-Feature: Create an Alert - Workflow QA.
+Feature: Create an Alert - Workflow 02
 
   Background:
     Given I open NetReveal Environment

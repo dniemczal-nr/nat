@@ -5,8 +5,9 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@ignore
 
-Feature: Change Alert Status - Close KA
+Feature: Change Alert Status - Close KA - Workflow 25
 
   Background:
     Given I open NetReveal Environment

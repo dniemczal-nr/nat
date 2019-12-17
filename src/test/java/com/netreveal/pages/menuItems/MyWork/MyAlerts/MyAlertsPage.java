@@ -101,14 +101,15 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_MyAlertList_EmployeeName_1_filterCell_0")
     private WebElement relationshipManagerFilterCell;
 
-    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]/span"
-            + "[@class=\"ui-combobox\"]/input[@class=\"ui-widget ui-widget-content ui-corner-left ui-combobox-input "
-            + "ui-autocomplete-input\"]")
+    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]"
+            + "/span[@class=\"ui-combobox\"]"
+            + "/input[@class=\"ui-widget ui-widget-content ui-corner-left ui-combobox-input ui-autocomplete-input\"]")
     private WebElement caseStatusFilterCell;
 
-    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]/span"
-            + "[@class=\"ui-combobox\"]/button[@class=\"ui-button ui-widget ui-button-icon-only ui-corner-right "
-            + "ui-button-icon ui-combobox-button\"]/span[@class=\"ui-button-icon ui-icon ui-icon-triangle-1-s\"]")
+    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]"
+            + "/span[@class=\"ui-combobox\"]/button[@class=\"ui-button ui-widget ui-button-icon-only "
+            + "ui-corner-right ui-button-icon ui-combobox-button\"]"
+            + "/span[@class=\"ui-button-icon ui-icon ui-icon-triangle-1-s\"]")
     private WebElement caseStatusFilterArrowToDropdown;
 
     @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseReason_1_filterCell_0")

@@ -6,7 +6,7 @@
 @NetRevealIspCases
 @P3
 
-Feature: Change Case Status Per User
+Feature: Change Case Status - Close KA - Workflow 15
 
   Background:
     Given I open NetReveal Environment

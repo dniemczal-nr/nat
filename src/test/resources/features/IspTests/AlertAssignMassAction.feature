@@ -5,8 +5,9 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@ignore
 
-Feature: Change Alert Status - Assign KA
+Feature: Change Alert Status - Assign MA - Workflow 07
 
   Background:
     Given I open NetReveal Environment

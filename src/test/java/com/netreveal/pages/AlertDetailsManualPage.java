@@ -162,8 +162,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45tab")
     private WebElement openAmlAlertsTab;
 
-    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_EIM_searchEIMUser_userName_8 \"]/input[@id=\"EIM_"
-            + "searchEIMUser_8__EIM_searchEIMUser_userName_8\"]")
+    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_EIM_searchEIMUser_userName_8 \"]"
+            + "/input[@id=\"EIM_searchEIMUser_8__EIM_searchEIMUser_userName_8\"]")
     private WebElement groupNameField;
 
     @FindBy(xpath = "//td[@class=\"cell_EIM_AlertUserNameResults_1\"]/a")
@@ -175,8 +175,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
 
-    @FindBy(xpath = "//span[@class=\"pairLeft captionspan_AML__AssignedTo_RO_v32\"]/label[contains(text(),'Assigned "
-            + "To:')]")
+    @FindBy(xpath = "//span[@class=\"pairLeft captionspan_AML__AssignedTo_RO_v32\"]"
+            + "/label[contains(text(),'Assigned To:')]")
     private WebElement assignedToText;
 
     @FindBy(xpath = "//span[@class=\"pairRight fieldspan_AML__AssignedTo_RO_v32 \"]/text")

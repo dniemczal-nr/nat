@@ -6,7 +6,7 @@
 @NetRevealIspCases
 @P3
 
-Feature: Create Case Per User
+Feature: Create a Case - Workflow 01
 
   Background:
     Given I open NetReveal Environment

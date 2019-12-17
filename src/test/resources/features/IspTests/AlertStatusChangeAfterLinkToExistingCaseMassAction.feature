@@ -5,8 +5,9 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@ignore
 
-Feature: Change Case Status Per User
+Feature: Change Alert Status - Link To Existing Case MA - Workflow 17
 
   Background:
     Given I open NetReveal Environment

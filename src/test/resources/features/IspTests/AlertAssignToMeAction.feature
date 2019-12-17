@@ -5,8 +5,9 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@ignore
 
-Feature: Assign to me an Alert - Workflow QA.
+Feature: Change Alert Status - Assign to Me - Workflow 04
 
   Background:
     Given I open NetReveal Environment

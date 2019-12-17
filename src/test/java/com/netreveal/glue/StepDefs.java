@@ -1468,7 +1468,7 @@ public class StepDefs {
     }
 
     @Then("^I select the first available alert in Open AML Alert Tab$")
-    public void iSelectTheFirstAvailableAlertInOpenAMLAlertTab() {
+    public void iSelectTheFirstAvailableAlertInOpenAmlAlertTab() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectFirstAvailableAlert();
     }

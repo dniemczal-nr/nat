@@ -5,8 +5,9 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
+@ignore
 
-Feature: Change Alert Status - Automation Process
+Feature: Alert - Automation Cron Process - Workflow 24
 
   Background:
     Given I open NetReveal Environment

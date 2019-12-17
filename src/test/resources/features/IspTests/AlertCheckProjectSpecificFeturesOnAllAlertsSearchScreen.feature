@@ -5,8 +5,9 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @AllAlertsScreen
+@ignore
 
-Feature: Checking if it is possible to search based on main alert attributes using All Alerts search screens.
+Feature: Search based on main alert attributes using All Alerts search page - Screen 4.1
 
   Background:
     Given I open NetReveal Environment

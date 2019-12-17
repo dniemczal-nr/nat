@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@EditCaseForUserWithPermissionOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_7_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -6,7 +6,7 @@
 @NetRevealIspCases
 @P3
 
-Feature: Create Case Per User
+Feature: Edit a Case - Workflow 07
 
   Background:
     Given I open NetReveal Environment
