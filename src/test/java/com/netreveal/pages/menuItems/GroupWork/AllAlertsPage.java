@@ -662,7 +662,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void processingWait() {
+    private void processingWait() {
         try {
             waits.waitForElementVisibility(processingField);
         } finally {

@@ -228,6 +228,14 @@ public class Config {
         return getProperty(sUserDataTestEuropeWlmInvUsername, false);
     }
 
+    public static String getUserDataTestCoeAnalystUserName() {
+        return getProperty(sUserDataTestCoeAnalystUsername, false);
+    }
+
+    public static String getUserDataTestCoeAnalystUserPassword() {
+        return getProperty(sUserDataTestCoeAnalystPassword, false);
+    }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }

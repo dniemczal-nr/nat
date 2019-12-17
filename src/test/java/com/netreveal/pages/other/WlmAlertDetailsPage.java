@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
 public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage> {
@@ -30,6 +32,13 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//div[@class = \"nodata\"]")
     private WebElement noDataRelatedAlertsTable;
 
+    @FindBy(xpath = "//table[@id = 'WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable']"
+            + "//tr[contains(@id, 'HeaderRow')]")
+    private WebElement allMatchesHeaderRow;
+
+    @FindBy(id = "WLM__uBatchAlertDisprove(New)_v46_EimInt_spanicon")
+    private WebElement disproveButton;
+
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
     }
@@ -52,6 +61,40 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         relatedAlertsTab.click();
         waits.waitForElementVisibility(noDataRelatedAlertsTable);
         return utils.isElementPresent(noDataRelatedAlertsTable);
+    }
+
+    public void excludeAllMatches() {
+        waits.waitForElementVisibility(allMatchesHeaderRow);
+        List<WebElement> allMatchesRowsXpath = driver.findElements(By.xpath(
+                "//tr[contains(@id, 'WLM_BatchMatchResult')]"));
+        List<WebElement> individualScoreDetailsMatchesXpath = driver.findElements(By.xpath(
+                "//tr[contains(@id, 'WLM_AlertKeyInformation_ScoreDetails')]"));
+        if (allMatchesRowsXpath.size() == 1 && individualScoreDetailsMatchesXpath.size() == 1) {
+            waits.waitForElementToBeClickableAndClick(disproveButton);
+            performDisproveWorkflow();
+        } else if (allMatchesRowsXpath.size() < 2) {
+            excludeIndividualScoreAlerts();
+            performDisproveWorkflow();
+        } else {
+            for (int i = 1; i <= allMatchesRowsXpath.size(); i++) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(
+                        "(//td[@class = 'cell_WLM_MatchSummary_Link_Limited_v47']/a)[" + i + "]"));
+                excludeIndividualScoreAlerts();
+                performDisproveWorkflow();
+            }
+        }
+    }
+
+    private void excludeIndividualScoreAlerts() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("(//input[@name = 'allbox'])[2]"));
+        waits.waitForElementToBeClickableAndClick(By.xpath("(//span[text() = 'Exclude'])[2]"));
+    }
+
+    private void performDisproveWorkflow() {
+        String commentFieldOnExcludeWorkflowXpath = "//textarea[contains(@id, 'ExcludeReasonComment')]";
+        WebElement commentField = driver.findElement(By.xpath(commentFieldOnExcludeWorkflowXpath));
+        commentField.sendKeys("auto test");
+        waits.waitForElementToBeClickableAndClick(By.id("Save_spanicon"));
     }
 
     public boolean isStatusOfAlertCorrect(String statusOfAlert) {
