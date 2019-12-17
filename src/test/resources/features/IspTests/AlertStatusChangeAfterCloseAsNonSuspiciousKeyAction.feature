@@ -5,6 +5,7 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@ignore
 
 Feature: Change Case Status Per User
 
