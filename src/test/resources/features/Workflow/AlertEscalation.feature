@@ -23,6 +23,7 @@ Feature: Tests roles and work flows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
     When I click Escalate button on WLM Alert Details page
+    And I 
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on WLM Alert Details page
@@ -39,6 +40,7 @@ Feature: Tests roles and work flows in managing WLM alert queues
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I save alert identifier value for opened alert on WLM Alert Details page
+    And I am on Main Menu
     When I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that saved alert identifier value is same as opened alert on WLM Alert Details page

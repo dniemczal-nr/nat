@@ -110,8 +110,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public String getAlertIdFromHeader() {
         String[] splitedHeader = getHeader().getText().split(" : ");
-        String alertIdValue = splitedHeader[splitedHeader.length - 1];
-        return alertIdValue;
+        return splitedHeader[splitedHeader.length - 1];
     }
 
     public String getAlertIdValueFromContainer() throws Exception {
@@ -119,8 +118,6 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public boolean isOpenedAlertIdSameAsSavedAlertId() throws Exception {
-        String[] splitedHeader = getHeader().getText().split(" : ");
-        String alertIdValue = splitedHeader[splitedHeader.length - 1];
         return scenarioDataContainer.getValue(alertId).equals(getAlertIdFromHeader());
     }
 }

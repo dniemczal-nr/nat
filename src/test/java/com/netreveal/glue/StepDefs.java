@@ -578,6 +578,7 @@ public class StepDefs {
 
     @Then("^I assert that alert is assigned to user \"(.*)\" in database$")
     public void iAssertThatAlertIsAssignedToUserInDatabase(String user) throws Exception {
+        databaseOperations = new DatabaseOperations();
         assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId(
                 wlmAlertDetailsPage.getAlertIdValueFromContainer())).startsWith(user);
     }
