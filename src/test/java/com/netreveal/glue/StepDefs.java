@@ -578,7 +578,12 @@ public class StepDefs {
 
     @Then("^I assert that alert is assigned to user \"(.*)\" in database$")
     public void iAssertThatAlertIsAssignedToUserInDatabase(String user) throws Exception {
-        assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId(wlmAlertDetailsPage.getAlertIdValue()))
+        assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId(wlmAlertDetailsPage.getAlertIdValueFromContainer()))
                 .startsWith(user);
+    }
+
+    @Then("^I assert that saved alert identifier value is same as opened alert on WLM Alert Details page$")
+    public void iAssertThatSavedAlertIdentifierValueIsSameAsOpenedAlertOnWLMAlertDetailsPage() throws Exception {
+        assertThat(wlmAlertDetailsPage.isOpenedAlertIdSameAsSavedAlertId()).isTrue();
     }
 }

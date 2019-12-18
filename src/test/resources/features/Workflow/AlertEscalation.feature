@@ -38,8 +38,10 @@ Feature: Tests roles and work flows in managing WLM alert queues
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I save alert identifier value for opened alert on WLM Alert Details page
     When I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that saved alert identifier value is same as opened alert on WLM Alert Details page
 
   @EnterTheDragon
   @TESTAUTOAI-3xx
@@ -50,7 +52,7 @@ Feature: Tests roles and work flows in managing WLM alert queues
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I save alert identifier value for open alert on WLM Alert Details page
+    And I save alert identifier value for opened alert on WLM Alert Details page
     And I assert that alert is assigned to user "test_coe_investigator" in database
 
   @EnterTheDragon
