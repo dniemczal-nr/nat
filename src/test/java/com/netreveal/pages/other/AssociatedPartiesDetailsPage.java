@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.*;
+import static com.netreveal.support.DataContainer.Property.*;
 
 public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<AssociatedPartiesDetailsPage> {
     public static AssociatedPartiesDetailsPage initAssociatedPartiesDetailsPage() {
@@ -97,7 +97,7 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
                 + "/span[contains(concat(' ',normalize-space(@class),' '),\"pairRight\")]";
         waits.waitForElementVisibility(By.xpath(path));
         String Value = driver.findElement(By.xpath(path)).getText();
-        scenarioDataContainer.putValue(column, Value);
+        dataContainer.putValue(column, Value);
     }
 
     public void saveScoreInDataContainer(String columnValue) {
@@ -106,7 +106,7 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
                 + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionScore\"]";
         waits.waitForElementVisibility(By.xpath(path));
         String rsfTabScore = driver.findElement(By.xpath(path)).getText();
-        scenarioDataContainer.putValue(score, rsfTabScore);
+        dataContainer.putValue(score, rsfTabScore);
     }
 
     public boolean isCountryOfAddressScoreCorrect(String score) {
@@ -129,7 +129,7 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
                 + "/td[@class=\"cell_CDD__AssocPartyRiskHistory_ContributionInfo\"]";
         String informationFieldContent = driver.findElement(By.xpath(path)).getText().split(" : ")[1];
         List<String> list = Arrays.asList(informationFieldContent.split(" "));
-        scenarioDataContainer.putValue(countryList, list);
+        dataContainer.putValue(countryList, list);
     }
 
     public void openTab(String tabName) {
@@ -146,7 +146,7 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
             list.add(countryInInfoPopup.getText());
             waits.waitForElementToBeClickableAndClick(closeInfoPopup);
         }
-        scenarioDataContainer.putValue(addressList, list);
+        dataContainer.putValue(addressList, list);
     }
 
     public boolean isScoreFieldPresent(String fieldName) {
@@ -167,14 +167,14 @@ public class AssociatedPartiesDetailsPage extends CommonNetRevealPage<Associated
     }
 
     public void saveSanctionedStatusInDataContainer() {
-        scenarioDataContainer.putValue(sanctionStatus, renameOuiToT(sanctionInformation));
+        dataContainer.putValue(sanctionStatus, renameOuiToT(sanctionInformation));
     }
 
     public void saveSurveillanceStatusInDataContainer() {
-        scenarioDataContainer.putValue(surveillanceStatus, renameOuiToT(surveillanceInfo));
+        dataContainer.putValue(surveillanceStatus, renameOuiToT(surveillanceInfo));
     }
 
     public void saveTracfinStatusInDataContainer() {
-        scenarioDataContainer.putValue(tracfinStatus, renameOuiToT(tracfinInfo));
+        dataContainer.putValue(tracfinStatus, renameOuiToT(tracfinInfo));
     }
 }

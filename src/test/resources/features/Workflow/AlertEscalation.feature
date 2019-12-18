@@ -30,7 +30,7 @@ Feature: Tests roles and work flows in managing WLM alert queues
     When I click Escalate button on WLM Alert Details page
     Then I assert that status is changed to Escalated on WLM Alert Details page
     And I assert that alert has no assignee on WLM Alert Details page
-    Then I am on Main Menu
+    When I am on Main Menu
     And I am logging out
 
   @EnterTheDragon
@@ -45,5 +45,23 @@ Feature: Tests roles and work flows in managing WLM alert queues
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Disproved" on WLM Alert Details page
-    Then I am on Main Menu
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-321
+  @AXAGC-321
+  @R-445
+  Scenario: As a CoE Alert Analyst I want to close WLM alerts without excluding any alerts matches
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    When I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that alert is assigned to user "test_coe_analyst" in database
+    When I save Excluded statuses for All Matches and Individual Score Details on WLM Alert Details page
+    When I click Close button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of alert is "Closed" on WLM Alert Details page
+    And I assert that Excluded statuses are unchanged on WLM Alert Details page
+    When I am on Main Menu
     And I am logging out

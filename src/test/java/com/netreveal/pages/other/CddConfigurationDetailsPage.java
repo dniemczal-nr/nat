@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.*;
+import static com.netreveal.support.DataContainer.Property.*;
 
 public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigurationDetailsPage> {
     public static CddConfigurationDetailsPage initCddConfigurationDetailsPage() {
@@ -76,15 +76,15 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatRowHasCorrectSavedRiskWeight() throws Exception {
-        String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(column) + "\"]]/td[4]";
+        String path = "//tr[td/span[text()=\"" + dataContainer.getValue(column) + "\"]]/td[4]";
         if (utils.isElementPresent(By.xpath(path))) {
-            return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+            return driver.findElement(By.xpath(path)).getText().equals(dataContainer.getValue(score));
         }
         return false;
     }
 
     public boolean isSavedCountryOnTheList() throws Exception {
-        String countryPath = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(column) + "\"]]";
+        String countryPath = "//tr[td/span[text()=\"" + dataContainer.getValue(column) + "\"]]";
         if (utils.isElementPresent(tableHeaderFirstColumn)) {
             return utils.isElementPresent(By.xpath(countryPath));
         }
@@ -92,22 +92,22 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean isVariableRsfEqualTo(String value) throws Exception {
-        return scenarioDataContainer.getValue(score).equals(value);
+        return dataContainer.getValue(score).equals(value);
     }
 
     public boolean checkThatCountryListRowsHaveCorrectSavedRiskWeight() throws Exception {
         Map<String, Integer> countryScoreMap = new HashMap<String, Integer>();
-        for (Object country : scenarioDataContainer.getValues(countryList)) {
+        for (Object country : dataContainer.getValues(countryList)) {
             String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
             countryScoreMap.put(country.toString(), Integer.parseInt(driver.findElement(By.xpath(path)).getText()));
         }
         countryScoreMap = utils.sortMapByValue(countryScoreMap);
         return countryScoreMap.entrySet().iterator().next().getValue()
-                == Integer.parseInt(scenarioDataContainer.getValue(score));
+                == Integer.parseInt(dataContainer.getValue(score));
     }
 
     public boolean checkThatAddressCountryListAreNotPresent() throws Exception {
-        for (Object country : scenarioDataContainer.getValues(addressList)) {
+        for (Object country : dataContainer.getValues(addressList)) {
             String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
             if (utils.isElementPresent(By.xpath(path))) {
                 return false;
@@ -117,7 +117,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkThatCountryListAreNotPresent() throws Exception {
-        for (Object country : scenarioDataContainer.getValues(countryList)) {
+        for (Object country : dataContainer.getValues(countryList)) {
             String path = "//tr[td/span[text()=\"" + country + "\"]]/td[4]";
             if (utils.isElementPresent(By.xpath(path))) {
                 return false;
@@ -127,17 +127,17 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     }
 
     public boolean checkIfSanctionRowHasCorrectSavedRiskWeight() throws Exception {
-        String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(sanctionStatus) + "\"]]/td[4]";
+        String path = "//tr[td/span[text()=\"" + dataContainer.getValue(sanctionStatus) + "\"]]/td[4]";
         if (utils.isElementPresent(By.xpath(path))) {
-            return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+            return driver.findElement(By.xpath(path)).getText().equals(dataContainer.getValue(score));
         }
         return false;
     }
 
     public boolean checkIfSurveillanceRowHasCorrectSavedRiskWeight() throws Exception {
-        String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(surveillanceStatus) + "\"]]/td[4]";
+        String path = "//tr[td/span[text()=\"" + dataContainer.getValue(surveillanceStatus) + "\"]]/td[4]";
         if (utils.isElementPresent(By.xpath(path))) {
-            return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+            return driver.findElement(By.xpath(path)).getText().equals(dataContainer.getValue(score));
         }
         return false;
     }
@@ -146,26 +146,26 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
         String path = "";
         String mature = "50% et plus";
         String minors = "Mineur";
-        int age = Integer.parseInt(scenarioDataContainer.getValue(customerAge));
+        int age = Integer.parseInt(dataContainer.getValue(customerAge));
 
         if (age > 18) {
             path = "//tr[td/span[text()=\"" + mature + "\"]]/td[5]";
             if (utils.isElementPresent(By.xpath(path))) {
-                return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+                return driver.findElement(By.xpath(path)).getText().equals(dataContainer.getValue(score));
             }
         } else {
             path = "//tr[td/span[text()=\"" + minors + "\"]]/td[5]";
             if (utils.isElementPresent(By.xpath(path))) {
-                return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+                return driver.findElement(By.xpath(path)).getText().equals(dataContainer.getValue(score));
             }
         }
         return false;
     }
 
     public boolean checkIfTracfinRowHasCorrectSavedRiskWeight() throws Exception {
-        String path = "//tr[td/span[text()=\"" + scenarioDataContainer.getValue(tracfinStatus) + "\"]]/td[4]";
+        String path = "//tr[td/span[text()=\"" + dataContainer.getValue(tracfinStatus) + "\"]]/td[4]";
         if (utils.isElementPresent(By.xpath(path))) {
-            return driver.findElement(By.xpath(path)).getText().equals(scenarioDataContainer.getValue(score));
+            return driver.findElement(By.xpath(path)).getText().equals(dataContainer.getValue(score));
         }
         return false;
     }

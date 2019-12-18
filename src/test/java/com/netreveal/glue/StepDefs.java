@@ -12,6 +12,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -559,7 +560,7 @@ public class StepDefs {
     }
 
     @When("^I select all matches and click on Exclude button on WLM Alert Details page$")
-    public void iSelectAllMatchesAndClickOnExcludeButtonOnWLMAlertDetailsPage() {
+    public void iSelectAllMatchesAndClickOnExcludeButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.excludeAllMatches();
     }
@@ -570,7 +571,25 @@ public class StepDefs {
     }
 
     @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
-    public void iAssertThatStatusOfTheAlertIsOnWLMAlertDetailsPage(String statusOfAlert) {
+    public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
         assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
+    }
+
+    @When("^I save Excluded statuses for All Matches and Individual Score Details on WLM Alert Details page$")
+    public void iSaveExcludedStatusesForAllMatchesAndIndividualScoreDetailsOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.saveExcludedStatuses();
+    }
+
+    @When("^I click Close button on WLM Alert Details page$")
+    public void iClickCloseButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickCloseButton();
+    }
+
+    @And("^I assert that Excluded statuses are unchanged on WLM Alert Details page$")
+    public void iAssertThatExcludedStatusesAreUnchangedOnWlmAlertDetailsPage() throws Exception {
+        List<String> excludedStatusesValues = wlmAlertDetailsPage.getExcludedStatusesValues();
+        List<String> anotherExcludedStatusesValues = wlmAlertDetailsPage.getAnotherExcludedStatusesValues();
+        assertThat(excludedStatusesValues.equals(anotherExcludedStatusesValues)).isTrue();
     }
 }

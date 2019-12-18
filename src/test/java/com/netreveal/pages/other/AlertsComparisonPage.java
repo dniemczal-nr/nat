@@ -1,7 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.DataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -94,7 +94,7 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     }
 
     public boolean areAlertIdsPresentForAlertComparisonSummaryTableSection() throws Exception {
-        List<String> alertIds = scenarioDataContainer.getValues(ScenarioDataContainer.Property.alertId);
+        List<String> alertIds = dataContainer.getValues(DataContainer.Property.alertId);
 
         String alertIdColumnPath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]";
         waits.waitForElementVisibility(By.xpath(alertIdColumnPath));

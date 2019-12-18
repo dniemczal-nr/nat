@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+import static com.netreveal.support.DataContainer.Property.alertId;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public static AllAlertsPage initAllAlertsPage() {
@@ -226,7 +226,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         if (id.toLowerCase().equals("saved")) {
             searchAlertId.clear();
-            searchAlertId.sendKeys(scenarioDataContainer.getValue(alertId));
+            searchAlertId.sendKeys(dataContainer.getValue(alertId));
         } else {
             searchAlertId.clear();
             searchAlertId.sendKeys(id);
@@ -463,7 +463,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean theAlertStatusIs(String id, String status) throws Exception {
         if (id.toLowerCase().equals("saved")) {
-            id = scenarioDataContainer.getValue(alertId);
+            id = dataContainer.getValue(alertId);
         }
         return utils.isElementPresent(By.xpath("//a[contains(text(),\"" + id + "\")]"
                 + "/parent::td"
@@ -500,7 +500,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         By.xpath("(//a/ancestor::td[@class = ' ALERT_IDENTIFIER'])[" + i + "]/a"));
                 alertIds.add(rowXpath.getText());
             }
-            scenarioDataContainer.putValue(alertId, alertIds);
+            dataContainer.putValue(alertId, alertIds);
         }
     }
 

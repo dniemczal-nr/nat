@@ -11,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.*;
+import static com.netreveal.support.DataContainer.Property.*;
 
 public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateCustomerSummaryPage> {
     public static CorporateCustomerSummaryPage initCorporateCustomerSummaryPage() {
@@ -169,7 +169,7 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
                 + "/td[@class=\"cell_CDD_ContributionScore_1\"]";
         waits.waitForElementVisibility(By.xpath(path));
         String rsfTabScore = driver.findElement(By.xpath(path)).getText();
-        scenarioDataContainer.putValue(score, rsfTabScore);
+        dataContainer.putValue(score, rsfTabScore);
     }
 
     public void saveScoreAndCountryListInDataContainer(String columnValue) throws Exception {
@@ -179,7 +179,7 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
         String[] split = driver.findElement(By.xpath(path)).getText().split(" : ");
         String informationFieldContent = split[split.length - 1];
         List<String> list = Arrays.asList(informationFieldContent.split(" "));
-        scenarioDataContainer.putValue(countryList, list);
+        dataContainer.putValue(countryList, list);
     }
 
     public boolean isCustomerAgeCorrect(String columnValue) throws Exception {
@@ -187,7 +187,7 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
                 + "/td[@class=\"cell_CDD_ContributionInfo_1\"]";
         String[] split = driver.findElement(By.xpath(path)).getText().split(" : ");
         String customerAgeValue = split[split.length - 1];
-        return customerAgeValue.equals(scenarioDataContainer.getValue(customerAge));
+        return customerAgeValue.equals(dataContainer.getValue(customerAge));
     }
 
     public boolean isDateOfCreationFieldPresent() {
@@ -206,6 +206,6 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
         LocalDate today = LocalDate.now();
         int age = utils.calculateAge(customerBirthDate, today);
 
-        scenarioDataContainer.putValue(customerAge, String.valueOf(age));
+        dataContainer.putValue(customerAge, String.valueOf(age));
     }
 }

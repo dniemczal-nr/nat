@@ -1,7 +1,7 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.DataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
@@ -33,7 +33,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//input[@class=\"nw-search-box-input pi-text-box\"]")
     private WebElement ftsSearchTextBox;
 
-    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    public DataContainer dataContainer = DataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
 
