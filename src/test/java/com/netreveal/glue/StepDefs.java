@@ -20,6 +20,7 @@ import cucumber.api.java.en.When;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -550,8 +551,10 @@ public class StepDefs {
     }
 
     @Then("^I assert that alert has no assignee on WLM Alert Details page$")
-    public void iAssertThatAlertHasNoAssigneeOnWlmAlertDetailsPage() {
-        assertThat(wlmAlertDetailsPage.isAnyAlertAssigned()).isFalse();
+    public void iAssertThatAlertHasNoAssigneeOnWlmAlertDetailsPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId(
+                wlmAlertDetailsPage.getAlertIdFromHeader())).isEmpty();
     }
 
     @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")

@@ -26,11 +26,11 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
-    @FindBy(id = "WLM_RelatedAlerts_Subject_EimInt_v47tab")
-    private WebElement relatedAlertsTab;
+    @FindBy(xpath = "//a[@id = 'EIM_BO_Relationships_EimInt_v48tab']")
+    private WebElement relationshipsTab;
 
-    @FindBy(xpath = "//div[@class = \"nodata\"]")
-    private WebElement noDataRelatedAlertsTable;
+    @FindBy(xpath = "//div[@class = 'nodata']")
+    private WebElement noDataTable;
 
     @FindBy(xpath = "//table[@id = 'WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable']"
             + "//tr[contains(@id, 'HeaderRow')]")
@@ -56,11 +56,11 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return keyActionsTab.getText();
     }
 
-    public boolean isAnyAlertAssigned() {
-        waits.waitForElementToBeClickable(relatedAlertsTab);
-        relatedAlertsTab.click();
-        waits.waitForElementVisibility(noDataRelatedAlertsTable);
-        return utils.isElementPresent(noDataRelatedAlertsTable);
+    public boolean isAnyAlertInRelationshipsTab() {
+        waits.waitForElementToBeClickable(relationshipsTab);
+        relationshipsTab.click();
+        waits.waitForElementVisibility(noDataTable);
+        return utils.isElementPresent(noDataTable);
     }
 
     public void excludeAllMatches() {
@@ -109,8 +109,16 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public String getAlertIdFromHeader() {
-        String[] splitedHeader = getHeader().getText().split(" : ");
-        return splitedHeader[splitedHeader.length - 1];
+        String[] splitedHeader = getHeader().getText().split(": ");
+        String lastPartOfSplitedHeader =  splitedHeader[splitedHeader.length - 1];
+        String alertId;
+        if (lastPartOfSplitedHeader.contains("-")) {
+            String[] alertIdWithName =  lastPartOfSplitedHeader.split(" - ");
+            alertId = alertIdWithName[0];
+        } else {
+            alertId = lastPartOfSplitedHeader;
+        }
+        return alertId;
     }
 
     public String getAlertIdValueFromContainer() throws Exception {
