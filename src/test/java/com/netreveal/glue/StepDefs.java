@@ -563,13 +563,13 @@ public class StepDefs {
     }
 
     @Then("^I save alert identifier value for opened alert on WLM Alert Details page$")
-    public void iSaveAlertIdentifierValueForOpenedAlertOnWLMAlertDetailsPage() {
+    public void iSaveAlertIdentifierValueForOpenedAlertOnWlmFAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.saveAlertIdValue();
     }
 
     @When("^I select all matches and click on Exclude button on WLM Alert Details page$")
-    public void iSelectAllMatchesAndClickOnExcludeButtonOnWLMAlertDetailsPage() {
+    public void iSelectAllMatchesAndClickOnExcludeButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.excludeAllMatches();
     }
@@ -587,7 +587,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that saved alert identifier value is same as opened alert on WLM Alert Details page$")
-    public void iAssertThatSavedAlertIdentifierValueIsSameAsOpenedAlertOnWLMAlertDetailsPage() throws Exception {
+    public void iAssertThatSavedAlertIdentifierValueIsSameAsOpenedAlertOnWlmAlertDetailsPage() throws Exception {
         assertThat(wlmAlertDetailsPage.isOpenedAlertIdSameAsSavedAlertId()).isTrue();
     }
 }
