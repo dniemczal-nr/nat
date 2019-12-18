@@ -31,7 +31,7 @@ Feature: Tests roles and work flows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
-  @TESTAUTOAI-3xx
+  @TESTAUTOAI-320
   @AXAGC-319
   @R-446
   Scenario: As a CoE Alert Analyst I want to have access to alerts which should be investigated in the first place
@@ -46,7 +46,7 @@ Feature: Tests roles and work flows in managing WLM alert queues
     And I assert that saved alert identifier value is same as opened alert on WLM Alert Details page
 
   @EnterTheDragon
-  @TESTAUTOAI-3xx
+  @TESTAUTOAI-320
   @AXAGC-319
   @R-446
   Scenario: As a CoE Alert Analyst I want to have access to alerts which should be investigated in the first place
