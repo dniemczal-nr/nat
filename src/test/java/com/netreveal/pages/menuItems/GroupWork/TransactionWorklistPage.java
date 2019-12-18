@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.DatabaseConnection;
+import com.netreveal.support.Queries;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
+
     public static TransactionWorklistPage initTransactionWorklistPage() {
         return new TransactionWorklistPage().get();
     }
@@ -76,17 +77,17 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void clickSearchedRealTimeAlertHyperlink(String transactionReference) throws SQLException {
-        DatabaseConnection databaseConnection = new DatabaseConnection();
+        Queries queries = new Queries();
         waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        final String alertIdFromDb = databaseConnection.getSwiftRealTimeAlertIdFromDb(transactionReference);
+        final String alertIdFromDb = queries.getSwiftRealTimeAlertIdFromDb(transactionReference);
         WebElement alertHyperlink = driver.findElement(By.linkText(alertIdFromDb));
         alertHyperlink.click();
     }
 
     public void clickSearchedBatchAlertHyperlink(String transactionReference) throws SQLException {
-        DatabaseConnection databaseConnection = new DatabaseConnection();
+        Queries queries = new Queries();
         waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        final String alertIdFromDb = databaseConnection.getSwiftBatchAlertIdFromDb(transactionReference);
+        final String alertIdFromDb = queries.getSwiftBatchAlertIdFromDb(transactionReference);
         WebElement alertHyperlink = driver.findElement(By.linkText(alertIdFromDb));
         alertHyperlink.click();
     }

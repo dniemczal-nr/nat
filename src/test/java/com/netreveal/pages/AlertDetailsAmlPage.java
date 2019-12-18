@@ -144,16 +144,19 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     public String getFirstMatchingIdFromContributingTransactions() {
         waits.waitForElementInvisibility(contributingTransactionsTableProcessing);
+        waits.waitForElementVisibility(firstMatchingIdFromContributingTransactions);
         return firstMatchingIdFromContributingTransactions.getText();
     }
 
     public String getFirstMatchingLinkedAsFromContributingTransactions() {
         waits.waitForElementInvisibility(contributingTransactionsTableProcessing);
+        waits.waitForElementVisibility(firstMatchingLinkedAsFromContributingTransactions);
         return firstMatchingLinkedAsFromContributingTransactions.getText();
     }
 
     public String getFirstMatchingUnlinkFromContributingTransactions() {
         waits.waitForElementInvisibility(contributingTransactionsTableProcessing);
+        waits.waitForElementVisibility(firstMatchingUnlinkFromContributingTransactions);
         return firstMatchingUnlinkFromContributingTransactions.getText();
     }
 

@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.DatabaseConnection;
+import com.netreveal.support.Queries;
 import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -11,6 +11,7 @@ import org.openqa.selenium.support.ui.Select;
 import java.sql.SQLException;
 
 public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
+
     public static AllScreeningBatchesPage initAllScreeningBatchesPage() {
         return new AllScreeningBatchesPage().get();
     }
@@ -56,8 +57,8 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     }
 
     public void filterByBatchName(String filename) throws SQLException {
-        DatabaseConnection databaseConnection = new DatabaseConnection();
-        String batchName = databaseConnection.getSepaBatchNameFromDb(filename);
+        Queries queries = new Queries();
+        String batchName = queries.getSepaBatchNameFromDb(filename);
         waits.waitForElementToBeClickable(batchNameField);
         batchNameField.sendKeys(batchName);
     }
