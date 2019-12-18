@@ -3,8 +3,9 @@
 @L2InvestigatorCreateCaseWithMultipleAlertsCloseCaseViaChallenge
 @EBE000407-sth17
 @BGL
-@workflow
+@WORKFLOWS
 @todo
+  #todo: wkow: sprawdzići poprwić
 
 Feature: L2 Investigator, search --> assign to me
   Description:  L2 Investigator check alert X properties

@@ -3,8 +3,9 @@
 @L2InvestigatorXCaseCreationSuspiciousFactAnalysisL2InvestigatorYRework
 @EBE000407-sth13
 @BGL
-@workflow
+@WORKFLOWS
 @todo
+  #todo: wkow: sprawdzići poprwić
 
 Feature: L2 Investigator, case creation --> SFI --> Rework
   Description:  L2 Investigator X check alert properties

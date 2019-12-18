@@ -2,7 +2,10 @@
 
 @EBE000407-131
 @BGL
+@WORKFLOWS
 @FORTIS_CLONE
+@todo
+  #todo: wkow - sprawdzić i poprawić
 
 Feature: EBE000407-131
   After performing the action "SAR sign off" 3 times, case should is assigned to the L3 investigator

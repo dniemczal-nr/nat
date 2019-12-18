@@ -3,8 +3,9 @@
 @L2InvestigatorCreateManualAlertCreateCaseSarSignOff
 @EBE000407-sth15
 @BGL
-@workflow
+@WORKFLOWS
 @todo
+  #todo: wkow: sprawdzići poprwić
 
 
 Feature: L2 Investigator, create manual alert, create new case, SAR Sign Off

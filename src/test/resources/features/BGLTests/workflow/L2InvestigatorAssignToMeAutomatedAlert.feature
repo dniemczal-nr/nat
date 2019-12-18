@@ -5,8 +5,9 @@
 @EBE000407-214
 @EBE000407-218
 @BGL
-@workflow
+@WORKFLOWS
 @todo
+  #todo: wkow - poprawić, zweryfikować sprawdzić czy działa
 
 Feature: L2 Investigator, 'assign to me' automated alert
   Alert requirements for EBE000407-213: CA Sensitive, customer has no ongoing case customer case,

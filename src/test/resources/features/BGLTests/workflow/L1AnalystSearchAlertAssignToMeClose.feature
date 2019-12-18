@@ -3,7 +3,9 @@
 @L1AnalystSearchAlertAssignToMeClose
 @EBE000407-211
 @BGL
-@workflow
+@WORKFLOWS
+@todo
+  #todo: wkow - sprawdzić i poprawić
 
 Feature: L1 Analyst, search --> assign to me --> close
 

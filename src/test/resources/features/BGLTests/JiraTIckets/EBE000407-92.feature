@@ -3,6 +3,8 @@
 @EBE000407-92
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: lw0: sprawdzić czy działa i poprawić
 
 Feature: EBE000407-92
   Description: When updating the Priority Flag at case level (under investigation), the system gives an error message.

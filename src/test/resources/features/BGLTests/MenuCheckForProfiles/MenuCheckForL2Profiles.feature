@@ -3,6 +3,7 @@
 @MenuCheckForL2Profiles
 @MenuCheckForProfiles
 @BGL
+@MENU
 
 Feature: Menu Check For L2 Profiles
 

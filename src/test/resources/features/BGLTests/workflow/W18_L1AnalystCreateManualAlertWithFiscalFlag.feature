@@ -5,6 +5,7 @@
 @BGL
 @workflow
 @todo
+  #todo: wkow: sprawdzić, poprawić, zweryfikować
 
 Feature: L1 Analyst, Create a manual alert (L1) with fiscal flag
   Description: L1, Create a manual alert (L1) with fiscal flag

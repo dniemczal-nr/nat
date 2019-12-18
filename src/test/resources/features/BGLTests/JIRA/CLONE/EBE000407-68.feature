@@ -3,8 +3,10 @@
 @EBE000407-68
 @BGL
 @FORTIS_CLONE
+  @todo
+  #todo: lw0: Możliwe że do wywalenia - zweryfikować czy działa i czy ma wgle sens bycia testem
 
-Feature: EBE000407-68
+Feature: Mass action "Link to new case" - not update of flags value
   Mass action "Link to new case" - not update of flags value
 
   Background:

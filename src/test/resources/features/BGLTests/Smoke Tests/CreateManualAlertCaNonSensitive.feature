@@ -2,7 +2,9 @@
 
 @CreateManualAlertCaNonSensitive
 @BGL
-@P0
+@WORKFLOWS
+@todo
+  #todo: lw0 - sprawdzić czy działa i poprawić
 
 Feature: Create Manual Alert (CA Non Sensitive)
   Description: Smoke Tests P0

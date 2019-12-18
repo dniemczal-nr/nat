@@ -4,6 +4,7 @@
 @MenuCheckForProfiles
 @BGL
 @EBE000407-203
+@MENU
 
 Feature: Menu Check For SM Admin Profile
 

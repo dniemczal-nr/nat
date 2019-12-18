@@ -4,6 +4,7 @@
 @MenuCheckForProfiles
 @EBE000407-204
 @BGL
+@MENU
 
 Feature: Menu Check For L1 Profiles
 

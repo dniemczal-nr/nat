@@ -4,7 +4,9 @@
 @EBE000407-174
 @EBE000407-118
 @BGL
-@workflow
+@WORKFLOWS
+@todo
+  #todo: lw0: sprawdzić czy działa / poprawić - czy to ma sens teraz z GET NEXT AERT czy trzeba z mienić logikę?
 
 Feature: L2 Investigator clicks MyWork>Get Next Alert L2
   Description: The GET NEXT functionality at Level 2

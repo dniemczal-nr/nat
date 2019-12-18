@@ -2,8 +2,8 @@
 
 @CreateManualAlertUarExternalTrigger
 @BGL
-@P0
 @todo
+  #todo: lw0: sprawdzić czy działa ewentualnie poprawić - moze odgrzebać pliki od smoke i odniesc je do BGL
 
 Feature: Create Manual Alert (UAR External Trigger)
   Description: Smoke Tests P0

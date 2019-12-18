@@ -5,6 +5,7 @@
 @BGL
 @workflow
 @todo
+  #todo: wkow - sprawdzić i poprawić
 
 Feature: L2, edit escalated manual alert (L1) with fiscal flag
   Description: L2, edit escalated manual alert (L1) with fiscal flag

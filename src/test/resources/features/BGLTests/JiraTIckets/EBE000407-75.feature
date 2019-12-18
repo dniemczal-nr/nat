@@ -3,6 +3,8 @@
 @EBE000407-75
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: lw0: sprawdzić i poprawić
 
 Feature: EBE000407-75
   Description: The priority of the alert was very high due to a TF flag. Without deleting the TF flag,

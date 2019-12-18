@@ -3,8 +3,10 @@
 @EBE000407-81
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: wkow - to merge with 80
 
-Feature: EBE000407-81
+Feature: Mass action 'assign to user' on cases test
   After mass assigning couple of cases to user only one notification is visible in Notification inbox
   with all assigned cases.
 

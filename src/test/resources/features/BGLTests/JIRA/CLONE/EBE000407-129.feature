@@ -3,6 +3,8 @@
 @EBE000407-129
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: wkow: prawdopodobnie do wywalenia bo jest zduplikowane w Workflows
 
 Feature: EBE000407-129
   Multiline SAR narrative is properly performed in text box

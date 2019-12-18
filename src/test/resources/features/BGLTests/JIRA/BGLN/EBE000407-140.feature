@@ -2,9 +2,11 @@
 
 @EBE000407-140
 @BGL
+@SCREENS
 @todo
+  #todo: wkow
 
-Feature: EBE000407-140
+Feature: Exemption Summary Screens test
   Check if Exemption Summary Screens are displayed
 
   Background:

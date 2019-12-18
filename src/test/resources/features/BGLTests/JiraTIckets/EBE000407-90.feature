@@ -2,7 +2,10 @@
 
 @EBE000407-90
 @BGL
+@MENU
 @FORTIS_CLONE
+@todo
+  #todo: lw0: sprawdzić i poprawić
 
 Feature: EBE000407-90
   Description: User Administration Group must have a permission to:

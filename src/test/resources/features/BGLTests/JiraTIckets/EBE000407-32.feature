@@ -3,6 +3,7 @@
 @EBE000407-32
 @BGL
 @FORTIS_CLONE
+  @todo: lw0: - sprawdzić i poprawić
 
 Feature: EBE000407-32
   Description: When a user clicks on “assign to”, the user to whom the case/alert has been assigned is indicated

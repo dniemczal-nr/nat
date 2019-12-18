@@ -3,8 +3,9 @@
 @L2InvestigatorCheckIfsAlertOnDomainUarEscalatedBhAssignToL2
 @EBE000407-sth12
 @BGL
-@workflow
+@WORKFLOWS
 @todo
+  #todo: wkow: sprawdzići poprwić
 
 Feature: L2 Investigator, search --> assign to me
   Alert description: Uar - Escalated BH, External, Escalated

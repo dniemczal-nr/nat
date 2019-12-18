@@ -3,7 +3,9 @@
 @L2InvestigatorLinkAlertToNewCase
 @EBE000407-175
 @BGL
-@workflow
+@WORKFLOWS
+@todo
+  #todo: lw0: sprawdzić czy działa / poprawić
 
 Feature: L2 Investigator - Link Alert To New Case
   Description: L2 Investigator Creates alert manually and links it to new case

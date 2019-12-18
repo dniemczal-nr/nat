@@ -3,6 +3,8 @@
 @EBE000407-77
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: lw0: sprawdzić i poprawić
 
 Feature: EBE000407-77
   Description: Alert / Case aging not updated when performing the action "Reopen"

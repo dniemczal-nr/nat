@@ -2,7 +2,10 @@
 
 @EBE000407-113
 @BGL
+@WORKFLOWS
 @FORTIS_CLONE
+@todo
+  #todo: lw0: spradzić czy działa i poprawić - to jest kopia dla jednego z WF więc prawdopodinbe do wywalenia
 
 Feature: EBE000407-113
   Description: Defect: the column “Assigned to” in the audit log is not correct when performing the action “escalate”

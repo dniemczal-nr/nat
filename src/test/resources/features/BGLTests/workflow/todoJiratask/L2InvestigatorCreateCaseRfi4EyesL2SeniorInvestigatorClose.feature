@@ -3,8 +3,9 @@
 @L2InvestigatorCreateCaseRfi4EyesL2SeniorInvestigatorClose
 @EBE000407-sth13
 @BGL
-@workflow
+@WORKFLOWS
 @todo
+  #todo: wkow: sprawdzići poprwić
 
 Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investigator, close
   Description:  L2 Investigator check alert properties

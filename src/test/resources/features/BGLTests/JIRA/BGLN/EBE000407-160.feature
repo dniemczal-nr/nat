@@ -2,7 +2,9 @@
 
 @EBE000407-160
 @BGL
+@SCREENS
 @todo
+  #todo: wkow - prawdopodobnie jest to napisane w innym dużym teście S1 Homepage Features - pradopobnie do wywalenia?
 
 Feature: EBE000407-160
   Check if changes on New Escalated Alerts L2 section are correctly displayed

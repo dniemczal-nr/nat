@@ -7,6 +7,7 @@
 @BGL
 @workflow
 @todo
+  #todo: wkow - weryfikacja i poprawka
 
 Feature: L1 Analyst, check Fs Incident flag, can not perform any action
   Alert requirements for EBE000407-213: CA Sensitive, customer has no ongoing case customer case,

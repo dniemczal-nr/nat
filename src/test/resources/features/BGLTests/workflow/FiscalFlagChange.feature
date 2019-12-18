@@ -5,6 +5,8 @@
 @EBE000407-216
 @ignore
   #ignore - cannot guarantee case existance in the system
+@todo
+  #todo: lw0: ocenić czy to ma sens i poprawić tak żeby miało zagwarantowy case
 
 Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Description:

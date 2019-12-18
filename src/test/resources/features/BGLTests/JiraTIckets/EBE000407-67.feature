@@ -3,6 +3,8 @@
 @EBE000407-67
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: lw0 - sprawdzić i poprawić
 
 Feature: EBE000407-67
   Description: Steps to reproduce issue:

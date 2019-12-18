@@ -3,7 +3,10 @@
 @ProfileCheckL1Analyst
 @EBE000407-226
 @BGL
+@WORKFLOWS
+@FLAGS
 @todo
+  #todo: lw0: zagwarantować cas'y
 
 Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Description:

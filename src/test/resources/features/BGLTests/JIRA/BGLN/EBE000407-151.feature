@@ -2,7 +2,9 @@
 
 @EBE000407-151
 @BGL
+@SCREENS
 @todo
+  #todo: wkow - prawdopodobnie jest to napisane w innym dużym teście S1 Homepage Features - pradopobnie do wywalenia?
 
 Feature: EBE000407-151
   Check if changes on QA Alerts section are correctly displayed

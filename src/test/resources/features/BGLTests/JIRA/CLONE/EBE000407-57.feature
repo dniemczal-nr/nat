@@ -3,8 +3,11 @@
 @EBE000407-57
 @BGL
 @FORTIS_CLONE
+@MENU
+@todo
+  #todo: wkow: to verify
 
-Feature: EBE000407-57
+Feature: EIM Investigator UI Guide availability for investigators
   Check if EIM Investigator UI Guide is available for investigators
 
   Background:

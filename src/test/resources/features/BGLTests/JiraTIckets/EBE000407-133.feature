@@ -2,7 +2,10 @@
 
 @EBE000407-133
 @BGL
+@WORKFLOWS
 @FORTIS_CLONE
+  @todo
+  #todo: lw0: sprawdzić czy działa / poprawić albo wywalić jeśli jest zduplikowane?
 
 Feature: EBE000407-133
   Description: Check Reason in audit log for linking the alert to new case

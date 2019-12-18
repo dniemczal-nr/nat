@@ -2,7 +2,10 @@
 
 @CreateManualAlertUAROtherDepartment
 @BGL
-@P0
+@WORKFLOWS
+@todo
+  #todo: lw0: spradzić czy działa i poprawić - ocenićczy ma sens bo to smoke test
+
 
 Feature: Create Manual Alert (UAR – Other Department)
   Description: Smoke Tests P0

@@ -3,10 +3,11 @@
 @EBE000407-28
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: wkow: do weryfikacji i poprawki
 
-Feature: EBE000407-28
+Feature: Audit log check after alert creation - Flag addition
   Create manual alert and assert that Rapat/TF/Priority flags and Priority Status are visible in audit log
-
 
   Background:
     Given I open NetReveal Environment

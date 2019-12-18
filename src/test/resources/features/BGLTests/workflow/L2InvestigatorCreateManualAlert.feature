@@ -3,7 +3,9 @@
 @L2InvestigatorCreateManualAlert
 @EBE000407-173
 @BGL
-@workflow
+@WORKFLOWS
+@todo
+  #todo: lw0: sprawdzić czy działa / poprawić
 
 Feature: L2 Investigator - Create Manual Alert
   Description: L2 Investigator Creates alert manually via My Work->My Alerts->Create Level 2 Alert

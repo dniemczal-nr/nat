@@ -1,10 +1,12 @@
 #mvn clean verify -Dtags="@TfFlagChange" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @TfFlagChange
-@BGL
-@BGLN
 @EBE000407-217
+@BGL
+@WORKFLOWS
+@FLAGS
 @todo
+  #todo: lw0: zagwarantować cas'y - to est wgle nieskonczone chyba?
 
 Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Description:

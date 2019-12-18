@@ -2,9 +2,11 @@
 
 @EBE000407-150
 @BGL
+@SCREENS
 @todo
+  #todo: wkow - prawdopodobnie jest to napisane w innym dużym teście S1 Homepage Features - pradopobnie do wywalenia?
 
-Feature: EBE000407-150
+Feature: My Active Alerts Screen Test
   Check if changes on My Active Alerts section are correctly displayed
 
   Background:

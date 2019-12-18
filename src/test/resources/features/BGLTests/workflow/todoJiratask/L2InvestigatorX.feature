@@ -3,8 +3,9 @@
 @L2InvestigatorXCaseCreationSuspiciousFactAnalysisL2InvestigatorYRework
 @EBE000407-sth17
 @BGL
-@workflow
+@WORKFLOWS
 @todo
+  #todo: wkow: sprawdzići poprwić
 
 
 Feature: L2 Investigator, case creation with multiple alerts, close via

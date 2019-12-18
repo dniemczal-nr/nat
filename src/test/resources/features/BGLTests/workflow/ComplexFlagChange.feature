@@ -5,6 +5,8 @@
 @BGL
 @ignore
   #ignore - cannot gurantee case existance in the system
+@todo
+  #todo: lw0: ocenić czy to ma sens i poprawić tak żeby miało zagwarantowy case
 
 Feature: Complex flag change for cases
   Description:

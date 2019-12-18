@@ -4,6 +4,7 @@
 @EBE000407-215
 @BGL
 @todo
+  #todo: lw0: zagwarantować że jest na czym to wykonać albo wyjebać / albo wziąć część
 
 Feature: Priority flag change for cases (Suspicious Fact Analysis)
   Description:

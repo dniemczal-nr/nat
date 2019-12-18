@@ -5,6 +5,7 @@
 @BGL
 @workflow
 @todo
+  #todo: lw0: prawdopodobnie duplikat wzglętego tego co wojtek napisał
 
 Feature: L2 Investigator - Suspicious Fact Analysis (Case)
   Description: L2 Investigator creates an alert and links it to new case, then do Analysis

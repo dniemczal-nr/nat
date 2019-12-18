@@ -3,7 +3,8 @@
 @L1CreateManualAlert
 @EBE000407-172
 @BGL
-@workflow
+@wORKFLOWS
+  #todo: lw0: duplikat chyba? Jeżeli działa to zstawić
 
 Feature: L1, Create a manual alert (L1)
   Description: L1, Create a manual alert (L1).

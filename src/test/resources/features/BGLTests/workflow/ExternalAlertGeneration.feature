@@ -2,7 +2,10 @@
 
 @ExternalAlertGeneration
 @BGL
+@WORKFLOWS
 @EBE000407-176
+@todo
+  #todo: lw0: ocenićczy dopisuje - sprawdzić czy mają metiers alert category itp - EBE000407-235 - wymagania dla externali między innymi
 
 Feature: External Alerts - Batch Bridge
 

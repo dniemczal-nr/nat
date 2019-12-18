@@ -3,6 +3,8 @@
 @EBE000407-95
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: lw0 - zweryfikować, poprawić - dziła atylko dla automatycznych alertów - manualne nie mają QA Flag
 
 Feature: EBE000407-95
   Check if QA Flag is added with value: Y  after QA Review

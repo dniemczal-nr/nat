@@ -3,8 +3,9 @@
 @L1AnalystSearchAlertAssignToMeRequestForInfoInfoReceivedClose
 @EBE000407-212
 @BGL
-@workflow
+@WORKFLOWS
 @todo
+  #todo: wkow - sprawdzić i poprawić
 
 Feature: L1 Analyst, search --> assign to me -->request for information-->info received-->close
   Alert requirements: CA Non Sensitive,

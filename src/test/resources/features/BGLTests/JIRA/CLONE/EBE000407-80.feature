@@ -3,8 +3,10 @@
 @EBE000407-80
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: wkow: weryfikacjia i unifikacja (5 cases)
 
-Feature: EBE000407-80
+Feature: Mass action 'assign to user' on cases test
 
   Background:
     Given I open NetReveal Environment

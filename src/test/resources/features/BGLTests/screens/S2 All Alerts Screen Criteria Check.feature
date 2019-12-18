@@ -2,8 +2,10 @@
 
 @S2AllAlertsScreenCriteriaCheck
 @BGL
-@Screens
-  
+@SCREENS
+@todo
+  #todo: wkow - zagwarantować istnienie alertu dla testu
+
 Feature: S2 Check criteria on All Alerts Screen
 
   Background:

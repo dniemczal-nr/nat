@@ -3,7 +3,9 @@
 @EncoderUarOtherDepCreateManualAlertL2InvestigatorAssign
 @EBE000407-224
 @BGL
-@workflow
+@WORKFLOWS
+@todo
+  #todo: wkow - sprawdzić i poprawić
 
 Feature: Encoder UAR Other Department - Create Manual Alert, L2 Investigator Assign to me the Alert
 

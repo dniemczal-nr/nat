@@ -2,7 +2,9 @@
 
 @EBE000407-154
 @BGL
+@SCREENS
 @todo
+  #todo: wkow - prawdopodobnie jest to napisane w innym dużym teście S1 Homepage Features - pradopobnie do wywalenia?
 
 Feature: EBE000407-154
   Check if changes on Closed Alerts section are correctly displayed

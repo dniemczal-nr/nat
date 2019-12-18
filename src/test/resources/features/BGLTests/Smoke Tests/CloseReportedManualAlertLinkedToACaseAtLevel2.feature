@@ -2,8 +2,9 @@
 
 @CloseReportedManualAlertLinkedToACaseAtLevel2
 @BGL
-@P0
+@WORKFLOWS
 @todo
+  #todo: wkow - spradzić czy działa i pooprawić - SPRAWDZIC Z POZOSTALYMI WF żeby nie duplikować -mozę się przydać do czegoś innego częśc z ego
 
 Feature: Close reported manual alert (UAR External Trigger) linked to a case @ level 2
   Description: Smoke Tests P0
@@ -11,7 +12,6 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
   Background:
     Given I open NetReveal Environment
 
-  @D1a
   Scenario: D.1  Manual Alert Creation - Assert Alert Category Options
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
@@ -25,7 +25,6 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     Then I am on Main Menu
     And I am logging out
 
-  @D1b
   Scenario: D.1  Manual Alert Creation
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
@@ -53,7 +52,7 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     And I am on Main Menu
     And I am logging out
 
-  @D2
+
   Scenario: D.2 Link to new case
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
@@ -99,7 +98,7 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     And I am on Main Menu
     And I am logging out
 
-  @D3
+
   Scenario: D.3 SAR Sign Off
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
@@ -154,7 +153,6 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     And I am logging out
 
 
-  @D4
   Scenario: D.4 Assign to me
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
@@ -203,7 +201,7 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     And I am on Main Menu
     And I am logging out
 
-  @D5
+
   Scenario: D.5 File
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu
@@ -270,7 +268,7 @@ Feature: Close reported manual alert (UAR External Trigger) linked to a case @ l
     And I am on Main Menu
     And I am logging out
 
-  @D6
+
   Scenario: D.6 Close
     When I log into NetReveal as "L2_Investigator"
     And I am on Main Menu

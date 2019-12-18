@@ -3,6 +3,8 @@
 @EBE000407-66
 @BGL
 @FORTIS_CLONE
+@todo
+  #todo: wkow - prawdopodobnie do wywalenia - duplikat z S1
 
 Feature: EBE000407-66
   Buttons Link To Minor Group  and Add To Minor Group are not visible on My Case Page for L2.investigator

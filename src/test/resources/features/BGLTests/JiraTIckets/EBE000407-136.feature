@@ -4,6 +4,7 @@
 @BGL
 @FORTIS_CLONE
 @todo
+  #todo: lw0 - sprawdzić czy działą i poprawić - czy ma to sens bo to jest test błędu
 
 Feature: EBE000407-136
   Description: Steps to reproduce:

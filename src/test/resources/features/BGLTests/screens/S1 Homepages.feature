@@ -2,7 +2,9 @@
 
 @S1CheckColumnsButtonsHomepages
 @BGL
-@Screens
+@SCREENS
+  @todo
+  #todo: wkow - dodaćpoczątek któy gwarantuje istnienie aleru
 
 Feature: S1 Check columns and buttons on homepages
 

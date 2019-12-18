@@ -2,10 +2,12 @@
 
 @EBE000407-168
 @BGL
+@SCREENS
 @todo
+  #todo: wkow - do weryfikacji i zrobienia
 
 
-Feature: EBE000407-168
+Feature: All Alerts Screen - Matching Section
   Check if changes on Search Alerts screen are correctly displayed
 
   Background:
