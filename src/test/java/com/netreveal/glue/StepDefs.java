@@ -559,8 +559,8 @@ public class StepDefs {
         assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
     }
 
-    @Then("^I save alert identifier value for open alert on WLM Alert Details page$")
-    public void iSaveAlertIdentifierValueForOpenAlertOnWLMAlertDetailsPage() {
+    @Then("^I save alert identifier value for opened alert on WLM Alert Details page$")
+    public void iSaveAlertIdentifierValueForOpenedAlertOnWLMAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.saveAlertIdValue();
     }

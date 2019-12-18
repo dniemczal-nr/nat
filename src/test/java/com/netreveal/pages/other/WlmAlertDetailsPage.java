@@ -23,7 +23,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "AXA_GC__uEscalateUnassigned_spanicon")
     private WebElement escalateButton;
 
-    @FindBy(xpath = "//div[@class = 'success'")
+    @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
     @FindBy(id = "WLM_RelatedAlerts_Subject_EimInt_v47tab")
