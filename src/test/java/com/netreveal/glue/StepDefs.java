@@ -592,7 +592,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that \"(.*)\" button is on WLM Alert Details page$")
-    public void iAssertThatButtonIsOnWLMAlertDetailsPage(String buttonName)  {
+    public void iAssertThatButtonIsOnWlmAlertDetailsPage(String buttonName)  {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.isButtonAvailable(buttonName)).isTrue();
     }
