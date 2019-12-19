@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 
-Feature: Tests roles and work flows in managing WLM alert queues
+Feature: Tests roles and workflows in managing WLM alert queues
 
   Background:
     Given I open NetReveal Environment
