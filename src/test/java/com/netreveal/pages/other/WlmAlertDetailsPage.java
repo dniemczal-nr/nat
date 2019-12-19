@@ -128,4 +128,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     public boolean isOpenedAlertIdSameAsSavedAlertId() throws Exception {
         return scenarioDataContainer.getValue(alertId).equals(getAlertIdFromHeader());
     }
+
+    public boolean isButtonAvailable(String buttonName) {
+        String actionButtonsXpath = "//span[contains(text(), '" + buttonName + "')]";
+        return utils.isElementPresent(By.xpath(actionButtonsXpath));
+    }
 }

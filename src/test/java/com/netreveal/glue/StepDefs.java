@@ -590,4 +590,10 @@ public class StepDefs {
     public void iAssertThatSavedAlertIdentifierValueIsSameAsOpenedAlertOnWlmAlertDetailsPage() throws Exception {
         assertThat(wlmAlertDetailsPage.isOpenedAlertIdSameAsSavedAlertId()).isTrue();
     }
+
+    @Then("^I assert that \"(.*)\" button is on WLM Alert Details page$")
+    public void iAssertThatButtonIsOnWLMAlertDetailsPage(String buttonName)  {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.isButtonAvailable(buttonName)).isTrue();
+    }
 }
