@@ -9,7 +9,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.*;
 
-import static com.netreveal.support.DataContainer.Property.alertId;
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
 public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     public static AlertDetailsPage initAlertDetailsPage() {
@@ -354,7 +354,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public void saveAlertId() {
         waits.waitForElementVisibility(id);
-        dataContainer.putValue(alertId, id.getText());
+        scenarioDataContainer.putValue(alertId, id.getText());
     }
 
     public boolean isAccessToAlertActionsForbidden() {

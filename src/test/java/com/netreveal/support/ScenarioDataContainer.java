@@ -3,17 +3,17 @@ package com.netreveal.support;
 import java.util.HashMap;
 import java.util.List;
 
-public class DataContainer {
-    private static DataContainer instance;
+public class ScenarioDataContainer {
+    private static ScenarioDataContainer instance;
 
-    public static DataContainer getInstance() {
+    public static ScenarioDataContainer getInstance() {
         if (instance == null) {
-            instance = new DataContainer();
+            instance = new ScenarioDataContainer();
         }
         return instance;
     }
 
-    private DataContainer() {
+    private ScenarioDataContainer() {
     }
 
     private HashMap<Property, Object> container = new HashMap<>();
@@ -48,7 +48,7 @@ public class DataContainer {
         if (container.get(property) instanceof String) {
             return (String) container.get(property);
         } else {
-            throw new Exception("DataContainer: Object is not an instance of String!");
+            throw new Exception("ScenarioDataContainer: Object is not an instance of String!");
         }
     }
 
@@ -56,7 +56,7 @@ public class DataContainer {
         if (container.get(property) instanceof List) {
             return (List) container.get(property);
         } else {
-            throw new Exception("DataContainer: Object is not an instance of List!");
+            throw new Exception("ScenarioDataContainer: Object is not an instance of List!");
         }
     }
 

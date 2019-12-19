@@ -44,7 +44,9 @@ public class DatabaseOperations {
 
     public String getPolicyWithLinkedIntermediaryInstitution() throws SQLException {
         openConnection();
-        String selectQuery = "select policy_id from policies where intermediary_id is not null fetch first 1 rows only";
+        String selectQuery = "SELECT policy_id FROM operations WHERE policy_id IN "
+                + "(SELECT policy_id FROM policies WHERE intermediary_id IS NOT NULL "
+                + "OR intermediary_source_ref_id IS NOT NULL) fetch first 1 rows only;";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         String policyId = "";

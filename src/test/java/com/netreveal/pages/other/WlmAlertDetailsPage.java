@@ -9,8 +9,8 @@ import org.openqa.selenium.support.FindBy;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.netreveal.support.DataContainer.Property.excludedStatusesList;
-import static com.netreveal.support.DataContainer.Property.secondExcludedStatusesList;
+import static com.netreveal.support.ScenarioDataContainer.Property.excludedStatusesList;
+import static com.netreveal.support.ScenarioDataContainer.Property.secondExcludedStatusesList;
 
 public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage> {
     public static WlmAlertDetailsPage initWlmAlertDetailsPage() {
@@ -114,11 +114,13 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public void saveExcludedStatuses() {
-        dataContainer.putValue(excludedStatusesList, excludedStatuses());
+        scenarioDataContainer.putValue(excludedStatusesList, excludedStatuses());
+        System.out.println(excludedStatuses());
     }
 
     public void saveExcludedStatusesOnceAgain() {
-        dataContainer.putValue(secondExcludedStatusesList, excludedStatuses());
+        scenarioDataContainer.putValue(secondExcludedStatusesList, excludedStatuses());
+        System.out.println(excludedStatuses());
     }
 
     private List<String> excludedStatuses() {
@@ -148,12 +150,12 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     @SuppressWarnings("unchecked")
     public List<String> getExcludedStatusesValues() throws Exception {
-        return dataContainer.getValues(excludedStatusesList);
+        return scenarioDataContainer.getValues(excludedStatusesList);
     }
 
     @SuppressWarnings("unchecked")
     public List<String> getAnotherExcludedStatusesValues() throws Exception {
-        return dataContainer.getValues(secondExcludedStatusesList);
+        return scenarioDataContainer.getValues(secondExcludedStatusesList);
     }
 
     public void clickCloseButton() {

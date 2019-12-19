@@ -588,6 +588,7 @@ public class StepDefs {
 
     @And("^I assert that Excluded statuses are unchanged on WLM Alert Details page$")
     public void iAssertThatExcludedStatusesAreUnchangedOnWlmAlertDetailsPage() throws Exception {
+        wlmAlertDetailsPage.saveExcludedStatusesOnceAgain();
         List<String> excludedStatusesValues = wlmAlertDetailsPage.getExcludedStatusesValues();
         List<String> anotherExcludedStatusesValues = wlmAlertDetailsPage.getAnotherExcludedStatusesValues();
         assertThat(excludedStatusesValues.equals(anotherExcludedStatusesValues)).isTrue();
