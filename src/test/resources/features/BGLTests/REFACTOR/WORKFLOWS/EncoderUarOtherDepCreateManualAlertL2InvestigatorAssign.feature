@@ -4,7 +4,7 @@
 @EBE000407-224
 @BGL
 @WORKFLOWS
-@todo
+@ok
 
 Feature: Encoder UAR Other Department can create manual alert, L2 Investigator 'assign to me' the alert
 
