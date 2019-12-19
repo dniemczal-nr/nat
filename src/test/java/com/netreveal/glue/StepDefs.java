@@ -550,8 +550,8 @@ public class StepDefs {
         wlmAlertDetailsPage.clickEscalateButton();
     }
 
-    @Then("^I assert that alert has no assignee on WLM Alert Details page$")
-    public void iAssertThatAlertHasNoAssigneeOnWlmAlertDetailsPage() throws SQLException {
+    @Then("^I assert that alert has no assignee on Database$")
+    public void iAssertThatAlertHasNoAssigneeOnDatabase() throws SQLException {
         databaseOperations = new DatabaseOperations();
         assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId(
                 wlmAlertDetailsPage.getAlertIdFromHeader())).isEmpty();
