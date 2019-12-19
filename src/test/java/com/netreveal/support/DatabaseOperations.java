@@ -117,4 +117,18 @@ public class DatabaseOperations {
         closeConnection();
         return customerId;
     }
+
+    public String getUserIdConnectedToSelectedAlertId(String alertId) throws SQLException {
+        openConnection();
+        String selectQuery = "select login from users where id = "
+                + "(select ww_assigned_to from alert_header where alert_identifier = '" + alertId + "')";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String login = "";
+        while (resultSet.next()) {
+            login = resultSet.getString(1);
+        }
+        closeConnection();
+        return login;
+    }
 }

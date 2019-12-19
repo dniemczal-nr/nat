@@ -1,12 +1,13 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.MainMenuPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
 public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage> {
     public static WlmAlertDetailsPage initWlmAlertDetailsPage() {
@@ -22,15 +23,14 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "AXA_GC__uEscalateUnassigned_spanicon")
     private WebElement escalateButton;
 
-    @FindBy(xpath = "//div[@class = 'success' "
-            + "and contains(normalize-space(text()), 'CFG-20009 - Workflow action completed.')]")
+    @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
-    @FindBy(id = "WLM_RelatedAlerts_Subject_EimInt_v47tab")
-    private WebElement relatedAlertsTab;
+    @FindBy(xpath = "//a[@id = 'EIM_BO_Relationships_EimInt_v48tab']")
+    private WebElement relationshipsTab;
 
-    @FindBy(xpath = "//div[@class = \"nodata\"]")
-    private WebElement noDataRelatedAlertsTable;
+    @FindBy(xpath = "//div[@class = 'nodata']")
+    private WebElement noDataTable;
 
     @FindBy(xpath = "//table[@id = 'WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable']"
             + "//tr[contains(@id, 'HeaderRow')]")
@@ -38,9 +38,6 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     @FindBy(id = "WLM__uBatchAlertDisprove(New)_v46_EimInt_spanicon")
     private WebElement disproveButton;
-
-    private CommonNetRevealPage commonNetRevealPage;
-    private MainMenuPage mainMenuPage;
 
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
@@ -59,11 +56,11 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return keyActionsTab.getText();
     }
 
-    public boolean isAnyAlertAssigned() {
-        waits.waitForElementToBeClickable(relatedAlertsTab);
-        relatedAlertsTab.click();
-        waits.waitForElementVisibility(noDataRelatedAlertsTable);
-        return utils.isElementPresent(noDataRelatedAlertsTable);
+    public boolean isAnyAlertInRelationshipsTab() {
+        waits.waitForElementToBeClickable(relationshipsTab);
+        relationshipsTab.click();
+        waits.waitForElementVisibility(noDataTable);
+        return utils.isElementPresent(noDataTable);
     }
 
     public void excludeAllMatches() {
@@ -104,5 +101,31 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         String path = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47']"
                 + "//a[text() = '" + statusOfAlert + ": Key Actions']";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void saveAlertIdValue() {
+        System.out.println("AlertID: " + getAlertIdFromHeader());
+        scenarioDataContainer.putValue(alertId, getAlertIdFromHeader());
+    }
+
+    public String getAlertIdFromHeader() {
+        String[] splitedHeader = getHeader().getText().split(": ");
+        String lastPartOfSplittedHeader =  splitedHeader[splitedHeader.length - 1];
+        String alertId;
+        if (lastPartOfSplittedHeader.contains("-")) {
+            String[] alertIdWithName =  lastPartOfSplittedHeader.split(" - ");
+            alertId = alertIdWithName[0];
+        } else {
+            alertId = lastPartOfSplittedHeader;
+        }
+        return alertId;
+    }
+
+    public String getAlertIdValueFromContainer() throws Exception {
+        return scenarioDataContainer.getValue(alertId);
+    }
+
+    public boolean isOpenedAlertIdSameAsSavedAlertId() throws Exception {
+        return scenarioDataContainer.getValue(alertId).equals(getAlertIdFromHeader());
     }
 }

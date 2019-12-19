@@ -8,6 +8,7 @@ import com.netreveal.pages.other.*;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
+import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -19,6 +20,7 @@ import cucumber.api.java.en.When;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -37,6 +39,7 @@ public class StepDefs {
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CustomerOperationsPage customerOperationsPage;
+    private DatabaseOperations databaseOperations;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
     private LoginPage loginPage;
@@ -146,6 +149,10 @@ public class StepDefs {
             case "test_coe_analyst":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalystUserName(),
                         Config.getUserDataTestCoeAnalystUserPassword());
+                break;
+            case "test_coe_investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
+                        Config.getUserDataTestCoeInvestigatorUserPassword());
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
@@ -543,23 +550,26 @@ public class StepDefs {
         wlmAlertDetailsPage.clickEscalateButton();
     }
 
-    @Then("^I assert that status is changed to Escalated on WLM Alert Details page$")
-    public void iAssertThatStatusIsChangedToEscalatedOnWlmAlertDetailsPage() {
-        assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
-        assertThat(wlmAlertDetailsPage.getKeyActionTabText()).contains("Escalated: Key Actions");
+    @Then("^I assert that alert has no assignee on Database$")
+    public void iAssertThatAlertHasNoAssigneeOnDatabase() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId(
+                wlmAlertDetailsPage.getAlertIdFromHeader())).isEmpty();
     }
 
-    @Then("^I assert that alert has no assignee on WLM Alert Details page$")
-    public void iAssertThatAlertHasNoAssigneeOnWlmAlertDetailsPage() {
-        assertThat(wlmAlertDetailsPage.isAnyAlertAssigned()).isFalse();
+    @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
+    public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
+        assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
     }
 
-    @Then("^I assert that alert is now in L2 queue$")
-    public void iAssertThatAlertIsNowInL2Queue() {
+    @Then("^I save alert identifier value for opened alert on WLM Alert Details page$")
+    public void iSaveAlertIdentifierValueForOpenedAlertOnWlmFAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.saveAlertIdValue();
     }
 
     @When("^I select all matches and click on Exclude button on WLM Alert Details page$")
-    public void iSelectAllMatchesAndClickOnExcludeButtonOnWLMAlertDetailsPage() {
+    public void iSelectAllMatchesAndClickOnExcludeButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.excludeAllMatches();
     }
@@ -569,8 +579,15 @@ public class StepDefs {
         assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
     }
 
-    @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
-    public void iAssertThatStatusOfTheAlertIsOnWLMAlertDetailsPage(String statusOfAlert) {
-        assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
+    @Then("^I assert that alert is assigned to user \"(.*)\" in database$")
+    public void iAssertThatAlertIsAssignedToUserInDatabase(String user) throws Exception {
+        databaseOperations = new DatabaseOperations();
+        assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId(
+                wlmAlertDetailsPage.getAlertIdValueFromContainer())).startsWith(user);
+    }
+
+    @Then("^I assert that saved alert identifier value is same as opened alert on WLM Alert Details page$")
+    public void iAssertThatSavedAlertIdentifierValueIsSameAsOpenedAlertOnWlmAlertDetailsPage() throws Exception {
+        assertThat(wlmAlertDetailsPage.isOpenedAlertIdSameAsSavedAlertId()).isTrue();
     }
 }
