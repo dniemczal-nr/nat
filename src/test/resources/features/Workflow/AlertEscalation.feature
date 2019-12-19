@@ -77,7 +77,7 @@ Feature: Tests roles and work flows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
-  @TESTAUTOAI-333
+  @TESTAUTOAI-322
   @AXAGC-323
   @R-444
   Scenario: As a CoE Alert Analyst I only want to perform the following actions for WLM alerts as part of my investigation
