@@ -1453,11 +1453,12 @@ public class StepDefs {
     }
 
     @Then("^The alert is created and I am on details page$")
-    public void theAlertIsCreatedAndIAmOnDetailsPage() {
+    public void theAlertIsCreatedAndIAmOnDetailsPage() throws Exception {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
         String alertId = alertDetailsManualPage.getAlertId();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+        System.out.println(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
     }
 
     @Then("^The alert Y is created and I am on details page$")
@@ -1769,6 +1770,7 @@ public class StepDefs {
     @When("^I search for and select the alert on New Escalated Alerts L2$")
     public void iSearchForAndSelectTheAlertOnNewEscalatedAlertsL2() throws Exception {
         homePage = HomePage.initHomePage();
+        System.out.println(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
     }

@@ -436,6 +436,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
             waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+            waits.waitForElementVisibility(flagsAndTypesSubsectionExpander);
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
         }
         waits.waitForElementVisibility(propertyType);
