@@ -1,19 +1,15 @@
 #mvn clean verify -Dtags="@EBE000407-113" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @EBE000407-113
+@FORTIS_CLONE
 @BGL
 @WORKFLOWS
-@FORTIS_CLONE
-@todo
-  #todo: lw0: spradzić czy działa i poprawić - to jest kopia dla jednego z WF więc prawdopodinbe do wywalenia
 
-Feature: EBE000407-113
+Feature: Check does Audit Log shows Assigned To column properly after Escalate action
   Description: Defect: the column “Assigned to” in the audit log is not correct when performing the action “escalate”
 
   Background:
     Given I open NetReveal Environment
-
-  Scenario: Create manual alert and check audit log flags and priority info
     When I log into NetReveal as "Demo L1 Analyst Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
@@ -33,6 +29,8 @@ Feature: EBE000407-113
       | Reason  | Deemed suspicious by Level 1 |
       | Comment | AutoTest EBE000407-113       |
     Then I am on Alert Details Page and I see success label
+
+  Scenario: Check does Audit Log shows Assigned To column properly after Escalate action
     And I assert that new alert properties are correct:
       | status     | Escalated            |
       | assignedTo | Tech L2 Investigator |

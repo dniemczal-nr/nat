@@ -3,10 +3,9 @@
 @EBE000407-77
 @BGL
 @FORTIS_CLONE
-@todo
-  #todo: lw0: sprawdzić i poprawić
+@WORKFLOWS
 
-Feature: EBE000407-77
+Feature: Case Reopening - Last Updated On timestamp check EBE000407-77
   Description: Alert / Case aging not updated when performing the action "Reopen"
 
   Background:

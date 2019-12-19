@@ -3,11 +3,10 @@
 @EBE000407-68
 @BGL
 @FORTIS_CLONE
-  @todo
-  #todo: lw0: Możliwe że do wywalenia - zweryfikować czy działa i czy ma wgle sens bycia testem
+@WORKFLOWS
 
-Feature: Mass action "Link to new case" - not update of flags value
-  Mass action "Link to new case" - not update of flags value
+Feature: Check do flags not change on Link To New case action
+  Mass action "Link to new case" - should not update of flags value
 
   Background:
     Given I open NetReveal Environment
@@ -29,11 +28,9 @@ Feature: Mass action "Link to new case" - not update of flags value
     And At Home Page I switch to "New Escalated Alerts L2" tab
     And I am on New Escalated Alerts L2 and I link selected alert to a new case
     And I create a new case with the following data:
-      | field             | value                   |
-      | Name              | Test                    |
-      | Description       | AutoTest - EBE000407-68 |
-      | Type/Sub-Type     | AML - SA Compliance     |
-      | Organization Unit | BGL                     |
+      | field       | value                   |
+      | Name        | Test                    |
+      | Description | AutoTest - EBE000407-68 |
     Then The case is created and I am on case details page
     And I am on Case Details page and select the first alert from Current Alerts tab
     Then I assert that action is not visible in audit log:

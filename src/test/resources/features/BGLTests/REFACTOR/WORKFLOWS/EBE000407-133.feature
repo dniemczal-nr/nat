@@ -1,13 +1,11 @@
 #mvn clean verify -Dtags="@EBE000407-133" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @EBE000407-133
+@FORTIS_CLONE
 @BGL
 @WORKFLOWS
-@FORTIS_CLONE
-  @todo
-  #todo: lw0: sprawdzić czy działa / poprawić albo wywalić jeśli jest zduplikowane?
 
-Feature: EBE000407-133
+Feature: Check Reason in audit log for linking the alert to new case - EBE000407-133
   Description: Check Reason in audit log for linking the alert to new case
 
   Background:
@@ -38,7 +36,7 @@ Feature: EBE000407-133
       | FromStatus  | Escalated                                 |
       | ToStatus    | Linked                                    |
       | Reason      | Linked to New Case (auto)                 |
-    And I am on Alert Details Page and I go to attached case
+    When I am on Alert Details Page and I go to attached case
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Link to New Case                          |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |

@@ -3,10 +3,9 @@
 @EBE000407-67
 @BGL
 @FORTIS_CLONE
-@todo
-  #todo: lw0 - sprawdzić i poprawić
+@WORKFLOWS
 
-Feature: EBE000407-67
+Feature: Case - Alert navigation check - EBE000407-67
   Description: Steps to reproduce issue:
   Log in as admin
   go to  case for example BN_004

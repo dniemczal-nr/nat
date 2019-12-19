@@ -4,10 +4,8 @@
 @BGL
 @MENU
 @FORTIS_CLONE
-@todo
-  #todo: lw0: sprawdzić i poprawić
 
-Feature: EBE000407-90
+Feature: Menu check for User Administrator - EBE000407-90
   Description: User Administration Group must have a permission to:
   manager user sessions via access to Administration–> Session Management menu
   unlock entities via access to Administration --> Operations --> Lock Manager

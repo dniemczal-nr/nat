@@ -1,18 +1,15 @@
 #mvn clean verify -Dtags="@EBE000407-92" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @EBE000407-92
-@BGL
 @FORTIS_CLONE
-@todo
-  #todo: lw0: sprawdzić czy działa i poprawić
+@BGL
+@WORKFLOWS
 
-Feature: EBE000407-92
+Feature: Check for Priority Flag change for a case - EBE000407-92
   Description: When updating the Priority Flag at case level (under investigation), the system gives an error message.
 
   Background:
     Given I open NetReveal Environment
-
-  Scenario: EBE000407-136 Assignment underlying alerts incorrect
     When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -32,7 +29,9 @@ Feature: EBE000407-92
       | Description | AutoTest |
       | Category    | Externe  |
     Then The case is created and I am on alert details page
-    And I am on Alert Details Page and I go to attached case
+
+  Scenario: Check Priority Flag change
+    When I am on Alert Details Page and I go to attached case
     And I am on Case Details page and I change priority flag to "yes"
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:

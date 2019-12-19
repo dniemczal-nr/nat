@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@EBE000407-136" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @EBE000407-136
-@BGL
 @FORTIS_CLONE
-@todo
-  #todo: lw0 - sprawdzić czy działą i poprawić - czy ma to sens bo to jest test błędu
+@BGL
+@WORKFLOWS
 
 Feature: EBE000407-136
   Description: Steps to reproduce:
