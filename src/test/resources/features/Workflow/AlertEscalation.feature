@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-320" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AXAGC-323" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -44,6 +44,8 @@ Feature: Tests roles and work flows in managing WLM alert queues
     When I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that saved alert identifier value is same as opened alert on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
 
   @EnterTheDragon
   @TESTAUTOAI-320
@@ -56,6 +58,8 @@ Feature: Tests roles and work flows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I save alert identifier value for opened alert on WLM Alert Details page
     And I assert that alert is assigned to user "test_coe_investigator" in database
+    When I am on Main Menu
+    And I am logging out
 
   @EnterTheDragon
   @TESTAUTOAI-333
@@ -69,5 +73,20 @@ Feature: Tests roles and work flows in managing WLM alert queues
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Disproved" on WLM Alert Details page
-    Then I am on Main Menu
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-333
+  @AXAGC-323
+  @R-444
+  Scenario: As a CoE Alert Analyst I only want to perform the following actions for WLM alerts as part of my investigation
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    When I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that "Close" button is on WLM Alert Details page
+    And I assert that "Escalate" button is on WLM Alert Details page
+    And I assert that "Disprove" button is on WLM Alert Details page
+    When I am on Main Menu
     And I am logging out
