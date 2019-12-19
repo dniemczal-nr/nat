@@ -57,7 +57,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(id = "EIM_MyAlertsSearch_6__EIM_FilterMyAlertsIDentifier_6")
     private WebElement searchAlertId;
 
-    @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertCreatedBetween_1__FROM")
+    @FindBy(id = "EIM_MyAlertsSearch_6__EIM_SearchMyAlertCreatedBetween_6__FROM")
     private WebElement createdBetweenFrom;
 
     @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell\"]"
@@ -101,8 +101,16 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_MyAlertList_EmployeeName_1_filterCell_0")
     private WebElement relationshipManagerFilterCell;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell_0")
+    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]"
+            + "/span[@class=\"ui-combobox\"]"
+            + "/input[@class=\"ui-widget ui-widget-content ui-corner-left ui-combobox-input ui-autocomplete-input\"]")
     private WebElement caseStatusFilterCell;
+
+    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]"
+            + "/span[@class=\"ui-combobox\"]/button[@class=\"ui-button ui-widget ui-button-icon-only "
+            + "ui-corner-right ui-button-icon ui-combobox-button\"]"
+            + "/span[@class=\"ui-button-icon ui-icon ui-icon-triangle-1-s\"]")
+    private WebElement caseStatusFilterArrowToDropdown;
 
     @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseReason_1_filterCell_0")
     private WebElement caseReasonFilterCell;
@@ -390,6 +398,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                         waits.waitForElementVisibility(caseStatusFilterCell);
                         caseStatusFilterCell.clear();
                         caseStatusFilterCell.sendKeys(myAlerts.getCaseStatus());
+                        waits.waitForElementToBeClickableAndClick(caseStatusFilterArrowToDropdown);
                         break;
                     case "Case Reason":
                         waits.waitForElementVisibility(caseReasonFilterCell);

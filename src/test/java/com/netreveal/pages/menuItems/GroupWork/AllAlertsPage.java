@@ -128,8 +128,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_AllAlerts_EmployeeName_2_filterCell_0")
     private WebElement relationshipManagerFilterCell;
 
-    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_CaseStatus_1_filterCell_0")
+    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]"
+            + "/span[@class=\"ui-combobox\"]"
+            + "/input[@class=\"ui-widget ui-widget-content ui-corner-left ui-combobox-input ui-autocomplete-input\"]")
     private WebElement caseStatusFilterCell;
+
+    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]"
+            + "/span[@class=\"ui-combobox\"]/button[@class=\"ui-button ui-widget ui-button-icon-only ui-corner-right "
+            + "ui-button-icon ui-combobox-button\"]/span[@class=\"ui-button-icon ui-icon ui-icon-triangle-1-s\"]")
+    private WebElement caseStatusFilterArrowToDropdown;
 
     @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_CaseReason_1_filterCell_0")
     private WebElement caseReasonFilterCell;
@@ -182,6 +189,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "clear_spanicon")
     private WebElement clearButton;
+
+    @FindBy(xpath = "(//input[@type='checkbox'])[2]")
+    private WebElement firstIndividualCheckboxButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]")
+    private WebElement assignIcon;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstAlert;
+
+    @FindBy(xpath = "//td[@class=\" ASSIGNED_TO\"]")
+    private WebElement assignment;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -536,6 +555,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(caseStatusFilterCell);
                         caseStatusFilterCell.clear();
                         caseStatusFilterCell.sendKeys(allAlerts.getCaseStatus());
+                        waits.waitForElementToBeClickableAndClick(caseStatusFilterArrowToDropdown);
                         break;
                     case "Case Reason":
                         waits.waitForElementVisibility(caseReasonFilterCell);
@@ -616,6 +636,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     return true;
                 }
                 break;
+            case "assign":
+                if (utils.isElementPresent(assignIcon)) {
+                    return true;
+                }
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -636,7 +661,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isAppropriateAlertIdPresent() {
-        String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')]";
+        String path = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("alertId") + "')]";
         long startTime = System.currentTimeMillis();
         while ((System.currentTimeMillis() - startTime) < 360000) {
             driver.navigate().refresh();
@@ -656,5 +682,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String path = "//div[contains(text(),'" + warningId + "')]";
         waits.waitForElementVisibility(getHeader());
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void chooseFirstAlertCheckBoxAllAlertsPage() {
+        waits.waitForElementToBeClickableAndClick(firstIndividualCheckboxButton);
+    }
+
+    public void assignIconByClickinIcon() {
+        waits.waitForElementToBeClickableAndClick(assignIcon);
+    }
+
+    public void getAlertIdFromFirstAlert() {
+        waits.waitForElementVisibility(firstAlert);
+        String alertId = firstAlert.getText();
+        scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    public String getAssignment() {
+        waits.waitForElementVisibility(getHeader());
+        return assignment.getText();
     }
 }

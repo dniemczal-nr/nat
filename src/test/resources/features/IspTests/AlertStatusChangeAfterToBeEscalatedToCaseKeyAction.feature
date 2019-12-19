@@ -7,7 +7,7 @@
 @P3
 @ignore
 
-Feature: Change Case Status Per User
+Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
 
   Background:
     Given I open NetReveal Environment

@@ -7,7 +7,7 @@
 @P3
 @ignore
 
-Feature: Change Case Status Per User
+Feature: Change Alert Status - Link To New Case MA - Workflow 15
 
   Background:
     Given I open NetReveal Environment

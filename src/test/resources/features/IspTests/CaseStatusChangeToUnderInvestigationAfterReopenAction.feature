@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckStatusChangeAfterReopenActionFoUserWithoutPermissionOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_10_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -6,7 +6,7 @@
 @NetRevealIspCases
 @P3
 
-Feature: Change Case Status Per User
+Feature: Change Case Status - Reopen KA - Workflow 10
 
   Background:
     Given I open NetReveal Environment

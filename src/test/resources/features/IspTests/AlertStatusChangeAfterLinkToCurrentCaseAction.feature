@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterLinkToCurrentCaseActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_19_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -7,7 +7,7 @@
 @P3
 @ignore
 
-Feature: Change Case Status Per User
+Feature: Change Alert Status - Link To Current Case - Workflow 19
 
   Background:
     Given I open NetReveal Environment

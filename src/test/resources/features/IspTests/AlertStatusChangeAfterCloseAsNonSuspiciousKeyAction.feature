@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_11_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_MANUAL_ALERTS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -7,7 +7,7 @@
 @P3
 @ignore
 
-Feature: Change Case Status Per User
+Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
   Background:
     Given I open NetReveal Environment
@@ -66,7 +66,7 @@ Feature: Change Case Status Per User
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts in status "Assigned", and type "AML Suspicious Activity" on All Alerts Page
+    And I am searching for alerts in status "Assigned", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I am on Alert Details Page
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert

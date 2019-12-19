@@ -1453,4 +1453,47 @@ public class StepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(allAlertsPage.isAppropriateWarningPresent(warningId)).isTrue();
     }
+
+    @Then("^I select group \"(.*)\" to whom the alert will be assigned$")
+    public void iSelectGroupToWhomTheAlertWillBeAssigned(String groupName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
+    }
+
+    @Then("^I select second alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab$")
+    public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.chooseSecondAlertCheckBox();
+        alertDetailsManualPage.assignAlertByClickinIcon();
+    }
+
+    @Then("^I select the first available alert in Open AML Alert Tab$")
+    public void iSelectTheFirstAvailableAlertInOpenAmlAlertTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstAvailableAlert();
+    }
+
+    @Then("^I assert that Alert is assigned to \"(.*)\"$")
+    public void iAssertThatAlertIsAssignedTo(String assignment) {
+        alertDetailsManualPage.makeSureThatPeopleAndDatesSectionIsOpen();
+        assertThat(alertDetailsManualPage.isAppropriateAssignmentPresent(assignment)).isTrue();
+    }
+
+    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) on All Alerts Page$")
+    public void iSelectFirstAlertAndChooseIconAssignMassActionOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlertCheckBoxAllAlertsPage();
+        allAlertsPage.assignIconByClickinIcon();
+    }
+
+    @Then("^I am getting Alert ID from first Alert on All Alerts Page$")
+    public void iAmGettingAlertIdFromFirstAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.getAlertIdFromFirstAlert();
+    }
+
+    @Then("^I assert that first Alert is assigned to user \"(.*)\" on All Alerts Page$")
+    public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String assignment) {
+        assertThat(allAlertsPage.getAssignment().contains(assignment));
+    }
 }

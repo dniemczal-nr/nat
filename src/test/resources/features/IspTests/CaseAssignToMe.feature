@@ -1,5 +1,4 @@
-#mvn clean verify -Dtags="@test" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#there is no "Assign to Me" option - Tests do not work
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_4_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -8,7 +7,7 @@
 @P3
 @ignore
 
-Feature: Assign To Me Case Per User
+Feature: Change Case Status - Assign to Me - Workflow 04
 
   Background:
     Given I open NetReveal Environment

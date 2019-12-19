@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterLinkToExistingCaseActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_18_WITHOUT_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -7,7 +7,7 @@
 @P3
 @ignore
 
-Feature: Change Case Status Per User
+Feature: Change Alert Status - Link To Existing Case - Workflow 18
 
   Background:
     Given I open NetReveal Environment
@@ -44,7 +44,6 @@ Feature: Change Case Status Per User
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
-    And I am on Alert Details Page
     Then I assert that I am not able to select key action type: "Link to Existing Case" for Alert
 
     Examples:
@@ -52,9 +51,22 @@ Feature: Change Case Status Per User
       | aml_governance                 |
       | aml_governance2                |
       | group_delegate                 |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
       | reviewer                       |
       | quality_assurance              |
       | quality_assurance_local        |
+
+
+  @AML_ALERT_WORKFLOW_ACTION_18
+    @AML_ALERT_WORKFLOW_ACTION_18_WITHOUT_PERMISSION_BUSINESS_GROUP
+  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
+    Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
+
+    Examples:
+      | user                           |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

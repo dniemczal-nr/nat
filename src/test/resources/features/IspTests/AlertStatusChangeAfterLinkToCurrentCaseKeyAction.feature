@@ -7,7 +7,7 @@
 @P3
 @ignore
 
-Feature: Change Alert Status - Link To Current Case KA
+Feature: Change Alert Status - Link To Current Case KA - Workflow 20
 
   Background:
     Given I open NetReveal Environment
