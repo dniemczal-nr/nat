@@ -9,7 +9,7 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
         return new SearchEimUserPage().get();
     }
 
-    @FindBy(id = "EIM_searchEIMUser__EIM_searchEIMUser_userName")
+    @FindBy(xpath = "//*[contains(@id, \"searchEIMUser_userName\")]")
     private WebElement searchUserName;
 
     @FindBy(id = "Search_spanicon")
@@ -18,7 +18,7 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
     @FindBy(id = "EIM_MatchingUserResults_listTable_processing")
     private WebElement matchingUsersTableLoading;
 
-    @FindBy(id = "EIM_MatchingUserResults_listTable")
+    @FindBy(xpath = "//div[@id=\"EIM_Results\"]")
     private WebElement matchingUsersTable;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")

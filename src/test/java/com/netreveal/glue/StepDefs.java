@@ -6,10 +6,9 @@ import com.netreveal.pages.menuItems.Administration.ManageSubscribersPage;
 import com.netreveal.pages.menuItems.Administration.UserPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
-import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
-import com.netreveal.pages.menuItems.GroupWork.AllScreeningBatchesPage;
-import com.netreveal.pages.menuItems.GroupWork.TransactionWorklistPage;
+import com.netreveal.pages.menuItems.GroupWork.*;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
+import com.netreveal.pages.menuItems.MyWork.CreateMyMinorGroupsPage;
 import com.netreveal.pages.menuItems.MyWork.MyActiveAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
@@ -64,6 +63,10 @@ public class StepDefs {
     private MyActiveAlertsPage myActiveAlertsPage;
     private AlertDetailsPage alertDetailsPage;
     private ManageSubscribersPage manageSubscribersPage;
+    private AllCasesPage allCasesPage;
+    private CreateMyMinorGroupsPage createMyMinorGroupsPage;
+    private AllMinorGroupsPage allMinorGroupsPage;
+    private CaseDetailsPage caseDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -719,21 +722,10 @@ public class StepDefs {
         searchEimUserPage.chooseUserToAssignAlert(userName);
     }
 
-    @When("^I populate mandatory fields on Action Comment Section$")
-    public void iPopulateMandatoryFieldsOnActionCommentSection() {
+    @When("^I populate mandatory fields on Action Comment Section and click Save button$")
+    public void iPopulateMandatoryFieldsOnActionCommentSectionAndClickSaveButton() {
         searchEimUserPage = SearchEimUserPage.initSearchEimUser();
         searchEimUserPage.insertMandatoryComment();
-    }
-
-    @When("^I go back to All Alerts screen by clicking Save on Action Comment Section$")
-    public void iGoBackToAllAlertsScreenByClickingSaveOnActionCommentSection() {
-        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
-        searchEimUserPage.clickSaveButton();
-    }
-
-    @When("^I go back to Alert Details screen by clicking on Save on Action Comment Section$")
-    public void iGoBackToAlertDetailsScreenByClickingSaveOnActionCommentSection() {
-        searchEimUserPage = SearchEimUserPage.initSearchEimUser();
         searchEimUserPage.clickSaveButton();
     }
 
@@ -834,6 +826,12 @@ public class StepDefs {
     public void iSeeAlertInStatusOnAllAlertsScreen(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
+    }
+
+    @Then("^I see alert in status \"(.*)\" on My Alerts screen$")
+    public void iSeeAlertInStatusOnMyAlertsScreen(String status) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        assertThat(myActiveAlertsPage.isAnyAlertWithGivenStatusPresent(status)).isTrue();
     }
 
     @Then("^I don't see \"(.*)\" button on Alert Details screen$")
@@ -1041,5 +1039,66 @@ public class StepDefs {
     public void customerWithIdHaveAnSMAlert(String customerId, DataTable dataTable) {
         Map<String, String> parameters = dataTable.asMaps(String.class, String.class).get(0);
         new Queries().waitForAlertGenerationForCustomer(customerId, parameters);
+    }
+
+    @When("^I provide and submit a search criteria on All Cases screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllCasesScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllCases(list);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAllCasesFields(simpleSupport.getAllCases());
+        allCasesPage.clickSearch();
+    }
+
+    @When("^I open the first not locked case from the search results list$")
+    public void iOpenTheFirstNotLockedCaseFromTheSearchResultsList() {
+        allCasesPage.openUnlockedCaseFromAllCasesScreen();
+    }
+
+    @Then("^I assert that Case is assigned to \"(.*)\"$")
+    public void iAssertThatCaseIsAssignedTo(String userName) {
+        caseDetailsPage = CaseDetailsPage.initCasedetailsPage();
+        assertThat(caseDetailsPage.getAssignedToValue()).matches(userName);
+    }
+
+    @When("^I create a new Minor Group with following data:$")
+    public void iCreateANewMinorGroupWithFollowingData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateMinorGroup(list);
+        createMyMinorGroupsPage = CreateMyMinorGroupsPage.initCreateMyMinorGroupsPage();
+        createMyMinorGroupsPage.fillCreateMinorGroupFields(simpleSupport.getCreateMinorGroup());
+    }
+
+    @When("^I provide and submit a search criteria on All Minor Groups screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllMinorGroupsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllMinorGroups(list);
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.fillAllMinorGroupFields(simpleSupport.getAllMinorGroups());
+    }
+
+    @Then("^I see \"(.*)\" link in Matching Matching Minor Groups section$")
+    public void iSeeLinkInMatchingMinorGroupsSection(String actionLink) {
+        assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
+    }
+
+    @When("^I go to EIM: Create Case to create a new Case:$")
+    public void iGoToEIMCreateCasetoCreateANewCase(DataTable dataTable) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.goToCreateNewCase();
+        simpleSupport = new SimpleSupport();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport.setCreateCase(list);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillCreateNewCaseFields(simpleSupport.getCreateCase());
+    }
+
+    @When("^In Key Actions section I click on \"(.*)\" button on Case Details screen$")
+    public void inKeyActionsSectionIClickOnButtonOnCaseDetailsScreen(String actionButton) {
+        caseDetailsPage = CaseDetailsPage.initCasedetailsPage();
+        caseDetailsPage.clickKeyActionButton(actionButton);
     }
 }

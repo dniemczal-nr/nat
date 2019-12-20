@@ -194,7 +194,6 @@ Feature: 20 Alert Details Screen
     When I go to Search EIM User screen by clicking on Assign button
     And I search for "%admin%" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section
-    And I go back to Alert Details screen by clicking on Save on Action Comment Section
     And I go to Alert Details tab
     Then I see that "admin lastname" is displayed in Assigned To field
     And The alert is still in status "<Status>"

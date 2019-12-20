@@ -86,7 +86,6 @@ Feature: 21 My Alerts Screen
     And I search for "<Name>" Name in Find User section
     And I select "<Name>" from search results list in Matching Users section
     And I populate mandatory fields on Action Comment Section
-    Then I go back to All Alerts screen by clicking Save on Action Comment Section
     When I am on Main Menu
     And I log out
     When I open NetReveal Environment
@@ -95,7 +94,7 @@ Feature: 21 My Alerts Screen
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
     And I set Created Between From date to "01/01/2018" on My Alerts screen
-    Then I see TSS alert in status "<Status>" on My Alerts screen
+    Then I see alert in status "<Status>" on My Alerts screen
     And I am on Main Menu
     And I log out
 

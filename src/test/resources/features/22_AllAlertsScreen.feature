@@ -135,7 +135,6 @@ Feature: 22 All Alerts Screen
     And I search for "admin lastname" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section
     And I populate mandatory fields on Action Comment Section
-    And I go back to All Alerts screen by clicking Save on Action Comment Section
     Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status>"
     And I am on Main Menu
     And I log out

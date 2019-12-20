@@ -38,6 +38,51 @@ public class SimpleSupport {
         }
     }
 
+    private AllCases allCases;
+
+    public AllCases getAllCases() {
+        return allCases;
+    }
+
+    public void setAllCases(List<Map<String, String>> list) {
+        allCases = new AllCases();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            allCases.setValues(field, value);
+        }
+    }
+
+    private CreateMinorGroup createMinorGroup;
+
+    public CreateMinorGroup getCreateMinorGroup() {
+        return createMinorGroup;
+    }
+
+    public void setCreateMinorGroup(List<Map<String, String>> list) {
+        createMinorGroup = new CreateMinorGroup();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            createMinorGroup.setValues(field, value);
+        }
+    }
+
+    private AllMinorGroups allMinorGroups;
+
+    public AllMinorGroups getAllMinorGroups() {
+        return allMinorGroups;
+    }
+
+    public void setAllMinorGroups(List<Map<String, String>> list) {
+        allMinorGroups = new AllMinorGroups();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            allMinorGroups.setValues(field, value);
+        }
+    }
+
     private CreateAlert createAlert;
 
     public CreateAlert getCreateAlert() {
@@ -50,6 +95,21 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             createAlert.setValues(field, value);
+        }
+    }
+
+    private CreateCase createCase;
+
+    public CreateCase getCreateCase() {
+        return createCase;
+    }
+
+    public void setCreateCase(List<Map<String, String>> list) {
+        createCase = new CreateCase();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            createCase.setValues(field, value);
         }
     }
 

@@ -1,7 +1,8 @@
-#mvn clean verify -Dtags="@Aml" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AmlCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ignore
 @Aml
+@AmlCase
 @NetReveal
 @NetRevealSanity
 @NoWLM
@@ -9,21 +10,32 @@
 Feature: NetReveal sanity tests - Aml Suspicious Activity Case
 
   Background:
-    Given There is a Case
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario:
     When I open menu item: "Group Work->All Cases"
-    And I am providing and submitting a search criteria on All Cases:
-      | field         | value                     |
-      | Type/Sub-Type | AML - Suspicious Activity |
-    And In Matching Cases Section in Status field type "New" and submit
-    And In "Key Actions" section click on a "Assign button"
-    And I type "admin lastname" in Name section and press Search button
-    And I click element by id: "admin lastname hyperlink ID"
-    Then I assert that  Case is assigned to "admin lastname"
-    When I click element by id: "Existing Minor Group button ID"
-    And I enter search criteria and proceed
-    Then I assert that case details screen appeared
+    And I go to EIM: Create Case to create a new Case:
+      | field             | value                     |
+      | Name              | testCase                  |
+      | Description       | testCase                  |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "admin lastname" Name in Find User section
+    And I click on link with text: "admin lastname"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "admin lastname"
+    When In Key Actions section I click on "Link to a New Minor Group" button on Case Details screen
+    And I create a new Minor Group with following data:
+      | field | value          |
+      | Name  | testMinorGroup |
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Minor Groups"
+    And I provide and submit a search criteria on All Minor Groups screen:
+      | field | value          |
+      | Name  | testMinorGroup |
+    Then I see "testMinorGroup" link in Matching Matching Minor Groups section
+    When I am on Main Menu
+    Then I log out
