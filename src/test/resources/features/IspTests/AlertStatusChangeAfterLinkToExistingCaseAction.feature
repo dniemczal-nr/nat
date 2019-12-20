@@ -62,7 +62,11 @@ Feature: Change Alert Status - Link To Existing Case - Workflow 18
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value                     |
+      | Type/Sub-Type | AML - Suspicious Activity |
+      | Alert Source  | SM                        |
+    And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
 
     Examples:
