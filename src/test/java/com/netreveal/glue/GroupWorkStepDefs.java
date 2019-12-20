@@ -453,14 +453,16 @@ public class GroupWorkStepDefs {
     public void iAssertThatAllDetailsCustomerSectionsAreContainingFollowingFieldsOnAlertsComparisonPage(
             DataTable dataTable) {
         List<String> fieldsListCustomerDetails = dataTable.asList(String.class);
-        assertThat(alertsComparisonPage.areFieldsPresentForAllDetailsCustomerSections(fieldsListCustomerDetails)).isTrue();
+        assertThat(alertsComparisonPage
+                .areFieldsPresentForAllDetailsCustomerSections(fieldsListCustomerDetails)).isTrue();
     }
 
     @Then("^I assert that Customer Alert Data sections are containing following fields on Alerts Comparison page:$")
     public void iAssertThatCustomerAlertDataSectionsAreContainingFollowingFieldsOnAlertsComparisonPage(
             DataTable dataTable) {
         List<String> fieldsListCustomerAlertData = dataTable.asList(String.class);
-        assertThat(alertsComparisonPage.areFieldsPresentForCustomerAlertDataSections(fieldsListCustomerAlertData)).isTrue();
+        assertThat(alertsComparisonPage
+                .areFieldsPresentForCustomerAlertDataSections(fieldsListCustomerAlertData)).isTrue();
     }
 
     @Then("^I assert that Alert Comparison Summary table contains saved alert id on Alerts Comparison page$")
