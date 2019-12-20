@@ -29,7 +29,7 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
         String path;
         List<WebElement> sections;
         for (String element : sectionsList) {
-            path = "//h3/a[contains(text(), '" + element + "')]";
+            path = "//ul[@class = 'heading configuratorTabs']//h3/a[contains(text(), '" + element + "')]";
             sections = driver.findElements(By.xpath(path));
             result &= (sections.size() == 2);
         }

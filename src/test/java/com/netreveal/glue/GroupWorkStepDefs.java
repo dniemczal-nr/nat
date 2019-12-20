@@ -445,22 +445,22 @@ public class GroupWorkStepDefs {
     @Then("^I assert that All Alert Details sections are containing following fields on Alerts Comparison page:$")
     public void iAssertThatAllAlertDetailsSectionsAreContainingFollowingFieldsOnAlertsComparisonPage(
             DataTable dataTable) {
-        List<String> fieldsList = dataTable.asList(String.class);
-        assertThat(alertsComparisonPage.areFieldsPresentForAllAlertDetailsSections(fieldsList)).isTrue();
+        List<String> fieldsListAlertDetails = dataTable.asList(String.class);
+        assertThat(alertsComparisonPage.areFieldsPresentForAllAlertDetailsSections(fieldsListAlertDetails)).isTrue();
     }
 
     @Then("^I assert that All Details Customer sections are containing following fields on Alerts Comparison page:$")
     public void iAssertThatAllDetailsCustomerSectionsAreContainingFollowingFieldsOnAlertsComparisonPage(
             DataTable dataTable) {
-        List<String> fieldsList = dataTable.asList(String.class);
-        assertThat(alertsComparisonPage.areFieldsPresentForAllDetailsCustomerSections(fieldsList)).isTrue();
+        List<String> fieldsListCustomerDetails = dataTable.asList(String.class);
+        assertThat(alertsComparisonPage.areFieldsPresentForAllDetailsCustomerSections(fieldsListCustomerDetails)).isTrue();
     }
 
     @Then("^I assert that Customer Alert Data sections are containing following fields on Alerts Comparison page:$")
     public void iAssertThatCustomerAlertDataSectionsAreContainingFollowingFieldsOnAlertsComparisonPage(
             DataTable dataTable) {
-        List<String> fieldsList = dataTable.asList(String.class);
-        assertThat(alertsComparisonPage.areFieldsPresentForCustomerAlertDataSections(fieldsList)).isTrue();
+        List<String> fieldsListCustomerAlertData = dataTable.asList(String.class);
+        assertThat(alertsComparisonPage.areFieldsPresentForCustomerAlertDataSections(fieldsListCustomerAlertData)).isTrue();
     }
 
     @Then("^I assert that Alert Comparison Summary table contains saved alert id on Alerts Comparison page$")
