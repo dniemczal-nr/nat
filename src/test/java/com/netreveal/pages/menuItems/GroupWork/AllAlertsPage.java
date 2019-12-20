@@ -665,6 +665,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private void processingWait() {
         try {
             waits.waitForElementVisibility(processingField);
+        } catch (Exception ignore) {
+            //ignore
         } finally {
             waits.waitForElementInvisibility(processingField);
         }
