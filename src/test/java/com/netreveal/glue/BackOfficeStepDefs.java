@@ -535,7 +535,7 @@ public class BackOfficeStepDefs {
         databaseOperations = new DatabaseOperations();
         policySearchPage = PolicySearchPage.initPolicySearchPage();
         policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(
-                databaseOperations.getPolicyWithLinkedIntermediaryInstitution());
+                databaseOperations.getPolicyWithLinkedIntermediaryInstitutionAndPolicyOperations());
     }
 
     @Then("^I assert that the page contains tabs:$")
