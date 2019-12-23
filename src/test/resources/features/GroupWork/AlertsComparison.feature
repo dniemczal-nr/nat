@@ -205,7 +205,6 @@ Feature: Tests alert comparison feature
   @FistfulOfCommits
   @TESTAUTOAI-334
   @AXAGC-34
-  @Test123
   Scenario: Comparing WLM alerts selecting two alerts and checking correctness of section
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
