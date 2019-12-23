@@ -162,6 +162,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         List<WebElement> batchMatches = driver.findElements(By.xpath(listMatchesPath));
         List<WebElement> watchListEntriesMatches = driver.findElements(By.xpath(helperPath));
         List<WebElement> batchAndWatchListEntriesMatches = driver.findElements(By.xpath(path));
+
         if (batchMatches.size() > 1) {
             for (int i = 2; i < batchMatches.size(); i++) {
                 waits.waitForElementToBeClickableAndClick(By.xpath(linkToWatchListEntryIdPath + "[" + i + "]"));
@@ -170,6 +171,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
                 batchAndWatchListEntriesMatches.addAll(watchListEntriesMatches);
             }
         }
+
         List<String> excludedStatuses = new ArrayList<>();
         for (WebElement element : batchAndWatchListEntriesMatches) {
             excludedStatuses.add(element.getText());

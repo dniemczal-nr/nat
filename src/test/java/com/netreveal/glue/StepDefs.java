@@ -13,7 +13,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -576,7 +575,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
-    public void iAssertThatStatusOfTheAlertIsOnWLMAlertDetailsPage(String statusOfAlert) {
+    public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
         assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
     }
 
@@ -609,7 +608,7 @@ public class StepDefs {
         wlmAlertDetailsPage.clickCloseButton();
     }
 
-    @And("^I assert that Excluded statuses are unchanged on WLM Alert Details page$")
+    @Then("^I assert that Excluded statuses are unchanged on WLM Alert Details page$")
     public void iAssertThatExcludedStatusesAreUnchangedOnWlmAlertDetailsPage() throws Exception {
         wlmAlertDetailsPage.saveExcludedStatusesOnceAgain();
         List<String> excludedStatusesValues = wlmAlertDetailsPage.getExcludedStatusesValues();
