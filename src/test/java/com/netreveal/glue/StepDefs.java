@@ -615,4 +615,12 @@ public class StepDefs {
         List<String> anotherExcludedStatusesValues = wlmAlertDetailsPage.getAnotherExcludedStatusesValues();
         assertThat(excludedStatusesValues.equals(anotherExcludedStatusesValues)).isTrue();
     }
+
+    @Then("^I assert that following sections are present on WLM Alert Details page:$")
+    public void iAssertThatFollowingSectionsArePresentOnWlmAlertDetailsPage(DataTable dataTable) {
+        List<String> sectionsList = dataTable.asList(String.class);
+        for (String section : sectionsList) {
+            assertThat(wlmAlertDetailsPage.isSectionPresent(section)).isTrue();
+        }
+    }
 }
