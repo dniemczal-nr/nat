@@ -29,7 +29,7 @@ Feature: Tests alert comparison feature
     And I click Compare button on All Alerts page
     Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
-    Then I am on Main Menu
+    When I am on Main Menu
     And I am logging out
 
   @FistfulOfCommits
@@ -46,7 +46,7 @@ Feature: Tests alert comparison feature
     And I click Compare button on All Alerts page
     Then I assert I receive following warning message on All Alerts page:
       | CFG-10033 - No items are selected. |
-    Then I am on Main Menu
+    When I am on Main Menu
     And I am logging out
 
   @FistfulOfCommits
@@ -81,7 +81,7 @@ Feature: Tests alert comparison feature
     And I select check box for first "3" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
-    Then I am on Main Menu
+    When I am on Main Menu
     And I am logging out
 
   @FistfulOfCommits
@@ -199,13 +199,12 @@ Feature: Tests alert comparison feature
       | Age Date(As of Date):   |
     And I assert that there are text areas next to Further Information fields on Alerts Comparison page
     And I assert that there is section Alert Comparison Summary on Alerts Comparison page
-    Then I am on Main Menu
+    When I am on Main Menu
     And I am logging out
 
   @FistfulOfCommits
   @TESTAUTOAI-334
   @AXAGC-34
-  @Test123
   Scenario: Comparing WLM alerts selecting two alerts and checking correctness of section
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
@@ -218,5 +217,5 @@ Feature: Tests alert comparison feature
     And I save alert identifier values for first "2" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert that Alert Comparison Summary table contains saved alert id on Alerts Comparison page
-    Then I am on Main Menu
+    When I am on Main Menu
     And I am logging out

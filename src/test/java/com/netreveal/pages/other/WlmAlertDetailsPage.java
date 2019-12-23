@@ -5,9 +5,12 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+import static com.netreveal.support.ScenarioDataContainer.Property.excludedStatusesList;
+import static com.netreveal.support.ScenarioDataContainer.Property.secondExcludedStatusesList;
 
 public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage> {
     public static WlmAlertDetailsPage initWlmAlertDetailsPage() {
@@ -38,6 +41,11 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     @FindBy(id = "WLM__uBatchAlertDisprove(New)_v46_EimInt_spanicon")
     private WebElement disproveButton;
+
+    @FindBy(id = "AXA_GC__uCloseSingleAlert(New)_spanicon")
+    private WebElement closeButton;
+
+    private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
@@ -132,5 +140,56 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     public boolean isButtonAvailable(String buttonName) {
         String actionButtonsXpath = "//span[contains(text(), '" + buttonName + "')]";
         return utils.isElementPresent(By.xpath(actionButtonsXpath));
+    }
+
+    public void saveExcludedStatuses() {
+        scenarioDataContainer.putValue(excludedStatusesList, excludedStatuses());
+        System.out.println(excludedStatuses());
+    }
+
+    public void saveExcludedStatusesOnceAgain() {
+        scenarioDataContainer.putValue(secondExcludedStatusesList, excludedStatuses());
+        System.out.println(excludedStatuses());
+    }
+
+    private List<String> excludedStatuses() {
+        String path = "(//td[contains(@class, 'cell_WLM_Excluded')])";
+        String listMatchesPath = "//tr[contains(@id, 'WLM_BatchMatchResult_ListMatches')]";
+        String helperPath = "(//tr[contains(@id, 'WLM_AlertKeyInformation')])";
+        String linkToWatchListEntryIdPath =
+                "(//tr[contains(@id, 'WLM_BatchMatchResult_ListMatches')]/td[@class = "
+                        + "'cell_WLM_MatchSummary_Link_Limited_v47']/a)";
+        List<WebElement> batchMatches = driver.findElements(By.xpath(listMatchesPath));
+        List<WebElement> watchListEntriesMatches = driver.findElements(By.xpath(helperPath));
+        List<WebElement> batchAndWatchListEntriesMatches = driver.findElements(By.xpath(path));
+
+        if (batchMatches.size() > 1) {
+            for (int i = 2; i < batchMatches.size(); i++) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(linkToWatchListEntryIdPath + "[" + i + "]"));
+                waits.waitForElementVisibility(By.xpath(
+                        "//table[@id = 'WLM_AlertKeyInformation_ScoreDetails_EimInt_v47_listTable']//tr[2]"));
+                batchAndWatchListEntriesMatches.addAll(watchListEntriesMatches);
+            }
+        }
+
+        List<String> excludedStatuses = new ArrayList<>();
+        for (WebElement element : batchAndWatchListEntriesMatches) {
+            excludedStatuses.add(element.getText());
+        }
+        return excludedStatuses;
+    }
+
+    @SuppressWarnings("unchecked")
+    public List<String> getExcludedStatusesValues() throws Exception {
+        return scenarioDataContainer.getValues(excludedStatusesList);
+    }
+
+    @SuppressWarnings("unchecked")
+    public List<String> getAnotherExcludedStatusesValues() throws Exception {
+        return scenarioDataContainer.getValues(secondExcludedStatusesList);
+    }
+
+    public void clickCloseButton() {
+        waits.waitForElementToBeClickableAndClick(closeButton);
     }
 }
