@@ -113,7 +113,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @TESTAUTOAI-325-1
   @AXAGC-324
   @R-448
-    #we are escalating alert before we check if it is escalated
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
     When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu
@@ -141,7 +140,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that alert is assigned to user "test_coe_investigator" in database
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that following sections are present on WLM Alert Details page:
-    And I assert that following sections are present on Customer Operations Personal page:
       | Assemble and View Alert Information |
       | Key Actions                         |
       | Matches List                        |
