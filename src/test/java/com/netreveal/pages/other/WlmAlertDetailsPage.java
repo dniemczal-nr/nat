@@ -17,7 +17,6 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return new WlmAlertDetailsPage().get();
     }
 
-
     @FindBy(id = "WLM_BatchAlert_Actions_EimInt_v47tab")
     private WebElement keyActionsTab;
 
