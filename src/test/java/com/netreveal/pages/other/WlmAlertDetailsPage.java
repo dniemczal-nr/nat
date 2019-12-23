@@ -17,6 +17,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return new WlmAlertDetailsPage().get();
     }
 
+
     @FindBy(id = "WLM_BatchAlert_Actions_EimInt_v47tab")
     private WebElement keyActionsTab;
 
@@ -44,6 +45,21 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     @FindBy(id = "AXA_GC__uCloseSingleAlert(New)_spanicon")
     private WebElement closeButton;
+
+    @FindBy(id = "outerSectionEIM_AssembleViewAlertInformation")
+    private WebElement alertInformationSection;
+
+    @FindBy(id = "outerSectionWLM_AlertKeyInformation_ScoreDetails_EimInt_v47")
+    private WebElement subjectDetailsSection;
+
+    @FindBy(id = "outerSectionWLM_Compare_WPDetails_GenericList_EimInt_v47")
+    private WebElement watchpersonDetailsSection;
+
+    @FindBy(id = "outerSectionWLM_AlertKeyInformation_ScoreDetails_EimInt_v47")
+    private WebElement scoreDetailsSection;
+
+    @FindBy(id = "outerSectionWLM_BatchMatchResult_ListMatches_Limited_EimInt_v47")
+    private WebElement matchesListSection;
 
     private CommonNetRevealPage commonNetRevealPage;
 
@@ -191,5 +207,24 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickCloseButton() {
         waits.waitForElementToBeClickableAndClick(closeButton);
+    }
+
+    public boolean isSectionPresent(String sectionName) {
+        switch (sectionName) {
+            case "Assemble and View Alert Information":
+                return utils.isElementPresent(alertInformationSection);
+            case "Key Actions":
+                return utils.isElementPresent(keyActionsSection);
+            case "Subject Details":
+                return utils.isElementPresent(subjectDetailsSection);
+            case "Watchperson Details":
+                return utils.isElementPresent(watchpersonDetailsSection);
+            case "Matches List":
+                return utils.isElementPresent(matchesListSection);
+            case "Score Details":
+                return utils.isElementPresent(scoreDetailsSection);
+            default:
+                return false;
+        }
     }
 }
