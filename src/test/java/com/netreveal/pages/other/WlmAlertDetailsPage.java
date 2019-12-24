@@ -127,11 +127,11 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public void saveAlertIdValue() {
-        System.out.println("AlertID: " + getAlertIdFromHeader());
         scenarioDataContainer.putValue(alertId, getAlertIdFromHeader());
     }
 
     public String getAlertIdFromHeader() {
+        waits.waitForElementVisibility(getHeader());
         String[] splitedHeader = getHeader().getText().split(": ");
         String lastPartOfSplittedHeader =  splitedHeader[splitedHeader.length - 1];
         String alertId;
