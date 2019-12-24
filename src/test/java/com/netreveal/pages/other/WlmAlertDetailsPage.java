@@ -39,7 +39,8 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
             + "//tr[contains(@id, 'HeaderRow')]")
     private WebElement allMatchesHeaderRow;
 
-    @FindBy(id = "WLM__uBatchAlertDisprove(New)_v46_EimInt_spanicon")
+    @FindBy(xpath = "//span[@id = 'WLM__uBatchAlertDisprove(New)_v46_EimInt_spanicon' "
+            + "or @id = 'AXA_GC__uDisprove(Escalated)_spanicon']")
     private WebElement disproveButton;
 
     @FindBy(id = "AXA_GC__uCloseSingleAlert(New)_spanicon")
@@ -59,6 +60,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     @FindBy(id = "outerSectionWLM_BatchMatchResult_ListMatches_Limited_EimInt_v47")
     private WebElement matchesListSection;
+
+    @FindBy(id = "WLM_SelectReasonAndComment_GetNext__EIM__GetNextAlert__1")
+    private WebElement stayOnThisAlertRadioButton;
 
     private CommonNetRevealPage commonNetRevealPage;
 
@@ -92,6 +96,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
                 "//tr[contains(@id, 'WLM_BatchMatchResult')]"));
         List<WebElement> individualScoreDetailsMatchesXpath = driver.findElements(By.xpath(
                 "//tr[contains(@id, 'WLM_AlertKeyInformation_ScoreDetails')]"));
+
         if (allMatchesRowsXpath.size() == 1 && individualScoreDetailsMatchesXpath.size() == 1) {
             waits.waitForElementToBeClickableAndClick(disproveButton);
             performDisproveWorkflow();
@@ -114,9 +119,13 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     private void performDisproveWorkflow() {
-        String commentFieldOnExcludeWorkflowXpath = "//textarea[contains(@id, 'ExcludeReasonComment')]";
+        String commentFieldOnExcludeWorkflowXpath = "//textarea[contains(@id, 'ExcludeReasonComment') "
+                + "or contains(@id, 'WLM_SelectReasonAndComment_GetNext__EIM_Comment')]";
         WebElement commentField = driver.findElement(By.xpath(commentFieldOnExcludeWorkflowXpath));
         commentField.sendKeys("auto test");
+        if (utils.isElementPresent(stayOnThisAlertRadioButton)) {
+            stayOnThisAlertRadioButton.click();
+        }
         waits.waitForElementToBeClickableAndClick(By.id("Save_spanicon"));
     }
 
@@ -133,10 +142,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     public String getAlertIdFromHeader() {
         waits.waitForElementVisibility(getHeader());
         String[] splitedHeader = getHeader().getText().split(": ");
-        String lastPartOfSplittedHeader =  splitedHeader[splitedHeader.length - 1];
+        String lastPartOfSplittedHeader = splitedHeader[splitedHeader.length - 1];
         String alertId;
         if (lastPartOfSplittedHeader.contains("-")) {
-            String[] alertIdWithName =  lastPartOfSplittedHeader.split(" - ");
+            String[] alertIdWithName = lastPartOfSplittedHeader.split(" - ");
             alertId = alertIdWithName[0];
         } else {
             alertId = lastPartOfSplittedHeader;
