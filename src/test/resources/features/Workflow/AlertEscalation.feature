@@ -48,20 +48,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
-  @TESTAUTOAI-320
-  @AXAGC-319
-  @R-446
-  Scenario: As a CoE Alert Analyst I want to have access to alerts which should be investigated in the first place
-    When I log into NetReveal as "test_coe_investigator"
-    And I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I save alert identifier value for opened alert on WLM Alert Details page
-    And I assert that alert is assigned to user "test_coe_investigator" in database
-    When I am on Main Menu
-    And I am logging out
-
-  @EnterTheDragon
   @TESTAUTOAI-333
   @AXAGC-320
   @R-444
@@ -112,7 +98,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @EnterTheDragon
   @TESTAUTOAI-325-1
   @AXAGC-324
-  @R-448
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
     When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu
@@ -146,5 +131,37 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Score Details                       |
       | Subject Details                     |
       | Watchperson Details                 |
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-324-2
+  @AXAGC-325
+  Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I am entering a comment "Test1" and submitting on Assign Alert workflow
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    And I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-324-2
+  @AXAGC-325
+  @R-449
+  Scenario: As a CoE Alert Analyst I want to mark false-positive WLM alerts as part of my investigation
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I select all matches and click on Exclude button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Disproved" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
