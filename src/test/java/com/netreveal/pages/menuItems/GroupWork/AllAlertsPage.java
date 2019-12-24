@@ -497,7 +497,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (checkIfAlertsAreFound(numberOfAlerts)) {
             for (int i = 1; i <= numberOfAlerts; i++) {
                 WebElement rowXpath = driver.findElement(
-                        By.xpath("(//a/ancestor::td[@class = ' ALERT_IDENTIFIER'])[" + i + "]/a"));
+                        By.xpath("(//a/ancestor::td[contains(@class, 'ALERT_IDENTIFIER')])[" + i + "]/a"));
                 alertIds.add(rowXpath.getText());
             }
             scenarioDataContainer.putValue(alertId, alertIds);
@@ -665,6 +665,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private void processingWait() {
         try {
             waits.waitForElementVisibility(processingField);
+        } catch (Exception ignore) {
+            //ignore
         } finally {
             waits.waitForElementInvisibility(processingField);
         }

@@ -557,11 +557,6 @@ public class StepDefs {
                 wlmAlertDetailsPage.getAlertIdFromHeader())).isEmpty();
     }
 
-    @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
-    public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
-        assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
-    }
-
     @Then("^I save alert identifier value for opened alert on WLM Alert Details page$")
     public void iSaveAlertIdentifierValueForOpenedAlertOnWlmFAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
@@ -577,6 +572,11 @@ public class StepDefs {
     @Then("^I assert that workflow action is completed successfully on WLM Alert Details page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnWlmAlertDetailsPage() {
         assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
+    }
+
+    @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
+    public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
+        assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
     }
 
     @Then("^I assert that alert is assigned to user \"(.*)\" in database$")
@@ -595,5 +595,32 @@ public class StepDefs {
     public void iAssertThatButtonIsOnWlmAlertDetailsPage(String buttonName)  {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.isButtonAvailable(buttonName)).isTrue();
+    }
+
+    @When("^I save Excluded statuses for All Matches and Individual Score Details on WLM Alert Details page$")
+    public void iSaveExcludedStatusesForAllMatchesAndIndividualScoreDetailsOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.saveExcludedStatuses();
+    }
+
+    @When("^I click Close button on WLM Alert Details page$")
+    public void iClickCloseButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickCloseButton();
+    }
+
+    @Then("^I assert that Excluded statuses are unchanged on WLM Alert Details page$")
+    public void iAssertThatExcludedStatusesAreUnchangedOnWlmAlertDetailsPage() throws Exception {
+        wlmAlertDetailsPage.saveExcludedStatusesOnceAgain();
+        List<String> excludedStatusesValues = wlmAlertDetailsPage.getExcludedStatusesValues();
+        List<String> anotherExcludedStatusesValues = wlmAlertDetailsPage.getAnotherExcludedStatusesValues();
+        assertThat(excludedStatusesValues.equals(anotherExcludedStatusesValues)).isTrue();
+    }
+
+    @Then("^I assert that following sections are present on WLM Alert Details page:$")
+    public void iAssertThatFollowingSectionsArePresentOnWlmAlertDetailsPage(DataTable dataTable) {
+        List<String> sectionsList = dataTable.asList(String.class);
+        for (String section : sectionsList) {
+            assertThat(wlmAlertDetailsPage.isSectionPresent(section)).isTrue();
+        }
     }
 }
