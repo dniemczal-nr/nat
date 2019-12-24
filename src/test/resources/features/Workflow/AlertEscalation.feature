@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-319" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TESTAUTOAI-331" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -146,5 +146,24 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Score Details                       |
       | Subject Details                     |
       | Watchperson Details                 |
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-331
+  @AXAGC-326
+  @R-448
+  Scenario: As a CoE Alert Investigator I want to close WLM alerts as part of my investigation without excluding any alert matches
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    Then I assert that alert is assigned to user "test_coe_investigator" in database
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    When I click Close button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Closed" on WLM Alert Details page
+    And I assert that Excluded statuses are unchanged on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
