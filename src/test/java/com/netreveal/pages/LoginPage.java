@@ -26,6 +26,12 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = ("//button[@title='Search']"))
     private WebElement searchButton;
 
+    @FindBy(xpath = "//span[contains(text(), 'Ok')]")
+    private WebElement licenceOk;
+
+    @FindBy(xpath = "//span[@class='noticetext']")
+    private WebElement licenceNoticeText;
+
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
 
@@ -53,6 +59,9 @@ public class LoginPage extends BasePage<LoginPage> {
         loginButton.click();
         if (utils.isElementPresent(warning) && warning.isDisplayed()) {
             System.out.println("Login Failed.");
+        }
+        if (utils.isElementPresent(licenceNoticeText)) {
+            licenceOk.click();
         }
     }
 }
