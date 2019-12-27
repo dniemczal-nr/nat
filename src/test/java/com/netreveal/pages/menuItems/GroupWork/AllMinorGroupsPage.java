@@ -14,7 +14,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//select[contains(@id, \"EIM_SearchCase_1__DOMAIN_ID\")]")
+    @FindBy(xpath = "//select[contains(@id, \"DOMAIN_ID\")]")
     private WebElement typeSubTypeDropDown;
 
     @FindBy(id = "EIM_SearchMinorGroup__EIM_SearchMinorGroupName")

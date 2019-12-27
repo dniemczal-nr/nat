@@ -29,8 +29,10 @@ Feature: NetReveal sanity tests - Aml Suspicious Activity Case
     Then I assert that Case is assigned to "admin lastname"
     When In Key Actions section I click on "Link to a New Minor Group" button on Case Details screen
     And I create a new Minor Group with following data:
-      | field | value          |
-      | Name  | testMinorGroup |
+      | field             | value                     |
+      | Name              | testMinorGroup            |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I provide and submit a search criteria on All Minor Groups screen:

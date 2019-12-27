@@ -2,8 +2,6 @@ package com.netreveal.support;
 
 import org.openqa.selenium.WebElement;
 
-import java.util.Optional;
-
 public class CreateMinorGroup {
 
     private String name;
@@ -12,11 +10,11 @@ public class CreateMinorGroup {
 
     void setValues(String field, String value) {
         switch (field) {
-            case "Type/Sub-Type":
-                typeSubType = value;
-                break;
             case "Name":
                 name = value;
+                break;
+            case "Type/Sub-Type":
+                typeSubType = value;
                 break;
             case "Organization Unit":
                 organizationUnit = value;
@@ -27,15 +25,15 @@ public class CreateMinorGroup {
     }
 
     public String getTypeSubType() {
-        return Optional.ofNullable(typeSubType).orElse("");
+        return typeSubType;
     }
 
     public String getName() {
-        return Optional.ofNullable(name).orElse("");
+        return name;
     }
 
     public String getOrganizationUnit() {
-        return Optional.ofNullable(organizationUnit).orElse("");
+        return organizationUnit;
     }
 
     public void fillTextField(WebElement field, String text) {

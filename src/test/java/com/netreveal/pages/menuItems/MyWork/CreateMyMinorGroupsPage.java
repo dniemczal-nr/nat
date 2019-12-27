@@ -11,16 +11,16 @@ public class CreateMyMinorGroupsPage extends CommonNetRevealPage<CreateMyMinorGr
         return new CreateMyMinorGroupsPage().get();
     }
 
-    @FindBy(xpath = "//textarea[contains(@id, \"EIM_CreateMinorGroupDetails_1__EIM_CreateMinorGroupDetails_Name\")]")
+    @FindBy(xpath = "//*[contains(@id,\"EIM_CreateMinorGroupDetails_Name\")]")
     private WebElement nameBox;
 
-    @FindBy(xpath = "//select[contains(@name, \"ORGUNIT\")}")
+    @FindBy(xpath = "//select[contains(@id,\"ORGUNIT\")]")
     private WebElement organizationUnitDropdown;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(id = "Save")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//select[contains(@name,\"DOMAIN_ID\")]")
+    @FindBy(xpath = "//select[contains(@id,\"TYPE\")]")
     private WebElement typeSubTypeDropDown;
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
