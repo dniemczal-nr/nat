@@ -46,6 +46,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "AXA_GC__uCloseSingleAlert(New)_spanicon")
     private WebElement closeButton;
 
+    @FindBy(id = "WLM__uAlertAssign_EimInt_spanicon")
+    private WebElement assignButton;
+
     @FindBy(id = "outerSectionEIM_AssembleViewAlertInformation")
     private WebElement alertInformationSection;
 
@@ -64,6 +67,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "WLM_SelectReasonAndComment_GetNext__EIM__GetNextAlert__1")
     private WebElement stayOnThisAlertRadioButton;
 
+    @FindBy(id = "AXA_GC__uAlertEscalatedRequestInfo_spanicon")
+    private WebElement requestInformationButton;
+
     private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
@@ -72,6 +78,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickEscalateButton() {
         waits.waitForElementToBeClickableAndClick(escalateButton);
+    }
+
+    public void clickRequestInformationButton() {
+        waits.waitForElementToBeClickableAndClick(requestInformationButton);
     }
 
     public boolean isWorkflowActionSuccessPresent() {
@@ -217,6 +227,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         waits.waitForElementToBeClickableAndClick(closeButton);
     }
 
+    public void clickAssignButton() {
+        waits.waitForElementToBeClickableAndClick(assignButton);
+    }
     public boolean isSectionPresent(String sectionName) {
         switch (sectionName) {
             case "Assemble and View Alert Information":

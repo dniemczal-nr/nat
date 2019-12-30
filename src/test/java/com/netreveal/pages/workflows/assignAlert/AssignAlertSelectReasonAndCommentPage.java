@@ -9,7 +9,7 @@ public class AssignAlertSelectReasonAndCommentPage extends CommonNetRevealPage<A
         return new AssignAlertSelectReasonAndCommentPage().get();
     }
 
-    @FindBy (id = "EIM_ReasonAndCommentEdit_1__EIM_Comment_2")
+    @FindBy (xpath = "//textarea['EIM_ReasonAndCommentEdit']")
     private WebElement commentField;
 
     @FindBy (id = "Save_spanicon")

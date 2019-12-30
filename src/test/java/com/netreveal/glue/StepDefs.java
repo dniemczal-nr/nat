@@ -467,8 +467,8 @@ public class StepDefs {
         assignAlertFindUserPage.findAndSelectUser(nameOfUser);
     }
 
-    @When("^I am entering a comment \"(.*)\" and submitting on Assign Alert workflow$")
-    public void iAmEnteringACommentAndSubmittingOnAssignAlertWorkflow(String text) {
+    @When("^I enter a comment \"(.*)\" and submitting on Action Comment Section$")
+    public void iEnterACommentAndSubmittingOnActionCommentSection(String text) {
         assignAlertSelectReasonAndCommentPage =
                 AssignAlertSelectReasonAndCommentPage.initAssignAlertSelectReasonAndCommentPage();
         assignAlertSelectReasonAndCommentPage.enterCommentAndClickSaveButton(text);
@@ -545,7 +545,7 @@ public class StepDefs {
         assertThat(wlmAlertDetailsPage.isKeyActionSectionPresent()).isTrue();
     }
 
-    @Then("^I click Escalate button on WLM Alert Details page$")
+    @When("^I click Escalate button on WLM Alert Details page$")
     public void iClickEscalateButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickEscalateButton();
     }
@@ -622,5 +622,15 @@ public class StepDefs {
         for (String section : sectionsList) {
             assertThat(wlmAlertDetailsPage.isSectionPresent(section)).isTrue();
         }
+    }
+
+    @When("^I click Request Information button on WLM Alert Details page$")
+    public void iClickRequestInformationButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickRequestInformationButton();
+    }
+
+    @When("^I click Assign button on WLM Alert Details page$")
+    public void iClickAssignButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickAssignButton();
     }
 }
