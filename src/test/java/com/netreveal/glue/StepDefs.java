@@ -82,31 +82,30 @@ public class StepDefs {
         switch (userType) {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                        Config.getUserDataAdminPassword());
+                        Config.getUserDataAdminPassword(), 3);
                 break;
             case "amlinvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword());
+                        Config.getUserDataAmlInvestigatorPassword(), 3);
                 break;
             case "WLM Real-Time L1 Investigator (4-eyes ON)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
-                        Config.getUserDataWlmRtL1Investigator4EyesOnPassword());
+                        Config.getUserDataWlmRtL1Investigator4EyesOnPassword(), 3);
                 break;
             case "WLM Real-Time L1 Investigator (4-eyes OFF)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOffUsername(),
-                        Config.getUserDataWlmRtL1Investigator4EyesOffPassword());
+                        Config.getUserDataWlmRtL1Investigator4EyesOffPassword(), 3);
                 break;
             case "WLM Real-Time L1 Investigator 4-eyes Required":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesRequiredUsername(),
-                        Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword());
+                        Config.getUserDataWlmRtL1Investigator4EyesRequiredPassword(), 3);
                 break;
             case "WLM Real-Time L1 Supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
-                        Config.getUserDataWlmRtL1SupervisorPassword());
+                        Config.getUserDataWlmRtL1SupervisorPassword(), 3);
                 break;
             default:
-                System.out.println("Enter the correct user type: [admin, amlinvestigator]");
-                break;
+                throw new IllegalArgumentException("Enter the correct user type: [admin, amlinvestigator]");
         }
     }
 
