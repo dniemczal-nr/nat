@@ -17,6 +17,7 @@ public class DatabaseConnection {
         config.setJdbcUrl(getDBConnectString());
         config.setUsername(getDBUserName());
         config.setPassword(getDBPassword());
+        config.setDriverClassName("oracle.jdbc.OracleDriver");
         dataSource = new HikariDataSource(config);
     }
 
