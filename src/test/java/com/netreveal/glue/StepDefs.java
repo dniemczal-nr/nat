@@ -8,6 +8,7 @@ import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
 import com.netreveal.pages.menuItems.GroupWork.*;
 import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
+import com.netreveal.pages.menuItems.MyWork.CreateCasePage;
 import com.netreveal.pages.menuItems.MyWork.CreateMyMinorGroupsPage;
 import com.netreveal.pages.menuItems.MyWork.MyActiveAlertsPage;
 import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
@@ -67,6 +68,7 @@ public class StepDefs {
     private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private CaseDetailsPage caseDetailsPage;
+    private CreateCasePage createCasePage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1093,7 +1095,8 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport.setCreateCase(list);
         allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.fillCreateNewCaseFields(simpleSupport.getCreateCase());
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateNewCaseFields(simpleSupport.getCreateCase());
     }
 
     @When("^In Key Actions section I click on \"(.*)\" button on Case Details screen$")

@@ -2,11 +2,9 @@ package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllCases;
-import com.netreveal.support.CreateCase;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -23,15 +21,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//select[contains(@name, \"ORGUNIT_ID\")]")
     private WebElement organizationUnitDropDown;
-
-    @FindBy(xpath = "//select[contains(@name, \"ORGANIZATION_UNIT\")]")
-    private WebElement createCaseOrganizationUnitDropDown;
-
-    @FindBy(id = "EIM_CreateCase_1__EIM_NameCreateCase")
-    private WebElement createCaseName;
-
-    @FindBy(id = "EIM_CreateCase_1__EIM_DescriptionCreateCase")
-    private WebElement createCaseDescription;
 
     @FindBy(xpath = "//a[contains(@id, \"EIM_SearchCase_1__EIM_SearchOtherAttributes\")]")
     private WebElement supplementaryAttributesLabel;
@@ -93,30 +82,16 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[@class = \"fg-button ui-button ui-state-default previous ui-state-disabled\"]")
     private WebElement previousPageDisabled;
 
-    @FindBy(id = "AML__CreateCaseStep2_v32__AML__DueDate_Edit_v32")
-    private WebElement createCaseReason;
-
-    @FindBy(id = "Save_spanicon")
-    private WebElement saveButton;
-
-    @FindBy(id = "Continue_spanicon")
-    private WebElement continueButton;
-
     public void clickSearch() {
         searchButton.click();
-    }
-
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
     }
 
     public void fillAllCasesFields(AllCases allCases) {
         waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
         waits.waitForElementVisibility(typeSubTypeDropDown);
-        selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
+        utils.selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
         utils.fillTextField(createdBetweenFromTextbox, allCases.getCreatedBetweenFrom());
-        selectElementByVisibleText(statusDropDown, allCases.getStatus());
+        utils.selectElementByVisibleText(statusDropDown, allCases.getStatus());
     }
 
     private boolean isCaseUnlocked(WebElement row) {
@@ -163,16 +138,5 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void goToCreateNewCase() {
         waits.waitForElementToBeClickableAndClick(createNewCaseButtonToolbar);
-    }
-
-    public void fillCreateNewCaseFields(CreateCase createCase) {
-        waits.waitForElementVisibility(typeSubTypeDropDown);
-        selectElementByVisibleText(createCaseOrganizationUnitDropDown, createCase.getOrgUnit());
-        selectElementByVisibleText(typeSubTypeDropDown, createCase.getTypeSubType());
-        utils.fillTextField(createCaseName, createCase.getName() + (System.currentTimeMillis()));
-        utils.fillTextField(createCaseDescription, createCase.getDescription());
-        continueButton.click();
-        waits.waitForElementVisibility(createCaseReason);
-        saveButton.click();
     }
 }
