@@ -7,7 +7,6 @@
 @NetRevealSanity
 @P1
 
-
 Feature: 26 Case Details Screen
   Background:
     Given I open NetReveal Environment
