@@ -10,8 +10,8 @@ public class CreateMyMinorGroupsPage extends CommonNetRevealPage<CreateMyMinorGr
         return new CreateMyMinorGroupsPage().get();
     }
 
-    @FindBy(xpath = "//*[contains(@id,\"EIM_CreateMinorGroupDetails_Name\")]")
-    private WebElement nameBox;
+    @FindBy(xpath = "//input[contains(@id,\"EIM_CreateMinorGroupDetails_Name\")]")
+    private WebElement groupName;
 
     @FindBy(xpath = "//select[contains(@id,\"ORGUNIT\")]")
     private WebElement organizationUnitDropdown;
@@ -25,7 +25,7 @@ public class CreateMyMinorGroupsPage extends CommonNetRevealPage<CreateMyMinorGr
     public void fillCreateMinorGroupFields(CreateMinorGroup createMinorGroup) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(typeSubTypeDropDown, createMinorGroup.getTypeSubType());
-        utils.fillTextField(nameBox, createMinorGroup.getName());
+        utils.fillTextField(groupName, createMinorGroup.getName());
         utils.selectElementByVisibleText(organizationUnitDropdown, createMinorGroup.getOrganizationUnit());
         saveButton.click();
     }

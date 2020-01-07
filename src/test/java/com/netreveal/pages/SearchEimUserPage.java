@@ -9,7 +9,7 @@ public class SearchEimUserPage extends CommonNetRevealPage<SearchEimUserPage> {
         return new SearchEimUserPage().get();
     }
 
-    @FindBy(xpath = "//*[contains(@id, \"searchEIMUser_userName\")]")
+    @FindBy(xpath = "//input[contains(@id, \"searchEIMUser_userName\")]")
     private WebElement searchUserName;
 
     @FindBy(id = "Search_spanicon")

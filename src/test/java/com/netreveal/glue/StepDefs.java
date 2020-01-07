@@ -1088,7 +1088,7 @@ public class StepDefs {
     }
 
     @When("^I go to EIM: Create Case to create a new Case:$")
-    public void iGoToEIMCreateCasetoCreateANewCase(DataTable dataTable) {
+    public void iGoToEimCreateCaseToCreateANewCase(DataTable dataTable) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.goToCreateNewCase();
         simpleSupport = new SimpleSupport();
