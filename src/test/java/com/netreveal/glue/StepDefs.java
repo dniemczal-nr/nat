@@ -1496,4 +1496,22 @@ public class StepDefs {
     public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String assignment) {
         assertThat(allAlertsPage.getAssignment().contains(assignment));
     }
+
+    @When("^I am updating description area with text on Alert Details Page$")
+    public void iAmUpdatingDescriptionAreaWithTextOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillDescriptionField();
+    }
+
+    @Then("^I assert that description area contains text entered during the edition on Alert Details Page$")
+    public void iAssertThatDescriptionAreaContainsTextEnteredDuringTheEditionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isTextEnteredDuringEditionPresent()).isTrue();
+    }
+
+    @Then("^I assert that I can not Update Alert on Alert Details Page$")
+    public void iAssertThatICanNotUpdateAlertOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isUpdateAlertDetailsButtonPresent()).isFalse();
+    }
 }

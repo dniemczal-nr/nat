@@ -185,7 +185,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//img[@class=\"SectionDivider\"]")
     private WebElement peopleAndDatesSection;
 
+    @FindBy(xpath = "//textarea[@id=\"AML__ManualAlertDetails_v32__AML__AlertDescription_Edit_v32\"]")
+    private WebElement descriptionField;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
+    private WebElement updateAlertDetailsButton;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
+
+    private String editText = "BEAST edit";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -493,5 +501,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isAppropriateAssignmentPresent(String assignment) {
         String path = "//td[@class=\"sectionDetailRow  row-9 col-1  \"]/span[contains(text(),'" + assignment + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void fillDescriptionField() {
+        descriptionField.sendKeys(editText);
+        waits.waitForElementToBeClickableAndClick(updateAlertDetailsButton);
+    }
+
+    public boolean isTextEnteredDuringEditionPresent() {
+        String updatedDescriptionFieldPath = "//textarea[contains(text(),'" + editText + "')]";
+        return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
+    }
+
+    public boolean isUpdateAlertDetailsButtonPresent() {
+        return utils.isElementPresent(updateAlertDetailsButton);
     }
 }
