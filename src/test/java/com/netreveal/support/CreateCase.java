@@ -1,7 +1,5 @@
 package com.netreveal.support;
 
-import org.openqa.selenium.WebElement;
-
 import java.util.Optional;
 
 public class CreateCase {
@@ -44,13 +42,5 @@ public class CreateCase {
 
     public String getName() {
         return name;
-    }
-
-    public void fillTextField(WebElement field, String text) {
-        if (!text.isEmpty()) {
-            field.clear();
-            field.click();
-            field.sendKeys(text);
-        }
     }
 }

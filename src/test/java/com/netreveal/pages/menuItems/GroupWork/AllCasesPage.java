@@ -115,7 +115,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
         waits.waitForElementVisibility(typeSubTypeDropDown);
         selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
-        allCases.fillTextField(createdBetweenFromTextbox, allCases.getCreatedBetweenFrom());
+        utils.fillTextField(createdBetweenFromTextbox, allCases.getCreatedBetweenFrom());
         selectElementByVisibleText(statusDropDown, allCases.getStatus());
     }
 
@@ -169,8 +169,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         selectElementByVisibleText(createCaseOrganizationUnitDropDown, createCase.getOrgUnit());
         selectElementByVisibleText(typeSubTypeDropDown, createCase.getTypeSubType());
-        createCase.fillTextField(createCaseName, createCase.getName() + (System.currentTimeMillis()));
-        createCase.fillTextField(createCaseDescription, createCase.getDescription());
+        utils.fillTextField(createCaseName, createCase.getName() + (System.currentTimeMillis()));
+        utils.fillTextField(createCaseDescription, createCase.getDescription());
         continueButton.click();
         waits.waitForElementVisibility(createCaseReason);
         saveButton.click();

@@ -1,7 +1,5 @@
 package com.netreveal.support;
 
-import org.openqa.selenium.WebElement;
-
 import java.util.Optional;
 
 public class AllMinorGroups {
@@ -36,13 +34,5 @@ public class AllMinorGroups {
 
     public String getName() {
         return Optional.ofNullable(name).orElse("");
-    }
-
-    public void fillTextField(WebElement field, String text) {
-        if (!text.isEmpty()) {
-            field.clear();
-            field.click();
-            field.sendKeys(text);
-        }
     }
 }

@@ -1,7 +1,5 @@
 package com.netreveal.support;
 
-import org.openqa.selenium.WebElement;
-
 import java.util.Optional;
 
 public class AllCases {
@@ -35,13 +33,5 @@ public class AllCases {
 
     public String getStatus() {
         return Optional.ofNullable(status).orElse("");
-    }
-
-    public void fillTextField(WebElement field, String text) {
-        if (!text.isEmpty()) {
-            field.clear();
-            field.click();
-            field.sendKeys(text);
-        }
     }
 }

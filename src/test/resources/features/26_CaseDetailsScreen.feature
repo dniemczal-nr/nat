@@ -1,20 +1,21 @@
-#mvn clean verify -Dtags="@AmlCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@26" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ignore
 @Aml
-@AmlCase
+@CaseDetailsScreen
 @NetReveal
 @NetRevealSanity
 @NoWLM
 @P1
-Feature: NetReveal sanity tests - Aml Suspicious Activity Case
+
+Feature: 26 Case Details Screen
 
   Background:
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
 
-  Scenario:
+  Scenario: 26-1 Link an AML - Suspicious Activity case to a New Minor Group
     When I open menu item: "Group Work->All Cases"
     And I go to EIM: Create Case to create a new Case:
       | field             | value                     |

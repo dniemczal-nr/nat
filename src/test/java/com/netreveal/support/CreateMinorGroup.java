@@ -1,7 +1,5 @@
 package com.netreveal.support;
 
-import org.openqa.selenium.WebElement;
-
 public class CreateMinorGroup {
 
     private String name;
@@ -34,13 +32,5 @@ public class CreateMinorGroup {
 
     public String getOrganizationUnit() {
         return organizationUnit;
-    }
-
-    public void fillTextField(WebElement field, String text) {
-        if (!text.isEmpty()) {
-            field.clear();
-            field.click();
-            field.sendKeys(text);
-        }
     }
 }

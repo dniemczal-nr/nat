@@ -1,7 +1,6 @@
 package com.netreveal.pages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -24,20 +23,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class, \"pairRight fieldspan_AML__AssignedTo\")]")
     private WebElement assignedTo;
-
-    public void maximizeSection(String section) {
-        section = section.toLowerCase();
-        switch (section) {
-            case "key actions":
-                utils.maximiseSection(keyActionsSection);
-                break;
-            case "case details":
-                utils.maximiseSection(caseDetailsSection);
-                break;
-            default:
-                throw new InvalidArgumentException("Can't find section to maximize");
-        }
-    }
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(keyActionsSection);

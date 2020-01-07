@@ -4,7 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CreateMinorGroup;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 public class CreateMyMinorGroupsPage extends CommonNetRevealPage<CreateMyMinorGroupsPage> {
     public static CreateMyMinorGroupsPage initCreateMyMinorGroupsPage() {
@@ -23,16 +22,11 @@ public class CreateMyMinorGroupsPage extends CommonNetRevealPage<CreateMyMinorGr
     @FindBy(xpath = "//select[contains(@id,\"TYPE\")]")
     private WebElement typeSubTypeDropDown;
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
-    }
-
     public void fillCreateMinorGroupFields(CreateMinorGroup createMinorGroup) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
-        selectElementByVisibleText(typeSubTypeDropDown, createMinorGroup.getTypeSubType());
-        createMinorGroup.fillTextField(nameBox, createMinorGroup.getName());
-        selectElementByVisibleText(organizationUnitDropdown, createMinorGroup.getOrganizationUnit());
+        utils.selectElementByVisibleText(typeSubTypeDropDown, createMinorGroup.getTypeSubType());
+        utils.fillTextField(nameBox, createMinorGroup.getName());
+        utils.selectElementByVisibleText(organizationUnitDropdown, createMinorGroup.getOrganizationUnit());
         saveButton.click();
     }
 }

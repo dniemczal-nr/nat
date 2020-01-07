@@ -34,8 +34,8 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     public void fillAllMinorGroupFields(AllMinorGroups allMinorGroups) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         selectElementByVisibleText(typeSubTypeDropDown, allMinorGroups.getTypeSubType());
-        allMinorGroups.fillTextField(ageInDaysTo, allMinorGroups.getAgeInDaysTo());
-        allMinorGroups.fillTextField(nameBox, allMinorGroups.getName());
+        utils.fillTextField(ageInDaysTo, allMinorGroups.getAgeInDaysTo());
+        utils.fillTextField(nameBox, allMinorGroups.getName());
         searchButton.click();
     }
 }
