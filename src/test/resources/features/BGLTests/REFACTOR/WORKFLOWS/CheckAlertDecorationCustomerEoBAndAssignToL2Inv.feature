@@ -13,13 +13,12 @@ Feature: Check alert decoration rule for customer who is empolyee of a bank and 
     Given I open NetReveal Environment
 
   Scenario: L2 Investigator, 'assign to me' alert (ca sensitive,EoB customer)
-    When I log into NetReveal as "demo.l2investigatoremployee"
+    When I log into NetReveal as "demo.l2investigatorcommercial"
     And I find in database alert:
       | Assigned to                   | Tech L2 Investigator |
-      | Org Unit                      | Employee             |
-      | Employee of bank              | Yes                  |
-      | Type/sub-type                 | CA - Sensitive       |
-      | Fs flag                       | No                   |
+      | Org Unit                      | Commercial           |
+      | Employee of bank              | No                   |
+      | Fs flag                       | Yes                  |
       | customer has any ongoing case | No                   |
       | Status                        | Escalated            |
     And I am on Main Menu

@@ -498,14 +498,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return selectTheFirstAlertOnWorkloadL1Tab();
     }
 
-    public String selectTheFirstAlertOnMyActiveAlertsTab() throws Exception {
+    public String selectTheAlertOnMyActiveAlertsTab(String alertId) throws Exception {
         waits.waitForElementVisibility(myActiveAlertsTabBody);
-        List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a"));
+        List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a[contains(text(),'"
+                + alertId + "')]"));
         if (alerts.isEmpty()) {
             throw new Exception("Exception: "
                     + "My Active Alerts table contains no alerts or the program couldn't find any!");
         }
-        String alertId = alerts.get(0).getText();
+        alertId = alerts.get(0).getText();
         alerts.get(0).click();
         return alertId;
     }
@@ -545,11 +546,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public String selectAlertFromMyActiveAlerts(String alertId) throws Exception {
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
-        myActiveAlertsAlertIdInputSearch.clear();
-        if (myActiveAlertsAlertIdInputSearch.getText().isEmpty()) {
-            myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
-        }
-        return selectTheFirstAlertOnMyActiveAlertsTab();
+        myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
+        return selectTheAlertOnMyActiveAlertsTab(alertId);
     }
 
     public String selectTheFirstAlertFromNewEscalatedAlertsL2Tab() throws Exception {

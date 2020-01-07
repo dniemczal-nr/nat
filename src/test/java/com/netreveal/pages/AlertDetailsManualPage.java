@@ -32,6 +32,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__TypeSubType_RO_v32')]")
     private WebElement alertTypeSubtype;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__OrgUnit_RO_v32 ')]")
+    private WebElement alertOrgUnit;
+
     @FindBy(id = "AML__ManualAlertDetails_v32__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
@@ -408,6 +411,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     break;
                 case "type/sub-type":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertTypeSubtype, expectedData.get(key));
+                    break;
+                case "org unit":
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertOrgUnit, expectedData.get(key));
                     break;
                 case "rapat flag":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertRapatFlag, expectedData.get(key));
