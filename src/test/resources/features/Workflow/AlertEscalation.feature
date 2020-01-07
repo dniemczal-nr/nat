@@ -73,7 +73,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
     When I click Escalate button on WLM Alert Details page
-    And I am entering a comment "Test1" and submitting on Assign Alert workflow
+    And I enter a comment "Test1" and submitting on Action Comment Section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
@@ -105,7 +105,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
     When I click Escalate button on WLM Alert Details page
-    And I am entering a comment "Test1" and submitting on Assign Alert workflow
+    And I enter a comment "Test1" and submitting on Action Comment Section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
@@ -144,7 +144,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
     When I click Escalate button on WLM Alert Details page
-    And I am entering a comment "Test1" and submitting on Assign Alert workflow
+    And I enter a comment "Test1" and submitting on Action Comment Section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
