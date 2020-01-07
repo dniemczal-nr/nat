@@ -230,6 +230,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     public void clickAssignButton() {
         waits.waitForElementToBeClickableAndClick(assignButton);
     }
+    
     public boolean isSectionPresent(String sectionName) {
         switch (sectionName) {
             case "Assemble and View Alert Information":
