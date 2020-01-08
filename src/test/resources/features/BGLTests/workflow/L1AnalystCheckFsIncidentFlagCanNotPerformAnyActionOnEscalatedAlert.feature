@@ -7,35 +7,37 @@
 @BGL
 @workflow
 @todo
-  #todo: wkow - weryfikacja i poprawka
+#  wkow to refactor
 
-Feature: L1 Analyst, check Fs Incident flag, can not perform any action
-  Alert requirements for EBE000407-213: CA Sensitive, customer has no ongoing case customer case,
-  no Fs incident customer, no employee of the bank customer(noEOB customer)
-  Alert requirements for EBE000407-214: CA Sensitive, customer has no ongoing case customer case,
-  no Fs incident customer, employee of the bank customer(EoB customer)
-  Alert requirements for EBE000407-218: CA Non Sensitive, customer has no ongoing case customer case,
-  no Fs incident customer,no employee of the bank customer(noEOB customer)
+
+Feature: Check that L1 Analyst can not perform any action on escalated automated alert (Customers Fs Flag set to Yes)
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: L1 Analyst, check ca sensitive alert properties,fs flag and L1 can not perform any action (noEOB customer)
-    When I find in database alert: ca sensitive, automated, customer; no ongoing cases, with Fs incident no employee of a bank
+  Scenario: L1 Analyst, check that L1 can not perform any action on escalated alert (Customers Fs Flag - Yes)
+    When I find in database alert:
+      | Assigned to                   | Tech L1 Investigator |
+      | Org Unit                      | Commercial           |
+      | Employee of bank              | No                   |
+      | Type/sub-type                 | CA - Non Sensitive   |
+      | Fs flag                       | Yes                  |
+      | customer has any ongoing case | No                   |
+      | Status                        | Escalate             |
     And I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     Then I assert that the alert properties are correct:
-      | Type/sub-type | CA Sensitive         |
-      | Status        | Escalated            |
-      | AssignedTo    | Tech L2 Investigator |
-      #| Fs incident flag | Yes                  |
+      | Type/sub-type    | CA - Non Sensitive         |
+      | Status           | Escalated            |
+      | AssignedTo       | Tech L2 Investigator |
+      | Fs incident flag | Yes                  |
     And I assert that user can not perform any action on alert
     And I am on Main Menu
     And I am logging out
 
-  Scenario: L1 Analyst, check ca sensitive alert properties,fs flag and L1 can not perform any action (EOB customer)
+  Scenario: L1 Analyst, check that L1 can not perform any action on escalated alert (Customers Fs Flag - Yes)
     When I find in database alert: ca sensitive, automated, customer; no ongoing cases, with Fs incident, employee of a bank
     And I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu

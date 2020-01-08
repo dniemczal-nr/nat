@@ -1,10 +1,7 @@
 package com.netreveal.pages;
 
 import com.netreveal.glue.ScenarioDataContainer;
-import org.openqa.selenium.By;
-import org.openqa.selenium.InvalidArgumentException;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
@@ -245,11 +242,11 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
-            WebElement alert = newEscalatedAutomatedAlertsL2Div.findElement(
-                    By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+            WebElement alert = newEscalatedAutomatedAlertsL2TabBody.findElement(
+                    By.xpath("//tr/td/a[contains(text(),'" + alertId + "')]"));
             waits.waitForElementToBeClickableAndClick(alert);
         } else {
-            throw new Exception("Could now find alert on New Escalated Automated Alerts L2 List!");
+            throw new Exception("Could not find alert on New Escalated Automated Alerts L2 List!");
         }
     }
     //todo refactor methods that selectAlert form table/queue --> arrayList version  + checking if alert is blocked
@@ -501,14 +498,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return selectTheFirstAlertOnWorkloadL1Tab();
     }
 
-    public String selectTheFirstAlertOnMyActiveAlertsTab() throws Exception {
+    public String selectTheAlertOnMyActiveAlertsTab(String alertId) throws Exception {
         waits.waitForElementVisibility(myActiveAlertsTabBody);
-        List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a"));
+        List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a[contains(text(),'"
+                + alertId + "')]"));
         if (alerts.isEmpty()) {
             throw new Exception("Exception: "
                     + "My Active Alerts table contains no alerts or the program couldn't find any!");
         }
-        String alertId = alerts.get(0).getText();
+        alertId = alerts.get(0).getText();
         alerts.get(0).click();
         return alertId;
     }
@@ -547,12 +545,11 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public String selectAlertFromMyActiveAlerts(String alertId) throws Exception {
+        waits.waitForElementInvisibility(myAlertsProcessing);
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
-        myActiveAlertsAlertIdInputSearch.clear();
-        if (myActiveAlertsAlertIdInputSearch.getText().isEmpty()) {
-            myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
-        }
-        return selectTheFirstAlertOnMyActiveAlertsTab();
+        myActiveAlertsAlertIdInputSearch.sendKeys(alertId + Keys.ENTER);
+        waits.waitForElementInvisibility(myAlertsProcessing);
+        return selectTheAlertOnMyActiveAlertsTab(alertId);
     }
 
     public String selectTheFirstAlertFromNewEscalatedAlertsL2Tab() throws Exception {

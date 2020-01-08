@@ -514,6 +514,9 @@ public class DatabaseConnection {
             case "tech l2 investigator":
                 domainName = "ASSIGNED_TO ='Tech L2 Investigator'";
                 break;
+            case "tech l1 analyst":
+                domainName = "ASSIGNED_TO ='Tech L1 Analyst'";
+                break;
             default:
                 throw new Exception("Exception: Owner not recognised!");
         }

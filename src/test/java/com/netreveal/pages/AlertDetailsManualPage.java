@@ -32,6 +32,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__TypeSubType_RO_v32')]")
     private WebElement alertTypeSubtype;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__OrgUnit_RO_v32 ')]")
+    private WebElement alertOrgUnit;
+
     @FindBy(id = "AML__ManualAlertDetails_v32__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
 
@@ -406,11 +409,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 case "status":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertStatus, expectedData.get(key));
                     break;
+                case "description":
+                    alertCorrect = alertCorrect && verifyAlertProperty(descriptionTextArea, expectedData.get(key));
+                    break;
                 case "assigned to":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertAssignee, expectedData.get(key));
                     break;
                 case "type/sub-type":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertTypeSubtype, expectedData.get(key));
+                    break;
+                case "org unit":
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertOrgUnit, expectedData.get(key));
                     break;
                 case "rapat flag":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertRapatFlag, expectedData.get(key));
@@ -437,7 +446,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return alertCorrect;
     }
 
-    private boolean verifyAlertProperty(WebElement propertyType, String flagExpectedValue) {
+    private boolean verifyAlertProperty(WebElement propertyType, String expectedValue) {
         try {
             waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
@@ -446,7 +455,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
         }
         waits.waitForElementVisibility(propertyType);
-        return propertyType.getText().matches(flagExpectedValue);
+        System.out.println(propertyType.getText());
+        return propertyType.getText().equals(expectedValue);
     }
 
     private boolean verifyAlertCategory(String expectedCategory) {
@@ -527,6 +537,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 case "fiscal flag":
                     changeFiscalFlag(elements.get(key));
                     break;
+                case "description":
+                    editAlertDescription(elements.get(key));
+                    break;
                 default:
                     throw new Exception("Exception: Element not recognised!");
             }
@@ -582,6 +595,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
+    public void editAlertDescription(String newDescription) {
+        waits.waitForElementVisibility(descriptionTextarea);
+        descriptionTextarea.clear();
+        descriptionTextarea.sendKeys(newDescription);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
     public void clickLinkToCurrentCaseButton() {
         waits.waitForElementToBeClickableAndClick(linkToCurrentCaseActionButton);
     }
@@ -629,10 +649,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return fiscalFlagValue.getText();
     }
 
-    public boolean userCanNotPerformAnyAction() {
-        editAlertDescription();
-        waits.waitForElementVisibility(alertEditionWarningLabel);
-        return alertEditionWarningLabel.isDisplayed();
+    public boolean userCanEditAlertProperties() {
+        List<WebElement> buttons = driver.findElements(
+                By.id("AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon"));
+        if (buttons.size() > 0 && buttons.get(0).isDisplayed()) {
+            return true;
+        }
+        return false;
     }
 
     public String getBranch() {

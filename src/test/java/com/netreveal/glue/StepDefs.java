@@ -2725,7 +2725,7 @@ public class StepDefs {
     @Then("^I assert that user can not perform any action on alert$")
     public void iAssertThatUserCanNotPerformAnyActionOnAlert() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.userCanNotPerformAnyAction()).isTrue();
+        assertThat(alertDetailsManualPage.userCanEditAlertProperties()).isFalse();
     }
 
     @When("^I click Link Alert to New Case button from Key Actions$")
