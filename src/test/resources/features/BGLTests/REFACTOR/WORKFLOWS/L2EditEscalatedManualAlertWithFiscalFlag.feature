@@ -1,14 +1,12 @@
-#mvn clean verify -Dtags="@L2AssignEditEscalatedManualAlertWithFiscalFlag" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@L2EditEscalatedManualAlertWithFiscalFlag" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@L2AssignEditEscalatedManualAlertWithFiscalFlag
+@L2EditEscalatedManualAlertWithFiscalFlag
 @EBE000407-206
 @BGL
-@workflow
-@todo
-  #todo: wkow - sprawdzić i poprawić
+@WORKFLOWS
 
-Feature: L2, edit escalated manual alert (L1) with fiscal flag
-  Description: L2, edit escalated manual alert (L1) with fiscal flag
+
+Feature: L2 , edit escalated manual alert (L1) with fiscal flag
 
   Background:
     Given I open NetReveal Environment
@@ -22,8 +20,7 @@ Feature: L2, edit escalated manual alert (L1) with fiscal flag
       | Description   | AutoTest - L1, Create a manual alert (L1) |
       | Type/Sub-Type | CA - Non Sensitive                        |
       | Score         | 8888                                      |
-     #| Fiscal Flag   | Yes |
-    #todo: wkow: map Fiscal Flag after BGL Build
+      | Fiscal Flag   | Yes                                       |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     When I am on Alert Details Page and I assign the alert to myself
@@ -35,20 +32,18 @@ Feature: L2, edit escalated manual alert (L1) with fiscal flag
     And I am on Main Menu
     And I am logging out
 
-  Scenario: L2 Investigator - 'Assign to me' --> Edit
+  Scenario: L2 Investigator: assign to me and edit
     When I log into NetReveal as "l2_investigator_commercial"
-    And I am on Main Menu
-    And I open menu item: "My Work->Home"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
     And I search for and select the alert on New Escalated Automated Alerts L2
     Then I assert that user can not perform any action on alert
-    And I am on Alert Details Page and I assign the alert to myself
+    When I am on Alert Details Page and I assign the alert to myself
     And I assert that the alert properties are correct:
       | status        | Escalated                                 |
       | assigned To   | Demo BGL group L2 Investigator Commercial |
       | Type/Sub-Type | CA - Non Sensitive                        |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Assign to Me                              |
+      | Action      | Assign to me                              |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
       | FromStatus  | Escalated                                 |
       | ToStatus    | Escalated                                 |
@@ -58,15 +53,14 @@ Feature: L2, edit escalated manual alert (L1) with fiscal flag
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | New Escalated Automated Alerts L2 | Not Visible |
       | My Active Alerts                  | Visible     |
-    When I am on Main Menu
-    And I open menu item: "My Work->Home"
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "l2_investigator_commercial"
     And At Home Page I switch to "My Active Alerts" tab
     And I search for and select the alert on My Active Alerts
-    #And I am on Alert Details Page and I edit:
-      # | Description   | AutoTest - L1, Create a manual alert (L1), edited description test |
-     # Then I assert that the alert properties are correct:
-       # | Description   | AutoTest - L1, Create a manual alert (L1), edited description test |
-      #| Status  | Escalated |
-    #todo: wkow: implement after BGL Build
+    And I am on Alert Details Page and I edit:
+      | Description | AutoTest - L1, Create a manual alert (L1), edited description test |
+    Then I assert that the alert properties are correct:
+      | Description | AutoTest - L1, Create a manual alert (L1), edited description test |
     And I am on Main Menu
     And I am logging out

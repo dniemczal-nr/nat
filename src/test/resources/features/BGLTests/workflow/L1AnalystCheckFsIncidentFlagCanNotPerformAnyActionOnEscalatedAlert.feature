@@ -7,6 +7,7 @@
 @BGL
 @workflow
 @todo
+#  wkow to refactor
 
 
 Feature: Check that L1 Analyst can not perform any action on escalated automated alert (Customers Fs Flag set to Yes)
@@ -19,7 +20,7 @@ Feature: Check that L1 Analyst can not perform any action on escalated automated
       | Assigned to                   | Tech L1 Investigator |
       | Org Unit                      | Commercial           |
       | Employee of bank              | No                   |
-      | Type/sub-type                 | CA - Non Sensitive       |
+      | Type/sub-type                 | CA - Non Sensitive   |
       | Fs flag                       | Yes                  |
       | customer has any ongoing case | No                   |
       | Status                        | Escalate             |
