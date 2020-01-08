@@ -3,8 +3,6 @@
 @CreateManualAlertCaNonSensitive
 @BGL
 @WORKFLOWS
-@todo
-  #todo: lw0 - sprawdzić czy działa i poprawić
 
 Feature: Create Manual Alert (CA Non Sensitive)
   Description: Smoke Tests P0
@@ -16,7 +14,7 @@ Feature: Create Manual Alert (CA Non Sensitive)
     When I log into NetReveal as "demo l1 analyst commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value                                                 |
@@ -35,6 +33,7 @@ Feature: Create Manual Alert (CA Non Sensitive)
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Not Visible |
+    And I assert that the alert is correctly displayed on Home Page Sections:
       | New Alerts L1    | Visible     |
     And I am on Main Menu
     And I am logging out

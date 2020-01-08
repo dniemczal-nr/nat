@@ -1,46 +1,39 @@
-#mvn clean verify -Dtags="@L2InvestigatorCreateManualAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CreateManualAlertUAROtherDepartment" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@L2InvestigatorCreateManualAlert
-@EBE000407-173
+@CreateManualAlertUAROtherDepartment
 @BGL
 @WORKFLOWS
-@todo
-  #todo: lw0: sprawdzić czy działa / poprawić
 
-Feature: L2 Investigator - Create Manual Alert
-  Description: L2 Investigator Creates alert manually via My Work->My Alerts->Create Level 2 Alert
+Feature: Create Manual Alert (UAR – Other Department)
+  Description: Smoke Tests P0
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: L2 Investigator - Create Manual Alert - Assert domain options
-    When I log into NetReveal as "demo l2 investigator commercial"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "%"
-    And I select first customer from the list
-    Then I assert that domain dropdown does not contain options:
-      | CA - Non Sensitive |
-      | CA - Sensitive     |
-    Then I assert that domain dropdown contains only options:
-      | UAR - External Triggers |
-      | UAR - Escalated BH      |
-      | UAR - Other Department  |
-      | UAR - Spontaneous       |
-    And I am on Main Menu
-    And I am logging out
-
-  Scenario: L2 Investigator - Create Manual Alert
+  Scenario: C.1 - Manual Alert Creation - Assert Alert Category Options
     When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value                                            |
-      | Description   | AutoTest - L2 Investigator - Create Manual Alert |
-      | Type/Sub-Type | UAR - Escalated BH                               |
-      | Score         | 8888                                             |
+      | field         | value                  |
+      | Type/Sub-Type | UAR - Other Department |
+    Then I assert that there are 11 options on the Alert Category drop down list BGL Create Alert Page
+    And I am on Main Menu
+    And I am logging out
+
+  Scenario: C.1 - Manual Alert Creation
+    When I log into NetReveal as "demo l2 investigator commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "%"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value                                                     |
+      | Description   | AutoTest - Create Manual Alert (UAR Other Department) C.1 |
+      | Type/Sub-Type | UAR - Other Department                                    |
+      | Score         | 8888                                                      |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that new alert properties are correct:

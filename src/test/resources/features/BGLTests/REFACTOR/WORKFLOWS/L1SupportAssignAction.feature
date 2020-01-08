@@ -3,9 +3,7 @@
 @L1SupportAssignAction
 @EBE000407-172
 @BGL
-@workflow
-@todo
-  #todo: lw0: zagwarantować alert? sprawdzić
+@WORKFLOWS
 
 Feature: L1 support assign action
   Description: L1 support assign action

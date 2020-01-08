@@ -4,8 +4,6 @@
 @EBE000407-178
 @BGL
 @WORKFLOWS
-@todo
-  #todo: lw0: sprawdzić czy działa / poprawić
 
 Feature: L2 Investigator - Link Alert To Existing Case
   Description: L2 Investigator Creates alert manually and links it to new case
@@ -15,13 +13,13 @@ Feature: L2 Investigator - Link Alert To Existing Case
     When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value             |
-      | Description   | AutoTest          |
-      | Type/Sub-Type | External Triggers |
-      | Score         | 8888              |
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
     And I click save button to create new alert
     Then The alert is created and I am on details page
 
@@ -42,7 +40,7 @@ Feature: L2 Investigator - Link Alert To Existing Case
       | field         | value                    |
       | Name          | Test                     |
       | Description   | AutoTest - Existing Case |
-      | Type/Sub-Type | External Triggers        |
+      | Type/Sub-Type | UAR - External Triggers  |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -51,7 +49,7 @@ Feature: L2 Investigator - Link Alert To Existing Case
     And I fill the step2 fields with the following data:
       | field         | value                                               |
       | Description   | AutoTest - L2 Investigator - Link alert to new case |
-      | Type/Sub-Type | External Triggers                                   |
+      | Type/Sub-Type | UAR - External Triggers                             |
       | Score         | 8888                                                |
     And I click save button to create new alert
     Then The alert is created and I am on details page
@@ -63,7 +61,7 @@ Feature: L2 Investigator - Link Alert To Existing Case
     Then I assert that the alert properties are correct:
       | status        | Linked                                    |
       | assigned To   | Demo BGL group L2 Investigator Commercial |
-      | Type/Sub-Type | External Triggers                         |
+      | Type/Sub-Type | UAR - External Triggers                   |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Link to Existing Case                     |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
@@ -87,7 +85,7 @@ Feature: L2 Investigator - Link Alert To Existing Case
       | field         | value                    |
       | Name          | Test                     |
       | Description   | AutoTest - Existing Case |
-      | Type/Sub-Type | External Triggers        |
+      | Type/Sub-Type | UAR - External Triggers  |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -96,7 +94,7 @@ Feature: L2 Investigator - Link Alert To Existing Case
     And I fill the step2 fields with the following data:
       | field         | value                                               |
       | Description   | AutoTest - L2 Investigator - Link alert to new case |
-      | Type/Sub-Type | External Triggers                                   |
+      | Type/Sub-Type | UAR - External Triggers                             |
       | Score         | 8888                                                |
     And I click save button to create new alert
     Then The alert is created and I am on details page
@@ -112,7 +110,7 @@ Feature: L2 Investigator - Link Alert To Existing Case
     Then I assert that the alert properties are correct:
       | status        | Linked                                    |
       | assigned To   | Demo BGL group L2 Investigator Commercial |
-      | Type/Sub-Type | External Triggers                         |
+      | Type/Sub-Type | UAR - External Triggers                   |
     When I am on Alert Details Page and I go to attached case
     Then I am on Case Details page and I see the alert on list on Current Alerts tab
     When I am on Main Menu

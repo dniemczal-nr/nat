@@ -2,8 +2,7 @@
 
 @CreateManualAlertUarExternalTrigger
 @BGL
-@todo
-  #todo: lw0: sprawdzić czy działa ewentualnie poprawić - moze odgrzebać pliki od smoke i odniesc je do BGL
+@WORKFLOWS
 
 Feature: Create Manual Alert (UAR External Trigger)
   Description: Smoke Tests P0
@@ -15,12 +14,21 @@ Feature: Create Manual Alert (UAR External Trigger)
     When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
-    Then I assert that there are 2 options on the Alert Category drop down list BGL Create Alert Page
+    Then I assert that there are 11 options on the Alert Category drop down list BGL Create Alert Page
     And I assert that following options are visible on the Alert Category drop down list BGL Create Alert Page:
-      | Questions CFI |
-      | Other         |
+      | Autorités      |
+      | CAF            |
+      | Délit d’initié |
+      | EER            |
+      | Externe        |
+      | Faux billets   |
+      | Métiers        |
+      | Norkom         |
+      | Révision       |
+      | SDC            |
+      | Sanctions      |
     And I am on Main Menu
     And I am logging out
 
@@ -28,7 +36,7 @@ Feature: Create Manual Alert (UAR External Trigger)
     When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field       | value                                                     |

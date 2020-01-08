@@ -1458,7 +1458,6 @@ public class StepDefs {
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
         String alertId = alertDetailsManualPage.getAlertId();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
-        System.out.println(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
     }
 
     @Then("^The alert Y is created and I am on details page$")
@@ -1770,7 +1769,6 @@ public class StepDefs {
     @When("^I search for and select the alert on New Escalated Alerts L2$")
     public void iSearchForAndSelectTheAlertOnNewEscalatedAlertsL2() throws Exception {
         homePage = HomePage.initHomePage();
-        System.out.println(scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId));
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
     }
@@ -1834,10 +1832,36 @@ public class StepDefs {
                 homePage.getIdOfTheFirstAlertFromNewEscalatedAlertsL2());
     }
 
+    @Then("^I get ID of the first alert from the New Escalated Alerts L2 list$")
+    public void iGetIDOfTheFirstAlertFromTheNewEscalatedAlertsL2List() throws Exception {
+        homePage = HomePage.initHomePage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
+                homePage.getIdOfTheFirstAlertFromNewEscalatedAlertsL2());
+    }
+
+    @Then("^I get ID of the first alert from the New Escalated Automated Alerts L2 list$")
+    public void iGetIDOfTheFirstAlertFromTheNewEscalatedAutomatedAlertsL2List() throws Exception {
+        homePage = HomePage.initHomePage();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
+                homePage.getIdOfTheFirstAlertFromNewEscalatedAutomatedAlertsL2());
+    }
+
     @When("^I click Get Next Alert Button$")
     public void iClickGetNextAlertButton() {
         homePage = HomePage.initHomePage();
         homePage.clickGetNextAlertButton();
+    }
+
+    @When("^I click Get Next Alert Button on New Escalated Alerts L2$")
+    public void iClickGetNextAlertButtonOnNewEscalatedAlertsL2() {
+        homePage = HomePage.initHomePage();
+        homePage.clickGetNextAlertButton();
+    }
+
+    @When("^I click Get Next Alert Button on New Escalated Automated Alerts L2$")
+    public void iClickGetNextAlertButtonOnNewEscalatedAutomatedAlertsL2() {
+        homePage = HomePage.initHomePage();
+        homePage.clickGetNextAlertAutomatedButton();
     }
 
     @Then("^I am on Alert Details Page and I check the alert ID$")
@@ -2174,7 +2198,6 @@ public class StepDefs {
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
                 databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
-        System.out.println(databaseConnection.getAlertIdFromAlertsListViewWithConditions(map));
     }
 
     @Then("^I find in database Business Line list and I assert that list is not empty$")
@@ -2674,8 +2697,8 @@ public class StepDefs {
     @Then("^I am on Case Details Page and I assert that case branch is the same as alerts$")
     public void iAmOnCaseDetailsPageAndIAssertThatCaseBranchIsTheSameAsAlerts() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getBranch()).matches(
-                scenarioDataContainer.getValue(ScenarioDataContainer.Property.branch));
+        assertThat(scenarioDataContainer.getValue(ScenarioDataContainer.Property.branch).trim())
+                .matches(caseDetailsPage.getBranch().trim());
     }
 
     @Then("^I am on case details page and I assert that branch of the case equals branch of the alert$")

@@ -4,8 +4,6 @@
 @EBE000407-179
 @BGL
 @WORKFLOWS
-@todo
-  #todo: lw0: sprawdzić czy działa / poprawić
 
 Feature: L2 Investigator - Link Alert To Current Case
   Description: L2 Investigator Creates alert manually and links it to current case
@@ -15,7 +13,7 @@ Feature: L2 Investigator - Link Alert To Current Case
     When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value                   |

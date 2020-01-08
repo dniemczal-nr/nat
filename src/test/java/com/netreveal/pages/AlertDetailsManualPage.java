@@ -218,6 +218,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_uEscalate(InProgress)_spanicon")
     private WebElement escalateAlertKeyActionButton;
 
+    @FindBy(id = "AML__ManualAlertDetails_v32__AL_DOM_REP_REASON_CODE_PARENT")
+    private WebElement alertCategoryDropdown;
+
     public boolean verifyAlertCreatedSuccessfully() {
         return alertId.getText().startsWith("A") && successLabel.isDisplayed();
     }
@@ -424,8 +427,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 case "fs incident flag":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertFsFlag, expectedData.get(key));
                     break;
+                case "category":
+                    alertCorrect = alertCorrect && verifyAlertCategory(expectedData.get(key));
+                    break;
                 default:
-                    throw new Exception("Exception: Property not recognised!");
+                    throw new Exception("Exception: Property not recognised!: " + key);
             }
         }
         return alertCorrect;
@@ -441,6 +447,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
         waits.waitForElementVisibility(propertyType);
         return propertyType.getText().matches(flagExpectedValue);
+    }
+
+    private boolean verifyAlertCategory(String expectedCategory) {
+        waits.waitForElementVisibility(alertCategoryDropdown);
+        return (new Select(alertCategoryDropdown)).getFirstSelectedOption().getText().trim().matches(expectedCategory);
     }
 
     public void clickCloseAlertKeyActionButton() {

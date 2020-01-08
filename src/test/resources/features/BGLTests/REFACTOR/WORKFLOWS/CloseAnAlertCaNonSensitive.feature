@@ -3,8 +3,6 @@
 @CloseAlertCaNonSensitive
 @BGL
 @WORKFLOWS
-@todo
-  #todo: lw0: sprawdzić czy działą / poprawić / zmienić nazwy?
 
 Feature: Close an alert (CA - Non sensitive)
   Description: Smoke Tests P0

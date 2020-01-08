@@ -197,6 +197,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageNewEscalatedAlertsL2F_AML_GetNextAlertL2_Btn9_spanicon")
     private WebElement newEscalatedAlertsL2GetNextAlertButton;
 
+    @FindBy(id = "F_AML_HomePageNewEscalatedAutomatedAlertsL2F_AML_GetNextAlertAutoL2_Btn9_spanicon")
+    private WebElement newEscalatedAutomatedAlertsL2GetNextAlertButton;
+
     @FindBy(id = "F_EIM_WorkloadL1tab")
     private WebElement workloadL1Tab;
 
@@ -622,8 +625,22 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         return alerts.get(0).getText();
     }
 
+    public String getIdOfTheFirstAlertFromNewEscalatedAutomatedAlertsL2() throws Exception {
+        waits.waitForElementVisibility(newEscalatedAutomatedAlertsL2TabBody);
+        List<WebElement> alerts = newEscalatedAutomatedAlertsL2TabBody.findElements(
+                By.xpath("//td[contains(@class,'cell_F_AML_HomePageAlertIdentifier')]/a"));
+        if (alerts.isEmpty()) {
+            throw new Exception("New Escalated Alerts L2 list is empty!");
+        }
+        return alerts.get(0).getText();
+    }
+
     public void clickGetNextAlertButton() {
         waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2GetNextAlertButton);
+    }
+
+    public void clickGetNextAlertAutomatedButton() {
+        waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2GetNextAlertButton);
     }
 
     public String selectTheNewestAlertFromNewEscalatedAlertsL2Tab() {
