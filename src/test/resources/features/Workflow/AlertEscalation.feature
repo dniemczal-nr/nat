@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-319" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TESTAUTOAI-331" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -11,24 +11,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
 
   Background:
     Given I open NetReveal Environment
-
-  @EnterTheDragon
-  @TESTAUTOAI-323
-  @AXAGC-322
-  @R-446
-  Scenario: As a CoE Alert Analyst I want to escalate WLM alerts as part of my investigation
-    When I log into NetReveal as "test_coe_analyst"
-    And I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that there is section Key Actions on WLM Alert Details page
-    When I click Escalate button on WLM Alert Details page
-    And I am entering a comment "Test1" and submitting on Assign Alert workflow
-    Then I assert that workflow action is completed successfully on WLM Alert Details page
-    And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    And I assert that alert has no assignee on Database
-    When I am on Main Menu
-    And I am logging out
 
   @EnterTheDragon
   @TESTAUTOAI-320
@@ -63,21 +45,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
-  @TESTAUTOAI-322
-  @AXAGC-323
-  @R-444
-  Scenario: As a CoE Alert Analyst I only want to perform the following actions for WLM alerts as part of my investigation
-    When I log into NetReveal as "test_coe_analyst"
-    And I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that "Close" button is on WLM Alert Details page
-    And I assert that "Escalate" button is on WLM Alert Details page
-    And I assert that "Disprove" button is on WLM Alert Details page
-    When I am on Main Menu
-    And I am logging out
-
-  @EnterTheDragon
   @TESTAUTOAI-321
   @AXAGC-321
   @R-445
@@ -96,6 +63,39 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
+  @TESTAUTOAI-323
+  @AXAGC-322
+  @R-446
+  Scenario: As a CoE Alert Analyst I want to escalate WLM alerts as part of my investigation
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    And I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-322
+  @AXAGC-323
+  @R-444
+  Scenario: As a CoE Alert Analyst I only want to perform the following actions for WLM alerts as part of my investigation
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that "Close" button is on WLM Alert Details page
+    And I assert that "Escalate" button is on WLM Alert Details page
+    And I assert that "Disprove" button is on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
   @TESTAUTOAI-325-1
   @AXAGC-324
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
@@ -105,7 +105,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
     When I click Escalate button on WLM Alert Details page
-    And I am entering a comment "Test1" and submitting on Assign Alert workflow
+    And I enter a comment "Test1" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
@@ -144,7 +144,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
     When I click Escalate button on WLM Alert Details page
-    And I am entering a comment "Test1" and submitting on Assign Alert workflow
+    And I enter a comment "Test1" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
@@ -165,3 +165,55 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that status of the alert is "Disproved" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-331
+  @AXAGC-326
+  Scenario: As a CoE Alert Investigator I want to close WLM alerts as part of my investigation without excluding any alert matches
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    Then I assert that alert is assigned to user "test_coe_investigator" in database
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    When I click Close button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Closed" on WLM Alert Details page
+    And I assert that Excluded statuses are unchanged on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-326
+  @AXAGC-327
+  Scenario: As a CoE Alert Investigator I want to move the alert to awaiting information in case I need external information for the investigations
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Request Information button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-328
+  @AXAGC-328
+  Scenario: As a CoE Alert Investigator when I receive external information I want to come back to investigation
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Request Information button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
+    When I click Info Received button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Referred" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
