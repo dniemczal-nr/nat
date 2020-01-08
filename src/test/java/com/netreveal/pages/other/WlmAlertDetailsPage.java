@@ -70,6 +70,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "AXA_GC__uAlertEscalatedRequestInfo_spanicon")
     private WebElement requestInformationButton;
 
+    @FindBy(id = "WLM__uAlertInfoReceived_EimInt_spanicon")
+    private WebElement infoReceivedButton;
+
     private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
@@ -82,6 +85,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickRequestInformationButton() {
         waits.waitForElementToBeClickableAndClick(requestInformationButton);
+    }
+
+    public void clickInfoReceivedButton() {
+        waits.waitForElementToBeClickableAndClick(infoReceivedButton);
     }
 
     public boolean isWorkflowActionSuccessPresent() {

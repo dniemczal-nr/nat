@@ -467,8 +467,8 @@ public class StepDefs {
         assignAlertFindUserPage.findAndSelectUser(nameOfUser);
     }
 
-    @When("^I enter a comment \"(.*)\" and submitting on Action Comment Section$")
-    public void iEnterACommentAndSubmittingOnActionCommentSection(String text) {
+    @When("^I enter a comment \"(.*)\" and submit on Action Comment Section$")
+    public void iEnterACommentAndSubmitOnActionCommentSection(String text) {
         assignAlertSelectReasonAndCommentPage =
                 AssignAlertSelectReasonAndCommentPage.initAssignAlertSelectReasonAndCommentPage();
         assignAlertSelectReasonAndCommentPage.enterCommentAndClickSaveButton(text);
@@ -633,4 +633,11 @@ public class StepDefs {
     public void iClickAssignButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickAssignButton();
     }
+
+
+    @When("^I click Info Received button on WLM Alert Details page$")
+    public void iClickInfoReceivedButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickInfoReceivedButton();
+    }
+
 }
