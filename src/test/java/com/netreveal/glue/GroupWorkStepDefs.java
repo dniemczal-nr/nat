@@ -486,4 +486,22 @@ public class GroupWorkStepDefs {
     public void iAssertThatThereIsSectionAlertComparisonSummaryOnAlertsComparisonPage() {
         assertThat(alertsComparisonPage.isAlertComparisonSummarySectionPresent()).isTrue();
     }
+
+    @When("^I save alert status value for first alert in Matching Alerts section on All Alerts page$")
+    public void iSaveAlertStatusValuesForFirstAlertsInMatchingAlertsSectionOnAllAlertsPage() {
+        allAlertsPage.saveAlertStatusValueForFirstAlert();
+    }
+
+    @Then("^I assert that saved alert status is unchanged on All Alerts page$")
+    public void iAssertThatSavedAlertStatusIsUnchangedOnAllAlertsPage() throws Exception {
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField("saved");
+        allAlertsPage.clickSearch();
+        assertThat(allAlertsPage.isSavedAlertStatusUnchanged()).isTrue();
+    }
+
+    @Then("^I assert that first alert is assigned to user \"([^\"]*)\" on All Alerts page$")
+    public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String userName) {
+        assertThat(allAlertsPage.isFirstAlertAssignedToUser(userName)).isTrue();
+    }
 }

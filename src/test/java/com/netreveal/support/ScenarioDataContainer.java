@@ -21,6 +21,7 @@ public class ScenarioDataContainer {
     public enum Property {
         addressList,
         alertId,
+        alertStatus,
         column,
         countryList,
         customerAge,

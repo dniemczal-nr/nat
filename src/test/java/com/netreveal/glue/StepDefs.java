@@ -154,6 +154,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
                         Config.getUserDataTestCoeInvestigatorUserPassword());
                 break;
+            case "test_coe_supervisor_l1":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL1UserName(),
+                        Config.getUserDataTestCoeSupervisorL1UserPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
@@ -592,7 +596,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that \"(.*)\" button is on WLM Alert Details page$")
-    public void iAssertThatButtonIsOnWlmAlertDetailsPage(String buttonName)  {
+    public void iAssertThatButtonIsOnWlmAlertDetailsPage(String buttonName) {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.isButtonAvailable(buttonName)).isTrue();
     }

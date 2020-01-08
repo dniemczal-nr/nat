@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.GroupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -670,5 +671,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } finally {
             waits.waitForElementInvisibility(processingField);
         }
+    }
+
+    public void saveAlertStatusValueForFirstAlert() {
+        WebElement rowXpath = driver.findElement(By.xpath(
+                "(//td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')])[1])"));
+        String firstAlertStatus = rowXpath.getText();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertStatus, firstAlertStatus);
+    }
+
+    public boolean isSavedAlertStatusUnchanged() {
+        WebElement rowXpath = driver.findElement(By.xpath(
+                "(//td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')])[1])"));
+        String actualAlertStatus = rowXpath.getText();
+        String savedAlertStatus = (ScenarioDataContainer.Property.alertStatus).toString();
+        return actualAlertStatus.equals(savedAlertStatus);
+    }
+
+    public boolean isFirstAlertAssignedToUser(String userName) {
+        WebElement rowXpath = driver.findElement(By.xpath(
+                "(//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')])[1]"));
+        String assignedUserName = rowXpath.getText();
+        return assignedUserName.equals("supervisor l1");
     }
 }
