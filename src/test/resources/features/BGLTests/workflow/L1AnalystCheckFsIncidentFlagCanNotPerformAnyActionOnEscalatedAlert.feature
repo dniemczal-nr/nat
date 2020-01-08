@@ -5,12 +5,11 @@
 @EBE000407-214
 @EBE000407-218
 @BGL
-@workflow
-@todo
-#  wkow to refactor
+@WORKFLOWS
 
 
-Feature: Check that L1 Analyst can not perform any action on escalated automated alert (Customers Fs Flag set to Yes)
+
+Feature: Check that L1 Analyst can not perform any action on escalated automated alert (Customers Fs Flag - Yes)
 
   Background:
     Given I open NetReveal Environment
@@ -19,50 +18,18 @@ Feature: Check that L1 Analyst can not perform any action on escalated automated
     When I find in database alert:
       | Assigned to                   | Tech L1 Investigator |
       | Org Unit                      | Commercial           |
-      | Employee of bank              | No                   |
       | Type/sub-type                 | CA - Non Sensitive   |
       | Fs flag                       | Yes                  |
-      | customer has any ongoing case | No                   |
       | Status                        | Escalate             |
     And I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     Then I assert that the alert properties are correct:
-      | Type/sub-type    | CA - Non Sensitive         |
+      | Type/sub-type    | CA - Non Sensitive   |
       | Status           | Escalated            |
       | AssignedTo       | Tech L2 Investigator |
       | Fs incident flag | Yes                  |
-    And I assert that user can not perform any action on alert
-    And I am on Main Menu
-    And I am logging out
-
-  Scenario: L1 Analyst, check that L1 can not perform any action on escalated alert (Customers Fs Flag - Yes)
-    When I find in database alert: ca sensitive, automated, customer; no ongoing cases, with Fs incident, employee of a bank
-    And I log into NetReveal as "l1_analyst_commercial"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am searching for an alert with ID on all alerts page
-    Then I assert that the alert properties are correct:
-      | Type/sub-type | CA Sensitive         |
-      | Status        | Escalated            |
-      | AssignedTo    | Tech L2 Investigator |
-     # | Fs incident flag | Yes                  |
-    And I assert that user can not perform any action on alert
-    And I am on Main Menu
-    And I am logging out
-
-  Scenario: L1 Analyst, check ca sensitive alert properties,fs flag and L1 can not perform any action (noEOB customer)
-    When I find in database alert: ca non sensitive, automated, customer; no ongoing cases, with Fs incident no employee of a bank
-    And I log into NetReveal as "l1_analyst_commercial"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am searching for an alert with ID on all alerts page
-    Then I assert that the alert properties are correct:
-      | Type/sub-type | CA - Non Sensitive   |
-      | Status        | Escalated            |
-      | AssignedTo    | Tech L2 Investigator |
-      #| Fs incident flag | Yes                  |
     And I assert that user can not perform any action on alert
     And I am on Main Menu
     And I am logging out

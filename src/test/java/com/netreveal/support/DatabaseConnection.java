@@ -311,6 +311,7 @@ public class DatabaseConnection {
                         strSelect = addToQueryDomainNameCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "fs flag":
+                    case "fs incident flag":
                         strSelect = addToQueryFsFlagCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "employee of bank":
@@ -328,6 +329,7 @@ public class DatabaseConnection {
                         strSelect = addToQueryOrgunitCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "assigned to":
+                    case "assignedto":
                         strSelect = addToQueryAssignedToCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
                     default:
@@ -495,6 +497,7 @@ public class DatabaseConnection {
                 domainName = "ORGUNIT ='Commercial'";
                 break;
             case "employee":
+            case "employees":
                 domainName = "ORGUNIT ='Employees'";
                 break;
             default:
