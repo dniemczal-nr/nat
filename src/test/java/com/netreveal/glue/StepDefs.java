@@ -467,7 +467,7 @@ public class StepDefs {
         assignAlertFindUserPage.findAndSelectUser(nameOfUser);
     }
 
-    @When("^I enter a comment \"(.*)\" and submit on Action Comment Section$")
+    @When("^I enter a comment \"(.*)\" and submit on Action Comment section$")
     public void iEnterACommentAndSubmitOnActionCommentSection(String text) {
         assignAlertSelectReasonAndCommentPage =
                 AssignAlertSelectReasonAndCommentPage.initAssignAlertSelectReasonAndCommentPage();
