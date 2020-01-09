@@ -5,7 +5,7 @@
 @EBE000407-214
 @EBE000407-218
 @BGL
-@WORKFLOWS
+@WORKFLOW
 
 
 Feature: L2 Investigator, 'assign to me' automated alert (ca sensitive, EOB customer)

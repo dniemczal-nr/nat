@@ -4,40 +4,29 @@
 @EBE000407-sth12
 @BGL
 @WORKFLOWS
-@todo
-  #todo: wkow: sprawdzići poprwić
 
-Feature: L2 Investigator, search --> assign to me
-  Alert description: Uar - Escalated BH, External, Escalated
+
+Feature: L2 Investigator,  assign to me external alert and check type/sub-type
 
   Background:
     Given I open NetReveal Environment
-    And I find in database alerts:
-      | Org Unit      | Commercial         |
-      | Type/sub-type | UAR – Escalated BH |
-      | Source        | Manual             |
-      #todo, to chonge after generation external alerts in env      | Source        | External           |
-      | Status        | Escalated          |
+    And I find in database alert:
+      | Assigned to | Tech L2 Investigator |
+      | Org Unit    | Commercial           |
+      | Source      | External             |
+      | Status      | Escalated            |
 
-  Scenario: L2 Investigator - check alert properties --> 'assign to me'
+  Scenario: L2 Investigator, assign to me and check properties
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
-    Then I assert that the alert properties are correct:
-      | Status        | Escalated            |
-      | Assigned To   | Tech L2 Investigator |
-      | Type/sub-type | External Trigger     |
-    #todo, to chonge     | Type/sub-type | UAR - Escalated BH |
-      # | Alert Category | Métiers              |
-      # | Business Line  | to fill              |
-      # | Branch         | to fill              |
-      # | Market         | to fill              |
     And I am on Main Menu
-    And I am logging out
-    When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
-    And I am on Alert Details Page and I assign the alert to myself
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I am on All Alerts Page and I select the first non locked alert from the list
+    And I assert that the alert properties are correct:
+      | status        | Escalated            |
+      | type/sub-type | UAR - Escalated BH   |
+      | assigned to   | Tech L2 Investigator |
+    When I am on Alert Details Page and I assign the alert to myself
     Then I am on Alert Details Page and I see success label
     And I assert that the alert properties are correct:
       | Status      | Escalated                                 |
