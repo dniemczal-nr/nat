@@ -10,13 +10,13 @@ public class SearchUserPage extends CommonNetRevealPage<SearchUserPage> {
         return new SearchUserPage().get();
     }
 
-    @FindBy(id = "F_EIM_searchUserSingleAction__F_EIM_searchUserSingle_userName")
+    @FindBy(xpath = "//input[contains(@id,'searchEIMUser') and contains(@id,'userName')]")
     private WebElement nameTextInput;
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//table[@id=\"F_EIM_MatchingUserResults_listTable\"]/tbody")
+    @FindBy(xpath = "//table[contains(@id,\"Results\") and contains(@id,'listTable')]/tbody")
     private WebElement matchingUsersTabBody;
 
     public void searchForAndSelectTheUser(String user) {
