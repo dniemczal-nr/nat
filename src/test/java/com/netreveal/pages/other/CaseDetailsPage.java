@@ -362,9 +362,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
      *
      * @param sectionName Description Webelement on homepage
      */
-    public String iAmOnCaseDetailsPageAndICompleteSection(String sectionName) {
+    public String iAmOnCaseDetailsPageAndICompleteSection(String sectionName, String note) {
         waits.waitForElementVisibility(caseDetailsPageScreen);
-        String note = "";
         switch (sectionName.toLowerCase()) {
             case "investigation":
                 waits.waitForElementToBeClickableAndClick(investigationSectionButton);
@@ -378,6 +377,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     String noteBeforeUpdate = getInvestigationNote();
                     while (noteBeforeUpdate.equals(note)) {
                         investigationTextArea.clear();
+                        System.out.println(investigationTextArea.getText());
                         investigationTextArea.sendKeys(note + " updated");
                         waits.waitForElementToBeClickableAndClick(investigationSaveButton);
                         waits.waitForElementVisibility(successLabel);
@@ -441,6 +441,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void iAmOnCaseDetailsPageAndSelectButton(String buttonName) {
         waits.waitForElementVisibility(caseDetailsPageScreen);
         switch (buttonName.toLowerCase()) {
+            case "analyse":
+                waits.waitForElementToBeClickableAndClick(analyseActionButton);
+                break;
             case "sar sign off":
                 waits.waitForElementToBeClickableAndClick(sarSignOffButton);
                 break;
@@ -553,7 +556,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     throw new Exception("Exception: Property not recognised!");
             }
             propertyList = collectLinkedAlertsPropertyOnCaseDetailsPage(propertyColumnClassName);
+            uniqueSet.clear();
             uniqueSet.addAll(propertyList);
+            System.out.println(uniqueSet);
             if (!(uniqueSet.size() == 1 && uniqueSet.contains(expectedData.get(key)))) {
                 alertCorrect = alertCorrect && false;
             }

@@ -20,7 +20,7 @@ Feature: L2 Investigator, case creation --> RFI --> 4 eyes --> L2 Senior Investi
     Given I open NetReveal Environment
     And I find in database alert:
       | Type/sub-type | UAR - Escalated BH |
-      | Alert Source  | batch bridge       |
+      | Source  | external       |
 
   Scenario: L2 Investigator - check alert properties
     When I log into NetReveal as "l2_investigator_commercial"
