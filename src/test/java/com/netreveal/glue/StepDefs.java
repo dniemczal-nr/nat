@@ -2750,7 +2750,27 @@ public class StepDefs {
         allAlertsPage.selectSearchedAlertFromTheList(alertId);
     }
 
-    @And("^dupa$")
-    public void dupa() {
+    @When("^I am on Case Details Page and I click Analyse action button$")
+    public void iAmOnCaseDetailsPageAndIClickAnalyseActionButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAnalyseActionButton();
+    }
+
+    @When("^I am on Case Details Page and I click Request For Info action button$")
+    public void iAmOnCaseDetailsPageAndIClickRequestForInfoActionButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickRequestForInfoActionButton();
+    }
+
+    @When("^I am on Case Details Page and I click SAR Sign Off action button$")
+    public void iAmOnCaseDetailsPageAndIClickSARSignOffActionButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickSarSignOffActionButton();
+    }
+
+    @And("^I am on Case Details Page and I click File action button$")
+    public void iAmOnCaseDetailsPageAndIClickFileActionButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickFileActionButton();
     }
 }

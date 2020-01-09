@@ -222,6 +222,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "F_EIM_CaseFiscalFlagUpdatePopup__TF_FLAG")
     private WebElement fiscalFlagDropDown;
 
+    @FindBy(id = "F_EIM_uAnalyse_spanicon")
+    private WebElement analyseActionButton;
+
+    @FindBy(id = "F_EIM_uSarSignOff_spanicon")
+    private WebElement sarSignOffActionButton;
+
+    @FindBy(id = "F_EIM_uFile_spanicon")
+    private WebElement fileActionButton;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -828,5 +837,21 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
         waits.waitForElementVisibility(branch, 10);
         return branch.getText();
+    }
+
+    public void clickAnalyseActionButton() {
+        waits.waitForElementToBeClickableAndClick(analyseActionButton);
+    }
+
+    public void clickRequestForInfoActionButton() {
+        waits.waitForElementToBeClickableAndClick(requestForInfoButton);
+    }
+
+    public void clickSarSignOffActionButton() {
+        waits.waitForElementToBeClickableAndClick(sarSignOffActionButton);
+    }
+
+    public void clickFileActionButton() {
+        waits.waitForElementToBeClickableAndClick(fileActionButton);
     }
 }

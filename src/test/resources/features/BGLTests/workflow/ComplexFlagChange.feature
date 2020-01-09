@@ -3,10 +3,7 @@
 @ComplexFlagChange
 @EBE000407-210
 @BGL
-@ignore
-  #ignore - cannot gurantee case existance in the system
 @todo
-  #todo: lw0: ocenić czy to ma sens i poprawić tak żeby miało zagwarantowy case
 
 Feature: Complex flag change for cases
   Description:
@@ -14,13 +11,34 @@ Feature: Complex flag change for cases
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Complex Flag change for cases
-    When I log into NetReveal as "<user>"
+  Scenario: Complex Flag change - L2 Investigator - Case status: Under Investigation
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value                                               |
+      | Description   | AutoTest - L2 Investigator - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers                             |
+      | Score         | 8888                                                |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
+    When I click Link Alert to New Case button from Key Actions
+    And I create a new case with the following data:
+      | field         | value                             |
+      | Name          | Test                              |
+      | Description   | AutoTest - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers           |
+    Then The case is created and I am on alert details page
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "Test L2 Investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
-    And I am on All Cases Page and I filter the list with Status "<caseStatus>"
-    And I am on All Cases Page and I filter the list with user Assignee "<assignedTo>"
+    And I am on All Cases Page and I filter the list with Status "Under Investigation"
+    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL group L2"
     Then I am on All Cases Page and I select the first not locked case from the list
     And I am on Case Details Page and I assert that Complex flag change is not available
     When I am on Case Details Page and I click Assign to me action button
@@ -32,29 +50,316 @@ Feature: Complex flag change for cases
     And I am on Case Details page and I assert that Complex flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Complex Flag  |
-      | Comment     | changed to value: Y  |
+      | Comment     | changed to Y         |
       | PerformedBy | Test L2 Investigator |
-      | FromStatus  | <caseStatus>         |
-      | ToStatus    | <caseStatus>         |
-      | Reason      | Update Complex Flag  |
+      | FromStatus  | Under Investigation  |
+      | ToStatus    | Under Investigation  |
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Complex Flag  |
-      | Comment     | changed to value: N  |
+      | Comment     | changed to N         |
       | PerformedBy | Test L2 Investigator |
-      | FromStatus  | <caseStatus>         |
-      | ToStatus    | <caseStatus>         |
-      | Reason      | Update Complex Flag  |
+      | FromStatus  | Under Investigation  |
+      | ToStatus    | Under Investigation  |
     And I am on Main Menu
     And I am logging out
 
-    Examples:
-      | user                        | caseStatus               | assignedTo        |
-      | Test L2 Investigator        | Under Investigation      | Demo BGL group L2 |
-      | Test L2 Investigator        | Suspicious Fact Analysis | Demo BGL group L2 |
-      | Test L2 Investigator        | Awaiting Information     | Demo BGL group L2 |
-      | Test L2 Investigator        | SAR Ready                | Demo BGL group L2 |
-      | Test L2 Senior Investigator | 4 Eye                    | Demo BGL group L2 |
-      | Test L3 Investigator        | SAR Review               | Demo BGL group L3 |
+  Scenario: Complex Flag change - L2 Investigator - Case status: Suspicious Fact Analysis
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value                                               |
+      | Description   | AutoTest - L2 Investigator - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers                             |
+      | Score         | 8888                                                |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
+    When I click Link Alert to New Case button from Key Actions
+    And I create a new case with the following data:
+      | field         | value                             |
+      | Name          | Test                              |
+      | Description   | AutoTest - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers           |
+    Then The case is created and I am on alert details page
+    When I am on Alert Details Page and I go to attached case
+    And I am on Case Details Page and I click Analyse action button
+    And I am on Search User Page and I select "Demo BGL group L2 Investigator Commercial"
+    And I provide reason and comment and click save button:
+      | Reason  | Suspicious |
+      | Comment | AutoTest   |
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "Test L2 Investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am on All Cases Page and I list all cases
+    And I am on All Cases Page and I filter the list with Status "Suspicious Facts Analysis"
+    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL group L2"
+    Then I am on All Cases Page and I select the first not locked case from the list
+    And I am on Case Details Page and I assert that Complex flag change is not available
+    When I am on Case Details Page and I click Assign to me action button
+    And I am on Case Details page and I change Complex flag to "yes"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "yes"
+    When I am on Case Details page and I change Complex flag to "no"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "no"
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag       |
+      | Comment     | changed to Y              |
+      | PerformedBy | Test L2 Investigator      |
+      | FromStatus  | Suspicious Facts Analysis |
+      | ToStatus    | Suspicious Facts Analysis |
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag       |
+      | Comment     | changed to N              |
+      | PerformedBy | Test L2 Investigator      |
+      | FromStatus  | Suspicious Facts Analysis |
+      | ToStatus    | Suspicious Facts Analysis |
+    And I am on Main Menu
+    And I am logging out
 
+  Scenario: Complex Flag change - L2 Investigator - Case status: Awaiting Information
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value                                               |
+      | Description   | AutoTest - L2 Investigator - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers                             |
+      | Score         | 8888                                                |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
+    When I click Link Alert to New Case button from Key Actions
+    And I create a new case with the following data:
+      | field         | value                             |
+      | Name          | Test                              |
+      | Description   | AutoTest - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers           |
+    Then The case is created and I am on alert details page
+    When I am on Alert Details Page and I go to attached case
+    And I am on Case Details Page and I click Request For Info action button
+    And I provide reason and comment and click save button:
+      | Reason  | Additional information needed |
+      | Comment | AutoTest                      |
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "Test L2 Investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am on All Cases Page and I list all cases
+    And I am on All Cases Page and I filter the list with Status "Awaiting Information"
+    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL group L2"
+    Then I am on All Cases Page and I select the first not locked case from the list
+    And I am on Case Details Page and I assert that Complex flag change is not available
+    When I am on Case Details Page and I click Assign to me action button
+    And I am on Case Details page and I change Complex flag to "yes"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "yes"
+    When I am on Case Details page and I change Complex flag to "no"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "no"
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag  |
+      | Comment     | changed to Y         |
+      | PerformedBy | Test L2 Investigator |
+      | FromStatus  | Awaiting Information |
+      | ToStatus    | Awaiting Information |
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag  |
+      | Comment     | changed to N         |
+      | PerformedBy | Test L2 Investigator |
+      | FromStatus  | Awaiting Information |
+      | ToStatus    | Awaiting Information |
+    And I am on Main Menu
+    And I am logging out
 
+  Scenario: Complex Flag change - L2 Investigator - Case status: SAR Review
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value                                               |
+      | Description   | AutoTest - L2 Investigator - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers                             |
+      | Score         | 8888                                                |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
+    When I click Link Alert to New Case button from Key Actions
+    And I create a new case with the following data:
+      | field         | value                             |
+      | Name          | Test                              |
+      | Description   | AutoTest - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers           |
+    Then The case is created and I am on alert details page
+    When I am on Alert Details Page and I go to attached case
+    And I am on Case Details Page and I click Analyse action button
+    And I am on Search User Page and I select "Demo BGL group L2 Investigator Commercial"
+    And I provide reason and comment and click save button:
+      | Reason  | Suspicious |
+      | Comment | AutoTest   |
+    And I am on Case Details Page and I click SAR Sign Off action button
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "Demo L3 Investigator Commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am on All Cases Page and I list all cases
+    And I am on All Cases Page and I filter the list with Status "SAR Review"
+    And I am on All Cases Page and I filter the list with user Assignee "Tech L3"
+    Then I am on All Cases Page and I select the first not locked case from the list
+    And I am on Case Details Page and I assert that Complex flag change is not available
+    When I am on Case Details Page and I click Assign to me action button
+    And I am on Case Details page and I change Complex flag to "yes"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "yes"
+    When I am on Case Details page and I change Complex flag to "no"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "no"
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag                       |
+      | Comment     | changed to Y                              |
+      | PerformedBy | Demo BGL group L3 Investigator Commercial |
+      | FromStatus  | SAR Review                                |
+      | ToStatus    | SAR Review                                |
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag                       |
+      | Comment     | changed to N                              |
+      | PerformedBy | Demo BGL group L3 Investigator Commercial |
+      | FromStatus  | SAR Review                                |
+      | ToStatus    | SAR Review                                |
+    And I am on Main Menu
+    And I am logging out
 
+  Scenario: Complex Flag change - L2 Investigator - Case status: SAR Ready
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value                                               |
+      | Description   | AutoTest - L2 Investigator - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers                             |
+      | Score         | 8888                                                |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
+    When I click Link Alert to New Case button from Key Actions
+    And I create a new case with the following data:
+      | field         | value                             |
+      | Name          | Test                              |
+      | Description   | AutoTest - Link alert to new case |
+      | Type/Sub-Type | UAR - External Triggers           |
+    Then The case is created and I am on alert details page
+    When I am on Alert Details Page and I go to attached case
+    And I am on Case Details Page and I click Analyse action button
+    And I am on Search User Page and I select "Demo BGL group L2 Investigator Commercial"
+    And I provide reason and comment and click save button:
+      | Reason  | Suspicious |
+      | Comment | AutoTest   |
+    And I am on Case Details Page and I click SAR Sign Off action button
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "Demo L3 Investigator Commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am on All Cases Page and I list all cases
+    And I am on All Cases Page and I filter the list with Status "SAR Review"
+    And I am on All Cases Page and I filter the list with user Assignee "Tech L3"
+    Then I am on All Cases Page and I select the first not locked case from the list
+    And I am on Case Details Page and I click Assign to me action button
+    And I am on Case Details Page and I click File action button
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "Test L2 Investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am on All Cases Page and I list all cases
+    And I am on All Cases Page and I filter the list with Status "SAR Ready"
+    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL group L2"
+    Then I am on All Cases Page and I select the first not locked case from the list
+    And I am on Case Details Page and I assert that Complex flag change is not available
+    When I am on Case Details Page and I click Assign to me action button
+    And I am on Case Details page and I change Complex flag to "yes"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "yes"
+    When I am on Case Details page and I change Complex flag to "no"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "no"
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag  |
+      | Comment     | changed to Y         |
+      | PerformedBy | Test L2 Investigator |
+      | FromStatus  | SAR Ready            |
+      | ToStatus    | SAR Ready            |
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag  |
+      | Comment     | changed to N         |
+      | PerformedBy | Test L2 Investigator |
+      | FromStatus  | SAR Ready            |
+      | ToStatus    | SAR Ready            |
+    And I am on Main Menu
+    And I am logging out
+
+  Scenario: Complex Flag change - L2 Investigator - Case status: 4 Eye
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value                      |
+      | Description   | AutoTest - L2 Investigator |
+      | Type/Sub-Type | UAR - External Triggers    |
+      | Score         | 8888                       |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
+    When I click Link Alert to New Case button from Key Actions
+    And I create a new case with the following data:
+      | field         | value                   |
+      | Name          | Test                    |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+    Then The case is created and I am on alert details page
+    And I am on Alert Details Page and I go to attached case
+    And I am on Case Details page and I click 4EYE Action Button
+    And I provide reason and comment and click save button:
+      | Reason  | Other    |
+      | Comment | AutoTest |
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "demo l2 senior investigator commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am on All Cases Page and I list all cases
+    And I am on All Cases Page and I filter the list with Status "4 Eye"
+    And I am on All Cases Page and I filter the list with user Assignee "Tech L2 Senior Investigator"
+    Then I am on All Cases Page and I select the first not locked case from the list
+    And I am on Case Details Page and I assert that Complex flag change is not available
+    When I am on Case Details Page and I click Assign to me action button
+    And I am on Case Details page and I change Complex flag to "yes"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "yes"
+    When I am on Case Details page and I change Complex flag to "no"
+    Then I am on Case Details page and I see success label
+    And I am on Case Details page and I assert that Complex flag is set to "no"
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag                              |
+      | Comment     | changed to Y                                     |
+      | PerformedBy | Demo BGL group L2 Senior Investigator Commercial |
+      | FromStatus  | 4 Eye                                            |
+      | ToStatus    | 4 Eye                                            |
+    And I assert that action is visible in case audit log and has correct data:
+      | Action      | Update Complex Flag                              |
+      | Comment     | changed to N                                     |
+      | PerformedBy | Demo BGL group L2 Senior Investigator Commercial |
+      | FromStatus  | 4 Eye                                            |
+      | ToStatus    | 4 Eye                                            |
+    And I am on Main Menu
+    And I am logging out
