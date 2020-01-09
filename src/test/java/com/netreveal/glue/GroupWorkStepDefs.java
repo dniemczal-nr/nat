@@ -500,7 +500,7 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isSavedAlertStatusUnchanged()).isTrue();
     }
 
-    @Then("^I assert that first alert is assigned to user \"([^\"]*)\" on All Alerts page$")
+    @Then("^I assert that first alert is assigned to user \"(.*)\" on All Alerts page$")
     public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String userName) {
         assertThat(allAlertsPage.isFirstAlertAssignedToUser(userName)).isTrue();
     }

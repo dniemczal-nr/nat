@@ -216,8 +216,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that status of the alert is "Referred" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
-
-
+    
   @EnterTheDragon
   @TESTAUTOAI-329
   @AXAGC-330
