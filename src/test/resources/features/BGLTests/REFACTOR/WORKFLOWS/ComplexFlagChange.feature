@@ -3,7 +3,8 @@
 @ComplexFlagChange
 @EBE000407-210
 @BGL
-@todo
+@WORKFLOWS
+@FLAGS
 
 Feature: Complex flag change for cases
   Description:
@@ -18,18 +19,18 @@ Feature: Complex flag change for cases
     And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value                                               |
-      | Description   | AutoTest - L2 Investigator - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers                             |
-      | Score         | 8888                                                |
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field         | value                             |
-      | Name          | Test                              |
-      | Description   | AutoTest - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers           |
+      | field         | value                   |
+      | Name          | Test                    |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
     Then The case is created and I am on alert details page
     And I am on Main Menu
     And I am logging out
@@ -70,18 +71,18 @@ Feature: Complex flag change for cases
     And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value                                               |
-      | Description   | AutoTest - L2 Investigator - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers                             |
-      | Score         | 8888                                                |
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field         | value                             |
-      | Name          | Test                              |
-      | Description   | AutoTest - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers           |
+      | field         | value                   |
+      | Name          | Test                    |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Analyse action button
@@ -128,18 +129,18 @@ Feature: Complex flag change for cases
     And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value                                               |
-      | Description   | AutoTest - L2 Investigator - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers                             |
-      | Score         | 8888                                                |
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field         | value                             |
-      | Name          | Test                              |
-      | Description   | AutoTest - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers           |
+      | field         | value                   |
+      | Name          | Test                    |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Request For Info action button
@@ -185,18 +186,18 @@ Feature: Complex flag change for cases
     And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value                                               |
-      | Description   | AutoTest - L2 Investigator - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers                             |
-      | Score         | 8888                                                |
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field         | value                             |
-      | Name          | Test                              |
-      | Description   | AutoTest - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers           |
+      | field         | value                   |
+      | Name          | Test                    |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Analyse action button
@@ -244,18 +245,18 @@ Feature: Complex flag change for cases
     And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value                                               |
-      | Description   | AutoTest - L2 Investigator - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers                             |
-      | Score         | 8888                                                |
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
-      | field         | value                             |
-      | Name          | Test                              |
-      | Description   | AutoTest - Link alert to new case |
-      | Type/Sub-Type | UAR - External Triggers           |
+      | field         | value                   |
+      | Name          | Test                    |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Analyse action button
@@ -314,10 +315,10 @@ Feature: Complex flag change for cases
     And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
-      | field         | value                      |
-      | Description   | AutoTest - L2 Investigator |
-      | Type/Sub-Type | UAR - External Triggers    |
-      | Score         | 8888                       |
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     When I click Link Alert to New Case button from Key Actions
