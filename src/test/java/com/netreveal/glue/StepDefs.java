@@ -261,7 +261,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
         createCasePage = CreateCasePage.initCreateCasePage();
-        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(), list);
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
@@ -634,10 +634,18 @@ public class StepDefs {
         wlmAlertDetailsPage.clickAssignButton();
     }
 
-
     @When("^I click Info Received button on WLM Alert Details page$")
     public void iClickInfoReceivedButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickInfoReceivedButton();
     }
 
+    @When("^I click Link to existing case button on WLM Alert Details page$")
+    public void iClickLinkToExistingCaseButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickLinkToExistingCaseButton();
+    }
+
+    @When("^I click Link alert to new case button on WLM Alert Details page$")
+    public void iClickLinkAlertToNewCaseButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickLinkAlertToNewCaseButton();
+    }
 }
