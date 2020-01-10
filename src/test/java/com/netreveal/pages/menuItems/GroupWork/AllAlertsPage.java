@@ -213,7 +213,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
-        allAlerts.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
+        utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
         selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
     }
@@ -224,11 +224,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(messageIdTextBoxWLM);
         selectElementByVisibleText(typeSubTypeDropDownWLM, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDownWLM, allAlerts.getAlertSource());
-        allAlerts.fillTextField(createdBetweenFromTextboxWLM, allAlerts.getCreatedBetweenFrom());
+        utils.fillTextField(createdBetweenFromTextboxWLM, allAlerts.getCreatedBetweenFrom());
         selectElementByVisibleText(activeInactiveDropDownWLM, allAlerts.getActiveInactive());
         selectElementByVisibleText(statusDropDownWLM, allAlerts.getStatus());
         selectElementByVisibleText(dataSourceDropDownWLM, allAlerts.getDataSource());
-        allAlerts.fillTextField(messageIdTextBoxWLM, allAlerts.getMessageId());
+        utils.fillTextField(messageIdTextBoxWLM, allAlerts.getMessageId());
     }
 
     public String getActualViewName() {
