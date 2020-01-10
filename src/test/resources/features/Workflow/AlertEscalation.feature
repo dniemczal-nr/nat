@@ -240,4 +240,4 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
-    And I assert that first alert is assigned to user "<any>" on All Alerts page
+    And I assert that first alert is assigned to user "test_coe_analyst" on All Alerts page
