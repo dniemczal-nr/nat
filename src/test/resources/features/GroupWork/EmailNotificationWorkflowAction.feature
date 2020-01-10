@@ -27,7 +27,7 @@ Feature: E-mail notification workflow action
     And I click on Assign button on All Alerts page
     And I search and select user "admin lastname" on Assign Alert workflow
     And I enter a comment "test" and submit on Action Comment section
-    And I am enter email address "centos@localhost.ld" and send a test message on Assign Alert workflow
+    And I enter email address "centos@localhost.ld" and send a test message on Assign Alert workflow
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
     Then I am on Main Menu

@@ -482,7 +482,7 @@ public class StepDefs {
         assignAlertSelectReasonAndCommentPage.enterCommentAndClickSaveButton(text);
     }
 
-    @When("^I am enter email address \"(.*)\" and send a test message on Assign Alert workflow$")
+    @When("^I enter email address \"(.*)\" and send a test message on Assign Alert workflow$")
     public void iEnterEmailAddressAndSendATestMessageOnAssignAlertWorkflow(String email) {
         assignAlertSendEmailPage = AssignAlertSendEmailPage.initAssignAlertSendEmailPage();
         assignAlertSendEmailPage.enterEmailAddress(email);
