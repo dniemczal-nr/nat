@@ -62,6 +62,7 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CaseDetailsPage caseDetailsPage;
+    private CaseReassignUserSearchPage caseReassignUserSearchPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
@@ -2092,17 +2093,23 @@ public class StepDefs {
     }
 
     @Then("^I am on case details page and I complete \"(.*)\" section$")
-    public void iAmOnCaseDetailsPageAndICompleteSection(String sectionName) {
+    public void iAmOnCaseDetailsPageAndICompleteSection(String sectionName) throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        String note = caseDetailsPage.iAmOnCaseDetailsPageAndICompleteSection(sectionName);
+        String note;
         switch (sectionName.toLowerCase()) {
             case "investigation":
+                note = caseDetailsPage.iAmOnCaseDetailsPageAndICompleteSection(sectionName,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.investigationNote));
                 scenarioDataContainer.putValue(ScenarioDataContainer.Property.investigationNote, note);
                 break;
             case "sar":
+                note = caseDetailsPage.iAmOnCaseDetailsPageAndICompleteSection(sectionName,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.sarNote));
                 scenarioDataContainer.putValue(ScenarioDataContainer.Property.sarNote, note);
                 break;
             case "analyst":
+                note = caseDetailsPage.iAmOnCaseDetailsPageAndICompleteSection(sectionName,
+                        scenarioDataContainer.getValue(ScenarioDataContainer.Property.analystNote));
                 scenarioDataContainer.putValue(ScenarioDataContainer.Property.analystNote, note);
                 break;
             default:
@@ -2772,5 +2779,11 @@ public class StepDefs {
     public void iAmOnCaseDetailsPageAndIClickFileActionButton() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickFileActionButton();
+    }
+
+    @And("^I search for and select \"(.*)\" user on case reassign user search page$")
+    public void iSearchForAndSelectUserOnCaseReassignUserSearchPage(String userName) throws Exception  {
+        caseReassignUserSearchPage = CaseReassignUserSearchPage.initCaseReassignUserSearchPage();
+        caseReassignUserSearchPage.findUser(userName);
     }
 }
