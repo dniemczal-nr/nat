@@ -469,8 +469,8 @@ public class StepDefs {
         assertThat(corporateCustomerSummaryPage.isDateOfBirthPresent()).isTrue();
     }
 
-    @When("^I am searching and selecting user \"(.*)\" on Assign Alert workflow$")
-    public void iAmSearchingAndSelectingUserOnAssignAlertWorkflow(String nameOfUser) {
+    @When("^I search and select user \"(.*)\" on Assign Alert workflow$")
+    public void iSearchAndSelectUserOnAssignAlertWorkflow(String nameOfUser) {
         assignAlertFindUserPage = AssignAlertFindUserPage.initAssignAlertFindUserPage();
         assignAlertFindUserPage.findAndSelectUser(nameOfUser);
     }
@@ -482,8 +482,8 @@ public class StepDefs {
         assignAlertSelectReasonAndCommentPage.enterCommentAndClickSaveButton(text);
     }
 
-    @When("^I am entering email address \"(.*)\" and sending a test message on Assign Alert workflow$")
-    public void iAmEnteringEmailAddressAndSendingATestMessageOnAssignAlertWorkflow(String email) {
+    @When("^I am enter email address \"(.*)\" and send a test message on Assign Alert workflow$")
+    public void iEnterEmailAddressAndSendATestMessageOnAssignAlertWorkflow(String email) {
         assignAlertSendEmailPage = AssignAlertSendEmailPage.initAssignAlertSendEmailPage();
         assignAlertSendEmailPage.enterEmailAddress(email);
         assignAlertSendEmailPage.fillEmailBodyWithSampleText();

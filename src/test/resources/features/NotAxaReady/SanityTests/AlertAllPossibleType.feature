@@ -15,7 +15,7 @@ Feature: NetReveal sanity tests - selected type of alerts visible for user
     And I open menu item: "Group Work->All Alerts"
 
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value           |
       | Type/Sub-Type | <Type/Sub-Type> |
       | Alert Source  | <Alert Source>  |

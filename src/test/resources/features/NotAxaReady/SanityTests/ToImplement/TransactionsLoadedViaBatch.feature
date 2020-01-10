@@ -13,7 +13,7 @@ Feature: NetReveal sanity tests - Transactions loaded via Batch (Swift)
 
   Scenario:
     When I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I provide and submit a search criteria on All Alerts page:
       | field         | value            |
       | Type/Sub-Type | Sanctions & PEP  |
     And I am providing and submitting a search criteria on All Alerts in Matching Alerts Section:

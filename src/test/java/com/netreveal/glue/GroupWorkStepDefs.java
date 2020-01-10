@@ -42,8 +42,8 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    @When("^I am providing and submitting a search criteria on All Alerts:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
+    @When("^I provide and submit a search criteria on All Alerts page:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllAlertsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);

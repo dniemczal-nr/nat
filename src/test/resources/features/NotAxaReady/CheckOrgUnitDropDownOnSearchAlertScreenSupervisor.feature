@@ -29,7 +29,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
 
   Scenario: Shared option is not available on the Manual Alert Details screen
     When I open menu item: "Travail de groupe->Toutes les alertes"
-    And I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value    |
       | Type/Sub-Type |          |
       | Alert Source  | MANUELLE |

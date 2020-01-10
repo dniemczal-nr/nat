@@ -226,7 +226,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
@@ -234,9 +234,9 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I save alert status value for first alert in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
     And I click on Assign button on All Alerts page
-    And I am searching and selecting user "Coe Analyst" on Assign Alert workflow
+    And I search and select user "Coe Analyst" on Assign Alert workflow
     And I enter a comment "AT test" and submit on Action Comment section
-    And I am entering email address "centos@localhost.ld" and sending a test message on Assign Alert workflow
+    And I am enter email address "centos@localhost.ld" and send a test message on Assign Alert workflow
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
@@ -251,7 +251,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
@@ -259,9 +259,9 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I save alert status value for first alert in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
     And I click on Assign button on All Alerts page
-    And I am searching and selecting user "Coe Investigator" on Assign Alert workflow
+    And I search and select user "Coe Investigator" on Assign Alert workflow
     And I enter a comment "AT test" and submit on Action Comment section
-    And I am entering email address "centos@localhost.ld" and sending a test message on Assign Alert workflow
+    And I am enter email address "centos@localhost.ld" and send a test message on Assign Alert workflow
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
