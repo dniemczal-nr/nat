@@ -42,8 +42,8 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    @When("^I am providing and submitting a search criteria on All Alerts:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
+    @When("^I provide and submit a search criteria on All Alerts page:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllAlertsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
@@ -485,5 +485,23 @@ public class GroupWorkStepDefs {
     @Then("^I assert that there is section Alert Comparison Summary on Alerts Comparison page$")
     public void iAssertThatThereIsSectionAlertComparisonSummaryOnAlertsComparisonPage() {
         assertThat(alertsComparisonPage.isAlertComparisonSummarySectionPresent()).isTrue();
+    }
+
+    @When("^I save alert status value for first alert in Matching Alerts section on All Alerts page$")
+    public void iSaveAlertStatusValuesForFirstAlertsInMatchingAlertsSectionOnAllAlertsPage() {
+        allAlertsPage.saveAlertStatusValueForFirstAlert();
+    }
+
+    @Then("^I assert that saved alert status is unchanged on All Alerts page$")
+    public void iAssertThatSavedAlertStatusIsUnchangedOnAllAlertsPage() throws Exception {
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField("saved");
+        allAlertsPage.clickSearch();
+        assertThat(allAlertsPage.isSavedAlertStatusUnchanged()).isTrue();
+    }
+
+    @Then("^I assert that first alert is assigned to user \"(.*)\" on All Alerts page$")
+    public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String userName) {
+        assertThat(allAlertsPage.isFirstAlertAssignedToUser(userName)).isTrue();
     }
 }

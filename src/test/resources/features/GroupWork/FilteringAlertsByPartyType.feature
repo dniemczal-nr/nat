@@ -20,12 +20,12 @@ Feature: Filtering alerts by party type on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field      | value      |
       | Date From  | 01/09/2009 |
       | Party Type | Corporate  |
     Then I see at least: "1" rows in All Alerts section
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field      | value      |
       | Date From  | 01/09/2009 |
       | Party Type | Personal   |
