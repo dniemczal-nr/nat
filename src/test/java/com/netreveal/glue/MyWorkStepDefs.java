@@ -32,7 +32,6 @@ public class MyWorkStepDefs {
         assertThat(myAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-
     @When("^I am providing and submitting a search criteria on My Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -269,6 +268,4 @@ public class MyWorkStepDefs {
         myCasesPage.fillMyAlertsFields(simpleSupport.getMyCases());
         myCasesPage.clickSearch();
     }
-
-
 }
