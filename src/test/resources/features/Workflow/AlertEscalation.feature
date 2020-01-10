@@ -100,7 +100,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @AXAGC-324
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
     When I log into NetReveal as "test_coe_analyst"
-    And I am on Main Menu
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
@@ -118,7 +119,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @R-448
   Scenario: As a CoE Alert Investigator I want to have access to alerts which should be investigated in the first place
     When I log into NetReveal as "test_coe_investigator"
-    And I am on Main Menu
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I save alert identifier value for opened alert on WLM Alert Details page
@@ -135,7 +137,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
-  @TESTAUTOAI-324-2
+  @TESTAUTOAI-324-1
   @AXAGC-325
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
     When I log into NetReveal as "test_coe_analyst"
@@ -217,3 +219,52 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
+  @EnterTheDragon
+  @TESTAUTOAI-329
+  @AXAGC-330
+  @ignore
+  Scenario: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE Alert Analyst
+    When I log into NetReveal as "test_coe_supervisor_l1"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I provide and submit a search criteria on All Alerts page:
+      | field         | value      |
+      | Date From     | 01/10/2009 |
+      | Type/Sub-Type | WLM        |
+    And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
+    And I save alert status value for first alert in Matching Alerts section on All Alerts page
+    And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
+    And I click on Assign button on All Alerts page
+    And I search and select user "Coe Analyst" on Assign Alert workflow
+    And I enter a comment "AT test" and submit on Action Comment section
+    And I enter email address "centos@localhost.ld" and send a test message on Assign Alert workflow
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    And I assert that workflow action is completed successfully on All Alerts page
+    And I assert that saved alert status is unchanged on All Alerts page
+    And I assert that first alert is assigned to user "test_coe_analyst" on All Alerts page
+
+  @EnterTheDragon
+  @TESTAUTOAI-332
+  @AXAGC-331
+  @ignore
+  Scenario: As a CoE Alert Supervisor L2 I want to assign/reassign the alert to CoE Alert Investigator
+    When I log into NetReveal as "test_coe_supervisor_l2"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I provide and submit a search criteria on All Alerts page:
+      | field         | value      |
+      | Date From     | 01/10/2009 |
+      | Type/Sub-Type | WLM        |
+    And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
+    And I save alert status value for first alert in Matching Alerts section on All Alerts page
+    And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
+    And I click on Assign button on All Alerts page
+    And I search and select user "Coe Investigator" on Assign Alert workflow
+    And I enter a comment "AT test" and submit on Action Comment section
+    And I enter email address "centos@localhost.ld" and send a test message on Assign Alert workflow
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    And I assert that workflow action is completed successfully on All Alerts page
+    And I assert that saved alert status is unchanged on All Alerts page
+    And I assert that first alert is assigned to user "test_coe_investigator" on All Alerts page

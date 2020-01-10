@@ -244,6 +244,22 @@ public class Config {
         return getProperty(sUserDataTestCoeInvestigatorPassword, false);
     }
 
+    public static String getUserDataTestCoeSupervisorL1UserName() {
+        return getProperty(sUserDataTestCoeSupervisorL1Username, false);
+    }
+
+    public static String getUserDataTestCoeSupervisorL1UserPassword() {
+        return getProperty(sUserDataTestCoeSupervisorL1Password, false);
+    }
+
+    public static String getUserDataTestCoeSupervisorL2UserName() {
+        return getProperty(sUserDataTestCoeSupervisorL2Username, false);
+    }
+
+    public static String getUserDataTestCoeSupervisorL2UserPassword() {
+        return getProperty(sUserDataTestCoeSupervisorL2Password, false);
+    }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }

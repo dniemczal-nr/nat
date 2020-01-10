@@ -15,7 +15,7 @@ Feature: NetReveal sanity tests - Batch Message Uploading To Server
 
   Scenario:
     When I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I provide and submit a search criteria on All Alerts page:
       | field         | value                  |
       | Type/Sub-Type | Filtering Transactions |
       | Alert Source  | Real Time              |

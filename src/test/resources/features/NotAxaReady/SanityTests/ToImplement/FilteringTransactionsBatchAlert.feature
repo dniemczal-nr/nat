@@ -15,7 +15,7 @@ Feature: NetReveal sanity tests - Filtering Transactions Batch Alert
 
   Scenario:
     When I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
+    And When I provide and submit a search criteria on All Alerts page:
       | field         | value                  |
       | Type/Sub-Type | Filtering Transactions |
       | Alert Source  | Batch                  |

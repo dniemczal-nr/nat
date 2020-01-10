@@ -29,7 +29,7 @@ Feature: Checking correct format date
 
   Scenario: Checking if the date format is correct for Search for Alerts
     When I open menu item: "Travail de groupe->Toutes les alertes"
-    And I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field     | value |
       | Alert ID  | A%    |
       | Date From |       |

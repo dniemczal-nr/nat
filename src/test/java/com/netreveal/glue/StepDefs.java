@@ -154,6 +154,14 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
                         Config.getUserDataTestCoeInvestigatorUserPassword());
                 break;
+            case "test_coe_supervisor_l1":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL1UserName(),
+                        Config.getUserDataTestCoeSupervisorL1UserPassword());
+                break;
+            case "test_coe_supervisor_l2":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL2UserName(),
+                        Config.getUserDataTestCoeSupervisorL2UserPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
@@ -461,8 +469,8 @@ public class StepDefs {
         assertThat(corporateCustomerSummaryPage.isDateOfBirthPresent()).isTrue();
     }
 
-    @When("^I am searching and selecting user \"(.*)\" on Assign Alert workflow$")
-    public void iAmSearchingAndSelectingUserOnAssignAlertWorkflow(String nameOfUser) {
+    @When("^I search and select user \"(.*)\" on Assign Alert workflow$")
+    public void iSearchAndSelectUserOnAssignAlertWorkflow(String nameOfUser) {
         assignAlertFindUserPage = AssignAlertFindUserPage.initAssignAlertFindUserPage();
         assignAlertFindUserPage.findAndSelectUser(nameOfUser);
     }
@@ -474,8 +482,8 @@ public class StepDefs {
         assignAlertSelectReasonAndCommentPage.enterCommentAndClickSaveButton(text);
     }
 
-    @When("^I am entering email address \"(.*)\" and sending a test message on Assign Alert workflow$")
-    public void iAmEnteringEmailAddressAndSendingATestMessageOnAssignAlertWorkflow(String email) {
+    @When("^I enter email address \"(.*)\" and send a test message on Assign Alert workflow$")
+    public void iEnterEmailAddressAndSendATestMessageOnAssignAlertWorkflow(String email) {
         assignAlertSendEmailPage = AssignAlertSendEmailPage.initAssignAlertSendEmailPage();
         assignAlertSendEmailPage.enterEmailAddress(email);
         assignAlertSendEmailPage.fillEmailBodyWithSampleText();
@@ -592,7 +600,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that \"(.*)\" button is on WLM Alert Details page$")
-    public void iAssertThatButtonIsOnWlmAlertDetailsPage(String buttonName)  {
+    public void iAssertThatButtonIsOnWlmAlertDetailsPage(String buttonName) {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.isButtonAvailable(buttonName)).isTrue();
     }

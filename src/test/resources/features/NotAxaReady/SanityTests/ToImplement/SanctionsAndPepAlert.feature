@@ -14,7 +14,7 @@ Feature: NetReveal sanity tests - Sanctions And PEP Alerts
 
   Scenario:
     When I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I provide and submit a search criteria on All Alerts page:
       | field         | value            |
       | Type/Sub-Type | Sanctions & PEP  |
     And In Matching Alerts Section in Status field type "New" and submit

@@ -21,7 +21,7 @@ Feature: Tests alert comparison feature
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value           |
       | Date From     | 01/10/2009      |
       | Type/Sub-Type | AML - Insurance |
@@ -39,7 +39,7 @@ Feature: Tests alert comparison feature
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
@@ -56,7 +56,7 @@ Feature: Tests alert comparison feature
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
@@ -74,7 +74,7 @@ Feature: Tests alert comparison feature
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
@@ -91,7 +91,7 @@ Feature: Tests alert comparison feature
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
@@ -209,7 +209,7 @@ Feature: Tests alert comparison feature
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am providing and submitting a search criteria on All Alerts:
+    When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
