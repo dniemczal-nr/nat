@@ -5,7 +5,6 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
-@ignore
 
 Feature: Alert - To be Escalated To Case KA - Workflow 10
 

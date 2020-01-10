@@ -5,7 +5,6 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
-@ignore
 
 Feature: Change Alert Status - Assign to Me - Workflow 04
 

@@ -5,7 +5,6 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @AllAlertsScreen
-@ignore
 
 Feature: Search based on main alert attributes using All Alerts search page - Screen 4.1
 

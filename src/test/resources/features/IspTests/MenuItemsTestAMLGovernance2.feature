@@ -6,7 +6,6 @@
 @NetRevealIspBasePlatform
 @NetRevealIspMenuItems
 @Governance2
-@ignore
 
 Feature: NetReveal Menu Items test for AML Governance2
 
