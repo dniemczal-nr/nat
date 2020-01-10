@@ -154,6 +154,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')])[1])")
     private WebElement statusOfAlertFromFirstRow;
 
+    @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')])[1]")
+    private WebElement assignedToFromFirstRow;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -682,17 +685,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isSavedAlertStatusUnchanged() {
-        WebElement rowXpath = driver.findElement(By.xpath(
-                "(//td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')])[1])"));
-        String actualAlertStatus = rowXpath.getText();
+        String actualAlertStatus = statusOfAlertFromFirstRow.getText();
         String savedAlertStatus = (ScenarioDataContainer.Property.alertStatus).toString();
         return actualAlertStatus.equals(savedAlertStatus);
     }
 
     public boolean isFirstAlertAssignedToUser(String userName) {
-        WebElement rowXpath = driver.findElement(By.xpath(
-                "(//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')])[1]"));
-        String assignedUserName = rowXpath.getText();
-        return assignedUserName.equals("supervisor l1");
+        String assignedUserName = assignedToFromFirstRow.getText();
+        return assignedUserName.equals(userName);
     }
 }
