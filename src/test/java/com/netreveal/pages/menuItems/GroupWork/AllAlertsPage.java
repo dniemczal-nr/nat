@@ -680,17 +680,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void saveAlertStatusValueForFirstAlert() {
+        waits.waitForElementVisibility(statusOfAlertFromFirstRow);
         String firstAlertStatus = statusOfAlertFromFirstRow.getText();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertStatus, firstAlertStatus);
     }
 
     public boolean isSavedAlertStatusUnchanged() {
+        waits.waitForElementVisibility(statusOfAlertFromFirstRow);
         String actualAlertStatus = statusOfAlertFromFirstRow.getText();
         String savedAlertStatus = (ScenarioDataContainer.Property.alertStatus).toString();
         return actualAlertStatus.equals(savedAlertStatus);
     }
 
     public boolean isFirstAlertAssignedToUser(String userName) {
+        waits.waitForElementVisibility(assignedToFromFirstRow);
         String assignedUserName = assignedToFromFirstRow.getText();
         return assignedUserName.equals(userName);
     }
