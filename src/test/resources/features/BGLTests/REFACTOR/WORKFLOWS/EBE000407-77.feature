@@ -15,7 +15,7 @@ Feature: Case Reopening - Last Updated On timestamp check EBE000407-77
     When I log into NetReveal as "Demo L1 Analyst Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value              |

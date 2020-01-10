@@ -450,9 +450,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         try {
             waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
-            waits.waitForElementVisibility(flagsAndTypesSubsectionExpander);
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
         }
         waits.waitForElementVisibility(propertyType);
         System.out.println(propertyType.getText());

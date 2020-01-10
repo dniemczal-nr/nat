@@ -22,7 +22,7 @@ Feature: EBE000407-136
     When I log into NetReveal as "Demo L2 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field       | value    |
@@ -40,7 +40,7 @@ Feature: EBE000407-136
     And I note alert ID as "alert A"
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field       | value    |

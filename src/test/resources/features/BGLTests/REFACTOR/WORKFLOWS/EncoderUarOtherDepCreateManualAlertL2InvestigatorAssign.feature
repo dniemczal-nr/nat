@@ -15,7 +15,7 @@ Feature: Encoder UAR Other Department can create manual alert, L2 Investigator '
     When I log into NetReveal as "encoder_uar_other_department_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     Then I assert that domain dropdown does not contain options:
       | CA - Non Sensitive     |
@@ -33,7 +33,7 @@ Feature: Encoder UAR Other Department can create manual alert, L2 Investigator '
     When I log into NetReveal as "encoder_uar_other_department_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value                                                                    |
@@ -55,7 +55,7 @@ Feature: Encoder UAR Other Department can create manual alert, L2 Investigator '
     When I log into NetReveal as "encoder_uar_other_department_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "CUST*"
+    And I search for a customer using Customer ID: "*"
     And I select first customer from the list
     And I fill the step2 fields with the following data:
       | field         | value                                                                    |

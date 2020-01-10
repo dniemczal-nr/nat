@@ -2659,7 +2659,7 @@ public class StepDefs {
         allAlertsPage.selectFirstNotLockedAlert();
     }
 
-    @When("^I am on Alert Details Page and I change Fiscal flag to \"(.*)\"$")
+    @When("^I am on Alert Details Page and I EBE000407-113change Fiscal flag to \"(.*)\"$")
     public void iAmOnAlertDetailsPageAndIChangeFiscalFlagTo(String flag) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         if (flag.toLowerCase().equals("yes")) {

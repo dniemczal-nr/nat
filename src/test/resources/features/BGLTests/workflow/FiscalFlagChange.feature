@@ -3,12 +3,10 @@
 @FiscalFlagChange
 @BGL
 @EBE000407-216
-@ignore
-  #ignore - cannot guarantee case existance in the system
 @todo
-  #todo: lw0: ocenić czy to ma sens i poprawić tak żeby miało zagwarantowy case
+  #todo: lw0: do full refactor
 
-Feature: Priority flag change for cases (Suspicious Fact Analysis)
+Feature: Fiscal flag change for cases
   Description:
 
   Background:
