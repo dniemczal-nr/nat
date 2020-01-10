@@ -135,7 +135,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
-  @TESTAUTOAI-324-2
+  @TESTAUTOAI-324-1
   @AXAGC-325
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
     When I log into NetReveal as "test_coe_analyst"
@@ -216,7 +216,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that status of the alert is "Referred" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
-    
+
   @EnterTheDragon
   @TESTAUTOAI-329
   @AXAGC-330

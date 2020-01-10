@@ -151,6 +151,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[@class = 'warning']")
     private WebElement warningMessage;
 
+    @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')])[1])")
+    private WebElement statusOfAlertFromFirstRow;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -674,9 +677,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void saveAlertStatusValueForFirstAlert() {
-        WebElement rowXpath = driver.findElement(By.xpath(
-                "(//td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')])[1])"));
-        String firstAlertStatus = rowXpath.getText();
+        String firstAlertStatus = statusOfAlertFromFirstRow.getText();
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertStatus, firstAlertStatus);
     }
 
