@@ -3,6 +3,8 @@ package com.netreveal.glue;
 import com.netreveal.pages.Alert.CreateAlertStepOnePage;
 import com.netreveal.pages.Alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.Alert.SearchEimUserToAssignAlertPage;
+import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertEntitiesPage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
 import com.netreveal.support.SimpleSupport;
@@ -12,7 +14,9 @@ import cucumber.api.java.en.When;
 import static com.google.common.truth.Truth.assertThat;
 
 public class AlertStepDefs {
+    private AlertDetailsManualPage alertDetailsManualPage;
     private AlertEntitiesPage alertEntitiesPage;
+    private AllAlertsPage allAlertsPage;
     private AmlAlertDetailsPage amlAlertDetailsPage;
     private CreateAlertStepOnePage createAlertStepOnePage;
     private CreateAlertStepTwoPage createAlertStepTwoPage;
@@ -127,5 +131,104 @@ public class AlertStepDefs {
     public void iAssertThatValueDateFromAlertEntitiesForTransactionIsInCorrectFormat(String transactionId) {
         assertThat(alertEntitiesPage.utils.checkDateFormat(
                 alertEntitiesPage.getValueDateByTransactionId(transactionId))).isTrue();
+    }
+
+    @Then("^I assert that I can not go to Alert Details Page by clicking Alert Identifier$")
+    public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifier() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAlertIdentifierHyperlinkPresent()).isFalse();
+    }
+
+    @When("^I select first alert and choose icon Close as Non Suspicious \\(Mass Action\\)$")
+    public void iSelectFirstAlertAndChooseIconCloseAsNonSuspiciousMassAction() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.chooseFirstAlertCheckBox();
+        alertDetailsManualPage.closeAlertAsNonSuspicious();
+        alertDetailsManualPage.fillCloseAsNonSuspiciousCommentSecion();
+        alertDetailsManualPage.clickSaveForCloseAsNonSuspicious();
+    }
+    @When("^I open AML Alerts Tab on Alert Details Page$")
+    public void iOpenAmlAlertsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOpenAmlAlertsTab();
+    }
+
+    @Then("^I assert that Alert with correct ID is displayed on All Alert Page$")
+    public void iAssertThatAlertWithCorrectIdIsDisplayedOnAllAlertPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAppropriateAlertIdPresent()).isTrue();
+    }
+
+    @When("^I am clearing search criteria on All Alerts Page$")
+    public void iAmClearingSearchCriteriaOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickClearButtonToClearSearchCriteria();
+    }
+
+    @Then("^I assert that warning with id \"(.*)\" is displayed on Alert Details Page$")
+    public void iAssertThatWarningWithIdIsDisplayedOnAlertDetailsPage(String warningId) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(allAlertsPage.isAppropriateWarningPresent(warningId)).isTrue();
+    }
+
+    @Then("^I select group \"(.*)\" to whom the alert will be assigned$")
+    public void iSelectGroupToWhomTheAlertWillBeAssigned(String groupName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
+    }
+
+    @Then("^I select second alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab$")
+    public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.chooseSecondAlertCheckBox();
+        alertDetailsManualPage.assignAlertByClickinIcon();
+    }
+
+    @Then("^I select the first available alert in Open AML Alert Tab$")
+    public void iSelectTheFirstAvailableAlertInOpenAmlAlertTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstAvailableAlert();
+    }
+
+    @Then("^I assert that Alert is assigned to \"(.*)\"$")
+    public void iAssertThatAlertIsAssignedTo(String assignment) {
+        alertDetailsManualPage.makeSureThatPeopleAndDatesSectionIsOpen();
+        assertThat(alertDetailsManualPage.isAppropriateAssignmentPresent(assignment)).isTrue();
+    }
+
+    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) on All Alerts Page$")
+    public void iSelectFirstAlertAndChooseIconAssignMassActionOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlertCheckBoxAllAlertsPage();
+        allAlertsPage.assignIconByClickinIcon();
+    }
+
+    @Then("^I am getting Alert ID from first Alert on All Alerts Page$")
+    public void iAmGettingAlertIdFromFirstAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.getAlertIdFromFirstAlert();
+    }
+
+    @Then("^I assert that first Alert is assigned to user \"(.*)\" on All Alerts Page$")
+    public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String assignment) {
+        assertThat(allAlertsPage.getAssignment().contains(assignment));
+    }
+
+    @When("^I am updating description area with text on Alert Details Page$")
+    public void iAmUpdatingDescriptionAreaWithTextOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillDescriptionField();
+    }
+
+    @Then("^I assert that description area contains text entered during the edition on Alert Details Page$")
+    public void iAssertThatDescriptionAreaContainsTextEnteredDuringTheEditionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isTextEnteredDuringEditionPresent()).isTrue();
+    }
+
+    @Then("^I assert that I can not Update Alert on Alert Details Page$")
+    public void iAssertThatICanNotUpdateAlertOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isUpdateAlertDetailsButtonPresent()).isFalse();
     }
 }

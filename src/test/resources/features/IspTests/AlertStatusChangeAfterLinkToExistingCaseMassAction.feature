@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckAlertStatusChangeAfterLinkToExistingCaseMassActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_17_WITHOUT_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -7,7 +7,7 @@
 @P3
 @ignore
 
-Feature: Change Case Status Per User
+Feature: Change Alert Status - Link To Existing Case MA - Workflow 17
 
   Background:
     Given I open NetReveal Environment
@@ -53,9 +53,26 @@ Feature: Change Case Status Per User
       | aml_governance                 |
       | aml_governance2                |
       | group_delegate                 |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
       | reviewer                       |
       | quality_assurance              |
       | quality_assurance_local        |
+
+
+  @AML_ALERT_WORKFLOW_ACTION_17
+    @AML_ALERT_WORKFLOW_ACTION_17_WITHOUT_PERMISSION_BUSINESS_GROUP
+  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value                     |
+      | Type/Sub-Type | AML - Suspicious Activity |
+      | Alert Source  | SM                        |
+    And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
+    Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
+
+    Examples:
+      | user                           |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

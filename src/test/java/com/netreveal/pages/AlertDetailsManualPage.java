@@ -47,6 +47,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Unlink')]")
     private WebElement unlink;
 
+    @FindBy(xpath = "//span[contains(text(),'Assign')]")
+    private WebElement assign;
+
+    @FindBy(xpath = "//span[contains(text(),'Close')]")
+    private WebElement close;
+
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30_dd_icon")
     private WebElement entitiesButton;
 
@@ -126,6 +132,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//input[@name='checkedRow3212'])[1]")
     private WebElement checkboxButtonOnOpenAmlAlertsSection;
 
+    @FindBy(xpath = "(//input[@name='checkedRow3749'])[1]")
+    private WebElement firstCheckboxButton;
+
+    @FindBy(xpath = "(//input[@name='checkedRow3212'])[2]")
+    private WebElement secondCheckboxButtonOnOpenAmlAlertsSection;
+
     @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLAlertsCloseAsNonSuspiciousAML_OpenAMLALertsKey"
             + "Actions10_spanicon")
     private WebElement closeAsNonSuspiciousTab;
@@ -150,7 +162,38 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45tab")
     private WebElement openAmlAlertsTab;
 
+    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_EIM_searchEIMUser_userName_8 \"]"
+            + "/input[@id=\"EIM_searchEIMUser_8__EIM_searchEIMUser_userName_8\"]")
+    private WebElement groupNameField;
+
+    @FindBy(xpath = "//td[@class=\"cell_EIM_AlertUserNameResults_1\"]/a")
+    private WebElement groupNameButton;
+
+    @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45EIM_AssignAlert_AssignToMeAlert80_spanicon")
+    private WebElement assignIcon;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstAvailableAlert;
+
+    @FindBy(xpath = "//span[@class=\"pairLeft captionspan_AML__AssignedTo_RO_v32\"]"
+            + "/label[contains(text(),'Assigned To:')]")
+    private WebElement assignedToText;
+
+    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_AML__AssignedTo_RO_v32 \"]/text")
+    private WebElement assignment;
+
+    @FindBy(xpath = "//img[@class=\"SectionDivider\"]")
+    private WebElement peopleAndDatesSection;
+
+    @FindBy(xpath = "//textarea[@id=\"AML__ManualAlertDetails_v32__AML__AlertDescription_Edit_v32\"]")
+    private WebElement descriptionField;
+
+    @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
+    private WebElement updateAlertDetailsButton;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
+
+    private String editText = "BEAST edit";
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -213,6 +256,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "unlink":
                 waits.waitForElementToBeClickableAndClick(unlink);
+                break;
+            case "assign":
+                waits.waitForElementToBeClickableAndClick(assign);
+                break;
+            case "close":
+                if (utils.isElementPresent(firstAction)) {
+                    keyAction(close);
+                } else {
+                    waits.waitForElementToBeClickableAndClick(close);
+                }
                 break;
             default:
                 System.out.println("Action not found");
@@ -416,5 +469,51 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             }
         }
         return false;
+    }
+
+    public void selectGroupToWhomTheAlertWillBeAssigned(String groupName) {
+        String name = "%" + groupName + "%";
+        groupNameField.clear();
+        groupNameField.sendKeys(name);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(groupNameButton);
+    }
+
+    public void chooseSecondAlertCheckBox() {
+        waits.waitForElementToBeClickableAndClick(secondCheckboxButtonOnOpenAmlAlertsSection);
+    }
+
+    public void assignAlertByClickinIcon() {
+        waits.waitForElementToBeClickableAndClick(assignIcon);
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public void makeSureThatPeopleAndDatesSectionIsOpen() {
+        waits.waitForElementVisibility(getHeader());
+        if (!utils.isElementPresent(assignedToText)) {
+            waits.waitForElementToBeClickableAndClick(peopleAndDatesSection);
+        }
+    }
+
+    public boolean isAppropriateAssignmentPresent(String assignment) {
+        String path = "//td[@class=\"sectionDetailRow  row-9 col-1  \"]/span[contains(text(),'" + assignment + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void fillDescriptionField() {
+        descriptionField.sendKeys(editText);
+        waits.waitForElementToBeClickableAndClick(updateAlertDetailsButton);
+    }
+
+    public boolean isTextEnteredDuringEditionPresent() {
+        String updatedDescriptionFieldPath = "//textarea[contains(text(),'" + editText + "')]";
+        return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
+    }
+
+    public boolean isUpdateAlertDetailsButtonPresent() {
+        return utils.isElementPresent(updateAlertDetailsButton);
     }
 }

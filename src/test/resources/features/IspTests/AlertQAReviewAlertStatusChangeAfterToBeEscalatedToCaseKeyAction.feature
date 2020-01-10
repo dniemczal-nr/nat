@@ -5,8 +5,9 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@ignore
 
-Feature: Change Case Status Per User
+Feature: Alert - To be Escalated To Case KA - Workflow 10
 
   Background:
     Given I open NetReveal Environment

@@ -126,47 +126,4 @@ public class CaseStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCorrectButtonPresent(buttonName)).isFalse();
     }
-
-    @When("^I navigate to Related Alerts tab on Case Details Page$")
-    public void iNavigateToRelatedAlertsTabOnCaseDetailsPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickOnRelatedAlertsTab();
-    }
-
-    @When("^I link first Alert to Current Case from Related Alerts tab on Case Details Page$")
-    public void iLinkFirstAlertToCurrentCaseFromRelatedAlertsTabOnCaseDetailsPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickOnFirstCheckboxInRelatedAlertsTab();
-        caseDetailsPage.clickLinkAlertToCurrentCaseIcon();
-    }
-
-    @When("^I am getting Alert ID from first Alert in Related Alerts tab on Case Details Page$")
-    public void iAmGettingAlertIDFromFirstAlertInRelatedAlertsTabOnCaseDetailsPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.getAlertIdFromFirstAlertInRelatedAlertsTab();
-    }
-
-    @Then("^I assert that storage Alert is not displayed in Related Alerts Tab on Case Detail Page$")
-    public void iAssertThatStorageAlertIsNotDisplayedInRelatedAlertsTabOnCaseDetailPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isStoredAlerIdPresent()).isFalse();
-    }
-
-    @When("^I am going to Current Alerts tab$")
-    public void iAmGoingToCurrentAlertsTab() {
-        caseDetailsPage.clickCurrentAlertTab();
-    }
-
-    @Then("^I assert that storage Alert is displayed in Current Alerts Tab on Case Detail Page$")
-    public void iAssertThatStorageAlertIsDisplayedInCurrentAlertsTabOnCaseDetailPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isStoredAlerIdPresent()).isTrue();
-    }
-
-    @When("^I search Alert with specific Alert Identifier on Related Alerts Section on Case Details Page$")
-    public void iSearchAlertWithSpecificAlertIdentifierOnRelatedAlertsSectionOnCaseDetailsPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickOnSearchFieldInRelatedAlertsSection();
-        caseDetailsPage.provideStoredIdToSearchFieldInRelatedAlertsSection();
-    }
 }

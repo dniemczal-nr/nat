@@ -1,12 +1,13 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_04_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_04_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
+@ignore
 
-Feature: Assign an Alert - Workflow QA.
+Feature: Change Alert Status - Assign to Me - Workflow 04
 
   Background:
     Given I open NetReveal Environment

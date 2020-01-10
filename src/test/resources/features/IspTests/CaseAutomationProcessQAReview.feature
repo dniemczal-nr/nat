@@ -6,7 +6,7 @@
 @NetRevealIspCases
 @P3
   
-Feature: Change Case Status Per User
+Feature: Change Case Status - Automation Cron Process - Workflow 14
 
   Background:
     Given I open NetReveal Environment

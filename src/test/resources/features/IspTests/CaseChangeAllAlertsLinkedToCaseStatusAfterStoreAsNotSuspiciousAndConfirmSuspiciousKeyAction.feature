@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckCaseStatusChangeAndAllLinkedAlertsToCaseStatusFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_12_13_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -6,7 +6,7 @@
 @NetRevealIspCases
 @P3
 
-Feature: Change Case Status Per User
+Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA - Workflow 12 and 13
 
   Background:
     Given I open NetReveal Environment
