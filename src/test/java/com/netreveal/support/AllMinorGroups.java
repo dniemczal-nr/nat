@@ -3,7 +3,6 @@ package com.netreveal.support;
 import java.util.Optional;
 
 public class AllMinorGroups {
-
     private String ageInDaysTo;
     private String typeSubType;
     private String name;
