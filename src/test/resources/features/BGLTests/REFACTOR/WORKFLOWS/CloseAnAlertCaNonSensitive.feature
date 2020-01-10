@@ -3,6 +3,7 @@
 @CloseAlertCaNonSensitive
 @BGL
 @WORKFLOWS
+@todo
 
 Feature: Close an alert (CA - Non sensitive)
   Description: Smoke Tests P0
@@ -33,6 +34,7 @@ Feature: Close an alert (CA - Non sensitive)
   Scenario: A.3 - Close - Assert Options on Reason Dropdown
     When I log into NetReveal as "demo l1 analyst commercial"
     And At Home Page I switch to "My Active Alerts" tab
+    #todo: guarantee alert in status that have Close action
     And I select the first alert from My Active Alerts
     And I am on Alert Details Page and I complete Analysis section
     And I am on Alert Details Page and I click close button from Key Actions
@@ -47,6 +49,7 @@ Feature: Close an alert (CA - Non sensitive)
   Scenario: A.3 - Close
     When I log into NetReveal as "demo l1 analyst commercial"
     And At Home Page I switch to "My Active Alerts" tab
+    #todo: guarantee alert in status that have Close action
     And I select the first alert from My Active Alerts
     And I am on Alert Details Page and I complete Analysis section
     And I am on Alert Details Page and I click close button from Key Actions

@@ -10,6 +10,8 @@ Feature: L2 , edit escalated manual alert (L1) with fiscal flag
 
   Background:
     Given I open NetReveal Environment
+
+  Scenario: L2 Investigator: assign to me and edit
     When I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
@@ -31,8 +33,6 @@ Feature: L2 , edit escalated manual alert (L1) with fiscal flag
       | Comment | AutoTest                     |
     And I am on Main Menu
     And I am logging out
-
-  Scenario: L2 Investigator: assign to me and edit
     When I log into NetReveal as "l2_investigator_commercial"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
     And I search for and select the alert on New Escalated Automated Alerts L2

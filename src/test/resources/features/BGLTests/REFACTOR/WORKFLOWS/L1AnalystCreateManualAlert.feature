@@ -42,6 +42,7 @@ Feature: L1, Create a manual alert (L1)
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts | Not Visible |
+    And I assert that the alert is correctly displayed on Home Page Sections:
       | New Alerts L1    | Visible     |
     And I am on Main Menu
     And I am logging out

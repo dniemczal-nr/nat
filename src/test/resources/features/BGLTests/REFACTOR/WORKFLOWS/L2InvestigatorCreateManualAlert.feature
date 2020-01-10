@@ -51,6 +51,7 @@ Feature: L2 Investigator - Create Manual Alert
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts        | Not Visible |
+    And I assert that the alert is correctly displayed on Home Page Sections:
       | New Escalated Alerts L2 | Visible     |
     And I am on Main Menu
     And I am logging out
