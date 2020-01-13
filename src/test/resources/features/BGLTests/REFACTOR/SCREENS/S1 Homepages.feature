@@ -3,15 +3,12 @@
 @S1CheckColumnsButtonsHomepages
 @BGL
 @SCREENS
-  @todo
-  #todo: wkow - dodaćpoczątek któy gwarantuje istnienie aleru
 
 Feature: S1 Check columns and buttons on homepages
 
   Background:
     Given I open NetReveal Environment
 
-  @HomepageNewAlertsL1Section
   Scenario: Check if changes on New Alerts L1 section are correctly displayed
     When I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
@@ -26,7 +23,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageMyActiveAlertsSection
   Scenario: Check if changes on My Active Alerts section are correctly displayed
     When I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
@@ -41,7 +37,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageQaAlertsSection
   Scenario: Check if changes on QA Alerts section are correctly displayed
     When I log into NetReveal as "l1_qa_reviewer_commercial"
     And I am on Main Menu
@@ -56,7 +51,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageQaFlaggingAlertsSection
   Scenario: Check if changes on QA Flagging section are correctly displayed
     When I log into NetReveal as "l1_qa_reviewer_commercial"
     And I am on Main Menu
@@ -71,7 +65,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageWorkloadL1Section
   Scenario: Check if changes on Workload L1 section are correctly displayed
     When I log into NetReveal as "l1_supervisor_commercial"
     And I am on Main Menu
@@ -86,7 +79,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageClosedAlertsSection
   Scenario: Check if changes on Closed Alerts section are correctly displayed
     When I log into NetReveal as "l1_support_commercial"
     And I am on Main Menu
@@ -101,7 +93,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageNewEscalatedAlertsL2Section
   Scenario: Check if changes on New Escalated Alerts L2 section are correctly displayed
     When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
@@ -116,7 +107,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageNewEscalatedAutomatedAlertsL2Section
   Scenario: Check if changes on New Escalated Automated Alerts L2 section are correctly displayed
     When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
@@ -131,7 +121,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageMyActiveCasesSection
   Scenario: Check if changes on My Active Cases section are correctly displayed
     When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
@@ -144,7 +133,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @Homepage4EyeCasesSection
   Scenario: Check if changes on 4 Eye Cases section are correctly displayed
     When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
@@ -157,7 +145,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageSarReviewCasesSection
   Scenario: Check if changes on Sar Review Cases section are correctly displayed
     When I log into NetReveal as "l3_investigator_commercial"
     And I am on Main Menu
@@ -170,7 +157,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageWorkloadL2/L3Section
   Scenario: Check if changes on Workload L2/L3 section are correctly displayed
     When I log into NetReveal as "l3_senior_investigator_commercial"
     And I am on Main Menu
@@ -183,7 +169,6 @@ Feature: S1 Check columns and buttons on homepages
     And I am on Main Menu
     And I am logging out
 
-  @HomepageChallengeCasesSection
   Scenario: Check if changes on Challenge Cases section are correctly displayed
     When I log into NetReveal as "l3_senior_investigator_commercial"
     And I am on Main Menu
