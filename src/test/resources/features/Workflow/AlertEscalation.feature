@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-327" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AXAGC-329" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -286,8 +286,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Name              | Test                          |
       | Description       | Test                          |
       | Type/Sub-Type     | Sanctions & PEP               |
-      | Organization Unit | FR                            |
-      | Risk              | High                          |
+      | Organization Unit | 001                           |
+      | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
       | Due Date          | 01/08/2021                    |
     Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
@@ -307,8 +307,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I click Link to existing case button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
     And I provide and submit a search criteria on Search Case page:
-     | field          | value           |
-     | Type/Sub-Type  | WLM             |
+     | field         | value          |
+     | Case Name     | %1             |
     And I select first case link on All Alerts
     Then I assert that status of the alert is "Linked" on WLM Alert Details page
     When I am on Main Menu

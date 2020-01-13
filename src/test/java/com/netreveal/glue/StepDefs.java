@@ -270,6 +270,7 @@ public class StepDefs {
         simpleSupport.setCreateCaseList(list);
         createCasePage = CreateCasePage.initCreateCasePage();
         createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(), list);
+        createCasePage.clickSaveButton();
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "

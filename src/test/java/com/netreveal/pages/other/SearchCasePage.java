@@ -61,7 +61,7 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CustomerID")
     private WebElement customerId;
 
-    @FindBy(id ="EIM__SearchCase_Search__EIM_SearchCases_AccountID")
+    @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_AccountID")
     private WebElement accountId;
 
     @FindBy(xpath = "//a[contains(@id, 'SearchCases_LinkedTo')]")
