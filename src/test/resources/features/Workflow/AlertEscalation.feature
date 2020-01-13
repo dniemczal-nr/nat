@@ -307,6 +307,9 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I click Link to existing case button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
     And I provide and submit a search criteria on Search Case page:
-    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+     | field          | value           |
+     | Type/Sub-Type  | WLM             |
+    And I select first case link on All Alerts
+    Then I assert that status of the alert is "Linked" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
