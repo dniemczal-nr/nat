@@ -143,7 +143,3 @@ Feature: TF flag change for cases
       | Reason      | Update TF Flag       |
     And I am on Main Menu
     And I am logging out
-
-    #Examples:
-    #  | status                   |
-    #  | SAR Ready                |
