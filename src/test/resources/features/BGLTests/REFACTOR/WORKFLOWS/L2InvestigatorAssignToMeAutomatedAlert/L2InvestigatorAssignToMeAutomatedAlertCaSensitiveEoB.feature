@@ -1,5 +1,6 @@
 #mvn clean verify -Dtags="@L2InvestigatorAssignToMeAutomatedAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@L2InvestigatorAssignToMeAutomatedAlertCaSensitiveEOBCustomer
 @L2InvestigatorAssignToMeAutomatedAlert
 @EBE000407-213
 @EBE000407-214
