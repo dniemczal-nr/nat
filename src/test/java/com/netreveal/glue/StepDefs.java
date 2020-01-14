@@ -1638,6 +1638,7 @@ public class StepDefs {
         switch (pageName.toLowerCase()) {
             case "all alerts":
                 allAlertsPage = allAlertsPage.initAllAlertsPage();
+                allAlertsPage.showAllSubsections();
                 assertThat(allAlertsPage.verifyMatchingAlertsProperties(map)).isTrue();
                 break;
             default:
