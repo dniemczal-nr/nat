@@ -269,7 +269,8 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
         createCasePage = CreateCasePage.initCreateCasePage();
-        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
+        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase(), list);
+        createCasePage.clickSaveButton();
     }
 
     @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit dropdown list "
@@ -642,10 +643,34 @@ public class StepDefs {
         wlmAlertDetailsPage.clickAssignButton();
     }
 
-
     @When("^I click Info Received button on WLM Alert Details page$")
     public void iClickInfoReceivedButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickInfoReceivedButton();
     }
 
+    @When("^I click Link to existing case button on WLM Alert Details page$")
+    public void iClickLinkToExistingCaseButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickLinkToExistingCaseButton();
+    }
+
+    @When("^I click Link alert to new case button on WLM Alert Details page$")
+    public void iClickLinkAlertToNewCaseButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickLinkAlertToNewCaseButton();
+    }
+
+
+    @When("^I provide and submit a search criteria on Search Case page:$")
+    public void iProvideAndSubmitASearchCriteriaOnSearchCasePage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        searchCasePage = SearchCasePage.initSearchCasePage();
+        searchCasePage.fillSearchCaseFields(simpleSupport.getSearchCase(), list);
+        searchCasePage.clickSearch();
+    }
+
+    @When("^I select first case link on All Alerts$")
+    public void iClickOnFirstAlertLinkOnAllAlerts() {
+        searchCasePage.selectFirstCase();
+    }
 }

@@ -87,7 +87,7 @@ Feature: Tests changes on All Alerts screen
       | Number of operations per day            |
       | Role(s)                                 |
       | Policy(ies)                             |
-      | Transaction Type                        |
+      | Operation Type                          |
       | Payment Method                          |
       | Foreign Operations                      |
       | Accounts                                |

@@ -181,4 +181,19 @@ public class SimpleSupport {
             customers.setValues(field, value);
         }
     }
+
+    private SearchCase searchCase;
+
+    public SearchCase getSearchCase() {
+        return searchCase;
+    }
+
+    public void setSearchCase(List<Map<String, String>> list) {
+        searchCase = new SearchCase();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            searchCase.setValues(field, value);
+        }
+    }
 }

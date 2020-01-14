@@ -73,6 +73,12 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "WLM__uAlertInfoReceived_EimInt_spanicon")
     private WebElement infoReceivedButton;
 
+    @FindBy(id = "AXA_GC__uLinkSingleAlertToExistingCase(Escalated)_spanicon")
+    private WebElement linkToExistingCaseButton;
+
+    @FindBy(id = "AXA_GC__uLinkSingleAlertToNewCase(Escalated)_spanicon")
+    private WebElement linkAlertToNewCaseButton;
+
     private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
@@ -89,6 +95,14 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickInfoReceivedButton() {
         waits.waitForElementToBeClickableAndClick(infoReceivedButton);
+    }
+
+    public void clickLinkToExistingCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkToExistingCaseButton);
+    }
+
+    public void clickLinkAlertToNewCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
     }
 
     public boolean isWorkflowActionSuccessPresent() {
