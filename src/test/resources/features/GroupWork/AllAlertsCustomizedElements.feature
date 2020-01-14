@@ -90,6 +90,6 @@ Feature: Tests changes on All Alerts screen
       | Operation Type                          |
       | Payment Method                          |
       | Foreign Operations                      |
-      | Accounts                                |
+      | IBAN                                    |
     And I assert that listed operations have hyperlinks on Customer Operations Personal page
     And I assert that button to export to CSV is present on Customer Operations Personal page
