@@ -54,8 +54,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I save Excluded statuses for All Matches and Individual Score Details on WLM Alert Details page
-    Then I assert that alert is assigned to user "test_coe_analyst" in database
-    When I click Close button on WLM Alert Details page
+    And I click Close button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed" on WLM Alert Details page
     And I assert that Excluded statuses are unchanged on WLM Alert Details page
@@ -124,8 +123,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I save alert identifier value for opened alert on WLM Alert Details page
-    Then I assert that alert is assigned to user "test_coe_investigator" in database
-    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that following sections are present on WLM Alert Details page:
       | Assemble and View Alert Information |
       | Key Actions                         |
@@ -177,8 +175,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I save alert identifier value for opened alert on WLM Alert Details page
-    Then I assert that alert is assigned to user "test_coe_investigator" in database
-    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Close button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed" on WLM Alert Details page
@@ -272,6 +269,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @EnterTheDragon
   @TESTAUTOAI-327
   @AXAGC-329
+  @ignore
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
@@ -297,6 +295,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @EnterTheDragon
   @TESTAUTOAI-327
   @AXAGC-329
+  @ignore
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
