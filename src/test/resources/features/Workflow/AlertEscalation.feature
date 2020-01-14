@@ -99,8 +99,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @AXAGC-324
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
     When I log into NetReveal as "test_coe_analyst"
-    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
@@ -118,8 +117,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @R-448
   Scenario: As a CoE Alert Investigator I want to have access to alerts which should be investigated in the first place
     When I log into NetReveal as "test_coe_investigator"
-    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I save alert identifier value for opened alert on WLM Alert Details page
