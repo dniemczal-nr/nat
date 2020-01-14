@@ -157,6 +157,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')])[1]")
     private WebElement assignedToFromFirstRow;
 
+    @FindBy()
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();

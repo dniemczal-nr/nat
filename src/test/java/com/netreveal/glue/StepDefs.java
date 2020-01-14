@@ -174,6 +174,11 @@ public class StepDefs {
         mainMenuPage.goToMainMenuSection();
     }
 
+    @When("^I am on Home Page")
+    public void iAmOnHomePage() {
+        homePage = homePage.initHomePage();
+    }
+
     @When("^I am logging out")
     public void iLogOut() {
         loginPage = mainMenuPage.clickOnLogout();
