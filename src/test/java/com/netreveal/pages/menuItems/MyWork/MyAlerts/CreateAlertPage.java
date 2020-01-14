@@ -107,7 +107,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         }
         String fiscalFlag = alert.getFiscalFlag();
         if (!fiscalFlag.isEmpty()) {
-            utils.selectElementByVisibleText(fiscalFlagDropDown, tfFlag);
+            utils.selectElementByVisibleText(fiscalFlagDropDown, fiscalFlag);
         }
     }
 

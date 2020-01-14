@@ -106,6 +106,9 @@ public class CreateAlert {
             case "TF Flag":
                 tfFlag = value;
                 break;
+            case "Fiscal Flag":
+                fiscalFlag = value;
+                break;
             default:
                 break;
         }
