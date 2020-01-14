@@ -432,7 +432,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     alertCorrect = alertCorrect && verifyAlertProperty(alertTfFlag, expectedData.get(key));
                     break;
                 case "fiscal flag":
-                    alertCorrect = alertCorrect && verifyAlertProperty(alertFiscalFlag, expectedData.get(key));
+                    if (expectedData.get(key).toLowerCase().equals("empty")) {
+                        alertCorrect = alertCorrect && utils.isElementPresent(alertFiscalFlag);
+                    } else {
+                        alertCorrect = alertCorrect && verifyAlertProperty(alertFiscalFlag, expectedData.get(key));
+                    }
                     break;
                 case "fs incident flag":
                 case "fs flag":
