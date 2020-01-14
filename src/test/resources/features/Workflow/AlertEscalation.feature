@@ -267,7 +267,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @EnterTheDragon
   @TESTAUTOAI-327
   @AXAGC-329
-  @ignore
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
@@ -293,7 +292,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @EnterTheDragon
   @TESTAUTOAI-327
   @AXAGC-329
-  @ignore
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
@@ -304,8 +302,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I click Link to existing case button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
     And I provide and submit a search criteria on Search Case page:
-     | field         | value          |
-     | Case Name     | %1             |
+     | field           | value |
+     | Case Identifier | %1    |
     And I select first case link on All Alerts
     Then I assert that status of the alert is "Linked" on WLM Alert Details page
     When I am on Main Menu

@@ -585,7 +585,7 @@ public class StepDefs {
 
     @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
     public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
-        assertThat(wlmAlertDetailsPage.isStatusOfAlertCorrect(statusOfAlert)).isTrue();
+        assertThat(wlmAlertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
     }
 
     @Then("^I assert that alert is assigned to user \"(.*)\" in database$")
@@ -663,7 +663,7 @@ public class StepDefs {
     public void iProvideAndSubmitASearchCriteriaOnSearchCasePage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
-        simpleSupport.setAllAlerts(list);
+        simpleSupport.setSearchCase(list);
         searchCasePage = SearchCasePage.initSearchCasePage();
         searchCasePage.fillSearchCaseFields(simpleSupport.getSearchCase(), list);
         searchCasePage.clickSearch();

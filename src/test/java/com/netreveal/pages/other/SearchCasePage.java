@@ -9,7 +9,6 @@ import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 import java.util.Map;
-import java.util.NoSuchElementException;
 
 public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     public static SearchCasePage initSearchCasePage() {
@@ -94,94 +93,90 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
 
     public void fillSearchCaseFields(SearchCase searchCase, List<Map<String, String>> mapList) {
         expandLinkedToLabel();
-        try {
-            for (Map<String, String> aList : mapList) {
-                String field = aList.get("field");
-                String value = aList.get("value");
-                if (value != null) {
-                    switch (field) {
-                        case "Type/Sub-Type":
-                            waits.waitForElementVisibility(typeSubTypeDropDown);
-                            utils.selectElementByVisibleText(typeSubTypeDropDown, searchCase.getTypeSubType());
-                            break;
-                        case "Case Identifier":
-                            waits.waitForElementVisibility(caseIdentifer);
-                            caseIdentifer.clear();
-                            caseIdentifer.sendKeys(searchCase.getCaseIdentifier());
-                            break;
-                        case "Case Name":
-                            waits.waitForElementVisibility(caseName);
-                            caseName.clear();
-                            caseName.sendKeys(searchCase.getCaseName());
-                            break;
-                        case "Case Status":
-                            waits.waitForElementVisibility(caseStatusDropDown);
-                            utils.selectElementByVisibleText(caseStatusDropDown, searchCase.getCaseStatus());
-                            break;
-                        case "Priority":
-                            waits.waitForElementVisibility(priorityDropDown);
-                            utils.selectElementByVisibleText(priorityDropDown, searchCase.getPriority());
-                            break;
-                        case "Age From":
-                            waits.waitForElementVisibility(ageFrom);
-                            ageFrom.clear();
-                            ageFrom.sendKeys(searchCase.getAgeFrom());
-                            break;
-                        case "Age To":
-                            waits.waitForElementVisibility(ageTo);
-                            ageTo.clear();
-                            ageTo.sendKeys(searchCase.getAgeTo());
-                            break;
-                        case "Alternate Identifier":
-                            waits.waitForElementVisibility(alternateIdentifier);
-                            alternateIdentifier.clear();
-                            alternateIdentifier.sendKeys(searchCase.getAlternateIdentifier());
-                            break;
-                        case "Description":
-                            waits.waitForElementVisibility(description);
-                            description.clear();
-                            description.sendKeys(searchCase.getDescription());
-                            break;
-                        case "Assigned To":
-                            waits.waitForElementVisibility(assignedTo);
-                            assignedTo.clear();
-                            assignedTo.sendKeys(searchCase.getAssignedTo());
-                            break;
-                        case "Organization Unit":
-                            waits.waitForElementVisibility(organizationUnitDropDown);
-                            utils.selectElementByVisibleText(organizationUnitDropDown, searchCase.getOrgUnit());
-                            break;
-                        case "Risk":
-                            waits.waitForElementVisibility(riskDropDown);
-                            utils.selectElementByVisibleText(riskDropDown, searchCase.getRisk());
-                            break;
-                        case "Customer Name":
-                            waits.waitForElementVisibility(customerName);
-                            customerName.clear();
-                            customerName.sendKeys(searchCase.getCustomerName());
-                            break;
-                        case "Account Name":
-                            waits.waitForElementVisibility(accountName);
-                            accountName.clear();
-                            accountName.sendKeys(searchCase.getAccountName());
-                            break;
-                        case "Customer ID":
-                            waits.waitForElementVisibility(customerId);
-                            customerId.clear();
-                            customerId.sendKeys(searchCase.getCustomerId());
-                            break;
-                        case "Account ID":
-                            waits.waitForElementVisibility(accountId);
-                            accountId.clear();
-                            accountId.sendKeys(searchCase.getAccountId());
-                            break;
-                        default:
-                            break;
-                    }
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        utils.selectElementByVisibleText(typeSubTypeDropDown, searchCase.getTypeSubType());
+                        break;
+                    case "Case Identifier":
+                        waits.waitForElementVisibility(caseIdentifer);
+                        caseIdentifer.clear();
+                        caseIdentifer.sendKeys(searchCase.getCaseIdentifier());
+                        break;
+                    case "Case Name":
+                        waits.waitForElementVisibility(caseName);
+                        caseName.clear();
+                        caseName.sendKeys(searchCase.getCaseName());
+                        break;
+                    case "Case Status":
+                        waits.waitForElementVisibility(caseStatusDropDown);
+                        utils.selectElementByVisibleText(caseStatusDropDown, searchCase.getCaseStatus());
+                        break;
+                    case "Priority":
+                        waits.waitForElementVisibility(priorityDropDown);
+                        utils.selectElementByVisibleText(priorityDropDown, searchCase.getPriority());
+                        break;
+                    case "Age From":
+                        waits.waitForElementVisibility(ageFrom);
+                        ageFrom.clear();
+                        ageFrom.sendKeys(searchCase.getAgeFrom());
+                        break;
+                    case "Age To":
+                        waits.waitForElementVisibility(ageTo);
+                        ageTo.clear();
+                        ageTo.sendKeys(searchCase.getAgeTo());
+                        break;
+                    case "Alternate Identifier":
+                        waits.waitForElementVisibility(alternateIdentifier);
+                        alternateIdentifier.clear();
+                        alternateIdentifier.sendKeys(searchCase.getAlternateIdentifier());
+                        break;
+                    case "Description":
+                        waits.waitForElementVisibility(description);
+                        description.clear();
+                        description.sendKeys(searchCase.getDescription());
+                        break;
+                    case "Assigned To":
+                        waits.waitForElementVisibility(assignedTo);
+                        assignedTo.clear();
+                        assignedTo.sendKeys(searchCase.getAssignedTo());
+                        break;
+                    case "Organization Unit":
+                        waits.waitForElementVisibility(organizationUnitDropDown);
+                        utils.selectElementByVisibleText(organizationUnitDropDown, searchCase.getOrgUnit());
+                        break;
+                    case "Risk":
+                        waits.waitForElementVisibility(riskDropDown);
+                        utils.selectElementByVisibleText(riskDropDown, searchCase.getRisk());
+                        break;
+                    case "Customer Name":
+                        waits.waitForElementVisibility(customerName);
+                        customerName.clear();
+                        customerName.sendKeys(searchCase.getCustomerName());
+                        break;
+                    case "Account Name":
+                        waits.waitForElementVisibility(accountName);
+                        accountName.clear();
+                        accountName.sendKeys(searchCase.getAccountName());
+                        break;
+                    case "Customer ID":
+                        waits.waitForElementVisibility(customerId);
+                        customerId.clear();
+                        customerId.sendKeys(searchCase.getCustomerId());
+                        break;
+                    case "Account ID":
+                        waits.waitForElementVisibility(accountId);
+                        accountId.clear();
+                        accountId.sendKeys(searchCase.getAccountId());
+                        break;
+                    default:
+                        break;
                 }
             }
-        } catch (Exception e) {
-            throw new NoSuchElementException();
         }
     }
 
