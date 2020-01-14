@@ -17,7 +17,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return new WlmAlertDetailsPage().get();
     }
 
-    @FindBy(id = "WLM_BatchAlert_Actions_EimInt_v47tab")
+    @FindBy(xpath = "//a[@id = 'WLM_BatchAlert_Actions_EimInt_v47tab' or @id = 'EIM_CaseKeyActiontab']")
     private WebElement keyActionsTab;
 
     @FindBy(id = "outerSectionWLM_BatchAlert_Actions_EimInt_v47")
@@ -39,14 +39,13 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
             + "//tr[contains(@id, 'HeaderRow')]")
     private WebElement allMatchesHeaderRow;
 
-    @FindBy(xpath = "//span[@id = 'WLM__uBatchAlertDisprove(New)_v46_EimInt_spanicon' "
-            + "or @id = 'AXA_GC__uDisprove(Escalated)_spanicon']")
+    @FindBy(xpath = "//span[contains(text(), 'Disprove')]")
     private WebElement disproveButton;
 
-    @FindBy(id = "AXA_GC__uCloseSingleAlert(New)_spanicon")
+    @FindBy(xpath = "//span[contains(text(), 'Close')]")
     private WebElement closeButton;
 
-    @FindBy(id = "WLM__uAlertAssign_EimInt_spanicon")
+    @FindBy(xpath = "//span[contains(text(), 'Assign')]")
     private WebElement assignButton;
 
     @FindBy(id = "outerSectionEIM_AssembleViewAlertInformation")
@@ -67,16 +66,16 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "WLM_SelectReasonAndComment_GetNext__EIM__GetNextAlert__1")
     private WebElement stayOnThisAlertRadioButton;
 
-    @FindBy(id = "AXA_GC__uAlertEscalatedRequestInfo_spanicon")
+    @FindBy(xpath = "//span[contains(text(), 'Request Information')]")
     private WebElement requestInformationButton;
 
-    @FindBy(id = "WLM__uAlertInfoReceived_EimInt_spanicon")
+    @FindBy(xpath = "//span[contains(text(), 'Info Received')]")
     private WebElement infoReceivedButton;
 
-    @FindBy(id = "AXA_GC__uLinkSingleAlertToExistingCase(Escalated)_spanicon")
+    @FindBy(xpath = "//span[contains(text(), 'Link to existing case')]")
     private WebElement linkToExistingCaseButton;
 
-    @FindBy(id = "AXA_GC__uLinkSingleAlertToNewCase(Escalated)_spanicon")
+    @FindBy(xpath = "//span[contains(text(), 'Link alert to new case')]")
     private WebElement linkAlertToNewCaseButton;
 
     private CommonNetRevealPage commonNetRevealPage;
@@ -164,6 +163,13 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         String path = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47']"
                 + "//a[text() = '" + statusOfAlert + ": Key Actions']";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public String getStatusOfAlert() {
+        waits.waitForElementVisibility(keyActionsTab);
+        String[] splitedSectionName = keyActionsTab.getText().split(": ");
+        String statusOfAlert = splitedSectionName[0];
+        return statusOfAlert;
     }
 
     public void saveAlertIdValue() {
