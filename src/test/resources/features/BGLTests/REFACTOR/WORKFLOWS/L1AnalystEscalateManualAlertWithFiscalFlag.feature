@@ -4,12 +4,9 @@
 @EBE000407-206
 @EBE000407-181
 @BGL
-@workflow
-@todo
-  #todo: wkow: sprawdzić, poprawić, zweryfikować
+@WORKFLOWS
 
 Feature: L1 Analyst, escalate manual alert (L1) with fiscal flag
-  Description: L1 Analyst, escalate manual alert (L1) with fiscal flag
 
   Background:
     Given I open NetReveal Environment
@@ -28,7 +25,7 @@ Feature: L1 Analyst, escalate manual alert (L1) with fiscal flag
     Then I am on Alert Details Page and I see success label
     And I am on Alert Details Page and I  save alert ID in data container
 
-  Scenario: L1 Analyst,  'assign to me' alert
+  Scenario: L1 Analyst, 'assign to me' alert
     When I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
