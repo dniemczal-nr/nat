@@ -2382,6 +2382,7 @@ public class StepDefs {
         switch (pageName.toLowerCase()) {
             case "all alerts":
                 allAlertsPage = AllAlertsPage.initAllAlertsPage();
+                allAlertsPage.showAllSubsections();
                 assertThat(
                         allAlertsPage.getNumberOfOptionsDropdown(dropdownName)).isEqualTo(expectedOptions.size());
                 for (String option : expectedOptions) {
