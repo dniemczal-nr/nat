@@ -2667,7 +2667,7 @@ public class StepDefs {
         allAlertsPage.selectFirstNotLockedAlert();
     }
 
-    @When("^I am on Alert Details Page and I EBE000407-113change Fiscal flag to \"(.*)\"$")
+    @When("^I am on Alert Details Page and I change Fiscal flag to \"(.*)\"$")
     public void iAmOnAlertDetailsPageAndIChangeFiscalFlagTo(String flag) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         if (flag.toLowerCase().equals("yes")) {
@@ -2776,15 +2776,27 @@ public class StepDefs {
         caseDetailsPage.clickSarSignOffActionButton();
     }
 
-    @And("^I am on Case Details Page and I click File action button$")
+    @When("^I am on Case Details Page and I click File action button$")
     public void iAmOnCaseDetailsPageAndIClickFileActionButton() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickFileActionButton();
     }
 
-    @And("^I search for and select \"(.*)\" user on case reassign user search page$")
+    @When("^I search for and select \"(.*)\" user on case reassign user search page$")
     public void iSearchForAndSelectUserOnCaseReassignUserSearchPage(String userName) throws Exception  {
         caseReassignUserSearchPage = CaseReassignUserSearchPage.initCaseReassignUserSearchPage();
         caseReassignUserSearchPage.findUser(userName);
+    }
+
+    @When("^I am on Case Details Page and I click Rework action button$")
+    public void iAmOnCaseDetailsPageAndIClickReworkActionButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickReworkActionButton();
+    }
+
+    @And("^I am on Case Details Page and I click Decline action button$")
+    public void iAmOnCaseDetailsPageAndIClickDeclineActionButton() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickDeclineActionButton();
     }
 }

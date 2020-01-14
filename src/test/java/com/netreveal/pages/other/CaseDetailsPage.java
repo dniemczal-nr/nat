@@ -79,8 +79,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "F_EIM_CaseComplexUpdatePopupF_EIM_ComplexFlagSave10_spanicon")
     private WebElement complexFlagSaveButton;
 
-    //todo: lw0: fiscal flag valuue CASE //check on admin maybe
-    @FindBy(id = "")
+    @FindBy(xpath = "//div[@id=\"AML_CaseDetails_v32__AML__CaseDetails_CaseFlags\"]"
+            + "//tbody//span[contains(@class,'fieldspan_BGL_EIM_FiscalFlagResult')]")
     private WebElement fiscalFlagValue;
 
     @FindBy(id = "popup_null__BGL_EIM_FiscalFlagResult__BGL_EIM_CaseFiscalUpdatePopup")
@@ -230,6 +230,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(id = "F_EIM_uFile_spanicon")
     private WebElement fileActionButton;
+
+    @FindBy(xpath = "//span[contains(@id,'F_EIM_uRework') and contains(@id,'_spanicon')]")
+    private WebElement reworkActionButton;
+
+    @FindBy(id = "F_EIM_uDecline_spanicon")
+    private  WebElement declineActionButton;
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
@@ -804,7 +810,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (flag) {
             utils.selectElementByVisibleText(fiscalFlagDropdown, "Yes");
         } else {
-            utils.selectElementByVisibleText(fiscalFlagDropdown, "No");
+            utils.selectElementByVisibleText(fiscalFlagDropdown, "Empty");
         }
         fiscalFlagComment.sendKeys("AutoTest");
         waits.waitForElementToBeClickableAndClick(fiscalFlagSaveButton);
@@ -822,10 +828,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isFiscalFlagChangeAvailable() {
         try {
-            waits.waitForElementVisibility(fiscalFlagValue, 1);
+            waits.waitForElementVisibility(complexFlagValue, 1); //fiscal does not exist when 'NO'
         } catch (Exception e) {
             waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
-            waits.waitForElementVisibility(fiscalFlagValue, 5);
+            waits.waitForElementVisibility(complexFlagValue, 5);
         }
         try {
             return fiscalFlagChangePopUpLink.isDisplayed();
@@ -858,5 +864,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickFileActionButton() {
         waits.waitForElementToBeClickableAndClick(fileActionButton);
+    }
+
+    public void clickReworkActionButton() {
+        waits.waitForElementToBeClickableAndClick(reworkActionButton);
+    }
+
+    public void clickDeclineActionButton() {
+        waits.waitForElementToBeClickableAndClick(declineActionButton);
     }
 }
