@@ -5,6 +5,21 @@ public class CreateCase {
     private String description;
     private String domainType;
     private String orgUnit;
+    private String risk;
+    private String caseReason;
+    private String dueDate;
+
+    public String getRisk() {
+        return risk;
+    }
+
+    public String getCaseReason() {
+        return caseReason;
+    }
+
+    public String getDueDate() {
+        return dueDate;
+    }
 
     public String getName() {
         return name;
@@ -35,6 +50,15 @@ public class CreateCase {
                 break;
             case "Organization Unit":
                 orgUnit = value;
+                break;
+            case "Risk":
+                risk = value;
+                break;
+            case "Case Reason":
+                caseReason = value;
+                break;
+            case "Due Date":
+                dueDate = value;
                 break;
             default:
                 break;
