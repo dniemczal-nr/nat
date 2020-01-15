@@ -16,6 +16,7 @@ Feature: Tests on the customer details screen entered from Group Work->All Alert
 
   @TESTAUTOAI-338
   @AXAGC-473
+  @ignore
   Scenario:
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
