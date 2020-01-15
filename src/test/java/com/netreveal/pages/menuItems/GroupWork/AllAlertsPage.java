@@ -11,7 +11,10 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -54,6 +57,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_28")
     private WebElement orgUnitColumnSelector;
+
+    @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_19")
+    private WebElement fsIncidentColumnSelector;
 
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
     private WebElement alertSearchResultsTableProcessing;
@@ -171,7 +177,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__TF_FLAG")
     private WebElement tfFlagComboBox;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_processing")
+    @FindBy(xpath = "//div[@id='EIM_AlertsSearchResults_interactiveListTable_processing'"
+            + " or @id='AML__SMAlertDetectionDetails_v45_interactiveListTable_processing']")
     private WebElement processing;
 
     @FindBy(xpath = "//td[@id=\"EIM_AlertsSearchResults_interactiveListTable_EIM_AlertStatusResourceKey_filterCell\"]"
@@ -181,8 +188,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_EIM_AlertAssignedTo_v32_filterCell_0")
     private WebElement alertAssigneeFilterInput;
 
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_EIM_AlertShortDescription_filterCell_0")
+    private WebElement alertDescriptionFilterInput;
+
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
     private WebElement allAlertsTable;
+
+    @FindBy(xpath = "//td[@id=\"EIM_AlertsSearchResults_interactiveListTable_F_EIM_AlertSearchMatchFSFlag_filterCell\"]"
+            + "//input")
+    private WebElement alertFsIncidentFilterInput;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -552,7 +566,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementInvisibility(processing);
     }
 
-    public void selectFirstNotLockedAlert() throws Exception {
+    public String selectFirstNotLockedAlert() throws Exception {
         waits.waitForElementInvisibility(processing);
         waits.waitForElementVisibility(allAlertsTable);
         List<WebElement> rows = allAlertsTable.findElements(
@@ -560,14 +574,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (rows.isEmpty()) {
             throw new Exception("All alerts table is empty!");
         }
+        WebElement alertLink = null;
         for (WebElement row : rows) {
             try {
                 row.findElement(By.xpath(".//img[@alt='Row locked']"));
             } catch (NoSuchElementException e) {
-                row.findElement(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a")).click();
+                alertLink = row.findElement(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
                 break;
             }
         }
+        String alertId = alertLink.getText();
+        alertLink.click();
+        return alertId;
     }
 
     public boolean isOptionVisibleInDropdown(String dropdownName, String option) {
@@ -672,5 +690,29 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         }
         return matchingAlertsPropertyList;
+    }
+
+    public void filterListWithDescription(String description) {
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(alertDescriptionFilterInput);
+        alertDescriptionFilterInput.clear();
+        alertDescriptionFilterInput.sendKeys(description);
+        alertDescriptionFilterInput.sendKeys(Keys.ENTER);
+        waits.waitForElementInvisibility(processing);
+    }
+
+    public void filterListWithFsIncident(String fsIncident) {
+        try {
+            waits.waitForElementVisibility(alertFsIncidentFilterInput, 2);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(columnsButton);
+            waits.waitForElementToBeClickableAndClick(fsIncidentColumnSelector);
+        }
+        waits.waitForElementInvisibility(processing);
+        waits.waitForElementVisibility(alertFsIncidentFilterInput);
+        alertFsIncidentFilterInput.clear();
+        alertFsIncidentFilterInput.sendKeys(fsIncident);
+        alertFsIncidentFilterInput.sendKeys(Keys.ENTER);
+        waits.waitForElementInvisibility(processing);
     }
 }
