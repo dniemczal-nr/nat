@@ -76,6 +76,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageWorkloadCases_interactiveListTable_processing")
     private WebElement workloadCasesProcessing;
 
+    @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_processing")
+    private WebElement sarCasesProcessing;
+
+    @FindBy(id = "F_AML_HomePage4EyeCases_interactiveListTable_processing")
+    private WebElement fourEyesCasesProcessing;
+
     @FindBy(id = "load")
     private WebElement processing;
 
@@ -382,9 +388,11 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 return isCaseDisplayedOnMyActiveCasesTab(caseName);
             case "4 eye cases":
                 waits.waitForElementToBeClickableAndClick(fourEyesCasesTab);
+                waits.waitForElementVisibility(fourEyesCasesTabBody);
                 return isCaseDisplayedOnFourEyesCaseTab(caseName);
             case "sar review cases":
                 waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
+                waits.waitForElementVisibility(sarReviewCasesTabBody);
                 return isCaseDisplayedOnSarReviewCaseTab(caseName);
             default:
                 throw new InvalidArgumentException("Exception in: "
@@ -602,7 +610,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public boolean isCaseDisplayedOnSarReviewCaseTab(String caseName) {
         waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
         caseNameSarReviewCasesInputSearch.clear();
-        caseNameSarReviewCasesInputSearch.sendKeys(caseName);
+        caseNameSarReviewCasesInputSearch.sendKeys(caseName + Keys.ENTER);
+        waits.waitForElementInvisibility(sarCasesProcessing);
         waits.waitForElementVisibility(sarReviewCasesTabBody);
         try {
             return sarReviewCasesTabBody.findElement(
@@ -655,8 +664,10 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public void iSearchForAndSelectTheCaseOnMyActiveCasesTab(String caseName) {
         waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
+        System.out.println(caseName + "!!!!!!!!!!!!!");
         caseNameMyActiveCasesInputSearch.clear();
-        caseNameMyActiveCasesInputSearch.sendKeys(caseName + Keys.ENTER);
+        waits.waitForElementInvisibility(myActiveCasesProcessing);
+        caseNameMyActiveCasesInputSearch.sendKeys(caseName);
         waits.waitForElementInvisibility(myActiveCasesProcessing);
         waits.waitForElementVisibility(myActiveCasesTabBody);
         waits.waitForElementToBeClickableAndClick(myActiveCasesTabBody.findElement(
@@ -666,7 +677,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public void iSearchForAndSelectTheCaseOnSarReviewCasesTab(String caseName) {
         waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
         caseNameSarReviewCasesInputSearch.clear();
-        caseNameSarReviewCasesInputSearch.sendKeys(caseName + Keys.ENTER);
+        waits.waitForElementInvisibility(sarCasesProcessing);
+        caseNameSarReviewCasesInputSearch.sendKeys(caseName);
+        waits.waitForElementInvisibility(sarCasesProcessing);
         waits.waitForElementVisibility(sarReviewCasesTabBody);
         waits.waitForElementToBeClickableAndClick(sarReviewCasesTabBody.findElement(
                 By.xpath(".//a[contains(text(),'" + caseName + "')]")));
@@ -675,7 +688,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public void iSearchForAndSelectTheCaseOnfourEyeCasesTab(String caseName) {
         waits.waitForElementVisibility(caseNameFourEyesCasesInputSearch);
         caseNameFourEyesCasesInputSearch.clear();
+        waits.waitForElementInvisibility(fourEyesCasesProcessing);
         caseNameFourEyesCasesInputSearch.sendKeys(caseName);
+        waits.waitForElementInvisibility(fourEyesCasesProcessing);
         waits.waitForElementVisibility(fourEyesCasesTabBody);
         waits.waitForElementToBeClickableAndClick(fourEyesCasesTabBody.findElement(
                 By.xpath(".//a[contains(text(),'" + caseName + "')]")));
