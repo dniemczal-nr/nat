@@ -21,18 +21,7 @@ Feature: L2 Investigator X, check alert properties , create case, suspicious fac
       | Status        | Escalated            |
 
 
-  Scenario: L2 Investigator X - check alert properties
-    When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
-    Then I assert that the alert properties are correct:
-      | Status        | Escalated            |
-      | Assigned To   | Tech L2 Investigator |
-      | Type/sub-type | CA - Sensitive   |
-    And I am on Main Menu
-    And I am logging out
-
-  Scenario: L2 Investigator X -  create case, Suspicious fact analyst to Y, L2 Investigator Y - rework to X
+  Scenario: L2 Investigator X -  create case, suspicious fact analyst to Y, L2 Investigator Y - rework to X
     When I log into NetReveal as "l2_investigator_commercial"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
     And I search for and select the alert on New Escalated Automated Alerts L2
@@ -97,7 +86,7 @@ Feature: L2 Investigator X, check alert properties , create case, suspicious fac
       | Comment | Suspicious Facts Analysis Test |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "l2_investigator_commercial"
+    When I log into NetReveal as "test_l2_investigator"
     And I am on Main Menu
     And I open menu item: "Home Page"
     And At Home Page I switch to "My Active Cases" tab
