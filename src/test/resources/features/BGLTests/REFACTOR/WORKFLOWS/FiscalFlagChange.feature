@@ -3,7 +3,6 @@
 @FiscalFlagChange
 @BGL
 @EBE000407-216
-@todo
 
 Feature: Fiscal flag change for cases
   Description:
