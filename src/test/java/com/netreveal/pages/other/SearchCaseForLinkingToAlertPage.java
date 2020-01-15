@@ -27,11 +27,20 @@ public class SearchCaseForLinkingToAlertPage extends CommonNetRevealPage<SearchC
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementInvisibility(By.id("F_AML__SearchCase_SearchResult_interactiveListTable_processing"));
         waits.waitForElementVisibility(searchResultTable);
+        this.wait(1);
         List<WebElement> cases = searchResultTable.findElements(
                 By.xpath(".//tr[@role='row']/td[contains(@class,'SELECT_CASE')]/a"));
         if (cases.isEmpty()) {
             throw new Exception("Result Table contains no cases!");
         }
         waits.waitForElementToBeClickableAndClick(cases.get(0));
+    }
+
+    private void wait(int seconds) {
+        try {
+            waits.waitForElementVisibility(By.id("fakeWaitingElement"), seconds);
+        } catch (Exception ignore) {
+            //
+        }
     }
 }

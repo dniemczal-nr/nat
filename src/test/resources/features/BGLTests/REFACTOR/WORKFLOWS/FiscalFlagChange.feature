@@ -3,7 +3,6 @@
 @FiscalFlagChange
 @BGL
 @EBE000407-216
-@todo
 
 Feature: Fiscal flag change for cases
   Description:
@@ -693,26 +692,278 @@ Feature: Fiscal flag change for cases
     When I am on Case Details page and I change Fiscal flag to "Empty"
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag         |
-      | Comment    | changed to value: Y        |
-      | FromStatus | Challenge |
-      | ToStatus   | Challenge |
+      | Action     | Update Fiscal Flag  |
+      | Comment    | changed to value: Y |
+      | FromStatus | Challenge           |
+      | ToStatus   | Challenge           |
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag         |
-      | Comment    | changed to value: empty    |
-      | FromStatus | Challenge |
-      | ToStatus   | Challenge |
+      | Action     | Update Fiscal Flag      |
+      | Comment    | changed to value: empty |
+      | FromStatus | Challenge               |
+      | ToStatus   | Challenge               |
     And I am on Main Menu
     And I am logging out
 
+    # === (16) Case/Alert / L2 Investigator / Under Invesigation =======================================================
+  Scenario: Fiscal flag change - L2 Investigator - Case status: Under Investigation / Linked Alert
+    When I log into NetReveal as "Demo L2 Investigator Commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value                   |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+      | Score         | 8888                    |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
+    When I click Link Alert to New Case button from Key Actions
+    And I create a new case with the following data:
+      | field         | value                   |
+      | Name          | Test                    |
+      | Description   | AutoTest                |
+      | Type/Sub-Type | UAR - External Triggers |
+    Then The case is created and I am on alert details page
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "Test L2 Investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am on All Cases Page and I list all cases
+    And I am on All Cases Page and I filter the list with Status "Under Investigation"
+    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL group L2"
+    And I am on All Cases Page and I select the first not locked case from the list
+    Then I am on Case Details Page and I assert that fiscal flag change is not available
+    When I am on Case Details page and I select the first alert from Current Alerts
+    Then I am on Alert Details Page and I assert that fiscal flag change is not available
+    When I am on Alert Details Page and I go to attached case
+    And I am on Case Details Page and I click Assign to me action button
+    And I am on Case Details page and I change Fiscal flag to "yes"
+    Then I am on Case Details page and I see success label
+    When I am on Case Details page and I assert that Fiscal flag is set to "yes"
+    And I am on Case Details page and I select the first alert from Current Alerts
+    And I am on Alert Details Page and I change Fiscal flag to "yes"
+    Then I am on Alert Details Page and I see success label
+    And I am on Main Menu
+    And I am logging out
 
-    #Examples:
-    #  | active status              |
-    #  | Awaiting Information       | done
-    #  | Under Investigation        | done
-    #  | 4-eyes                     | done
-    #  | Suspicious Facts Analysis  | done
-    #  | SAR Ready                  | done
-    #  | SAR Review                 | done
-    #  | Challenge                  | done
-    #  | Update SAR / Investigation | done
+    # === (21-22) Alert / L1 Analyst  ==================================================================================
+  Scenario: Fiscal flag change - L1 Analyst - Alert status: Assigned
+    When I log into NetReveal as "demo l1 analyst commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value              |
+      | Description   | AutoTest           |
+      | Type/Sub-Type | CA - Non Sensitive |
+      | Score         | 8888               |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
+    And I am on Alert Details Page and I assign the alert to myself
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "Test L1 Analyst"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am on All Alerts Page and I list all alerts
+    And I am on All Alerts Page and I filter the list with Status "Assigned"
+    And I am on All Alerts Page and I filter the list with Description "AutoTest"
+    And I am on All Alerts Page and I filter the list with user Assignee "Demo BGL group L1 Analyst Com"
+    And I am on All Alerts Page and I select the first non locked alert from the list
+    Then I am on Alert Details Page and I assert that fiscal flag change is not available
+    When I am on Alert Details Page and I assign the alert to myself
+    And I am on Alert Details Page and I change Fiscal flag to "yes"
+    Then I am on Alert Details Page and I see success label
+    And I am on Alerts Details page and I assert that Fiscal flag is set to "yes"
+    When I am on Alert Details Page and I change Fiscal flag to "Empty"
+    Then I am on Alert Details Page and I see success label
+    And I assert that action is visible in audit log and has correct data:
+      | Action     | Update Fiscal Flag  |
+      | Comment    | changed to value: Y |
+      | FromStatus | Assigned            |
+      | ToStatus   | Assigned            |
+    And I assert that action is visible in audit log and has correct data:
+      | Action     | Update Fiscal Flag      |
+      | Comment    | changed to value: empty |
+      | FromStatus | Assigned                |
+      | ToStatus   | Assigned                |
+    And I am on Main Menu
+    And I am logging out
+
+  Scenario: Fiscal flag change - L1 Analyst - Alert status: Awaiting Information
+    When I log into NetReveal as "demo l1 analyst commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value              |
+      | Description   | AutoTest           |
+      | Type/Sub-Type | CA - Non Sensitive |
+      | Score         | 8888               |
+    And I click save button to create new alert
+    Then The alert is created and I am on details page
+    And I am on Alert Details Page and I assign the alert to myself
+    When I am on Alert Details Page and I click Request Information button
+    And I provide reason and comment and click save button:
+      | Reason  | Additional information needed |
+      | Comment | AutoTest                      |
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "Test L1 Analyst"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am on All Alerts Page and I list all alerts
+    And I am on All Alerts Page and I filter the list with Status "Awaiting Information"
+    And I am on All Alerts Page and I filter the list with Description "AutoTest"
+    And I am on All Alerts Page and I filter the list with user Assignee "Demo BGL group L1 Analyst Com"
+    And I am on All Alerts Page and I select the first non locked alert from the list
+    Then I am on Alert Details Page and I assert that fiscal flag change is not available
+    When I am on Alert Details Page and I assign the alert to myself
+    And I am on Alert Details Page and I change Fiscal flag to "yes"
+    Then I am on Alert Details Page and I see success label
+    And I am on Alerts Details page and I assert that Fiscal flag is set to "yes"
+    When I am on Alert Details Page and I change Fiscal flag to "Empty"
+    Then I am on Alert Details Page and I see success label
+    And I assert that action is visible in audit log and has correct data:
+      | Action     | Update Fiscal Flag   |
+      | Comment    | changed to value: Y  |
+      | FromStatus | Awaiting Information |
+      | ToStatus   | Awaiting Information |
+    And I assert that action is visible in audit log and has correct data:
+      | Action     | Update Fiscal Flag      |
+      | Comment    | changed to value: empty |
+      | FromStatus | Awaiting Information    |
+      | ToStatus   | Awaiting Information    |
+    And I am on Main Menu
+    And I am logging out
+
+    # === (23-24) Alert / L1 QA  =======================================================================================
+  Scenario: Fiscal flag change - L1 QA - Alert status: Reopened After QA
+    When I log into NetReveal as "demo l1 analyst commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am on All Alerts Page and I list all alerts
+    And I am on All Alerts Page and I filter the list with Status "New"
+    And I am on All Alerts Page and I filter the list with FS Incident "No"
+    And I am on All Alerts Page and I select the first non locked alert from the list
+    When I am on Alert Details Page and I assign the alert to myself
+    And I am on Alert Details Page and I complete Analysis section
+    And I am on Alert Details Page and I click close button from Key Actions
+    And I provide reason and comment and click save button:
+      | Reason  | Irrelevant Alert |
+      | Comment | AutoTest         |
+    And I am on Alert Details Page and I see success label
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "demo l1 support commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
+    And I am on Alert Details Page and I click Quality Assurance action button
+    And I provide reason and comment and click save button:
+      | Reason  | Other    |
+      | Comment | AutoTest |
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "test l1 qa reviewer"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am on All Alerts Page and I list all alerts
+    And I am on All Alerts Page and I filter the list with Status "Quality Assurance"
+    And I am on All Alerts Page and I filter the list with user Assignee "Tech L1 Quality Reviewer"
+    And I am on All Alerts Page and I select the first non locked alert from the list
+    When I am on Alert Details Page and I assign the alert to myself
+    And I am on Alert Details Page and I complete QA Review section
+    And I am on Alert Details Page and I click Assurance NOK action button
+    And I provide reason and comment and click save button:
+      | Reason  | Other    |
+      | Comment | AutoTest |
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "demo l1 qa reviewer commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am on All Alerts Page and I list all alerts
+    And I am on All Alerts Page and I filter the list with Status "Reopened After QA"
+    And I am on All Alerts Page and I filter the list with user Assignee "Demo BGL group L1 Analyst Commercial"
+    And I am on All Alerts Page and I select the first non locked alert from the list
+    Then I am on Alert Details Page and I assert that fiscal flag change is not available
+    When I am on Alert Details Page and I assign the alert to myself
+    And I am on Alert Details Page and I change Fiscal flag to "yes"
+    Then I am on Alert Details Page and I see success label
+    And I am on Alerts Details page and I assert that Fiscal flag is set to "yes"
+    When I am on Alert Details Page and I change Fiscal flag to "Empty"
+    Then I am on Alert Details Page and I see success label
+    And I assert that action is visible in audit log and has correct data:
+      | Action     | Update Fiscal Flag  |
+      | Comment    | changed to value: Y |
+      | FromStatus | Reopened After QA   |
+      | ToStatus   | Reopened After QA   |
+    And I assert that action is visible in audit log and has correct data:
+      | Action     | Update Fiscal Flag      |
+      | Comment    | changed to value: empty |
+      | FromStatus | Reopened After QA       |
+      | ToStatus   | Reopened After QA       |
+    And I am on Main Menu
+    And I am logging out
+
+  Scenario: Fiscal flag change - L1 QA - Alert status: Quality Assurance
+    When I log into NetReveal as "demo l1 analyst commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am on All Alerts Page and I list all alerts
+    And I am on All Alerts Page and I filter the list with Status "New"
+    And I am on All Alerts Page and I filter the list with FS Incident "No"
+    And I am on All Alerts Page and I select the first non locked alert from the list
+    When I am on Alert Details Page and I assign the alert to myself
+    And I am on Alert Details Page and I complete Analysis section
+    And I am on Alert Details Page and I click close button from Key Actions
+    And I provide reason and comment and click save button:
+      | Reason  | Irrelevant Alert |
+      | Comment | AutoTest         |
+    And I am on Alert Details Page and I see success label
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "demo l1 support commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
+    And I am on Alert Details Page and I click Quality Assurance action button
+    And I provide reason and comment and click save button:
+      | Reason  | Other    |
+      | Comment | AutoTest |
+    # alert is in quality assurance status
+    And I am on Main Menu
+    And I am logging out
+    When I log into NetReveal as "demo l1 qa reviewer commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am on All Alerts Page and I list all alerts
+    And I am on All Alerts Page and I filter the list with Status "Quality Assurance"
+    And I am on All Alerts Page and I filter the list with user Assignee "Tech L1 Quality Reviewer"
+    And I am on All Alerts Page and I select the first non locked alert from the list
+    Then I am on Alert Details Page and I assert that fiscal flag change is not available
+    When I am on Alert Details Page and I assign the alert to myself
+    And I am on Alert Details Page and I change Fiscal flag to "yes"
+    Then I am on Alert Details Page and I see success label
+    And I am on Alerts Details page and I assert that Fiscal flag is set to "yes"
+    When I am on Alert Details Page and I change Fiscal flag to "Empty"
+    Then I am on Alert Details Page and I see success label
+    And I assert that action is visible in audit log and has correct data:
+      | Action     | Update Fiscal Flag  |
+      | Comment    | changed to value: Y |
+      | FromStatus | Quality Assurance   |
+      | ToStatus   | Quality Assurance   |
+    And I assert that action is visible in audit log and has correct data:
+      | Action     | Update Fiscal Flag      |
+      | Comment    | changed to value: empty |
+      | FromStatus | Quality Assurance       |
+      | ToStatus   | Quality Assurance       |
+    And I am on Main Menu
+    And I am logging out

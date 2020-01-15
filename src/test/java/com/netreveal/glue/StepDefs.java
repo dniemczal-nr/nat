@@ -25,7 +25,6 @@ import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -2665,7 +2664,8 @@ public class StepDefs {
     @When("^I am on All Alerts Page and I select the first non locked alert from the list$")
     public void iAmOnAllAlertsPageAndISelectTheFirstNonLockedAlertFromTheList() throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectFirstNotLockedAlert();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
+                allAlertsPage.selectFirstNotLockedAlert());
     }
 
     @When("^I am on Alert Details Page and I change Fiscal flag to \"(.*)\"$")
@@ -2784,7 +2784,7 @@ public class StepDefs {
     }
 
     @When("^I search for and select \"(.*)\" user on case reassign user search page$")
-    public void iSearchForAndSelectUserOnCaseReassignUserSearchPage(String userName) throws Exception  {
+    public void iSearchForAndSelectUserOnCaseReassignUserSearchPage(String userName) throws Exception {
         caseReassignUserSearchPage = CaseReassignUserSearchPage.initCaseReassignUserSearchPage();
         caseReassignUserSearchPage.findUser(userName);
     }
@@ -2795,9 +2795,34 @@ public class StepDefs {
         caseDetailsPage.clickReworkActionButton();
     }
 
-    @And("^I am on Case Details Page and I click Decline action button$")
+    @When("^I am on Case Details Page and I click Decline action button$")
     public void iAmOnCaseDetailsPageAndIClickDeclineActionButton() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickDeclineActionButton();
+    }
+
+    @When("^I am on All Alerts Page and I filter the list with Description \"(.*)\"$")
+    public void iAmOnAllAlertsPageAndIFilterTheListWithDescription(String description) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.filterListWithDescription(description);
+
+    }
+
+    @When("^I am on All Alerts Page and I filter the list with FS Incident \"(.*)\"$")
+    public void iAmOnAllAlertsPageAndIFilterTheListWithFsIncident(String fsIncident) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.filterListWithFsIncident(fsIncident);
+    }
+
+    @When("^I am on Alert Details Page and I click Quality Assurance action button$")
+    public void iAmOnAlertDetailsPageAndIClickQualityAssuranceActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickQualityAssuranceActionButton();
+    }
+
+    @When("^I am on Alert Details Page and I click Assurance NOK action button$")
+    public void iAmOnAlertDetailsPageAndIClickAssuranceNOKActionButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAssuranceNOKActionButton();
     }
 }

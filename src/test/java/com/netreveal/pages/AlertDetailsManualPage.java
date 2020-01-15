@@ -44,9 +44,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
     private WebElement peopleAndDateSubsectionExpander;
 
-    @FindBy(xpath = "//div[contains(@class,'SectionDivider')]/a[@id='F_AML_FlagsAndTypes']"
-            + "/img[contains(@class,'SectionDivider')]"
-            + " | //div[contains(@class,'SectionDivider')]/a[@id='AML__iAlertDetails_ManualAlert_FlagsAndTypes']"
+    @FindBy(xpath = "//div[contains(@class,'SectionDivider')]/a[@id='F_AML_FlagsAndTypes'"
+            + " or @id='AML__iAlertDetails_ManualAlert_FlagsAndTypes']"
             + "/img[contains(@class,'SectionDivider')]")
     private WebElement flagsAndTypesSubsectionExpander;
 
@@ -154,7 +153,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "popup_null__BGL_AML_FiscalFlagResult__BGL_AML_AlertFiscalUpdatePopup")
     private WebElement fiscalFlagChangePopUpLink;
 
-    @FindBy(id = "AML__iAlertDetails_ManualAlert_FlagsAndTypes")
+    @FindBy(id = "//*[@id='AML__iAlertDetails_ManualAlert_FlagsAndTypes' or @id='F_AML_FlagsAndTypes']")
     private WebElement alertFlagsSectionExpander;
 
     @FindBy(id = "BGL_AML_AlertFiscalUpdatePopup__FISCAL_FLAG")
@@ -166,7 +165,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "BGL_AML_AlertFiscalUpdatePopupBGL_AML_FiscalFlagSave_Btn10_spanicon")
     private WebElement fiscalFlagSaveButton;
 
-    @FindBy(id = "//div[@id=\"AML__ManualAlertDetails_v32__AML__iAlertDetails_ManualAlert_FlagsAndTypes\"]"
+    @FindBy(xpath = "//div[@id='AML__ManualAlertDetails_v32__AML__iAlertDetails_ManualAlert_FlagsAndTypes'"
+            + " or @id='AML__SMAlertManagement_v32__F_AML_FlagsAndTypes']"
             + "//span[contains(@class,'fieldspan_BGL_AML_FiscalFlagResult')]")
     private WebElement fiscalFlagValue;
 
@@ -223,6 +223,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(id = "AML__ManualAlertDetails_v32__AL_DOM_REP_REASON_CODE_PARENT")
     private WebElement alertCategoryDropdown;
+
+    @FindBy(id = "F_AML_uQualityAssurance_spanicon")
+    private WebElement qualityAssuranceActionButton;
+
+    @FindBy(id = "F_AML_uAssuranceNOK_spanicon")
+    private WebElement assuranceNOKActionButton;
 
     public boolean verifyAlertCreatedSuccessfully() {
         return alertId.getText().startsWith("A") && successLabel.isDisplayed();
@@ -567,9 +573,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     private void changeFiscalFlag(String value) {
+        waits.waitForElementToBeClickableAndClick(alertManagementTab);
         try {
             waits.waitForElementVisibility(alertFiscalFlag, 1);
         } catch (Exception e) {
+            waits.waitForElementVisibility(flagsAndTypesSubsectionExpander);
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
         }
         waits.waitForElementVisibility(alertFiscalFlag);
@@ -626,7 +634,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         if (flag) {
             utils.selectElementByVisibleText(fiscalFlagDropdown, "Yes");
         } else {
-            utils.selectElementByVisibleText(fiscalFlagDropdown, "No");
+            utils.selectElementByVisibleText(fiscalFlagDropdown, "Empty");
         }
         fiscalFlagComment.sendKeys("AutoTest");
         waits.waitForElementToBeClickableAndClick(fiscalFlagSaveButton);
@@ -634,10 +642,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isFiscalFlagChangeAvailable() {
         try {
-            waits.waitForElementVisibility(fiscalFlagValue, 1);
+            waits.waitForElementToBeClickableAndClick(alertManagementTab, 2);
+        } catch (Exception ignore) {
+            //ignore
+        }
+        try {
+            waits.waitForElementVisibility(alertPriorityFlag, 1);
         } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
-            waits.waitForElementVisibility(fiscalFlagValue, 5);
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+            waits.waitForElementVisibility(alertPriorityFlag, 5);
         }
         try {
             return fiscalFlagChangePopUpLink.isDisplayed();
@@ -650,7 +663,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         try {
             waits.waitForElementVisibility(fiscalFlagValue, 1);
         } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
             waits.waitForElementVisibility(fiscalFlagValue);
         }
         return fiscalFlagValue.getText();
@@ -673,5 +686,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
         waits.waitForElementVisibility(branch, 10);
         return branch.getText();
+    }
+
+    public void clickQualityAssuranceActionButton() {
+        waits.waitForElementToBeClickableAndClick(qualityAssuranceActionButton);
+    }
+
+    public void clickAssuranceNOKActionButton() {
+        waits.waitForElementToBeClickableAndClick(assuranceNOKActionButton);
     }
 }
