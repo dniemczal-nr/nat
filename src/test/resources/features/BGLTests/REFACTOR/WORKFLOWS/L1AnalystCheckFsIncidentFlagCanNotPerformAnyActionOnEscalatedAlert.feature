@@ -15,18 +15,18 @@ Feature: Check that L1 Analyst can not perform any action on escalated automated
 
   Scenario: L1 Analyst, check that L1 can not perform any action on escalated alert (Customers Fs Flag - Yes)
     When I find in database alert:
-      | Assigned to                   | Tech L2 Investigator |
-      | Org Unit                      | Commercial           |
-      | Type/sub-type                 | CA - Non Sensitive   |
-      | Fs flag                       | Yes                  |
-      | Status                        | Escalated             |
+      | Assigned to   | Tech L2 Investigator |
+      | Org Unit      | Commercial           |
+      | Type/sub-type | CA - Sensitive       |
+      | Fs flag       | Yes                  |
+      | Status        | Escalated            |
     And I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I am on All Alerts Page and I select the first non locked alert from the list
     Then I assert that the alert properties are correct:
-      | Type/sub-type    | CA - Non Sensitive   |
+      | Type/sub-type    | CA - Sensitive       |
       | Status           | Escalated            |
       | Assigned To      | Tech L2 Investigator |
       | Fs incident flag | Yes                  |
