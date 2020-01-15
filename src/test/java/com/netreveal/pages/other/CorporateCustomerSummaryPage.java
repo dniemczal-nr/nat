@@ -81,6 +81,9 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
     @FindBy(xpath = "//a[@id=\"CDD_CustRiskHeadtab\"]")
     private WebElement customerRiskTab;
 
+    @FindBy(xpath = "//a[contains(text(), 'Matching Policies')]")
+    private WebElement matchingPoliciesTab;
+
     public void searchTransaction(String transactionId) {
         waits.waitForElementToBeClickableAndClick(customerTransactionsTab);
         waits.waitForElementToBeClickableAndClick(customerTransactionListPersonalTab);
@@ -135,6 +138,8 @@ public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateC
 
     public boolean isTabPresent(String tab) {
         switch (tab) {
+            case "Matching Policies":
+                return utils.isElementPresent(matchingPoliciesTab);
             case "Synthèse du client":
                 return utils.isElementPresent(customerBioSummaryCorporateTab);
             case "Informations associées":
