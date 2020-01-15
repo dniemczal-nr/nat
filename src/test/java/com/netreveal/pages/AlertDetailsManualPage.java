@@ -32,6 +32,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__TypeSubType_RO_v32')]")
     private WebElement alertTypeSubtype;
 
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Priority_WithStyle_RO_v32 ')]")
+    private WebElement alertPriority;
+
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__OrgUnit_RO_v32 ')]")
     private WebElement alertOrgUnit;
 
@@ -428,6 +431,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 case "org unit":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertOrgUnit, expectedData.get(key));
                     break;
+                case "priority":
+                    alertCorrect = alertCorrect && verifyAlertProperty(alertPriority, expectedData.get(key));
+                    break;
                 case "rapat flag":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertRapatFlag, expectedData.get(key));
                     break;
@@ -468,8 +474,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementVisibility(alertFsFlag);
         }
         waits.waitForElementVisibility(propertyType);
-        System.out.println(propertyType.getText());
-        return propertyType.getText().equals(expectedValue);
+        return propertyType.getText().trim().equals(expectedValue);
     }
 
     private boolean verifyAlertCategory(String expectedCategory) {
