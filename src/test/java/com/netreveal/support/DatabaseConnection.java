@@ -326,6 +326,7 @@ public class DatabaseConnection {
                         strSelect = addToQueryStatusCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "org unit":
+                    case "organization unit":
                         strSelect = addToQueryOrgunitCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
                     case "assigned to":
