@@ -271,6 +271,7 @@ public class StepDefs {
                         Config.getUserDataDemoUsersPassword());
                 break;
             case "demo.l1analystmerchant":
+            case "l1_analyst_merchant":
             case "l1 analyst merchant":
             case "demo l1 analyst merchant":
                 loginPage.loginToNetReveal(Config.getUserDataDemoL1AnalystMerchantUsername(),
@@ -409,7 +410,7 @@ public class StepDefs {
                         Config.getUserDataDemoUsersPassword());
                 break;
             case "demo.l2seniorinvestigatorprivatebanking":
-            case "l2_sernior_investigator_private_banking":
+            case "l2_senior_investigator_private_banking":
             case "demo l2 senior investigator private banking":
                 loginPage.loginToNetReveal(Config.getUserDataDemoL2SeniorInvestigatorPrivateBankingUsername(),
                         Config.getUserDataDemoUsersPassword());
@@ -493,7 +494,7 @@ public class StepDefs {
                         Config.getUserDataDemoUsersPassword());
                 break;
             case "demo.l3seniorinvestigatormerchant":
-            case "l3_senioer_investigator_merchant":
+            case "l3_senior_investigator_merchant":
             case "demo l3 senior investigator merchant":
                 loginPage.loginToNetReveal(Config.sUserDataDemoL3SeniorInvestigatorMerchantUsername(),
                         Config.getUserDataDemoUsersPassword());
