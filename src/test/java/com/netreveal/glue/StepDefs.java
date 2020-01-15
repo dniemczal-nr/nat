@@ -1637,6 +1637,7 @@ public class StepDefs {
         switch (pageName.toLowerCase()) {
             case "all alerts":
                 allAlertsPage = allAlertsPage.initAllAlertsPage();
+                allAlertsPage.showAllSubsections();
                 assertThat(allAlertsPage.verifyMatchingAlertsProperties(map)).isTrue();
                 break;
             default:
@@ -2381,6 +2382,7 @@ public class StepDefs {
         switch (pageName.toLowerCase()) {
             case "all alerts":
                 allAlertsPage = AllAlertsPage.initAllAlertsPage();
+                allAlertsPage.showAllSubsections();
                 assertThat(
                         allAlertsPage.getNumberOfOptionsDropdown(dropdownName)).isEqualTo(expectedOptions.size());
                 for (String option : expectedOptions) {

@@ -656,7 +656,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public void iSearchForAndSelectTheCaseOnMyActiveCasesTab(String caseName) {
         waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
         caseNameMyActiveCasesInputSearch.clear();
-        caseNameMyActiveCasesInputSearch.sendKeys(caseName);
+        caseNameMyActiveCasesInputSearch.sendKeys(caseName + Keys.ENTER);
         waits.waitForElementInvisibility(myActiveCasesProcessing);
         waits.waitForElementVisibility(myActiveCasesTabBody);
         waits.waitForElementToBeClickableAndClick(myActiveCasesTabBody.findElement(
@@ -666,7 +666,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public void iSearchForAndSelectTheCaseOnSarReviewCasesTab(String caseName) {
         waits.waitForElementVisibility(caseNameSarReviewCasesInputSearch);
         caseNameSarReviewCasesInputSearch.clear();
-        caseNameSarReviewCasesInputSearch.sendKeys(caseName);
+        caseNameSarReviewCasesInputSearch.sendKeys(caseName + Keys.ENTER);
         waits.waitForElementVisibility(sarReviewCasesTabBody);
         waits.waitForElementToBeClickableAndClick(sarReviewCasesTabBody.findElement(
                 By.xpath(".//a[contains(text(),'" + caseName + "')]")));

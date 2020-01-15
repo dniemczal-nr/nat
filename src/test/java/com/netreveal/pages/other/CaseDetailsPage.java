@@ -501,6 +501,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     caseCorrect = caseCorrect && verifyCasePriority(expectedData.get(key));
                     break;
                 case "fiscal flag":
+                    if (expectedData.get(key).toLowerCase().equals("empty")) {
+                        caseCorrect = caseCorrect && utils.isElementPresent(fiscalFlagValue);
+                    } else {
+                        caseCorrect = caseCorrect && verifyFiscalFlag(expectedData.get(key));
+                    }
+
+
                     caseCorrect = caseCorrect && verifyFiscalFlag(expectedData.get(key));
                     break;
                 default:

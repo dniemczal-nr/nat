@@ -41,7 +41,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32')]")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]/img")
+    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
     private WebElement peopleAndDateSubsectionExpander;
 
     @FindBy(xpath = "//div[contains(@class,'SectionDivider')]/a[@id='F_AML_FlagsAndTypes'"
@@ -419,6 +419,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     alertCorrect = alertCorrect && verifyAlertProperty(descriptionTextArea, expectedData.get(key));
                     break;
                 case "assigned to":
+                case "assignedto":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertAssignee, expectedData.get(key));
                     break;
                 case "type/sub-type":
@@ -437,9 +438,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     alertCorrect = alertCorrect && verifyAlertProperty(alertTfFlag, expectedData.get(key));
                     break;
                 case "fiscal flag":
-                    alertCorrect = alertCorrect && verifyAlertProperty(alertFiscalFlag, expectedData.get(key));
+                    if (expectedData.get(key).toLowerCase().equals("empty")) {
+                        alertCorrect = alertCorrect && utils.isElementPresent(alertFiscalFlag);
+                    } else {
+                        alertCorrect = alertCorrect && verifyAlertProperty(alertFiscalFlag, expectedData.get(key));
+                    }
                     break;
                 case "fs incident flag":
+                case "fs flag":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertFsFlag, expectedData.get(key));
                     break;
                 case "category":
@@ -456,8 +462,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         try {
             waits.waitForElementVisibility(propertyType, 1);
         } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
             waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+            waits.waitForElementVisibility(alertAssignee);
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
+            waits.waitForElementVisibility(alertFsFlag);
         }
         waits.waitForElementVisibility(propertyType);
         System.out.println(propertyType.getText());

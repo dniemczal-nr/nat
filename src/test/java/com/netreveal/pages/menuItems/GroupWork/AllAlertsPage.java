@@ -11,10 +11,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -58,6 +55,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_28")
     private WebElement orgUnitColumnSelector;
 
+    @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_14")
+    private WebElement businessLineColumnSelector;
+
     @FindBy(id = "ToolTables_EIM_AlertsSearchResults_interactiveListTable_19")
     private WebElement fsIncidentColumnSelector;
 
@@ -66,6 +66,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "EIM_AlertsSearch__DOMAIN_ID")
     private WebElement typeSubTypeDropDown;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchCaseNane")
+    private WebElement caseNameInput;
+
+    @FindBy(id = "EIM_AlertsSearch__FISCAL_FLAG")
+    private WebElement fiscalFlagTypeDropDown;
 
     @FindBy(id = "EIM_AlertsSearch__SOURCE_SYSTEM")
     private WebElement alertSourceDropDown;
@@ -204,6 +210,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } else {
             rechercherButton.click();
         }
+        waits.waitForElementInvisibility(processing);
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
@@ -250,7 +257,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         break;
                     case "business line":
                         waits.waitForElementVisibility(businessLineDropDown);
-                        selectElementByVisibleText(kycSegmentDropDown, allAlerts.getBusinessLine());
+                        selectElementByVisibleText(businessLineDropDown, allAlerts.getBusinessLine());
                         break;
                     case "branch":
                         waits.waitForElementVisibility(branchDropDown);
@@ -445,10 +452,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(webElement);
     }
 
-    private void showAllSubsections() {
+    public void showAllSubsections() {
         waits.waitForElementToBeClickableAndClick(linkedToAttributesLabel);
+        waits.waitForElementVisibility(caseNameInput);
         waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+        waits.waitForElementVisibility(typeSubTypeDropDown);
         waits.waitForElementToBeClickableAndClick(flagAttributesAttributesLabel);
+        waits.waitForElementVisibility(fiscalFlagDropDown);
     }
 
     private void waitForProcessingToFinish() {
@@ -510,7 +520,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public int getNumberOfOptionsDropdown(String dropdownName) {
         WebElement dropdownElement = null;
-        showAllSubsections();
         switch (dropdownName.toLowerCase()) {
             case "kyc segment":
                 dropdownElement = kycSegmentDropDown;
@@ -647,6 +656,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 case "org unit":
                     propertyColumnClassName = "ORGUNIT";
                     columnSelector = orgUnitColumnSelector;
+                    break;
+                case "business line":
+                    propertyColumnClassName = "BUSINESS_SEGMENT_2";
+                    columnSelector = businessLineColumnSelector;
                     break;
                 default:
                     throw new Exception("Exception: Property not recognised!");
