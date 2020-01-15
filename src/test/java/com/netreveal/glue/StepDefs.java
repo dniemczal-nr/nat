@@ -673,4 +673,10 @@ public class StepDefs {
     public void iClickOnFirstAlertLinkOnAllAlerts() {
         searchCasePage.selectFirstCase();
     }
+
+    @Then("^I assert that \"(.*)\" tab is present on Corporate Customer Summary page$")
+    public void iAssertThatTabIsPresentOnCorporateCustomerSummaryPage(String tabName) {
+        CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(corporateCustomerSummaryPage.isTabPresent(tabName)).isTrue();
+    }
 }

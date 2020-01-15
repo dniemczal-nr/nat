@@ -504,4 +504,10 @@ public class GroupWorkStepDefs {
     public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String userName) {
         assertThat(allAlertsPage.isFirstAlertAssignedToUser(userName)).isTrue();
     }
+
+    @When("^I click on first customer name link on All Alerts page$")
+    public void iClickOnFirstCustomerNameLinkOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
+    }
 }
