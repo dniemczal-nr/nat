@@ -5,7 +5,6 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
-@ignore
 
 Feature: Change Alert Status - Link To Existing Case MA - Workflow 17
 

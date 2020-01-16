@@ -5,7 +5,6 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
-@ignore
 
 Feature: Alert - Automation Cron Process - Workflow 24
 

@@ -5,7 +5,6 @@
 @NetRevealIsp
 @NetRevealIspAlerts
 @P3
-@ignore
 
 Feature: Change Alert Status - Unlink KA - Workflow 23
 

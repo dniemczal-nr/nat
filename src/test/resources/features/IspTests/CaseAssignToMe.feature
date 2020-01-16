@@ -5,7 +5,6 @@
 @NetRevealIsp
 @NetRevealIspCases
 @P3
-@ignore
 
 Feature: Change Case Status - Assign to Me - Workflow 04
 
