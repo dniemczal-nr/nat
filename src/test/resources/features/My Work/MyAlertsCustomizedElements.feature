@@ -6,6 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
+@AXADEMO
 
 Feature: Changes on the screen My Active Alerts
 
@@ -27,7 +28,6 @@ Feature: Changes on the screen My Active Alerts
       | Type/Sub-Type               | AML - Insurance  |
       | Link alert(s) to a new case | AML - Insurance  |
     When I select "Insurance" view on My Alerts page
-    #Then I assert that dropdown Organization Unit options are equal to list fetched from database on My Alerts page
     Then I assert that fields on My Alerts page are:
       | Policy ID:          |
       | Policy Holder Name: |
