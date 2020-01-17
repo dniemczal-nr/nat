@@ -83,7 +83,7 @@ Feature: Tests changes on All Alerts screen
       | Total Operations Number Selected        |
       | Total CREDIT Operations Number Selected |
       | Total DEBIT Operations Number Selected  |
-      | Total operations Amount per day         |
+      | Total operations amount per day         |
       | Number of operations per day            |
       | Role(s)                                 |
       | Policy(ies)                             |
