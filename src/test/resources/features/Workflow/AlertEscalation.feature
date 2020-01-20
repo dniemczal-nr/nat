@@ -290,6 +290,26 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
+  @TESTAUTOAI-327-helper
+  @AXAGC-329
+  Scenario: As an admin I create case to make sure that alert investigator is able to link alert to an existing case
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I click button with label Create New Case on All Cases page
+    Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
+    When I enter text "AXAGC-329" to input field Name on Create Case workflow page
+    And I enter text "Case created by AT for ticket AXAGC-329" to input field Description on Create Case workflow page
+    And I select "WLM" from Type/Sub-Type dropdown on Create Case workflow page
+    And I select "001" from Organization Unit dropdown on Create Case workflow page
+    And I click Continue button on Create Case workflow page
+    Then I assert that the screen ID of the page contains: "WLM__iCreateCaseStep2"
+    When I enter "01/01/2025" to input field Due Date on Create Case workflow page
+    And I click Save button on Create Case workflow page
+    Then I assert that workflow action is completed successfully on Case Details page
+
+  @EnterTheDragon
   @TESTAUTOAI-327
   @AXAGC-329
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
