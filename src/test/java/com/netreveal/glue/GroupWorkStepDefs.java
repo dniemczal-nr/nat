@@ -289,30 +289,6 @@ public class GroupWorkStepDefs {
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 
-    @Then("^I assert that I can not go to Alert Details Page by clicking Alert Identifier$")
-    public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifier() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.isAlertIdentifierHyperlinkPresent()).isFalse();
-    }
-
-    @Then("^I assert that Alert with correct ID is displayed on All Alert Page$")
-    public void iAssertThatAlertWithCorrectIdIsDisplayedOnAllAlertPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.isAppropriateAlertIdPresent()).isTrue();
-    }
-
-    @When("^I am clearing search criteria on All Alerts Page$")
-    public void iAmClearingSearchCriteriaOnAllAlertsPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.clickClearButtonToClearSearchCriteria();
-    }
-
-    @Then("^I assert that warning with id \"(.*)\" is displayed on Alert Details Page$")
-    public void iAssertThatWarningWithIdIsDisplayedOnAlertDetailsPage(String warningId) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(allAlertsPage.isAppropriateWarningPresent(warningId)).isTrue();
-    }
-
     @Then("^I see successfully created or assigned Manual Alert with alert ID, status: \"(.*)\" and description on "
             + "Manual Alert Details screen$")
     public void iSeeSuccessfullyCreatedOrAssignedManualAlertWithAlertIDStatusAndDescriptionOnManualAlertDetailsScreen(
@@ -401,20 +377,5 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
         assertThat(alertDetailsManualPage.isCorrectWaringPresent()).isTrue();
-    }
-
-    @When("^I select first alert and choose icon Close as Non Suspicious \\(Mass Action\\)$")
-    public void iSelectFirstAlertAndChooseIconCloseAsNonSuspiciousMassAction() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.chooseFirstAlertCheckBox();
-        alertDetailsManualPage.closeAlertAsNonSuspicious();
-        alertDetailsManualPage.fillCloseAsNonSuspiciousCommentSecion();
-        alertDetailsManualPage.clickSaveForCloseAsNonSuspicious();
-    }
-
-    @When("^I open AML Alerts Tab on Alert Details Page$")
-    public void iOpenAmlAlertsTabOnAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickOpenAmlAlertsTab();
     }
 }

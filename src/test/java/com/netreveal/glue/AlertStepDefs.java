@@ -147,6 +147,7 @@ public class AlertStepDefs {
         alertDetailsManualPage.fillCloseAsNonSuspiciousCommentSecion();
         alertDetailsManualPage.clickSaveForCloseAsNonSuspicious();
     }
+
     @When("^I open AML Alerts Tab on Alert Details Page$")
     public void iOpenAmlAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
