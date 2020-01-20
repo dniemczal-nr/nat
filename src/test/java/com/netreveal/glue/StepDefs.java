@@ -684,4 +684,14 @@ public class StepDefs {
         CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
         assertThat(corporateCustomerSummaryPage.isTabPresent(tabName)).isTrue();
     }
+
+    @When("^I click Reopen button on WLM Alert Details page$")
+    public void iClickReopenButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickReopenButton();
+    }
+
+    @Then("^I assert that alert with ID \"(.*)\" is in the queue for \"(.*)\" in database$")
+    public void iAssertThatAlertWithIdIsInTheQueueForInDatabase(String alertId, String userName) throws SQLException {
+        assertThat(databaseOperations.checkIfAlertIsInTheQueue(alertId, userName)).isTrue();
+    }
 }

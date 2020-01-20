@@ -133,4 +133,29 @@ public class DatabaseOperations {
         closeConnection();
         return login;
     }
+
+    public boolean checkIfAlertIsInTheQueue(String alertId, String userName) throws SQLException {
+        openConnection();
+        String selectQuery = "";
+        //TODO
+        switch (userName) {
+            case "test_coe_analyst":
+                selectQuery = "select alert_identifier from xxx where alert_identifier = '" + alertId + "')";
+                break;
+            case "test_coe_investigator":
+                selectQuery = "select alert_identifier from yyy where alert_identifier = '" + alertId + "')";
+                break;
+            default:
+                System.out.println("Entered username is not found in the switch statement.");
+                break;
+        }
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String result = "";
+        while (resultSet.next()) {
+            result = resultSet.getString(1);
+        }
+        closeConnection();
+        return result.equals(alertId);
+    }
 }
