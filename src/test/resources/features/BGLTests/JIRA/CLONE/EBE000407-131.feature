@@ -8,13 +8,13 @@
   #todo: wkow - sprawdzić i poprawić
 
 Feature: EBE000407-131
-  After performing the action "SAR sign off" 3 times, case should is assigned to the L3 investigator
+  After performing the action "SAR sign off" 3 times, case should be assigned to the L3 investigator
 
   Background:
     Given I open NetReveal Environment
 
   Scenario: EBE000407-131
-    When I log into NetReveal as "L2_Investigator"
+    When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
@@ -30,8 +30,8 @@ Feature: EBE000407-131
       | field             | value                    |
       | Name              | Test                     |
       | Description       | AutoTest - EBE000407-131 |
-      | Type/Sub-Type     | AML - SA Compliance      |
-      | Organization Unit | BNPP Fortis              |
+      | Type/Sub-Type     | CA - Sensitive           |
+      | Organization Unit | Commercial               |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I open menu item: "My Work->Home"
@@ -40,7 +40,7 @@ Feature: EBE000407-131
     And I am on case details page and select "SAR Sign Off" button
     And I am on Main Menu
     And I am logging out
-    And I log into NetReveal as "L3_Investigator"
+    And I log into NetReveal as "l3_Investigator_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "SAR Review Cases" tab
@@ -48,22 +48,20 @@ Feature: EBE000407-131
     And I am on case details page and select "Assign to me" button
     And I am on case details page and select "Rework" button
     And I provide reason and comment and click save button:
-      | Reason  | Rework Investigation     |
-      | Comment | AutoTest - EBE000407-131 |
+      | Reason  | Rework Investigation |
+      | Comment | EBE000407-131        |
     And I am on Main Menu
     And I am logging out
-    And I log into NetReveal as "L2_Investigator"
-    And I am on Main Menu
-    And I open menu item: "My Work->Home"
+    And I log into NetReveal as "l2_investigator_commercial"
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
     And I am on case details page and select "SAR Sign Off" button
     And I provide reason and comment and click save button:
-      | Reason  | Investigation Updated    |
-      | Comment | AutoTest - EBE000407-131 |
+      | Reason  | Investigation Updated |
+      | Comment | EBE000407-131         |
     And I am on Main Menu
     And I am logging out
-    And I log into NetReveal as "L3_Investigator"
+    And I log into NetReveal as "l3_Investigator_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "SAR Review Cases" tab
@@ -71,20 +69,20 @@ Feature: EBE000407-131
     And I am on case details page and select "Rework" button
     And I provide reason and comment and click save button:
       | Reason  | Rework Investigation     |
-      | Comment | AutoTest - EBE000407-131 |
+      | Comment | EBE000407-131 |
     And I am on Main Menu
     And I am logging out
-    And I log into NetReveal as "L2_Investigator"
+    And I log into NetReveal as "l2_investigator"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
     And I am on case details page and select "SAR Sign Off" button
     And I provide reason and comment and click save button:
-      | Reason  | Investigation Updated    |
-      | Comment | AutoTest - EBE000407-131 |
+      | Reason  | Investigation Updated |
+      | Comment | EBE000407-131         |
     Then I assert that New Case properties are correct:
-      | Assigned To | Demo L3 Investigator |
-      | Status      | SAR Review           |
+      | Assigned To | Demo BGL group L3 Investigator Commercial |
+      | Status      | SAR Review                                |
     And I am on Main Menu
     And I am logging out

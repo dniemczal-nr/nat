@@ -14,6 +14,7 @@ public class ScenarioDataContainer {
         alertIdList,
         alertIdA,
         alertIdB,
+        alertIdY,
         alertBranch,
         analystNote,
         branch,

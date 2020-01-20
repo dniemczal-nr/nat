@@ -474,6 +474,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "info result":
                 waits.waitForElementToBeClickableAndClick(infoResultButton);
                 break;
+            case "decline":
+                waits.waitForElementToBeClickableAndClick(declineActionButton);
+                break;
             default:
                 break;
         }
@@ -581,7 +584,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     private boolean verifyCaseStatus(String expectedStatus) {
         waits.waitForElementVisibility(caseStatus);
-        return caseStatus.getText().matches(expectedStatus);
+        return caseStatus.getText().trim().matches(expectedStatus);
     }
 
     private boolean verifyCaseAssignee(String expectedStatus) {
@@ -591,17 +594,17 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(caseManagementExpander);
         }
         waits.waitForElementVisibility(caseStatus);
-        return caseAssignee.getText().matches(expectedStatus);
+        return caseAssignee.getText().trim().matches(expectedStatus);
     }
 
     private boolean verifyCaseTypeSubtype(String expectedType) {
         waits.waitForElementVisibility(caseTypeSubtype);
-        return caseTypeSubtype.getText().matches(expectedType);
+        return caseTypeSubtype.getText().trim().matches(expectedType);
     }
 
     private boolean verifyCasePriority(String expectedType) {
         waits.waitForElementVisibility(casePriority);
-        return casePriority.getText().matches(expectedType);
+        return casePriority.getText().trim().matches(expectedType);
     }
 
     private boolean verifyFiscalFlag(String expectedStatus) {
@@ -611,7 +614,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
         }
         waits.waitForElementVisibility(caseFiscalFlag);
-        return caseFiscalFlag.getText().matches(expectedStatus);
+        return caseFiscalFlag.getText().trim().matches(expectedStatus);
     }
 
     public void iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(String alertId) {

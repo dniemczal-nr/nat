@@ -1465,7 +1465,7 @@ public class StepDefs {
     public void theAlertYIsCreatedAndIAmOnDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.verifyAlertCreatedSuccessfully()).isTrue();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertDetailsManualPage.getAlertId());
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertIdY, alertDetailsManualPage.getAlertId());
     }
 
     @When("^I fill the step2 fields with the following data:$")
@@ -1590,11 +1590,25 @@ public class StepDefs {
         }
     }
 
+    @Then("^I assert that the alert Y is correctly displayed on Home Page Sections:$")
+    public void iAssertThatTheAlertYIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) throws Exception {
+        homePage = HomePage.initHomePage();
+        Map<String, String> tabs = dataTable.asMap(String.class, String.class);
+        String alertIdY = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdY);
+        for (String tab : tabs.keySet()) {
+            if (tabs.get(tab).toLowerCase().equals("visible")) {
+                assertThat(homePage.isAlertDisplayedCorrectly(alertIdY, tab)).isTrue();
+            } else {
+                assertThat(homePage.isAlertDisplayedCorrectly(alertIdY, tab)).isFalse();
+            }
+        }
+    }
+
     @Then("^I assert that the case is correctly displayed on Home Page Sections:$")
     public void iAssertThatTheCaseIsCorrectlyDisplayedOnHomePageSections(DataTable dataTable) throws Exception {
         homePage = HomePage.initHomePage();
         Map<String, String> tabs = dataTable.asMap(String.class, String.class);
-        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);
         for (String tab : tabs.keySet()) {
             if (tabs.get(tab).toLowerCase().equals("visible")) {
                 assertThat(homePage.isCaseDisplayedCorrectly(caseName, tab)).isTrue();
@@ -1775,11 +1789,25 @@ public class StepDefs {
         homePage.selectAlertFromNewEscalatedAlertsL2(alertId);
     }
 
+    @When("^I search for and select the alert Y on New Escalated Alerts L2$")
+    public void iSearchForAndSelectTheAlertYOnNewEscalatedAlertsL2() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertIdY = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdY);
+        homePage.selectAlertFromNewEscalatedAlertsL2(alertIdY);
+    }
+
     @When("^I search for and select the alert on New Escalated Automated Alerts L2$")
     public void iSearchForAndSelectTheAlertOnNewEscalatedAutomatedAlertsL2() throws Exception {
         homePage = HomePage.initHomePage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
         homePage.selectAlertFromNewEscalatedAutomatedAlertsL2(alertId);
+    }
+
+    @When("^I search for and select the alert Y on New Escalated Automated Alerts L2$")
+    public void iSearchForAndSelectTheAlertYOnNewEscalatedAutomatedAlertsL2() throws Exception {
+        homePage = HomePage.initHomePage();
+        String alertIdY = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdY);
+        homePage.selectAlertFromNewEscalatedAutomatedAlertsL2(alertIdY);
     }
 
     @When("^I am on New Escalated Alerts L2 and I link selected alert to a new case$")
@@ -2131,20 +2159,27 @@ public class StepDefs {
         }
     }
 
-    @Then("^I am on case details page and select \"(.*)\" button$")
+    @When("^I am on case details page and select \"(.*)\" button$")
     public void iAmOnCaseDetailsPageAndSelectButton(String buttonName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.iAmOnCaseDetailsPageAndSelectButton(buttonName);
     }
 
-    @Then("^I search for and select the case on SAR Review Cases tab$")
+    @When("^I search for and select the case on SAR Review Cases tab$")
     public void iSearchForAndSelectTheCaseOnSARReviewCasesTab() throws Exception {
         homePage = HomePage.initHomePage();
-        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);
         homePage.iSearchForAndSelectTheCaseOnSarReviewCasesTab(caseName);
     }
 
-    @Then("^I select the alert from current alerts section on case details page$")
+    @When("^I search for and select the case on Challenge Cases tab$")
+    public void iSearchForAndSelectTheCaseOnChallengeCasesTab() throws Exception {
+        homePage = HomePage.initHomePage();
+        String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);
+        homePage.iSearchForAndSelectTheCaseOnChallengeCasesTab(caseName);
+    }
+
+    @When("^I select the alert from current alerts section on case details page$")
     public void iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
@@ -2242,6 +2277,7 @@ public class StepDefs {
     public void iAmOnSearchCasePageAndSearchAndSelectMatchingCaseUsingCaseName() throws Exception {
         searchCasePage = SearchCasePage.initSearchCasePage();
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);
+        System.out.println(caseName + "!!!!!!!!!!!!!");
         searchCasePage.searchCaseByCaseNameAndSelectTheCase(caseName);
     }
 
@@ -2466,6 +2502,19 @@ public class StepDefs {
         assertThat(caseDetailsPage.isAlertVisibleOnCurrentAlertsTab(
                 scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId)
         )).isTrue();
+    }
+
+    @Then("^I am on Case Details page and I see \"(.*)\" on list on Current Alerts tab$")
+    public void iAmOnCaseDetailsPageAndISeeTheAlertOnListOnCurrentAlertsTab(String alert) throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        switch (alert) {
+            case "alertY":
+                alert = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertIdY);
+                break;
+            default:
+                break;
+        }
+        assertThat(caseDetailsPage.isAlertVisibleOnCurrentAlertsTab(alert)).isTrue();
     }
 
     @When("^I list all cases on Search for Cases Page$")

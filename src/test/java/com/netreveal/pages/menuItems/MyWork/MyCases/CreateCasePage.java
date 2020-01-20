@@ -101,7 +101,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     public int getNumberOfOptionsInDomainTypeDropDown() {
         waits.waitForElementVisibility(domainTypeDropDown);
         try {
-            return new Select(domainTypeDropDown).getAllSelectedOptions().size();
+            return new Select(domainTypeDropDown).getOptions().size();
         } catch (Exception e) {
             return -1;
         }

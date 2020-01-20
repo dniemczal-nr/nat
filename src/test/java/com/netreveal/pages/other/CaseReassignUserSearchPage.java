@@ -13,13 +13,13 @@ public class CaseReassignUserSearchPage extends CommonNetRevealPage<CaseReassign
         return new CaseReassignUserSearchPage().get();
     }
 
-    @FindBy(id = "EIM_searchEIMUserL2__EIM_searchEIMUser_userName_6_1_2")
+    @FindBy(xpath = "//span/input[contains(@id,'EIM_searchEIMUser_userName')]")
     private WebElement userNameInput;
 
-    @FindBy(xpath = "//div[@id='EIM_Results_3_2']/div/div[@class='nodata']")
+    @FindBy(xpath = "//div[contains(@id,'EIM_Results_3')]/div/div[@class='nodata']")
     private WebElement noRowsFound;
 
-    @FindBy(id = "outerSectionEIM_Results_3_2")
+    @FindBy(xpath = "//div[contains(@id,'outerSectionEIM_Results_3')]")
     private WebElement matchingUsersSection;
 
     public void findUser(String userName) throws Exception {
@@ -29,6 +29,7 @@ public class CaseReassignUserSearchPage extends CommonNetRevealPage<CaseReassign
             userName = userName.replace("*", "");
         }
         waits.waitForElementVisibility(matchingUsersSection);
+        System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!test!!!!!!!!!!!!!!!!!!!!!!!");
         List<WebElement> userNames = driver.findElements(
                 By.xpath("//tr/td/a[contains(text(),\"" + userName + "\")]"));
         if (!userNames.isEmpty()) {

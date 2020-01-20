@@ -79,6 +79,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_processing")
     private WebElement sarCasesProcessing;
 
+    @FindBy(id = "F_AML_HomePageChallengeCases_interactiveListTable_processing")
+    private WebElement challengeProcessing;
+
     @FindBy(id = "F_AML_HomePage4EyeCases_interactiveListTable_processing")
     private WebElement fourEyesCasesProcessing;
 
@@ -126,6 +129,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(id = "F_AML_HomePageSARCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
     private WebElement caseNameSarReviewCasesInputSearch;
+
+    @FindBy(id = "F_AML_HomePageChallengeCases_interactiveListTable_F_AML_HomePageCaseName_filterCell_0")
+    private WebElement caseNameChallengeCasesInputSearch;
 
     @FindBy(xpath = "//td[contains(@id,'F_AML_HomePageCaseStatusResourceKey_filterCell')]/span/input")
     private WebElement caseStatusInput;
@@ -394,6 +400,10 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 waits.waitForElementToBeClickableAndClick(sarReviewCasetab);
                 waits.waitForElementVisibility(sarReviewCasesTabBody);
                 return isCaseDisplayedOnSarReviewCaseTab(caseName);
+            case "challenge cases":
+                waits.waitForElementToBeClickableAndClick(challengeCasesTab);
+                waits.waitForElementVisibility(challengeCasesTabBody);
+                return isCaseDisplayedOnChallengeCaseTab(caseName);
             default:
                 throw new InvalidArgumentException("Exception in: "
                         + "I assert that the case is correctly displayed on Home Page Sections"
@@ -621,6 +631,20 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
+    public boolean isCaseDisplayedOnChallengeCaseTab(String caseName) {
+        waits.waitForElementVisibility(caseNameChallengeCasesInputSearch);
+        caseNameChallengeCasesInputSearch.clear();
+        caseNameChallengeCasesInputSearch.sendKeys(caseName + Keys.ENTER);
+        waits.waitForElementInvisibility(challengeProcessing);
+        waits.waitForElementVisibility(challengeCasesTabBody);
+        try {
+            return challengeCasesTabBody.findElement(
+                    By.xpath(".//a[contains(text(),'" + caseName + "')]")).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public String getIdOfTheFirstAlertFromNewEscalatedAlertsL2() throws Exception {
         waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
         List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(
@@ -682,6 +706,17 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementInvisibility(sarCasesProcessing);
         waits.waitForElementVisibility(sarReviewCasesTabBody);
         waits.waitForElementToBeClickableAndClick(sarReviewCasesTabBody.findElement(
+                By.xpath(".//a[contains(text(),'" + caseName + "')]")));
+    }
+
+    public void iSearchForAndSelectTheCaseOnChallengeCasesTab(String caseName) {
+        waits.waitForElementVisibility(caseNameChallengeCasesInputSearch);
+        caseNameChallengeCasesInputSearch.clear();
+        waits.waitForElementInvisibility(challengeProcessing);
+        caseNameChallengeCasesInputSearch.sendKeys(caseName);
+        waits.waitForElementInvisibility(challengeProcessing);
+        waits.waitForElementVisibility(challengeCasesTabBody);
+        waits.waitForElementToBeClickableAndClick(challengeCasesTabBody.findElement(
                 By.xpath(".//a[contains(text(),'" + caseName + "')]")));
     }
 
