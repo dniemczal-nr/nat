@@ -602,7 +602,8 @@ public class StepDefs {
 
     @Then("^I assert that saved alert identifier value is same as opened alert on WLM Alert Details page$")
     public void iAssertThatSavedAlertIdentifierValueIsSameAsOpenedAlertOnWlmAlertDetailsPage() throws Exception {
-        assertThat(wlmAlertDetailsPage.isOpenedAlertIdSameAsSavedAlertId()).isTrue();
+        assertThat(wlmAlertDetailsPage.getAlertIdValueFromContainer())
+                .isEqualTo(wlmAlertDetailsPage.getAlertIdFromHeader());
     }
 
     @Then("^I assert that \"(.*)\" button is on WLM Alert Details page$")
@@ -662,7 +663,6 @@ public class StepDefs {
     public void iClickLinkAlertToNewCaseButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickLinkAlertToNewCaseButton();
     }
-
 
     @When("^I provide and submit a search criteria on Search Case page:$")
     public void iProvideAndSubmitASearchCriteriaOnSearchCasePage(DataTable dataTable) {

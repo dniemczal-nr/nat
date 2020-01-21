@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-331" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TESTAUTOAI-320" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -218,7 +218,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
-
   @EnterTheDragon
   @TESTAUTOAI-327
   @AXAGC-329
@@ -314,7 +313,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that saved alert status is unchanged on All Alerts page
     And I assert that first alert is assigned to user "test_coe_investigator" on All Alerts page
 
-  @EnterTheDragon
   @HappyNewSprint
   @TESTAUTOAI-330
   @AXAGC-332
@@ -329,24 +327,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
       | Inactive      | Closed     |
-
-  @EnterTheDragon
-  @HappyNewSprint
-  @TESTAUTOAI-330
-  @AXAGC-332
-  @ignore
-  Scenario: As a Coe Analyst user I want to close alert so it can be reopened by Supervisor L1 in the next scenario
-    When I log into NetReveal as "test_coe_analyst"
-    And I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    When I save Excluded statuses for All Matches and Individual Score Details on WLM Alert Details page
-    And I click Close button on WLM Alert Details page
-    Then I assert that workflow action is completed successfully on WLM Alert Details page
-    And I assert that status of the alert is "Closed" on WLM Alert Details page
-    And I assert that Excluded statuses are unchanged on WLM Alert Details page
-    When I am on Main Menu
-    And I am logging out
 
   @EnterTheDragon
   @HappyNewSprint
