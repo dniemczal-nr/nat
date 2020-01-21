@@ -207,7 +207,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                             waits.waitForElementVisibility(partyTypeDropDown);
                             utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
                             break;
-                            //TODO: case Inactive / Closed: in case we use Group Work -> All Alerts for testing
+                        //TODO: case Inactive / Closed: in case we use Group Work -> All Alerts for testing
                         default:
                             break;
                     }
@@ -496,7 +496,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 waits.waitForElementToBeClickableAndClick(alertCheck);
             }
         } else {
-            System.out.println("Search did not return at least " + numberOfAlerts + " rows.");
+            throw new IllegalStateException("Search did not return at least " + numberOfAlerts + " rows.");
         }
     }
 
@@ -524,12 +524,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     private boolean checkIfAlertsAreFound(int numberOfAlerts) {
         By rowsSelector = By.xpath("//tr[@role = 'row' and @class]");
-        try {
-            List<WebElement> rowsList = driver.findElements(rowsSelector);
-            return rowsList.size() >= numberOfAlerts;
-        } catch (Exception e) {
-            throw new IllegalStateException(e.toString());
-        }
+        List<WebElement> rowsList = driver.findElements(rowsSelector);
+        return rowsList.size() >= numberOfAlerts;
     }
 
     public void clickOnAssignButton() {
