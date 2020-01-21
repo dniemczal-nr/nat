@@ -3,14 +3,12 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
-import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
+import com.netreveal.pages.workflows.createCase.CreateCasePage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
-import com.netreveal.pages.workflows.createCase.CreateCaseStep1Page;
-import com.netreveal.pages.workflows.createCase.CreateCaseStep2Page;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -41,8 +39,6 @@ public class StepDefs {
     private CorporateCustomerSummaryPage corporateCustomerSummaryPage;
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
-    private CreateCaseStep1Page createCaseStep1Page;
-    private CreateCaseStep2Page createCaseStep2Page;
     private CreateMinorGroupPage createMinorGroupPage;
     private CustomerOperationsPage customerOperationsPage;
     private DatabaseOperations databaseOperations;
@@ -270,8 +266,8 @@ public class StepDefs {
         assertThat(createCasePage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
     }
 
-    @When("^I am providing and submitting a search criteria on Create Case:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateCase(DataTable dataTable) {
+    @When("^I provide data and execute Create New Case workflow:$")
+    public void iProvideDataAndExecuteCreateNewCaseWorkflow(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
@@ -691,43 +687,6 @@ public class StepDefs {
     public void iClickButtonWithLabelOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickCreateNewButton();
-    }
-
-    @When("^I enter text \"(.*)\" to input field Name on Create Case workflow page$")
-    public void iEnterTextToInputFieldNameOnCreateCaseWorkflow(String caseName) {
-        createCaseStep1Page = CreateCaseStep1Page.initCreateCaseStep1Page();
-        createCaseStep1Page.enterCaseName(caseName);
-    }
-
-    @When("^I enter text \"(.*)\" to input field Description on Create Case workflow page$")
-    public void iEnterTextToInputFieldDescriptionOnCreateCaseWorkflow(String caseDescription) {
-        createCaseStep1Page.enterCaseDescription(caseDescription);
-    }
-
-    @When("^I select \"(.*)\" from Type/Sub-Type dropdown on Create Case workflow page$")
-    public void iSelectFromTypeSubTypeDropdownOnCreateCaseWorkflowPage(String dropdownOption) {
-        createCaseStep1Page.selectOptionFromTypeSubTypeDropdown(dropdownOption);
-    }
-
-    @When("^I select \"(.*)\" from Organization Unit dropdown on Create Case workflow page$")
-    public void iSelectFromOrganizationUnitDropdownOnCreateCaseWorkflowPage(String orgUnit) {
-        createCaseStep1Page.selectOptionFromOrganizationUnitDropdown(orgUnit);
-    }
-
-    @When("^I click Continue button on Create Case workflow page$")
-    public void iClickContinueButtonOnCreateCaseWorkflowPage() {
-        createCaseStep1Page.clickContinueButton();
-    }
-
-    @When("^I enter \"(.*)\" to input field Due Date on Create Case workflow page$")
-    public void iEnterToInputFieldDueDateOnCreateCaseWorkflowPage(String date) {
-        createCaseStep2Page = CreateCaseStep2Page.initCreateCaseStep2Page();
-        createCaseStep2Page.enterDueDate(date);
-    }
-
-    @When("^I click Save button on Create Case workflow page$")
-    public void iClickSaveButtonOnCreateCaseWorkflowPage() {
-        createCaseStep2Page.clickSaveButton();
     }
 
     @Then("^I assert that workflow action is completed successfully on Case Details page$")

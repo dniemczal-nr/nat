@@ -226,7 +226,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Link alert to new case button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
-    And I am providing and submitting a search criteria on Create Case:
+    And I provide data and execute Create New Case workflow:
       | field             | value                         |
       | Name              | Test                          |
       | Description       | Test                          |
@@ -249,14 +249,15 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
     When I click button with label Create New Case on All Cases page
     Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
-    When I enter text "AXAGC-329" to input field Name on Create Case workflow page
-    And I enter text "Case created by AT for ticket AXAGC-329" to input field Description on Create Case workflow page
-    And I select "WLM" from Type/Sub-Type dropdown on Create Case workflow page
-    And I select "001" from Organization Unit dropdown on Create Case workflow page
-    And I click Continue button on Create Case workflow page
-    Then I assert that the screen ID of the page contains: "WLM__iCreateCaseStep2"
-    When I enter "01/01/2025" to input field Due Date on Create Case workflow page
-    And I click Save button on Create Case workflow page
+    When I provide data and execute Create New Case workflow:
+      | field             | value                                   |
+      | Name              | Case for AXAGC-329                      |
+      | Description       | Case created by AT for ticket AXAGC-329 |
+      | Type/Sub-Type     | WLM                                     |
+      | Organization Unit | CH                                      |
+      | Risk              | Low                                     |
+      | Case Reason       | Further Investigation on Case           |
+      | Due Date          | 01/01/2025                              |
     Then I assert that workflow action is completed successfully on Case Details page
 
   @EnterTheDragon

@@ -86,7 +86,7 @@ Feature: Checking if the "Shared" option is not available on the Organization Un
   Scenario: Shared option is not available on the Create Case screen
     When I open menu item: "Mon travail->Mes dossiers->Créer un nouveau dossier"
     Then I assert that the "Partagé" option is not visible on the Organization Unit drop down list Create Case Page "1"
-    When I am providing and submitting a search criteria on Create Case:
+    When I provide data and execute Create New Case workflow:
       | field             | value                          |
       | Name              | AutoTest                       |
       | Description       | AutoTest                       |
