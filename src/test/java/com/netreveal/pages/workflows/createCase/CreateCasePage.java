@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.MyWork.MyCases;
+package com.netreveal.pages.workflows.createCase;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CreateCase;
