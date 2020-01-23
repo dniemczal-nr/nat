@@ -3,12 +3,12 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
-import com.netreveal.pages.workflows.createCase.CreateCasePage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
+import com.netreveal.pages.workflows.createCase.CreateCasePage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -179,7 +179,7 @@ public class StepDefs {
 
     @When("^I am on Home Page")
     public void iAmOnHomePage() {
-        homePage = homePage.initHomePage();
+        homePage = HomePage.initHomePage();
     }
 
     @When("^I am logging out")
@@ -691,11 +691,6 @@ public class StepDefs {
     @When("^I click Reopen button on WLM Alert Details page$")
     public void iClickReopenButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickReopenButton();
-    }
-
-    @Then("^I assert that alert with ID \"(.*)\" is in the queue for \"(.*)\" in database$")
-    public void iAssertThatAlertWithIdIsInTheQueueForInDatabase(String alertId, String userName) throws SQLException {
-        assertThat(databaseOperations.checkIfAlertIsInTheQueue(alertId, userName)).isTrue();
     }
 
     @When("^I click button with label Create New Case on All Cases page$")

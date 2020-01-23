@@ -340,23 +340,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
-  @HappyNewSprint
-  @TESTAUTOAI-330
-  @AXAGC-332
-  @ignore
-  Scenario: As a Supervisor L1/L2 user I want to reopen to L1/L2 Alerts which were closed
-    When I log into NetReveal as "test_coe_supervisor_l1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I provide and submit a search criteria on All Alerts page:
-      | field         | value      |
-      | Date From     | 01/10/2009 |
-      | Type/Sub-Type | WLM        |
-      | Inactive      | Closed     |
-    When I am on Main Menu
-    And I am logging out
-
   @EnterTheDragon
   @HappyNewSprint
   @TESTAUTOAI-330

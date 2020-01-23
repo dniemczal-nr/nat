@@ -85,7 +85,7 @@ Feature: Tests alert comparison feature
     And I am logging out
 
   @FistfulOfCommits
-  @TESTAUTOAI-334-2alerts
+  @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Comparing WLM alerts selecting two alerts
     When I open menu item: "Group Work->All Alerts"

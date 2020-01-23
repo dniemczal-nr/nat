@@ -207,7 +207,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                             waits.waitForElementVisibility(partyTypeDropDown);
                             utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
                             break;
-                        //TODO: case Inactive / Closed: in case we use Group Work -> All Alerts for testing
                         default:
                             break;
                     }
