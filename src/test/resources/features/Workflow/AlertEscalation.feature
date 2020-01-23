@@ -238,6 +238,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
     And I assert that first alert is assigned to user "test_coe_analyst" on All Alerts page
+    When I am on Main Menu
+    And I am logging out
 
   @EnterTheDragon
   @TESTAUTOAI-332
@@ -263,6 +265,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
     And I assert that first alert is assigned to user "test_coe_investigator" on All Alerts page
+    When I am on Main Menu
+    And I am logging out
 
   @EnterTheDragon
   @TESTAUTOAI-327

@@ -563,7 +563,7 @@ public class StepDefs {
     public void iAssertThatAlertHasNoAssigneeOnDatabase() throws SQLException {
         databaseOperations = new DatabaseOperations();
         assertThat(databaseOperations.getUserIdConnectedToSelectedAlertId(
-                wlmAlertDetailsPage.getAlertIdFromHeader())).isEmpty();
+                wlmAlertDetailsPage.getAlertIdFromHeader())).isEqualTo("");
     }
 
     @Then("^I save alert identifier value for opened alert on WLM Alert Details page$")
@@ -580,7 +580,7 @@ public class StepDefs {
 
     @Then("^I assert that workflow action is completed successfully on WLM Alert Details page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnWlmAlertDetailsPage() {
-        assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
+        assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).isEqualTo("success");
     }
 
     @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
@@ -623,7 +623,7 @@ public class StepDefs {
         wlmAlertDetailsPage.saveExcludedStatusesOnceAgain();
         List<String> excludedStatusesValues = wlmAlertDetailsPage.getExcludedStatusesValues();
         List<String> anotherExcludedStatusesValues = wlmAlertDetailsPage.getAnotherExcludedStatusesValues();
-        assertThat(excludedStatusesValues.equals(anotherExcludedStatusesValues)).isTrue();
+        assertThat(excludedStatusesValues).isEqualTo(anotherExcludedStatusesValues);
     }
 
     @Then("^I assert that following sections are present on WLM Alert Details page:$")
