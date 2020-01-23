@@ -230,7 +230,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Link alert to new case button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
-    And I am providing and submitting a search criteria on Create Case:
+    And I provide data and execute Create New Case workflow:
       | field             | value                         |
       | Name              | Test                          |
       | Description       | Test                          |
@@ -240,6 +240,29 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Case Reason       | Further Investigation on Case |
       | Due Date          | 01/08/2021                    |
     Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-327-helper
+  @AXAGC-329
+  Scenario: As an admin I create case to make sure that alert investigator is able to link alert to an existing case
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I click button with label Create New Case on All Cases page
+    Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
+    When I provide data and execute Create New Case workflow:
+      | field             | value                                   |
+      | Name              | Case for AXAGC-329                      |
+      | Description       | Case created by AT for ticket AXAGC-329 |
+      | Type/Sub-Type     | WLM                                     |
+      | Organization Unit | CH                                      |
+      | Risk              | Low                                     |
+      | Case Reason       | Further Investigation on Case           |
+      | Due Date          | 01/01/2025                              |
+    Then I assert that workflow action is completed successfully on Case Details page
     When I am on Main Menu
     And I am logging out
 
@@ -287,6 +310,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
     And I assert that first alert is assigned to user "test_coe_analyst" on All Alerts page
+    When I am on Main Menu
+    And I am logging out
 
   @EnterTheDragon
   @TESTAUTOAI-332
@@ -312,6 +337,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
     And I assert that first alert is assigned to user "test_coe_investigator" on All Alerts page
+    When I am on Main Menu
+    And I am logging out
 
   @HappyNewSprint
   @TESTAUTOAI-330
@@ -327,6 +354,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
       | Inactive      | Closed     |
+    When I am on Main Menu
+    And I am logging out
 
   @EnterTheDragon
   @HappyNewSprint

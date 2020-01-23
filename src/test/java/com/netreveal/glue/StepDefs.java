@@ -1,8 +1,9 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
-import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
+import com.netreveal.pages.workflows.createCase.CreateCasePage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
@@ -29,6 +30,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
+    private AllCasesPage allCasesPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSelectReasonAndCommentPage assignAlertSelectReasonAndCommentPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
@@ -50,6 +52,7 @@ public class StepDefs {
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private WlmAlertDetailsPage wlmAlertDetailsPage;
+    private WlmCaseDetailsPage wlmCaseDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -268,8 +271,8 @@ public class StepDefs {
         assertThat(createCasePage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
     }
 
-    @When("^I am providing and submitting a search criteria on Create Case:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateCase(DataTable dataTable) {
+    @When("^I provide data and execute Create New Case workflow:$")
+    public void iProvideDataAndExecuteCreateNewCaseWorkflow(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
@@ -693,5 +696,17 @@ public class StepDefs {
     @Then("^I assert that alert with ID \"(.*)\" is in the queue for \"(.*)\" in database$")
     public void iAssertThatAlertWithIdIsInTheQueueForInDatabase(String alertId, String userName) throws SQLException {
         assertThat(databaseOperations.checkIfAlertIsInTheQueue(alertId, userName)).isTrue();
+    }
+
+    @When("^I click button with label Create New Case on All Cases page$")
+    public void iClickButtonWithLabelOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickCreateNewButton();
+    }
+
+    @Then("^I assert that workflow action is completed successfully on Case Details page$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCaseDetailsPage() {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        assertThat(wlmCaseDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
     }
 }

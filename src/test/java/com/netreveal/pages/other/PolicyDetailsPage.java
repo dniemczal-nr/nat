@@ -77,7 +77,7 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
     }
 
     public boolean checkIfFieldHasHyperlinkAsValue(String fieldName) {
-        String path = "//label[text() = '" + fieldName + "']/ancestor::td/span[contains(@class, 'pairRight')]/a";
+        String path = "//span/label[text() = '" + fieldName + "']/ancestor::td/span[contains(@class, 'pairRight')]/a";
         waits.waitForElementVisibility(driver.findElement(By.xpath(path)));
         if (driver.findElement(By.xpath(path)).toString().length() > 1) {
             return utils.isElementPresent(By.xpath(path));
