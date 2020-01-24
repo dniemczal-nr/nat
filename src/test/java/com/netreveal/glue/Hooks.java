@@ -40,5 +40,7 @@ public class Hooks {
     }
 
     @Attachment(value = "Page HTML", fileExtension = "html", type = "text/html")
-    private byte[] saveHtml(byte[] pageHtml) { return pageHtml; }
+    private byte[] saveHtml(byte[] pageHtml) {
+        return pageHtml;
+    }
 }
