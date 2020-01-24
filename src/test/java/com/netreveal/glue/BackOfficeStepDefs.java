@@ -576,7 +576,8 @@ public class BackOfficeStepDefs {
 
     @Then("^I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page$")
     public void iAssertThatPolicyIntermediaryDetailsTabIsASecondTabInThatSectionOnPolicyDetailsPage() {
-        assertThat(policyDetailsPage.checkIfPolicyIntermediaryDetailsTabIsASecondTab()).isTrue();
+        assertThat(policyDetailsPage.getNameOfSecondTabFromPolicyIntermediaryDetails())
+                .isEqualTo("Policy Intermediary Details");
     }
 
     @Then("^I assert that field \"(.*)\" has a hyperlink as value on Policy Details page$")
