@@ -3,12 +3,12 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
-import com.netreveal.pages.workflows.createCase.CreateCasePage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
+import com.netreveal.pages.workflows.createCase.CreateCasePage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -175,6 +175,11 @@ public class StepDefs {
     public void iAmOnMainMenu() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
+    }
+
+    @When("^I am on Home Page")
+    public void iAmOnHomePage() {
+        homePage = HomePage.initHomePage();
     }
 
     @When("^I am logging out")
@@ -681,6 +686,11 @@ public class StepDefs {
     public void iAssertThatTabIsPresentOnCorporateCustomerSummaryPage(String tabName) {
         CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
         assertThat(corporateCustomerSummaryPage.isTabPresent(tabName)).isTrue();
+    }
+
+    @When("^I click Reopen button on WLM Alert Details page$")
+    public void iClickReopenButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickReopenButton();
     }
 
     @When("^I click button with label Create New Case on All Cases page$")
