@@ -31,6 +31,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(id = "EIM_ListCaseSearchResults_1_interactiveListTable_next")
     private WebElement nextResultPage;
 
+    @FindBy(id = "EIM_buttonSection_14EIM_Toolbar_Item_1684_button20")
+    private WebElement createNewCaseButton;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -79,5 +82,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                 row = 1;
             }
         }
+    }
+
+    public void clickCreateNewButton() {
+        waits.waitForElementToBeClickableAndClick(createNewCaseButton);
     }
 }

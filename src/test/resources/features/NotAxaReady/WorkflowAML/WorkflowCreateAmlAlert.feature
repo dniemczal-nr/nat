@@ -42,5 +42,5 @@ Feature: Workflow - AML Alert TC_INVES_N1_12
     And I save Alert ID from alert details page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alert with ID "saved" on all alerts page
+    And I search for alert with ID "saved" on All Alerts page
     Then I assert that the alert with ID "saved" is in the list with status "Novueau"

@@ -99,7 +99,9 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @AXAGC-324
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
     When I log into NetReveal as "test_coe_analyst"
-    And I am on Main Menu
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
@@ -117,7 +119,9 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @R-448
   Scenario: As a CoE Alert Investigator I want to have access to alerts which should be investigated in the first place
     When I log into NetReveal as "test_coe_investigator"
-    And I am on Main Menu
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
@@ -214,6 +218,74 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
+  @TESTAUTOAI-327
+  @AXAGC-329
+  Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    When I click Link alert to new case button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    And I provide data and execute Create New Case workflow:
+      | field             | value                         |
+      | Name              | Test                          |
+      | Description       | Test                          |
+      | Type/Sub-Type     | Sanctions & PEP               |
+      | Organization Unit | 001                           |
+      | Risk              | Low                           |
+      | Case Reason       | Further Investigation on Case |
+      | Due Date          | 01/08/2021                    |
+    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-327-helper
+  @AXAGC-329
+  Scenario: As an admin I create case to make sure that alert investigator is able to link alert to an existing case
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I click button with label Create New Case on All Cases page
+    Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
+    When I provide data and execute Create New Case workflow:
+      | field             | value                                   |
+      | Name              | Case for AXAGC-329                      |
+      | Description       | Case created by AT for ticket AXAGC-329 |
+      | Type/Sub-Type     | WLM                                     |
+      | Organization Unit | CH                                      |
+      | Risk              | Low                                     |
+      | Case Reason       | Further Investigation on Case           |
+      | Due Date          | 01/01/2025                              |
+    Then I assert that workflow action is completed successfully on Case Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-327
+  @AXAGC-329
+  Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    When I click Link to existing case button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    And I provide and submit a search criteria on Search Case page:
+      | field           | value |
+      | Case Identifier | %1    |
+    And I select first case link on All Alerts
+    Then I assert that status of the alert is "Linked" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
   @TESTAUTOAI-329
   @AXAGC-330
   @ignore
@@ -268,46 +340,63 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
-  @TESTAUTOAI-327
-  @AXAGC-329
-  Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
-    When I log into NetReveal as "test_coe_investigator"
+  @HappyNewSprint
+  @TESTAUTOAI-330
+  @AXAGC-332
+  @ignore
+  Scenario: As a Supervisor L1 user I want to reopen to L1 Alerts which were closed
+    When I log into NetReveal as "test_coe_supervisor_l1"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
-    And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    When I click Link alert to new case button on WLM Alert Details page
-    And I enter a comment "test" and submit on Action Comment section
-    And I am providing and submitting a search criteria on Create Case:
-      | field             | value                         |
-      | Name              | Test                          |
-      | Description       | Test                          |
-      | Type/Sub-Type     | Sanctions & PEP               |
-      | Organization Unit | 001                           |
-      | Risk              | Low                           |
-      | Case Reason       | Further Investigation on Case |
-      | Due Date          | 01/08/2021                    |
-    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that status of the alert is "Closed" on WLM Alert Details page
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    And I click Reopen button on WLM Alert Details page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search for alert with ID "saved" on All Alerts page
+    Then I assert that the alert with ID "saved" is in the list with status "open/new - to be precised"
+    And I assert that alert with ID "saved" is in the queue for "test_coe_analyst" in database
     When I am on Main Menu
     And I am logging out
 
   @EnterTheDragon
-  @TESTAUTOAI-327
-  @AXAGC-329
-  Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
+  @HappyNewSprint
+  @TESTAUTOAI-330
+  @AXAGC-332
+  @ignore
+  Scenario: As a CoE Alert Investigator I want to close alert so it can be reopened by Supervisor L2 in the next scenario
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
+    When I click Close button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Closed" on WLM Alert Details page
+    And I assert that Excluded statuses are unchanged on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @TESTAUTOAI-330
+  @AXAGC-332
+  @ignore
+  Scenario: As a Supervisor L2 user I want to reopen to L2 Alerts which were closed
+    When I log into NetReveal as "test_coe_supervisor_l2"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
-    And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    When I click Link to existing case button on WLM Alert Details page
-    And I enter a comment "test" and submit on Action Comment section
-    And I provide and submit a search criteria on Search Case page:
-     | field           | value |
-     | Case Identifier | %1    |
-    And I select first case link on All Alerts
-    Then I assert that status of the alert is "Linked" on WLM Alert Details page
+    And I assert that status of the alert is "Closed" on WLM Alert Details page
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    And I click Reopen button on WLM Alert Details page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that the alert with ID "saved" is in the list with status "open/new - to be precised"
+    And I assert that alert with ID "saved" is in the queue for "test_coe_investigator" in database
     When I am on Main Menu
     And I am logging out
