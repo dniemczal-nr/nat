@@ -111,10 +111,9 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
         waits.waitForElementToBeClickableAndClick(policyIntermediaryDetailsTab);
     }
 
-    public boolean checkIfPolicyIntermediaryDetailsTabIsASecondTab() {
-        String nameOfSecondTab = driver.findElement(By.xpath(
+    public String getNameOfSecondTabFromPolicyIntermediaryDetails() {
+        return driver.findElement(By.xpath(
                 "(//div[@id = 'outerSectionINS_PolicyDetailsContractSummary']//li)[2]")).getText();
-        return nameOfSecondTab.equals(getPolicyIntermediaryDetailsTab().getText());
     }
 
     public void goToTab(String tabName) {

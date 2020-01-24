@@ -659,7 +659,6 @@ public class StepDefs {
         wlmAlertDetailsPage.clickLinkAlertToNewCaseButton();
     }
 
-
     @When("^I provide and submit a search criteria on Search Case page:$")
     public void iProvideAndSubmitASearchCriteriaOnSearchCasePage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
