@@ -78,6 +78,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Link alert to new case')]")
     private WebElement linkAlertToNewCaseButton;
 
+    @FindBy(xpath = "//span[contains(text(), 'Reopen')]")
+    private WebElement reopenButton;
+
     private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
@@ -275,5 +278,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
             default:
                 return false;
         }
+    }
+
+    public void clickReopenButton() {
+        waits.waitForElementToBeClickableAndClick(reopenButton);
     }
 }

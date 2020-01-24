@@ -103,8 +103,8 @@ public class GroupWorkStepDefs {
      * @param id - Searched Alert Id,
      *           if set to "saved" will get this parameter from scenarioDataContainer.getValue("alertId")
      */
-    @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
-    public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) throws Exception {
+    @When("^I search for alert with ID \"(.*)\" on All Alerts page$")
+    public void iSearchForAlertWithIdOnAllAlertsPage(String id) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField(id);
