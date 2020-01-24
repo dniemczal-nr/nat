@@ -22,10 +22,10 @@ import static com.google.common.truth.Truth.assertThat;
  * @since 2018
  */
 
+@Deprecated
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     private Waits waits = new Waits();
-
     private Utils utils;
 
     public GenericStepDefs() {

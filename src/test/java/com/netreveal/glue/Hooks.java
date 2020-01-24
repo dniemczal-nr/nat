@@ -24,11 +24,9 @@ public class Hooks {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
-                scenario.embed(screenshot, "image/png");
                 saveScreenshot(screenshot);
                 byte[] source = get().getWebDriver().getPageSource().getBytes();
-                scenario.embed(source, "text/html");
-                saveHtml(get().getWebDriver().getPageSource());
+                saveHtml(source);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -40,8 +38,8 @@ public class Hooks {
         return screenShot;
     }
 
-    @Attachment(value = "Page HTML", type = "text/html")
-    private String saveHtml(String pageHtml) {
+    @Attachment(value = "Page HTML", fileExtension = "html", type = "text/html")
+    private byte[] saveHtml(byte[] pageHtml) {
         return pageHtml;
     }
 }
