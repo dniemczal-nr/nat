@@ -29,6 +29,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
+    @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
+    private WebElement statusOfWorkflowAction;
+
     @FindBy(xpath = "//a[@id = 'EIM_BO_Relationships_EimInt_v48tab']")
     private WebElement relationshipsTab;
 
@@ -107,8 +110,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
     }
 
-    public boolean isWorkflowActionSuccessPresent() {
-        return utils.isElementPresent(workflowActionSuccess);
+    public String isWorkflowActionSuccessPresent() {
+        utils.isElementPresent(statusOfWorkflowAction);
+        return statusOfWorkflowAction.getClass().toString();
     }
 
     public String getKeyActionTabText() {
@@ -170,9 +174,8 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public String getStatusOfAlert() {
         waits.waitForElementVisibility(keyActionsTab);
-        String[] splitedSectionName = keyActionsTab.getText().split(": ");
-        String statusOfAlert = splitedSectionName[0];
-        return statusOfAlert;
+        String[] splitSectionName = keyActionsTab.getText().split(": ");
+        return splitSectionName[0];
     }
 
     public void saveAlertIdValue() {
