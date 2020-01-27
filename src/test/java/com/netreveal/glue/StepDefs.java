@@ -593,6 +593,7 @@ public class StepDefs {
 
     @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
     public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
     }
 
