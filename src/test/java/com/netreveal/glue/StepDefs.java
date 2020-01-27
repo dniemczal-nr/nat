@@ -179,7 +179,7 @@ public class StepDefs {
 
     @When("^I am on Home Page")
     public void iAmOnHomePage() {
-        homePage = HomePage.initHomePage();
+        commonNetRevealPage = HomePage.initHomePage();
     }
 
     @When("^I am logging out")
