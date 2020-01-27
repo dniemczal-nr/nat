@@ -287,7 +287,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
 
   @EnterTheDragon
   @HappyNewSprint
-  @Dungeouns&Dragons
+  @Dungeons&Dragons
   @TESTAUTOAI-329
   @AXAGC-330
   @draft
@@ -316,7 +316,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
 
   @EnterTheDragon
   @HappyNewSprint
-  @Dungeouns&Dragons
+  @Dungeons&Dragons
   @TESTAUTOAI-332
   @AXAGC-331
   @draft
