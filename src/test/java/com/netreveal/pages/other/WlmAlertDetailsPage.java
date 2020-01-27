@@ -112,7 +112,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public String isWorkflowActionSuccessPresent() {
         utils.isElementPresent(statusOfWorkflowAction);
-        return statusOfWorkflowAction.getText();
+        return statusOfWorkflowAction.getAttribute("class");
     }
 
     public String getKeyActionTabText() {
