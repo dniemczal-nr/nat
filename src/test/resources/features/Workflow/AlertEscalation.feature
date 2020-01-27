@@ -361,7 +361,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I open menu item: "Group Work->All Alerts"
     And I search for alert with ID "saved" on All Alerts page
     Then I assert that the alert with ID "saved" is in the list with status "open/new - to be precised"
-    And I assert that alert with ID "saved" is in the queue for "test_coe_analyst" in database
+    #And I assert that alert with ID "saved" is in the queue for "test_coe_analyst" in database
     When I am on Main Menu
     And I am logging out
 
