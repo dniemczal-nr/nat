@@ -286,6 +286,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
+  @HappyNewSprint
+  @Dungeouns&Dragons
   @TESTAUTOAI-329
   @AXAGC-330
   @ignore
@@ -313,6 +315,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
+  @HappyNewSprint
+  @Dungeouns&Dragons
   @TESTAUTOAI-332
   @AXAGC-331
   @ignore
