@@ -24,7 +24,6 @@ public class Hooks {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
-                scenario.embed(screenshot, "image/png");
                 saveScreenshot(screenshot);
                 byte[] source = get().getWebDriver().getPageSource().getBytes();
                 saveHtml(source);
