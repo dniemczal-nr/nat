@@ -232,6 +232,18 @@ public class Config {
         return getProperty(sUserDataTestCoeAnalystUsername, false);
     }
 
+    public static String getUserDataTestCoeAnalyst2UserName() {
+        return getProperty(sUserDataTestCoeAnalyst2Username, false);
+    }
+
+    public static String getUserDataTestCoeAnalyst3UserName() {
+        return getProperty(sUserDataTestCoeAnalyst3Username, false);
+    }
+
+    public static String getUserDataTestCoeAnalyst4UserName() {
+        return getProperty(sUserDataTestCoeAnalyst4Username, false);
+    }
+
     public static String getUserDataTestCoeAnalystUserPassword() {
         return getProperty(sUserDataTestCoeAnalystPassword, false);
     }

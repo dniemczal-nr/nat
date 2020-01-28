@@ -5,7 +5,7 @@ public class Constants {
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
-    public static final String sDefaultAppHostname = "10.227.7.247";
+    public static final String sDefaultAppHostname = "10.227.7.120";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
 
@@ -81,6 +81,9 @@ public class Constants {
     public static final String serverQASSHPassword = "AXAGCQA-UI.serverQASSHPassword";
 
     public static final String sUserDataTestCoeAnalystUsername = "userDataTestCoeAnalyst";
+    public static final String sUserDataTestCoeAnalyst2Username = "userDataTestCoeAnalyst2";
+    public static final String sUserDataTestCoeAnalyst3Username = "userDataTestCoeAnalyst3";
+    public static final String sUserDataTestCoeAnalyst4Username = "userDataTestCoeAnalyst4";
     public static final String sUserDataTestCoeAnalystPassword = "userDataTestPassword";
 
     public static final String sUserDataTestCoeInvestigatorUsername = "userDataTestCoeInvestigator";

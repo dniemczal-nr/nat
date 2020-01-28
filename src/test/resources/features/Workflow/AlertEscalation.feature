@@ -404,3 +404,4 @@ Feature: Tests roles and workflows in managing WLM alert queues
     #And I assert that alert with ID "saved" is in the queue for "test_coe_investigator" in database
     When I am on Main Menu
     And I am logging out
+

@@ -153,6 +153,19 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalystUserName(),
                         Config.getUserDataTestCoeAnalystUserPassword());
                 break;
+            case "test_coe_analyst2":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst2UserName(),
+                        Config.getUserDataTestCoeAnalystUserPassword());
+                break;
+
+            case "test_coe_analyst3":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst3UserName(),
+                        Config.getUserDataTestCoeAnalystUserPassword());
+                break;
+            case "test_coe_analyst4":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst4UserName(),
+                        Config.getUserDataTestCoeAnalystUserPassword());
+                break;
             case "test_coe_investigator":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
                         Config.getUserDataTestCoeInvestigatorUserPassword());
@@ -705,5 +718,14 @@ public class StepDefs {
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCaseDetailsPage() {
         wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
         assertThat(wlmCaseDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
+    }
+
+    @Then("^I assert that Check Name column contains \"(.*)\" key words on WLM Alert Details page$")
+    public void iAssertThatCheckNameColumnContainsKeyWordsOnWLMAlertDetailsPage(String keyWord) {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        List<String> checkNames = wlmAlertDetailsPage.getCheckNamesText();
+        for (String checkName : checkNames) {
+            assertThat(checkName).contains(keyWord);
+        }
     }
 }
