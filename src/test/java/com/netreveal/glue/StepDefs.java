@@ -593,6 +593,7 @@ public class StepDefs {
 
     @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
     public void iAssertThatStatusOfTheAlertIsOnWlmAlertDetailsPage(String statusOfAlert) {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
     }
 
@@ -605,6 +606,7 @@ public class StepDefs {
 
     @Then("^I assert that saved alert identifier value is same as opened alert on WLM Alert Details page$")
     public void iAssertThatSavedAlertIdentifierValueIsSameAsOpenedAlertOnWlmAlertDetailsPage() throws Exception {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.getAlertIdValueFromContainer())
                 .isEqualTo(wlmAlertDetailsPage.getAlertIdFromHeader());
     }
