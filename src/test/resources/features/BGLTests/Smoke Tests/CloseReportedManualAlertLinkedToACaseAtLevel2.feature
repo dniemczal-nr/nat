@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@CloseReportedManualAlertLinkedToACaseAtLevel2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @CloseReportedManualAlertLinkedToACaseAtLevel2
-@BGL
+
 @WORKFLOWS
 @todo
   #todo: wkow - spradzić czy działa i pooprawić - SPRAWDZIC Z POZOSTALYMI WF żeby nie duplikować -mozę się przydać do czegoś innego częśc z ego

@@ -67,26 +67,26 @@ Feature: L2 Investigator X, check alert properties , create case, suspicious fac
       | Action  | Update SAR narrative |
       | Comment | SAR test narrative   |
     And I am on case details page and select "Analyse" button
-    And I search for and select "Test L2 Investigator" user on case reassign user search page
+    And I search for and select "Demo BGL role EIM Case Invest*" user on case reassign user search page
     Then I assert that there are following options available on Reason Dropdown:
       | Suspicious |
     And I provide reason and comment and click save button:
       | Reason  | Suspicious                     |
       | Comment | Suspicious Facts Analysis Test |
     Then I assert that New Case properties are correct:
-      | Assigned To   | Test L2 Investigator      |
+      | Assigned To   |  Demo BGL role EIM Case Investigator BGL      |
       | Status        | Suspicious Facts Analysis |
       | Type/Sub-Type | CA - Sensitive        |
     And I am on case details page and  assert that linked alerts properties are correct:
       | Status        | Linked               |
-      | Assigned to   | Test L2 Investigator |
+      | Assigned to   |  Demo BGL role EIM Case Investigator BGL |
       | Type/sub-type | CA - Sensitive       |
     And I assert that action is visible in case audit log and has correct data:
       | Action  | Analyse                        |
       | Comment | Suspicious Facts Analysis Test |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "demo.eimcaseinvestigatorbgl"
     And I am on Main Menu
     And I open menu item: "Home Page"
     And At Home Page I switch to "My Active Cases" tab
@@ -109,7 +109,7 @@ Feature: L2 Investigator X, check alert properties , create case, suspicious fac
       | Type/Sub-Type | CA - Sensitive                            |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "demo.eimcaseinvestigatorbgl"
     Then I assert that the case is correctly displayed on Home Page Sections:
       | My Active Cases  | Not Visible |
     And I am on Main Menu
@@ -119,5 +119,3 @@ Feature: L2 Investigator X, check alert properties , create case, suspicious fac
       | My Active Cases  | Visible |
     And I am on Main Menu
     And I am logging out
-
-

@@ -471,7 +471,7 @@ public class StepDefs {
                 break;
             case "demo.l3investigatorprivatebanking":
             case "l3_investigator_private_banking":
-            case "demo l3 investigator banking":
+            case "demo l3 investigator private banking":
                 loginPage.loginToNetReveal(Config.getUserDataDemoL3InvestigatorPrivateBankingUsername(),
                         Config.getUserDataDemoUsersPassword());
                 break;
@@ -2684,6 +2684,13 @@ public class StepDefs {
     @Then("^I am on Case Details page and I assert that Fiscal flag is set to \"([^\"]*)\"$")
     public void iAmOnCaseDetailsPageAndIAssertThatFiscalFlagIsSetTo(String flag) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        switch (flag.toLowerCase()) {
+            case "empty":
+                flag = "";
+                break;
+            default:
+                break;
+        }
         assertThat(caseDetailsPage.getFiscalFlagValue().toLowerCase()).contains(flag.toLowerCase());
     }
 

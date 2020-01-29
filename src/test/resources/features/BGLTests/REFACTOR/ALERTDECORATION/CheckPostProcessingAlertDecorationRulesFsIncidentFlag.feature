@@ -1,0 +1,49 @@
+#mvn clean verify -Dtags="@CheckPostProcessingAlertDecorationRulesFsIncidentFlag" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@CheckPostProcessingAlertDecorationRulesFsIncidentFlag
+@BGL
+@AlertDecoration
+
+Feature: Check post processing of system generated alerts for customer that has FS Incident flag set to Y
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Check post processing of system generated alerts (FS Incident flag - Y)
+    When I log into NetReveal as "<user>"
+    And I find in database alert:
+      | If user has made any actions on alert | No        |
+      | Org Unit                              | <org unit> |
+      | Source                                | SM        |
+      | Fs flag                               | Yes       |
+    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
+    And I search for and select the alert on New Escalated Automated Alerts L2
+    Then I assert that the alert properties are correct:
+      | status        | Escalated            |
+      | assigned To   | Tech L2 Investigator |
+      | Type/Sub-Type | CA - Sensitive       |
+      | FS flag       | Yes                  |
+    And I am on Main Menu
+    And I am logging out
+
+    Examples:
+      | user                                 | org unit        |
+      | demo l2 investigator commercial      | Commercial      |
+      | demo l2 investigator merchant        | Merchant        |
+      | demo l2 investigator retail banking  | Retail Banking  |
+      | demo l2 investigator private banking | Private Banking |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

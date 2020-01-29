@@ -176,7 +176,6 @@ Feature: Create case with multiple alerts and close via challenge
     Then I assert that the alert Y is correctly displayed on Home Page Sections:
       | New Escalated Alerts L2 | Not Visible |
     When I am on Main Menu
-    And I am on Main Menu
     And I am logging out
 
   Scenario: L2 Investigator, suspicious fact analysis
@@ -216,19 +215,20 @@ Feature: Create case with multiple alerts and close via challenge
       | Action  | Update SAR narrative |
       | Comment | SAR test narrative   |
     And I am on case details page and select "Analyse" button
-    And I search for and select "Test L2 Investigator" user on case reassign user search page
+    And I search for and select "Demo BGL role EIM Case Inves*" user on case reassign user search page
     Then I assert that there are following options available on Reason Dropdown:
       | Suspicious |
     And I provide reason and comment and click save button:
       | Reason  | Suspicious                     |
       | Comment | Suspicious Facts Analysis Test |
     Then I assert that New Case properties are correct:
-      | Assigned To   | Test L2 Investigator      |
-      | Status        | Suspicious Facts Analysis |
-      | Type/Sub-Type | CA - Sensitive        |
+      | Assigned To   | Demo BGL role EIM Case Investigator BGL |
+      | Status        | Suspicious Facts Analysis               |
+      | Type/Sub-Type | CA - Sensitive                          |
     And I am on case details page and  assert that linked alerts properties are correct:
-      | Status        | Linked               |
-      | Assigned to   | Test L2 Investigator |
+      | Status      | Linked                                  |
+    And I am on case details page and  assert that linked alerts properties are correct:
+      | Assigned to | Demo BGL role EIM Case Investigator BGL |
     And I assert that action is visible in case audit log and has correct data:
       | Action  | Analyse                        |
       | Comment | Suspicious Facts Analysis Test |
@@ -272,7 +272,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Action  | Update SAR narrative |
       | Comment | SAR test narrative   |
     And I am on case details page and select "Analyse" button
-    And I search for and select "Test L2 Investigator" user on case reassign user search page
+    And I search for and select "Demo BGL role EIM Case Invest*" user on case reassign user search page
     Then I assert that there are following options available on Reason Dropdown:
       | Suspicious |
     When I provide reason and comment and click save button:
@@ -281,7 +281,7 @@ Feature: Create case with multiple alerts and close via challenge
     Then I am on Case Details page and I see success label
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "demo.eimcaseinvestigatorbgl"
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
     And I am on case details page and I complete "Investigation" section
@@ -293,6 +293,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Type/Sub-Type | CA - Sensitive       |
     And I am on case details page and  assert that linked alerts properties are correct:
       | Status        | Linked               |
+    And I am on case details page and  assert that linked alerts properties are correct:
       | Assigned to   | Tech L3 Investigator |
     And I assert that action is visible in case audit log and has correct data:
       | Action  | Update Case Narrative               |
@@ -302,7 +303,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Comment | SAR test narrative update |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "demo.eimcaseinvestigatorbgl"
     Then I assert that the case is correctly displayed on Home Page Sections:
       | My Active Cases  | Not Visible |
       | SAR Review Cases | Visible     |
@@ -340,13 +341,13 @@ Feature: Create case with multiple alerts and close via challenge
     And I am on case details page and I complete "Investigation" section
     When I am on case details page and I complete "SAR" section
     And I am on case details page and select "Analyse" button
-    And I search for and select "Test L2 Investigator" user on case reassign user search page
+    And I search for and select "Demo BGL role EIM Case Invest*" user on case reassign user search page
     When I provide reason and comment and click save button:
       | Reason  | Suspicious                     |
       | Comment | Suspicious Facts Analysis Test |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "demo.eimcaseinvestigatorbgl"
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
     And I am on case details page and I complete "Investigation" section
@@ -364,6 +365,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Type/Sub-Type | CA - Sensitive                            |
     And I am on case details page and  assert that linked alerts properties are correct:
       | Status      | Linked                                    |
+    And I am on case details page and  assert that linked alerts properties are correct:
       | Assigned to | Demo BGL group L3 Investigator Commercial |
     And I am on Main Menu
     And I am logging out
@@ -443,13 +445,13 @@ Feature: Create case with multiple alerts and close via challenge
     And I am on case details page and I complete "Investigation" section
     When I am on case details page and I complete "SAR" section
     And I am on case details page and select "Analyse" button
-    And I search for and select "Test L2 Investigator" user on case reassign user search page
+    And I search for and select "Demo BGL role EIM Case Invest*" user on case reassign user search page
     When I provide reason and comment and click save button:
       | Reason  | Suspicious                     |
       | Comment | Suspicious Facts Analysis Test |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "test_l2_investigator"
+    When I log into NetReveal as "demo.eimcaseinvestigatorbgl"
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
     And I am on case details page and I complete "Investigation" section
@@ -488,6 +490,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Type/Sub-Type | CA - Sensitive                                   |
     And I am on case details page and  assert that linked alerts properties are correct:
       | Status      | Linked Closed                                    |
+    And I am on case details page and  assert that linked alerts properties are correct:
       | Assigned to | Demo BGL group L3 Senior Investigator Commercial |
     And I assert that action is visible in case audit log and has correct data:
       | Action  | Update Case Narrative                                |

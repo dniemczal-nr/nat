@@ -1,5 +1,6 @@
 #mvn clean verify -Dtags="@L2InvestigatorCheckIfsAlertOnDomainUarEscalatedBhAssignToL2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@EBE000407-388
 @L2InvestigatorCheckIfsAlertOnDomainUarEscalatedBhAssignToL2
 @BGL
 @WORKFLOWS
@@ -9,13 +10,11 @@ Feature: L2 Investigator,  assign to me external alert and check type/sub-type
 
   Background:
     Given I open NetReveal Environment
-    And I find in database alert:
-      | Assigned to | Tech L2 Investigator |
-      | Org Unit    | Commercial           |
-      | Source      | External             |
-      | Status      | Escalated            |
 
   Scenario: L2 Investigator, assign to me and check properties
+    When Prepare external alerts data file
+    And I start generation of external alerts
+    Then I wait for files to be processed
     When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

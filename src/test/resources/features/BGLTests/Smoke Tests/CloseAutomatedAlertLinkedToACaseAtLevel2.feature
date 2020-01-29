@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@CloseAutomatedAlertLinkedToACaseAtLevel2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @CloseAutomatedAlertLinkedToACaseAtLevel2
-@BGL
+
 @WORKFLOWS
 @todo
   #todo: wkow - sprawdzić czy działa / poprawić albo wywalić jeśłi jest duplikatem WF

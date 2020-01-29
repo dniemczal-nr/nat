@@ -198,6 +198,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_processing")
     private WebElement processing;
 
+    @FindBy(id = "load")
+    private WebElement loadPage;
+
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_BGL_EIM_BranchResult')]")
     private WebElement branch;
 
@@ -509,9 +512,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     } else {
                         caseCorrect = caseCorrect && verifyFiscalFlag(expectedData.get(key));
                     }
-
-
-                    caseCorrect = caseCorrect && verifyFiscalFlag(expectedData.get(key));
                     break;
                 default:
                     throw new Exception("Exception: Property not recognised!");
@@ -524,7 +524,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
      * method that collect from Linked Alerts from Current Alerts Table one of properties
      */
     public ArrayList<String> collectLinkedAlertsPropertyOnCaseDetailsPage(String propertyColumnClassName) {
-        waits.waitForElementToBeClickableAndClick(currentAlertsTab);
+        waits.waitForElementVisibility(caseDetailsPageScreen);
+        waits.waitForElementToBeClickableAndClick(caseDetailsReturnFromCaseAuditLogLink);
+        waits.waitForElementInvisibility(processing,1000);
+        waits.waitForElementVisibility(caseDetailsPageScreen);
         waits.waitForElementVisibility(currentAlertsTable);
         ArrayList<String> linkedAlertsPropertyList = new ArrayList<>();
         int numberOfAlertsOnPage = currentAlertsTable.findElements(
@@ -535,7 +538,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
         while (utils.isElementPresent(currentAlertsTableNextButton)) {
             waits.waitForElementToBeClickableAndClick(currentAlertsTableNextButton);
-            waits.waitForElementInvisibility(processing);
+            waits.waitForElementInvisibility(processing,1000);
             waits.waitForElementVisibility(currentAlertsTable);
             numberOfAlertsOnPage = currentAlertsTable.findElements(
                     By.xpath("//td[@class='" + propertyColumnClassName + "']")).size();
@@ -584,6 +587,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     private boolean verifyCaseStatus(String expectedStatus) {
         waits.waitForElementVisibility(caseStatus);
+        System.out.println(caseStatus.getText().trim());
         return caseStatus.getText().trim().matches(expectedStatus);
     }
 
@@ -594,11 +598,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(caseManagementExpander);
         }
         waits.waitForElementVisibility(caseStatus);
+        System.out.println(caseAssignee.getText().trim());
         return caseAssignee.getText().trim().matches(expectedStatus);
     }
 
     private boolean verifyCaseTypeSubtype(String expectedType) {
         waits.waitForElementVisibility(caseTypeSubtype);
+        System.out.println(caseTypeSubtype.getText().trim());
         return caseTypeSubtype.getText().trim().matches(expectedType);
     }
 
@@ -833,7 +839,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
             waits.waitForElementVisibility(fiscalFlagValue);
         }
-        return fiscalFlagValue.getText();
+        return fiscalFlagValue.getText().trim();
     }
 
     public boolean isFiscalFlagChangeAvailable() {

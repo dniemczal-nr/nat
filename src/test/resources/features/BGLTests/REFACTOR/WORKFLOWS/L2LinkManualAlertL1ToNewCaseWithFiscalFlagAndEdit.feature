@@ -10,7 +10,7 @@ Feature: L2, link manual alert (L1) with fiscal flag to new case, edit alert/cas
   Background:
     Given I open NetReveal Environment
 
-  Scenario: L1 analyst - create manual alert - assert type options
+  Scenario: L2, link manual alert (L1) with fiscal flag to new case, edit alert/case fiscal flags
     When I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
@@ -37,9 +37,7 @@ Feature: L2, link manual alert (L1) with fiscal flag to new case, edit alert/cas
     And I open menu item: "My Work->Home"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
     And I search for and select the alert on New Escalated Automated Alerts L2
-
-  Scenario: L2 Investigator, link alert to new Case --> Edit Alert Fiscal Flag --> Edit Case Fiscal Flag
-    When I am on Alert Details Page and I click Link Alert to New Case
+    And I am on Alert Details Page and I click Link Alert to New Case
     And I create a new case with the following data:
       | field             | value                             |
       | Name              | Test                              |

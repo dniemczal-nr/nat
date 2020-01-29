@@ -295,14 +295,14 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 //ignore exception - the list has alerts and search can proceed
             }
             try {
-                waits.waitForElementInvisibility(load);
-                WebElement tableBody = contextDiv.findElement(By.xpath(".//tbody"));
-                waits.waitForElementVisibility(tableBody, 2);
+                waits.waitForElementInvisibility(load, 1000);
+                WebElement tableBody = contextDiv.findElement(By.xpath(".//table[contains(@id,'_listTable')]"));
             } catch (Exception e) {
                 //indicate if elements are already loaded, if not start over
                 continue;
             }
             try {
+                waits.waitForElementVisibility(contextDiv);
                 alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             } catch (Exception ignore) {
                 //ignore exception - could not find alert on this particular page

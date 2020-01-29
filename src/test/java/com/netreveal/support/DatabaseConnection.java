@@ -333,6 +333,9 @@ public class DatabaseConnection {
                     case "assignedto":
                         strSelect = addToQueryAssignedToCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
+                    case "if user has made any actions on alert":
+                        strSelect = addToQueryAnyChangesOnAlertCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     default:
                         break;
                 }
@@ -501,6 +504,12 @@ public class DatabaseConnection {
             case "employees":
                 domainName = "ORGUNIT ='Employees'";
                 break;
+            case "retail banking":
+                domainName = "ORGUNIT ='Retail Banking'";
+                break;
+            case "private banking":
+                domainName = "ORGUNIT ='Private Banking'";
+                break;
             default:
                 throw new Exception("Exception: Orgunit not recognised!");
         }
@@ -532,14 +541,38 @@ public class DatabaseConnection {
         return strSelect;
     }
 
+    private String addToQueryAnyChangesOnAlertCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "yes":
+                domainName = "CREATION_TIMESTAMP !=STATUS_TIMESTAMP";
+                break;
+            case "no":
+                domainName = "CREATION_TIMESTAMP =STATUS_TIMESTAMP";
+                break;
+            default:
+                throw new Exception("Exception: Owner not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
     public String getAlertCategory(String alertId) throws Exception {
         openConnection();
         Statement stmt = connection.createStatement();
-        String strSelect = "SELECT ALERT_CATEGORY_DESC FROM V_ALERT_DETAILS_AML_FORTIS"
-                + " WHERE ALERT_IDENTIFIER=" + alertId;
+        String strSelect = "SELECT DISTINCT ALERT_CATEGORY_DESC FROM V_ALERT_DETAILS_AML_FORTIS"
+                + " WHERE ALERT_IDENTIFIER='" + alertId + "'";
         ResultSet rset = stmt.executeQuery(strSelect);
-        String dbAlertCategory = rset.getString("ALERT_CATEGORY_DESC");
+        String dbAlertCategory = null;
+        while (rset.next()) {
+            dbAlertCategory = rset.getString("ALERT_CATEGORY_DESC");
+        }
         closeConnection();
         return dbAlertCategory;
     }
 }
+

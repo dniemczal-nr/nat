@@ -453,12 +453,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void showAllSubsections() {
-        waits.waitForElementToBeClickableAndClick(linkedToAttributesLabel);
-        waits.waitForElementVisibility(caseNameInput);
-        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
-        waits.waitForElementVisibility(typeSubTypeDropDown);
-        waits.waitForElementToBeClickableAndClick(flagAttributesAttributesLabel);
-        waits.waitForElementVisibility(fiscalFlagDropDown);
+        if (!caseNameInput.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(linkedToAttributesLabel);
+        }
+        waits.waitForElementVisibility(caseNameInput, 300);
+        if (!typeSubTypeDropDown.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+        }
+        waits.waitForElementVisibility(typeSubTypeDropDown, 300);
+        if (!fiscalFlagDropDown.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(flagAttributesAttributesLabel);
+        }
+        waits.waitForElementVisibility(fiscalFlagDropDown, 300);
     }
 
     private void waitForProcessingToFinish() {
@@ -680,12 +686,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String propertyColumnClassName, WebElement columnSelector) {
         ArrayList<String> matchingAlertsPropertyList = new ArrayList<>();
         waits.waitForElementVisibility(alertsSearchResultsTable);
-        waits.waitForElementInvisibility(processingField);
+        waits.waitForElementInvisibility(processingField,300);
         if (!utils.isElementPresent(By.xpath(".//td[contains(@class,'" + propertyColumnClassName + "')]"))) {
             waits.waitForElementToBeClickableAndClick(columnsButton);
             waits.waitForElementToBeClickableAndClick(columnSelector);
         }
-        waits.waitForElementInvisibility(processingField);
+        waits.waitForElementInvisibility(processingField,300);
         List<WebElement> list = alertsSearchResultsTable.findElements(
                 By.xpath(".//td[contains(@class,'" + propertyColumnClassName + "')]"));
         for (WebElement webElement : list) {
@@ -694,7 +700,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         while (utils.isElementPresent(alertsSearchResultsTableNextActiveButton)) {
             waits.waitForElementToBeClickableAndClick(alertsSearchResultsTableNextActiveButton);
             waits.waitForElementVisibility(alertsSearchResultsTable);
-            waits.waitForElementInvisibility(processingField);
+            waits.waitForElementInvisibility(processingField,300);
             list.clear();
             list = alertsSearchResultsTable.findElements(
                     By.xpath(".//td[contains(@class,'" + propertyColumnClassName + "')]"));

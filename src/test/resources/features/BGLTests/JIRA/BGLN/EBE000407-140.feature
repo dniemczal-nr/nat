@@ -1,10 +1,9 @@
 #mvn clean verify -Dtags="@EBE000407-140" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @EBE000407-140
-@BGL
+
 @SCREENS
-@todo
-  #todo: wkow
+
 
 Feature: Exemption Summary Screens test
   Check if Exemption Summary Screens are displayed
