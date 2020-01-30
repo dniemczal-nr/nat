@@ -15,7 +15,8 @@ Feature: Check post processing of system generated alerts for costumer on orguni
       | Org Unit                              | Employees |
       | Source                                | SM        |
       | Fs flag                               | No        |
-    And I log into NetReveal as "demo l2 investigator employee"
+    Then I assert on database that alert category equals "Norkom"
+    When I log into NetReveal as "demo l2 investigator employee"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
     And I search for and select the alert on New Escalated Automated Alerts L2
     Then I assert that the alert properties are correct:

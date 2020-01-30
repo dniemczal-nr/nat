@@ -15,6 +15,7 @@ Feature: Check post processing of system generated alerts for customer that has 
       | Org Unit                              | <org unit> |
       | Source                                | SM        |
       | Fs flag                               | Yes       |
+    Then I assert on database that alert category equals "Norkom"
     And I log into NetReveal as "<user>"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
     And I search for and select the alert on New Escalated Automated Alerts L2
