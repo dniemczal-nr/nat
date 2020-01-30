@@ -2783,7 +2783,7 @@ public class StepDefs {
 
     @Then("^I am on case details page and I edit:$")
     public void iAmOnCaseDetailsPageAndIEdit(DataTable dataTable) throws Exception {
-
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
         Map<String, String> properties = dataTable.asMap(String.class, String.class);
         caseDetailsPage.editProperties(properties);
     }
@@ -2881,5 +2881,12 @@ public class StepDefs {
     public void iAmOnAlertDetailsPageAndIClickAssuranceNOKActionButton() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAssuranceNOKActionButton();
+    }
+
+
+    @Then("^I assert that \"(.*)\" of the alert equals to property of the alerted customer$")
+    public void iAssertThatOfTheAlertEqualsToPropertyOfTheAlertedCustomer(String propertyName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.compareAlertAndCustomerProperty(propertyName)).isTrue();
     }
 }

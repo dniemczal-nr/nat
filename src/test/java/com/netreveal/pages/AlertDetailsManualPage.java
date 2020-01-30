@@ -1,16 +1,12 @@
 package com.netreveal.pages;
 
 import com.netreveal.support.SimpleSupport;
-import org.openqa.selenium.By;
+import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
@@ -51,6 +47,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             + " or @id='AML__iAlertDetails_ManualAlert_FlagsAndTypes']"
             + "/img[contains(@class,'SectionDivider')]")
     private WebElement flagsAndTypesSubsectionExpander;
+
+    @FindBy(xpath = "//div[contains(@class,'SectionDivider')]/a[@id='BGL_EIM_OrganizationStructure']")
+    private WebElement customerOrganisationStructureSubsectionExpander;
 
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__AssignedTo_RO_v32')]")
     private WebElement alertAssignee;
@@ -108,8 +107,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_F_AML_FSIncidentFlag ')]")
     private WebElement alertFsFlag;
 
-    @FindBy(xpath = "//span[contains(@class, 'pairRight captionspan_BGL_EIM_BranchResult')]")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_BGL_EIM_BranchResult ')]")
     private WebElement alertBranch;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_BGL_EIM_MarketResult')]")
+    private WebElement alertMarket;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Business_Line')]")
+    private WebElement alertBusinessLine;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_BGL_EIM_CustomerBranchName ')]")
+    private WebElement customerBranchName;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_BGL_EIM_CustomerMarket ')]")
+    private WebElement customerMarket;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_BGL_EIM_CustomerBusinessLineName ')]")
+    private WebElement customerBusinessLine;
 
     @FindBy(xpath = "//a[contains(@id, 'TFFlagUpdatePopup')]")
     private WebElement updateTfFlagPopupImage;
@@ -217,6 +231,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(id = "AML__SMAlertManagement_v32tab")
     private WebElement alertManagementTab;
+
+    @FindBy(id = "AML__SMAlertManagement_v32tab")
+    private WebElement subjectDetailsTab;
 
     @FindBy(id = "F_AML_uClose_spanicon")
     private WebElement closeAlertKeyActionButton;
@@ -378,7 +395,38 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
             waits.waitForElementVisibility(alertBranch);
         }
-        return alertBranch.getText();
+        return alertBranch.getText().trim();
+    }
+
+
+    /**
+     * method that verify if alert property matches to alerted customer property
+     *
+     * @param propertyName
+     */
+    public boolean compareAlertAndCustomerProperty(String propertyName) {
+        Map<String, List<WebElement>> map = new HashMap<String, List<WebElement>>();
+        map.put("branch", new ArrayList<WebElement>(Arrays.asList(alertBranch, flagsAndTypesSubsectionExpander,
+                customerBranchName, customerOrganisationStructureSubsectionExpander)));
+        map.put("market", new ArrayList<WebElement>(Arrays.asList(alertMarket, flagsAndTypesSubsectionExpander,
+                customerMarket, customerOrganisationStructureSubsectionExpander)));
+        map.put("business line",
+                new ArrayList<WebElement>(Arrays.asList(alertBusinessLine, flagsAndTypesSubsectionExpander,
+                        customerBusinessLine, customerOrganisationStructureSubsectionExpander)));
+        WebElement alertProperty = map.get(propertyName.toLowerCase()).get(0);
+        WebElement alertSubsectionExpander = map.get(propertyName.toLowerCase()).get(1);
+        WebElement customerProperty = map.get(propertyName.toLowerCase()).get(2);
+        WebElement customerSubsectionExpander = map.get(propertyName.toLowerCase()).get(3);
+        if (!alertProperty.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(alertSubsectionExpander);
+        }
+        String alertPropertyValue = alertProperty.getText().trim();
+        if (!alertProperty.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(subjectDetailsTab);
+        } else if (!alertProperty.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(customerSubsectionExpander);
+        }
+        return alertPropertyValue.equals(customerProperty.getText().trim());
     }
 
     public String getCaseName() {

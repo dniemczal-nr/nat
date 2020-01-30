@@ -10,12 +10,12 @@ Feature: Check post processing of system generated alerts for costumer on orguni
     Given I open NetReveal Environment
 
   Scenario: Check post processing of system generated alerts (FS Incident flag - Y)
-    When I log into NetReveal as "demo l2 investigator employee"
-    And I find in database alert:
+    When I find in database alert:
       | If user has made any actions on alert | No        |
       | Org Unit                              | Employees |
       | Source                                | SM        |
       | Fs flag                               | No        |
+    And I log into NetReveal as "demo l2 investigator employee"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
     And I search for and select the alert on New Escalated Automated Alerts L2
     Then I assert that the alert properties are correct:
@@ -23,7 +23,9 @@ Feature: Check post processing of system generated alerts for costumer on orguni
       | assigned To   | Tech L2 Investigator |
       | Type/Sub-Type | CA - Sensitive       |
       | FS flag       | No                   |
-    Then I asser
+    And I assert that "Branch" of the alert equals to property of the alerted customer
+    And I assert that "Business Line" of the alert equals to property of the alerted customer
+    And I assert that "Market" of the alert equals to property of the alerted customer
     And I am on Main Menu
     And I am logging out
 
