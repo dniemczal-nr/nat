@@ -137,7 +137,7 @@ public class DatabaseOperations {
     public List<String> getReasonGroupFromAlertReasons(String alertId) throws SQLException {
         openConnection();
         String selectQuery = "select reason_group from alert_reasons where alert_key = "
-                + "(select alert_key from v_alerts_list where alert_identifier = '" + alertId +"')";
+                + "(select alert_key from v_alerts_list where alert_identifier = '" + alertId + "')";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         List<String> reasonGroup = new ArrayList<>();
