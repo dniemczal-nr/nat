@@ -6,6 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
+@ignore
 
 Feature: Set of queues for WLM Sanction and PEP alerts
 
@@ -20,7 +21,8 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that Check Name column contains following key words on WLM Alert Details page:
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    Then I assert that Check Name column contains following key words on WLM Alert Details page:
      | PEP |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "PEP" in database
     When I am on Main Menu
@@ -34,8 +36,8 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I save alert identifier value for opened alert on WLM Alert Details page
-    And I assert that Check Name column contains following key words on WLM Alert Details page:
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    Then I assert that Check Name column contains following key words on WLM Alert Details page:
      | black list |
      | sanction   |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "black list" in database
@@ -50,7 +52,8 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that Check Name column contains following key words on WLM Alert Details page:
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    Then I assert that Check Name column contains following key words on WLM Alert Details page:
      | negative media |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "negative media" in database
     When I am on Main Menu
