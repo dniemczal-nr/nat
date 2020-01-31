@@ -688,7 +688,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return actualAlertStatus.equals(savedAlertStatus);
     }
 
-    public String getUserAssignegToAlert() {
+    public String getUserAssignedToAlert() {
         waits.waitForElementVisibility(assignedToFromFirstRow);
         return assignedToFromFirstRow.getText();
     }
