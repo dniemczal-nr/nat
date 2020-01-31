@@ -720,12 +720,17 @@ public class StepDefs {
         assertThat(wlmCaseDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
     }
 
-    @Then("^I assert that Check Name column contains \"(.*)\" key words on WLM Alert Details page$")
-    public void iAssertThatCheckNameColumnContainsKeyWordsOnWLMAlertDetailsPage(String keyWord) {
+    @Then("^I assert that Check Name column contains following key words on WLM Alert Details page:$")
+    public void iAssertThatCheckNameColumnContainsKeyWordsOnWLMAlertDetailsPage(DataTable dataTable) {
+        List<String> keyWords = dataTable.asList(String.class);
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         List<String> checkNames = wlmAlertDetailsPage.getCheckNamesText();
-        for (String checkName : checkNames) {
-            assertThat(checkName).contains(keyWord);
-        }
+        assertThat(checkNames).containsAnyIn(keyWords);
+    }
+
+    @Then("^I assert that REASON_GROUP column in ALERT_REASONS table contains \"(.*)\" in database$")
+    public void iAssertThatReasonGroupColumnInAlertReasonTableContainsInDatabase(String keyWord) throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        assertThat(databaseOperations.getReasonGroupFromAlertReasons()).contains(keyWord);
     }
 }

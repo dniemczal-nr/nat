@@ -133,4 +133,18 @@ public class DatabaseOperations {
         closeConnection();
         return login;
     }
+
+    public String getReasonGroupFromAlertReasons() throws SQLException {
+        openConnection();
+        String selectQuery = "SELECT reason_group FROM alert_reasons WHERE reason_excluded_flag='N' AND "
+                + "reason_source_system LIKE 'WLM%' AND reason_group LIKE '%Negative Media%'";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String reasonGroup = "";
+        while (resultSet.next()) {
+            reasonGroup = resultSet.getString(1);
+        }
+        closeConnection();
+        return reasonGroup;
+    }
 }

@@ -20,8 +20,9 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that Check Name column contains "PEP" key words on WLM Alert Details page
-    #And I assert that REASON_GROUP column in ALERT_REASONS table contains "PEP" in database
+    And I assert that Check Name column contains following key words on WLM Alert Details page:
+     | PEP |
+#    And I assert that REASON_GROUP column in ALERT_REASONS table contains "PEP" in database
     When I am on Main Menu
     And I am logging out
 
@@ -33,8 +34,10 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that Check Name column contains "black list" key words on WLM Alert Details page
-    #And I assert that REASON_GROUP column in ALERT_REASONS table contains "PEP" in database
+    And I assert that Check Name column contains following key words on WLM Alert Details page:
+     | black list |
+     | sanction   |
+#    And I assert that REASON_GROUP column in ALERT_REASONS table contains "PEP" in database
     When I am on Main Menu
     And I am logging out
 
@@ -46,7 +49,8 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that Check Name column contains "Negative Media" key words on WLM Alert Details page
-    #And I assert that REASON_GROUP column in ALERT_REASONS table contains "PEP" in database
+    And I assert that Check Name column contains following key words on WLM Alert Details page:
+     | negative media |
+#    And I assert that REASON_GROUP column in ALERT_REASONS table contains "Sanctions, Life" in database
     When I am on Main Menu
     And I am logging out

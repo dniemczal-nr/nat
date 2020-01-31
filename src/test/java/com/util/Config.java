@@ -14,7 +14,7 @@ public class Config {
     private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
-    private static ResourceBundle bundle;
+    private static ResourceBundle bundle = ResourceBundle.getBundle(properties);
 
     private static ResourceBundle getResourceBundle() {
         System.out.println("Loading Properties File: '" + properties + "'");
@@ -56,21 +56,21 @@ public class Config {
     }
 
     public static String getLoginURL() {
-        String loginURL = "http://" + appHostName + ":" + getAppPort() + appsLoginURL;
+        String loginURL = "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
     public static String getDBConnectString() {
-        return getProperty(sDBConnectionString, false);
+        return getProperty(sDBConnectionString, true);
     }
 
     public static String getDBUserName() {
-        return getProperty(sDBUsername, false);
+        return getProperty(sDBUsername, true);
     }
 
     public static String getDBPassword() {
-        return getProperty(sDBPassword, false);
+        return getProperty(sDBPassword, true);
     }
 
     public static String getAppHostName() {
@@ -276,15 +276,15 @@ public class Config {
         return getProperty(sUserDataTestPassword, false);
     }
 
-    public static String getServerQAUserName() {
-        return getProperty(serverQAUserName, false);
+    public static String getServerUserName() {
+        return getProperty(serverUserName, true);
     }
 
-    public static String getServerQASSHPassword() {
-        return getProperty(serverQASSHPassword, false);
+    public static String getServerSSHPassword() {
+        return getProperty(serverSSHPassword, true);
     }
 
-    public static String getServerQAHostName() {
-        return getProperty(serverQAHostName, false);
+    public static String getServerHostName() {
+        return getProperty(serverHostName, true);
     }
 }

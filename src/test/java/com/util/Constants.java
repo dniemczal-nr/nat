@@ -10,9 +10,9 @@ public class Constants {
     public static final String appsLoginURL = "/netreveal/login.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
-    public static final String sDBConnectionString = "AXAGCQA-UI.DBConnectionString";
-    public static final String sDBUsername = "AXAGCQA-UI.DBUsername";
-    public static final String sDBPassword = "AXAGCQA-UI.DBPassword";
+    public static final String sDBConnectionString = "application.DBConnectionString";
+    public static final String sDBUsername = "application.DBUsername";
+    public static final String sDBPassword = "application.DBPassword";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
@@ -76,9 +76,9 @@ public class Constants {
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
-    public static final String serverQAHostName = "AXAGCQA-UI.serverIP";
-    public static final String serverQAUserName = "AXAGCQA-UI.serverUserName";
-    public static final String serverQASSHPassword = "AXAGCQA-UI.serverQASSHPassword";
+    public static final String serverHostName = "application.serverIP";
+    public static final String serverUserName = "application.serverUserName";
+    public static final String serverSSHPassword = "application.serverSSHPassword";
 
     public static final String sUserDataTestCoeAnalystUsername = "userDataTestCoeAnalyst";
     public static final String sUserDataTestCoeAnalyst2Username = "userDataTestCoeAnalyst2";
