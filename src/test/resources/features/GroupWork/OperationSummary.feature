@@ -21,7 +21,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am searching for alert that has linked operation ID on All Alerts page
+    When I search for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
     When I click on first operation ID link on Alert Details page
@@ -69,7 +69,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am searching for alert that has linked operation ID on All Alerts page
+    When I search for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
     When I click on first operation ID link on Alert Details page
@@ -104,7 +104,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I am searching for alert that has linked operation ID on All Alerts page
+    When I search for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
     When I click on first operation ID link on Alert Details page
