@@ -721,7 +721,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that Check Name column contains following key words on WLM Alert Details page:$")
-    public void iAssertThatCheckNameColumnContainsKeyWordsOnWLMAlertDetailsPage(DataTable dataTable) {
+    public void iAssertThatCheckNameColumnContainsKeyWordsOnWlmAlertDetailsPage(DataTable dataTable) {
         List<String> keyWords = dataTable.asList(String.class);
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         List<String> checkNames = wlmAlertDetailsPage.getCheckNamesText();
