@@ -114,6 +114,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
+  @TESTAUTOAI-325-2
+  @AXAGC-324
   @R-448
   Scenario: As a CoE Alert Investigator I want to have access to alerts which should be investigated in the first place
     When I log into NetReveal as "test_coe_investigator"
@@ -135,6 +137,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
 
   @EnterTheDragon
   @TESTAUTOAI-324-1
+  @AXAGC-325
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
     When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu

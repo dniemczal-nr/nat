@@ -134,15 +134,15 @@ public class DatabaseOperations {
         return login;
     }
 
-    public String getReasonGroupFromAlertReasons() throws SQLException {
+    public List<String> getReasonGroupFromAlertReasons(String alertId) throws SQLException {
         openConnection();
-        String selectQuery = "SELECT reason_group FROM alert_reasons WHERE reason_excluded_flag='N' AND "
-                + "reason_source_system LIKE 'WLM%' AND reason_group LIKE '%Negative Media%'";
+        String selectQuery = "select reason_group from alert_reasons where alert_key = "
+                + "(select alert_key from v_alerts_list where alert_identifier = '" + alertId +"')";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
-        String reasonGroup = "";
+        List<String> reasonGroup = new ArrayList<>();
         while (resultSet.next()) {
-            reasonGroup = resultSet.getString(1);
+            reasonGroup.add(resultSet.getString("REASON_GROUP"));
         }
         closeConnection();
         return reasonGroup;

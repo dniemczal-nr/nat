@@ -729,8 +729,9 @@ public class StepDefs {
     }
 
     @Then("^I assert that REASON_GROUP column in ALERT_REASONS table contains \"(.*)\" in database$")
-    public void iAssertThatReasonGroupColumnInAlertReasonTableContainsInDatabase(String keyWord) throws SQLException {
+    public void iAssertThatReasonGroupColumnInAlertReasonTableContainsInDatabase(String keyWord) throws Exception {
         databaseOperations = new DatabaseOperations();
-        assertThat(databaseOperations.getReasonGroupFromAlertReasons()).contains(keyWord);
+        assertThat(databaseOperations.getReasonGroupFromAlertReasons(wlmAlertDetailsPage
+                .getAlertIdValueFromContainer())).contains(keyWord);
     }
 }
