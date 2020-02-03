@@ -37,7 +37,7 @@ Feature: Change Alert Status - Link To Existing Case - Workflow 18
 
   @AML_ALERT_WORKFLOW_ACTION_18
     @AML_ALERT_WORKFLOW_ACTION_18_WITHOUT_PERMISSION
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+  Scenario Outline: Checking if Alert linked entities status change after Link to Existing Case Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -57,7 +57,7 @@ Feature: Change Alert Status - Link To Existing Case - Workflow 18
 
   @AML_ALERT_WORKFLOW_ACTION_18
     @AML_ALERT_WORKFLOW_ACTION_18_WITHOUT_PERMISSION_BUSINESS_GROUP
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+  Scenario Outline: Checking if Alert linked entities status change after Link to Existing Case Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

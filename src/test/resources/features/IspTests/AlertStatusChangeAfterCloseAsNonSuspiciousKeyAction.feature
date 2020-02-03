@@ -13,7 +13,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
   @AML_ALERT_WORKFLOW_ACTION_11
     @AML_ALERT_WORKFLOW_ACTION_11_WITH_PERMISSION
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
+  Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -39,7 +39,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
   @AML_ALERT_WORKFLOW_ACTION_11
     @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_MANUAL_ALERTS
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
+  Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions - manual alerts
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -61,7 +61,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
   @AML_ALERT_WORKFLOW_ACTION_11
     @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+  Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -81,7 +81,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
   @AML_ALERT_WORKFLOW_ACTION_11
     @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_BUSINESS_GROUP
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+  Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions - business gorup
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

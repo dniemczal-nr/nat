@@ -37,7 +37,7 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
 
   @AML_CASE_WORKFLOW_ACTION_14
   @AML_CASE_WORKFLOW_ACTION_14_WITHOUT_PERMISSION_BUSINESS_GROUP
-  Scenario Outline: Checking if case can update status after automatic cron action for users without permissions from business group
+  Scenario Outline: Checking if case can update status after automatic cron action for users without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     Then I am not able to access all cases as business group accessed from a Home Page
@@ -51,7 +51,7 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
 
   @AML_CASE_WORKFLOW_ACTION_14
   @AML_CASE_WORKFLOW_ACTION_14_WITHOUT_PERMISSION_OTHER_GROUP
-  Scenario Outline: Checking if case not update status after automatic cron action for users without permissions from others group
+  Scenario Outline: Checking if case not update status after automatic cron action for users without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

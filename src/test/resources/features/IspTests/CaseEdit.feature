@@ -57,7 +57,7 @@ Feature: Edit a Case - Workflow 07
 
   @AML_CASE_WORKFLOW_ACTION_7
   @AML_CASE_WORKFLOW_ACTION_7_WITHOUT_PERMISSION_OTHER_GROUP
-  Scenario Outline: CChecking if user without permissions can edit Case - other group
+  Scenario Outline: Checking if user without permissions can edit Case - other group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

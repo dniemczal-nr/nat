@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
+import com.netreveal.pages.menuItems.BackOffice.Subjects.CustomersPage;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
@@ -20,6 +21,7 @@ public class BackOfficeStepDefs {
     private CounterpartsFSGs counterpartsFSGs;
     private SimpleSupport simpleSupport;
     private TransactionsPage transactionsPage;
+    private CustomersPage customersPage;
 
     @When("^I search for counterpart from date: \"(.*)\"$")
     public void iSearchForCounterpartFromDate(String dateFrom) {
@@ -109,5 +111,72 @@ public class BackOfficeStepDefs {
     public void iProceedToTheFirstListViewPageOnTransactionsPage() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickFirstPageSelector();
+    }
+
+    @When("^I am searching for all customers$")
+    public void iAmSearchingForAllCustomers() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById("%C%");
+    }
+
+    @When("^I select the first available Customer on Customers Page$")
+    public void iSelectTheFirstAvailableCustomerOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.accessFirstAvailableCustomer();
+    }
+
+    @When("^I access Alerts Tab on Customers Page$")
+    public void iAccessAlertsTabOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.openAlertsTab();
+    }
+
+    @When("^I access Open AML Alerts Tab in Alerts Tab on Customers Page$")
+    public void iAccessOpenAmlAlertsTabInAlertsTabOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.accessOpenAmlAlertsTab();
+    }
+
+    @When("^I assure that in Open AML Alerts Tab has at least one record on Customer Page$")
+    public void iAssureThatInOpenAMLAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.assureThatInOpenAMLAlertsTabHasAtLeastOneRecord();
+    }
+
+    @When("^I select alert and choose icon Assign To Me \\(Mass Action\\) on Customers Page$")
+    public void iSelectAlertAndChooseIconAssignToMeMassActionOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.chooseFirstAlertCheckBox();
+        customersPage.chooseAssignToMeIcon();
+    }
+
+    @When("^I select the first available alert in Open AML Alert Tab on Customers Page$")
+    public void iSelectTheFirstAvailableAlertInOpenAMLAlertTabOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectFirstAvailableAlert();
+    }
+
+    @When("^I select the first available alert on Customer Page$")
+    public void iSelectTheFirstAvailableAlertOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectFirstAvailableAlert();
+    }
+
+    @Then("^I assert that additional Alert Section is not displayed$")
+    public void iAssertThatAdditionalAlertSectionIsNotDisplayed() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.isAdditionalAlertSectionDisplayedt()).isFalse();
+    }
+
+    @Then("^I assert that I can not select icon Assign  To Me \\(Mass Action\\) on Customers Page$")
+    public void iAssertThatICanNotSelectIconAssignToMeMassActionOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.isAssignIconPresent()).isFalse();
+    }
+
+    @Then("^I assert that I can not go to Alert Details Page by clicking Alert Identifier on Customers Page$")
+    public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifierOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.isAlesrtIdentifierHyperlinkPresent()).isFalse();
     }
 }

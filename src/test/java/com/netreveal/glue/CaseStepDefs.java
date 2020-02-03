@@ -126,4 +126,42 @@ public class CaseStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCorrectButtonPresent(buttonName)).isFalse();
     }
+
+    @When("^I am searching for all alerts in status \"(.*)\" using subsearcher on Case Details Page$")
+    public void iAmSearchingForAllAlertsInStatusUsingSubsearcherOnCaseDetailsPage(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.searchAlertInStatusUsingSubsearcher(status);
+    }
+
+    @When("^I select first alert and choose icon link Alert to current Case \\(Mass Action\\) in Related Alerts tab "
+            + "on Case Detail Page$")
+    public void iSelectFirstAlertAndChooseIconLinkAlertToCurrentCaseMassActionInRelatedAlertsTabOnCaseDetailPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.chooseFirstAlertCheckBox();
+        caseDetailsPage.chooseLinkAlertToCurentCaseIcon();
+    }
+
+    @When("^I navigate to Current Alerts tab on Case Details Page$")
+    public void iNavigateToCurrentAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickOnCurrentAlertsTab();
+    }
+
+    @When("^I assert that specific Alert is in Current Alerts tab on Case Details Page$")
+    public void iAssertThatSpecificAlertIsInCurrentAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAppropriateAlertIdPresent()).isTrue();
+    }
+
+    @When("^I select the first available alert on Case Details Page$")
+    public void iSelectTheFirstAvailableAlertOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectFirstAvailableAlertinRelatedAlertTab();
+    }
+
+    @When("^I navigate to Related Cases tab on Case Details Page$")
+    public void iNavigateToRelatedCasesTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickOnRelatedCasesTab();
+    }
 }
