@@ -11,7 +11,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         return new CustomersPage().get();
     }
 
-    @FindBy(xpath = "//input[@id=\"EIM_SearchCustomer_1__EIM_SearchCustomerName_7_1\"]")
+    @FindBy(id = "EIM_SearchCustomer_1__EIM_SearchCustomerName_7_1")
     private WebElement customerNameField;
 
     @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
@@ -23,10 +23,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//input[@id=\"EIM_SearchCustomer_1__EIM_SearchCustomerSourceRefId_1\"]")
+    @FindBy(id = "EIM_SearchCustomer_1__EIM_SearchCustomerSourceRefId_1")
     private WebElement customerIdField;
 
-    @FindBy(xpath = "//a[@id=\"EIM_SubjectDetAlertsHeadAlertstab\"]")
+    @FindBy(id = "EIM_SubjectDetAlertsHeadAlertstab")
     private WebElement alertsTab;
 
     @FindBy(id = "EIM_CustomerAlerts_AllAlerts_ISP_interactiveListTable_EIM_AlertShortDescription_filterCell_0")
@@ -41,7 +41,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "AML_CustomerAlerts_AMLOpen_ISPEIM_CreateNewAlertLinkCustomer25_spanicon")
     private WebElement addAlertIconInOpenAmlAlertsTab;
 
-    @FindBy(xpath = "//textarea[@id=\"EIM_ChangeAlertType_1__EIM_DescriptionCreateAlert_1\"]")
+    @FindBy(id = "EIM_ChangeAlertType_1__EIM_DescriptionCreateAlert_1")
     private WebElement descriptionField;
 
     @FindBy(id = "Continue_spanicon")
@@ -50,7 +50,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[@id=\"AML__CreateAlertStep2_v32_2__AML__AlertScore_Edit_v32_2\"]")
+    @FindBy(id = "AML__CreateAlertStep2_v32_2__AML__AlertScore_Edit_v32_2")
     private WebElement scoreField;
 
     @FindBy(xpath = "//img[@src=\"/netreveal/imgs/toolbar-back.png\"]")

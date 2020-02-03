@@ -19,9 +19,9 @@ public class BackOfficeStepDefs {
     private AccountsPage accountsPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
+    private CustomersPage customersPage;
     private SimpleSupport simpleSupport;
     private TransactionsPage transactionsPage;
-    private CustomersPage customersPage;
 
     @When("^I search for counterpart from date: \"(.*)\"$")
     public void iSearchForCounterpartFromDate(String dateFrom) {

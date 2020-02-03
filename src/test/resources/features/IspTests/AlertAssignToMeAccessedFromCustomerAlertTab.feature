@@ -27,7 +27,6 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
     And I select the first available alert on Customer Page
     Then I assert that Alert status equals "Assigned" and Alert is assigned to "<user>"
 
-
     Examples:
       | user        |
       | admin       |

@@ -160,7 +160,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             + "/span[@class='ui-button-icon ui-icon ui-icon-triangle-1-s']")
     private WebElement statusSubsearcherArrow;
 
-    @FindBy(xpath = "//input[@name=\"checkedRow3319\"]")
+    @FindBy(name = "checkedRow3319")
     private WebElement checkboxButtonImRelatedAlertsSection;
 
     @FindBy(xpath = "//img[@alt='Link selected alert(s) to the current case']")
@@ -498,7 +498,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(previousNextButton);
         String alertId = firstAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
-        System.out.println("RRR: " + alertId);
     }
 
     public void clickOnCurrentAlertsTab() {
