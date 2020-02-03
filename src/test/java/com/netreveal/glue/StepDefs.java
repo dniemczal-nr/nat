@@ -153,6 +153,19 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalystUserName(),
                         Config.getUserDataTestCoeAnalystUserPassword());
                 break;
+            case "test_coe_analyst2":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst2UserName(),
+                        Config.getUserDataTestCoeAnalystUserPassword());
+                break;
+
+            case "test_coe_analyst3":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst3UserName(),
+                        Config.getUserDataTestCoeAnalystUserPassword());
+                break;
+            case "test_coe_analyst4":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst4UserName(),
+                        Config.getUserDataTestCoeAnalystUserPassword());
+                break;
             case "test_coe_investigator":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
                         Config.getUserDataTestCoeInvestigatorUserPassword());
@@ -706,5 +719,20 @@ public class StepDefs {
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCaseDetailsPage() {
         wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
         assertThat(wlmCaseDetailsPage.isWorkflowActionSuccessPresent()).isTrue();
+    }
+
+    @Then("^I assert that Check Name column contains following key words on WLM Alert Details page:$")
+    public void iAssertThatCheckNameColumnContainsKeyWordsOnWlmAlertDetailsPage(DataTable dataTable) {
+        List<String> keyWords = dataTable.asList(String.class);
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        List<String> checkNames = wlmAlertDetailsPage.getCheckNamesText();
+        assertThat(checkNames).containsAnyIn(keyWords);
+    }
+
+    @Then("^I assert that REASON_GROUP column in ALERT_REASONS table contains \"(.*)\" in database$")
+    public void iAssertThatReasonGroupColumnInAlertReasonTableContainsInDatabase(String keyWord) throws Exception {
+        databaseOperations = new DatabaseOperations();
+        assertThat(databaseOperations.getReasonGroupFromAlertReasons(wlmAlertDetailsPage
+                .getAlertIdValueFromContainer())).contains(keyWord);
     }
 }

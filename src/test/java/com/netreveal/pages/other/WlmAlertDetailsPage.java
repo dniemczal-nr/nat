@@ -246,6 +246,18 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return excludedStatuses;
     }
 
+    public List<String> getCheckNamesText() {
+        String path = "(//tr[contains(@id, 'WLM_AlertKeyInformation')]"
+                + "//td[contains(@class, 'cell_WLM_MatchCheck_Name')])";
+        List<WebElement> watchListCheckNames = driver.findElements(By.xpath(path));
+
+        List<String> checkNames = new ArrayList<>();
+        for (WebElement element : watchListCheckNames) {
+            checkNames.add(element.getText());
+        }
+        return checkNames;
+    }
+
     @SuppressWarnings("unchecked")
     public List<String> getExcludedStatusesValues() throws Exception {
         return scenarioDataContainer.getValues(excludedStatusesList);
