@@ -13,11 +13,11 @@ public class ServerOperations {
         String privateKeyPath = new File("src/test/resources/certs/PRJ-AXAGC-keypair.ppk").getAbsolutePath();
         System.out.println(privateKeyPath);
         try {
-            jsch.addIdentity(privateKeyPath, Config.getServerQASSHPassword());
+            jsch.addIdentity(privateKeyPath, Config.getServerSSHPassword());
             String path = new File("src/test/resources/config/known_hosts").getAbsolutePath();
             System.out.println(path);
             jsch.setKnownHosts(path);
-            session = jsch.getSession(Config.getServerQAUserName(), Config.getServerQAHostName());
+            session = jsch.getSession(Config.getServerUserName(), Config.getServerHostName());
             session.setConfig("PreferredAuthentications", "publickey");
             java.util.Properties config = new java.util.Properties();
             config.put("StrictHostKeyChecking", "yes");

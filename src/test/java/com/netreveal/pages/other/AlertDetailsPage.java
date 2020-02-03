@@ -382,8 +382,15 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public void clickOnFirstOperationIdLink() {
         waits.waitForElementVisibility(firstRowOfAlertScoreTable);
-        driver.findElement(By.xpath(
-                "(//td[contains(concat(' ',normalize-space(@class),' '),'DATASOURCE_RECORD_REF_ID')]/a)[1]")).click();
+        int i = 1;
+        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),'DATASOURCE_RECORD_REF_ID')]/a)"
+                + "[" + i + "]";
+        while (driver.findElement(By.xpath(path)).getText().equals("")) {
+            i++;
+            path = "(//td[contains(concat(' ',normalize-space(@class),' '),'DATASOURCE_RECORD_REF_ID')]/a)"
+                    + "[" + i + "]";
+        }
+        driver.findElement(By.xpath(path)).click();
     }
 
     public void clickOnCustomerPoliciesTab() {

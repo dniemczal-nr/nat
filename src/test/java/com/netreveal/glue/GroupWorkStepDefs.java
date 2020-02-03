@@ -502,7 +502,7 @@ public class GroupWorkStepDefs {
 
     @Then("^I assert that first alert is assigned to user \"(.*)\" on All Alerts page$")
     public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String userName) {
-        assertThat(allAlertsPage.getUserAssignegToAlert()).isEqualTo(userName);
+        assertThat(allAlertsPage.getUserAssignedToAlert()).isEqualTo(userName);
     }
 
     @When("^I click on first customer name link on All Alerts page$")
