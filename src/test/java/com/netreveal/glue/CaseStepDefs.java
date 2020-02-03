@@ -30,8 +30,8 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
     }
 
-    @Then("^I am clicking on key action type: \"(.*)\" depending on the status \"(.*)\"$")
-    public void iAmClickingOnKeyActionTypeDependingOnTheStatus(String action, String status) {
+    @Then("^I click key action type: \"(.*)\" depending on the status \"(.*)\"$")
+    public void iClickKeyActionTypeDependingOnTheStatus(String action, String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectCaseAction(action, status);
     }
@@ -49,8 +49,8 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
-    @Then("^The Case status should be: \"(.*)\"$")
-    public void theCaseStatusShouldBe(String status) {
+    @Then("^I assert that Case status is \"(.*)\"$")
+    public void iAssertThatCaseStatusIs(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCorrectStatusPresent(status)).isTrue();
     }
@@ -67,8 +67,8 @@ public class CaseStepDefs {
         caseDetailsPage.getCaseIdFromMainContent();
     }
 
-    @Then("^I am checking if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab$")
-    public void iAmCheckingIfCaseHasAppropriateAlertWithCorrectStatusInCurrentAlertsTab(String status) {
+    @Then("^I check if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab$")
+    public void iCheckIfCaseHasAppropriateAlertWithCorrectStatusInCurrentAlertsTab(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAppropriateLinkdAlertStatusPresent(status)).isTrue();
     }
@@ -163,5 +163,17 @@ public class CaseStepDefs {
     public void iNavigateToRelatedCasesTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickOnRelatedCasesTab();
+    }
+
+    @When("^I navigate to Related Alerts tab on Case Details Page$")
+    public void iNavigateToRelatedAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickOnRelatedAlertsTab();
+    }
+
+    @When("^I am getting Alert ID from first Alert in Related Alerts tab on Case Details Page$")
+    public void iAmGettingAlertIDFromFirstAlertInRelatedAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getAlertIdFromFirstAlertInRelatedAlertsTab();
     }
 }

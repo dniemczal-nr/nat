@@ -19,7 +19,7 @@ Feature: Change Alert Status - Link To New Case MA - Workflow 15
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
-    And I am linking a Card to Alert on Alert Details Page
+    And I link a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

@@ -18,7 +18,7 @@ Feature: Edit a Case - Workflow 07
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I am clicking on Case Name to see Case Details
+    And I click on Case Name to see Case Details
     And I am updating description area with text on Case Details Page
     Then I assert that description area contains text entered during the edition on Case Details Page
 
@@ -62,7 +62,7 @@ Feature: Edit a Case - Workflow 07
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I am clicking on Case Name to see Case Details
+    And I click on Case Name to see Case Details
     Then I assert that there is no Update Case Details Button on Case Details Page
 
     Examples:

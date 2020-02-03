@@ -18,10 +18,10 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Under Investigation" on All Cases Page
-    And I am clicking on Case Name to see Case Details
+    And I click on Case Name to see Case Details
     And I select key action type: "<action type>" depending on the status "<action type>"
     And I enter the comment on Action Comment Section on Case Details Page
-    Then The Case status should be: "<action type>"
+    Then I assert that Case status is "<action type>"
 
     Examples:
       | user        | action type               |
@@ -58,7 +58,7 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Under Investigation" on All Cases Page
-    And I am clicking on Case Name to see Case Details
+    And I click on Case Name to see Case Details
     Then I am not able to select key action type: "<action type>"
 
     Examples:

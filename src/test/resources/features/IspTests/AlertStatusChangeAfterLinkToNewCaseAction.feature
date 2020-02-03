@@ -21,7 +21,7 @@ Feature: Change Alert Status - Link To New Case - Workflow 14
     And I select the first available alert on My Alerts Page
     And I select key action type: "To be Escalated to Case"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
-    And I am linking a Card to Alert on Alert Details Page
+    And I link a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
     And I select key action type: "Link to New Case"
     And I enter the comment on Action Comment Section and choosing checkbox "Go to case details" on Alert Details Page

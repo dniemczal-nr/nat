@@ -242,8 +242,8 @@ public class AlertStepDefs {
         assertThat(alertDetailsManualPage.isAppropriateAssignmentPresent(user)).isTrue();
     }
 
-    @When("^I am clicking back button on Alert Details Page$")
-    public void iAmClickingBackButtonOnAlertDetailsPage() {
+    @When("^I click back button on Alert Details Page$")
+    public void iClickBackButtonOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickBackButton();
     }

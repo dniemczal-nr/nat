@@ -160,7 +160,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             + "/span[@class='ui-button-icon ui-icon ui-icon-triangle-1-s']")
     private WebElement statusSubsearcherArrow;
 
-    @FindBy(name = "checkedRow3319")
+    @FindBy(xpath = "//input[@name='checkedRow3319']")
     private WebElement checkboxButtonImRelatedAlertsSection;
 
     @FindBy(xpath = "//img[@alt='Link selected alert(s) to the current case']")

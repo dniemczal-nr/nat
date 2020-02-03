@@ -203,8 +203,8 @@ public class GroupWorkStepDefs {
         assertThat(allCasesPage.isAssignToMeButtonPresent()).isFalse();
     }
 
-    @When("^I am clicking on Case Name to see Case Details$")
-    public void iAmClickingOnCaseNameToSeeCaseDetails() {
+    @When("^I click on Case Name to see Case Details$")
+    public void iClickOnCaseNameToSeeCaseDetails() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickOnCaseName();
     }
@@ -222,8 +222,8 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
-    @When("^I am linking Alert to current Case$")
-    public void iAmLinkingAlertToCurrentCase() {
+    @When("^I link Alert to current Case$")
+    public void iLinkAlertToCurrentCase() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.linkAlertToCurrentCase();
@@ -323,8 +323,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectAlertAction(action);
     }
 
-    @When("^I am linking a Card to Alert on Alert Details Page$")
-    public void iAmLinkingACardToAlertOnAlertDetailsPage() {
+    @When("^I link a Card to Alert on Alert Details Page$")
+    public void iLinkACardToAlertOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.getIntoCardsTab();
         alertDetailsManualPage.clickLinkACardToTheAlertButton();

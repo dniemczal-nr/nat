@@ -18,8 +18,8 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I am clicking on Case Name to see Case Details
-    And I am clicking on key action type: "Store as Not Suspicious" depending on the status "<status>"
+    And I click on Case Name to see Case Details
+    And I click key action type: "Store as Not Suspicious" depending on the status "<status>"
     And I enter the comment on Action Comment Section on Case Details Page
     And I am getting Case ID from main content
     And I am on Main Menu
@@ -56,7 +56,7 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I am clicking on Case Name to see Case Details
+    And I click on Case Name to see Case Details
     Then I am not able to select key action type: "Store as Not Suspicious"
 
     Examples:
