@@ -31,7 +31,51 @@ public class DatabaseOperations {
 
     public String getPolicyLinkedToAnyOperation() throws SQLException {
         openConnection();
-        String selectQuery = "select policy_id from operations fetch first 1 rows only";
+        String selectQuery =
+                "SELECT policy_id FROM("
+                        + "SELECT"
+                        + "(select trunc(op.RUN_TIMESTAMP) from dual) as RUN_DATE,"
+                        + " op.OPERATION_ID,"
+                        + " op.OPERATION_SOURCE_REF_ID AS OPERATION_REF,"
+                        + " op.POLICY_ID,"
+                        + " pol.POLICY_SOURCE_REF_ID AS POLICY_REF,"
+                        + " op.TXN_TYPE_CODE,"
+                        + " tt.TXN_TYPE_DESC,"
+                        + " op.TXN_CHANNEL_CODE,"
+                        + " tc.TXN_CHANNEL_DESC,"
+                        + " op.PAYMENT_METHOD,"
+                        + " CASE op.IBAN"
+                        + " WHEN null THEN 'NONE'"
+                        + " END AS IBAN,"
+                        + " op.BIC,"
+                        + " op.ACCOUNT_NUMBER,"
+                        + " CASE op.FOREIGN_FLAG"
+                        + " WHEN 'Y' THEN 'YES'"
+                        + " WHEN 'N' THEN 'NO'"
+                        + " ELSE 'UNKNOWN'"
+                        + " END AS FOREIGN_FLAG,"
+                        + " op.SOURCE_OF_FUNDS_FLAG,"
+                        + " op.UNUSUAL_PAYMENT_METHOD_FLAG,"
+                        + " op.REIMBURSEMENT_FLAG,"
+                        + " CASE op.PROGRAMMED_FLAG"
+                        + " WHEN 'M' THEN 'MONTHLY'"
+                        + " WHEN 'S' THEN 'BIANNUAL'"
+                        + " WHEN 'T' THEN 'QUATERLY'"
+                        + " ELSE 'AD-HOC'"
+                        + " END AS PROGRAMMED_FLAG,"
+                        + " op.REJECTED_FLAG,"
+                        + " op.TXN_AMOUNT_BASE,"
+                        + " op.CURRENCY_CODE_BASE,"
+                        + " CASE op.CREDIT_DEBIT_CODE"
+                        + " WHEN 'D' THEN 'DEBIT'"
+                        + " WHEN 'C' THEN 'CREDIT'"
+                        + " ELSE 'NON FINANCIAL EVENT'"
+                        + " END AS CREDIT_DEBIT_DESC"
+                        + " FROM OPERATIONS op"
+                        + " JOIN POLICIES pol on op.POLICY_ID = pol.POLICY_ID"
+                        + " JOIN TRANSACTION_TYPE tt ON  op.TXN_TYPE_CODE = tt.TXN_TYPE_CODE"
+                        + " JOIN TRANSACTION_CHANNEL tc ON op.TXN_CHANNEL_CODE = tc.TXN_CHANNEL_CODE"
+                        + ")";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         String policyId = "";
