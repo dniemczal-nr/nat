@@ -59,7 +59,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Intermediary ID:   |
       | Payment Method:    |
       | Source of Funds:   |
-    And I am on Main Menu
+    When I am on Main Menu
     And I am logging out
 
   @FromAXAWithLove
@@ -94,7 +94,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Alerts For:    |
       | Customer:      |
       | Date of Birth: |
-    And I am on Main Menu
+    When I am on Main Menu
     And I am logging out
 
   @FromAXAWithLove
@@ -128,7 +128,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Cases For:     |
       | Customer:      |
       | Date of Birth: |
-    And I am on Main Menu
+    When I am on Main Menu
     And I am logging out
 
   @FistfulOfCommits
@@ -147,5 +147,5 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I assert that there are tabs with below labels on Alert Details page:
       | Subject Details   |
       | Customer Policies |
-    And I am on Main Menu
+    When I am on Main Menu
     And I am logging out
