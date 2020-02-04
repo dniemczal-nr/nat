@@ -191,4 +191,26 @@ public class DatabaseOperations {
         closeConnection();
         return reasonGroup;
     }
+
+    public String getPolicyWithAllDateFieldsFilled() throws SQLException {
+        openConnection();
+        String selectQuery = "select policy_id from policies"
+                + " where NOT (surrender_date IS NULL OR"
+                + " beneficiary_clause_last_update IS NULL OR"
+                + " last_value_date IS NULL OR"
+                + " subscription_date IS NULL OR"
+                + " last_single_premium_date IS NULL OR"
+                + " last_advance_date IS NULL OR"
+                + " last_withdrawal_date IS NULL OR"
+                + " effective_date IS NULL OR"
+                + " last_reimbursment_date IS NULL)";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String  policyId = "";
+        while (resultSet.next()) {
+            policyId = resultSet.getString(1);
+        }
+        closeConnection();
+        return policyId;
+    }
 }

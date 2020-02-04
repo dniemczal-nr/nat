@@ -213,8 +213,8 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.checkIfElementsAreDisplayedOnListTable(listOfFields)).isTrue();
     }
 
-    @When("^I am searching for alert that has linked operation ID on All Alerts page$")
-    public void iAmSearchingForAlertThatHasLinkedOperationIdOnAllAlertsPage() throws SQLException {
+    @When("^I search for alert that has linked operation ID on All Alerts page$")
+    public void iSearchForAlertThatHasLinkedOperationIdOnAllAlertsPage() throws SQLException {
         databaseOperations = new DatabaseOperations();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.iOpenDetailsOfAlertFetchedFromDatabase(databaseOperations.getAlertWithLinkedOperationId());

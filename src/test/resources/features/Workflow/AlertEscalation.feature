@@ -290,6 +290,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @Dungeons&Dragons
   @TESTAUTOAI-329
   @AXAGC-330
+  @WF012
   @draft
   Scenario: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE Alert Analyst
     When I log into NetReveal as "test_coe_supervisor_l1"
@@ -319,6 +320,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @Dungeons&Dragons
   @TESTAUTOAI-332
   @AXAGC-331
+  @R-454
+  @WF013
   @draft
   Scenario: As a CoE Alert Supervisor L2 I want to assign/reassign the alert to CoE Alert Investigator
     When I log into NetReveal as "test_coe_supervisor_l2"
@@ -345,6 +348,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
 
   @EnterTheDragon
   @HappyNewSprint
+  @Dungeons&Dragons
   @TESTAUTOAI-330
   @AXAGC-332
   @draft
@@ -386,6 +390,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
 
   @EnterTheDragon
   @HappyNewSprint
+  @Dungeons&Dragons
   @TESTAUTOAI-330
   @AXAGC-332
   @draft
@@ -404,4 +409,3 @@ Feature: Tests roles and workflows in managing WLM alert queues
     #And I assert that alert with ID "saved" is in the queue for "test_coe_investigator" in database
     When I am on Main Menu
     And I am logging out
-
