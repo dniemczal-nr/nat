@@ -11,10 +11,10 @@ Feature: Check post processing of system generated alerts for customer that has 
 
   Scenario Outline: Check post processing of system generated alerts (FS Incident flag - Y)
     When I find in database alert:
-      | If user has made any actions on alert | No        |
+      | If user has made any actions on alert | No         |
       | Org Unit                              | <org unit> |
-      | Source                                | SM        |
-      | Fs flag                               | Yes       |
+      | Source                                | SM         |
+      | Fs flag                               | Yes        |
     Then I assert on database that alert category equals "Norkom"
     And I log into NetReveal as "<user>"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab

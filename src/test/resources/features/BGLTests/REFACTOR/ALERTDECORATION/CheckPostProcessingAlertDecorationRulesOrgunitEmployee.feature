@@ -4,12 +4,12 @@
 @BGL
 @AlertDecoration
 
-Feature: Check post processing of system generated alerts for costumer on orgunit employees
+Feature: Check post processing of system generated alerts for costumer that has org unit 'employees'
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Check post processing of system generated alerts (FS Incident flag - Y)
+  Scenario: Check post processing of system generated alerts (org unit - 'Employees')
     When I find in database alert:
       | If user has made any actions on alert | No        |
       | Org Unit                              | Employees |
