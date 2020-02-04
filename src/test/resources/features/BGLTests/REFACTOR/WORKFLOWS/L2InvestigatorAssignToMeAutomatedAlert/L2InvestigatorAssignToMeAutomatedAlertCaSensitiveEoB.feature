@@ -16,9 +16,10 @@ Feature: L2 Investigator, 'assign to me' automated alert (ca sensitive, EOB cust
 
   Scenario: L2 Investigator, 'assign to me' alert (ca sensitive, EOB customer)
     When I find in database alert:
-      | Assigned to   | Tech L2 Investigator |
-      | Org Unit      | Employee             |
-      | Type/sub-type | CA - Sensitive       |
+      | If user has made any actions on alert | No             |
+      | Source                                | SM             |
+      | Org Unit                              | Employees      |
+      | Type/sub-type                         | CA - Sensitive |
     And I log into NetReveal as "l2_investigator_employee"
     And I am on Main Menu
     And I open menu item: "My Work->Home"
