@@ -4,7 +4,7 @@
 @BGL
 @AlertDecoration
 
-Feature: Check post processing of system generated alerts for customer that has  at least one active case
+Feature: Test post processing of system generated alerts for customer that has  at least one active case
 
   Background:
     Given I open NetReveal Environment

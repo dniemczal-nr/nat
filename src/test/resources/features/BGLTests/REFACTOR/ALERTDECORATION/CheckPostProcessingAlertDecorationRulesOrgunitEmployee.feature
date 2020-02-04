@@ -4,7 +4,7 @@
 @BGL
 @AlertDecoration
 
-Feature: Check post processing of system generated alerts for costumer that has org unit 'employees'
+Feature: Test post processing of system generated alerts for costumer that has org unit 'employees'
 
   Background:
     Given I open NetReveal Environment

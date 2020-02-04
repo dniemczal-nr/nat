@@ -4,7 +4,7 @@
 @BGL
 @AlertDecoration
 
-Feature: Check post processing of system generated alerts for customer that has FS Incident flag set to Y
+Feature: Test post processing of system generated alerts for customer that has FS Incident flag set to Y
 
   Background:
     Given I open NetReveal Environment
