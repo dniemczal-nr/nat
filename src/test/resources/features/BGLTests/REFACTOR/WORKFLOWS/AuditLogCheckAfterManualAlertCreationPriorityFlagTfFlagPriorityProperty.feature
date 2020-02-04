@@ -13,7 +13,7 @@ Feature: Audit log check after manual alert creation - priority flag, tf flag, p
     Given I open NetReveal Environment
 
   Scenario: Create manual alert and check audit log flags and priority property
-    When I log into NetReveal as "l2_investigator_commercial"
+    When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
@@ -44,3 +44,6 @@ Feature: Audit log check after manual alert creation - priority flag, tf flag, p
       | Comment     | Workflow rule: Update alert priority to Very High |
     And I am on Main Menu
     And I am logging out
+
+
+
