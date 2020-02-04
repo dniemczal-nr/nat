@@ -735,4 +735,16 @@ public class StepDefs {
         assertThat(databaseOperations.getReasonGroupFromAlertReasons(wlmAlertDetailsPage
                 .getAlertIdValueFromContainer())).contains(keyWord);
     }
+
+    @When("^I click ReopenL1 button on WLM Alert Details page$")
+    public void iClickReopenL1ButtonOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.clickReopenL1Button();
+    }
+
+    @When("^I click ReopenL2 button on WLM Alert Details page$")
+    public void iClickReopenLButtonOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.clickReopenL2Button();
+    }
 }

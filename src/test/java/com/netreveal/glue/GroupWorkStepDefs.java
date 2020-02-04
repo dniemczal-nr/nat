@@ -510,4 +510,10 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
     }
+
+    @When("^I click on first alert id link on All Alerts page$")
+    public void iClickOnFirstAlertIdLinkOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
+    }
 }

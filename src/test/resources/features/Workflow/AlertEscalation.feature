@@ -336,7 +336,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I search and select user "Coe Investigator" on Assign Alert workflow
     And I enter a comment "AT test" and submit on Action Comment section
     And I enter email address "centos@localhost.ld" and send a test message on Assign Alert workflow
-    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    #Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
     And I assert that first alert is assigned to user "test_coe_investigator" on All Alerts page
@@ -344,8 +344,84 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
-  @HappyNewSprint
-  @TESTAUTOAI-330
+  @Dungeons&Dragons
+  @TESTAUTOAI-330-allalerts
+  @AXAGC-332
+  Scenario: As a CoE Alert Analyst I want to close alert so it can be reopened by Supervisor L1 in the next scenario
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    Then I assert that status of the alert is "New" on WLM Alert Details page
+    When I click Close button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Closed" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @Dungeons&Dragons
+  @TESTAUTOAI-330-allalertstest
+  @AXAGC-332
+  Scenario: As a COE Supervisor L1 I want to reopen alert (Closed -> New) so it can go to queue of COE Alert Analyst
+    When I log into NetReveal as "test_coe_supervisor_l1"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I provide and submit a search criteria on All Alerts page:
+      | field         | value      |
+      | Date From     | 01/10/2009 |
+      | Type/Sub-Type | WLM        |
+      | Inactive      | Closed     |
+    And I go to details of alert from first row on All Alerts page
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I click ReopenL1 button on WLM Alert Details page
+    Then I assert that status of the alert is "New" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @Dungeons&Dragons
+  @TESTAUTOAI-330-allalerts
+  @AXAGC-332
+  Scenario: As a CoE Alert Analyst I want to close alert so it can be reopened by Supervisor L2 in the next scenario
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    Then I assert that status of the alert is "New" on WLM Alert Details page
+    When I click Close button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Closed" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @Dungeons&Dragons
+  @TESTAUTOAI-330-allalerts
+  @AXAGC-332
+  Scenario: As a COE Supervisor L2 I want to reopen alert (Closed -> Escalated) so it can go to queue of COE Alert Investigator
+    When I log into NetReveal as "test_coe_supervisor_l2"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I provide and submit a search criteria on All Alerts page:
+      | field         | value      |
+      | Date From     | 01/10/2009 |
+      | Type/Sub-Type | WLM        |
+      | Inactive      | Closed     |
+    And I go to details of alert from first row on All Alerts page
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I click ReopenL2 button on WLM Alert Details page
+    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @Dungeons&Dragons
+  @TESTAUTOAI-330-getnextalert
   @AXAGC-332
   @draft
   Scenario: As a Supervisor L1 user I want to reopen to L1 Alerts which were closed
@@ -366,27 +442,26 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
-  @HappyNewSprint
-  @TESTAUTOAI-330
+  @Dungeons&Dragons
+  @TESTAUTOAI-330-getnextalert
   @AXAGC-332
   @draft
-  Scenario: As a CoE Alert Investigator I want to close alert so it can be reopened by Supervisor L2 in the next scenario
-    When I log into NetReveal as "test_coe_investigator"
+  Scenario: As a CoE Alert Analyst I want to close alert so it can be reopened by Supervisor L2 in the next scenario
+    When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I save alert identifier value for opened alert on WLM Alert Details page
-    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
+    Then I assert that status of the alert is "New" on WLM Alert Details page
     When I click Close button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed" on WLM Alert Details page
-    And I assert that Excluded statuses are unchanged on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
   @EnterTheDragon
-  @HappyNewSprint
-  @TESTAUTOAI-330
+  @Dungeons&Dragons
+  @TESTAUTOAI-330-getnextalert
   @AXAGC-332
   @draft
   Scenario: As a Supervisor L2 user I want to reopen to L2 Alerts which were closed
@@ -404,4 +479,3 @@ Feature: Tests roles and workflows in managing WLM alert queues
     #And I assert that alert with ID "saved" is in the queue for "test_coe_investigator" in database
     When I am on Main Menu
     And I am logging out
-
