@@ -3,6 +3,7 @@
 @CheckPostProcessingAlertDecorationRulesOrgunitEmployees
 @BGL
 @AlertDecoration
+@EBE000407-214
 
 Feature: Test post processing of system generated alerts for costumer that has org unit 'employees'
 

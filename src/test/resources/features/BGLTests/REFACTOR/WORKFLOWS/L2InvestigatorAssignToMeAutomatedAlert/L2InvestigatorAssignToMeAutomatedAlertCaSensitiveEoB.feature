@@ -2,9 +2,7 @@
 
 @L2InvestigatorAssignToMeAutomatedAlertCaSensitiveEOBCustomer
 @L2InvestigatorAssignToMeAutomatedAlert
-@EBE000407-213
 @EBE000407-214
-@EBE000407-218
 @BGL
 @WORKFLOW
 
