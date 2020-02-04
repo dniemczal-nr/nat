@@ -35,19 +35,19 @@ Feature: Menu Check For L3 Profiles
       | demo l3 investigator employee       | Dashboards->Detection Dashboard | Detection Dashboard |
       | demo l3 investigator merchant       | Back Office->Exempted Customers | Exempted Customers  |
       | demo l3 investigator merchant       | Back Office->Exempted Accounts  | Exempted Accounts   |
-      | demo l3 investigator merchant       | Dashboards->Alerts Dashboard    | Alerts Dashboard    |
-      | demo l3 investigator merchant       | Dashboards->Cases Dashboard     | Cases Dashboard     |
-      | demo l3 investigator merchant       | Dashboards->Detection Dashboard | Detection Dashboard |
-      | demo l3 investigator banking        | Back Office->Exempted Customers | Exempted Customers  |
-      | demo l3 investigator banking        | Back Office->Exempted Accounts  | Exempted Accounts   |
-      | demo l3 investigator banking        | Dashboards->Alerts Dashboard    | Alerts Dashboard    |
-      | demo l3 investigator banking        | Dashboards->Cases Dashboard     | Cases Dashboard     |
-      | demo l3 investigator banking        | Dashboards->Detection Dashboard | Detection Dashboard |
-      | demo l3 investigator retail banking | Back Office->Exempted Customers | Exempted Customers  |
-      | demo l3 investigator retail banking | Back Office->Exempted Accounts  | Exempted Accounts   |
-      | demo l3 investigator retail banking | Dashboards->Alerts Dashboard    | Alerts Dashboard    |
-      | demo l3 investigator retail banking | Dashboards->Cases Dashboard     | Cases Dashboard     |
-      | demo l3 investigator retail banking | Dashboards->Detection Dashboard | Detection Dashboard |
+      | demo l3 investigator merchant        | Dashboards->Alerts Dashboard    | Alerts Dashboard    |
+      | demo l3 investigator merchant        | Dashboards->Cases Dashboard     | Cases Dashboard     |
+      | demo l3 investigator merchant        | Dashboards->Detection Dashboard | Detection Dashboard |
+      | demo l3 investigator private banking | Back Office->Exempted Customers | Exempted Customers  |
+      | demo l3 investigator private banking | Back Office->Exempted Accounts  | Exempted Accounts   |
+      | demo l3 investigator private banking | Dashboards->Alerts Dashboard    | Alerts Dashboard    |
+      | demo l3 investigator private banking | Dashboards->Cases Dashboard     | Cases Dashboard     |
+      | demo l3 investigator private banking | Dashboards->Detection Dashboard | Detection Dashboard |
+      | demo l3 investigator retail banking  | Back Office->Exempted Customers | Exempted Customers  |
+      | demo l3 investigator retail banking  | Back Office->Exempted Accounts  | Exempted Accounts   |
+      | demo l3 investigator retail banking  | Dashboards->Alerts Dashboard    | Alerts Dashboard    |
+      | demo l3 investigator retail banking  | Dashboards->Cases Dashboard     | Cases Dashboard     |
+      | demo l3 investigator retail banking  | Dashboards->Detection Dashboard | Detection Dashboard |
 
     @EBE000407-209
     @MenuCheckForL3Profiles_L3SeniorInvestigator

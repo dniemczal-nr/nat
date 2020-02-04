@@ -14,6 +14,7 @@ public class EIMInvestigatorUserGuidePage extends CommonNetRevealPage<EIMInvesti
         driver.switchTo().window(tabs2.get(1));
         String getURL = driver.getCurrentUrl();
         boolean isPdfInUrl = getURL.contains("EIM%20Investigator%20UI%20Guide%20APPS%205.0.pdf");
+        driver.close();
         driver.switchTo().window(tabs2.get(0));
         return isPdfInUrl;
     }
