@@ -1,6 +1,5 @@
 #mvn clean verify -Dtags="@TESTAUTOAI-320" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#mvn clean verify -Dtags="@TESTAUTOAI-330" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname="10.227.7.226"
 
 @GroupWork
 @NetReveal
@@ -292,6 +291,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @Dungeons&Dragons
   @TESTAUTOAI-329
   @AXAGC-330
+  @WF012
   @draft
   Scenario: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE Alert Analyst
     When I log into NetReveal as "test_coe_supervisor_l1"
@@ -321,6 +321,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @Dungeons&Dragons
   @TESTAUTOAI-332
   @AXAGC-331
+  @R-454
+  @WF013
   @draft
   Scenario: As a CoE Alert Supervisor L2 I want to assign/reassign the alert to CoE Alert Investigator
     When I log into NetReveal as "test_coe_supervisor_l2"
@@ -338,7 +340,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I search and select user "Coe Investigator" on Assign Alert workflow
     And I enter a comment "AT test" and submit on Action Comment section
     And I enter email address "centos@localhost.ld" and send a test message on Assign Alert workflow
-    #Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
     And I assert that first alert is assigned to user "test_coe_investigator" on All Alerts page
@@ -346,6 +348,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
+  @HappyNewSprint
   @Dungeons&Dragons
   @TESTAUTOAI-330
   @AXAGC-332
@@ -423,12 +426,3 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
-
-  @HappyNewSprint
-  @TESTAUTOAI-350
-  @AXAGC-508
-  Scenario: As a COE Analyst I need to have access to audit logs
-    When I log into NetReveal as "test_coe_analyst"
-    And I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"

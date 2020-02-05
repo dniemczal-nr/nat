@@ -726,14 +726,21 @@ public class StepDefs {
         List<String> keyWords = dataTable.asList(String.class);
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         List<String> checkNames = wlmAlertDetailsPage.getCheckNamesText();
-        assertThat(checkNames).containsAnyIn(keyWords);
+        for (String keyWord : keyWords) {
+            for (String checkName : checkNames) {
+                assertThat(checkName).contains(keyWord);
+            }
+        }
     }
 
     @Then("^I assert that REASON_GROUP column in ALERT_REASONS table contains \"(.*)\" in database$")
     public void iAssertThatReasonGroupColumnInAlertReasonTableContainsInDatabase(String keyWord) throws Exception {
         databaseOperations = new DatabaseOperations();
-        assertThat(databaseOperations.getReasonGroupFromAlertReasons(wlmAlertDetailsPage
-                .getAlertIdValueFromContainer())).contains(keyWord);
+        List<String> reasonGroups = databaseOperations.getReasonGroupFromAlertReasons(wlmAlertDetailsPage
+                .getAlertIdValueFromContainer());
+        for (String reasonGroup : reasonGroups) {
+            assertThat(reasonGroup).contains(keyWord);
+        }
     }
 
     @When("^I click ReopenL1 button on WLM Alert Details page$")

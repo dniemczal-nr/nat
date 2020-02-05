@@ -718,4 +718,12 @@ public class BackOfficeStepDefs {
         associatedPartiesDetailsPage.saveScoreInDataContainer(valueName);
         associatedPartiesDetailsPage.saveTracfinStatusInDataContainer();
     }
+
+    @When("^I go to details of policy that has all date fields filled on Policy Search page$")
+    public void iGoToDetailsOfPolicyThatHasAllDateFieldsFilledOnPolicySearchPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        policySearchPage = PolicySearchPage.initPolicySearchPage();
+        policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(
+                databaseOperations.getPolicyWithAllDateFieldsFilled());
+    }
 }
