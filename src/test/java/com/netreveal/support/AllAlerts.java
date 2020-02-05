@@ -6,6 +6,7 @@ public class AllAlerts {
     private String searchAlertId;
     private String dateFrom;
     private String partyType;
+    private String inactive;
 
     void setValues(String field, String value) {
         switch (field) {
@@ -23,6 +24,9 @@ public class AllAlerts {
                 break;
             case "Party Type":
                 partyType = value;
+                break;
+            case "Inactive":
+                inactive = value;
                 break;
             default:
                 break;
@@ -47,5 +51,9 @@ public class AllAlerts {
 
     public String getPartyType() {
         return partyType;
+    }
+
+    public String getInactive() {
+        return inactive;
     }
 }
