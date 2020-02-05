@@ -47,6 +47,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'FlagsAndTypes')]")
     private WebElement flagsAndTypesSubsectionExpander;
 
+    @FindBy(xpath = "//a[contains(@id,'Case_Flags')]")
+    private WebElement caseFlagssSubsectionExpander;
+
+    @FindBy(xpath = "//a[(@id,'PeopleAndDates')]/img[contains(@src,'minus.gif')]")
+    private WebElement peopleAndDateSubsectionMinus;
+
+    @FindBy(xpath = "//a[contains(@id,'FlagsAndTypes')/img[contains(@src,'minus.gif')]")
+    private WebElement flagsAndTypesSubsectionMinus;
+
+    @FindBy(xpath = "//a[contains(@id,'Case_Flags')/img[contains(@src,'minus.gif')]")
+    private WebElement caseFlagssSubsectionMinus;
+
     @FindBy(xpath = "//div[contains(@class,'SectionDivider')]/a[@id='BGL_EIM_OrganizationStructure']")
     private WebElement customerOrganisationStructureSubsectionExpander;
 
@@ -459,6 +471,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
      */
     public boolean verifyAlertProperties(Map<String, String> expectedData) throws Exception {
         changeToAlertManagementTab();
+        showAllAlertSubsections();
         boolean alertCorrect = true;
         for (String key : expectedData.keySet()) {
             switch (key.toLowerCase()) {
@@ -511,11 +524,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return alertCorrect;
     }
 
-    private boolean verifyAlertProperty(WebElement propertyType, String expectedValue) {
-        if (!propertyType.isDisplayed()) {
+    private void showAllAlertSubsections() {
+        if (!utils.isElementPresent(peopleAndDateSubsectionMinus)) {
             waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+        }
+        if (!utils.isElementPresent(flagsAndTypesSubsectionMinus)) {
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
         }
+        if (utils.isElementPresent(caseFlagssSubsectionMinus)) {
+            waits.waitForElementToBeClickableAndClick(caseFlagssSubsectionExpander);
+        }
+    }
+
+    private boolean verifyAlertProperty(WebElement propertyType, String expectedValue) {
+        waits.waitForElementVisibility(propertyType);
         return propertyType.getText().trim().equals(expectedValue);
     }
 
