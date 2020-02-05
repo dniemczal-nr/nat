@@ -176,7 +176,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    When I save alert identifier value for opened alert on WLM Alert Details page
+    When I save Excluded statuses for All Matches and Individual Score Details on WLM Alert Details page
+    And I save alert identifier value for opened alert on WLM Alert Details page
     Then I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Close button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
@@ -422,3 +423,12 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
+
+  @HappyNewSprint
+  @TESTAUTOAI-350
+  @AXAGC-508
+  Scenario: As a COE Analyst I need to have access to audit logs
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
