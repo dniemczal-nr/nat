@@ -169,7 +169,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(text(),'Current Alerts')]")
     private WebElement currentAlertsTab;
 
-    @FindBy(id = "EIM_CaseEntitiesRelatedAlerts_interactiveListTable_paginate")
+    @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_paginate")
     private WebElement previousNextButton;
 
     @FindBy(id = "EIM_CaseEntitiesSimilarCasestab")
@@ -214,6 +214,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "close":
             case "store as not suspicious":
             case "confirm suspicious":
+            case "link alert to current case":
                 element = commentField;
                 break;
             case "reopen":
@@ -343,6 +344,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 break;
             case "link an alert to the case":
                 if (utils.isElementPresent(linkAnAlertToTheCaseButton)) {
+                    return true;
+                }
+                break;
+            case "link alert to current case":
+                if (utils.isElementPresent(linkAlertToCurrentCaseButton)) {
                     return true;
                 }
                 break;
@@ -480,7 +486,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void searchAlertInStatusUsingSubsearcher(String status) {
-        waits.waitForElementVisibility(previousNextButton);
+        waits.waitForElementVisibility(previousNextButtonRelatedAlertsTab);
         waits.waitForElementVisibility(statusSubsearcher);
         statusSubsearcher.sendKeys(status);
         waits.waitForElementToBeClickableAndClick(statusSubsearcherArrow);
@@ -505,7 +511,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isAppropriateAlertIdPresent() {
-        waits.waitForElementVisibility(getHeader());
+        waits.waitForElementVisibility(previousNextButton);
         String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
