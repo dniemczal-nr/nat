@@ -35,6 +35,7 @@ Feature: L2 Investigator, create alert, create case, suspicious fact analysis, S
       | Description       | AutoTest - Link Automated Alert to New Case |
       | Type/Sub-Type     | UAR - Other Department                      |
       | Organization Unit | Commercial                                  |
+      | Category          | CAF                                         |
     Then The case is created and I am on alert details page
     And I am on Main Menu
     And I am logging out

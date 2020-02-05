@@ -31,10 +31,11 @@ Feature: Complex flag change for cases
       | Name          | Test                    |
       | Description   | AutoTest                |
       | Type/Sub-Type | UAR - External Triggers |
+      | Category      | CAF                     |
     Then The case is created and I am on alert details page
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "Test L2 Investigator"
+    When I log into NetReveal as "demo eim case investigator bgl"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
@@ -50,17 +51,17 @@ Feature: Complex flag change for cases
     Then I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Complex flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag  |
-      | Comment     | changed to Y         |
-      | PerformedBy | Test L2 Investigator |
-      | FromStatus  | Under Investigation  |
-      | ToStatus    | Under Investigation  |
+      | Action      | Update Complex Flag                     |
+      | Comment     | changed to Y                            |
+      | PerformedBy | Demo BGL role EIM Case Investigator BGL |
+      | FromStatus  | Under Investigation                     |
+      | ToStatus    | Under Investigation                     |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag  |
-      | Comment     | changed to N         |
-      | PerformedBy | Test L2 Investigator |
-      | FromStatus  | Under Investigation  |
-      | ToStatus    | Under Investigation  |
+      | Action      | Update Complex Flag                     |
+      | Comment     | changed to N                            |
+      | PerformedBy | Demo BGL role EIM Case Investigator BGL |
+      | FromStatus  | Under Investigation                     |
+      | ToStatus    | Under Investigation                     |
     And I am on Main Menu
     And I am logging out
 
@@ -83,21 +84,22 @@ Feature: Complex flag change for cases
       | Name          | Test                    |
       | Description   | AutoTest                |
       | Type/Sub-Type | UAR - External Triggers |
+      | Category      | CAF                     |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Analyse action button
-    And I am on Search User Page and I select "Demo BGL group L2 Investigator Commercial"
+    And I am on Search User Page and I select "admin lastname"
     And I provide reason and comment and click save button:
       | Reason  | Suspicious |
       | Comment | AutoTest   |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "Test L2 Investigator"
+    When I log into NetReveal as "demo eim case investigator bgl"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
     And I am on All Cases Page and I filter the list with Status "Suspicious Facts Analysis"
-    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL group L2"
+    And I am on All Cases Page and I filter the list with user Assignee "admin lastname"
     Then I am on All Cases Page and I select the first not locked case from the list
     And I am on Case Details Page and I assert that Complex flag change is not available
     When I am on Case Details Page and I click Assign to me action button
@@ -108,17 +110,17 @@ Feature: Complex flag change for cases
     Then I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Complex flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag       |
-      | Comment     | changed to Y              |
-      | PerformedBy | Test L2 Investigator      |
-      | FromStatus  | Suspicious Facts Analysis |
-      | ToStatus    | Suspicious Facts Analysis |
+      | Action      | Update Complex Flag                     |
+      | Comment     | changed to Y                            |
+      | PerformedBy | Demo BGL role EIM Case Investigator BGL |
+      | FromStatus  | Suspicious Facts Analysis               |
+      | ToStatus    | Suspicious Facts Analysis               |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag       |
-      | Comment     | changed to N              |
-      | PerformedBy | Test L2 Investigator      |
-      | FromStatus  | Suspicious Facts Analysis |
-      | ToStatus    | Suspicious Facts Analysis |
+      | Action      | Update Complex Flag                     |
+      | Comment     | changed to N                            |
+      | PerformedBy | Demo BGL role EIM Case Investigator BGL |
+      | FromStatus  | Suspicious Facts Analysis               |
+      | ToStatus    | Suspicious Facts Analysis               |
     And I am on Main Menu
     And I am logging out
 
@@ -141,6 +143,7 @@ Feature: Complex flag change for cases
       | Name          | Test                    |
       | Description   | AutoTest                |
       | Type/Sub-Type | UAR - External Triggers |
+      | Category      | CAF                     |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Request For Info action button
@@ -149,7 +152,7 @@ Feature: Complex flag change for cases
       | Comment | AutoTest                      |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "Test L2 Investigator"
+    When I log into NetReveal as "demo eim case investigator bgl"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
@@ -165,17 +168,17 @@ Feature: Complex flag change for cases
     Then I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Complex flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag  |
-      | Comment     | changed to Y         |
-      | PerformedBy | Test L2 Investigator |
-      | FromStatus  | Awaiting Information |
-      | ToStatus    | Awaiting Information |
+      | Action      | Update Complex Flag                     |
+      | Comment     | changed to Y                            |
+      | PerformedBy | Demo BGL role EIM Case Investigator BGL |
+      | FromStatus  | Awaiting Information                    |
+      | ToStatus    | Awaiting Information                    |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag  |
-      | Comment     | changed to N         |
-      | PerformedBy | Test L2 Investigator |
-      | FromStatus  | Awaiting Information |
-      | ToStatus    | Awaiting Information |
+      | Action      | Update Complex Flag                     |
+      | Comment     | changed to N                            |
+      | PerformedBy | Demo BGL role EIM Case Investigator BGL |
+      | FromStatus  | Awaiting Information                    |
+      | ToStatus    | Awaiting Information                    |
     And I am on Main Menu
     And I am logging out
 
@@ -198,6 +201,7 @@ Feature: Complex flag change for cases
       | Name          | Test                    |
       | Description   | AutoTest                |
       | Type/Sub-Type | UAR - External Triggers |
+      | Category      | CAF                     |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Analyse action button
@@ -257,6 +261,7 @@ Feature: Complex flag change for cases
       | Name          | Test                    |
       | Description   | AutoTest                |
       | Type/Sub-Type | UAR - External Triggers |
+      | Category      | CAF                     |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Analyse action button
@@ -278,7 +283,7 @@ Feature: Complex flag change for cases
     And I am on Case Details Page and I click File action button
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "Test L2 Investigator"
+    When I log into NetReveal as "demo eim case investigator bgl"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
@@ -294,17 +299,17 @@ Feature: Complex flag change for cases
     Then I am on Case Details page and I see success label
     And I am on Case Details page and I assert that Complex flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag  |
-      | Comment     | changed to Y         |
-      | PerformedBy | Test L2 Investigator |
-      | FromStatus  | SAR Ready            |
-      | ToStatus    | SAR Ready            |
+      | Action      | Update Complex Flag                     |
+      | Comment     | changed to Y                            |
+      | PerformedBy | Demo BGL role EIM Case Investigator BGL |
+      | FromStatus  | SAR Ready                               |
+      | ToStatus    | SAR Ready                               |
     And I assert that action is visible in case audit log and has correct data:
-      | Action      | Update Complex Flag  |
-      | Comment     | changed to N         |
-      | PerformedBy | Test L2 Investigator |
-      | FromStatus  | SAR Ready            |
-      | ToStatus    | SAR Ready            |
+      | Action      | Update Complex Flag                     |
+      | Comment     | changed to N                            |
+      | PerformedBy | Demo BGL role EIM Case Investigator BGL |
+      | FromStatus  | SAR Ready                               |
+      | ToStatus    | SAR Ready                               |
     And I am on Main Menu
     And I am logging out
 
@@ -327,6 +332,7 @@ Feature: Complex flag change for cases
       | Name          | Test                    |
       | Description   | AutoTest                |
       | Type/Sub-Type | UAR - External Triggers |
+      | Category      | CAF                     |
     Then The case is created and I am on alert details page
     And I am on Alert Details Page and I go to attached case
     And I am on Case Details page and I click 4EYE Action Button

@@ -447,7 +447,7 @@ public class StepDefs {
                 break;
             case "demo.l2supportretailbanking":
             case "l2_support_retail_banking":
-            case "demo l2 support retail baning":
+            case "demo l2 support retail banking":
                 loginPage.loginToNetReveal(Config.getUserDataDemoL2SupportRetailBankingUsername(),
                         Config.getUserDataDemoUsersPassword());
                 break;

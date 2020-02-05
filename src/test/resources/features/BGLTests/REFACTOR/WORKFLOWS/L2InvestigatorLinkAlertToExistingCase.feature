@@ -41,6 +41,7 @@ Feature: L2 Investigator - Link Alert To Existing Case
       | Name          | Test                     |
       | Description   | AutoTest - Existing Case |
       | Type/Sub-Type | UAR - External Triggers  |
+      | Category      | CAF                      |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -86,6 +87,7 @@ Feature: L2 Investigator - Link Alert To Existing Case
       | Name          | Test                     |
       | Description   | AutoTest - Existing Case |
       | Type/Sub-Type | UAR - External Triggers  |
+      | Category      | CAF                      |
     Then The case is created and I am on alert details page
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"

@@ -36,6 +36,7 @@ Feature: EBE000407-136
       | field       | value    |
       | Name        | AutoTest |
       | Description | AutoTest |
+      | Category    | CAF      |
     Then The case is created and I am on alert details page
     And I note alert ID as "alert A"
     When I am on Main Menu
@@ -54,6 +55,7 @@ Feature: EBE000407-136
       | field       | value    |
       | Name        | AutoTest |
       | Description | AutoTest |
+      | Category    | CAF      |
     Then The case is created and I am on alert details page
     And I note alert ID as "alert B"
     When I am on Main Menu

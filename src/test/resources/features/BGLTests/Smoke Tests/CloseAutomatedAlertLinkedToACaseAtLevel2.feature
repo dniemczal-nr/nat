@@ -2,7 +2,6 @@
 
 @CloseAutomatedAlertLinkedToACaseAtLevel2
 
-@WORKFLOWS
 @todo
   #todo: wkow - sprawdzić czy działa / poprawić albo wywalić jeśłi jest duplikatem WF
 

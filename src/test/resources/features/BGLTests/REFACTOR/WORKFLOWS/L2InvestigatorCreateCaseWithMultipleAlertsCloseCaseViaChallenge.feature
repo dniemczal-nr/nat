@@ -98,6 +98,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Name          | Test                             |
       | Description   | Link Automated Alert to New Case |
       | Type/Sub-Type | CA - Sensitive                   |
+      | Category      | CAF                              |
     Then The case is created and I am on alert details page
     And I assert that the alert properties are correct:
       | Status        | Linked                                    |
@@ -188,6 +189,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Name          | Test                             |
       | Description   | Link Automated Alert to New Case |
       | Type/Sub-Type | CA - Sensitive                   |
+      | Category      | CAF                              |
     Then The case is created and I am on alert details page
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -245,6 +247,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Name          | Test                             |
       | Description   | Link Automated Alert to New Case |
       | Type/Sub-Type | CA - Sensitive                   |
+      | Category      | CAF                              |
     Then The case is created and I am on alert details page
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -320,6 +323,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Name          | Test                             |
       | Description   | Link Automated Alert to New Case |
       | Type/Sub-Type | CA - Sensitive                   |
+      | Category      | CAF                              |
     Then The case is created and I am on alert details page
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
@@ -424,6 +428,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Name          | Test                             |
       | Description   | Link Automated Alert to New Case |
       | Type/Sub-Type | CA - Sensitive                   |
+      | Category      | CAF                              |
     Then The case is created and I am on alert details page
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"

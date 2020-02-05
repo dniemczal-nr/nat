@@ -42,6 +42,7 @@ Feature: L2 Investigator - Link Alert To New Case
       | Name          | Test                              |
       | Description   | AutoTest - Link alert to new case |
       | Type/Sub-Type | UAR - External Triggers           |
+      | Category      | CAF                               |
     Then The case is created and I am on alert details page
     And I assert that the alert properties are correct:
       | status        | Linked                                    |
@@ -80,6 +81,7 @@ Feature: L2 Investigator - Link Alert To New Case
       | Name          | Test                              |
       | Description   | AutoTest - Link alert to new case |
       | Type/Sub-Type | CA - Non Sensitive                |
+      | Category      | CAF                               |
     Then The case is created and I am on alert details page
     And I assert that the alert properties are correct:
       | status        | Linked                                    |
@@ -118,6 +120,7 @@ Feature: L2 Investigator - Link Alert To New Case
       | Name          | Test                              |
       | Description   | AutoTest - Link alert to new case |
       | Type/Sub-Type | UAR - External Triggers           |
+      | Category      | CAF                               |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     Then I am on Case Details Page and I assert that case branch is the same as alerts

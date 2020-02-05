@@ -20,7 +20,6 @@ Feature: L2 Investigator X, check alert properties , create case, suspicious fac
       | Type/sub-type | CA - Sensitive       |
       | Status        | Escalated            |
 
-
   Scenario: L2 Investigator X -  create case, suspicious fact analyst to Y, L2 Investigator Y - rework to X
     When I log into NetReveal as "l2_investigator_commercial"
     And At Home Page I switch to "New Escalated Automated Alerts L2" tab
@@ -31,6 +30,7 @@ Feature: L2 Investigator X, check alert properties , create case, suspicious fac
       | Name          | Test                                        |
       | Description   | AutoTest - Link Automated Alert to New Case |
       | Type/Sub-Type | CA - Sensitive                              |
+      | Category      | CAF                                         |
     Then The case is created and I am on alert details page
     And I assert that the alert properties are correct:
       | Status        | Linked                                    |
@@ -74,9 +74,9 @@ Feature: L2 Investigator X, check alert properties , create case, suspicious fac
       | Reason  | Suspicious                     |
       | Comment | Suspicious Facts Analysis Test |
     Then I assert that New Case properties are correct:
-      | Assigned To   |  Demo BGL role EIM Case Investigator BGL      |
-      | Status        | Suspicious Facts Analysis |
-      | Type/Sub-Type | CA - Sensitive        |
+      | Assigned To   | Demo BGL role EIM Case Investigator BGL |
+      | Status        | Suspicious Facts Analysis               |
+      | Type/Sub-Type | CA - Sensitive                          |
     And I am on case details page and  assert that linked alerts properties are correct:
       | Status        | Linked               |
       | Assigned to   |  Demo BGL role EIM Case Investigator BGL |

@@ -31,7 +31,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Priority_WithStyle_RO_v32 ')]")
     private WebElement alertPriority;
 
-    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__OrgUnit_RO_v32 ')]")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__OrgUnit_RO_v32 ')]"
+            + "| //span/select[contains(@id, 'ORGUNIT_ID')]/option[contains(@selected,'selected')]")
     private WebElement alertOrgUnit;
 
     @FindBy(id = "AML__ManualAlertDetails_v32__ORGUNIT_ID")
@@ -40,12 +41,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32')]")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
+    @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]")
     private WebElement peopleAndDateSubsectionExpander;
 
-    @FindBy(xpath = "//div[contains(@class,'SectionDivider')]/a[@id='F_AML_FlagsAndTypes'"
-            + " or @id='AML__iAlertDetails_ManualAlert_FlagsAndTypes']"
-            + "/img[contains(@class,'SectionDivider')]")
+    @FindBy(xpath = "//a[contains(@id,'FlagsAndTypes')]")
     private WebElement flagsAndTypesSubsectionExpander;
 
     @FindBy(xpath = "//div[contains(@class,'SectionDivider')]/a[@id='BGL_EIM_OrganizationStructure']")
@@ -270,7 +269,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean verifyNewAlertProperties(Map<String, String> map) {
         waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
-        waits.waitForElementVisibility(alertAssignee);
+        waits.waitForElementVisibility(alertAssignee,300);
         return alertStatus.getText().equals(map.get("status"))
                 && alertAssignee.getText().equals(map.get("assignedTo"));
     }
@@ -513,15 +512,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     private boolean verifyAlertProperty(WebElement propertyType, String expectedValue) {
-        try {
-            waits.waitForElementVisibility(propertyType, 1);
-        } catch (Exception e) {
+        if (!propertyType.isDisplayed()) {
             waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
-            waits.waitForElementVisibility(alertAssignee);
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
-            waits.waitForElementVisibility(alertFsFlag);
         }
-        waits.waitForElementVisibility(propertyType);
         return propertyType.getText().trim().equals(expectedValue);
     }
 

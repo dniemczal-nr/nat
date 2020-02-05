@@ -31,6 +31,7 @@ Feature: Fiscal flag change for cases
       | Name          | Test                    |
       | Description   | AutoTest                |
       | Type/Sub-Type | UAR - External Triggers |
+      | Category    | CAF                     |
     Then The case is created and I am on alert details page
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details Page and I click Analyse action button
@@ -40,7 +41,7 @@ Feature: Fiscal flag change for cases
       | Comment | AutoTest   |
     And I am on Main Menu
     And I am logging out
-    When I log into NetReveal as "Test L2 Investigator"
+    When I log into NetReveal as "demo eim case investigator bgl"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases

@@ -33,6 +33,7 @@ Feature: L2 Investigator, case creation, RFI, info result, 4 eyes --> L2 Senior 
       | Description       | L2InvestigatorCreateCaseRfi4EyesL2SeniorInvestigatorClose |
       | Type/Sub-Type     | CA - Sensitive                                            |
       | Organization Unit | Commercial                                                |
+      | Category          | CAF                                                       |
     Then The case is created and I am on alert details page
     And I assert that the alert properties are correct:
       | Status        | Linked                                    |
@@ -138,6 +139,7 @@ Feature: L2 Investigator, case creation, RFI, info result, 4 eyes --> L2 Senior 
       | Description       | L2InvestigatorCreateCaseRfi4EyesL2SeniorInvestigatorClose |
       | Type/Sub-Type     | CA - Sensitive                                            |
       | Organization Unit | Commercial                                                |
+      | Category          | CAF                                                       |
     Then The case is created and I am on alert details page
     And I am on Alert Details Page and I go to attached case
     And I am on case details page and select "Request for Info" button
@@ -203,6 +205,7 @@ Feature: L2 Investigator, case creation, RFI, info result, 4 eyes --> L2 Senior 
       | Description       | L2InvestigatorCreateCaseRfi4EyesL2SeniorInvestigatorClose |
       | Type/Sub-Type     | CA - Sensitive                                            |
       | Organization Unit | Commercial                                                |
+      | Category          | CAF                                                       |
     Then The case is created and I am on alert details page
     And I am on Alert Details Page and I go to attached case
     And I am on case details page and select "Request for Info" button

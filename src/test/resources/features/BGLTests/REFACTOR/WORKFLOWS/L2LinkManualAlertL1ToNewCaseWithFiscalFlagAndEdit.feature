@@ -44,6 +44,7 @@ Feature: L2, link manual alert (L1) with fiscal flag to new case, edit alert/cas
       | Description       | AutoTest - Link alert to new case |
       | Type/Sub-Type     | CA - Non Sensitive                |
       | Organization Unit | Commercial                        |
+      | Category          | CAF                               |
     Then The case is created and I am on alert details page
     And I assert that the alert properties are correct:
       | status        | Linked                                    |

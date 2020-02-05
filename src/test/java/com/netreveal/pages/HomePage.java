@@ -295,7 +295,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 //ignore exception - the list has alerts and search can proceed
             }
             try {
-                waits.waitForElementInvisibility(load, 1000);
+                waits.waitForElementInvisibility(load, 1500);
                 WebElement tableBody = contextDiv.findElement(By.xpath(".//table[contains(@id,'_listTable')]"));
             } catch (Exception e) {
                 //indicate if elements are already loaded, if not start over

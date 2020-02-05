@@ -2,7 +2,6 @@
 
 @CloseReportedManualAlertLinkedToACaseAtLevel2
 
-@WORKFLOWS
 @todo
   #todo: wkow - spradzić czy działa i pooprawić - SPRAWDZIC Z POZOSTALYMI WF żeby nie duplikować -mozę się przydać do czegoś innego częśc z ego
 

@@ -31,6 +31,7 @@ Feature: Check do flags not change on Link To New case action
       | field       | value                   |
       | Name        | Test                    |
       | Description | AutoTest - EBE000407-68 |
+      | Category    | CAF                     |
     Then The case is created and I am on case details page
     And I am on Case Details page and select the first alert from Current Alerts tab
     Then I assert that action is not visible in audit log:
