@@ -468,13 +468,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.selectElementByVisibleText(typeSubTypeDropDownSelect, type);
     }
 
-    public boolean theAlertStatusIs(String id, String status) throws Exception {
+    public String theAlertStatusIs(String id) throws Exception {
         if (id.toLowerCase().equals("saved")) {
             id = scenarioDataContainer.getValue(alertId);
         }
-        return utils.isElementPresent(By.xpath("//a[contains(text(),\"" + id + "\")]"
+        return driver.findElement(By.xpath("//a[contains(text()," + id + ")]"
                 + "/parent::td"
-                + "/following-sibling::td[@class=\" STATUS_CODE\" and contains(text(),\"" + status + "\")]"));
+                + "/following-sibling::td[@class=' STATUS_RESOURCE_KEY')]")).getText();
     }
 
     public void chooseView(String viewType) {
@@ -532,12 +532,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isWorkflowActionSuccessPresent() {
-        try {
-            waits.waitForElementVisibility(workflowActionSuccess);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        utils.isElementPresent(statusOfWorkflowAction);
+        return statusOfWorkflowAction.getAttribute("class");
     }
 
     public void iOpenAlertDetailsForAlertWithId(String alertId) {
@@ -681,11 +677,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertStatus, firstAlertStatus);
     }
 
-    public boolean isSavedAlertStatusUnchanged() {
+    public String getActualStatusOfAlertFromFirstRow() {
         waits.waitForElementVisibility(statusOfAlertFromFirstRow);
-        String actualAlertStatus = statusOfAlertFromFirstRow.getText();
-        String savedAlertStatus = (ScenarioDataContainer.Property.alertStatus).toString();
-        return actualAlertStatus.equals(savedAlertStatus);
+        return statusOfAlertFromFirstRow.getText();
     }
 
     public String getUserAssignedToAlert() {
