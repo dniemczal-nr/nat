@@ -9,6 +9,7 @@ import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
+import com.netreveal.pages.workflows.reopenAlert.ReopenAlertSelectReasonAndCommentPage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -47,6 +48,7 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private OperationCaseDetailsPage operationCaseDetailsPage;
+    private ReopenAlertSelectReasonAndCommentPage reopenAlertSelectReasonAndCommentPage;
     private SearchCasePage searchCasePage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
@@ -753,5 +755,12 @@ public class StepDefs {
     public void iClickReopenLButtonOnWLMAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.clickReopenL2Button();
+    }
+
+    @When("^I click Save button on Action Comment Section in reopen workflow$")
+    public void iClickSaveButtonOnActionCommentSectionInReopenWorkflow() {
+        reopenAlertSelectReasonAndCommentPage =
+                ReopenAlertSelectReasonAndCommentPage.initReopenAlertSelectReasonAndCommentPage();
+        reopenAlertSelectReasonAndCommentPage.clickSaveButton();
     }
 }

@@ -157,10 +157,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')])[1]")
     private WebElement assignedToFromFirstRow;
 
-    @FindBy(xpath = "//span[@class='pairRight fieldspan_EIM_SearchAlertActiveInactive ']")
+    @FindBy(xpath = "//span[@class='pairRight fieldspan_INS_SearchAlertActiveInactive ']//select")
     private WebElement activeInactiveDropdown;
 
-    @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
+    @FindBy(id = "INS_AlertsSearch__STATUS_ID")
     private WebElement inactiveSubDropdown;
 
     public void clickSearch() {

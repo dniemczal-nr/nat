@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-320" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TESTAUTOAI-330-test" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname="10.227.7.226"
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -367,7 +367,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
 
   @EnterTheDragon
   @Dungeons&Dragons
-  @TESTAUTOAI-330-test
+  @TESTAUTOAI-330
   @AXAGC-332
   Scenario: As a COE Supervisor L1 I want to reopen alert (Closed -> New) so it can go to queue of COE Alert Analyst
     When I log into NetReveal as "test_coe_supervisor_l1"
@@ -383,7 +383,9 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click ReopenL1 button on WLM Alert Details page
-    Then I assert that status of the alert is "New" on WLM Alert Details page
+    And I click Save button on Action Comment Section in reopen workflow
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "New" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
@@ -395,7 +397,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I save alert identifier value for opened alert on WLM Alert Details page
     Then I assert that status of the alert is "New" on WLM Alert Details page
@@ -423,6 +424,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click ReopenL2 button on WLM Alert Details page
-    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
+    And I click Save button on Action Comment Section in reopen workflow
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
