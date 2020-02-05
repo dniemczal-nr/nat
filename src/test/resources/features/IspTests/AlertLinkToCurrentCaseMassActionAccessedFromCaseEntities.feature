@@ -15,7 +15,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
   @AML_ALERT_WORKFLOW_ACTION_21
     @AML_ALERT_WORKFLOW_ACTION_21_WITH_PERMISSION
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user with permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first available case on All Cases Page
@@ -39,7 +39,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
   @AML_ALERT_WORKFLOW_ACTION_21
     @AML_ALERT_WORKFLOW_ACTION_21_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user without permissions
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first available case on All Cases Page
@@ -55,7 +55,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
       | quality_assurance       |
       | quality_assurance_local |
 
-    
+
   @AML_ALERT_WORKFLOW_ACTION_21
     @AML_ALERT_WORKFLOW_ACTION_21_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user without permissions - business group
