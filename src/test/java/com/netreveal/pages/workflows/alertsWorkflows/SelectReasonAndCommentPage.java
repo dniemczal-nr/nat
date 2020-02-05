@@ -1,12 +1,15 @@
-package com.netreveal.pages.workflows.assignAlert;
+package com.netreveal.pages.workflows.alertsWorkflows;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class AssignAlertSelectReasonAndCommentPage extends CommonNetRevealPage<AssignAlertSelectReasonAndCommentPage> {
-    public static AssignAlertSelectReasonAndCommentPage initAssignAlertSelectReasonAndCommentPage() {
-        return new AssignAlertSelectReasonAndCommentPage().get();
+/**
+ * This class is used in workflow screens for assigning and reopening alerts.
+ */
+public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReasonAndCommentPage> {
+    public static SelectReasonAndCommentPage initSelectReasonAndCommentPage() {
+        return new SelectReasonAndCommentPage().get();
     }
 
     @FindBy (xpath = "//textarea['EIM_ReasonAndCommentEdit']")
@@ -21,5 +24,9 @@ public class AssignAlertSelectReasonAndCommentPage extends CommonNetRevealPage<A
 
         waits.waitForElementVisibility(saveButton);
         saveButton.click();
+    }
+
+    public void clickSaveButton() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

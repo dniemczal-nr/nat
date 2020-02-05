@@ -5,11 +5,10 @@ import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.other.*;
-import com.netreveal.pages.workflows.assignAlert.AssignAlertFindUserPage;
-import com.netreveal.pages.workflows.assignAlert.AssignAlertSelectReasonAndCommentPage;
-import com.netreveal.pages.workflows.assignAlert.AssignAlertSendEmailPage;
+import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
+import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
+import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
-import com.netreveal.pages.workflows.reopenAlert.ReopenAlertSelectReasonAndCommentPage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -33,7 +32,6 @@ import static com.util.Config.getLoginURL;
 public class StepDefs {
     private AllCasesPage allCasesPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
-    private AssignAlertSelectReasonAndCommentPage assignAlertSelectReasonAndCommentPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private CaseDetailsPage caseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
@@ -48,8 +46,8 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private OperationCaseDetailsPage operationCaseDetailsPage;
-    private ReopenAlertSelectReasonAndCommentPage reopenAlertSelectReasonAndCommentPage;
     private SearchCasePage searchCasePage;
+    private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SimpleSupport simpleSupport;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
@@ -501,9 +499,8 @@ public class StepDefs {
 
     @When("^I enter a comment \"(.*)\" and submit on Action Comment section$")
     public void iEnterACommentAndSubmitOnActionCommentSection(String text) {
-        assignAlertSelectReasonAndCommentPage =
-                AssignAlertSelectReasonAndCommentPage.initAssignAlertSelectReasonAndCommentPage();
-        assignAlertSelectReasonAndCommentPage.enterCommentAndClickSaveButton(text);
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.enterCommentAndClickSaveButton(text);
     }
 
     @When("^I enter email address \"(.*)\" and send a test message on Assign Alert workflow$")
@@ -759,8 +756,7 @@ public class StepDefs {
 
     @When("^I click Save button on Action Comment Section in reopen workflow$")
     public void iClickSaveButtonOnActionCommentSectionInReopenWorkflow() {
-        reopenAlertSelectReasonAndCommentPage =
-                ReopenAlertSelectReasonAndCommentPage.initReopenAlertSelectReasonAndCommentPage();
-        reopenAlertSelectReasonAndCommentPage.clickSaveButton();
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.clickSaveButton();
     }
 }

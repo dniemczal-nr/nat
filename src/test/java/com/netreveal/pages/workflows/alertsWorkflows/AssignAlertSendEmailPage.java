@@ -1,4 +1,4 @@
-package com.netreveal.pages.workflows.assignAlert;
+package com.netreveal.pages.workflows.alertsWorkflows;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;
