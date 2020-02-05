@@ -214,7 +214,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                             utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
                             break;
                         case "Inactive":
-                            waits.waitForElementVisibility(activeInactiveDropdown);
+                            waits.waitForElementToBeClickableAndClick(activeInactiveDropdown);
                             utils.selectElementByVisibleText(activeInactiveDropdown, "Inactive");
                             utils.selectElementByVisibleText(inactiveSubDropdown, allAlerts.getInactive());
                             break;
