@@ -18,15 +18,15 @@ Feature: Changes on the screen My Active Alerts
   @FromAXAWithLove
   @TESTAUTOAI-317
   @AXAGC-187
-  Scenario:
+  Scenario: Checking correct display of dropdowns and added fields on My Alerts page
     When I open menu item: "My Work->My Alerts->My Active Alerts"
     Then I assert that the screen ID of the page contains: "INS__iMyAlertsSearch"
     And I assert that dropdown contains option with text on My Alerts page
-      | drop down name              | drop down option |
-      | Create New Case             | AML - Insurance  |
-      | Create New Alert            | AML - Insurance  |
-      | Type/Sub-Type               | AML - Insurance  |
-      | Link alert(s) to a new case | AML - Insurance  |
+      | dropdown name               | dropdown option |
+      | Create New Case             | AML - Insurance |
+      | Create New Alert            | AML - Insurance |
+      | Type/Sub-Type               | AML - Insurance |
+      | Link alert(s) to a new case | AML - Insurance |
     When I select "Insurance" view on My Alerts page
     Then I assert that fields on My Alerts page are:
       | Policy ID:          |
