@@ -163,6 +163,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "INS_AlertsSearch__STATUS_ID")
     private WebElement inactiveSubDropdown;
 
+    @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
+    private WebElement statusOfWorkflowAction;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -542,7 +545,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(assignButton);
     }
 
-    public boolean isWorkflowActionSuccessPresent() {
+    public String getStatusOfWorkflowAction() {
         utils.isElementPresent(statusOfWorkflowAction);
         return statusOfWorkflowAction.getAttribute("class");
     }
