@@ -8,6 +8,7 @@ import com.netreveal.pages.other.AlertEntitiesPage;
 import com.netreveal.pages.other.AlertsComparisonPage;
 import com.netreveal.pages.other.OperationAlertDetailsPage;
 import com.netreveal.support.DatabaseOperations;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
@@ -144,7 +145,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that the alert with ID \"(.*)\" is in the list with status \"(.*)\"$")
     public void iAssertThatTheAlertWithIdIsInTheListWithStatus(String alertId, String status) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.theAlertStatusIs(alertId, status)).isTrue();
+        assertThat(allAlertsPage.theAlertStatusIs(alertId)).isEqualTo(status);
     }
 
     @When("^I open first available alert$")
@@ -168,6 +169,7 @@ public class GroupWorkStepDefs {
 
     @Then("^I assert that workflow action is completed successfully on All Alerts page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnAllAlertsPage() {
+        assertThat(allAlertsPage.isWorkflowActionSuccessPresent()).isEqualTo("success");
         assertThat(allAlertsPage.isWorkflowActionSuccessPresent()).isTrue();
     }
 
@@ -497,7 +499,8 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField("saved");
         allAlertsPage.clickSearch();
-        assertThat(allAlertsPage.isSavedAlertStatusUnchanged()).isTrue();
+        assertThat(allAlertsPage.getActualStatusOfAlertFromFirstRow())
+                .isEqualTo(ScenarioDataContainer.Property.alertStatus.toString());
     }
 
     @Then("^I assert that first alert is assigned to user \"(.*)\" on All Alerts page$")

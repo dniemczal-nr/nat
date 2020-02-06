@@ -16,7 +16,7 @@ Feature: Filtering alerts by party type on All Alerts screen
   @FromAXAWithLove
   @AXAGC-3
   @TESTAUTOAI-288
-  Scenario:
+  Scenario: Filtering alerts by party type (Corporate and Personal) on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

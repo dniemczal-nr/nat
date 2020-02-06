@@ -17,7 +17,7 @@ Feature: Tests changes for Alert Details -> Policy Details
   @FromAXAWithLove
   @TESTAUTOAI-304
   @AXAGC-187
-  Scenario:
+  Scenario: Checking correct display of tabs, dropdowns, dates format for Policy Details screen
     When I open menu item: "Back Office->Policies"
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
     When I go to details of policy that has all date fields filled on Policy Search page
@@ -26,16 +26,16 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Policy Details              |
       | Policy Intermediary Details |
     And I assert that dropdown contains option with text on Policy Details page
-      | drop down name   | drop down option |
-      | Create New Case  | AML - Insurance  |
-      | Create New Alert | AML - Insurance  |
+      | dropdown name    | dropdown option |
+      | Create New Case  | AML - Insurance |
+      | Create New Alert | AML - Insurance |
     And I assert that dropdown does not contain option with text on Policy Details page
-      | drop down name             | drop down option |
-      | Go back to Alert->Subjects | Counterparties   |
-      | Go back to Alert->Entities | Cards            |
-      | Go back to Alert->Entities | Accounts         |
-      | Go back to Alert->Entities | Transactions     |
-      | Go back to Alert->Entities | CB Transactions  |
+      | dropdown name              | dropdown option |
+      | Go back to Alert->Subjects | Counterparties  |
+      | Go back to Alert->Entities | Cards           |
+      | Go back to Alert->Entities | Accounts        |
+      | Go back to Alert->Entities | Transactions    |
+      | Go back to Alert->Entities | CB Transactions |
     And I assert that field Primary Customer ID has a hyperlink as value on Policy Details page
     And I assert that for below fields dates are in format DD/MM/YYYY:
       | Surrender Date:                 |
@@ -53,7 +53,7 @@ Feature: Tests changes for Alert Details -> Policy Details
   @FromAXAWithLove
   @TESTAUTOAI-305
   @AXAGC-187
-  Scenario:
+  Scenario: Checking if Policy Intermediary Details is a second tab in order and if Intermediary Institution Name has a hyperlink as value
     When I open menu item: "Back Office->Policies"
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
     When I go to details of policy that has also intermediary institution linked on Policy Search page
@@ -80,7 +80,7 @@ Feature: Tests changes for Alert Details -> Policy Details
   @TESTAUTOAI-306
   @AXAGC-187
   @AXAGC-303
-  Scenario:
+  Scenario: Checking placement of sections, tabs. Checking if Hint field contains correct text on Policy Details page
     When I open menu item: "Back Office->Policies"
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
     When I go to details of policy from first row on Policy Search page
@@ -102,7 +102,7 @@ Feature: Tests changes for Alert Details -> Policy Details
   @FromAXAWithLove
   @TESTAUTOAI-307
   @AXAGC-187
-  Scenario:
+  Scenario: Checking placement order for Operations List section, presence of Policy Operations section and is Operation ID displayed as link on Policy Details Page
     When I open menu item: "Back Office->Policies"
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
     When I go to details of policy that is linked to operation on Policy Search Page
