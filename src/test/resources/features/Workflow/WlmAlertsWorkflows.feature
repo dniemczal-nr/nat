@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-330-test" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname="10.227.7.226"
+#mvn clean verify -Dtags="@testy123" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -429,3 +429,47 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
+
+  @HappyNewSprint
+  @TESTAUTOAI-350
+  @AXAGC-508
+  Scenario Outline: As a CoE Alert Investigator and Analyst I have priviliges to access the audit log
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there are tabs with below labels on WLM Alert Details page:
+    | Audit Logs |
+    And I assert that there are labels with below names on WLM Alert Details page:
+    | Audit |
+    Examples:
+    | user                  |
+    | test_coe_analyst      |
+    | test_coe_investigator |
+
+  @HappyNewSprint
+  @NetRevealSanity
+  Scenario Outline: As a CoE Alert Investigator and Analyst I have privileges to access the audit log
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there are tabs with below labels on WLM Alert Details page:
+      | Audit Logs       |
+      | All Matches      |
+      | BO Relationships |
+      | Documents        |
+      | Audit Logs       |
+      | Subject Details  |
+      | Alert Management |
+    And I assert that there are labels with below names on WLM Alert Details page:
+      | Audit         |
+      | Alert Details |
+      | Tasks         |
+      | Subjects      |
+      | Entities      |
+      | Content       |
+    Examples:
+      | user                  |
+      | test_coe_analyst      |
+      | test_coe_investigator |

@@ -312,4 +312,12 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     public void clickReopenL2Button() {
         waits.waitForElementToBeClickableAndClick(reopenL2Button);
     }
+
+    public boolean isTabPresent(String tabName) {
+        return utils.isElementPresent(By.xpath("//a[text() = '" + tabName + "']"));
+    }
+
+    public boolean isLabelPresent(String labelName) {
+        return utils.isElementPresent(By.xpath("//span[text() = '" + labelName + "']"));
+    }
 }

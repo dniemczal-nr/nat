@@ -759,4 +759,22 @@ public class StepDefs {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.clickSaveButton();
     }
+
+    @Then("^I assert that there are tabs with below labels on WLM Alert Details page:$")
+    public void iAssertThatThereAreTabsWithBelowLabelsOnWLMAlertDetailsPage(DataTable dataTable) {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        List<String> tabNames = dataTable.asList(String.class);
+        for (String tabName : tabNames) {
+            assertThat(wlmAlertDetailsPage.isTabPresent(tabName)).isTrue();
+        }
+    }
+
+    @Then("^I assert that there are labels with below names on WLM Alert Details page:$")
+    public void iAssertThatThereAreLabelsWithBelowNamesOnWLMAlertDetailsPage(DataTable dataTable) {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        List<String> labelNames = dataTable.asList(String.class);
+        for (String labelName : labelNames) {
+            assertThat(wlmAlertDetailsPage.isLabelPresent(labelName)).isTrue();
+        }
+    }
 }
