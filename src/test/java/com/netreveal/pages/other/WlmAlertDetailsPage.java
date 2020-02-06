@@ -42,7 +42,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
             + "//tr[contains(@id, 'HeaderRow')]")
     private WebElement allMatchesHeaderRow;
 
-    @FindBy(xpath = "//span[contains(text(), 'Disprove')]")
+    @FindBy(xpath = "//span[contains(text(), 'Whitelist')]")
     private WebElement disproveButton;
 
     @FindBy(xpath = "//span[contains(text(), 'Close')]")
