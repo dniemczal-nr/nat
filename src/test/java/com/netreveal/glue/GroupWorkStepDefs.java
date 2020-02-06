@@ -22,15 +22,15 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class GroupWorkStepDefs {
 
+    private AlertsComparisonPage alertsComparisonPage;
     private AlertDetailsPage alertDetailsPage;
+    private AlertEntitiesPage alertEntitiesPage;
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private DatabaseOperations databaseOperations;
     private OperationAlertDetailsPage operationAlertDetailsPage;
     private SimpleSupport simpleSupport;
-    private AlertEntitiesPage alertEntitiesPage;
-    private AlertsComparisonPage alertsComparisonPage;
 
     @When("^I am searching default alerts$")
     public void iAmSearchingDefaultAlerts() {

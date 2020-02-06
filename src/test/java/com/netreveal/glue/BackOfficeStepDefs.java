@@ -24,25 +24,25 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class BackOfficeStepDefs {
 
+    private AccountDetailsPage accountDetailsPage;
     private AccountsPage accountsPage;
+    private AlertDetailsManualPage alertDetailsManualPage;
     private AssociatedPartiesDetailsPage associatedPartiesDetailsPage;
     private AssociatedPartiesPage associatedPartiesPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
     private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
+    private CustomerOperationsPersonalPage customerOperationsPersonalPage;
     private CustomersPage customersPage;
     private DatabaseOperations databaseOperations;
     private EimCounterpartPage eimCounterpartPage;
-    private SimpleSupport simpleSupport;
-    private TransactionsPage transactionsPage;
-    private AccountDetailsPage accountDetailsPage;
-    private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
-    private AlertDetailsManualPage alertDetailsManualPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
-    private CustomerOperationsPersonalPage customerOperationsPersonalPage;
     private PolicySearchPage policySearchPage;
     private PolicyDetailsPage policyDetailsPage;
+    private SimpleSupport simpleSupport;
+    private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
+    private TransactionsPage transactionsPage;
 
     @When("^I am providing and submitting a search criteria on Transactions:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnTransactions(DataTable dataTable) {
