@@ -761,7 +761,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that there are tabs with below labels on WLM Alert Details page:$")
-    public void iAssertThatThereAreTabsWithBelowLabelsOnWLMAlertDetailsPage(DataTable dataTable) {
+    public void iAssertThatThereAreTabsWithBelowLabelsOnWlmAlertDetailsPage(DataTable dataTable) {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         List<String> tabNames = dataTable.asList(String.class);
         for (String tabName : tabNames) {
@@ -770,7 +770,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that there are labels with below names on WLM Alert Details page:$")
-    public void iAssertThatThereAreLabelsWithBelowNamesOnWLMAlertDetailsPage(DataTable dataTable) {
+    public void iAssertThatThereAreLabelsWithBelowNamesOnWlmAlertDetailsPage(DataTable dataTable) {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         List<String> labelNames = dataTable.asList(String.class);
         for (String labelName : labelNames) {
