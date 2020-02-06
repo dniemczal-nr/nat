@@ -157,6 +157,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')])[1]")
     private WebElement assignedToFromFirstRow;
 
+    @FindBy(xpath = "//span[@class='pairRight fieldspan_INS_SearchAlertActiveInactive ']//select")
+    private WebElement activeInactiveDropdown;
+
+    @FindBy(id = "INS_AlertsSearch__STATUS_ID")
+    private WebElement inactiveSubDropdown;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -206,6 +212,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         case "Party Type":
                             waits.waitForElementVisibility(partyTypeDropDown);
                             utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
+                            break;
+                        case "Inactive":
+                            waits.waitForElementToBeClickableAndClick(activeInactiveDropdown);
+                            utils.selectElementByVisibleText(activeInactiveDropdown, "Inactive");
+                            utils.selectElementByVisibleText(inactiveSubDropdown, allAlerts.getInactive());
                             break;
                         default:
                             break;

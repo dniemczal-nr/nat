@@ -84,6 +84,12 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Reopen')]")
     private WebElement reopenButton;
 
+    @FindBy(xpath = "//span[contains(text(), 'ReopenL1')]")
+    private WebElement reopenL1Button;
+
+    @FindBy(xpath = "//span[contains(text(), 'ReopenL2')]")
+    private WebElement reopenL2Button;
+
     private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
@@ -297,5 +303,13 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickReopenButton() {
         waits.waitForElementToBeClickableAndClick(reopenButton);
+    }
+
+    public void clickReopenL1Button() {
+        waits.waitForElementToBeClickableAndClick(reopenL1Button);
+    }
+
+    public void clickReopenL2Button() {
+        waits.waitForElementToBeClickableAndClick(reopenL2Button);
     }
 }
