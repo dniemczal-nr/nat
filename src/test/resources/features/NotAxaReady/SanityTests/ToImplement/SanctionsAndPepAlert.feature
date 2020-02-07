@@ -26,5 +26,5 @@ Feature: NetReveal sanity tests - Sanctions And PEP Alerts
     When I check at first checkbox next to list type
     And I type mandatory comment in Comment section and submit
     And I change aletr status to Reopen
-    And I click element by id: "Disprove button ID"
-    Then I assert that alert status is changed to "Disproved"
+    And I click element by id: "Whitelist button ID"
+    Then I assert that alert status is changed to "Whitelisted"
