@@ -30,9 +30,8 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "save")
     private WebElement saveButton;
 
-    public UserDetailPage saveCreatedUser() {
+    public void saveCreatedUser() {
         waits.waitForElementToBeClickableAndClick(saveButton);
-        return new UserDetailPage().get();
     }
 
     public void fillUserFields(User user) {

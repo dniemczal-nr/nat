@@ -27,6 +27,16 @@ public class AdministrationStepDefs {
         createUserPage.fillUserFields(simpleSupport.getUser());
     }
 
+    @When("^I fill and submit fields on Create User page:$")
+    public void iFillAndSubmitFieldsOnCreateUserPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUser(list);
+        createUserPage = CreateUserPage.initCreateUserPage();
+        createUserPage.fillUserFields(simpleSupport.getUser());
+        createUserPage.saveCreatedUser();
+    }
+
     @When("^I am saving User Create$")
     public void iAmSavingUserCreate() {
         createUserPage.saveCreatedUser();
