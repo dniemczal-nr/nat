@@ -40,7 +40,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
-    And I assert that status of the alert is "Disproved" on WLM Alert Details page
+    And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
@@ -90,7 +90,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that "Close" button is on WLM Alert Details page
     And I assert that "Escalate" button is on WLM Alert Details page
-    And I assert that "Disprove" button is on WLM Alert Details page
+    And I assert that "Whitelist" button is on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
@@ -163,7 +163,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
-    And I assert that status of the alert is "Disproved" on WLM Alert Details page
+    And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 

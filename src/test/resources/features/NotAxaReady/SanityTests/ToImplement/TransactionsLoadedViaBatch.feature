@@ -35,6 +35,6 @@ Feature: NetReveal sanity tests - Transactions loaded via Batch (Swift)
       | On RCA List:  | Checked          |
     And I reopen in Key Actions Section on WLM__BatchAlertDetails_Subject_EimInt_v47
     And I click Save Button on WLM__SelectReasonAndComment_Edit
-    And I disprove in Key Action Section on WLM__BatchAlertDetails_Subject_EimInt_v47
+    And I whitelist in Key Action Section on WLM__BatchAlertDetails_Subject_EimInt_v47
     Then I click Save button
 

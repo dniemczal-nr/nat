@@ -14,7 +14,7 @@ Feature: Visibility of out of the box any saved reports by other user than admin
   @FromAXAWithLove
   @TESTAUTOAI-287
   @AXAGC-170
-  Scenario Outline:
+  Scenario Outline: Checking if "<user>" user is able to access saved reports from "<channel>" channel on Report Builder - Saved Reports screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"

@@ -9,8 +9,8 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class CddStepDefs {
 
-    private SharedListsManagementPage sharedListsManagementPage;
     private CddConfigurationDetailsPage cddConfigurationDetailsPage;
+    private SharedListsManagementPage sharedListsManagementPage;
 
     @When("^I open Configuration with Id: \"(.*)\" on CDD Page$")
     public void iOpenConfigurationWithIdOnCddPage(String id) {
