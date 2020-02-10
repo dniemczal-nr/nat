@@ -40,8 +40,8 @@ Feature: L2 Investigator, 'assign to me' automated alert (ca non sensitive, noEO
     When I am on Main Menu
     And I open menu item: "Home Page"
     Then I assert that the alert is correctly displayed on Home Page Sections:
-      | New Escalated Automated Alerts L2 | Not Visible |
       | My Active Alerts                  | Visible     |
+      | New Escalated Automated Alerts L2 | Not Visible |
     When I am on Main Menu
     And I am logging out
 

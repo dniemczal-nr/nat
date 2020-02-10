@@ -28,7 +28,7 @@ Feature: L1 Analyst, Create a manual alert (L1) with fiscal flag
       | Status        | New                |
       | Assigned To   | Tech L1 Analyst    |
       | Type/Sub-Type | CA - Non Sensitive |
-      | Fiscal Flag   | Yes                |
+    And I am on Alerts Details page and I assert that Fiscal flag is set to "Yes"
     And I assert that action is visible in audit log and has correct data:
       | Action      | Create Alert                         |
       | PerformedBy | Demo BGL group L1 Analyst Commercial |

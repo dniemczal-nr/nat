@@ -6,14 +6,14 @@
 @BGL
 @WORKFLOWS
 
-Feature: L2 Investigator - Create Manual Alert
-  Description: L2 Investigator Creates alert manually via My Work->My Alerts->Create Level 2 Alert
+Feature: L2, Create a manual alert (L2)
+  Description: L2 Investigator creates alert manually via My Work->My Alerts->Create Level 2 Alert
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: L2 Investigator - Create Manual Alert - Assert domain options and alert category
-    When I log into NetReveal as "demo l2 investigator <Org Unit>"
+  Scenario: L2 Investigator - Create Manual Alert - Assert domain options and alert category
+    When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
@@ -42,16 +42,8 @@ Feature: L2 Investigator - Create Manual Alert
     And I am on Main Menu
     And I am logging out
 
-    Examples:
-      | Org Unit        |
-      | Commercial      |
-#      | Merchant        |
-#      | Employee        |
-#      | Retail Banking  |
-#      | Private Banking |
-
-  Scenario Outline: L2 Investigator - Create Manual Alert
-    When I log into NetReveal as "demo l2 investigator <Org Unit>"
+  Scenario: L2 Investigator - Create Manual Alert
+    When I log into NetReveal as "demo l2 investigator commercial"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
     And I search for a customer using Customer ID: "%"
@@ -59,21 +51,21 @@ Feature: L2 Investigator - Create Manual Alert
     And I fill the step2 fields with the following data:
       | field         | value                                            |
       | Description   | AutoTest - L2 Investigator - Create Manual Alert |
-      | Type/Sub-Type | <Type/Sub-Type>                                  |
+      | Type/Sub-Type | UAR - Other Department                           |
       | Score         | 8888                                             |
     And I click save button to create new alert
     Then The alert is created and I am on details page
     And I assert that the alert properties are correct:
-      | status        | Escalated            |
-      | assignedTo    | Tech L2 Investigator |
-      | Type/Sub-Type | <Type/Sub-Type>      |
-      | Org Unit      | <Org Unit>           |
+      | status        | Escalated              |
+      | assignedTo    | Tech L2 Investigator   |
+      | Type/Sub-Type | UAR - Other Department |
+      | Org Unit      | Commercial             |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert                           |
       | Comment     | Creating Alert                            |
       | FromStatus  | No Status                                 |
       | ToStatus    | Escalated                                 |
-      | PerformedBy | Demo BGL group L2 Investigator <Org Unit> |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
       | AssignedTo  | Tech L2 Investigator                      |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
@@ -84,10 +76,4 @@ Feature: L2 Investigator - Create Manual Alert
     And I am on Main Menu
     And I am logging out
 
-    Examples:
-      | Org Unit        | Type/Sub-Type           |
-      | Commercial      | UAR - External Triggers |
-      | Merchant        | UAR - Escalated BH      |
-      | Private Banking | UAR - Other Department  |
-      | Retail Banking  | UAR - Spontaneous       |
 

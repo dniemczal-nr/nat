@@ -31,3 +31,4 @@ Feature: L1 support assign action
       | AssignedTo  | Demo BGL group L1 Analyst Commercial |
     And I am on Main Menu
     And I am logging out
+

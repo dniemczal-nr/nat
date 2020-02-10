@@ -129,7 +129,7 @@ Feature: L1 Analyst, search alert, assign to me, request information, info resul
       | Action      | Analysis                             |
       | PerformedBy | Demo BGL group L1 Analyst Commercial |
       | Reason      | Other                                |
-      | Comment     | AutoTest - update                    |
+      | Comment     | AutoTest                             |
     When I am on Main Menu
     And I am logging out
     And I log into NetReveal as "l1_analyst_commercial"

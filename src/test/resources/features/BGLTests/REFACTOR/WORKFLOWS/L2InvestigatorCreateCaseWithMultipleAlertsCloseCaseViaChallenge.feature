@@ -60,7 +60,6 @@ Feature: Create case with multiple alerts and close via challenge
       | Assigned to   | Tech L2 Investigator                        |
       | Type/sub-type | UAR - Other Department                      |
       | Status        | Escalated                                   |
-      | Description   | AutoTest - L2, Create a manual alert Y (L2) |
     And I assert that action is visible in audit log and has correct data:
       | Action      | Create L2 Alert                           |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
@@ -134,6 +133,7 @@ Feature: Create case with multiple alerts and close via challenge
       | Name          | Test                             |
       | Description   | Link Automated Alert to New Case |
       | Type/Sub-Type | CA - Sensitive                   |
+      | Category      | CAF                              |
     Then The case is created and I am on alert details page
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Level 2 Alert"

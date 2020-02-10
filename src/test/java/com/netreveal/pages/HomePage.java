@@ -7,6 +7,7 @@ import org.openqa.selenium.support.FindBy;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class HomePage extends CommonNetRevealPage<HomePage> {
     public static HomePage initHomePage() {
         return new HomePage().get();
@@ -254,8 +255,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
+            waits.waitForElementVisibility(newEscalatedAutomatedAlertsL2TabBody);
             WebElement alert = newEscalatedAutomatedAlertsL2TabBody.findElement(
-                    By.xpath("//tr/td/a[contains(text(),'" + alertId + "')]"));
+                    By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             waits.waitForElementToBeClickableAndClick(alert);
         } else {
             throw new Exception("Could not find alert on New Escalated Automated Alerts L2 List!");
@@ -283,6 +285,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         while (!alertIsVisible) {
             alert = null;
             nextButton = null;
+            waits.waitForElementInvisibility(load,2000);
             try {
                 if (watchdogLoopBreaker >= 5000) {
                     break;
@@ -295,14 +298,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 //ignore exception - the list has alerts and search can proceed
             }
             try {
-                waits.waitForElementInvisibility(load, 1500);
-                WebElement tableBody = contextDiv.findElement(By.xpath(".//table[contains(@id,'_listTable')]"));
-            } catch (Exception e) {
-                //indicate if elements are already loaded, if not start over
-                continue;
+                waits.waitForElementToBeClickableAndClick(contextDiv.findElement(By.xpath(
+                        ".//a[contains(@title,'Go To Page 1']")));
+                waits.waitForElementInvisibility(load,2000);
+            } catch (Exception ignore) {
+                // ignore exception - you are on first page
             }
             try {
-                waits.waitForElementVisibility(contextDiv);
+                waits.waitForElementVisibility(contextDiv.findElement(
+                        By.xpath(".//a[contains(text(),'" + alertId + "')]")));
                 alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             } catch (Exception ignore) {
                 //ignore exception - could not find alert on this particular page
@@ -310,6 +314,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             try {
                 alertIsVisible = alert.isDisplayed();
                 if (alertIsVisible) {
+                    System.out.println("I found alert on the list :" + alertId);
                     break;
                 }
             } catch (Exception ignore) {
@@ -371,13 +376,16 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
                 return isDisplayedOnMyActiveAlertsTab(alertId);
             case "new escalated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
+                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab,2000);
+                waits.waitForElementVisibility(newEscalatedAlertsL2Div);
                 return isAlertOnTheList(alertId, newEscalatedAlertsL2Div);
             case "new escalated automated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab);
+                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab,2000);
+                waits.waitForElementVisibility(newEscalatedAutomatedAlertsL2Div);
                 return isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div);
             case "new alerts l1":
-                waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
+                waits.waitForElementToBeClickableAndClick(newAlertsL1Tab,2000);
+                waits.waitForElementVisibility(newAlertsL1TabDiv);
                 return isAlertOnTheList(alertId, newAlertsL1TabDiv);
             default:
                 throw new InvalidArgumentException("Exception in: "
@@ -656,6 +664,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public String getIdOfTheFirstAlertFromNewEscalatedAutomatedAlertsL2() throws Exception {
+        waits.waitForElementInvisibility(processing);
         waits.waitForElementVisibility(newEscalatedAutomatedAlertsL2TabBody);
         List<WebElement> alerts = newEscalatedAutomatedAlertsL2TabBody.findElements(
                 By.xpath("//td[contains(@class,'cell_F_AML_HomePageAlertIdentifier')]/a"));
@@ -688,7 +697,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public void iSearchForAndSelectTheCaseOnMyActiveCasesTab(String caseName) {
         waits.waitForElementVisibility(caseNameMyActiveCasesInputSearch);
-        System.out.println(caseName + "!!!!!!!!!!!!!");
         caseNameMyActiveCasesInputSearch.clear();
         waits.waitForElementInvisibility(myActiveCasesProcessing);
         caseNameMyActiveCasesInputSearch.sendKeys(caseName);

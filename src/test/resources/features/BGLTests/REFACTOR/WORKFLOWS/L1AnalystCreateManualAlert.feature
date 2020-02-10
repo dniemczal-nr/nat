@@ -7,13 +7,13 @@
 @wORKFLOWS
 
 Feature: L1, Create a manual alert (L1)
-  Description: L1 Analyst Creates alert manually via My Work->My Alerts->Create Alert
+  Description: L1 Analyst creates alert manually via My Work->My Alerts->Create Alert
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: L1, Create a manual alert (L1) - assert domain options and alert category
-    When I log into NetReveal as "demo l1 analyst <Org Unit>"
+  Scenario: L1, Create a manual alert (L1) - assert domain options and alert category
+    When I log into NetReveal as "demo l1 analyst merchant"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I search for a customer using Customer ID: "%"
@@ -42,15 +42,8 @@ Feature: L1, Create a manual alert (L1)
     And I am on Main Menu
     And I am logging out
 
-    Examples:
-      | Org Unit        |
-      | Commercial      |
-#      | Merchant        |
-#      | Retail Banking  |
-#      | Private Banking |
-
-  Scenario Outline: L1, Create a manual alert (L1)
-    When I log into NetReveal as "demo l1 analyst <Org Unit>"
+  Scenario: L1, Create a manual alert (L1)
+    When I log into NetReveal as "demo l1 analyst merchant"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I search for a customer using Customer ID: "*"
@@ -66,14 +59,14 @@ Feature: L1, Create a manual alert (L1)
       | Status        | New                |
       | AssignedTo    | Tech L1 Analyst    |
       | Type/Sub-Type | CA - Non Sensitive |
-      | Org Unit      | <Org Unit>       |
+      | Org Unit      | Merchant           |
     And I assert that action is visible in audit log and has correct data:
-      | Action      | Create Alert                         |
-      | Comment     | Creating Alert                       |
-      | FromStatus  | No Status                            |
-      | ToStatus    | New                                  |
-      | PerformedBy | Demo BGL group L1 Analyst <Org Unit> |
-      | AssignedTo  | Tech L1 Analyst                      |
+      | Action      | Create Alert                       |
+      | Comment     | Creating Alert                     |
+      | FromStatus  | No Status                          |
+      | ToStatus    | New                                |
+      | PerformedBy | Demo BGL group L1 Analyst Merchant |
+      | AssignedTo  | Tech L1 Analyst                    |
     When I am on Main Menu
     And I open menu item: "My Work->Home"
     Then I assert that the alert is correctly displayed on Home Page Sections:
@@ -82,10 +75,3 @@ Feature: L1, Create a manual alert (L1)
       | New Alerts L1 | Visible |
     And I am on Main Menu
     And I am logging out
-
-    Examples:
-      | Org Unit        |
-      | Commercial      |
-      | Merchant        |
-      | Retail Banking  |
-      | Private Banking |

@@ -41,7 +41,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32')]")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]")
+    @FindBy(xpath = "//a[contains(@id,'PeopleAndDate')]")
     private WebElement peopleAndDateSubsectionExpander;
 
     @FindBy(xpath = "//a[contains(@id,'FlagsAndTypes')]")
@@ -50,14 +50,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'Case_Flags')]")
     private WebElement caseFlagssSubsectionExpander;
 
-    @FindBy(xpath = "//a[(@id,'PeopleAndDates')]/img[contains(@src,'minus.gif')]")
-    private WebElement peopleAndDateSubsectionMinus;
+    @FindBy(xpath = "//a[contains(@id,'PeopleAndDate')]/img[contains(@src,'plus.gif')]")
+    private WebElement peopleAndDateSubsectionPlus;
 
-    @FindBy(xpath = "//a[contains(@id,'FlagsAndTypes')/img[contains(@src,'minus.gif')]")
-    private WebElement flagsAndTypesSubsectionMinus;
+    @FindBy(xpath = "//a[contains(@id,'FlagsAndTypes')]/img[contains(@src,'plus.gif')]")
+    private WebElement flagsAndTypesSubsectionPlus;
 
-    @FindBy(xpath = "//a[contains(@id,'Case_Flags')/img[contains(@src,'minus.gif')]")
-    private WebElement caseFlagssSubsectionMinus;
+    @FindBy(xpath = "//a[contains(@id,'Case_Flags')]/img[contains(@src,'plus.gif')]")
+    private WebElement caseFlagsSubsectionPlus;
 
     @FindBy(xpath = "//div[contains(@class,'SectionDivider')]/a[@id='BGL_EIM_OrganizationStructure']")
     private WebElement customerOrganisationStructureSubsectionExpander;
@@ -193,9 +193,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "BGL_AML_AlertFiscalUpdatePopupBGL_AML_FiscalFlagSave_Btn10_spanicon")
     private WebElement fiscalFlagSaveButton;
 
-    @FindBy(xpath = "//div[@id='AML__ManualAlertDetails_v32__AML__iAlertDetails_ManualAlert_FlagsAndTypes'"
-            + " or @id='AML__SMAlertManagement_v32__F_AML_FlagsAndTypes']"
-            + "//span[contains(@class,'fieldspan_BGL_AML_FiscalFlagResult')]")
+    @FindBy(xpath = "//span[contains(@class,'fieldspan_BGL_AML_FiscalFlagResult')]")
     private WebElement fiscalFlagValue;
 
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_BGL_EIM_BranchResult ')]")
@@ -242,6 +240,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(id = "AML__SMAlertManagement_v32tab")
     private WebElement alertManagementTab;
+
+    @FindBy(id = "load")
+    private WebElement processing;
 
     @FindBy(id = "AML__SMAlertManagement_v32tab")
     private WebElement subjectDetailsTab;
@@ -459,8 +460,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         try {
             waits.waitForElementToBeClickable(alertManagementTab, 3);
             alertManagementTab.click();
+            waits.waitForElementInvisibility(processing);
         } catch (Exception ignore) {
-            // ignore
+            waits.waitForElementInvisibility(processing);
         }
     }
 
@@ -471,7 +473,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
      */
     public boolean verifyAlertProperties(Map<String, String> expectedData) throws Exception {
         changeToAlertManagementTab();
-        showAllAlertSubsections();
         boolean alertCorrect = true;
         for (String key : expectedData.keySet()) {
             switch (key.toLowerCase()) {
@@ -483,7 +484,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     break;
                 case "assigned to":
                 case "assignedto":
-                    alertCorrect = alertCorrect && verifyAlertProperty(alertAssignee, expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(
+                            alertAssignee, peopleAndDateSubsectionPlus, expectedData.get(key));
                     break;
                 case "type/sub-type":
                     alertCorrect = alertCorrect && verifyAlertProperty(alertTypeSubtype, expectedData.get(key));
@@ -495,24 +497,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     alertCorrect = alertCorrect && verifyAlertProperty(alertPriority, expectedData.get(key));
                     break;
                 case "rapat flag":
-                    alertCorrect = alertCorrect && verifyAlertProperty(alertRapatFlag, expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(
+                            alertRapatFlag, flagsAndTypesSubsectionPlus, expectedData.get(key));
                     break;
                 case "priority flag":
-                    alertCorrect = alertCorrect && verifyAlertProperty(alertPriorityFlag, expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(
+                            alertPriorityFlag, flagsAndTypesSubsectionPlus, expectedData.get(key));
                     break;
                 case "tf flag":
-                    alertCorrect = alertCorrect && verifyAlertProperty(alertTfFlag, expectedData.get(key));
-                    break;
-                case "fiscal flag":
-                    if (expectedData.get(key).toLowerCase().equals("empty")) {
-                        alertCorrect = alertCorrect && utils.isElementPresent(alertFiscalFlag);
-                    } else {
-                        alertCorrect = alertCorrect && verifyAlertProperty(alertFiscalFlag, expectedData.get(key));
-                    }
+                    alertCorrect = alertCorrect && verifyAlertProperty(
+                            alertTfFlag, flagsAndTypesSubsectionPlus, expectedData.get(key));
                     break;
                 case "fs incident flag":
                 case "fs flag":
-                    alertCorrect = alertCorrect && verifyAlertProperty(alertFsFlag, expectedData.get(key));
+                    alertCorrect = alertCorrect && verifyAlertProperty(
+                            alertFsFlag, flagsAndTypesSubsectionPlus, expectedData.get(key));
                     break;
                 case "category":
                     alertCorrect = alertCorrect && verifyAlertCategory(expectedData.get(key));
@@ -524,21 +523,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return alertCorrect;
     }
 
-    private void showAllAlertSubsections() {
-        if (!utils.isElementPresent(peopleAndDateSubsectionMinus)) {
-            waits.waitForElementToBeClickableAndClick(peopleAndDateSubsectionExpander);
+    private boolean verifyAlertProperty(
+            WebElement propertyType, WebElement alertSubsectionExpander, String expectedValue) {
+        try {
+            waits.waitForElementVisibility(propertyType,3);
+        } catch (Exception e) {
+            waits.waitForElementToBeClickableAndClick(alertSubsectionExpander);
+            waits.waitForElementVisibility(propertyType);
         }
-        if (!utils.isElementPresent(flagsAndTypesSubsectionMinus)) {
-            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
-        }
-        if (utils.isElementPresent(caseFlagssSubsectionMinus)) {
-            waits.waitForElementToBeClickableAndClick(caseFlagssSubsectionExpander);
-        }
+        return propertyType.getText().trim().matches(expectedValue);
     }
 
     private boolean verifyAlertProperty(WebElement propertyType, String expectedValue) {
         waits.waitForElementVisibility(propertyType);
-        return propertyType.getText().trim().equals(expectedValue);
+        return propertyType.getText().trim().matches(expectedValue);
     }
 
     private boolean verifyAlertCategory(String expectedCategory) {
@@ -735,7 +733,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
             waits.waitForElementVisibility(fiscalFlagValue);
         }
-        return fiscalFlagValue.getText();
+        System.out.println(fiscalFlagValue.getText().trim());
+        if (fiscalFlagValue.getText().trim().matches("Yes")) {
+            return fiscalFlagValue.getText().trim();
+        } else {
+            return "empty";
+        }
     }
 
     public boolean userCanEditAlertProperties() {

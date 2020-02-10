@@ -69,7 +69,6 @@ Feature: L2, link manual alert (L1) with fiscal flag to new case, edit alert/cas
     And At Home Page I switch to "My Active Cases" tab
     And I search for and select the case on My Active Cases tab
     And I am on Case Details page and I assert that Fiscal flag is set to "Empty"
-    And I am on case details page and I assert that branch of the case equals branch of the alert
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Link to New Case                          |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
@@ -82,12 +81,12 @@ Feature: L2, link manual alert (L1) with fiscal flag to new case, edit alert/cas
     And I am on Alert Details Page and I change Fiscal flag to "Empty"
     And I am on Alert Details Page and I see success label
     Then I assert that the alert properties are correct:
-      | Fiscal Flag | Empty  |
-      | Status      | Linked |
+      | Status | Linked |
+    Then I am on Alerts Details page and I assert that Fiscal flag is set to "Empty"
     When I am on Alert Details Page and I go to attached case
     And I am on Case Details page and I change Fiscal flag to "Yes"
+    Then I am on Case Details page and I assert that Fiscal flag is set to "Yes"
     Then I assert that case properties are correct:
-      | Fiscal Flag | Yes                 |
       | Status      | Under Investigation |
     And I am on Main Menu
     And I am logging out

@@ -598,13 +598,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(caseManagementExpander);
         }
         waits.waitForElementVisibility(caseStatus);
-        System.out.println(caseAssignee.getText().trim());
         return caseAssignee.getText().trim().matches(expectedStatus);
     }
 
     private boolean verifyCaseTypeSubtype(String expectedType) {
         waits.waitForElementVisibility(caseTypeSubtype);
-        System.out.println(caseTypeSubtype.getText().trim());
         return caseTypeSubtype.getText().trim().matches(expectedType);
     }
 
@@ -620,7 +618,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
         }
         waits.waitForElementVisibility(caseFiscalFlag);
-        return caseFiscalFlag.getText().trim().matches(expectedStatus);
+        return caseFiscalFlag.getText().trim().contains(expectedStatus);
     }
 
     public void iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(String alertId) {
@@ -722,12 +720,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCaseAndAlertBranchEqual(String alertBranch) {
-        return alertBranch.equals(getCaseBranch());
-    }
-
-    //todo return statement
-    private String getCaseBranch() {
-        return null;
+        return alertBranch.equals(getBranch());
     }
 
     public boolean isAlertVisibleOnCurrentAlertsTab(String alertId) {
@@ -863,7 +856,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(caseFlagsSectionExpander);
         }
         waits.waitForElementVisibility(branch, 10);
-        return branch.getText();
+        return branch.getText().trim();
     }
 
     public void clickAnalyseActionButton() {
