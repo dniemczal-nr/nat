@@ -11,17 +11,19 @@
 Feature: Creates users and assign to them groups and queues
 
   Background:
-    Scenario Outline: Create "<Login>" user and
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_coe_analyst"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Administration->Authentication->Create User"
-    And I fill and submit fields on Create User page:
-      | Login            | qatestuser |
-      | Password         | Test1234%  |
-      | Confirm Password | Test1234%  |
-      | First Name       | QA         |
-      | Last Name        | testuser   |
-    And I fill and submit
-      Examples:
 
+  @TESTAUTOAI-373
+  @AXAGC-653
+  Scenario Outline: Create "<Login>" user and add appropriate groups/queues assignment for that user
+    When I open menu item: "Administration->Authentication->Create User"
+    And I fill and submit fields "<Login>" and "<Password>" and "<Confirm Password>" and "<First Name>" and "<Last Name>" on Create User page
+    Then I assert that action is completed successfully on User Details page
+    When I go to tab with label "Groups" on User Details page
+    And I am on Main Menu
+    And I am logging out
+    Examples:
+      | Login           | Password  | Confirm Password | First Name | Last Name     |
+      | qatestuser1test | Test1234% | Test1234%        | QA1test    | testuser1test |

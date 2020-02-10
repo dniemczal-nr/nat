@@ -2,8 +2,6 @@ package com.netreveal.support;
 
 import org.openqa.selenium.WebElement;
 
-import java.util.Date;
-
 public class User {
 
     private String login;
@@ -35,7 +33,7 @@ public class User {
     void setValues(String field, String value) {
         switch (field) {
             case "Login":
-                login = value + new Date().getTime();
+                login = value;
                 break;
             case "Password":
                 password = value;

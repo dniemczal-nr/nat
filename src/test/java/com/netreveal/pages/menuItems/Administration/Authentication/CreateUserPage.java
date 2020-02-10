@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.Administration.Authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.UserDetailPage;
 import com.netreveal.support.User;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -41,5 +40,19 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         user.fillTextField(confirmPasswordField, user.getConfirmPassword());
         user.fillTextField(firstNameField, user.getFirstName());
         user.fillTextField(lastNameField, user.getLastName());
+    }
+
+    public void fillUserFields(
+            String login, String password, String confirmPassword, String firstName, String lastName) {
+        waits.waitForElementVisibility(loginField);
+        loginField.sendKeys(login);
+        loginField.sendKeys(password);
+        loginField.sendKeys(confirmPassword);
+        loginField.sendKeys(firstName);
+        loginField.sendKeys(lastName);
+    }
+
+    public void clickSaveButton() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

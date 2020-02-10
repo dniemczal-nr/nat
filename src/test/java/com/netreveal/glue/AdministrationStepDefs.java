@@ -1,6 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.UserDetailPage;
+import com.netreveal.pages.UserDetailsPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.support.SimpleSupport;
@@ -11,11 +11,13 @@ import cucumber.api.java.en.When;
 import java.util.List;
 import java.util.Map;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class AdministrationStepDefs {
 
     private CreateUserPage createUserPage;
     private SimpleSupport simpleSupport;
-    private UserDetailPage userDetailPage;
+    private UserDetailsPage userDetailsPage;
     private UsersPage usersPage;
 
     @When("^On the page User Create I am filling fields with value and random id added to login:$")
@@ -37,25 +39,33 @@ public class AdministrationStepDefs {
         createUserPage.saveCreatedUser();
     }
 
+    @When("^I fill and submit fields \"(.*)\" and \"(.*)\" and \"(.*)\" and \"(.*)\" and \"(.*)\" on Create User page$")
+    public void iFillAndSubmitFieldsAndAndAndAndOnCreateUserPage(
+            String login, String password, String confirmPassword, String firstName, String lastName) {
+        createUserPage = CreateUserPage.initCreateUserPage();
+        createUserPage.fillUserFields(login, password, confirmPassword, firstName, lastName);
+        createUserPage.clickSaveButton();
+    }
+
     @When("^I am saving User Create$")
     public void iAmSavingUserCreate() {
         createUserPage.saveCreatedUser();
     }
 
-    @When("^I am going to User Create Role Tab$")
-    public void iAmGoingToUserCreateRoleTab() {
-        userDetailPage = UserDetailPage.initUserDetailPage();
-        userDetailPage.goToRolesTab();
-    }
-
-    @When("^I am creating user role with values - Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
-    public void iAmCreatingUserCreateRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
-        userDetailPage.grantRole(role, domain, unit);
-    }
-
     @Then("^I am searching created User Login from list$")
     public void iAmSearchingCreatedUserLoginFromList() {
         usersPage = UsersPage.initUserPage();
-        userDetailPage = usersPage.findUser(simpleSupport.getUser().getLogin());
+        userDetailsPage = usersPage.findUser(simpleSupport.getUser().getLogin());
+    }
+
+    @Then("^I assert that action is completed successfully on User Details page$")
+    public void iAssertThatActionIsCompletedSuccessfullyOnUserDetailsPage() {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        assertThat(userDetailsPage.isActionSuccessPresent()).isEqualTo("success");
+    }
+
+    @When("^I go to tab with label \"(.*)\" on User Details page$")
+    public void iGoToTabWithLabelOnUserDetailsPage(String tabName) {
+        userDetailsPage.goToTab(tabName);
     }
 }
