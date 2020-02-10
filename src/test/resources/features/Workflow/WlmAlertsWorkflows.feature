@@ -282,7 +282,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | field           | value |
       | Case Identifier | %1    |
     And I select first case link on All Alerts
-    Then I assert that status of the alert is "Linked" on WLM Alert Details page
+    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
