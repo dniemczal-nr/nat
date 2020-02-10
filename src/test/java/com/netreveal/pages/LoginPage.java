@@ -52,7 +52,7 @@ public class LoginPage extends BasePage<LoginPage> {
             loginButton.click();
             if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                 System.out.println("Login Failed.");
-                driver.quit();
+                //driver.quit();
             }
         }
     }
