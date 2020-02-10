@@ -90,6 +90,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'ReopenL2')]")
     private WebElement reopenL2Button;
 
+    @FindBy(xpath = "//span[contains(text(), 'Unlink')]")
+    private WebElement unlinkCaseButton;
+
     private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
@@ -110,6 +113,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickLinkToExistingCaseButton() {
         waits.waitForElementToBeClickableAndClick(linkToExistingCaseButton);
+    }
+
+    public boolean isUnlinkCaseButtonPresent() {
+        return utils.isElementPresent(unlinkCaseButton);
     }
 
     public void clickLinkAlertToNewCaseButton() {

@@ -777,4 +777,9 @@ public class StepDefs {
             assertThat(wlmAlertDetailsPage.isLabelPresent(labelName)).isTrue();
         }
     }
+
+    @Then("^I assert that Key Actions section do not have option Unlink on WLM Alert Details page$")
+    public void iAssertThatKeyActionsSectionDoNotHaveOptionUnlinkOnWlmAlertDetailsPage() {
+        assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isFalse();
+    }
 }
