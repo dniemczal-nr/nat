@@ -786,3 +786,5 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I assert that there is section Key Actions on WLM Alert Details page
     But I assert that Key Actions section do not have option Unlink on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
