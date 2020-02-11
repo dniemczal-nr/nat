@@ -147,7 +147,7 @@ public class CaseStepDefs {
         caseDetailsPage.clickOnCurrentAlertsTab();
     }
 
-    @When("^I assert that specific Alert is in Current Alerts tab on Case Details Page$")
+    @Then("^I assert that specific Alert is in Current Alerts tab on Case Details Page$")
     public void iAssertThatSpecificAlertIsInCurrentAlertsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAppropriateAlertIdPresent()).isTrue();
