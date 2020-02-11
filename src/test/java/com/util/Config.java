@@ -272,6 +272,13 @@ public class Config {
         return getProperty(sUserDataTestCoeSupervisorL2Password, false);
     }
 
+    public static String getUserDataTestEntityAlertSupervisorUserName() {
+        return getProperty(sUserDataTestEntityAlertSupervisorUsername, false);
+    }
+
+    public static String getUserDataTestEntityAlertSupervisorPassword() {
+        return getProperty(sUserDataTestEntityAlertSupervisorPassword, false);
+    }
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }

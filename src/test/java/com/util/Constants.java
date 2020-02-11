@@ -94,4 +94,7 @@ public class Constants {
 
     public static final String sUserDataTestCoeSupervisorL2Username = "userDataTestCoeSupervisorL2";
     public static final String sUserDataTestCoeSupervisorL2Password = "userDataTestPassword";
+
+    public static final String sUserDataTestEntityAlertSupervisorUsername = "userDataTestEntityAlertSupervisor";
+    public static final String sUserDataTestEntityAlertSupervisorPassword = "userDataTestPassword";
 }

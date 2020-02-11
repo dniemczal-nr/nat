@@ -178,6 +178,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL2UserName(),
                         Config.getUserDataTestCoeSupervisorL2UserPassword());
                 break;
+            case "test_entity_alert_supervisor":
+            loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
+                    Config.getUserDataTestEntityAlertSupervisorPassword());
+            break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
@@ -781,5 +785,25 @@ public class StepDefs {
     @Then("^I assert that Key Actions section do not have option Unlink on WLM Alert Details page$")
     public void iAssertThatKeyActionsSectionDoNotHaveOptionUnlinkOnWlmAlertDetailsPage() {
         assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isFalse();
+    }
+
+    @Then("^I assert that Key Actions section have option Unlink on WLM Alert Details page$")
+    public void iAssertThatKeyActionsSectionHaveOptionUnlinkOnWlmAlertDetailsPage() {
+        assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isTrue();
+    }
+
+    @When("^I provide and submit a search criteria on All Cases page:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllCasesPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setSearchCase(list);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
+        allCasesPage.clickSearch();
+    }
+
+    @When("^I select first case link on All Cases$")
+    public void iClickOnFirstAlertLinkOnAllCases() {
+        allCasesPage.selectFirstCase();
     }
 }
