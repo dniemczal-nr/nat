@@ -1,5 +1,5 @@
-#mvn clean verify -Dtags="@testy123" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TESTAUTOAI-373" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TESTAUTOAI-373" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 
 
 @Administration
@@ -22,8 +22,10 @@ Feature: Creates users and assign to them groups and queues
     And I fill and submit fields "<Login>" and "<Password>" and "<Confirm Password>" and "<First Name>" and "<Last Name>" on Create User page
     Then I assert that action is completed successfully on User Details page
     When I go to tab with label "Groups" on User Details page
+    And I assign groups to "<Login>" user on User Details page
     And I am on Main Menu
     And I am logging out
     Examples:
-      | Login           | Password  | Confirm Password | First Name | Last Name     |
-      | qatestuser1test | Test1234% | Test1234%        | QA1test    | testuser1test |
+      | Login              | Password  | Confirm Password | First Name | Last Name |
+      #| qatestuserX       | Test1234% | Test1234%        | QaX        | TestuserX |
+      | test_coe_analystX7 | Test1234% | Test1234%        | CoeX       | AnalystX  |

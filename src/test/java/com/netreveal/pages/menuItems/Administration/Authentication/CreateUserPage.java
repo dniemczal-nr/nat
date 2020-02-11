@@ -17,7 +17,7 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__base_Users_Password")
     private WebElement passwordField;
 
-    @FindBy(id = "base_UserCreateSection__base_Users_ConfirmPassword")
+    @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_ConfirmPassword']")
     private WebElement confirmPasswordField;
 
     @FindBy(id = "base_UserCreateSection__base_Users_FirstName")
@@ -26,7 +26,7 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__base_Users_LastName")
     private WebElement lastNameField;
 
-    @FindBy(id = "save")
+    @FindBy(id = "save_spanicon")
     private WebElement saveButton;
 
     public void saveCreatedUser() {
@@ -44,12 +44,14 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
     public void fillUserFields(
             String login, String password, String confirmPassword, String firstName, String lastName) {
-        waits.waitForElementVisibility(loginField);
+        waits.waitForElementVisibility(saveButton);
+
         loginField.sendKeys(login);
-        loginField.sendKeys(password);
-        loginField.sendKeys(confirmPassword);
-        loginField.sendKeys(firstName);
-        loginField.sendKeys(lastName);
+        passwordField.sendKeys(password);
+        confirmPasswordField.sendKeys(confirmPassword);
+        firstNameField.sendKeys(firstName);
+        lastNameField.sendKeys(lastName);
+
     }
 
     public void clickSaveButton() {

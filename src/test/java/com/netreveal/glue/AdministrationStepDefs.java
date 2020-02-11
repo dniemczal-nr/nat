@@ -68,4 +68,9 @@ public class AdministrationStepDefs {
     public void iGoToTabWithLabelOnUserDetailsPage(String tabName) {
         userDetailsPage.goToTab(tabName);
     }
+
+    @When("^I assign groups to \"(.*)\" user on User Details page$")
+    public void iAssignGroupsToUserOnUserDetailsPage(String userLogin) {
+        userDetailsPage.assignGroupsToUser(userLogin);
+    }
 }
