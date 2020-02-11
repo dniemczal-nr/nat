@@ -43,7 +43,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     private WebElement allMatchesHeaderRow;
 
     @FindBy(xpath = "//span[contains(text(), 'Whitelist')]")
-    private WebElement disproveButton;
+    private WebElement whitelistButton;
 
     @FindBy(xpath = "//span[contains(text(), 'Close')]")
     private WebElement closeButton;
@@ -148,17 +148,17 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
                 "//tr[contains(@id, 'WLM_AlertKeyInformation_ScoreDetails')]"));
 
         if (allMatchesRowsXpath.size() == 1 && individualScoreDetailsMatchesXpath.size() == 1) {
-            waits.waitForElementToBeClickableAndClick(disproveButton);
-            performDisproveWorkflow();
+            waits.waitForElementToBeClickableAndClick(whitelistButton);
+            performWhitelistWorkflow();
         } else if (allMatchesRowsXpath.size() < 2) {
             excludeIndividualScoreAlerts();
-            performDisproveWorkflow();
+            performWhitelistWorkflow();
         } else {
             for (int i = 1; i <= allMatchesRowsXpath.size(); i++) {
                 waits.waitForElementToBeClickableAndClick(By.xpath(
                         "(//td[@class = 'cell_WLM_MatchSummary_Link_Limited_v47']/a)[" + i + "]"));
                 excludeIndividualScoreAlerts();
-                performDisproveWorkflow();
+                performWhitelistWorkflow();
             }
         }
     }
@@ -168,7 +168,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         waits.waitForElementToBeClickableAndClick(By.xpath("(//span[text() = 'Exclude'])[2]"));
     }
 
-    private void performDisproveWorkflow() {
+    private void performWhitelistWorkflow() {
         String commentFieldOnExcludeWorkflowXpath = "//textarea[contains(@id, 'ExcludeReasonComment') "
                 + "or contains(@id, 'WLM_SelectReasonAndComment_GetNext__EIM_Comment')]";
         WebElement commentField = driver.findElement(By.xpath(commentFieldOnExcludeWorkflowXpath));
