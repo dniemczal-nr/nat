@@ -529,7 +529,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I enter a comment "Test1" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    And I assert that alert has no assignee on Database
+    But I assert that alert has no assignee on Database
     When I am on Main Menu
     And I am logging out
 
@@ -566,7 +566,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I enter a comment "Test1" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    And I assert that alert has no assignee on Database
+    But I assert that alert has no assignee on Database
     When I am on Main Menu
     And I am logging out
 
@@ -679,7 +679,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I enter a comment "Test1" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    And I assert that alert has no assignee on Database
+    But I assert that alert has no assignee on Database
     When I am on Main Menu
     And I am logging out
 
@@ -729,7 +729,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I enter a comment "Test1" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    And I assert that alert has no assignee on Database
+    But I assert that alert has no assignee on Database
     When I am on Main Menu
     And I am logging out
 
