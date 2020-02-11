@@ -3,8 +3,11 @@ package com.netreveal.glue;
 import com.netreveal.pages.UserDetailsPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
+import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubscribersPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
@@ -16,6 +19,7 @@ import static com.google.common.truth.Truth.assertThat;
 public class AdministrationStepDefs {
 
     private CreateUserPage createUserPage;
+    private ManageSubscribersPage manageSubscribersPage;
     private SimpleSupport simpleSupport;
     private UserDetailsPage userDetailsPage;
     private UsersPage usersPage;
@@ -72,5 +76,16 @@ public class AdministrationStepDefs {
     @When("^I assign groups to \"(.*)\" user on User Details page$")
     public void iAssignGroupsToUserOnUserDetailsPage(String userLogin) {
         userDetailsPage.assignGroupsToUser(userLogin);
+    }
+
+    @When("^I search for \"(.*)\" user and click search button on Manage Subscribers page$")
+    public void iSearchForUserAndClickSearchButtonOnManageSubscribersPage(String userName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.searchForUser(userName);
+    }
+
+    @When("^I subscribe queues for \"(.*)\" user on Manage Subscribers page$")
+    public void iSubscribeQueuesForUserOnManageSubscribersPage(String userName) {
+        manageSubscribersPage.subscribeUserToQueues(userName);
     }
 }

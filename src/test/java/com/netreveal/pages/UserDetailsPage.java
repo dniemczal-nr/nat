@@ -43,10 +43,9 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         switch (userLogin) {
             case "qatestuserX":
                 break;
-            case "test_coe_analystX7":
+            case "test_coe_analystX9":
                 //TODO: move the group names to different class
-                userGroups.add("A");
-                userGroups.add("AAM Report Group");
+                userGroups.add("CoE Alert Analysts");
                 break;
             default:
                 break;
@@ -61,7 +60,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         for (String element : listOfStrings) {
             By xpath = By.xpath(
                     "//select[@id = 'base_UserDetailGroups__fromListField']/option[text() = '" + element + "']");
-            driver.findElement(xpath).click();
+            waits.waitForElementToBeClickableAndClick(xpath);
         }
         action.keyUp(Keys.LEFT_CONTROL);
 

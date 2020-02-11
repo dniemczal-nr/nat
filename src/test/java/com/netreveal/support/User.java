@@ -2,6 +2,9 @@ package com.netreveal.support;
 
 import org.openqa.selenium.WebElement;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class User {
 
     private String login;
@@ -58,5 +61,22 @@ public class User {
             field.click();
             field.sendKeys(text);
         }
+    }
+
+    public static List<String> queuesList(String userName) {
+        List<String> queues = new ArrayList<>();
+        switch (userName) {
+            case "test_coe_analystX8":
+                queues.add("AXA GC WLM Sanctions Alert Analyst L1 Spain");
+                queues.add("AXA GC WLM Sanctions Alert Analyst L1 Italy");
+                queues.add("AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl. CLP)");
+                queues.add("AXA GC WLM PEP Alert Analyst L1 Spain");
+                queues.add("AXA GC WLM PEP Alert Analyst L1 Italy");
+                queues.add("AXA GC WLM PEP Alert Analyst L1 AXA France (excl. CLP)");
+                queues.add("AXA GC WLM Other Alert Analyst L1 Spain");
+                queues.add("AXA GC WLM Other Alert Analyst L1 Italy");
+                queues.add("AXA GC WLM Other Alert Analyst L1 AXA France (excl. CLP)");
+        }
+        return queues;
     }
 }
