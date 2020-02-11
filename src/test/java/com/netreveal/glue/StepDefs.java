@@ -778,6 +778,11 @@ public class StepDefs {
         }
     }
 
+    @Then("^I assert that Key Actions section do not have option Unlink on WLM Alert Details page$")
+    public void iAssertThatKeyActionsSectionDoNotHaveOptionUnlinkOnWlmAlertDetailsPage() {
+        assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isFalse();
+    }
+
     @Then("^I assert that status of the case is \"(.*)\" on Case Details page$")
     public void iAssertThatStatusOfTheCaseIsOnCaseDetailsPage(String statusOfCase) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
