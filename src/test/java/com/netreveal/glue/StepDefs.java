@@ -777,4 +777,26 @@ public class StepDefs {
             assertThat(wlmAlertDetailsPage.isLabelPresent(labelName)).isTrue();
         }
     }
+
+    @Then("^I assert that status of the case is \"(.*)\" on Case Details page$")
+    public void iAssertThatStatusOfTheCaseIsOnCaseDetailsPage(String statusOfCase) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getStatusOfCase()).isEqualTo(statusOfCase);
+    }
+
+    @When("^I click on first alert id link on Case Details page$")
+    public void iClickOnFirstAlertIdLinkOnCaseDetailsPage() {
+        caseDetailsPage.iOpenAlertDetailsForFirstAlertFromList();
+    }
+
+    @When("^I click on saved alert id link on Case Details page$")
+    public void iClickOnSavedAlertIdLinkOnCaseDetailsPage() throws Exception {
+        caseDetailsPage.iOpenSavedAlertDetailsFromList();
+    }
+
+    @When("^I perform Link to existing case workflow on Select Reason And Comment page$")
+    public void iPerformLinkToExistingCaseWorkflowOnSelectReasonAndCommentPage() {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.performLinkToExistingCaseWorkflow();
+    }
 }

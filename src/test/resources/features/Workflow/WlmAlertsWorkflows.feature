@@ -235,7 +235,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Name              | Test                          |
       | Description       | Test                          |
       | Type/Sub-Type     | Sanctions & PEP               |
-      | Organization Unit | ES                           |
+      | Organization Unit | ES                            |
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
       | Due Date          | 01/08/2021                    |
@@ -246,8 +246,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @EnterTheDragon
   @TESTAUTOAI-327-helper
   @AXAGC-329
-  Scenario: As an admin I create case to make sure that alert investigator is able to link alert to an existing case
-    When I log into NetReveal as "admin"
+  Scenario: As a CoE investigator I create case to make sure that I am able to link alert to an existing case
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -642,8 +642,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @Dungeons&Dragons
   @TESTAUTOAI-349-escalated-awaiting_information_referred_linkedToExistingCase-helper
   @AXAGC-418
-  Scenario: As an admin I create case to make sure that alert investigator is able to link alert to an existing case
-    When I log into NetReveal as "admin"
+  Scenario: As a CoE Investigator I create case to make sure that I am able to link alert to an existing case
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -694,7 +694,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
-    When I click Request Information button on WLM Alert Details page
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    And I click Request Information button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
     When I click Info Received button on WLM Alert Details page
@@ -702,6 +703,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that status of the alert is "Referred" on WLM Alert Details page
     When I click Link to existing case button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
+    And I perform Link to existing case workflow on Select Reason And Comment page
     And I provide and submit a search criteria on Search Case page:
       | field     | value              |
       | Case Name | Case for AXAGC-418 |
@@ -755,10 +757,12 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Name              | Case for AXAGC-418 (new case) |
       | Description       | Test                          |
       | Type/Sub-Type     | Sanctions & PEP               |
-      | Organization Unit | ES                           |
+      | Organization Unit | ES                            |
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
       | Due Date          | 01/08/2021                    |
+    Then I assert that status of the case is "Under Investigation" on Case Details page
+    When I click on first alert id link on Case Details page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
