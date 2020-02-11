@@ -179,9 +179,9 @@ public class StepDefs {
                         Config.getUserDataTestCoeSupervisorL2UserPassword());
                 break;
             case "test_entity_alert_supervisor":
-            loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
+                loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
                     Config.getUserDataTestEntityAlertSupervisorPassword());
-            break;
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
@@ -805,5 +805,27 @@ public class StepDefs {
     @When("^I select first case link on All Cases$")
     public void iClickOnFirstAlertLinkOnAllCases() {
         allCasesPage.selectFirstCase();
+    }
+
+    @Then("^I assert that status of the case is \"(.*)\" on Case Details page$")
+    public void iAssertThatStatusOfTheCaseIsOnCaseDetailsPage(String statusOfCase) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getStatusOfCase()).isEqualTo(statusOfCase);
+    }
+
+    @When("^I click on first alert id link on Case Details page$")
+    public void iClickOnFirstAlertIdLinkOnCaseDetailsPage() {
+        caseDetailsPage.iOpenAlertDetailsForFirstAlertFromList();
+    }
+
+    @When("^I click on saved alert id link on Case Details page$")
+    public void iClickOnSavedAlertIdLinkOnCaseDetailsPage() throws Exception {
+        caseDetailsPage.iOpenSavedAlertDetailsFromList();
+    }
+
+    @When("^I perform Link to existing case workflow on Select Reason And Comment page$")
+    public void iPerformLinkToExistingCaseWorkflowOnSelectReasonAndCommentPage() {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.performLinkToExistingCaseWorkflow();
     }
 }

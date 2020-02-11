@@ -235,19 +235,19 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Name              | Test                          |
       | Description       | Test                          |
       | Type/Sub-Type     | Sanctions & PEP               |
-      | Organization Unit | 001                           |
+      | Organization Unit | ES                            |
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
       | Due Date          | 01/08/2021                    |
-    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
   @EnterTheDragon
   @TESTAUTOAI-327-helper
   @AXAGC-329
-  Scenario: As an admin I create case to make sure that alert investigator is able to link alert to an existing case
-    When I log into NetReveal as "admin"
+  Scenario: As a CoE investigator I create case to make sure that I am able to link alert to an existing case
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -439,15 +439,15 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there are tabs with below labels on WLM Alert Details page:
-    | Audit Logs |
+      | Audit Logs |
     And I assert that there are labels with below names on WLM Alert Details page:
-    | Audit |
+      | Audit |
     When I am on Main Menu
     And I am logging out
     Examples:
-    | user                  |
-    | test_coe_analyst      |
-    | test_coe_investigator |
+      | user                  |
+      | test_coe_analyst      |
+      | test_coe_investigator |
 
   @HappyNewSprint
   @NetRevealSanity
@@ -478,7 +478,300 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | test_coe_analyst      |
       | test_coe_investigator |
 
+  @EnterTheDragon
   @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-closed-helper
+  @AXAGC-418
+  Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    And I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-closed
+  @AXAGC-418
+  Scenario: As a COE Supervisor L2 I should be able to close escalated alert
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Close button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Closed L2" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-whitelisted-helper
+  @AXAGC-418
+  Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-whitelisted
+  @AXAGC-418
+  Scenario: As a COE Supervisor L2 I should be able to whitelist escalated alert
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I select all matches and click on Exclude button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-awaiting_information_referred_closed-helper
+  @AXAGC-418
+  Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-awaiting_information_referred_closed
+  @AXAGC-418
+  Scenario: As a COE Supervisor L2 I should be able to perform awaiting information, info received workflow from escalated alert and close workflow from referred alert
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Request Information button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
+    When I click Info Received button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Referred" on WLM Alert Details page
+    When I click Close button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Closed L2" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-awaiting_information_referred_whitelisted-helper
+  @AXAGC-418
+  Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    And I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-awaiting_information_referred_whitelisted
+  @AXAGC-418
+  Scenario: As a COE Supervisor L2 I should be able to perform whitelist workflow from referred alert
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Request Information button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
+    When I click Info Received button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Referred" on WLM Alert Details page
+    When I select all matches and click on Exclude button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-awaiting_information_referred_linkedToExistingCase-helper
+  @AXAGC-418
+  Scenario: As a CoE Investigator I create case to make sure that I am able to link alert to an existing case
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I click button with label Create New Case on All Cases page
+    Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
+    When I provide data and execute Create New Case workflow:
+      | field             | value                                   |
+      | Name              | Case for AXAGC-418                      |
+      | Description       | Case created by AT for ticket AXAGC-418 |
+      | Type/Sub-Type     | WLM                                     |
+      | Organization Unit | ES                                      |
+      | Risk              | Low                                     |
+      | Case Reason       | Further Investigation on Case           |
+      | Due Date          | 01/01/2025                              |
+    Then I assert that workflow action is completed successfully on Case Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-awaiting_information_referred_linkedToExistingCase-helper
+  @AXAGC-418
+  Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-awaiting_information_referred_linkedToExistingCase
+  @AXAGC-418
+  Scenario: As a CoE Alert Investigator I want to link an alert to the existing case from alert with status referred
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I save alert identifier value for opened alert on WLM Alert Details page
+    And I click Request Information button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
+    When I click Info Received button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Referred" on WLM Alert Details page
+    When I click Link to existing case button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    And I perform Link to existing case workflow on Select Reason And Comment page
+    And I provide and submit a search criteria on Search Case page:
+      | field     | value              |
+      | Case Name | Case for AXAGC-418 |
+    And I select first case link on All Alerts
+    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-awaiting_information_referred_linkedToNewCase-helper
+  @AXAGC-418
+  Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @TESTAUTOAI-349-escalated-awaiting_information_referred_linkedToNewCase
+  @AXAGC-418
+  Scenario: As a CoE Alert Investigator I want to link an alert to the existing case from alert with status referred
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Request Information button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
+    When I click Info Received button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    Then I assert that status of the alert is "Referred" on WLM Alert Details page
+    When I click Link alert to new case button on WLM Alert Details page
+    And I enter a comment "test" and submit on Action Comment section
+    And I provide data and execute Create New Case workflow:
+      | field             | value                         |
+      | Name              | Case for AXAGC-418 (new case) |
+      | Description       | Test                          |
+      | Type/Sub-Type     | Sanctions & PEP               |
+      | Organization Unit | ES                            |
+      | Risk              | Low                           |
+      | Case Reason       | Further Investigation on Case |
+      | Due Date          | 01/08/2021                    |
+    Then I assert that status of the case is "Under Investigation" on Case Details page
+    When I click on first alert id link on Case Details page
+    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @Dungeons&Dragons
   @TESTAUTOAI-351
   @AXAGC-509
   Scenario: To check if privilege to unlink alert for CoE Investigator is removed
@@ -501,7 +794,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @TOBECONFRIM
-  @HappyNewSprint
+  @Dungeons&Dragons
   @TESTAUTOAI-352
   @AXAGC-510
   Scenario: To check if privilege to unlink alert for CoE Supervisor is visible
@@ -523,7 +816,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
-  @EnterTheDragon
+  @Dungeons&Dragons
   @TESTAUTOAI-376
   @AXAGC-577
   Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation

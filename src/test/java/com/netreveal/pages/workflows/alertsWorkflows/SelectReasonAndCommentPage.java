@@ -12,11 +12,14 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
         return new SelectReasonAndCommentPage().get();
     }
 
-    @FindBy (xpath = "//textarea['EIM_ReasonAndCommentEdit']")
+    @FindBy(xpath = "//textarea['EIM_ReasonAndCommentEdit']")
     private WebElement commentField;
 
-    @FindBy (id = "Save_spanicon")
+    @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
+
+    @FindBy(xpath = "//span[@id = 'screenId']/a")
+    private WebElement screenId;
 
     public void enterCommentAndClickSaveButton(String text) {
         waits.waitForElementVisibility(commentField);
@@ -28,5 +31,14 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
 
     public void clickSaveButton() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void performLinkToExistingCaseWorkflow() {
+        waits.waitForElementVisibility(screenId);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+        waits.waitForElementVisibility(screenId);
+        if (screenId.getText().equals("WLM__SelectReasonAndComment_Edit")) {
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
     }
 }
