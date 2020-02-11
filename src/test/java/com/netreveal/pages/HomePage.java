@@ -280,29 +280,34 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         WebElement load = driver.findElement(By.xpath("//*[@id=\"load\"]"));
         WebElement alert = null;
         WebElement nextButton = null;
-        boolean alertIsVisible = false;
+        boolean listIsEmpty = false;
         int watchdogLoopBreaker = 0;
-        while (!alertIsVisible) {
+        waits.waitForElementInvisibility(load, 4000);
+        try {
+            waits.waitForElementVisibility(driver.findElement(By.xpath("//div[@class='nodata']")));
+            listIsEmpty = true;
+        } catch (Exception ignore) {
+            //ignore exception - there are alerts on the list
+        }
+        try {
+            waits.waitForElementVisibility(contextDiv.findElement(By.xpath(
+                    ".//span[contains(@class,'currentPageNumber') and contains(text(),'1')]")));
+        } catch (Exception ignore) {
+            waits.waitForElementToBeClickableAndClick(contextDiv.findElement(By.xpath(
+                    ".//a[contains(@title,'Go To Previous Page')]")));
+            waits.waitForElementInvisibility(load, 4000);
+        }
+        boolean alertIsVisible = false;
+        while (!alertIsVisible && !listIsEmpty) {
             alert = null;
             nextButton = null;
-            waits.waitForElementInvisibility(load,2000);
+            waits.waitForElementInvisibility(load, 4000);
             try {
                 if (watchdogLoopBreaker >= 5000) {
                     break;
                 }
-                if (driver.findElement(By.xpath("//div[@class='nodata']")).isDisplayed()) {
-                    // throw new Exception("The list contains no alerts!");
-                    break;
-                }
             } catch (Exception ignore) {
-                //ignore exception - the list has alerts and search can proceed
-            }
-            try {
-                waits.waitForElementToBeClickableAndClick(contextDiv.findElement(By.xpath(
-                        ".//a[contains(@title,'Go To Page 1']")));
-                waits.waitForElementInvisibility(load,2000);
-            } catch (Exception ignore) {
-                // ignore exception - you are on first page
+                //ignore exception - we can process
             }
             try {
                 waits.waitForElementVisibility(contextDiv.findElement(
@@ -376,11 +381,11 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
                 return isDisplayedOnMyActiveAlertsTab(alertId);
             case "new escalated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab,2000);
+                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab,200);
                 waits.waitForElementVisibility(newEscalatedAlertsL2Div);
                 return isAlertOnTheList(alertId, newEscalatedAlertsL2Div);
             case "new escalated automated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab,2000);
+                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab,200);
                 waits.waitForElementVisibility(newEscalatedAutomatedAlertsL2Div);
                 return isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div);
             case "new alerts l1":
