@@ -260,7 +260,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                     By.xpath(".//a[contains(text(),'" + alertId + "')]"));
             waits.waitForElementToBeClickableAndClick(alert);
         } else {
-            throw new Exception("Could not find alert on New Escalated Automated Alerts L2 List!");
+            throw new Exception("Could not find alert on New Escalated Automated Alerts L2 List!:" + alertId);
         }
     }
     //todo refactor methods that selectAlert form table/queue --> arrayList version  + checking if alert is blocked
