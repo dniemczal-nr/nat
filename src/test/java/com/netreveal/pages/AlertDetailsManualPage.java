@@ -733,7 +733,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
             waits.waitForElementVisibility(fiscalFlagValue);
         }
-        System.out.println(fiscalFlagValue.getText().trim());
         if (fiscalFlagValue.getText().trim().matches("Yes")) {
             return fiscalFlagValue.getText().trim();
         } else {

@@ -386,7 +386,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     String noteBeforeUpdate = getInvestigationNote();
                     while (noteBeforeUpdate.equals(note)) {
                         investigationTextArea.clear();
-                        System.out.println(investigationTextArea.getText());
                         investigationTextArea.sendKeys(note + " updated");
                         waits.waitForElementToBeClickableAndClick(investigationSaveButton);
                         waits.waitForElementVisibility(successLabel);
@@ -577,7 +576,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             propertyList = collectLinkedAlertsPropertyOnCaseDetailsPage(propertyColumnClassName);
             uniqueSet.clear();
             uniqueSet.addAll(propertyList);
-            System.out.println(uniqueSet);
             if (!(uniqueSet.size() == 1 && uniqueSet.contains(expectedData.get(key)))) {
                 alertCorrect = alertCorrect && false;
             }
@@ -587,7 +585,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     private boolean verifyCaseStatus(String expectedStatus) {
         waits.waitForElementVisibility(caseStatus);
-        System.out.println(caseStatus.getText().trim());
         return caseStatus.getText().trim().matches(expectedStatus);
     }
 

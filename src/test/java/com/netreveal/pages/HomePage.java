@@ -319,7 +319,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             try {
                 alertIsVisible = alert.isDisplayed();
                 if (alertIsVisible) {
-                    System.out.println("I found alert on the list :" + alertId);
                     break;
                 }
             } catch (Exception ignore) {

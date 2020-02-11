@@ -281,7 +281,6 @@ public class DatabaseConnection {
                         break;
                 }
             }
-            System.out.println(strSelect);
             ResultSet rset = stmt.executeQuery(strSelect + ";");
             ArrayList<String> dbAlertIdList = new ArrayList<>();
             while (rset.next()) {
@@ -340,7 +339,6 @@ public class DatabaseConnection {
                         break;
                 }
             }
-            System.out.println(strSelect);
             ResultSet rset = stmt.executeQuery(strSelect + " AND ROWNUM = 1");
             String dbAlertId = null;
             while (rset.next()) {
