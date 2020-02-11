@@ -151,10 +151,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[@class = 'warning']")
     private WebElement warningMessage;
 
-    @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')])[1])")
+    @FindBy(xpath = "(//tr[1]/descendant::td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')]")
     private WebElement statusOfAlertFromFirstRow;
 
-    @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')])[1]")
+    @FindBy(xpath = "(////tr[1]/descendant::td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')]")
     private WebElement assignedToFromFirstRow;
 
     @FindBy(xpath = "//span[@class='pairRight fieldspan_INS_SearchAlertActiveInactive ']//select")
