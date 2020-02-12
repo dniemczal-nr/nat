@@ -5,7 +5,7 @@
 @MENU
 @FORTIS_CLONE
 
-Feature: Menu check for User Administrator
+Feature: Menu Check For User Administrator
   Description: User Administration Group must have a permission to:
   manager user sessions via access to Administration–> Session Management menu
   unlock entities via access to Administration --> Operations --> Lock Manager
