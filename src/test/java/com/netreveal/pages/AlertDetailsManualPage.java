@@ -693,7 +693,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementVisibility(fiscalFlagChangePopUpLink, 1);
             fiscalFlagChangePopUpLink.click();
         } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionPlus);
             waits.waitForElementToBeClickableAndClick(fiscalFlagChangePopUpLink);
         }
         waits.waitForElementVisibility(fiscalFlagDropdown);
@@ -733,7 +733,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionExpander);
             waits.waitForElementVisibility(fiscalFlagValue);
         }
-        System.out.println(fiscalFlagValue.getText().trim());
         if (fiscalFlagValue.getText().trim().matches("Yes")) {
             return fiscalFlagValue.getText().trim();
         } else {
@@ -754,10 +753,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         try {
             waits.waitForElementVisibility(branch, 2);
         } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(alertFlagsSectionExpander);
+            waits.waitForElementToBeClickableAndClick(flagsAndTypesSubsectionPlus);
+            waits.waitForElementVisibility(branch, 200);
         }
-        waits.waitForElementVisibility(branch, 10);
-        return branch.getText();
+        return branch.getText().trim();
     }
 
     public void clickQualityAssuranceActionButton() {
