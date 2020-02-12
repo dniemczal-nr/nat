@@ -11,22 +11,22 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         return new CreateUserPage().get();
     }
 
-    @FindBy(id = "base_UserCreateSection__base_Users_Login")
+    @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_Login']")
     private WebElement loginField;
 
-    @FindBy(id = "base_UserCreateSection__base_Users_Password")
+    @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_Password']")
     private WebElement passwordField;
 
     @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_ConfirmPassword']")
     private WebElement confirmPasswordField;
 
-    @FindBy(id = "base_UserCreateSection__base_Users_FirstName")
+    @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_FirstName']")
     private WebElement firstNameField;
 
-    @FindBy(id = "base_UserCreateSection__base_Users_LastName")
+    @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_LastName']")
     private WebElement lastNameField;
 
-    @FindBy(id = "save_spanicon")
+    @FindBy(xpath = "save_spanicon")
     private WebElement saveButton;
 
     public void saveCreatedUser() {

@@ -17,18 +17,30 @@ Feature: Creates users and assign to them groups and queues
 
   @TESTAUTOAI-373
   @AXAGC-653
-  Scenario Outline: Create "<Login>" user and add appropriate groups/queues assignment for that user
+  Scenario Outline: Create "<Username>" user and add appropriate groups/queues assignment for that user
     When I open menu item: "Administration->Authentication->Create User"
-    And I fill and submit fields "<Login>" and "<Password>" and "<Confirm Password>" and "<First Name>" and "<Last Name>" on Create User page
+    And I fill and submit fields "<Username>" and "<Password>" and "<Confirm Password>" and "<First Name>" and "<Last Name>" on Create User page
     Then I assert that action is completed successfully on User Details page
     When I go to tab with label "Groups" on User Details page
-    And I assign groups to "<Login>" user on User Details page
-    And I am on Main Menu
+    And I assign groups to "<Username>" user on User Details page
+    And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
+    And I search for "<Username>" user and click search button on Manage Subscribers page
+    And I subscribe queues for "<Username>" user on Manage Subscribers page
+    Then I assert that "<Username>" user is subscribed to correct queues on Manage Subscribers page
+    When I set priority for subscribed queues on Manage Subscribers page
+    Then I assert that priority is set correctly for "<Username>" user on Manage Subscribers page
+    When I am on Main Menu
     And I am logging out
     Examples:
-      | Login              | Password  | Confirm Password | First Name | Last Name |
-      #| qatestuserX       | Test1234% | Test1234%        | QaX        | TestuserX |
-      | test_coe_analystX9 | Test1234% | Test1234%        | CoeX       | AnalystX  |
+      | Username                      | Password  | Confirm Password | First Name   | Last Name        |
+      | qatestuserY                    | Test1234% | Test1234%        | Qa           | Testuser_ATY      |
+      | test_coe_analystY              | Test1234% | Test1234%        | Coe          | Analyst_ATY       |
+      | test_coe_analyst2Y             | Test1234% | Test1234%        | Coe          | Analyst2_ATY      |
+      | test_coe_analyst3Y             | Test1234% | Test1234%        | Coe          | Analyst3_ATY      |
+      | test_coe_analyst4Y             | Test1234% | Test1234%        | Coe          | Analyst4_ATY      |
+      | test_coe_investigatorY         | Test1234% | Test1234%        | Coe          | Investigator_ATY  |
+      | test_coe_supervisor_l2Y        | Test1234% | Test1234%        | Coe          | Supervisor_l2_ATY |
+      | test_entity_alert_supervisorY  | Test1234% | Test1234%        | Entity Alert | Supervisor_ATY    |
 
   @TESTAUTOAI-373-helper
   Scenario: To add groups/queues to the user
@@ -38,3 +50,4 @@ Feature: Creates users and assign to them groups and queues
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
     And I search for "test_coe_analystX8" user and click search button on Manage Subscribers page
     And I subscribe queues for "test_coe_analystX8" user on Manage Subscribers page
+    And I assert that "test_coe_analystX8" user is subscribed to correct queues on Manage Subscribers page

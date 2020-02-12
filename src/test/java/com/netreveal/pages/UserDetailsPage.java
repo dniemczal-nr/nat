@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.User;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
@@ -37,19 +38,9 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 
-    public void assignGroupsToUser(String userLogin) {
+    public void assignGroupsToUser(String username) {
         List<String> userGroups = new ArrayList<>();
-
-        switch (userLogin) {
-            case "qatestuserX":
-                break;
-            case "test_coe_analystX9":
-                //TODO: move the group names to different class
-                userGroups.add("CoE Alert Analysts");
-                break;
-            default:
-                break;
-        }
+        userGroups = User.getGroupsList(username);
         moveGroupsToMemberOfColumnAndSave(userGroups);
     }
 

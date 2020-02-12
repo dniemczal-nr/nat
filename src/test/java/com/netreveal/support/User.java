@@ -13,6 +13,37 @@ public class User {
     private String firstName;
     private String lastName;
 
+    public static List<String> getGroupsList(String username) {
+        List<String> userGroups = new ArrayList<>();
+        switch (username) {
+            case "qatestuser":
+                userGroups.add("AML Investigator Report Group");
+                userGroups.add("AML SA Scenario Manager Groups");
+                userGroups.add("AML Supervisor Report Group");
+                userGroups.add("CDD Administration Group");
+                userGroups.add("CDD Investigation Group");
+                userGroups.add("CDD Supervision Group");
+                userGroups.add("WLM Investigator Reports Group");
+                userGroups.add("WLM Supervisor Reports Group");
+                break;
+            case "test_coe_analyst":
+            case "test_coe_analyst2":
+            case "test_coe_analyst3":
+            case "test_coe_analyst4":
+                userGroups.add("CoE Alert Analysts");
+                break;
+            case "test_coe_investigator":
+                userGroups.add("CoE Alert Investigators");
+                break;
+            case "test_coe_supervisor":
+                userGroups.add("CoE Supervisors L2");
+                break;
+            default:
+                break;
+        }
+        return userGroups;
+    }
+
     public String getLogin() {
         return login;
     }
@@ -63,10 +94,10 @@ public class User {
         }
     }
 
-    public static List<String> queuesList(String userName) {
+    public static List<String> getQueuesList(String username) {
         List<String> queues = new ArrayList<>();
-        switch (userName) {
-            case "test_coe_analystX8":
+        switch (username) {
+            case "test_coe_analyst":
                 queues.add("AXA GC WLM Sanctions Alert Analyst L1 Spain");
                 queues.add("AXA GC WLM Sanctions Alert Analyst L1 Italy");
                 queues.add("AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl. CLP)");
@@ -76,7 +107,94 @@ public class User {
                 queues.add("AXA GC WLM Other Alert Analyst L1 Spain");
                 queues.add("AXA GC WLM Other Alert Analyst L1 Italy");
                 queues.add("AXA GC WLM Other Alert Analyst L1 AXA France (excl. CLP)");
+                break;
+            case "test_coe_analyst2":
+                queues.add("AXA GC WLM Sanctions Alert Analyst L1 Spain");
+                queues.add("AXA GC WLM Sanctions Alert Analyst L1 Italy");
+                queues.add("AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl. CLP)");
+                break;
+            case "test_coe_analyst3":
+                queues.add("AXA GC WLM PEP Alert Analyst L1 Spain");
+                queues.add("AXA GC WLM PEP Alert Analyst L1 Italy");
+                queues.add("AXA GC WLM PEP Alert Analyst L1 AXA France (excl. CLP)");
+                break;
+            case "test_coe_analyst4":
+                queues.add("AXA GC WLM Other Alert Analyst L1 Spain");
+                queues.add("AXA GC WLM Other Alert Analyst L1 Italy");
+                queues.add("AXA GC WLM Other Alert Analyst L1 AXA France (excl. CLP)");
+                break;
+            case "test_coe_investigator":
+                queues.add("AXA GC WLM Sanctions Investigator L2 Spain");
+                queues.add("AXA GC WLM Sanctions Investigator L2 Italy");
+                queues.add("AXA GC WLM Sanctions Investigator L2 AXA France (excl. CLP)");
+                queues.add("AXA GC WLM PEP Investigator L2 Spain");
+                queues.add("AXA GC WLM PEP Investigator L2 Italy");
+                queues.add("AXA GC WLM PEP Investigator L2 AXA France (excl. CLP)");
+                queues.add("AXA GC WLM Other Investigator L2 Spain");
+                queues.add("AXA GC WLM Other Investigator L2 Italy");
+                queues.add("AXA GC WLM Other Investigator L2 AXA France (excl. CLP)");
+                break;
+            default:
+                System.out.println("Invalid username.");
+                break;
         }
         return queues;
+    }
+
+    public static List<String> getExpectedPriorities(String username) {
+        List<String> priorities = new ArrayList<>();
+        switch (username) {
+            case "test_coe_analyst":
+            case "test_coe_investigator":
+                priorities.add("1");
+                priorities.add("1");
+                priorities.add("1");
+                priorities.add("2");
+                priorities.add("2");
+                priorities.add("2");
+                priorities.add("3");
+                priorities.add("3");
+                priorities.add("3");
+                break;
+            case "test_coe_analyst2":
+            case "test_coe_analyst3":
+            case "test_coe_analyst4":
+                break;
+            default:
+                System.out.println("Invalid username.");
+                break;
+        }
+        return priorities;
+    }
+
+    public static String getCredentials(String username) {
+        String credentials = "";
+        switch (username) {
+            case "qatestuser":
+                credentials = "Qa Testuser_AT";
+                break;
+            case "test_coe_analyst":
+                credentials = "Coe Analyst_AT";
+                break;
+            case "test_coe_analyst2":
+                credentials = "Coe Analyst2_AT";
+                break;
+            case "test_coe_analyst3":
+                credentials = "Coe Analyst3_AT";
+                break;
+            case "test_coe_analyst4":
+                credentials = "Coe Analyst4_AT";
+                break;
+            case "test_coe_investigator":
+                credentials = "Coe Investigator_AT";
+                break;
+            case "test_coe_supervisor":
+                credentials = "Coe Supervisor_AT";
+                break;
+            default:
+                System.out.println("Invalid username.");
+                break;
+        }
+        return credentials;
     }
 }

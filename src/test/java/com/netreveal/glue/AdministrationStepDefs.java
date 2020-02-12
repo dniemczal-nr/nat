@@ -6,8 +6,6 @@ import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubscribersPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
@@ -15,6 +13,8 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.MatcherAssert.assertThat;
 
 public class AdministrationStepDefs {
 
@@ -45,9 +45,9 @@ public class AdministrationStepDefs {
 
     @When("^I fill and submit fields \"(.*)\" and \"(.*)\" and \"(.*)\" and \"(.*)\" and \"(.*)\" on Create User page$")
     public void iFillAndSubmitFieldsAndAndAndAndOnCreateUserPage(
-            String login, String password, String confirmPassword, String firstName, String lastName) {
+            String username, String password, String confirmPassword, String firstName, String lastName) {
         createUserPage = CreateUserPage.initCreateUserPage();
-        createUserPage.fillUserFields(login, password, confirmPassword, firstName, lastName);
+        createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
         createUserPage.clickSaveButton();
     }
 
@@ -74,18 +74,50 @@ public class AdministrationStepDefs {
     }
 
     @When("^I assign groups to \"(.*)\" user on User Details page$")
-    public void iAssignGroupsToUserOnUserDetailsPage(String userLogin) {
-        userDetailsPage.assignGroupsToUser(userLogin);
+    public void iAssignGroupsToUserOnUserDetailsPage(String username) {
+        userDetailsPage.assignGroupsToUser(username);
     }
 
     @When("^I search for \"(.*)\" user and click search button on Manage Subscribers page$")
-    public void iSearchForUserAndClickSearchButtonOnManageSubscribersPage(String userName) {
+    public void iSearchForUserAndClickSearchButtonOnManageSubscribersPage(String username) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
-        manageSubscribersPage.searchForUser(userName);
+        manageSubscribersPage.searchForUser(username);
     }
 
     @When("^I subscribe queues for \"(.*)\" user on Manage Subscribers page$")
-    public void iSubscribeQueuesForUserOnManageSubscribersPage(String userName) {
-        manageSubscribersPage.subscribeUserToQueues(userName);
+    public void iSubscribeQueuesForUserOnManageSubscribersPage(String username) {
+        manageSubscribersPage.subscribeUserToQueues(username);
+    }
+
+    @Then("^I assert that \"(.*)\" user is subscribed to correct queues on Manage Subscribers page$")
+    public void iAssertThatUserIsSubscribedToCorrectQueuesOnManageSubscribersPage(String username) {
+        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor")
+                && !username.equals("test_entity_alert_supervisor")) {
+            assertThat(manageSubscribersPage.getSubscriptions())
+                    .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
+        } else {
+            System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+        }
+    }
+
+    @When("^I set priority for subscribed queues on Manage Subscribers page$")
+    public void iSetPriorityForSubscribedQueuesOnManageSubscribersPage() {
+        manageSubscribersPage.setPriorityForSubscribedQueues();
+    }
+
+    @Then("^I assert that priority is set correctly for \"(.*)\" user on Manage Subscribers page$")
+    public void iAssertThatPriorityIsSetCorrectlyForUserOnManageSubscribersPage(String username) {
+        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor")
+                && !username.equals("test_entity_alert_supervisor")) {
+            assertThat(manageSubscribersPage.getQueuesAndPrioritiesMap(
+                    manageSubscribersPage.getSubscriptions(), manageSubscribersPage.getPriorities()), is(
+                    manageSubscribersPage.getExpectedQueuesAndPrioritiesMap(
+                            manageSubscribersPage.getExpectedSubscriptions(username),
+                            manageSubscribersPage.getExpectedPriorities(username))
+                    )
+            );
+        } else {
+            System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+        }
     }
 }
