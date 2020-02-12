@@ -2279,7 +2279,6 @@ public class StepDefs {
     public void iAmOnSearchCasePageAndSearchAndSelectMatchingCaseUsingCaseName() throws Exception {
         searchCasePage = SearchCasePage.initSearchCasePage();
         String caseName = scenarioDataContainer.getValue(ScenarioDataContainer.Property.caseName);
-        System.out.println(caseName + "!!!!!!!!!!!!!");
         searchCasePage.searchCaseByCaseNameAndSelectTheCase(caseName);
     }
 

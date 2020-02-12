@@ -29,7 +29,6 @@ public class CaseReassignUserSearchPage extends CommonNetRevealPage<CaseReassign
             userName = userName.replace("*", "");
         }
         waits.waitForElementVisibility(matchingUsersSection);
-        System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!test!!!!!!!!!!!!!!!!!!!!!!!");
         List<WebElement> userNames = driver.findElements(
                 By.xpath("//tr/td/a[contains(text(),\"" + userName + "\")]"));
         if (!userNames.isEmpty()) {
