@@ -13,6 +13,8 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("disable-infobars");
         chromeOptions.addArguments("window-size=800,600");
+        chromeOptions.addArguments("force-device-scale-factor=0.5");
+        chromeOptions.addArguments("high-dpi-support=0.5");
         return chromeOptions;
     }
 
