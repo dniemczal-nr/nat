@@ -272,7 +272,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             waits.waitForElementToBeClickableAndClick(alertCheckbox);
             waits.waitForElementToBeClickableAndClick(linkAlertsToANewCaseButton);
         } else {
-            throw new Exception("Could now find alert on New Escalated Alerts L2 List!");
+            throw new Exception("Could now find alert on New Escalated Alerts L2 List!" + alertId);
         }
     }
 

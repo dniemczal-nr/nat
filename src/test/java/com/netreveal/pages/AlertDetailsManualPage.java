@@ -708,6 +708,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isFiscalFlagChangeAvailable() {
+        waits.waitForElementVisibility(By.partialLinkText("Alert Details"));
         try {
             waits.waitForElementToBeClickableAndClick(alertManagementTab, 2);
         } catch (Exception ignore) {
