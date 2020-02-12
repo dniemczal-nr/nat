@@ -7,7 +7,7 @@
 @MENU
 
 
-Feature: Menu Check For EIM Investigator UI Guide
+Feature: Menu Check EIM Investigator UI Guide
 
   Background:
     Given I open NetReveal Environment

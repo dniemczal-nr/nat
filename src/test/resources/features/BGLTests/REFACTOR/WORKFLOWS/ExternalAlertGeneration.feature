@@ -1,9 +1,8 @@
 #mvn clean verify -Dtags="@ExternalAlertGeneration" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @BGL
-@AlertDecoration
 @ExternalAlertGeneration
-@BGL
+@AlertDecoration
 @WORKFLOWS
 
 Feature: External Alerts - Batch Bridge
@@ -30,7 +29,7 @@ Feature: External Alerts - Batch Bridge
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     When I am on All Alerts Page and I search for proceeded External Alert
-    And I assert that the alert properties are correct:
+    Then I assert that the alert properties are correct:
       | status        | Escalated            |
       | type/sub-type | UAR - Escalated BH   |
       | category      | Métiers              |

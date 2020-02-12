@@ -5,7 +5,7 @@
 @MENU
 @FORTIS_CLONE
 
-Feature: Menu check for User Administrator - EBE000407-90
+Feature: Menu check for User Administrator
   Description: User Administration Group must have a permission to:
   manager user sessions via access to Administration–> Session Management menu
   unlock entities via access to Administration --> Operations --> Lock Manager
@@ -13,7 +13,7 @@ Feature: Menu check for User Administrator - EBE000407-90
   Background:
     Given I open NetReveal Environment
 
-  Scenario: EBE000407-90 Check does user administrator has access to correct menu
+  Scenario: Check does user administrator has access to correct menu
     When I log into NetReveal as "demo user administrator"
     And I am on Main Menu
     And I open menu item: "Administration->Session Management->Active Sessions"

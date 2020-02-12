@@ -60,6 +60,7 @@ Feature: L2 , edit escalated manual alert (L1) with fiscal flag
     And I search for and select the alert on My Active Alerts
     And I am on Alert Details Page and I edit:
       | Description | AutoTest - L1, Create a manual alert (L1), edited description test |
+    And I am on Alert Details Page and I see success label
     Then I assert that the alert properties are correct:
       | Description | AutoTest - L1, Create a manual alert (L1), edited description test |
     And I am on Main Menu

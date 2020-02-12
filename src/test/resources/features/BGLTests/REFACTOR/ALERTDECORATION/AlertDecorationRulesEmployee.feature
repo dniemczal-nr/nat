@@ -5,7 +5,8 @@
 @AlertDecoration
 @EBE000407-214
 
-Feature: Test post processing of system generated alerts for costumer that has org unit 'employees'
+Feature: Alert decoration rules - employees orgunit
+  Description: Test post processing of system generated alerts for costumer that has org unit 'employees'
 
   Background:
     Given I open NetReveal Environment

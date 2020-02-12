@@ -282,7 +282,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         WebElement nextButton = null;
         boolean listIsEmpty = false;
         int watchdogLoopBreaker = 0;
-        waits.waitForElementInvisibility(load, 4000);
+        waits.waitForElementInvisibility(load);
         try {
             waits.waitForElementVisibility(driver.findElement(By.xpath("//div[@class='nodata']")));
             listIsEmpty = true;

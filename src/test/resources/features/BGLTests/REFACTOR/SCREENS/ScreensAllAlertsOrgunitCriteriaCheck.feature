@@ -5,7 +5,8 @@
 @SCREENS
 @EBE000407-394
 
-Feature: Check organizational unit criteria and perform search on the criteria for users that has an access to C&C
+Feature: SCREENS All Alerts orgunit criteria check
+  Description: Check organizational unit criteria and perform search on the criteria for users that has an access to C&C
 
   Background:
     Given I open NetReveal Environment
