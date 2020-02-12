@@ -1,9 +1,10 @@
 #mvn clean verify -Dtags="@ExternalAlertGeneration" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@BGL
+@AlertDecoration
 @ExternalAlertGeneration
 @BGL
 @WORKFLOWS
-@EBE000407-176
 
 Feature: External Alerts - Batch Bridge
 
@@ -34,5 +35,18 @@ Feature: External Alerts - Batch Bridge
       | type/sub-type | UAR - Escalated BH   |
       | category      | Métiers              |
       | assigned to   | Tech L2 Investigator |
+    And I am on Main Menu
+    And I am logging out
+
+  Scenario: External Alerts - visibility on New Escalated Alerts L2 Section
+    And I find in database alert:
+      | Assigned to                           | Tech L2 Investigator |
+      | Org Unit                              | Commercial           |
+      | Source                                | External             |
+      | Status                                | Escalated            |
+      | If user has made any actions on alert | No                   |
+    When I log into NetReveal as "l2_investigator_commercial"
+    Then I assert that the alert is correctly displayed on Home Page Sections:
+      | New Escalated Alerts L2 | Visible |
     And I am on Main Menu
     And I am logging out

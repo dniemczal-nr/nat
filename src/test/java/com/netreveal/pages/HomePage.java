@@ -295,13 +295,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         } catch (Exception ignore) {
             waits.waitForElementToBeClickableAndClick(contextDiv.findElement(By.xpath(
                     ".//a[contains(@title,'Go To Previous Page')]")));
-            waits.waitForElementInvisibility(load, 4000);
+            waits.waitForElementInvisibility(load);
         }
         boolean alertIsVisible = false;
         while (!alertIsVisible && !listIsEmpty) {
             alert = null;
             nextButton = null;
-            waits.waitForElementInvisibility(load, 4000);
+            waits.waitForElementInvisibility(load);
             try {
                 if (watchdogLoopBreaker >= 5000) {
                     break;

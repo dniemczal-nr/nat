@@ -1581,6 +1581,7 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         Map<String, String> tabs = dataTable.asMap(String.class, String.class);
         String alertId = scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+        System.out.println("The checked alert id: " + alertId);
         for (String tab : tabs.keySet()) {
             if (tabs.get(tab).toLowerCase().equals("visible")) {
                 assertThat(homePage.isAlertDisplayedCorrectly(alertId, tab)).isTrue();

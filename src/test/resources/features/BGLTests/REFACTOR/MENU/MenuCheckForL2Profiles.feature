@@ -94,9 +94,9 @@ Feature: Menu Check For L2 Profiles
       | demo l2 support private banking | Dashboards->Alerts Dashboard    | Alerts Dashboard    |
       | demo l2 support private banking | Dashboards->Cases Dashboard     | Cases Dashboard     |
       | demo l2 support private banking | Dashboards->Detection Dashboard | Detection Dashboard |
-      | demo l2 support retail baning   | Dashboards->Alerts Dashboard    | Alerts Dashboard    |
-      | demo l2 support retail baning   | Dashboards->Cases Dashboard     | Cases Dashboard     |
-      | demo l2 support retail baning   | Dashboards->Detection Dashboard | Detection Dashboard |
+      | demo l2 support retail banking   | Dashboards->Alerts Dashboard    | Alerts Dashboard    |
+      | demo l2 support retail banking   | Dashboards->Cases Dashboard     | Cases Dashboard     |
+      | demo l2 support retail banking   | Dashboards->Detection Dashboard | Detection Dashboard |
 
     @EBE000407-208
     @MenuCheckForL2Profiles_EncoderUarOtherDepartment
