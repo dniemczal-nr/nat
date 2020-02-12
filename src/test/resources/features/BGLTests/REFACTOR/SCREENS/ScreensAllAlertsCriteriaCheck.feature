@@ -4,7 +4,7 @@
 @BGL
 @SCREENS
 
-Feature: S2 Check criteria on All Alerts Screen
+Feature: Screens All Alerts criteria check
 
   Background:
     Given I open NetReveal Environment

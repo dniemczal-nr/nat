@@ -59,9 +59,9 @@ Feature: L2 , edit escalated manual alert (L1) with fiscal flag
     And At Home Page I switch to "My Active Alerts" tab
     And I search for and select the alert on My Active Alerts
     And I am on Alert Details Page and I edit:
-      | Description | AutoTest - L1, Create a manual alert (L1), edited description test |
+      | Description | Edit |
     And I am on Alert Details Page and I see success label
     Then I assert that the alert properties are correct:
-      | Description | AutoTest - L1, Create a manual alert (L1), edited description test |
+      | Description | Edit |
     And I am on Main Menu
     And I am logging out
