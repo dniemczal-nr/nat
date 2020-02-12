@@ -13,7 +13,7 @@ Feature: Change Alert Status - Assign to Me - Workflow 04
 
   @AML_ALERT_WORKFLOW_ACTION_04
     @AML_ALERT_WORKFLOW_ACTION_04_WITH_PERMISSION
-  Scenario Outline: Check if specified user is allowed to Assign an alert to himself on All Alerts screen
+  Scenario Outline: Check if specified user is allowed to Assign an alert to himself on All Alerts screen for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -29,7 +29,7 @@ Feature: Change Alert Status - Assign to Me - Workflow 04
 
   @AML_ALERT_WORKFLOW_ACTION_04
     @AML_ALERT_WORKFLOW_ACTION_04_WITHOUT_PERMISSION
-  Scenario Outline: Check if specified user is not allowed to Assign an alert to himself on All Alerts screen
+  Scenario Outline: Check if specified user is not allowed to Assign an alert to himself on All Alerts screen for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

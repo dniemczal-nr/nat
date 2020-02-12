@@ -13,7 +13,7 @@ Feature: Change Alert Status - Link To New Case - Workflow 14
 
   @AML_ALERT_WORKFLOW_ACTION_14
     @AML_ALERT_WORKFLOW_ACTION_14_WITH_PERMISSION
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user with permissions
+  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -21,7 +21,7 @@ Feature: Change Alert Status - Link To New Case - Workflow 14
     And I select the first available alert on My Alerts Page
     And I select key action type: "To be Escalated to Case"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
-    And I am linking a Card to Alert on Alert Details Page
+    And I link a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
     And I select key action type: "Link to New Case"
     And I enter the comment on Action Comment Section and choosing checkbox "Go to case details" on Alert Details Page
@@ -43,7 +43,7 @@ Feature: Change Alert Status - Link To New Case - Workflow 14
 
   @AML_ALERT_WORKFLOW_ACTION_14
     @AML_ALERT_WORKFLOW_ACTION_14_WITHOUT_PERMISSION
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -64,7 +64,7 @@ Feature: Change Alert Status - Link To New Case - Workflow 14
 
   @AML_ALERT_WORKFLOW_ACTION_14
     @AML_ALERT_WORKFLOW_ACTION_14_WITHOUT_PERMISSION_BUSINESS_GROUP
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Key Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

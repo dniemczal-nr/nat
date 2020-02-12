@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_07_WITH_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_07_WITH_PERMISSION_ACCESSED_FROM_OPEN_AML_ALERT" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -13,7 +13,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
 
   @AML_ALERT_WORKFLOW_ACTION_07
     @AML_ALERT_WORKFLOW_ACTION_07_WITH_PERMISSION_ACCESSED_FROM_OPEN_AML_ALERT
-  Scenario Outline: Checking if Alert status change after Close Key Action for user with permissions
+  Scenario Outline: Checking if Alert status change after Assign Mass Action for user with permissions accessed from Open AML Alerts
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -37,7 +37,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
 
   @AML_ALERT_WORKFLOW_ACTION_07
     @AML_ALERT_WORKFLOW_ACTION_07_WITH_PERMISSION_ACCESSED_FROM_ALL_ALERT
-  Scenario Outline: Checking if Alert status change after Close Key Action for user with permissions
+  Scenario Outline: Checking if Alert status change after Assign Mass Action for user with permissions accessed from All Alerts
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -70,7 +70,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
 
   @AML_ALERT_WORKFLOW_ACTION_07
     @AML_ALERT_WORKFLOW_ACTION_07_WITH_PERMISSION_BUSINESS_GROUP
-  Scenario Outline: Checking if Alert status change after Close Key Action for user with permissions - business group
+  Scenario Outline: Checking if Alert status change after Assign Mass Action for user with permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -95,7 +95,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
 
   @AML_ALERT_WORKFLOW_ACTION_07
     @AML_ALERT_WORKFLOW_ACTION_07_WITHOUT_PERMISSION
-  Scenario Outline: Checking if alert can update status after automatic cron action for users without permissions
+  Scenario Outline: Checking if Alert status change after Assign Mass Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

@@ -18,10 +18,10 @@ Feature: Change Case Status - Close KA - Workflow 15
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" on All Cases Page
-    And I am clicking on Case Name to see Case Details
+    And I click on Case Name to see Case Details
     And I select key action type: "Close" depending on the status "Case QA"
     And I enter the comment on Action Comment Section on Case Details Page
-    Then The Case status should be: "Stored as Not Suspicious"
+    Then I assert that Case status is "Stored as Not Suspicious"
 
     Examples:
       | user              |
@@ -50,7 +50,7 @@ Feature: Change Case Status - Close KA - Workflow 15
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Case QA" on All Cases Page
-    And I am clicking on Case Name to see Case Details
+    And I click on Case Name to see Case Details
     Then I am not able to select key action type: "Close"
 
     Examples:

@@ -17,10 +17,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "EIM_AlertKeyActiontab")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//a[@class=\"iconbutton right toolbar-right\"]")
-    private WebElement backButton;
-
-    @FindBy(xpath = "//input[@name = \"ALERT_IDENTIFIER\"]")
+    @FindBy(xpath = "(//input[@name = \"ALERT_IDENTIFIER\"])[2]")
     private WebElement alertIdentifier;
 
     @FindBy(xpath = "//span[@id=\"AML__uAssingAlert(Triage)_spanicon\"]")
@@ -162,8 +159,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45tab")
     private WebElement openAmlAlertsTab;
 
-    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_EIM_searchEIMUser_userName_8 \"]"
-            + "/input[@id=\"EIM_searchEIMUser_8__EIM_searchEIMUser_userName_8\"]")
+    @FindBy(xpath = "//span[@class='pairRight fieldspan_EIM_searchEIMUser_userName_8 ']"
+            + "/input[@id='EIM_searchEIMUser_8__EIM_searchEIMUser_userName_8']")
     private WebElement groupNameField;
 
     @FindBy(xpath = "//td[@class=\"cell_EIM_AlertUserNameResults_1\"]/a")
@@ -190,6 +187,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
     private WebElement updateAlertDetailsButton;
+
+    @FindBy(xpath = "//img[@alt='Back ']")
+    private WebElement backButton;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
@@ -499,7 +499,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isAppropriateAssignmentPresent(String assignment) {
-        String path = "//td[@class=\"sectionDetailRow  row-9 col-1  \"]/span[contains(text(),'" + assignment + "')]";
+        String user;
+        switch (assignment.toLowerCase()) {
+            case "aml_officer":
+                user = "ISP AML Officer";
+                break;
+            case "aml_analyst":
+                user = "ISP AML Analyst";
+                break;
+            case "admin":
+                user = "admin lastname";
+                break;
+            default:
+                System.out.println("Action not found");
+                user = "error";
+                break;
+        }
+        String path = "//td[@class=\"sectionDetailRow  row-9 col-1  \"]/span[contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -515,5 +531,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isUpdateAlertDetailsButtonPresent() {
         return utils.isElementPresent(updateAlertDetailsButton);
+    }
+
+    public void clickBackButton() {
+        waits.waitForElementToBeClickableAndClick(backButton);
     }
 }

@@ -13,13 +13,13 @@ Feature: Change Alert Status - Link To Existing Case MA - Workflow 17
 
   @AML_ALERT_WORKFLOW_ACTION_17
     @AML_ALERT_WORKFLOW_ACTION_17_WITH_PERMISSION
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
+  Scenario Outline: Checking if Alert linked entities status change after Link to Existing Case Mass Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
-    And I am linking a Card to Alert on Alert Details Page
+    And I link a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -40,7 +40,7 @@ Feature: Change Alert Status - Link To Existing Case MA - Workflow 17
 
   @AML_ALERT_WORKFLOW_ACTION_17
     @AML_ALERT_WORKFLOW_ACTION_17_WITHOUT_PERMISSION
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user without permissions
+  Scenario Outline: Checking if Alert linked entities status change after Link to Existing Case Mass Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -59,7 +59,7 @@ Feature: Change Alert Status - Link To Existing Case MA - Workflow 17
 
   @AML_ALERT_WORKFLOW_ACTION_17
     @AML_ALERT_WORKFLOW_ACTION_17_WITHOUT_PERMISSION_BUSINESS_GROUP
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Action for user without permissions
+  Scenario Outline: Checking if Alert linked entities status change after Link to Existing Case Mass Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

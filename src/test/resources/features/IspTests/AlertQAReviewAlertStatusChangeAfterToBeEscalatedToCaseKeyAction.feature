@@ -13,7 +13,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
 
   @AML_ALERT_WORKFLOW_ACTION_10
     @AML_ALERT_WORKFLOW_ACTION_10_WITH_PERMISSION
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
+  Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -36,7 +36,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
 
   @AML_ALERT_WORKFLOW_ACTION_10
     @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
+  Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -60,7 +60,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
 
   @AML_ALERT_WORKFLOW_ACTION_10
     @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION_BUSINESS_GROUP
-  Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
+  Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user without permissions - business role
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

@@ -11,8 +11,8 @@ Feature: Alert - Automation Cron Process - Workflow 24
   Background:
     Given I open NetReveal Environment
 
-  @AML_CASE_WORKFLOW_ACTION_24
-    @AML_CASE_WORKFLOW_ACTION_24_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_24
+    @AML_ALERT_WORKFLOW_ACTION_24_WITH_PERMISSION
   Scenario Outline: Checking if alert can update status after automatic cron action for users with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

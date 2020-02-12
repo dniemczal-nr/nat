@@ -31,7 +31,7 @@ Feature: Change Alert Status - Close KA - Workflow 25
 
   @AML_ALERT_WORKFLOW_ACTION_25
     @AML_ALERT_WORKFLOW_ACTION_25_WITHOUT_PERMISSION
-  Scenario Outline: Checking if alert can update status after automatic cron action for users without permissions
+  Scenario Outline: Checking if Alert status change after Close Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -51,7 +51,7 @@ Feature: Change Alert Status - Close KA - Workflow 25
 
   @AML_ALERT_WORKFLOW_ACTION_25
     @AML_ALERT_WORKFLOW_ACTION_25_WITHOUT_PERMISSION_BUSINESS_GROUP
-  Scenario Outline: Checking if Alertstatus change after Close Key Action for user without permissions - business group
+  Scenario Outline: Checking if Alert status change after Close Key Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

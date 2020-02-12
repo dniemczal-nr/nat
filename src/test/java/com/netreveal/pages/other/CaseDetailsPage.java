@@ -60,7 +60,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "AML__uConfirmSuspicious_spanicon")
     private WebElement confirmSuspiciousButton;
 
-    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
+    @FindBy(xpath = "//textarea[@id='EIM_ReasonAndCommentEdit__EIM_Comment']")
     private WebElement commentField;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit_1__EIM_Comment_4")
@@ -140,7 +140,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//img[@alt=\"Link selected alert(s) to the current case\"]")
     private WebElement linkAlertToCurrentCaseIcon;
 
-    @FindBy(id = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
 
     @FindBy(id = "EIM_CaseEntitiesAlertstab")
@@ -149,6 +149,34 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_EIM_CaseEntitiesAlerts_AlertID_filterCell_0")
     private WebElement searchFieldInRelatedAlertsSection;
 
+    @FindBy(xpath = "//td[@id='EIM_CaseEntitiesRelatedAlerts_interactiveListTable_EIM_AlertStatusResourceKey_"
+            + "filterCell']/span[@class='ui-combobox']/input[@class='ui-widget ui-widget-content ui-corner-left "
+            + "ui-combobox-input ui-autocomplete-input']")
+    private WebElement statusSubsearcher;
+
+    @FindBy(xpath = "//td[@id='EIM_CaseEntitiesRelatedAlerts_interactiveListTable_EIM_AlertStatusResourceKey_filter"
+            + "Cell']/span[@class='ui-combobox']/button[@class='ui-button ui-widget ui-button-icon-only "
+            + "ui-corner-right ui-button-icon ui-combobox-button']"
+            + "/span[@class='ui-button-icon ui-icon ui-icon-triangle-1-s']")
+    private WebElement statusSubsearcherArrow;
+
+    @FindBy(xpath = "//input[@name='checkedRow3319']")
+    private WebElement checkboxButtonImRelatedAlertsSection;
+
+    @FindBy(xpath = "//img[@alt='Link selected alert(s) to the current case']")
+    private WebElement linkAlertToCurrentCaseButton;
+
+    @FindBy(xpath = "//a[contains(text(),'Current Alerts')]")
+    private WebElement currentAlertsTab;
+
+    @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_paginate")
+    private WebElement previousNextButton;
+
+    @FindBy(id = "EIM_CaseEntitiesSimilarCasestab")
+    private WebElement relatedCasesTab;
+
+    @FindBy(id = "EIM_CaseEntitiesRelatedAlerts_interactiveListTable_paginate")
+    private WebElement previousNextButtonRelatedAlertsTab;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -186,6 +214,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "close":
             case "store as not suspicious":
             case "confirm suspicious":
+            case "link alert to current case":
                 element = commentField;
                 break;
             case "reopen":
@@ -318,6 +347,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     return true;
                 }
                 break;
+            case "link alert to current case":
+                if (utils.isElementPresent(linkAlertToCurrentCaseButton)) {
+                    return true;
+                }
+                break;
             default:
                 System.out.println("Action not found");
         }
@@ -424,7 +458,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getAlertIdFromFirstAlertInRelatedAlertsTab() {
-        waits.waitForElementVisibility(firstAlert);
+        waits.waitForElementVisibility(previousNextButtonRelatedAlertsTab);
         String alertId = firstAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
     }
@@ -449,5 +483,44 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void searchAlertInStatusUsingSubsearcher(String status) {
+        waits.waitForElementVisibility(previousNextButtonRelatedAlertsTab);
+        waits.waitForElementVisibility(statusSubsearcher);
+        statusSubsearcher.sendKeys(status);
+        waits.waitForElementToBeClickableAndClick(statusSubsearcherArrow);
+    }
+
+    public void chooseFirstAlertCheckBox() {
+        waits.waitForElementToBeClickableAndClick(checkboxButtonImRelatedAlertsSection);
+    }
+
+    public void chooseLinkAlertToCurentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToCurrentCaseButton);
+    }
+
+    public void getFirstAlertId() {
+        waits.waitForElementVisibility(previousNextButton);
+        String alertId = firstAlert.getText();
+        scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    public void clickOnCurrentAlertsTab() {
+        waits.waitForElementToBeClickableAndClick(currentAlertsTab);
+    }
+
+    public boolean isAppropriateAlertIdPresent() {
+        waits.waitForElementVisibility(previousNextButton);
+        String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectFirstAvailableAlertinRelatedAlertTab() {
+        waits.waitForElementToBeClickableAndClick(firstAlert);
+    }
+
+    public void clickOnRelatedCasesTab() {
+        waits.waitForElementToBeClickableAndClick(relatedCasesTab);
     }
 }

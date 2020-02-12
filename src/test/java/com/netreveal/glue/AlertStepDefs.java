@@ -136,7 +136,8 @@ public class AlertStepDefs {
     @Then("^I assert that I can not go to Alert Details Page by clicking Alert Identifier$")
     public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifier() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.isAlertIdentifierHyperlinkPresent()).isFalse();
+        allAlertsPage.selectFirstAvailableAlert();
+        assertThat(allAlertsPage.isAlertDetailsPresent()).isFalse();
     }
 
     @When("^I select first alert and choose icon Close as Non Suspicious \\(Mass Action\\)$")
@@ -231,5 +232,19 @@ public class AlertStepDefs {
     public void iAssertThatICanNotUpdateAlertOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isUpdateAlertDetailsButtonPresent()).isFalse();
+    }
+
+    @Then("^I assert that Alert status equals \"(.*)\" and Alert is assigned to \"(.*)\"$")
+    public void iAssertThatAlertStatusEqualsAndAlertIsAssignedTo(String status, String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+        alertDetailsManualPage.makeSureThatPeopleAndDatesSectionIsOpen();
+        assertThat(alertDetailsManualPage.isAppropriateAssignmentPresent(user)).isTrue();
+    }
+
+    @When("^I click back button on Alert Details Page$")
+    public void iClickBackButtonOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickBackButton();
     }
 }
