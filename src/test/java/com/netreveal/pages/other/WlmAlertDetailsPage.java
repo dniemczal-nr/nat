@@ -93,6 +93,15 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Unlink')]")
     private WebElement unlinkCaseButton;
 
+    @FindBy(xpath = "//span[contains(text(), 'Rework Needed')]")
+    private WebElement reworkNeededButton;
+
+    @FindBy(xpath = "//span[contains(text(), 'Confirm')]")
+    private WebElement confirmButton;
+
+    @FindBy(xpath = "//span[contains(text(), 'Create disclosure')]")
+    private WebElement createDisclosureButton;
+
     private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
@@ -113,6 +122,18 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickLinkToExistingCaseButton() {
         waits.waitForElementToBeClickableAndClick(linkToExistingCaseButton);
+    }
+
+    public void clickReworkNeededButton() {
+        waits.waitForElementToBeClickableAndClick(reworkNeededButton);
+    }
+
+    public void clickConfirmButton() {
+        waits.waitForElementToBeClickableAndClick(confirmButton);
+    }
+
+    public void clickCreateDisclosureButton() {
+        waits.waitForElementToBeClickableAndClick(createDisclosureButton);
     }
 
     public boolean isUnlinkCaseButtonPresent() {

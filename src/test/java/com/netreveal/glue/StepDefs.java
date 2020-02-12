@@ -828,4 +828,19 @@ public class StepDefs {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.performLinkToExistingCaseWorkflow();
     }
+
+    @When("^I click Rework needed button on WLM Alert Details page$")
+    public void iClickReworkNeededButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickReworkNeededButton();
+    }
+
+    @When("^I click Confirm button on WLM Alert Details page$")
+    public void iClickConfirmButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickConfirmButton();
+    }
+
+    @When("^I click Create Disclosure button on WLM Alert Details page$")
+    public void iClickCreateDisclosureButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickCreateDisclosureButton();
+    }
 }
