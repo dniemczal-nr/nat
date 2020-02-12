@@ -624,6 +624,20 @@ Feature: Fiscal flag change for cases
     And I am on Case Details Page and I click SAR Sign Off action button
     And I am on Main Menu
     And I am logging out
+    When I log into NetReveal as "demo.amlinvestigatorbgl"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am on All Cases Page and I list all cases
+    And I am on All Cases Page and I filter the list with Status "SAR Review"
+    And I am on All Cases Page and I filter the list with user Assignee "Tech L3"
+    Then I am on All Cases Page and I select the first not locked case from the list
+    And I am on Case Details Page and I click Assign to me action button
+    And I am on Case Details Page and I click Rework action button
+    And I provide reason and comment and click save button:
+      | Reason  | Rework Investigation |
+      | Comment | AutoTest             |
+    And I am on Main Menu
+    And I am logging out
     When I log into NetReveal as "Demo L3 Investigator Commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

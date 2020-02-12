@@ -262,6 +262,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void selectTheFirstCurrentAlert() throws Exception {
+        waits.waitForElementVisibility(By.partialLinkText("Case Details"));
         waits.waitForElementToBeClickableAndClick(currentAlertsTab);
         waits.waitForElementVisibility(currentAlertsTable);
         List<WebElement> currentAlerts = currentAlertsTable.findElements(
