@@ -256,9 +256,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
             waits.waitForElementVisibility(newEscalatedAutomatedAlertsL2TabBody);
-            WebElement alert = newEscalatedAutomatedAlertsL2TabBody.findElement(
-                    By.xpath(".//a[contains(text(),'" + alertId + "')]"));
-            waits.waitForElementToBeClickableAndClick(alert);
+            //WebElement alert = newEscalatedAutomatedAlertsL2TabBody.findElement(
+            //        By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+            waits.waitForElementToBeClickableAndClick(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
         } else {
             throw new Exception("Could not find alert on New Escalated Automated Alerts L2 List!:" + alertId);
         }

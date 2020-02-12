@@ -3,6 +3,7 @@ package com.netreveal.support;
 import com.frameworkium.core.ui.pages.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -71,23 +72,34 @@ public class Waits extends BasePage<Waits> {
 
     public void waitForElementToBeClickableAndClick(WebElement locator) {
         new WebDriverWait(driver, 120)
-                .ignoring(StaleElementReferenceException.class)
                 .until(ExpectedConditions.elementToBeClickable(locator));
-        locator.click();
+        new WebDriverWait(driver, 2)
+                .ignoring(StaleElementReferenceException.class)
+                .until((WebDriver d) -> {
+                    locator.click();
+                    return true;
+                });
     }
 
     public void waitForElementToBeClickableAndClick(WebElement locator, int timeout) {
         new WebDriverWait(driver, timeout)
-                .ignoring(StaleElementReferenceException.class)
                 .until(ExpectedConditions.elementToBeClickable(locator));
-        locator.click();
+        new WebDriverWait(driver, 2)
+                .ignoring(StaleElementReferenceException.class)
+                .until((WebDriver d) -> {
+                    locator.click();
+                    return true;
+                });
     }
 
     public void waitForElementToBeClickableAndClick(By locator) {
         new WebDriverWait(driver, 120)
-                .ignoring(StaleElementReferenceException.class)
                 .until(ExpectedConditions.elementToBeClickable(locator));
-        driver.findElement(locator).click();
+        new WebDriverWait(driver, 2)
+                .ignoring(StaleElementReferenceException.class)
+                .until((WebDriver d) -> {
+                    d.findElement(locator).click();
+                    return true;
+                });
     }
-
 }
