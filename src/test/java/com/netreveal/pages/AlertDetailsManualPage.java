@@ -531,12 +531,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(alertSubsectionExpander);
             waits.waitForElementVisibility(propertyType);
         }
+        if (!propertyType.getText().trim().matches(expectedValue)) {
+            System.out.println("Expected value equals:" + expectedValue + "|");
+            System.out.println("Property value equals:" + propertyType.getText().trim() + "|");
+        }
         return propertyType.getText().trim().matches(expectedValue);
     }
 
     private boolean verifyAlertProperty(WebElement propertyType, String expectedValue) {
         waits.waitForElementVisibility(propertyType);
-        return propertyType.getText().trim().matches(expectedValue);
+        if (!propertyType.getText().trim().matches(expectedValue)) {
+            System.out.println("Expected value equals:" + expectedValue + "|");
+            System.out.println("Property value equals:" + propertyType.getText().trim() + "|");
+        }
+        return propertyType.getText().trim().matches(expectedValue.trim());
     }
 
     private boolean verifyAlertCategory(String expectedCategory) {

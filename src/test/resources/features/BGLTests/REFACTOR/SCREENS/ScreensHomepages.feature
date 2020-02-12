@@ -4,7 +4,7 @@
 @BGL
 @SCREENS
 
-Feature: S1 Check columns and buttons on homepages
+Feature: Screens Homepage changes
 
   Background:
     Given I open NetReveal Environment

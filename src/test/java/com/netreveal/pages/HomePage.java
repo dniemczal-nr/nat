@@ -282,7 +282,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         WebElement nextButton = null;
         boolean listIsEmpty = false;
         int watchdogLoopBreaker = 0;
-        waits.waitForElementInvisibility(load, 4000);
+        waits.waitForElementInvisibility(load);
         try {
             waits.waitForElementVisibility(driver.findElement(By.xpath("//div[@class='nodata']")));
             listIsEmpty = true;
@@ -530,7 +530,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public String selectTheAlertOnMyActiveAlertsTab(String alertId) throws Exception {
         waits.waitForElementVisibility(myActiveAlertsTabBody);
-        List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath("tr/td/a[contains(text(),'"
+        waits.waitForElementVisibility(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]"));
+        List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath(".//a[contains(text(),'"
                 + alertId + "')]"));
         if (alerts.isEmpty()) {
             throw new Exception("Exception: "
@@ -564,7 +565,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public String selectTheFirstAlertOnQaFlaggingTab() throws Exception {
         waits.waitForElementVisibility(qaFlaggingTabBody);
-        List<WebElement> alerts = qaFlaggingTabBody.findElements(By.xpath("tr/td/a"));
+        List<WebElement> alerts = qaFlaggingTabBody.findElements(By.xpath(".//tr/td/a"));
         if (alerts.isEmpty()) {
             throw new Exception("Exception: "
                     + "Qa Flagging table contains no alerts or the program couldn't find any!");
@@ -577,6 +578,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     public String selectAlertFromMyActiveAlerts(String alertId) throws Exception {
         waits.waitForElementInvisibility(myAlertsProcessing);
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
+        myActiveAlertsAlertIdInputSearch.clear();
         myActiveAlertsAlertIdInputSearch.sendKeys(alertId + Keys.ENTER);
         waits.waitForElementInvisibility(myAlertsProcessing);
         return selectTheAlertOnMyActiveAlertsTab(alertId);
@@ -584,7 +586,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public String selectTheFirstAlertFromNewEscalatedAlertsL2Tab() throws Exception {
         waits.waitForElementVisibility(newEscalatedAlertsL2TabBody);
-        List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(By.xpath("tr/td/a"));
+        List<WebElement> alerts = newEscalatedAlertsL2TabBody.findElements(By.xpath(".//tr/td/a"));
         if (alerts.isEmpty()) {
             throw new Exception("ERROR: New Escalated Alerts L2 table contains no alerts "
                     + "or the program couldn't find any!");
