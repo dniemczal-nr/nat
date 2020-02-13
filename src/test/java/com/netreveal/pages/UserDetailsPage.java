@@ -39,8 +39,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     }
 
     public void assignGroupsToUser(String username) {
-        List<String> userGroups = new ArrayList<>();
-        userGroups = User.getGroupsList(username);
+        List<String> userGroups = User.getGroupsList(username);
         moveGroupsToMemberOfColumnAndSave(userGroups);
     }
 

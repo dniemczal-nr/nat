@@ -32,9 +32,9 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    public void searchForUser(String userLogin) {
+    public void searchForUser(String username) {
         waits.waitForElementToBeClickable(userNameField);
-        userNameField.sendKeys(User.getCredentials(userLogin));
+        userNameField.sendKeys(User.getCredentials(username));
         clickSearchButton();
     }
 
@@ -43,7 +43,8 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     }
 
     public void subscribeUserToQueues(String username) {
-        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor")) {
+        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor")
+                && !username.equals("test_entity_alert_supervisor")) {
             List<String> queuesList = User.getQueuesList(username);
 
             for (String element : queuesList) {
@@ -51,6 +52,7 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
                 waits.waitForElementToBeClickableAndClick(xpath);
             }
             waits.waitForElementToBeClickableAndClick(subscribeButton);
+
         } else {
             System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }

@@ -23,6 +23,7 @@ Feature: Creates users and assign to them groups and queues
     Then I assert that action is completed successfully on User Details page
     When I go to tab with label "Groups" on User Details page
     And I assign groups to "<Username>" user on User Details page
+    And I am on Main Menu
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
     And I search for "<Username>" user and click search button on Manage Subscribers page
     And I subscribe queues for "<Username>" user on Manage Subscribers page
@@ -32,22 +33,12 @@ Feature: Creates users and assign to them groups and queues
     When I am on Main Menu
     And I am logging out
     Examples:
-      | Username                      | Password  | Confirm Password | First Name   | Last Name        |
-      | qatestuserY                    | Test1234% | Test1234%        | Qa           | Testuser_ATY      |
-      | test_coe_analystY              | Test1234% | Test1234%        | Coe          | Analyst_ATY       |
-      | test_coe_analyst2Y             | Test1234% | Test1234%        | Coe          | Analyst2_ATY      |
-      | test_coe_analyst3Y             | Test1234% | Test1234%        | Coe          | Analyst3_ATY      |
-      | test_coe_analyst4Y             | Test1234% | Test1234%        | Coe          | Analyst4_ATY      |
-      | test_coe_investigatorY         | Test1234% | Test1234%        | Coe          | Investigator_ATY  |
-      | test_coe_supervisor_l2Y        | Test1234% | Test1234%        | Coe          | Supervisor_l2_ATY |
-      | test_entity_alert_supervisorY  | Test1234% | Test1234%        | Entity Alert | Supervisor_ATY    |
-
-  @TESTAUTOAI-373-helper
-  Scenario: To add groups/queues to the user
-    When I open menu item: "Administration->Authentication->User"
-    When I go to tab with label "Groups" on User Details page
-    And I assign groups to "test_coe_analystX8" user on User Details page
-    And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
-    And I search for "test_coe_analystX8" user and click search button on Manage Subscribers page
-    And I subscribe queues for "test_coe_analystX8" user on Manage Subscribers page
-    And I assert that "test_coe_analystX8" user is subscribed to correct queues on Manage Subscribers page
+      | Username                     | Password  | Confirm Password | First Name   | Last Name        |
+      | qatestuser                   | Test1234% | Test1234%        | Qa           | Testuser_AT      |
+      | test_coe_analyst             | Test1234% | Test1234%        | Coe          | Analyst_AT       |
+      | test_coe_analyst2            | Test1234% | Test1234%        | Coe          | Analyst2_AT      |
+      | test_coe_analyst3            | Test1234% | Test1234%        | Coe          | Analyst3_AT      |
+      | test_coe_analyst4            | Test1234% | Test1234%        | Coe          | Analyst4_AT      |
+      | test_coe_investigator        | Test1234% | Test1234%        | Coe          | Investigator_AT  |
+      | test_coe_supervisor_l2       | Test1234% | Test1234%        | Coe          | Supervisor_l2_AT |
+      | test_entity_alert_supervisor | Test1234% | Test1234%        | Entity Alert | Supervisor_AT    |
