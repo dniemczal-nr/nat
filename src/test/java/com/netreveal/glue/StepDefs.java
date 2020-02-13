@@ -180,7 +180,7 @@ public class StepDefs {
                 break;
             case "test_entity_alert_supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
-                    Config.getUserDataTestEntityAlertSupervisorPassword());
+                        Config.getUserDataTestEntityAlertSupervisorPassword());
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
