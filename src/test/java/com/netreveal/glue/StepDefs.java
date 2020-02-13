@@ -796,7 +796,7 @@ public class StepDefs {
     public void iProvideAndSubmitASearchCriteriaOnAllCasesPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
-        simpleSupport.setSearchCase(list);
+        simpleSupport.setAllCases(list);
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
         allCasesPage.clickSearch();
