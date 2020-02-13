@@ -47,8 +47,8 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     }
 
     public void subscribeUserToQueues(String username) {
-        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor_l2")
-                && !username.equals("test_entity_alert_supervisorE")) {
+        if (!username.equals("qatestuser_AT") && !username.equals("test_coe_supervisor_l2_AT")
+                && !username.equals("test_entity_alert_supervisor_AT")) {
             List<String> queuesList = User.getQueuesList(username);
 
             for (String element : queuesList) {

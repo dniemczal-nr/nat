@@ -91,8 +91,8 @@ public class AdministrationStepDefs {
 
     @Then("^I assert that \"(.*)\" user is subscribed to correct queues on Manage Subscribers page$")
     public void iAssertThatUserIsSubscribedToCorrectQueuesOnManageSubscribersPage(String username) {
-        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor_l2")
-                && !username.equals("test_entity_alert_supervisor")) {
+        if (!username.equals("qatestuser_AT") && !username.equals("test_coe_supervisor_l2_AT")
+                && !username.equals("test_entity_alert_supervisor_AT")) {
             assertThat(manageSubscribersPage.getSubscriptions())
                     .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
         } else {
@@ -107,8 +107,8 @@ public class AdministrationStepDefs {
 
     @Then("^I assert that priority is set correctly for \"(.*)\" user on Manage Subscribers page$")
     public void iAssertThatPriorityIsSetCorrectlyForUserOnManageSubscribersPage(String username) {
-        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor_l2")
-                && !username.equals("test_entity_alert_supervisor")) {
+        if (!username.equals("qatestuser_AT") && !username.equals("test_coe_supervisor_l2_AT")
+                && !username.equals("test_entity_alert_supervisor_AT")) {
             assertThat(manageSubscribersPage.getQueuesAndPrioritiesMap(
                     manageSubscribersPage.getSubscriptions(), manageSubscribersPage.getPriorities()), is(
                     manageSubscribersPage.getExpectedQueuesAndPrioritiesMap(

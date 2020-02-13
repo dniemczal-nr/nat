@@ -33,12 +33,12 @@ Feature: Creates users and assign to them groups and queues
     When I am on Main Menu
     And I am logging out
     Examples:
-      | Username                     | Password  | Confirm Password | First Name   | Last Name        |
-      | qatestuser                   | Test1234% | Test1234%        | Qa           | Testuser_AT      |
-      | test_coe_analyst             | Test1234% | Test1234%        | Coe          | Analyst_AT       |
-      | test_coe_analyst2            | Test1234% | Test1234%        | Coe          | Analyst2_AT      |
-      | test_coe_analyst3            | Test1234% | Test1234%        | Coe          | Analyst3_AT      |
-      | test_coe_analyst4            | Test1234% | Test1234%        | Coe          | Analyst4_AT      |
-      | test_coe_investigator        | Test1234% | Test1234%        | Coe          | Investigator_AT  |
-      | test_coe_supervisor_l2       | Test1234% | Test1234%        | Coe          | Supervisor_l2_AT |
-      | test_entity_alert_supervisor | Test1234% | Test1234%        | Entity Alert | Supervisor_AT    |
+      | Username                        | Password  | Confirm Password | First Name   | Last Name        |
+      | qatestuser_AT                   | Test1234% | Test1234%        | Qa           | Testuser_AT      |
+      | test_coe_analyst_AT             | Test1234% | Test1234%        | Coe          | Analyst_AT       |
+      | test_coe_analyst2_AT            | Test1234% | Test1234%        | Coe          | Analyst2_AT      |
+      | test_coe_analyst3_AT            | Test1234% | Test1234%        | Coe          | Analyst3_AT      |
+      | test_coe_analyst4_AT            | Test1234% | Test1234%        | Coe          | Analyst4_AT      |
+      | test_coe_investigator_AT        | Test1234% | Test1234%        | Coe          | Investigator_AT  |
+      | test_coe_supervisor_l2_AT       | Test1234% | Test1234%        | Coe          | Supervisor_l2_AT |
+      | test_entity_alert_supervisor_AT | Test1234% | Test1234%        | Entity Alert | Supervisor_AT    |
