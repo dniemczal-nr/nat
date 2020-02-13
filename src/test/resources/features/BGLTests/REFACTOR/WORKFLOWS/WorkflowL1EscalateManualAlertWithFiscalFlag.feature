@@ -6,7 +6,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: L1 Analyst, escalate manual alert (L1) with fiscal flag
+Feature: Workflow: L1 escalate manual alert (L1) with fiscal flag
 
   Background:
     Given I open NetReveal Environment

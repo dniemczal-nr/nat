@@ -5,7 +5,7 @@
 @FORTIS_CLONE
 @WORKFLOWS
 
-Feature: Check do flags not change on Link To New case action
+Feature: Workflow: L2 link alert to new case - flags constant value
   Mass action "Link to new case" - should not update of flags value
 
   Background:

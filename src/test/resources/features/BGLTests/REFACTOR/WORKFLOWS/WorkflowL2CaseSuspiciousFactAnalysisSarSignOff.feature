@@ -7,7 +7,7 @@
 
 
 
-Feature: L2 Investigator, create alert, create case, suspicious fact analysis, SAR Sign Off
+Feature: Workflow: Case suspicious fact analyst, SAR sign off
   Description:
   L2 Investigator create manual alert
   L2 Investigator link manual alert to new case

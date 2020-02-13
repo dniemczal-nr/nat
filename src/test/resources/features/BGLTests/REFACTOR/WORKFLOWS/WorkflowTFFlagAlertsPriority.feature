@@ -6,7 +6,7 @@
 @WORKFLOWS
 @FLAGS
 
-Feature: Check do all TF Flag alerts have priority Very High
+Feature: Workflow: TF Flag alerts have priority Very High
   Description: The priority of the alert was very high due to a TF flag. Without deleting the TF flag,
   the system has automatically updated the priority to high. This should never happen as the TF flag is still on the alert.
 

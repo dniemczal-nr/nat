@@ -5,7 +5,7 @@
 @WORKFLOWS
 
 
-Feature: Create case with multiple alerts and close via challenge
+Feature: Workflow: Create case with multiple alerts and close via challenge
   Description:
   L2 Investigator link automated alert X to new case
   L2 Investigator create manual alert Y

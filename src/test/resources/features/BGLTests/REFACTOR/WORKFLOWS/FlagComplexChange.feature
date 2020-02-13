@@ -6,8 +6,7 @@
 @WORKFLOWS
 @FLAGS
 
-Feature: Complex flag change for cases
-  Description:
+Feature: FLags: Complex flag change for cases
 
   Background:
     Given I open NetReveal Environment

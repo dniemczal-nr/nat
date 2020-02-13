@@ -6,7 +6,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: L2 Investigator clicks MyWork>Get Next Alert L2
+Feature: Workflow, L2 'get next alert' functionality
   Description: The GET NEXT functionality at Level 2
 
   Background:

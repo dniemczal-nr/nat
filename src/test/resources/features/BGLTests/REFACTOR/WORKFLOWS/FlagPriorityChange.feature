@@ -4,7 +4,7 @@
 @EBE000407-215
 @BGL
 
-Feature: Priority flag change for cases
+Feature: Flags: Priority flag change for cases
   Description:
 
   Background:

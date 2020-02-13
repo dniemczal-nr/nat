@@ -6,7 +6,7 @@
 @BGL
 @wORKFLOWS
 
-Feature: L1, Create a manual alert (L1)
+Feature: Workflow: Create a manual alert (L1)
   Description: L1 Analyst creates alert manually via My Work->My Alerts->Create Alert
 
   Background:

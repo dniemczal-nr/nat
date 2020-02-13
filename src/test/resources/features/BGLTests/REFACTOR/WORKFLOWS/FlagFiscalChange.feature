@@ -4,7 +4,7 @@
 @BGL
 @EBE000407-216
 
-Feature: Fiscal flag change for cases
+Feature: Flags: Fiscal flag change for cases
   Description:
 
   Background:

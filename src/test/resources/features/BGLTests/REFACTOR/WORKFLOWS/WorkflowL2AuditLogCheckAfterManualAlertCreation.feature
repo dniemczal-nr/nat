@@ -7,7 +7,7 @@
 @WORKFLOWS
 @FLAGS
 
-Feature: Audit log check after manual alert creation - priority flag, tf flag, priority property update
+Feature: Workflows: L2 audit log check after manual alert creation - priority flag, tf flag, priority property update
 
   Background:
     Given I open NetReveal Environment

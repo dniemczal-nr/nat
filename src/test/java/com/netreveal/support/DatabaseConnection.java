@@ -335,6 +335,9 @@ public class DatabaseConnection {
                     case "if user has made any actions on alert":
                         strSelect = addToQueryAnyChangesOnAlertCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
+                    case "last created":
+                        strSelect = addToQueryLastCreatedAlertCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     default:
                         break;
                 }
@@ -548,6 +551,24 @@ public class DatabaseConnection {
             case "no":
                 domainName = "CREATION_TIMESTAMP =STATUS_TIMESTAMP";
                 break;
+            default:
+                throw new Exception("Exception: Owner not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryLastCreatedAlertCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "yes":
+                domainName = "CREATION_TIMESTAMP !=STATUS_TIMESTAMP";
+                break;
+
             default:
                 throw new Exception("Exception: Owner not recognised!");
         }

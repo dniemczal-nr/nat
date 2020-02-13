@@ -5,7 +5,7 @@
 @FORTIS_CLONE
 @WORKFLOWS
 
-Feature: Case Reopening - Last Updated On timestamp check EBE000407-77
+Feature: Workflow: L1 supervisor alert reopening  - last updated on timestamp check
   Description: Alert / Case aging not updated when performing the action "Reopen"
 
   Background:

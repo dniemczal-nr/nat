@@ -5,7 +5,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: L1 support assign action
+Feature: Workflow, L1 support assign action
   Description: L1 support assign action
 
   Background:

@@ -6,7 +6,7 @@
 @WORKFLOWS
 
 
-Feature: L2 , edit escalated manual alert (L1) with fiscal flag
+Feature: Workflow: L2 edit escalated manual alert (L1) with fiscal flag
 
   Background:
     Given I open NetReveal Environment

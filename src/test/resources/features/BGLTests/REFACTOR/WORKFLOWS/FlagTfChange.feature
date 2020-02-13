@@ -6,7 +6,7 @@
 @WORKFLOWS
 @FLAGS
 
-Feature: TF flag change for cases
+Feature: Flags: TF flag change for cases
   Description:
 
   Background:

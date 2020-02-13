@@ -6,7 +6,7 @@
 @WORKFLOWS
 
 
-Feature: L2 Investigator,  assign to me external alert and check type/sub-type
+Feature: Workflow: L2,  'assign to me' external alert (UAR - Escalated BH)
 
   Background:
     Given I open NetReveal Environment

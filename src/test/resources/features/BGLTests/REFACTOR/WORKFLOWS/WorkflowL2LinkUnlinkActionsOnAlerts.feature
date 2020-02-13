@@ -5,7 +5,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: EBE000407-136
+Feature: Workflow: L2 link/unlink actions on alerts
   Description: Steps to reproduce:
   Step 1: Create a 2 manual alerts: Alert A and Alert B
   Step 2: Link Alert A to a new case Case A (status under investigation)

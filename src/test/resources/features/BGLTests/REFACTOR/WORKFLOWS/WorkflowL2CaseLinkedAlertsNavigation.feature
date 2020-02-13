@@ -5,7 +5,7 @@
 @FORTIS_CLONE
 @WORKFLOWS
 
-Feature: Case - Alert navigation check - EBE000407-67
+Feature: Workflow: case - alert navigation check
   Description: Steps to reproduce issue:
   Log in as admin
   go to  case for example BN_004

@@ -6,7 +6,7 @@
 @WORKFLOWS
 @FLAGS
 
-Feature: QA Review check - QA Flag - EBE000407-95
+Feature: Workflow: L1 QA Review flag Check
   Check if QA Flag is added with value: Y  after QA Review
 
   Background:

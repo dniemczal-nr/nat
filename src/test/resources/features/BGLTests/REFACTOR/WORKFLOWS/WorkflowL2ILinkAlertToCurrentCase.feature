@@ -5,7 +5,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: L2 Investigator - Link Alert To Current Case
+Feature: Workflow: L2 link alert to current case
   Description: L2 Investigator Creates alert manually and links it to current case
 
   Background:

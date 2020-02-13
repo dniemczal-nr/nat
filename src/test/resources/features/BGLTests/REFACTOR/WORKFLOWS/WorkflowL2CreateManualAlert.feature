@@ -6,7 +6,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: L2, Create a manual alert (L2)
+Feature: Workflow: Create a manual alert (L2)
   Description: L2 Investigator creates alert manually via My Work->My Alerts->Create Level 2 Alert
 
   Background:

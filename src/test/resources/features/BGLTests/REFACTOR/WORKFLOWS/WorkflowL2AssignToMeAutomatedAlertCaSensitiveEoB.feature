@@ -7,7 +7,7 @@
 @WORKFLOW
 
 
-Feature: L2 Investigator, 'assign to me' automated alert (ca sensitive, EOB customer)
+Feature: Workflow: L2 'assign to me' automated alert (ca non sensitive, EOB customer)
 
   Background:
     Given I open NetReveal Environment

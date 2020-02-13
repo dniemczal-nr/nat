@@ -5,7 +5,13 @@
 @BGL
 @WORKFLOWS
 
-Feature: L1 Analyst, search alert, assign to me, request information, info result, close
+Feature: Workflow: L1 request for info, info result, close
+  Description:
+  L1 Analyst search alert
+  L1 Analyst assign to me
+  L2 Analyst request for info
+  L2 Analyst info result
+  L2 Analyst close
 
   Background:
     Given I open NetReveal Environment

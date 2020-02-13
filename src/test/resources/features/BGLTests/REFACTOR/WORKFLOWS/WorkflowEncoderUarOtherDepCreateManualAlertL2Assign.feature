@@ -6,7 +6,7 @@
 @WORKFLOWS
 @ok
 
-Feature: Encoder UAR Other Department can create manual alert, L2 Investigator 'assign to me' the alert
+Feature: Workflow: Encoder UAR Other Department create manual alert (L2), L2  'assign to me'
 
   Background:
     Given I open NetReveal Environment

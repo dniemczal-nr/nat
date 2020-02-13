@@ -5,7 +5,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: Check does Audit Log shows Assigned To column properly after Escalate action
+Feature: Workflow: L2 assign to audit collumn check in audit log
   Description: Defect: the column “Assigned to” in the audit log is not correct when performing the action “escalate”
 
   Background:

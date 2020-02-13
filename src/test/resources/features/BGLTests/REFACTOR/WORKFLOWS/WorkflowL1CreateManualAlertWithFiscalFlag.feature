@@ -5,7 +5,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: L1 Analyst, Create a manual alert (L1) with fiscal flag
+Feature: Workflow: L1 Create a manual alert (L1) with fiscal flag
 
   Background:
     Given I open NetReveal Environment

@@ -8,7 +8,7 @@
 @WORKFLOWS
 
 
-Feature: Check that L1 Analyst can not perform any action on escalated automated alert (Customers Fs Flag - Yes)
+Feature:  Workflow, L1 Analyst can not perform any action on escalated automated alert
 
   Background:
     Given I open NetReveal Environment

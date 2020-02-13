@@ -1,11 +1,10 @@
 #mvn clean verify -Dtags="@L2InvestigatorCreateCaseRfi4EyesL2SeniorInvestigatorClose" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @L2InvestigatorCreateCaseRfi4EyesL2SeniorInvestigatorClose
-@EBE000407-sth13
 @BGL
 @WORKFLOWS
 
-Feature: L2 Investigator, case creation, RFI, info result, 4 eyes --> L2 Senior Investigator, close
+Feature: Workflow: L2 Inv RFI, info result, 4 eyes --> L2 Senior Inv, close
   Description:
   L2 Investigator create new case
   L2 Investigator request for info
