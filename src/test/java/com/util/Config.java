@@ -279,6 +279,7 @@ public class Config {
     public static String getUserDataTestEntityAlertSupervisorPassword() {
         return getProperty(sUserDataTestEntityAlertSupervisorPassword, false);
     }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }
