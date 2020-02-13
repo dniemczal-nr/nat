@@ -293,6 +293,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @AXAGC-330
   @WF012
   @draft
+  @ignore
   Scenario: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE Alert Analyst
     When I log into NetReveal as "test_coe_supervisor_l1"
     And I am on Main Menu
@@ -369,6 +370,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @Dungeons&Dragons
   @TESTAUTOAI-330
   @AXAGC-332
+  @ignore
   Scenario: As a COE Supervisor L1 I want to reopen alert (Closed -> New) so it can go to queue of COE Alert Analyst
     When I log into NetReveal as "test_coe_supervisor_l1"
     And I am on Main Menu
