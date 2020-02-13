@@ -281,7 +281,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I provide and submit a search criteria on Search Case page:
       | field           | value |
       | Case Identifier | %1    |
-    And I select first case link on All Alerts
+    And I select first case link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
@@ -713,7 +713,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I provide and submit a search criteria on Search Case page:
       | field     | value              |
       | Case Name | Case for AXAGC-418 |
-    And I select first case link on All Alerts
+    And I select first case link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
@@ -788,7 +788,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I provide and submit a search criteria on Search Case page:
       | field           | value |
       | Case Identifier | %1    |
-    And I select first case link on All Alerts
+    And I select first case link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I assert that there is section Key Actions on WLM Alert Details page
     But I assert that Key Actions section do not have option Unlink on WLM Alert Details page
@@ -811,7 +811,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I provide and submit a search criteria on Search Case page:
       | field           | value |
       | Case Identifier | %1    |
-    And I select first case link on All Alerts
+    And I select first case link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I assert that there is section Key Actions on WLM Alert Details page
     And I assert that Key Actions section has option Unlink on WLM Alert Details page
