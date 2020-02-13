@@ -787,8 +787,8 @@ public class StepDefs {
         assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isFalse();
     }
 
-    @Then("^I assert that Key Actions section have option Unlink on WLM Alert Details page$")
-    public void iAssertThatKeyActionsSectionHaveOptionUnlinkOnWlmAlertDetailsPage() {
+    @Then("^I assert that Key Actions section has option Unlink on WLM Alert Details page$")
+    public void iAssertThatKeyActionsSectionHasOptionUnlinkOnWlmAlertDetailsPage() {
         assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isTrue();
     }
 
@@ -802,8 +802,8 @@ public class StepDefs {
         allCasesPage.clickSearch();
     }
 
-    @When("^I select first case link on All Cases$")
-    public void iClickOnFirstAlertLinkOnAllCases() {
+    @When("^I select first case link on All Cases page$")
+    public void iClickOnFirstAlertLinkOnAllCasesPage() {
         allCasesPage.selectFirstCase();
     }
 

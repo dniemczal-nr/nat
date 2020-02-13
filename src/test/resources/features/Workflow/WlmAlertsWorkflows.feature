@@ -812,7 +812,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I select first case link on All Alerts
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I assert that there is section Key Actions on WLM Alert Details page
-    And I assert that Key Actions section have option Unlink on WLM Alert Details page
+    And I assert that Key Actions section has option Unlink on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
@@ -912,7 +912,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first case link on All Cases
+    And I select first case link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Create disclosure" button is on WLM Alert Details page

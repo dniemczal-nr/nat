@@ -17,7 +17,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     @FindBy(id = "EIM_SearchCase_1__ORGUNIT_ID")
-    private WebElement organizationUnitDropDown;
+    private WebElement organizationUnitDropdown;
 
     @FindBy(id = "EIM_SearchCase_1__EIM_SearchCreatedDate__FROM")
     private WebElement createdBetweenFrom;
@@ -62,16 +62,16 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement employeeId;
 
     @FindBy(id = "EIM_SearchCase_1__DOMAIN_ID")
-    private WebElement typeSubTypeDropDown;
+    private WebElement typeSubTypeDropdown;
 
     @FindBy(id = "EIM_SearchCase_1__STATUS_ID")
-    private WebElement statusDropDown;
+    private WebElement statusDropdown;
 
     @FindBy(id = "EIM_SearchCase_1__RISK")
-    private WebElement riskDropDown;
+    private WebElement riskDropdown;
 
     @FindBy(id = "EIM_SearchCase_1__PRIORITY")
-    private WebElement priorityDropDown;
+    private WebElement priorityDropdown;
 
     @FindBy(id = "EIM_SearchCase_1__EIM_SearchCaseDescriptionIncludes_3")
     private WebElement description;
@@ -105,7 +105,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         if (!customerName.isDisplayed()) {
             linkedToLabel.click();
         }
-        if (!typeSubTypeDropDown.isDisplayed()) {
+        if (!typeSubTypeDropdown.isDisplayed()) {
             supplementaryAttributesLabel.click();
         }
     }
@@ -188,24 +188,24 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                         employeeId.sendKeys(allCases.getEmployeeId());
                         break;
                     case "Type/Sub-Type":
-                        waits.waitForElementVisibility(typeSubTypeDropDown);
-                        utils.selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
+                        waits.waitForElementVisibility(typeSubTypeDropdown);
+                        utils.selectElementByVisibleText(typeSubTypeDropdown, allCases.getTypeSubType());
                         break;
                     case "Status":
-                        waits.waitForElementVisibility(statusDropDown);
-                        utils.selectElementByVisibleText(statusDropDown, allCases.getStatus());
+                        waits.waitForElementVisibility(statusDropdown);
+                        utils.selectElementByVisibleText(statusDropdown, allCases.getStatus());
                         break;
                     case "Risk":
-                        waits.waitForElementVisibility(riskDropDown);
-                        utils.selectElementByVisibleText(riskDropDown, allCases.getRisk());
+                        waits.waitForElementVisibility(riskDropdown);
+                        utils.selectElementByVisibleText(riskDropdown, allCases.getRisk());
                         break;
                     case "Organization Unit":
-                        waits.waitForElementVisibility(organizationUnitDropDown);
-                        utils.selectElementByVisibleText(organizationUnitDropDown, allCases.getOrgUnit());
+                        waits.waitForElementVisibility(organizationUnitDropdown);
+                        utils.selectElementByVisibleText(organizationUnitDropdown, allCases.getOrgUnit());
                         break;
                     case "Priority":
-                        waits.waitForElementVisibility(priorityDropDown);
-                        utils.selectElementByVisibleText(priorityDropDown, allCases.getPriority());
+                        waits.waitForElementVisibility(priorityDropdown);
+                        utils.selectElementByVisibleText(priorityDropdown, allCases.getPriority());
                         break;
                     case "Description":
                         waits.waitForElementVisibility(description);
@@ -221,7 +221,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
-            new Select(organizationUnitDropDown).selectByVisibleText(option);
+            new Select(organizationUnitDropdown).selectByVisibleText(option);
             return true;
         } catch (Exception e) {
             return false;
