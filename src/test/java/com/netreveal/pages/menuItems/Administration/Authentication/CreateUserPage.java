@@ -11,19 +11,19 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         return new CreateUserPage().get();
     }
 
-    @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_Login']")
+    @FindBy(css = "#base_UserCreateSection__base_Users_Login")
     private WebElement loginField;
 
-    @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_Password']")
+    @FindBy(css = "#base_UserCreateSection__base_Users_Password")
     private WebElement passwordField;
 
     @FindBy(css = "#base_UserCreateSection__base_Users_ConfirmPassword")
     private WebElement confirmPasswordField;
 
-    @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_FirstName']")
+    @FindBy(css = "#base_UserCreateSection__base_Users_FirstName")
     private WebElement firstNameField;
 
-    @FindBy(xpath = "//input[@id = 'base_UserCreateSection__base_Users_LastName']")
+    @FindBy(css = "#base_UserCreateSection__base_Users_LastName")
     private WebElement lastNameField;
 
     @FindBy(id = "save_spanicon")
@@ -45,10 +45,24 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     public void fillUserFields(
             String login, String password, String confirmPassword, String firstName, String lastName) {
         waits.waitForElementVisibility(saveButton);
-
         loginField.sendKeys(login);
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        waits.waitForElementToBeClickableAndClick(passwordField);
         passwordField.sendKeys(password);
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        waits.waitForElementToBeClickableAndClick(confirmPasswordField);
         confirmPasswordField.sendKeys(confirmPassword);
+
         firstNameField.sendKeys(firstName);
         lastNameField.sendKeys(lastName);
     }

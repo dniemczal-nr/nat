@@ -91,7 +91,7 @@ public class AdministrationStepDefs {
 
     @Then("^I assert that \"(.*)\" user is subscribed to correct queues on Manage Subscribers page$")
     public void iAssertThatUserIsSubscribedToCorrectQueuesOnManageSubscribersPage(String username) {
-        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor")
+        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor_l2")
                 && !username.equals("test_entity_alert_supervisor")) {
             assertThat(manageSubscribersPage.getSubscriptions())
                     .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
@@ -107,7 +107,7 @@ public class AdministrationStepDefs {
 
     @Then("^I assert that priority is set correctly for \"(.*)\" user on Manage Subscribers page$")
     public void iAssertThatPriorityIsSetCorrectlyForUserOnManageSubscribersPage(String username) {
-        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor")
+        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor_l2")
                 && !username.equals("test_entity_alert_supervisor")) {
             assertThat(manageSubscribersPage.getQueuesAndPrioritiesMap(
                     manageSubscribersPage.getSubscriptions(), manageSubscribersPage.getPriorities()), is(

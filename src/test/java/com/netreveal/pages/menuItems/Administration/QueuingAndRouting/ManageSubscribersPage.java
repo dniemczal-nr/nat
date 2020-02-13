@@ -34,8 +34,12 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
 
     public void searchForUser(String username) {
         waits.waitForElementToBeClickable(userNameField);
-        userNameField.sendKeys(User.getCredentials(username));
+        String userCredentials = User.getCredentials(username);
+        userNameField.sendKeys(userCredentials);
         clickSearchButton();
+        By xpath = By.xpath("//table[@id = 'wqr_matching_users_section_listTable']"
+                + "//a[text() = '" + userCredentials + "']");
+        waits.waitForElementToBeClickableAndClick(xpath);
     }
 
     private void clickSearchButton() {
@@ -43,12 +47,13 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     }
 
     public void subscribeUserToQueues(String username) {
-        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor")
-                && !username.equals("test_entity_alert_supervisor")) {
+        if (!username.equals("qatestuser") && !username.equals("test_coe_supervisor_l2")
+                && !username.equals("test_entity_alert_supervisorE")) {
             List<String> queuesList = User.getQueuesList(username);
 
             for (String element : queuesList) {
-                By xpath = By.xpath("//a[text() = '" + element + "']/parent::td/preceding-sibling::td/input");
+                By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']"
+                        + "//a[text() = '" + element + "']/parent::td/preceding-sibling::td/input");
                 waits.waitForElementToBeClickableAndClick(xpath);
             }
             waits.waitForElementToBeClickableAndClick(subscribeButton);
@@ -79,17 +84,26 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
             switch (queueName) {
                 case "AXA GC WLM Sanctions Alert Analyst L1 Spain":
                 case "AXA GC WLM Sanctions Alert Analyst L1 Italy":
-                case "AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl.CLP)":
+                case "AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl. CLP)":
+                case "AXA GC WLM Sanctions Investigator L2 Spain":
+                case "AXA GC WLM Sanctions Investigator L2 Italy":
+                case "AXA GC WLM Sanctions Investigator L2 AXA France (excl. CLP)":
                     setPriority(queueName, 1);
                     break;
                 case "AXA GC WLM PEP Alert Analyst L1 Spain":
                 case "AXA GC WLM PEP Alert Analyst L1 Italy":
-                case "AXA GC WLM PEP Alert Analyst L1 AXA France (excl.CLP)":
+                case "AXA GC WLM PEP Alert Analyst L1 AXA France (excl. CLP)":
+                case "AXA GC WLM PEP Investigator L2 Spain":
+                case "AXA GC WLM PEP Investigator L2 Italy":
+                case "AXA GC WLM PEP Investigator L2 AXA France (excl. CLP)":
                     setPriority(queueName, 2);
                     break;
                 case "AXA GC WLM Other Alert Analyst L1 Spain":
                 case "AXA GC WLM Other Alert Analyst L1 Italy":
-                case "AXA GC WLM Other Alert Analyst L1 AXA France (excl.CLP)":
+                case "AXA GC WLM Other Alert Analyst L1 AXA France (excl. CLP)":
+                case "AXA GC WLM Other Investigator L2 Spain":
+                case "AXA GC WLM Other Investigator L2 Italy":
+                case "AXA GC WLM Other Investigator L2 AXA France (excl. CLP)":
                     setPriority(queueName, 3);
                     break;
                 default:

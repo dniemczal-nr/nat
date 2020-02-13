@@ -35,8 +35,11 @@ public class User {
             case "test_coe_investigator":
                 userGroups.add("CoE Alert Investigators");
                 break;
-            case "test_coe_supervisor":
+            case "test_coe_supervisor_l2":
                 userGroups.add("CoE Supervisors L2");
+                break;
+            case "test_entity_alert_supervisor":
+                userGroups.add("Entity Alert Supervisor Group");
                 break;
             default:
                 break;
@@ -157,8 +160,19 @@ public class User {
                 priorities.add("3");
                 break;
             case "test_coe_analyst2":
+                priorities.add("1");
+                priorities.add("1");
+                priorities.add("1");
+                break;
             case "test_coe_analyst3":
+                priorities.add("2");
+                priorities.add("2");
+                priorities.add("2");
+                break;
             case "test_coe_analyst4":
+                priorities.add("3");
+                priorities.add("3");
+                priorities.add("3");
                 break;
             default:
                 System.out.println("Invalid username.");
@@ -188,8 +202,11 @@ public class User {
             case "test_coe_investigator":
                 credentials = "Coe Investigator_AT";
                 break;
-            case "test_coe_supervisor":
-                credentials = "Coe Supervisor_AT";
+            case "test_coe_supervisor_l2":
+                credentials = "Coe Supervisor_l2_AT";
+                break;
+            case "test_entity_alert_supervisor":
+                credentials = "Entity Alert Supervisor_AT";
                 break;
             default:
                 System.out.println("Invalid username.");
