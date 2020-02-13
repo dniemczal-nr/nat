@@ -78,17 +78,29 @@ public class AllCases {
         return accountId;
     }
 
-    public String getClosedBetweenFrom() { return closedBetweenFrom;  }
+    public String getClosedBetweenFrom() {
+        return closedBetweenFrom;
+    }
 
-    public String getClosedBetweenTo() { return closedBetweenTo; }
+    public String getClosedBetweenTo() {
+        return closedBetweenTo;
+    }
 
-    public String getCreatedBetweenFrom() { return createdBetweenFrom;  }
+    public String getCreatedBetweenFrom() {
+        return createdBetweenFrom;
+    }
 
-    public String getCreatedBetweenTo() { return createdBetweenTo; }
+    public String getCreatedBetweenTo() {
+        return createdBetweenTo;
+    }
 
-    public String getEmployeeName() { return employeeName; }
+    public String getEmployeeName() {
+        return employeeName;
+    }
 
-    public String getEmployeeId() { return employeeId; }
+    public String getEmployeeId() {
+        return employeeId;
+    }
 
     void setValues(String field, String value) {
         switch (field) {
