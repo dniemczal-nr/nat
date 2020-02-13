@@ -246,6 +246,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                             result = utils.isElementPresent(By.xpath(
                                     "//span[text() = '" + dropdownOption + "' and contains(@id, 'LinkAlert')]"));
                             break;
+                        case "Type/Sub-Type":
+                            result = utils.isElementPresent(By.xpath(
+                                    "//select[@name = 'DOMAIN_ID']/option[text() = '" + dropdownOption + "']"));
+                            break;
                         default:
                             result = false;
                             break;
