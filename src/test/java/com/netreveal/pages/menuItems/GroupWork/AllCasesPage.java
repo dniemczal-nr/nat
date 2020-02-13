@@ -275,7 +275,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void selectFirstCase() {
         String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
-                + "'SELECT_CASE')]/a)[1]";
+                + "'CASE_NAME')]/a)[1]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 }
