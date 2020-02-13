@@ -830,7 +830,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first case link on All Cases
+    And I select first case link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Rework needed" button is on WLM Alert Details page
@@ -851,7 +851,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first case link on All Cases
+    And I select first case link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Rework needed" button is on WLM Alert Details page
@@ -872,7 +872,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first case link on All Cases
+    And I select first case link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Rework needed" button is on WLM Alert Details page
@@ -893,7 +893,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first case link on All Cases
+    And I select first case link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Confirm" button is on WLM Alert Details page
