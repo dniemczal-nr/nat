@@ -1,6 +1,5 @@
-#mvn clean verify -Dtags="@L2InvestigatorAssignToMeAutomatedAlertCaNonSensitiveNoEOBCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@L2InvestigatorAssignToMeAutomatedAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@L2InvestigatorAssignToMeAutomatedAlertCaNonSensitiveNoEOBCustomer
 @L2InvestigatorAssignToMeAutomatedAlert
 @EBE000407-213
 @EBE000407-214
@@ -8,7 +7,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: L2 Investigator, 'assign to me' automated alert (ca non sensitive, noEOB customer)
+Feature: Workflow: L2 'assign to me' automated alert (ca non sensitive, noEOB customer)
 
   Background:
     Given I open NetReveal Environment

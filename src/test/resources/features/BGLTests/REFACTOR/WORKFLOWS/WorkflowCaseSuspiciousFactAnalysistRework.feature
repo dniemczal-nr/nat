@@ -5,7 +5,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: L2 Investigator X, check alert properties , create case, suspicious fact analyst to L2 Y, L2 Y rework to L2 X
+Feature: Workflow: Case suspicious fact analyst, rework
   Description:
   L2 Investigator X check alert properties
   L2 Investigator X link alert to new case

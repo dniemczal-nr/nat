@@ -5,7 +5,7 @@
 @BGL
 @WORKFLOWS
 
-Feature: L2, link manual alert (L1) with fiscal flag to new case, edit alert/case fiscal flags
+Feature: Workflow: link manual alert (L1) with fiscal flag to new case, edit alert/case fiscal flags
 
   Background:
     Given I open NetReveal Environment
