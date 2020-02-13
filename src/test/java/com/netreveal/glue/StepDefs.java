@@ -178,6 +178,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL2UserName(),
                         Config.getUserDataTestCoeSupervisorL2UserPassword());
                 break;
+            case "test_entity_alert_supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
+                    Config.getUserDataTestEntityAlertSupervisorPassword());
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
@@ -783,6 +787,26 @@ public class StepDefs {
         assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isFalse();
     }
 
+    @Then("^I assert that Key Actions section has option Unlink on WLM Alert Details page$")
+    public void iAssertThatKeyActionsSectionHasOptionUnlinkOnWlmAlertDetailsPage() {
+        assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isTrue();
+    }
+
+    @When("^I provide and submit a search criteria on All Cases page:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllCasesPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setSearchCase(list);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
+        allCasesPage.clickSearch();
+    }
+
+    @When("^I select first case link on All Cases page$")
+    public void iClickOnFirstAlertLinkOnAllCasesPage() {
+        allCasesPage.selectFirstCase();
+    }
+
     @Then("^I assert that status of the case is \"(.*)\" on Case Details page$")
     public void iAssertThatStatusOfTheCaseIsOnCaseDetailsPage(String statusOfCase) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -803,5 +827,20 @@ public class StepDefs {
     public void iPerformLinkToExistingCaseWorkflowOnSelectReasonAndCommentPage() {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.performLinkToExistingCaseWorkflow();
+    }
+
+    @When("^I click Rework needed button on WLM Alert Details page$")
+    public void iClickReworkNeededButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickReworkNeededButton();
+    }
+
+    @When("^I click Confirm button on WLM Alert Details page$")
+    public void iClickConfirmButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickConfirmButton();
+    }
+
+    @When("^I click Create Disclosure button on WLM Alert Details page$")
+    public void iClickCreateDisclosureButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickCreateDisclosureButton();
     }
 }
