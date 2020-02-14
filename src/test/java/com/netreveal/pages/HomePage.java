@@ -311,7 +311,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             }
             try {
                 waits.waitForElementToBeClickable(contextDiv.findElement(
-                        By.xpath(".//a[contains(text(),'" + alertId + "')]")),200);
+                        By.xpath(".//a[contains(text(),'" + alertId + "')]")),240);
                 alertIsVisible = true;
                 break;
             } catch (Exception ignore) {

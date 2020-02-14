@@ -2,7 +2,6 @@
 
 @MenuCheckForEIMInvestigatorUIGuide
 @EBE000407-57
-@BGL
 @FORTIS_CLONE
 @MENU
 

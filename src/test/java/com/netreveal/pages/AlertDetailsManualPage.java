@@ -561,7 +561,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickLinkToNewCaseButton() {
-        waits.waitForElementToBeClickableAndClick(linkToNewCaseButton);
+        waits.waitForElementToBeClickableAndClick(linkToNewCaseButton,600);
     }
 
     public void returnToAlertDetailsPageFromAuditLog() {
