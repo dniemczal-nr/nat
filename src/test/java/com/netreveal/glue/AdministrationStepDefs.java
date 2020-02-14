@@ -10,6 +10,7 @@ import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
 import java.util.List;
+import java.util.logging.Logger;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -17,6 +18,8 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 public class AdministrationStepDefs {
+
+    private final static Logger LOGGER = Logger.getLogger(AdministrationStepDefs.class.getName());
 
     private CreateUserPage createUserPage;
     private ManageSubscribersPage manageSubscribersPage;
@@ -96,7 +99,7 @@ public class AdministrationStepDefs {
             assertThat(manageSubscribersPage.getSubscriptions())
                     .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
         } else {
-            System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+            LOGGER.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
 
@@ -117,7 +120,7 @@ public class AdministrationStepDefs {
                     )
             );
         } else {
-            System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+            LOGGER.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
 }

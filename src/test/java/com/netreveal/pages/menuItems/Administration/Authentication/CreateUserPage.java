@@ -48,6 +48,7 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         loginField.sendKeys(login);
 
         try {
+            wait();
             Thread.sleep(500);
         } catch (InterruptedException e) {
             e.printStackTrace();

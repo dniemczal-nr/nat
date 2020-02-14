@@ -5,8 +5,9 @@
 @Administration
 @NetReveal
 @NetRevealAxa
+@NetRevealAxaUsers
 @NetRevealNonSanity
-@P3
+@P1
 
 Feature: Creates users and assign to them groups and queues
 
