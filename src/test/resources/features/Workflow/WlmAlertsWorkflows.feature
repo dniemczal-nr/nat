@@ -802,6 +802,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts page
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
