@@ -218,8 +218,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         boolean result = false;
         try {
             for (Map<String, String> aList : mapList) {
-                String dropdownName = aList.get("drop down name");
-                String dropdownOption = aList.get("drop down option");
+                String dropdownName = aList.get("dropdown name");
+                String dropdownOption = aList.get("dropdown option");
                 if (dropdownOption != null) {
                     switch (dropdownName) {
                         case "Create New Case":
