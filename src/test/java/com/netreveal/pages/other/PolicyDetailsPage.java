@@ -64,6 +64,7 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
                                 + "'Entities']/ancestor::li/descendant::span[text() = '" + dropDownOption + "']"));
                         break;
                     default:
+                        result = false;
                         throw new IllegalArgumentException();
                 }
             }
