@@ -310,19 +310,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 //ignore exception - we can process
             }
             try {
-                waits.waitForElementVisibility(contextDiv.findElement(
-                        By.xpath(".//a[contains(text(),'" + alertId + "')]")));
-                alert = contextDiv.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+                waits.waitForElementToBeClickable(contextDiv.findElement(
+                        By.xpath(".//a[contains(text(),'" + alertId + "')]")),200);
+                alertIsVisible = true;
+                break;
             } catch (Exception ignore) {
                 //ignore exception - could not find alert on this particular page
-            }
-            try {
-                alertIsVisible = alert.isDisplayed();
-                if (alertIsVisible) {
-                    break;
-                }
-            } catch (Exception ignore) {
-                // ignore exception - alert wasn't found. Search can proceed
             }
             try {
                 nextButton = contextDiv.findElement(By.xpath(".//a[contains(@title,'Go To Next Page')]"));
