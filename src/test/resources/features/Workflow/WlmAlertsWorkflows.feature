@@ -795,26 +795,24 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
-  @TOBECONFRIM
   @Dungeons&Dragons
   @TESTAUTOAI-352
   @AXAGC-510
   Scenario: To check if privilege to unlink alert for CoE Supervisor is visible
     When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that there is section Key Actions on WLM Alert Details page
-    And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    When I click Link to existing case button on WLM Alert Details page
-    And I enter a comment "test" and submit on Action Comment section
-    And I provide and submit a search criteria on Search Case page:
-      | field           | value |
-      | Case Identifier | %1    |
-    And I select first case link on All Alerts page
-    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
-    And I assert that there is section Key Actions on WLM Alert Details page
-    And I assert that Key Actions section has option Unlink on WLM Alert Details page
+    And I open menu item: "Group Work->All Alerts"
+    When I provide and submit a search criteria on All Alerts page:
+      | field           | value            |
+      | Date From       | 01/10/2009       |
+      | Type/Sub-Type   | WLM              |
+      | Active/Inactive | Active           |
+      | Status          | Linked/Confirmed |
+    And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
+    And I save alert status value for first alert in Matching Alerts section on All Alerts page
+    And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
+    And I click on first alert id link on All Alerts page
+    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
