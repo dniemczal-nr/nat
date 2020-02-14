@@ -61,11 +61,11 @@ Feature: Tests changes for Alert Details -> Policy Details
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     When I click on tab Policy Intermediary Details on Policy Details page
     Then I assert that dropdown contains option with text on Policy Details page
-      | drop down name   | drop down option |
+      | dropdown name    | dropdown option  |
       | Create New Case  | AML - Insurance  |
       | Create New Alert | AML - Insurance  |
     And I assert that dropdown does not contain option with text on Policy Details page
-      | drop down name             | drop down option |
+      | dropdown name              | dropdown option  |
       | Go back to Alert->Subjects | Counterparties   |
       | Go back to Alert->Entities | Cards            |
       | Go back to Alert->Entities | Accounts         |
