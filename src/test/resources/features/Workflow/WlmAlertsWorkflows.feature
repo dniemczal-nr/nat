@@ -812,7 +812,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Active/Inactive | Active           |
       | Status          | Linked/Confirmed |
     And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
-    And I save alert status value for first alert in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
     And I click on first alert id link on All Alerts page
     Then I assert that status of the alert is "Escalated" on WLM Alert Details page
