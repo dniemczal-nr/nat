@@ -286,6 +286,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
+  @ignore
   @EnterTheDragon
   @HappyNewSprint
   @Dungeons&Dragons
@@ -293,7 +294,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
   @AXAGC-330
   @WF012
   @draft
-  @ignore
   Scenario: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE Alert Analyst
     When I log into NetReveal as "test_coe_supervisor_l1"
     And I am on Main Menu
@@ -348,6 +348,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
+  @ignore
   @EnterTheDragon
   @HappyNewSprint
   @Dungeons&Dragons
@@ -362,15 +363,15 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that status of the alert is "New" on WLM Alert Details page
     When I click Close button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
-    And I assert that status of the alert is "Closed L2" on WLM Alert Details page
+    And I assert that status of the alert is "Closed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
+  @ignore
   @EnterTheDragon
   @Dungeons&Dragons
   @TESTAUTOAI-330
   @AXAGC-332
-  @ignore
   Scenario: As a COE Supervisor L1 I want to reopen alert (Closed -> New) so it can go to queue of COE Alert Analyst
     When I log into NetReveal as "test_coe_supervisor_l1"
     And I am on Main Menu
