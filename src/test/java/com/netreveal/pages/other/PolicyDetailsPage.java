@@ -43,8 +43,8 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
     public boolean checkIfDropdownContainsOption(List<Map<String, String>> mapList) {
         boolean result = true;
         for (Map<String, String> aList : mapList) {
-            String dropDownName = aList.get("drop down name");
-            String dropDownOption = aList.get("drop down option");
+            String dropDownName = aList.get("dropdown name");
+            String dropDownOption = aList.get("dropdown option");
             if (dropDownOption != null) {
                 switch (dropDownName) {
                     case "Create New Case":
