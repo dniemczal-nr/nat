@@ -916,8 +916,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
     And I select first case link on All Cases page
-    Then I assert that there is section Key Actions on WLM Alert Details page
-    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Create disclosure" button is on WLM Alert Details page
     When I click Create Disclosure button on WLM Alert Details page
     Then I assert that status of the alert is "Disclosure Determined" on WLM Alert Details page
