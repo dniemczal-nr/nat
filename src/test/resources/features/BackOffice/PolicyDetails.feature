@@ -20,7 +20,8 @@ Feature: Tests changes for Alert Details -> Policy Details
   Scenario: Checking correct display of tabs, dropdowns, dates format for Policy Details screen
     When I open menu item: "Back Office->Policies"
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
-    When I go to details of policy that has all date fields filled on Policy Search page
+    When I go to details of policy from first row on Policy Search page
+    #When I go to details of policy that has all date fields filled on Policy Search page - data not ready yet
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     And I assert that the page contains tabs:
       | Policy Details              |
