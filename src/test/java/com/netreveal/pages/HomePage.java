@@ -380,15 +380,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
                 return isDisplayedOnMyActiveAlertsTab(alertId);
             case "new escalated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab,200);
+                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab, 200);
                 waits.waitForElementVisibility(newEscalatedAlertsL2Div);
                 return isAlertOnTheList(alertId, newEscalatedAlertsL2Div);
             case "new escalated automated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab,200);
+                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab, 200);
                 waits.waitForElementVisibility(newEscalatedAutomatedAlertsL2Div);
                 return isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div);
             case "new alerts l1":
-                waits.waitForElementToBeClickableAndClick(newAlertsL1Tab,2000);
+                waits.waitForElementToBeClickableAndClick(newAlertsL1Tab, 2000);
                 waits.waitForElementVisibility(newAlertsL1TabDiv);
                 return isAlertOnTheList(alertId, newAlertsL1TabDiv);
             default:
@@ -537,7 +537,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             throw new Exception("Exception: "
                     + "My Active Alerts table contains no alerts or the program couldn't find any!");
         }
-        alertId = alerts.get(0).getText();
+        //alertId = alerts.get(0).getText();
         alerts.get(0).click();
         return alertId;
     }
@@ -579,7 +579,11 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         waits.waitForElementInvisibility(myAlertsProcessing);
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
         myActiveAlertsAlertIdInputSearch.clear();
-        myActiveAlertsAlertIdInputSearch.sendKeys(alertId + Keys.ENTER);
+        for (int i = 0; i < alertId.length(); i++) {
+            myActiveAlertsAlertIdInputSearch.sendKeys(Character.toString(alertId.toCharArray()[i]));
+            waits.waitForElementInvisibility(myAlertsProcessing);
+        }
+        myActiveAlertsAlertIdInputSearch.sendKeys(Keys.ENTER);
         waits.waitForElementInvisibility(myAlertsProcessing);
         return selectTheAlertOnMyActiveAlertsTab(alertId);
     }
