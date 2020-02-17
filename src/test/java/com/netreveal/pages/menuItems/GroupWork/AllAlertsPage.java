@@ -112,7 +112,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextResultPage;
 
-    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__CUSTOMER_TYPE_DESC')]")
+    @FindBy(id = "INS_AlertsSearch__CUSTOMER_TYPE_DESC")
     private WebElement partyTypeDropDown;
 
     private static final String sScenarioNameFilterField =
@@ -157,7 +157,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(////tr[1]/descendant::td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')]")
     private WebElement assignedToFromFirstRow;
 
-    @FindBy(xpath = "//span[@class='pairRight fieldspan_INS_SearchAlertActiveInactive ']//select")
+    @FindBy(id = "INS_AlertsSearch__ACTIVE_FLAG")
     private WebElement activeInactiveDropdown;
 
     @FindBy(id = "INS_AlertsSearch__STATUS_ID")
@@ -216,7 +216,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                             waits.waitForElementVisibility(partyTypeDropDown);
                             utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
                             break;
-                        case "Inactive":
+                        case "Active/Inactive":
                             waits.waitForElementToBeClickableAndClick(activeInactiveDropdown);
                             utils.selectElementByVisibleText(activeInactiveDropdown, "Inactive");
                             utils.selectElementByVisibleText(inactiveSubDropdown, allAlerts.getInactive());
