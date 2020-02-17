@@ -253,6 +253,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "F_AML_uEscalate(InProgress)_spanicon")
     private WebElement escalateAlertKeyActionButton;
 
+    @FindBy(id = "outerSectionEIM_AlertKeyAction")
+    private WebElement keyActionSection;
+
     @FindBy(id = "AML__ManualAlertDetails_v32__AL_DOM_REP_REASON_CODE_PARENT")
     private WebElement alertCategoryDropdown;
 
@@ -561,7 +564,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickLinkToNewCaseButton() {
-        waits.waitForElementToBeClickableAndClick(linkToNewCaseButton,600);
+        waits.waitForElementVisibility(linkToNewCaseButton);
+        linkToNewCaseButton.click();
     }
 
     public void returnToAlertDetailsPageFromAuditLog() {
