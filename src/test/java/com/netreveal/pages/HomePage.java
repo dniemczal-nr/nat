@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.frameworkium.core.ui.annotations.Invisible;
 import com.netreveal.glue.ScenarioDataContainer;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
@@ -71,6 +72,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_processing")
     private WebElement myActiveCasesProcessing;
 
+    @Invisible
     @FindBy(id = "F_EIM_MyAlertsSearchResults_interactiveListTable_processing")
     private WebElement myAlertsProcessing;
 
@@ -292,7 +294,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         try {
             waits.waitForElementVisibility(contextDiv.findElement(By.xpath(
                     ".//span[contains(@class,'currentPageNumber') and contains(text(),'1')]")));
-        } catch (Exception ignore) {
+        } catch (Exception e) {
             waits.waitForElementToBeClickableAndClick(contextDiv.findElement(By.xpath(
                     ".//a[contains(@title,'Go To Previous Page')]")));
             waits.waitForElementInvisibility(load);
@@ -380,15 +382,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
                 return isDisplayedOnMyActiveAlertsTab(alertId);
             case "new escalated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab, 200);
+                waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
                 waits.waitForElementVisibility(newEscalatedAlertsL2Div);
                 return isAlertOnTheList(alertId, newEscalatedAlertsL2Div);
             case "new escalated automated alerts l2":
-                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab, 200);
+                waits.waitForElementToBeClickableAndClick(newEscalatedAutomatedAlertsL2Tab);
                 waits.waitForElementVisibility(newEscalatedAutomatedAlertsL2Div);
                 return isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div);
             case "new alerts l1":
-                waits.waitForElementToBeClickableAndClick(newAlertsL1Tab, 2000);
+                waits.waitForElementToBeClickableAndClick(newAlertsL1Tab);
                 waits.waitForElementVisibility(newAlertsL1TabDiv);
                 return isAlertOnTheList(alertId, newAlertsL1TabDiv);
             default:
@@ -537,14 +539,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             throw new Exception("Exception: "
                     + "My Active Alerts table contains no alerts or the program couldn't find any!");
         }
-        //alertId = alerts.get(0).getText();
         alerts.get(0).click();
         return alertId;
     }
 
     public String selectTheFirstNonLockedAlertOnMyActiveAlertsTab() throws Exception {
-        waits.waitForElementVisibility(myActiveAlertsTabBody);
-        List<WebElement> rows = myActiveAlertsTabBody.findElements(By.xpath(".//tr[@role='row']"));
+        waits.waitForElementInvisibility(myAlertsProcessing);
+        List<WebElement> rows = driver.findElements(By.xpath("//tbody/tr[@role='row']"));
         if (rows.isEmpty()) {
             throw new Exception("Exception: "
                     + "My Active Alerts table contains no alerts or the program couldn't find any!");
@@ -558,8 +559,15 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 break;
             }
         }
-        String alertId = alert.getText();
-        alert.click();
+        String alertId = alert.getAttribute("textContent");
+        try {
+            while (true) {
+                alert.click();
+                alert.click();
+            }
+        } catch (StaleElementReferenceException ignore) {
+            //
+        }
         return alertId;
     }
 
