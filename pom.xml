@@ -300,7 +300,7 @@
                                 <tag>${tags}</tag>
                             </tags>
                             <namingScheme>feature-title</namingScheme>
-                            <parallelScheme>FEATURE</parallelScheme>
+                            <parallelScheme>SCENARIO</parallelScheme>
                             <!-- Frameworkium custom template -->
                             <customVmTemplate>src/test/resources/frameworkium-cucumber-runner.vm</customVmTemplate>
                         </configuration>

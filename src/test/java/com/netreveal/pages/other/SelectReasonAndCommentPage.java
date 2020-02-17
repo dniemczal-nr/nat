@@ -24,9 +24,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     }
 
     public void provideReasonAndComment(String reason, String comment) {
-        waits.waitForElementVisibility(reasonDropdown);
+        waits.waitForElementVisibility(reasonDropdown,240);
         new Select(reasonDropdown).selectByVisibleText(reason);
-        waits.waitForElementVisibility(commentTextarea);
+        waits.waitForElementVisibility(commentTextarea,240);
         commentTextarea.sendKeys("AutoTest - " + comment);
     }
 
