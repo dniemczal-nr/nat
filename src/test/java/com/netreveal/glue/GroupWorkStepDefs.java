@@ -378,4 +378,87 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
         assertThat(alertDetailsManualPage.isCorrectWaringPresent()).isTrue();
     }
+
+    @When("^I fill required fields and save to create a Minor Group$")
+    public void iFillRequiredFieldsAndSaveToCreateAMinorGroup() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.fillRequiredFields();
+        allMinorGroupsPage.clickSaveMinorGroupButton();
+    }
+
+    @Then("^I assert that Minor Group is created successfully and is in status: \"(.*)\"$")
+    public void iAssertThatMinorGroupIsCreatedSuccessfullyAndIsInStatus(String status) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
+        assertThat(allMinorGroupsPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @When("^And I am searching for all Minor Groups in status \"(.*)\" on All Minor Groups Page$")
+    public void andIAmSearchingForAllMinorGroupsInStatusOnAllMinorGroupsPage(String status) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectStatus(status);
+        allMinorGroupsPage.clickSearch();
+    }
+
+    @When("^I select first available Minor Group$")
+    public void iSelectFirstAvailableMinorGroup() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstAvailableMinorGroup();
+    }
+
+    @When("^I select key action type: \"(.*)\" on Minor Groups Details Page$")
+    public void iSelectKeyActionTypeOnMinorGroupsDetailsPage(String action) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectAlertAction(action);
+    }
+
+    @Then("^I assert that Minor Group status is \"(.*)\"$")
+    public void iAssertThatMinorGroupStatusIs(String status) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @When("^I select group \"(.*)\" to whom the Minor Group will be assigned$")
+    public void iSelectGroupToWhomTheMinorGroupWillBeAssigned(String groupName) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
+    }
+
+    @Then("^I assert that Minor Group is assigned to \"(.*)\"$")
+    public void iAssertThatMinorGroupIsAssignedTo(String assignment) {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.isCorrectAssignmentPresent(assignment)).isTrue();
+    }
+
+    @When("^I am updating description area with text on Minor Group Details Page$")
+    public void iAmUpdatingDescriptionAreaWithTextOnMinorGroupDetailsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.fillDescriptionField();
+    }
+
+    @Then("^I assert that description area contains text entered during the edition on Minor Group Details Page$")
+    public void iAssertThatDescriptionAreaContainsTextEnteredDuringTheEditionOnMinorGroupDetailsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.isTextEnteredDuringEditionPresent()).isTrue();
+    }
+
+    @When("^I select Notes button from Assemble and View Information section on Minor Groups Details Page$")
+    public void iSelectNotesButtonFromAssembleAndViewInformationSectionOnMinorGroupsDetailsPage() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectNoteButton();
+    }
+
+    @When("^I am adding a note to Minor Group$")
+    public void iAmAddingANoteToMinorGroup() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectAddNoteButton();
+        allMinorGroupsPage.writeNote();
+        allMinorGroupsPage.saveNote();
+    }
+
+    @Then("^I assert that Minor Group has added note with the specific text$")
+    public void iAssertThatMinorGroupHasAddedNoteWithTheSpecificText() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.isAppropriateNotePresent()).isTrue();
+    }
 }
