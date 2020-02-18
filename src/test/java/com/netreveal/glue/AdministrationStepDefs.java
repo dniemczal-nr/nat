@@ -1,16 +1,15 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.UserDetailsPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubscribersPage;
+import com.netreveal.pages.other.UserDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
 import java.util.List;
-import java.util.logging.Logger;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -18,8 +17,6 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 public class AdministrationStepDefs {
-
-    private final static Logger LOGGER = Logger.getLogger(AdministrationStepDefs.class.getName());
 
     private CreateUserPage createUserPage;
     private ManageSubscribersPage manageSubscribersPage;
@@ -51,6 +48,7 @@ public class AdministrationStepDefs {
             String username, String password, String confirmPassword, String firstName, String lastName) {
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
+        createUserPage.checkNeverDisabledCheckbox();
         createUserPage.clickSaveButton();
     }
 
@@ -99,7 +97,7 @@ public class AdministrationStepDefs {
             assertThat(manageSubscribersPage.getSubscriptions())
                     .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
         } else {
-            LOGGER.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+            System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
 
@@ -120,7 +118,7 @@ public class AdministrationStepDefs {
                     )
             );
         } else {
-            LOGGER.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+            System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
 }

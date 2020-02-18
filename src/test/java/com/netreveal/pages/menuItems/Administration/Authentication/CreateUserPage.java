@@ -29,6 +29,12 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "save_spanicon")
     private WebElement saveButton;
 
+    @FindBy(id = "checkbox_base_UserCreateSection__base_Users_NeverDisabled")
+    private WebElement neverDisabledCheckbox;
+
+    @FindBy(id = "base_UserCreateSection__base_Users_NeverDisabled")
+    private WebElement neverDisabledValueStorageField;
+
     public void saveCreatedUser() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -48,7 +54,6 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         loginField.sendKeys(login);
 
         try {
-            wait();
             Thread.sleep(500);
         } catch (InterruptedException e) {
             e.printStackTrace();
@@ -70,5 +75,11 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
     public void clickSaveButton() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void checkNeverDisabledCheckbox() {
+        if (neverDisabledValueStorageField.getAttribute("value").equals("N")) {
+            waits.waitForElementToBeClickableAndClick(neverDisabledCheckbox);
+        }
     }
 }

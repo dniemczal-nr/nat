@@ -150,29 +150,29 @@ public class User {
             case "test_coe_analyst_AT":
             case "test_coe_investigator_AT":
                 priorities.add("1");
-                priorities.add("1");
-                priorities.add("1");
-                priorities.add("2");
-                priorities.add("2");
                 priorities.add("2");
                 priorities.add("3");
-                priorities.add("3");
-                priorities.add("3");
+                priorities.add("4");
+                priorities.add("5");
+                priorities.add("6");
+                priorities.add("7");
+                priorities.add("8");
+                priorities.add("9");
                 break;
             case "test_coe_analyst2_AT":
                 priorities.add("1");
-                priorities.add("1");
-                priorities.add("1");
+                priorities.add("2");
+                priorities.add("3");
                 break;
             case "test_coe_analyst3_AT":
-                priorities.add("2");
-                priorities.add("2");
-                priorities.add("2");
+                priorities.add("4");
+                priorities.add("5");
+                priorities.add("6");
                 break;
             case "test_coe_analyst4_AT":
-                priorities.add("3");
-                priorities.add("3");
-                priorities.add("3");
+                priorities.add("7");
+                priorities.add("8");
+                priorities.add("9");
                 break;
             default:
                 System.out.println("Invalid username.");

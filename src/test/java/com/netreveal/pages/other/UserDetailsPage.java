@@ -1,5 +1,6 @@
-package com.netreveal.pages;
+package com.netreveal.pages.other;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.User;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -23,7 +24,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(id = "base_UserDetailGroups__fromListField")
     private WebElement allGroupsList;
 
-    @FindBy(css = "input[alt='Move option to the right select list']")
+    @FindBy(xpath = "//input[@alt = 'Move option to the right select list']")
     private WebElement moveToRightButton;
 
     public String isActionSuccessPresent() {

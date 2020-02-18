@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-373" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@UsersCreation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TESTAUTOAI-373" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 
 
@@ -16,6 +16,7 @@ Feature: Creates users and assign to them groups and queues
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @UsersCreation
   @TESTAUTOAI-373
   @AXAGC-653
   Scenario Outline: Create "<Username>" user and add appropriate groups/queues assignment for that user

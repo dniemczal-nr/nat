@@ -83,28 +83,40 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         for (String queueName : getSubscriptions()) {
             switch (queueName) {
                 case "AXA GC WLM Sanctions Alert Analyst L1 Spain":
-                case "AXA GC WLM Sanctions Alert Analyst L1 Italy":
-                case "AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl. CLP)":
                 case "AXA GC WLM Sanctions Investigator L2 Spain":
-                case "AXA GC WLM Sanctions Investigator L2 Italy":
-                case "AXA GC WLM Sanctions Investigator L2 AXA France (excl. CLP)":
                     setPriority(queueName, 1);
                     break;
-                case "AXA GC WLM PEP Alert Analyst L1 Spain":
-                case "AXA GC WLM PEP Alert Analyst L1 Italy":
-                case "AXA GC WLM PEP Alert Analyst L1 AXA France (excl. CLP)":
-                case "AXA GC WLM PEP Investigator L2 Spain":
-                case "AXA GC WLM PEP Investigator L2 Italy":
-                case "AXA GC WLM PEP Investigator L2 AXA France (excl. CLP)":
+                case "AXA GC WLM Sanctions Alert Analyst L1 Italy":
+                case "AXA GC WLM Sanctions Investigator L2 Italy":
                     setPriority(queueName, 2);
                     break;
-                case "AXA GC WLM Other Alert Analyst L1 Spain":
-                case "AXA GC WLM Other Alert Analyst L1 Italy":
-                case "AXA GC WLM Other Alert Analyst L1 AXA France (excl. CLP)":
-                case "AXA GC WLM Other Investigator L2 Spain":
-                case "AXA GC WLM Other Investigator L2 Italy":
-                case "AXA GC WLM Other Investigator L2 AXA France (excl. CLP)":
+                case "AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl. CLP)":
+                case "AXA GC WLM Sanctions Investigator L2 AXA France (excl. CLP)":
                     setPriority(queueName, 3);
+                    break;
+                case "AXA GC WLM PEP Alert Analyst L1 Spain":
+                case "AXA GC WLM PEP Investigator L2 Spain":
+                    setPriority(queueName, 4);
+                    break;
+                case "AXA GC WLM PEP Alert Analyst L1 Italy":
+                case "AXA GC WLM PEP Investigator L2 Italy":
+                    setPriority(queueName, 5);
+                    break;
+                case "AXA GC WLM PEP Alert Analyst L1 AXA France (excl. CLP)":
+                case "AXA GC WLM PEP Investigator L2 AXA France (excl. CLP)":
+                    setPriority(queueName, 6);
+                    break;
+                case "AXA GC WLM Other Alert Analyst L1 Spain":
+                case "AXA GC WLM Other Investigator L2 Spain":
+                    setPriority(queueName, 7);
+                    break;
+                case "AXA GC WLM Other Alert Analyst L1 Italy":
+                case "AXA GC WLM Other Investigator L2 Italy":
+                    setPriority(queueName, 8);
+                    break;
+                case "AXA GC WLM Other Alert Analyst L1 AXA France (excl. CLP)":
+                case "AXA GC WLM Other Investigator L2 AXA France (excl. CLP)":
+                    setPriority(queueName, 9);
                     break;
                 default:
                     break;
