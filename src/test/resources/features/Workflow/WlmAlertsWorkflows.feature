@@ -348,7 +348,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
-  @ignore
   @EnterTheDragon
   @HappyNewSprint
   @Dungeons&Dragons
@@ -367,7 +366,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
-  @ignore
   @EnterTheDragon
   @Dungeons&Dragons
   @TESTAUTOAI-330
