@@ -3,8 +3,12 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LoginPage extends BasePage<LoginPage> {
 
@@ -54,6 +58,35 @@ public class LoginPage extends BasePage<LoginPage> {
         return loginFormTitle.getText();
     }
 
+    private List<Thread> getLoginWaitThreads() {
+        List<Thread> threads = new ArrayList<>();
+        threads.add(new Thread(() -> waits.waitForElementVisibility(By.xpath("//div[@class='warning']"), 100), "fail"));
+        threads.add(new Thread(() -> waits.waitForElementVisibility(By.xpath("//button[@title='Search']")), "success"));
+        threads.forEach(t -> {
+            t.setUncaughtExceptionHandler((thread, ignored) -> {
+            });
+            t.start();
+        });
+        return threads;
+    }
+
+    private boolean wasLoginSuccessful() {
+        List<Thread> threads = getLoginWaitThreads();
+        while (true) {
+            for (Thread t : threads) {
+                if (!t.isAlive()) {
+                    threads.remove(t);
+                    threads.get(0).interrupt();
+                    return t.getName().equals("success");
+                }
+            }
+        }
+    }
+
+    /**
+     * @deprecated Replaced by {@link #loginToNetReveal(String username, String password, int tries)}
+     */
+    @Deprecated
     public void loginToNetReveal(String username, String password) {
         fillUsernameAndPassword(username, password);
         loginButton.click();
@@ -62,6 +95,19 @@ public class LoginPage extends BasePage<LoginPage> {
         }
         if (utils.isElementPresent(licenceNoticeText)) {
             licenceOk.click();
+        }
+    }
+
+    public void loginToNetReveal(String username, String password, int tries) {
+        boolean success = false;
+        while (!success && tries > 0) {
+            fillUsernameAndPassword(username, password);
+            loginButton.click();
+            success = wasLoginSuccessful();
+            tries -= 1;
+        }
+        if (!success) {
+            throw new IllegalStateException("Login Failed");
         }
     }
 }
