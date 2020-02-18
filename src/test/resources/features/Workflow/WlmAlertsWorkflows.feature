@@ -168,6 +168,9 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
+  @HappyNewSprint
+  @Dungeons&Dragons
+  @GoldenCode
   @TESTAUTOAI-331
   @AXAGC-326
   Scenario: As a CoE Alert Investigator I want to close WLM alerts as part of my investigation without excluding any alert matches
