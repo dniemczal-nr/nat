@@ -216,48 +216,44 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
             waits.waitForElementToBeClickableAndClick(coreAttributesExpander);
         }
         boolean result = false;
-        try {
-            for (Map<String, String> aList : mapList) {
-                String dropdownName = aList.get("dropdown name");
-                String dropdownOption = aList.get("dropdown option");
-                if (dropdownOption != null) {
-                    switch (dropdownName) {
-                        case "Create New Case":
-                            result = utils.isElementPresent(By.xpath(
-                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'CreateCase')]"));
-                            break;
-                        case "Create New Alert":
-                            result = utils.isElementPresent(By.xpath(
-                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'CreateAlert')]"));
-                            break;
-                        case "Go back to Alert->Subjects":
-                            result = utils.isElementPresent(By.xpath("//span[text() = "
-                                    + "'Subjects']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
-                            break;
-                        case "Go back to Alert->Entities":
-                            result = utils.isElementPresent(By.xpath("//span[text() = "
-                                    + "'Entities']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
-                            break;
-                        case "Create a new Case on this transaction":
-                            result = utils.isElementPresent(By.xpath(
-                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'CaseLinkTxn')]"));
-                            break;
-                        case "Link alert(s) to a new case":
-                            result = utils.isElementPresent(By.xpath(
-                                    "//span[text() = '" + dropdownOption + "' and contains(@id, 'LinkAlert')]"));
-                            break;
-                        case "Type/Sub-Type":
-                            result = utils.isElementPresent(By.xpath(
-                                    "//select[@name = 'DOMAIN_ID']/option[text() = '" + dropdownOption + "']"));
-                            break;
-                        default:
-                            result = false;
-                            break;
-                    }
+        for (Map<String, String> aList : mapList) {
+            String dropdownName = aList.get("dropdown name");
+            String dropdownOption = aList.get("dropdown option");
+            if (dropdownOption != null) {
+                switch (dropdownName) {
+                    case "Create New Case":
+                        result = utils.isElementPresent(By.xpath(
+                                "//span[text() = '" + dropdownOption + "' and contains(@id, 'CreateCase')]"));
+                        break;
+                    case "Create New Alert":
+                        result = utils.isElementPresent(By.xpath(
+                                "//span[text() = '" + dropdownOption + "' and contains(@id, 'CreateAlert')]"));
+                        break;
+                    case "Go back to Alert->Subjects":
+                        result = utils.isElementPresent(By.xpath("//span[text() = "
+                                + "'Subjects']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
+                        break;
+                    case "Go back to Alert->Entities":
+                        result = utils.isElementPresent(By.xpath("//span[text() = "
+                                + "'Entities']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
+                        break;
+                    case "Create a new Case on this transaction":
+                        result = utils.isElementPresent(By.xpath(
+                                "//span[text() = '" + dropdownOption + "' and contains(@id, 'CaseLinkTxn')]"));
+                        break;
+                    case "Link alert(s) to a new case":
+                        result = utils.isElementPresent(By.xpath(
+                                "//span[text() = '" + dropdownOption + "' and contains(@id, 'LinkAlert')]"));
+                        break;
+                    case "Type/Sub-Type":
+                        result = utils.isElementPresent(By.xpath(
+                                "//select[@name = 'DOMAIN_ID']/option[text() = '" + dropdownOption + "']"));
+                        break;
+                    default:
+                        result = false;
+                        break;
                 }
             }
-        } catch (Exception e) {
-            throw new NoSuchElementException();
         }
         return result;
     }
