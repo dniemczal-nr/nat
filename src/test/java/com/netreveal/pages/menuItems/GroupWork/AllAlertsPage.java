@@ -219,6 +219,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         case "Active/Inactive":
                             waits.waitForElementVisibility(activeInactiveDropdown);
                             utils.selectElementByVisibleText(activeInactiveDropdown, allAlerts.getActiveInactive());
+                            break;
                         case "Status":
                             waits.waitForElementVisibility(statusDropdown);
                             utils.selectElementByVisibleText(statusDropdown, allAlerts.getStatus());
