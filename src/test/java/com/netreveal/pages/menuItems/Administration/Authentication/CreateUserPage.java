@@ -38,6 +38,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__HOME_PAGE_ID")
     private WebElement homePageDropdown;
 
+    @FindBy(id = "base_UserCreateSection__LANGUAGE_CODE")
+    private WebElement languageDropdown;
+
     public void saveCreatedUser() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -89,5 +92,10 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     public void chooseHomePage(String homePageNo) {
         waits.waitForElementToBeClickable(homePageDropdown);
         utils.selectElementByVisibleText(homePageDropdown, homePageNo);
+    }
+
+    public void setEnglishLanguage() {
+        waits.waitForElementToBeClickable(languageDropdown);
+        utils.selectElementByVisibleText(languageDropdown, "English");
     }
 }
