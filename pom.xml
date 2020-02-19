@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.baesystems</groupId>
   <artifactId>beast</artifactId>
-  <version>2.88.0-Version</version>
+  <version>2.93.0-Version</version>
   <name>NetReveal BEAST</name>
   <description>NetReveal BEAST</description>
   <scm>
@@ -19,7 +19,7 @@
     <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
     <threads>1</threads>
     <tags>~@ignore</tags>
-    <customArgLine></customArgLine>
+    <customArgLine/>
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>

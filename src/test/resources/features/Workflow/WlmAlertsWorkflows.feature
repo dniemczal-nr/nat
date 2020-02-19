@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-351" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@TESTAUTOAI-352" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -180,7 +180,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Close button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
-    And I assert that status of the alert is "Closed" on WLM Alert Details page
+    And I assert that status of the alert is "Closed L2" on WLM Alert Details page
     And I assert that Excluded statuses are unchanged on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
@@ -281,11 +281,12 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I provide and submit a search criteria on Search Case page:
       | field           | value |
       | Case Identifier | %1    |
-    And I select first case link on All Alerts
+    And I select first case link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
+  @ignore
   @EnterTheDragon
   @HappyNewSprint
   @Dungeons&Dragons
@@ -376,10 +377,11 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
-      | field         | value      |
-      | Date From     | 01/10/2009 |
-      | Type/Sub-Type | WLM        |
-      | Inactive      | Closed     |
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | WLM        |
+      | Active/Inactive | Inactive   |
+      | Status          | Closed     |
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click ReopenL1 button on WLM Alert Details page
@@ -420,7 +422,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
-      | Inactive      | Closed L2  |
+      | Status        | Closed     |
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click ReopenL2 button on WLM Alert Details page
@@ -442,6 +444,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Audit Logs |
     And I assert that there are labels with below names on WLM Alert Details page:
       | Audit |
+    When I am on Main Menu
+    And I am logging out
     Examples:
       | user                  |
       | test_coe_analyst      |
@@ -469,6 +473,8 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Subjects      |
       | Entities      |
       | Content       |
+    When I am on Main Menu
+    And I am logging out
     Examples:
       | user                  |
       | test_coe_analyst      |
@@ -707,7 +713,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I provide and submit a search criteria on Search Case page:
       | field     | value              |
       | Case Name | Case for AXAGC-418 |
-    And I select first case link on All Alerts
+    And I select first case link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
@@ -767,7 +773,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
-  @HappyNewSprint
+  @Dungeons&Dragons
   @TESTAUTOAI-351
   @AXAGC-509
   Scenario: To check if privilege to unlink alert for CoE Investigator is removed
@@ -782,9 +788,135 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I provide and submit a search criteria on Search Case page:
       | field           | value |
       | Case Identifier | %1    |
-    And I select first case link on All Alerts
+    And I select first case link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I assert that there is section Key Actions on WLM Alert Details page
     But I assert that Key Actions section do not have option Unlink on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @Dungeons&Dragons
+  @TESTAUTOAI-352
+  @AXAGC-510
+  Scenario: To check if privilege to unlink alert for CoE Supervisor is visible
+    When I log into NetReveal as "test_coe_supervisor_l2"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts page
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I provide and submit a search criteria on All Alerts page:
+      | field           | value            |
+      | Date From       | 01/10/2009       |
+      | Type/Sub-Type   | WLM              |
+      | Active/Inactive | Active           |
+      | Status          | Linked/Confirmed |
+    And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
+    And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
+    And I click on first alert id link on All Alerts page
+    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @Dungeons&Dragons
+  @TESTAUTOAI-376
+  @AXAGC-577
+  Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that "Rework needed" button is on WLM Alert Details page
+    And I assert that "Confirm" button is on WLM Alert Details page
+    And I assert that "Create disclosure" button is on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @Dungeons&Dragons
+  @TESTAUTOAI-376
+  @AXAGC-577
+  Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that "Rework needed" button is on WLM Alert Details page
+    And I assert that "Confirm" button is on WLM Alert Details page
+    And I assert that "Create disclosure" button is on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @Dungeons&Dragons
+  @TESTAUTOAI-376
+  @AXAGC-577
+  Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that "Rework needed" button is on WLM Alert Details page
+    When I click Rework needed button on WLM Alert Details page
+    Then I assert that status of the alert is "Case Rejected" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @Dungeons&Dragons
+  @TESTAUTOAI-376
+  @AXAGC-577
+  Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that "Confirm" button is on WLM Alert Details page
+    When I click Confirm button on WLM Alert Details page
+    Then I assert that status of the alert is "Approved" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @Dungeons&Dragons
+  @TESTAUTOAI-376
+  @AXAGC-577
+  Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that "Create disclosure" button is on WLM Alert Details page
+    When I click Create Disclosure button on WLM Alert Details page
+    Then I assert that status of the alert is "Disclosure Determined" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out

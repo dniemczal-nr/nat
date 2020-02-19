@@ -71,112 +71,115 @@ public class StepDefs {
         switch (userType.toLowerCase()) {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                        Config.getUserDataAdminPassword());
+                        Config.getUserDataAdminPassword(), 3);
                 break;
             case "sm_admin":
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
-                        Config.getUserDataSmAdminPassword());
+                        Config.getUserDataSmAdminPassword(), 3);
                 break;
             case "qatestuser":
                 loginPage.loginToNetReveal(Config.getUserDataQaTestUserUsername(),
-                        Config.getUserDataQaTestUserPassword());
+                        Config.getUserDataQaTestUserPassword(), 3);
                 break;
             case "test_asia_aml_inv":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlInvUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "test_asia_aml_sup":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlSupUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "test_asia_cdd_inv":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaCddInvUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "test_asia_cdd_sup":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaCddSupUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "test_global_admin":
                 loginPage.loginToNetReveal(Config.getUserDataTestGlobalAdminUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "test_asia_user_admin":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaUserAdminUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "test_asia_investigator_wlm":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaInvestigatorWlmUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "test_asia_wlm_sup":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaWlmSupUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "axagcinvasia":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlInvUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "axagcgfcc":
                 loginPage.loginToNetReveal(Config.getUserDataTestGlobalAdminUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "testasianuseradmin":
                 loginPage.loginToNetReveal(Config.getUserDataTestAsiaUserAdminUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "axagcuseradmeu":
                 loginPage.loginToNetReveal(Config.getUserDataTestEuropeUserAdminUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "europeconfigadmin":
                 loginPage.loginToNetReveal(Config.getUserDataTestEuropeConfigAdminUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "indonesiainvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaAmlInvUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "testinvestigatorwlm":
                 loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaWlmInvUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "amleuropeinv":
                 loginPage.loginToNetReveal(Config.getUserDataTestEuropeAmlInvUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "inveurope":
                 loginPage.loginToNetReveal(Config.getUserDataTestEuropeCddInvUsername(),
-                        Config.getUserDataTestPassword());
+                        Config.getUserDataTestPassword(), 3);
                 break;
             case "test_coe_analyst":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalystUserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword());
+                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
                 break;
             case "test_coe_analyst2":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst2UserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword());
+                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
                 break;
-
             case "test_coe_analyst3":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst3UserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword());
+                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
                 break;
             case "test_coe_analyst4":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst4UserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword());
+                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
                 break;
             case "test_coe_investigator":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
-                        Config.getUserDataTestCoeInvestigatorUserPassword());
+                        Config.getUserDataTestCoeInvestigatorUserPassword(), 3);
                 break;
             case "test_coe_supervisor_l1":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL1UserName(),
-                        Config.getUserDataTestCoeSupervisorL1UserPassword());
+                        Config.getUserDataTestCoeSupervisorL1UserPassword(), 3);
                 break;
             case "test_coe_supervisor_l2":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL2UserName(),
-                        Config.getUserDataTestCoeSupervisorL2UserPassword());
+                        Config.getUserDataTestCoeSupervisorL2UserPassword(), 3);
+                break;
+            case "test_entity_alert_supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
+                        Config.getUserDataTestEntityAlertSupervisorPassword(), 3);
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
@@ -692,8 +695,8 @@ public class StepDefs {
         searchCasePage.clickSearch();
     }
 
-    @When("^I select first case link on All Alerts$")
-    public void iClickOnFirstAlertLinkOnAllAlerts() {
+    @When("^I select first case link on All Alerts page$")
+    public void iClickOnFirstAlertLinkOnAllAlertsPage() {
         searchCasePage.selectFirstCase();
     }
 
@@ -783,6 +786,26 @@ public class StepDefs {
         assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isFalse();
     }
 
+    @Then("^I assert that Key Actions section has option Unlink on WLM Alert Details page$")
+    public void iAssertThatKeyActionsSectionHasOptionUnlinkOnWlmAlertDetailsPage() {
+        assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isTrue();
+    }
+
+    @When("^I provide and submit a search criteria on All Cases page:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllCasesPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllCases(list);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
+        allCasesPage.clickSearch();
+    }
+
+    @When("^I select first case link on All Cases page$")
+    public void iClickOnFirstAlertLinkOnAllCasesPage() {
+        allCasesPage.selectFirstCase();
+    }
+
     @Then("^I assert that status of the case is \"(.*)\" on Case Details page$")
     public void iAssertThatStatusOfTheCaseIsOnCaseDetailsPage(String statusOfCase) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -803,5 +826,20 @@ public class StepDefs {
     public void iPerformLinkToExistingCaseWorkflowOnSelectReasonAndCommentPage() {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.performLinkToExistingCaseWorkflow();
+    }
+
+    @When("^I click Rework needed button on WLM Alert Details page$")
+    public void iClickReworkNeededButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickReworkNeededButton();
+    }
+
+    @When("^I click Confirm button on WLM Alert Details page$")
+    public void iClickConfirmButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickConfirmButton();
+    }
+
+    @When("^I click Create Disclosure button on WLM Alert Details page$")
+    public void iClickCreateDisclosureButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.clickCreateDisclosureButton();
     }
 }
