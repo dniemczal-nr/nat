@@ -52,8 +52,8 @@ public class AdministrationStepDefs {
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
         createUserPage.checkNeverDisabledCheckbox();
-        createUserPage.clickSaveButton();
         createUserPage.chooseHomePage(homePageNo);
+        createUserPage.clickSaveButton();
     }
 
     @When("^I am saving User Create$")
