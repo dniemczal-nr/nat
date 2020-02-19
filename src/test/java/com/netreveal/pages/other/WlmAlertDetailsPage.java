@@ -103,6 +103,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Create disclosure')]")
     private WebElement createDisclosureButton;
 
+    @FindBy(xpath = "//span[contains(text(), 'Audit')]")
+    private WebElement auditButton;
+
     private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
@@ -348,5 +351,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public boolean isLabelPresent(String labelName) {
         return utils.isElementPresent(By.xpath("//span[text() = '" + labelName + "']"));
+    }
+
+    public void clickAuditButton() {
+        waits.waitForElementToBeClickableAndClick(auditButton);
     }
 }

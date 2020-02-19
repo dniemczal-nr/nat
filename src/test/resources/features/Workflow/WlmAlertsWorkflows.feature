@@ -920,3 +920,27 @@ Feature: Tests roles and workflows in managing WLM alert queues
     Then I assert that status of the alert is "Disclosure Determined" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
+
+  @ignore
+  @todo
+  @GoldenCode
+  @TESTAUTOAI-378
+  @AXAGC-618
+  Scenario: The case management solution must keep a full audit trail of all investigation results and decisions
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I click Close button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Closed" on WLM Alert Details page
+    And I assert that there are labels with below names on WLM Alert Details page:
+      | Audit |
+    When I click Audit button on WLM Alert Details Page
+    Then I assert that the screen ID of the page contains: "WLM__AlertAuditLog_Batch"
+    When I provide and submit a search criteria on Alert Audit Log page:
+      | field                | value   |
+      | Performed Between To | /Today/ |
+    Then I assert that elements are displayed on list table on Alert Audit Log page: page:
+    When I am on Main Menu
+    And I am logging out

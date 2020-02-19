@@ -9,6 +9,7 @@ import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
 import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
+import com.netreveal.support.AlertAuditLog;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -31,6 +32,7 @@ import static com.util.Config.getLoginURL;
 
 public class StepDefs {
     private AllCasesPage allCasesPage;
+    private AlertAuditLogPage alertAuditLogPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private CaseDetailsPage caseDetailsPage;
@@ -841,5 +843,28 @@ public class StepDefs {
     @When("^I click Create Disclosure button on WLM Alert Details page$")
     public void iClickCreateDisclosureButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickCreateDisclosureButton();
+    }
+
+    @When("^I click Audit button on WLM Alert Details Page$")
+    public void iClickAuditButtonOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.clickAuditButton();
+    }
+
+    @When("^I provide and submit a search criteria on Alert Audit Log page:$")
+    public void iProvideAndSubmitASearchCriteriaOnAlertAuditLogPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAlertAuditLog(list);
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        alertAuditLogPage.fillAlertAuditLogFields(simpleSupport.getAlertAuditLog(), list);
+        alertAuditLogPage.clickSearch();
+    }
+
+    @Then("^I assert that elements are displayed on list table on Alert Audit Log page:$")
+    public void iAssertThatElementsAreDisplayedOnListTableOnAlertAuditLogPage(DataTable dataTable) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        //TODO
     }
 }
