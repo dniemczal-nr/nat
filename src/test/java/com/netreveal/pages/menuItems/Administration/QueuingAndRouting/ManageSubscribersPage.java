@@ -1,5 +1,6 @@
 package com.netreveal.pages.menuItems.Administration.QueuingAndRouting;
 
+import com.netreveal.glue.AdministrationStepDefs;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.User;
 import org.openqa.selenium.By;
@@ -9,6 +10,7 @@ import org.openqa.selenium.support.FindBy;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -59,7 +61,9 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
             waits.waitForElementToBeClickableAndClick(subscribeButton);
 
         } else {
-            System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+            Logger logger;
+            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
+            logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
 
