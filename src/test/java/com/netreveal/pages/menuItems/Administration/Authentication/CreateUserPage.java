@@ -35,6 +35,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__base_Users_NeverDisabled")
     private WebElement neverDisabledValueStorageField;
 
+    @FindBy(id = "base_UserCreateSection__HOME_PAGE_ID")
+    private WebElement homePageDropdown;
+
     public void saveCreatedUser() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -81,5 +84,10 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         if (neverDisabledValueStorageField.getAttribute("value").equals("N")) {
             waits.waitForElementToBeClickableAndClick(neverDisabledCheckbox);
         }
+    }
+
+    public void chooseHomePage(String homePageNo) {
+        waits.waitForElementToBeClickable(homePageDropdown);
+        utils.selectElementByVisibleText(homePageDropdown, homePageNo);
     }
 }

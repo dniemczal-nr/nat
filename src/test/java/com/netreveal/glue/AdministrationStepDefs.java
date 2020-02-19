@@ -11,6 +11,7 @@ import cucumber.api.java.en.When;
 
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 import static com.google.common.truth.Truth.assertThat;
 import static org.hamcrest.CoreMatchers.is;
@@ -19,6 +20,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 public class AdministrationStepDefs {
 
     private CreateUserPage createUserPage;
+    private Logger logger;
     private ManageSubscribersPage manageSubscribersPage;
     private SimpleSupport simpleSupport;
     private UserDetailsPage userDetailsPage;
@@ -43,13 +45,15 @@ public class AdministrationStepDefs {
         createUserPage.saveCreatedUser();
     }
 
-    @When("^I fill and submit fields \"(.*)\" and \"(.*)\" and \"(.*)\" and \"(.*)\" and \"(.*)\" on Create User page$")
-    public void iFillAndSubmitFieldsAndAndAndAndOnCreateUserPage(
-            String username, String password, String confirmPassword, String firstName, String lastName) {
+    @When("^I fill and submit fields \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\" on Create User page$")
+    public void iFillAndSubmitFieldsOnCreateUserPage(
+            String username, String password, String confirmPassword, String firstName, String lastName,
+            String homePageNo) {
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
         createUserPage.checkNeverDisabledCheckbox();
         createUserPage.clickSaveButton();
+        createUserPage.chooseHomePage(homePageNo);
     }
 
     @When("^I am saving User Create$")
@@ -97,7 +101,8 @@ public class AdministrationStepDefs {
             assertThat(manageSubscribersPage.getSubscriptions())
                     .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
         } else {
-            System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
+            logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
 
@@ -118,7 +123,8 @@ public class AdministrationStepDefs {
                     )
             );
         } else {
-            System.out.println("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
+            logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
 }
