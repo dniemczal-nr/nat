@@ -13,7 +13,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
     Given I open NetReveal Environment
 
   @AML_EIM_WORKFLOW_ACTION_4_4_1
-    @AML_EIM_WORKFLOW_ACTION_4_4_1_DAILY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_1_DAILY_VIEW
   Scenario Outline: Checking if user with permissions can create a Daily Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -32,7 +32,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_1
-    @AML_EIM_WORKFLOW_ACTION_4_4_1_WEEKLY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_1_WEEKLY_VIEW
   Scenario Outline: Checking if user with permissions can create a Weekly Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -51,7 +51,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_1
-    @AML_EIM_WORKFLOW_ACTION_4_4_1_OVERDUE_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_1_OVERDUE_VIEW
   Scenario Outline: Checking if user with permissions can create a Overdue Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -70,7 +70,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_3
-    @AML_EIM_WORKFLOW_ACTION_4_4_3_DAILY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_3_DAILY_VIEW
   Scenario Outline: Checking if user with permissions can mark a Daily Task as done
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -89,7 +89,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_3
-    @AML_EIM_WORKFLOW_ACTION_4_4_3_WEEKLY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_3_WEEKLY_VIEW
   Scenario Outline: Checking if user with permissions can mark a Weekly Task as done
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -108,12 +108,12 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_3
-    @AML_EIM_WORKFLOW_ACTION_4_4_3_OVERDUE_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_3_OVERDUE_VIEW
   Scenario Outline: Checking if user with permissions can mark a Overdue Task as done
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
-    And I am getting task description from first available task on Overdue Task Page
+    And I get task description from first available task on Overdue Task Page
     And I mark first overdue to do task as done
     Then I assert that task is deleted on Overdue Task Page
 
@@ -128,12 +128,12 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_4
-    @AML_EIM_WORKFLOW_ACTION_4_4_4_DAILY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_4_DAILY_VIEW
   Scenario Outline: Checking if user with permissions can delete a Daily Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
-    And I am getting task description from first available task on Daily Task Page
+    And I get task description from first available task on Daily Task Page
     And I delete first task using trash icon on Daily Task Page
     Then I assert that task is deleted on Daily Task Page
 
@@ -148,12 +148,12 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_4
-    @AML_EIM_WORKFLOW_ACTION_4_4_4_WEEKLY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_4_WEEKLY_VIEW
   Scenario Outline: Checking if user with permissions can delete a Weekly Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Weekly View"
-    And I am getting task description from first available task on Weekly Task Page
+    And I get task description from first available task on Weekly Task Page
     And I delete first task using trash icon on Weekly Task Page
     Then I assert that task is deleted on Weekly Task Page
 
@@ -168,12 +168,12 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_4_4
-    @AML_EIM_WORKFLOW_ACTION_4_4_4_OVERDUE_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_4_OVERDUE_VIEW
   Scenario Outline: Checking if user with permissions can delete a Overdue Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
-    And I am getting task description from first available task on Overdue Task Page
+    And I get task description from first available task on Overdue Task Page
     And I delete first task using trash icon on Overdue Task Page
     Then I assert that task is deleted on Overdue Task Page
 
@@ -188,7 +188,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_6
-    @AML_EIM_WORKFLOW_ACTION_4_4_6_DAILY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_6_DAILY_VIEW
   Scenario Outline: Checking if user with permissions can mark a Daily Task as to do
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -207,7 +207,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_6
-    @AML_EIM_WORKFLOW_ACTION_4_4_6_WEEKLY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_6_WEEKLY_VIEW
   Scenario Outline: Checking if user with permissions can mark a Weekly Task as to do
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -226,7 +226,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_6
-    @AML_EIM_WORKFLOW_ACTION_4_4_6_OVERDUE_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_6_OVERDUE_VIEW
   Scenario Outline: Checking if user with permissions can mark a Overdue Task as to do
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -245,7 +245,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_7
-    @AML_EIM_WORKFLOW_ACTION_4_4_7_DAILY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_7_DAILY_VIEW
   Scenario Outline: Checking if user with permissions can update a Daily Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -265,7 +265,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_7
-    @AML_EIM_WORKFLOW_ACTION_4_4_7_WEEKLY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_7_WEEKLY_VIEW
   Scenario Outline: Checking if user with permissions can update a Weekly Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -285,7 +285,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_7
-    @AML_EIM_WORKFLOW_ACTION_4_4_7_OVERDUE_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_7_OVERDUE_VIEW
   Scenario Outline: Checking if user with permissions can update a Overdue Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -305,7 +305,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_8
-    @AML_EIM_WORKFLOW_ACTION_4_4_8_DAILY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_8_DAILY_VIEW
   Scenario Outline: Checking if user with permissions can delegate a Daily Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -325,7 +325,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_8
-    @AML_EIM_WORKFLOW_ACTION_4_4_8_WEEKLY_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_8_WEEKLY_VIEW
   Scenario Outline: Checking if user with permissions can delegate a Weekly Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -345,7 +345,7 @@ Feature: EIM Workflow 4.4 - Task - Permissions
 
 
   @AML_EIM_WORKFLOW_ACTION_4_4_8
-    @AML_EIM_WORKFLOW_ACTION_4_4_8_OVERDUE_VIEW
+  @AML_EIM_WORKFLOW_ACTION_4_4_8_OVERDUE_VIEW
   Scenario Outline: Checking if user with permissions can delegate a Overdue Task
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

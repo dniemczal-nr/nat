@@ -318,8 +318,8 @@ public class MyWorkStepDefs {
         dailyViewPage.clickTrashIcon();
     }
 
-    @When("^I am getting task description from first available task on Daily Task Page$")
-    public void iAmGettingTaskDescriptionFromFirstAvailableTaskOnDailyTaskPage() {
+    @When("^I get task description from first available task on Daily Task Page$")
+    public void iGetTaskDescriptionFromFirstAvailableTaskOnDailyTaskPage() {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
         dailyViewPage.getTaskDescriptionFromFirstAvailableTask();
     }
@@ -336,8 +336,8 @@ public class MyWorkStepDefs {
         weeklyViewPage.deleteFirstAvailableTask();
     }
 
-    @When("^I am getting task description from first available task on Weekly Task Page$")
-    public void iAmGettingTaskDescriptionFromFirstAvailableTaskOnWeeklyTaskPage() {
+    @When("^I get task description from first available task on Weekly Task Page$")
+    public void iGetTaskDescriptionFromFirstAvailableTaskOnWeeklyTaskPage() {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
         weeklyViewPage.getTaskDescriptionFromFirstAvailableTask();
     }
@@ -348,8 +348,8 @@ public class MyWorkStepDefs {
         assertThat(weeklyViewPage.isCorrectTaskPresent()).isFalse();
     }
 
-    @When("^I am getting task description from first available task on Overdue Task Page$")
-    public void iAmGettingTaskDescriptionFromFirstAvailableTaskOnOverdueTaskPage() {
+    @When("^I get task description from first available task on Overdue Task Page$")
+    public void iGetTaskDescriptionFromFirstAvailableTaskOnOverdueTaskPage() {
         overduePage = OverduePage.initMyTasksOverduePage();
         overduePage.getTaskDescriptionFromFirstAvailableTask();
     }

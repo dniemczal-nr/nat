@@ -206,7 +206,7 @@ public class GroupWorkStepDefs {
     @When("^I click on Case Name to see Case Details$")
     public void iClickOnCaseNameToSeeCaseDetails() {
         allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.clickOnCaseName();
+        allCasesPage.clickOnFirstCaseName();
     }
 
     @Then("^I assert that Case with correct ID is displayed$")
@@ -393,8 +393,8 @@ public class GroupWorkStepDefs {
         assertThat(allMinorGroupsPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    @When("^And I am searching for all Minor Groups in status \"(.*)\" on All Minor Groups Page$")
-    public void andIAmSearchingForAllMinorGroupsInStatusOnAllMinorGroupsPage(String status) {
+    @When("^I am searching for all Minor Groups in status \"(.*)\" on All Minor Groups Page$")
+    public void iAmSearchingForAllMinorGroupsInStatusOnAllMinorGroupsPage(String status) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         allMinorGroupsPage.selectStatus(status);
         allMinorGroupsPage.clickSearch();
