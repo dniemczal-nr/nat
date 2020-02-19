@@ -2,7 +2,6 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AlertAuditLog;
-import com.netreveal.support.AllCases;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 

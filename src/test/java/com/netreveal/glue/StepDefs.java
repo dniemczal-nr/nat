@@ -9,7 +9,6 @@ import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
 import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
-import com.netreveal.support.AlertAuditLog;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;

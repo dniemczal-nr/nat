@@ -941,6 +941,6 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                | value   |
       | Performed Between To | /Today/ |
-    Then I assert that elements are displayed on list table on Alert Audit Log page: page:
+    Then I assert that elements are displayed on list table on Alert Audit Log page:
     When I am on Main Menu
     And I am logging out
