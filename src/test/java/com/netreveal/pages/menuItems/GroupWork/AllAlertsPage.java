@@ -161,7 +161,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement activeInactiveDropdown;
 
     @FindBy(id = "INS_AlertsSearch__STATUS_ID")
-    private WebElement inactiveSubDropdown;
+    private WebElement statusDropdown;
 
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
@@ -217,9 +217,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                             utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
                             break;
                         case "Active/Inactive":
-                            waits.waitForElementToBeClickableAndClick(activeInactiveDropdown);
-                            utils.selectElementByVisibleText(activeInactiveDropdown, "Inactive");
-                            utils.selectElementByVisibleText(inactiveSubDropdown, allAlerts.getInactive());
+                            waits.waitForElementVisibility(activeInactiveDropdown);
+                            utils.selectElementByVisibleText(activeInactiveDropdown, allAlerts.getActiveInactive());
+                        case "Status":
+                            waits.waitForElementVisibility(statusDropdown);
+                            utils.selectElementByVisibleText(statusDropdown, allAlerts.getStatus());
                             break;
                         default:
                             break;
