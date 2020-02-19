@@ -51,6 +51,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
+    @FindBy(id = "closeApplicationMenu")
+    private WebElement closeMenu;
+
     @FindBy(css = "#dd-trigger")
     private WebElement mainMenuButton;
 
@@ -80,6 +83,15 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
                 .click()
                 .build().perform();
         return new LoginPage().get();
+    }
+
+    public void closeMenu() {
+        waits.waitForElementToBeClickable(closeMenu);
+        new Actions(driver)
+                .moveToElement(closeMenu)
+                .click()
+                .build().perform();
+        waits.waitForElementInvisibility(closeMenu);
     }
 
     public CommonNetRevealPage goToPage(String pageName) {

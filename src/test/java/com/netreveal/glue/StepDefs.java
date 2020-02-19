@@ -793,7 +793,17 @@ public class StepDefs {
 
     @When("^I open menu item: \"(.*)\"$")
     public void iOpenMenuItem(String pageName) {
-        commonNetRevealPage = mainMenuPage.goToPage(pageName);
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        for (int i = 0; i < 3; i++) {
+            try {
+                commonNetRevealPage = mainMenuPage.goToPage(pageName);
+                break;
+            } catch (Exception tryOneMoreTime) {
+                mainMenuPage.closeMenu();
+                mainMenuPage.goToMainMenuSection();
+                i++;
+            }
+        }
     }
 
     @Then("^I assert that the title of the page contains: \"(.*)\"$")

@@ -86,7 +86,7 @@ public class Utils extends BasePage<Utils> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
-        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor),2000);
+        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor), 40);
     }
 
     /**
@@ -96,7 +96,7 @@ public class Utils extends BasePage<Utils> {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
+                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)),40);
                 WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
                 if (menuPath.size() > 1) {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
@@ -106,11 +106,11 @@ public class Utils extends BasePage<Utils> {
             } else {
                 By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
                         + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
-                waits.waitForElementToBeClickable(submenuItem);
+                waits.waitForElementToBeClickable(submenuItem,40);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) {
                     ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-                    waits.waitForElementToBeClickable(menuElement);
+                    waits.waitForElementToBeClickable(menuElement,40);
                     menuElement.click();
                 } else {
                     clickActionForElement(menuElement, menuPath.get(i + 1));
