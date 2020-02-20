@@ -573,11 +573,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void iOpenCustomerDetailsForFirstAlertFromList() {
         String path = "(//td[normalize-space(@class) = 'CUSTOMER_NAME']/a)[1]";
-        try {
-            waits.waitForElementToBeClickableAndClick(By.xpath(path));
-        } catch (Exception e) {
-            throw new NoSuchElementException(e.toString());
-        }
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public boolean checkIfDropdownContainsOption(List<Map<String, String>> mapList) {

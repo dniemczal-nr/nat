@@ -30,6 +30,7 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     When I am on Main Menu
     And I am logging out
 
+  @ignore
   Scenario: As a COE Supervisor L1 I want to reopen alert (Closed -> New) so it can go to queue of COE Alert Analyst
     When I log into NetReveal as "test_coe_supervisor_l1"
     And I am on Main Menu
