@@ -7,6 +7,9 @@ import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
 import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
+import com.netreveal.pages.menuItems.MyWork.MyTasks.DailyViewPage;
+import com.netreveal.pages.menuItems.MyWork.MyTasks.OverduePage;
+import com.netreveal.pages.menuItems.MyWork.MyTasks.WeeklyViewPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
@@ -21,11 +24,14 @@ public class MyWorkStepDefs {
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
+    private DailyViewPage dailyViewPage;
     private MyActiveCasesPage myActiveCasesPage;
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
+    private OverduePage overduePage;
     private SimpleSupport simpleSupport;
+    private WeeklyViewPage weeklyViewPage;
 
     @Then("^I see at least: \"(.*)\" rows in My Alerts section$")
     public void iSeeAtLeastRowsInMyAlertsSection(String rowNumber) {
@@ -267,5 +273,254 @@ public class MyWorkStepDefs {
         myCasesPage = MyCasesPage.initMyCasesPage();
         myCasesPage.fillMyAlertsFields(simpleSupport.getMyCases());
         myCasesPage.clickSearch();
+    }
+
+    @When("^I create a new Daily Task$")
+    public void iCreateANewCailyTask() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.createNewTask();
+    }
+
+    @Then("^I assert that new Daily Task is created$")
+    public void iAssertThatNewDailyTaskIsCreated() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        assertThat(dailyViewPage.isNewTaskPresent()).isFalse();
+    }
+
+    @When("^I create a new Weekly Task$")
+    public void iCreateANewWeeklyTask() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        weeklyViewPage.createNewWeeklyTask();
+    }
+
+    @Then("^I assert that new Weekly Task is created$")
+    public void iAssertThatNewWeeklyTaskIsCreated() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        assertThat(weeklyViewPage.isNewTaskPresent()).isFalse();
+    }
+
+    @When("^I create a new Overdue Task$")
+    public void iCreateANewOverdueTask() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.createNewOverdueTask();
+    }
+
+    @Then("^I assert that new Overdue Task is created$")
+    public void iAssertThatNewOverdueTaskIsCreated() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        assertThat(overduePage.isNewTaskPresent()).isFalse();
+    }
+
+    @When("^I delete first task using trash icon on Daily Task Page$")
+    public void iDeleteFirstTaskUsingTrashIconOnDailyTaskPage() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.selectFirstAvailableTask();
+        dailyViewPage.clickTrashIcon();
+    }
+
+    @When("^I get task description from first available task on Daily Task Page$")
+    public void iGetTaskDescriptionFromFirstAvailableTaskOnDailyTaskPage() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.getTaskDescriptionFromFirstAvailableTask();
+    }
+
+    @Then("^I assert that task is deleted on Daily Task Page$")
+    public void iAssertThatTaskIsDeletedOnDailyTaskPage() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        assertThat(dailyViewPage.isCorrectTaskPresent()).isFalse();
+    }
+
+    @When("^I delete first task using trash icon on Weekly Task Page$")
+    public void iDeleteFirstTaskUsingTrashIconOnWeeklyTaskPage() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        weeklyViewPage.deleteFirstAvailableTask();
+    }
+
+    @When("^I get task description from first available task on Weekly Task Page$")
+    public void iGetTaskDescriptionFromFirstAvailableTaskOnWeeklyTaskPage() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        weeklyViewPage.getTaskDescriptionFromFirstAvailableTask();
+    }
+
+    @When("^I assert that task is deleted on Weekly Task Page$")
+    public void iAssertThatTaskIsDeletedOnWeeklyTaskPage() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        assertThat(weeklyViewPage.isCorrectTaskPresent()).isFalse();
+    }
+
+    @When("^I get task description from first available task on Overdue Task Page$")
+    public void iGetTaskDescriptionFromFirstAvailableTaskOnOverdueTaskPage() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.getTaskDescriptionFromFirstAvailableTask();
+    }
+
+    @When("^I delete first task using trash icon on Overdue Task Page$")
+    public void iDeleteFirstTaskUsingTrashIconOnOverdueTaskPage() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.selectFirstAvailableTask();
+        overduePage.clickTrashIcon();
+    }
+
+    @Then("^I assert that task is deleted on Overdue Task Page$")
+    public void iAssertThatTaskIsDeletedOnOverdueTaskPage() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        assertThat(overduePage.isCorrectTaskPresent()).isFalse();
+    }
+
+    @When("^I mark first task as done$")
+    public void iMarkFirstTaskAsDone() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.selectFirstAvailableTask();
+        dailyViewPage.clickMarkAsDoneHyperlink();
+    }
+
+    @Then("^I assert that task is marked as \"(.*)\"$")
+    public void iAssertThatTaskIsMarkedAs(String status) {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.accessFirstTaskDetails();
+        assertThat(dailyViewPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @When("^I mark first overdue to do task as done$")
+    public void iMarkFirstOverdueToDoTaskAsDone() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.selectFirstAvailableTask();
+        overduePage.clickMarkAsDoneHyperlink();
+    }
+
+    @When("^I mark first Weekly task as done$")
+    public void iMarkFirstWeeklyTaskAsDone() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        weeklyViewPage.markFirstAvailableTaskAsDone();
+    }
+
+    @When("^I mark first task as To Do$")
+    public void iMarkFirstTaskAsToDo() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.selectFirstAvailableTask();
+        dailyViewPage.clickMarkAsToDoHyperlink();
+    }
+
+    @Then("^I assert that first Weekly Task marked as \"(.*)\"$")
+    public void iAssertThatFirstWeeklyTaskMarkedAs(String status) {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        assertThat(weeklyViewPage.isWorkflowActionCompletedLabelPreent()).isTrue();
+        weeklyViewPage.accessFirstTaskDetails();
+        assertThat(weeklyViewPage.isCorrectStatusPresent(status)).isTrue();
+
+    }
+
+    @When("^I mark first Weekly task as To Do$")
+    public void iMarkFirstWeeklyTaskAsToDo() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        weeklyViewPage.markFirstAvailableTaskAsToDo();
+    }
+
+    @When("^I mark first Overdue task as To Do$")
+    public void iMarkFirstOverdueTaskAsToDo() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.selectFirstAvailableTask();
+        overduePage.clickMarkAsToDoHyperlink();
+    }
+
+    @Then("^I assert that first Overdue Task marked as To Do$")
+    public void iAssertThatFirstOverdueTaskMarkedAsToDo() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        assertThat(overduePage.isWorkflowActionCompletedLabelPresent()).isTrue();
+        overduePage.accessFirstTaskDetails();
+        assertThat(overduePage.isToDoStatusPresent()).isTrue();
+    }
+
+    @When("^I access first Task by clicking Task description$")
+    public void iAccessFirstTaskByClickingTaskDescription() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.accessFirstTaskDetails();
+    }
+
+    @When("^I update Task description$")
+    public void iUpdateTaskDescription() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.updateTaskDescription();
+    }
+
+    @Then("^I assert that task description contains text entered during updating$")
+    public void iAssertThatTaskDescriptionContainsTextEnteredDuringUpdating() {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        assertThat(dailyViewPage.isWorkflowActionCompletedLabelPresent()).isTrue();
+        assertThat(dailyViewPage.isTaskDescriptionContainsTextEnteredDuringUpdating()).isTrue();
+    }
+
+    @When("^I update first Weekly Task description$")
+    public void iUpdateFirstWeeklyTaskDescription() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        weeklyViewPage.updateTaskDescription();
+    }
+
+    @When("^I access first Weekly Task by clicking Task description$")
+    public void iAccessFirstWeeklyTaskByClickingTaskDescription() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        weeklyViewPage.accessFirstTaskDetails();
+    }
+
+    @Then("^I assert that first Weekly task description contains text entered during updating$")
+    public void iAssertThatFirstWeeklyTaskDescriptionContainsTextEnteredDuringUpdating() {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        assertThat(weeklyViewPage.isWorkflowActionCompletedLabelPresent()).isTrue();
+        assertThat(weeklyViewPage.isTaskDescriptionContainsTextEnteredDuringUpdating()).isTrue();
+    }
+
+    @When("^I access first Overdue Task by clicking Task description$")
+    public void iAccessFirstOverdueTaskByClickingTaskDescription() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.accessFirstTaskDetails();
+    }
+
+    @When("^I update first Overdue Task description$")
+    public void iUpdateFirstOverdueTaskDescription() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.updateTaskDescription();
+    }
+
+    @Then("^I assert that first Overdue task description contains text entered during updating$")
+    public void iAssertThatFirstOverdueTaskDescriptionContainsTextEnteredDuringUpdating() {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        assertThat(overduePage.isWorkflowActionCompletedLabelPresent()).isTrue();
+        assertThat(overduePage.isTaskDescriptionContainsTextEnteredDuringUpdating()).isTrue();
+    }
+
+    @When("^I delegate Task to \"(.*)\" for \"(.*)\"$")
+    public void iDelegateTaskToFor(String user, String baseUser) {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        dailyViewPage.delegateTaskToUser(user, baseUser);
+    }
+
+    @Then("^I assert that task is delegate to \"(.*)\" for \"(.*)\"$")
+    public void iAssertThatTaskIsDelegateToFor(String user, String baseUser) {
+        dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
+        assertThat(dailyViewPage.isCorrectDelegationPresent(user, baseUser)).isTrue();
+    }
+
+    @When("^I delegate Weekly Task to \"(.*)\" for \"(.*)\"$")
+    public void iDelegateWeeklyTaskToFor(String user, String baseUser) {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        weeklyViewPage.delegateTaskToUser(user, baseUser);
+    }
+
+    @Then("^I assert that Weekly task is delegate to \"(.*)\" for \"(.*)\"$")
+    public void iAssertThatWeeklyTaskIsDelegateToFor(String user, String baseUser) {
+        weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
+        assertThat(weeklyViewPage.isCorrectDelegationPresent(user, baseUser)).isTrue();
+    }
+
+    @When("^I delegate Overdue Task to \"(.*)\" for \"(.*)\"$")
+    public void iDelegateOverdueTaskToFor(String user, String baseUser) {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        overduePage.delegateTaskToUser(user, baseUser);
+    }
+
+    @Then("^I assert that Overdue task is delegate to \"(.*)\" for \"(.*)\"$")
+    public void iAssertThatOverdueTaskIsDelegateToFor(String user, String baseUser) {
+        overduePage = OverduePage.initMyTasksOverduePage();
+        assertThat(overduePage.isCorrectDelegationPresent(user, baseUser)).isTrue();
     }
 }

@@ -98,10 +98,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         return utils.isElementPresent(assignToMe);
     }
 
-    public void clickOnCaseName() {
-        waits.waitForElementToBeClickableAndClick(caseNameButton);
-    }
-
     public boolean isAppropriateCaseIdPresent() {
         String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("caseId") + "')]";
         long startTime = System.currentTimeMillis();
@@ -121,6 +117,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstAvailableCase() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+    }
+
+    public void clickOnFirstCaseName() {
         waits.waitForElementToBeClickableAndClick(firstAvailableCase);
     }
 }
