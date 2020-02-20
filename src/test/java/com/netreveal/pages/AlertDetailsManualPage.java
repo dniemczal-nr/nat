@@ -72,7 +72,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60")
     private WebElement auditLogLink;
 
-    @FindBy(id = "F_AML_uLinkToNewCase_spanicon")
+    @FindBy(id = "F_AML_uLinkToNewCase")
     private WebElement linkToNewCaseButton;
 
     @FindBy(id = "F_AML_uReopen_spanicon")
