@@ -518,7 +518,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Date From       | 01/10/2009 |
       | Type/Sub-Type   | WLM        |
       | Active/Inactive | Inactive   |
-      | Status          | Closed     |
+      | Status          | Closed L2  |
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click ReopenL2 button on WLM Alert Details page
