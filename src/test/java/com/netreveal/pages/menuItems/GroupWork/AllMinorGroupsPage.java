@@ -131,7 +131,6 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
                 System.out.println("Action not found");
                 break;
         }
-
     }
 
     private void keyAction(WebElement action) {
