@@ -20,7 +20,8 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//a[@id = 'WLM_BatchAlert_Actions_EimInt_v47tab' or @id = 'EIM_CaseKeyActiontab']")
     private WebElement keyActionsTab;
 
-    @FindBy(id = "outerSectionWLM_BatchAlert_Actions_EimInt_v47")
+    @FindBy(xpath = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47' "
+            + "or @id = 'outerSectionEIM_CaseKeyAction']")
     private WebElement keyActionsSection;
 
     @FindBy(id = "AXA_GC__uEscalateUnassigned_spanicon")
