@@ -232,7 +232,7 @@ Feature: Tests alert comparison feature
     And I am logging out
 
   @GoldenCode
-  @TESTAUTOAI-392
+  @TESTAUTOAI-392-helper
   @AXAGC-737
     Scenario: Whitelisting two alerts to check if the whitelisted status is displayed properly on WLM Alerts Comparison page
     When I log into NetReveal as "test_coe_analyst"
