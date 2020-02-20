@@ -166,7 +166,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
-    
+
   @EnterTheDragon
   @TESTAUTOAI-331-analyst-helper
   @AXAGC-326
