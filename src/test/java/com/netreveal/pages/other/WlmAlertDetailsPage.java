@@ -94,7 +94,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Unlink')]")
     private WebElement unlinkCaseButton;
 
-    @FindBy(xpath = "//span[contains(text(), 'Rework Needed')]")
+    @FindBy(xpath = "//span[contains(text(), 'Rework needed')]")
     private WebElement reworkNeededButton;
 
     @FindBy(xpath = "//span[contains(text(), 'Confirm')]")

@@ -166,6 +166,25 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
+    
+  @EnterTheDragon
+  @TESTAUTOAI-331-analyst-helper
+  @AXAGC-326
+  Scenario: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
 
   @EnterTheDragon
   @TESTAUTOAI-331
@@ -186,6 +205,25 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @EnterTheDragon
+  @TESTAUTOAI-326-analyst-helper
+  @AXAGC-327
+  Scenario: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
   @TESTAUTOAI-326
   @AXAGC-327
   Scenario: As a CoE Alert Investigator I want to move the alert to awaiting information in case I need external information for the investigations
@@ -197,6 +235,25 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I click Request Information button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-328-analyst-helper
+  @AXAGC-328
+  Scenario: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
     When I am on Main Menu
     And I am logging out
 
@@ -215,6 +272,25 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I click Info Received button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that status of the alert is "Referred" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-327-analyst-helper
+  @AXAGC-329
+  Scenario: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
     When I am on Main Menu
     And I am logging out
 
@@ -263,6 +339,25 @@ Feature: Tests roles and workflows in managing WLM alert queues
       | Case Reason       | Further Investigation on Case           |
       | Due Date          | 01/01/2025                              |
     Then I assert that workflow action is completed successfully on Case Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @EnterTheDragon
+  @TESTAUTOAI-327-analyst-helper
+  @AXAGC-329
+  Scenario: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
     When I am on Main Menu
     And I am logging out
 
@@ -419,10 +514,11 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
-      | field         | value      |
-      | Date From     | 01/10/2009 |
-      | Type/Sub-Type | WLM        |
-      | Status        | Closed     |
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | WLM        |
+      | Active/Inactive | Inactive   |
+      | Status          | Closed     |
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click ReopenL2 button on WLM Alert Details page
@@ -773,6 +869,26 @@ Feature: Tests roles and workflows in managing WLM alert queues
     When I am on Main Menu
     And I am logging out
 
+
+  @Dungeons&Dragons
+  @TESTAUTOAI-351-helper
+  @AXAGC-509
+  Scenario: As a CoE Alert Analyst I am escalating alert to check privilege for CoE Investigator is removed
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    But I assert that alert has no assignee on Database
+    When I am on Main Menu
+    And I am logging out
+
   @Dungeons&Dragons
   @TESTAUTOAI-351
   @AXAGC-509
@@ -813,12 +929,32 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
     And I click on first alert id link on All Alerts page
-    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
+    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
+    And I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that Key Actions section has option Unlink on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
   @Dungeons&Dragons
-  @TESTAUTOAI-376
+  @TESTAUTOAI-376-smoke
+  @AXAGC-577
+  Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @Dungeons&Dragons
+  @TESTAUTOAI-376-first-check
   @AXAGC-577
   Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
     When I log into NetReveal as "test_entity_alert_supervisor"
@@ -839,28 +975,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @Dungeons&Dragons
-  @TESTAUTOAI-376
-  @AXAGC-577
-  Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
-    When I log into NetReveal as "test_entity_alert_supervisor"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Cases"
-    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
-    When I provide and submit a search criteria on All Cases page:
-      | field                | value               |
-      | Created Between From | 01/02/2010          |
-      | Status               | Under Investigation |
-    And I select first case link on All Cases page
-    Then I assert that there is section Key Actions on WLM Alert Details page
-    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
-    And I assert that "Rework needed" button is on WLM Alert Details page
-    And I assert that "Confirm" button is on WLM Alert Details page
-    And I assert that "Create disclosure" button is on WLM Alert Details page
-    When I am on Main Menu
-    And I am logging out
-
-  @Dungeons&Dragons
-  @TESTAUTOAI-376
+  @TESTAUTOAI-376-deep-Rework
   @AXAGC-577
   Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
     When I log into NetReveal as "test_entity_alert_supervisor"
@@ -881,7 +996,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @Dungeons&Dragons
-  @TESTAUTOAI-376
+  @TESTAUTOAI-376-deep-Confirm
   @AXAGC-577
   Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
     When I log into NetReveal as "test_entity_alert_supervisor"
@@ -902,7 +1017,7 @@ Feature: Tests roles and workflows in managing WLM alert queues
     And I am logging out
 
   @Dungeons&Dragons
-  @TESTAUTOAI-376
+  @TESTAUTOAI-376-deep-Disclosure
   @AXAGC-577
   Scenario: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
     When I log into NetReveal as "test_entity_alert_supervisor"
