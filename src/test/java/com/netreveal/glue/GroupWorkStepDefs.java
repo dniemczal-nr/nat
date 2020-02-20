@@ -518,4 +518,11 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
     }
+
+    @When("^I assert that Status fields have value Whitelisted on Alerts Comparison page$")
+    public void iAssertThatStatusFieldsHaveValueWhitelistedOnAlertsComparisonPage() {
+        alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
+        assertThat(alertsComparisonPage.getStatusesFromAllAlertDetailsSection())
+                .isEqualTo(alertsComparisonPage.getExpectedStatusesForAllAlertDetailsSection());
+    }
 }

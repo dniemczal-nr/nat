@@ -11,14 +11,14 @@ Feature: Tests alert comparison feature
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
 
   @FistfulOfCommits
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Trying to compare other alerts than WLM
-    When I open menu item: "Group Work->All Alerts"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
@@ -36,7 +36,9 @@ Feature: Tests alert comparison feature
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Trying to compare WLM alerts without selecting any alert
-    When I open menu item: "Group Work->All Alerts"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
@@ -53,7 +55,9 @@ Feature: Tests alert comparison feature
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Trying to compare WLM alerts selecting only one alert
-    When I open menu item: "Group Work->All Alerts"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
@@ -71,7 +75,9 @@ Feature: Tests alert comparison feature
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Comparing WLM alerts selecting more than two alerts
-    When I open menu item: "Group Work->All Alerts"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
@@ -80,7 +86,8 @@ Feature: Tests alert comparison feature
       | Type/Sub-Type | WLM        |
     And I select check box for first "3" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
-    Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
+    Then I assert I receive following warning message on All Alerts page:
+      | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
     When I am on Main Menu
     And I am logging out
 
@@ -88,7 +95,9 @@ Feature: Tests alert comparison feature
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Comparing WLM alerts selecting two alerts
-    When I open menu item: "Group Work->All Alerts"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
@@ -206,7 +215,9 @@ Feature: Tests alert comparison feature
   @TESTAUTOAI-334
   @AXAGC-34
   Scenario: Comparing WLM alerts selecting two alerts and checking correctness of section
-    When I open menu item: "Group Work->All Alerts"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
@@ -217,5 +228,47 @@ Feature: Tests alert comparison feature
     And I save alert identifier values for first "2" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert that Alert Comparison Summary table contains saved alert id on Alerts Comparison page
+    When I am on Main Menu
+    And I am logging out
+
+  @GoldenCode
+  @TESTAUTOAI-392
+  @AXAGC-737
+    Scenario: Whitelisting two alerts to check if the whitelisted status is displayed properly on WLM Alerts Comparison page
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I select all matches and click on Exclude button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
+    When I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    When I select all matches and click on Exclude button on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @GoldenCode
+  @TESTAUTOAI-392
+  @AXAGC-737
+  Scenario: Checking that status of whitelisted WLM alerts is displayed properly on WLM Alerts Comparison page
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts page
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I provide and submit a search criteria on All Alerts page:
+      | field           | value       |
+      | Date From       | 01/10/2009  |
+      | Type/Sub-Type   | WLM         |
+      | Active/Inactive | Inactive    |
+      | Status          | Whitelisted |
+    And I select check box for first "2" alerts in Matching Alerts section on All Alerts page
+    And I click Compare button on All Alerts page
+    Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
+    And I assert that Status fields have value Whitelisted on Alerts Comparison page
     When I am on Main Menu
     And I am logging out
