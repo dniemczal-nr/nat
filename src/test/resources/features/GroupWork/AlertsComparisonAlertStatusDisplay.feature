@@ -7,6 +7,7 @@
 @NetRevealNonSanity
 @P2
 @GoldenCode
+@TESTAUTOAI-392
 @AXAGC-737
 
 Feature: Tests display of alert status on WLM Alerts Comparison page
@@ -14,7 +15,7 @@ Feature: Tests display of alert status on WLM Alerts Comparison page
   Background:
     Given I open NetReveal Environment
 
-  @TESTAUTOAI-392-helper
+  @AXAGC-737-helper
   Scenario: Whitelisting two alerts to check if the whitelisted status is displayed properly on WLM Alerts Comparison page
     When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu
@@ -32,7 +33,7 @@ Feature: Tests display of alert status on WLM Alerts Comparison page
     When I am on Main Menu
     And I am logging out
 
-  @TESTAUTOAI-392
+  @AXAGC-737-checking_display_of_WLM_alerts_statuses
   Scenario: Checking that status of whitelisted WLM alerts is displayed properly on WLM Alerts Comparison page
     When I log into NetReveal as "admin"
     And I am on Main Menu
