@@ -11,13 +11,11 @@
 
 Feature: Check if Back/History button and switching tabs functions properly
 
-
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-  @AXAGC-312-back_history_button
   Scenario: Check if Back/History button functions properly
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -38,7 +36,6 @@ Feature: Check if Back/History button and switching tabs functions properly
     When I am on Main Menu
     And I am logging out
 
-  @AXAGC-312-tabs_switching
   Scenario: Check if switching tabs not causes user to be logged out from application
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

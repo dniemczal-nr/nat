@@ -33,7 +33,6 @@ Feature: Tests display of alert status on WLM Alerts Comparison page
     When I am on Main Menu
     And I am logging out
 
-  @AXAGC-737-checking_display_of_WLM_alerts_statuses
   Scenario: Checking that status of whitelisted WLM alerts is displayed properly on WLM Alerts Comparison page
     When I log into NetReveal as "admin"
     And I am on Main Menu

@@ -15,7 +15,6 @@ Feature: Tests alert comparison feature
   Background:
     Given I open NetReveal Environment
 
-  @AXAGC-34-comparing_alerts_other_than_WLM-negative
   Scenario: Trying to compare other alerts than WLM
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -33,7 +32,6 @@ Feature: Tests alert comparison feature
     When I am on Main Menu
     And I am logging out
 
-  @AXAGC-34-comparing_WLM_alerts_without_selection-negative
   Scenario: Trying to compare WLM alerts without selecting any alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -50,7 +48,6 @@ Feature: Tests alert comparison feature
     When I am on Main Menu
     And I am logging out
 
-  @AXAGC-34-comparing_one_WLM_alert-negative
   Scenario: Trying to compare WLM alerts selecting only one alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -68,7 +65,6 @@ Feature: Tests alert comparison feature
     Then I am on Main Menu
     And I am logging out
 
-  @AXAGC-34_comparing_more_than_two_WLM_alerts-negative
   Scenario: Comparing WLM alerts selecting more than two alerts
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -86,7 +82,6 @@ Feature: Tests alert comparison feature
     When I am on Main Menu
     And I am logging out
 
-  @AXAGC-34_comparing_two_WLM_alerts
   Scenario: Comparing WLM alerts selecting two alerts
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -204,7 +199,6 @@ Feature: Tests alert comparison feature
     When I am on Main Menu
     And I am logging out
 
-  @AXAGC-34_comparing_two_WLM_alerts_with_saved_alert_ids
   Scenario: Comparing WLM alerts selecting two alerts and checking correctness of section
     When I log into NetReveal as "admin"
     And I am on Main Menu
