@@ -22,6 +22,7 @@ public class ScenarioDataContainer {
         addressList,
         alertId,
         alertStatus,
+        caseId,
         column,
         countryList,
         customerAge,
