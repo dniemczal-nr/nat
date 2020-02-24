@@ -2,7 +2,7 @@
 
 ## Introduction
 
-NetReveal BEAST
+NetReveal BEAST [![Build Status](http://10.222.21.94:8080/job/AXADevDragonTestJob/badge/icon)](http://10.222.21.94:8080/job/AXADevDragonTestJob/)
 This is alpha version of NetReveal BEAST. Please report bugs here and we will fix them as soon as possible.
 
 The project unifies previously created BAE Systems AI Technologies for Test Automation.
