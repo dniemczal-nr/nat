@@ -1,0 +1,29 @@
+commit 10b8d569943b81029beb685380d88394d4029c66
+Author: Tomasz Wachowicz <twachowicz@CNCA-VMBU-T-D1.NRCA-Service.local>
+Date:   Thu Oct 3 04:31:41 2019 -0400
+
+    wojtek changes with from AW_16 to AW_18
+
+commit 930ca6c05cf14cd38f24c5190cf0c03e8aca077c
+Author: Tomasz Wachowicz <twachowicz@CNCA-VMBU-T-D1.NRCA-Service.local>
+Date:   Wed Oct 2 11:36:02 2019 -0400
+
+    CWorkflow_02 not finished mI1 NoPermission with files
+
+commit 18433685bbf682cf097ee20fdf003169801ad9e9
+Author: Tomasz Wachowicz <twachowicz@CNCA-VMBU-T-D1.NRCA-Service.local>
+Date:   Wed Oct 2 11:16:24 2019 -0400
+
+    copied class CaseFraudPage and CaseFraudActionFromStatus fix
+
+commit 3fc27195b5e8719d874ed8de75e679ab3e10f4bc
+Author: Tomasz Wachowicz <twachowicz@CNCA-VMBU-T-D1.NRCA-Service.local>
+Date:   Wed Oct 2 11:15:42 2019 -0400
+
+    copied class CaseFraudPage and CaseFraudActionFromStatus
+
+commit 97abffa20223df89fa4c27355eb2902a3a297e55
+Author: Tomasz Wachowicz <twachowicz@CNCA-VMBU-T-D1.NRCA-Service.local>
+Date:   Wed Oct 2 10:51:29 2019 -0400
+
+    first commit CW_01 working
