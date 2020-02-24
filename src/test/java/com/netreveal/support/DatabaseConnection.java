@@ -296,7 +296,7 @@ public class DatabaseConnection {
         }
     }
 
-    public String getAlertIdFromAlertsListViewWithConditions(Map<String, String> conditions) throws SQLException {
+    public String getAlertIdFromAlertsListViewWithConditions(Map<String, String> conditions) throws Exception {
         openConnection();
         Statement stmt = connection.createStatement();
         String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERTS_LIST_FORTIS WHERE";

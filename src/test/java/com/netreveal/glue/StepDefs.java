@@ -707,7 +707,14 @@ public class StepDefs {
     @When("^I am on Main Menu")
     public void iAmOnMainMenu() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
-        mainMenuPage.goToMainMenuSection();
+        for (int i = 0; i < 3; i++) {
+            try {
+                mainMenuPage.goToMainMenuSection();
+                break;
+            } catch (Exception tryOneMoreTime) {
+                i++;
+            }
+        }
     }
 
     @When("^I am logging out")
@@ -2247,7 +2254,7 @@ public class StepDefs {
     }
 
     @When("^I find in database alert:$")
-    public void iFindInDatabaseAlert(DataTable dataTable) throws SQLException {
+    public void iFindInDatabaseAlert(DataTable dataTable) throws  Exception {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,

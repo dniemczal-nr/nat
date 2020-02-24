@@ -3,7 +3,6 @@
 @BGL
 @ExternalAlertGeneration
 @AlertDecoration
-@WORKFLOWS
 
 Feature: External Alerts - Batch Bridge
 

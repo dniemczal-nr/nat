@@ -257,15 +257,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
-            waits.waitForElementVisibility(newEscalatedAutomatedAlertsL2TabBody);
-            //WebElement alert = newEscalatedAutomatedAlertsL2TabBody.findElement(
-            //        By.xpath(".//a[contains(text(),'" + alertId + "')]"));
-            waits.waitForElementToBeClickableAndClick(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+            waits.waitForElementVisibility(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
+            driver.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]")).click();
         } else {
             throw new Exception("Could not find alert on New Escalated Automated Alerts L2 List!:" + alertId);
         }
     }
-    //todo refactor methods that selectAlert form table/queue --> arrayList version  + checking if alert is blocked
 
     public void linkSelectedAlertToNewCaseOnNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
@@ -295,9 +292,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             waits.waitForElementVisibility(contextDiv.findElement(By.xpath(
                     ".//span[contains(@class,'currentPageNumber') and contains(text(),'1')]")));
         } catch (Exception e) {
-            waits.waitForElementToBeClickableAndClick(contextDiv.findElement(By.xpath(
-                    ".//a[contains(@title,'Go To Previous Page')]")));
-            waits.waitForElementInvisibility(load);
+            try {
+                waits.waitForElementToBeClickableAndClick(contextDiv.findElement(By.xpath(
+                        ".//a[contains(@title,'Go To Previous Page')]")));
+                waits.waitForElementInvisibility(load);
+            } catch (Exception ignore) {
+                // ignore exception - we can process. There is 20 or less alerts on the list
+            }
         }
         boolean alertIsVisible = false;
         while (!alertIsVisible && !listIsEmpty) {
@@ -312,8 +313,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 //ignore exception - we can process
             }
             try {
-                waits.waitForElementToBeClickable(contextDiv.findElement(
-                        By.xpath(".//a[contains(text(),'" + alertId + "')]")),240);
+                waits.waitForElementVisibility(contextDiv.findElement(
+                        By.xpath(".//a[contains(text(),'" + alertId + "')]")));
                 alertIsVisible = true;
                 break;
             } catch (Exception ignore) {
@@ -326,7 +327,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 break;
             }
             try {
+                String lastPage = contextDiv.findElement(
+                        By.xpath(".//span[contains(@class,'currentPageNumber')]")).getText();
                 waits.waitForElementToBeClickableAndClick(nextButton);
+                String nextPage = lastPage + 1;
+                waits.waitForElementVisibility(contextDiv.findElement(By.xpath(
+                        ".//span[contains(@class,'currentPageNumber') and contains(text()," + nextPage + ")]")));
+                Thread.sleep(500);
             } catch (Exception e) {
                 continue;
             }
