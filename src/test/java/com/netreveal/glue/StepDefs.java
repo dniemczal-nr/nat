@@ -844,6 +844,28 @@ public class StepDefs {
         wlmAlertDetailsPage.clickCreateDisclosureButton();
     }
 
+    @When("^I click Refresh button on WLM Alert Details page$")
+    public void iClickRefreshButtonOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.clickRefreshButton();
+    }
+
+    @When("^I click Back button on WLM Alert Details page$")
+    public void iClickBackButtonOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage.clickBackButton();
+    }
+
+    @When("^I go to Search Alerts page via History List dropdown on WLM Alert Details page$")
+    public void iGoToSearchAlertsPageViaHistoryDropdownOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage.goToPageUsingHistoryList("Search Alerts");
+    }
+
+    @When("^I go to tab with label \"(.*)\" on WLM Alert Details page$")
+    public void iGoToTabWithLabelOnWlmAlertDetailsPage(String tabName) {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.goToTab(tabName);
+    }
+
     @When("^I click Audit button on WLM Alert Details Page$")
     public void iClickAuditButtonOnWLMAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();

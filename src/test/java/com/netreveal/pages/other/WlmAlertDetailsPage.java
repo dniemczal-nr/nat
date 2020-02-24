@@ -106,6 +106,15 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Audit')]")
     private WebElement auditButton;
 
+    @FindBy(xpath = "//img[@alt = 'Refresh']")
+    private WebElement refreshButton;
+
+    @FindBy(id = "back")
+    private WebElement backButton;
+
+    @FindBy(xpath = "//div[@class = 'toolBarLink']//a[@id = 'history']")
+    private WebElement historyListDropdown;
+
     private CommonNetRevealPage commonNetRevealPage;
 
     public boolean isKeyActionSectionPresent() {
@@ -355,5 +364,24 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickAuditButton() {
         waits.waitForElementToBeClickableAndClick(auditButton);
+    }
+
+    public void clickRefreshButton() {
+        waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
+    public void clickBackButton() {
+        waits.waitForElementToBeClickableAndClick(backButton);
+    }
+
+    public void goToPageUsingHistoryList(String screenName) {
+        By xpath = By.xpath("//div[@class = 'toolBarLink']//a[contains(text(), '" + screenName + "')]");
+        waits.waitForElementToBeClickableAndClick(historyListDropdown);
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void goToTab(String tabName) {
+        By xpath = By.xpath("//a[text() = '" + tabName + "']");
+        waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
     }
 }

@@ -3,10 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
-import com.netreveal.pages.other.AlertDetailsPage;
-import com.netreveal.pages.other.AlertEntitiesPage;
-import com.netreveal.pages.other.AlertsComparisonPage;
-import com.netreveal.pages.other.OperationAlertDetailsPage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
@@ -517,5 +514,12 @@ public class GroupWorkStepDefs {
     public void iClickOnFirstAlertIdLinkOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
+    }
+
+    @When("^I assert that Status fields have value Whitelisted on Alerts Comparison page$")
+    public void iAssertThatStatusFieldsHaveValueWhitelistedOnAlertsComparisonPage() {
+        alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
+        assertThat(alertsComparisonPage.getStatusesFromAllAlertDetailsSection())
+                .isEqualTo(alertsComparisonPage.getExpectedStatusesForAllAlertDetailsSection());
     }
 }

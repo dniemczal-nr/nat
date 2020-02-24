@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPage> {
@@ -23,6 +24,14 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
 
     @FindBy(id = "outerSectionAXA_GC_AlertsComparisonResults")
     private WebElement alertComparisonSummarySection;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Alert_LeftComparison']"
+            + "//span[contains(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_Status_Compare ')]")
+    private WebElement statusValueForLeftAllAlertDetailsSection;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Alert_RightComparison']"
+            + "//span[contains(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_Status_Compare ')]")
+    private WebElement statusValueForRightAllAlertDetailsSection;
 
     public boolean areDuplicatedSectionsPresent(List<String> sectionsList) {
         boolean result = true;
@@ -132,5 +141,19 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
 
     public boolean isAlertComparisonSummarySectionPresent() {
         return utils.isElementPresent(alertComparisonSummarySection);
+    }
+
+    public List<String> getStatusesFromAllAlertDetailsSection() {
+        List<String> statuses = new ArrayList<>();
+        statuses.add(statusValueForLeftAllAlertDetailsSection.getText());
+        statuses.add(statusValueForRightAllAlertDetailsSection.getText());
+        return statuses;
+    }
+
+    public List<String> getExpectedStatusesForAllAlertDetailsSection() {
+        List<String> statuses = new ArrayList<>();
+        statuses.add("Whitelisted");
+        statuses.add("Whitelisted");
+        return statuses;
     }
 }
