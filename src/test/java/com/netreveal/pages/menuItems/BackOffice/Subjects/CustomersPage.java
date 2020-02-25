@@ -51,7 +51,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     private WebElement firstCustomerLink;
 
     /**
-     *
+     * @param customers - separate object for Customers
+     * @param mapList - mapping list
      */
     public void fillAccountsFields(Customers customers, List<Map<String, String>> mapList) {
         openAdditionalAttributesSection();

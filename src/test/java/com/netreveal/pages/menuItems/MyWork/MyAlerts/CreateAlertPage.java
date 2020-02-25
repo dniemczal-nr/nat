@@ -82,7 +82,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     }
 
     /**
-     * @param createAlert
+     * @param createAlert - separate object of Create Alert
      */
     public void fillCreateAlertWorkflowFields(CreateAlert createAlert) {
         if (!createAlert.getAlertCategory().equals("")) {

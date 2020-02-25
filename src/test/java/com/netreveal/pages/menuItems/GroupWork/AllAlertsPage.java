@@ -183,7 +183,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param mapList
+     * @param mapList - mapping list
+     * @param allAlerts - separate object for All Alerts
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
@@ -323,7 +324,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param status
+     * @param status - alert status
      */
     public void openAlertInStatus(String status) {
         boolean found = false;

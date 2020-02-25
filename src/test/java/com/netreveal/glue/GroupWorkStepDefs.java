@@ -100,6 +100,7 @@ public class GroupWorkStepDefs {
     /**
      * @param id - Searched Alert Id,
      *           if set to "saved" will get this parameter from scenarioDataContainer.getValue("alertId")
+     * @throws Exception - exception
      */
     @When("^I search for alert with ID \"(.*)\" on All Alerts page$")
     public void iSearchForAlertWithIdOnAllAlertsPage(String id) throws Exception {
