@@ -399,6 +399,15 @@
                     <reportVersion>${allure.version}</reportVersion>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.1.1</version>
+                <configuration>
+                    <show>public</show>
+                    <outputDirectory>${project.build.directory}/apidocs</outputDirectory>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>
