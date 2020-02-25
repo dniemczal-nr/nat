@@ -18,7 +18,7 @@
         <allure.version>2.13.1</allure.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
         <threads>1</threads>
-        <tags>~@ignore</tags>
+        <tags>@SanityTest</tags>
         <customArgLine/>
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -337,9 +337,6 @@
                     <execution>
                         <id>execution</id>
                         <phase>verify</phase>
-                        <goals>
-                            <goal>generate</goal>
-                        </goals>
                         <configuration>
                             <projectName>BEAST</projectName>
                             <outputDirectory>${project.build.directory}/masterthought/cucumber-reports</outputDirectory>
@@ -347,7 +344,7 @@
                             <jsonFiles>
                                 <param>**/*.json</param>
                             </jsonFiles>
-                            <checkBuildResult>false</checkBuildResult>
+                            <checkBuildResult>true</checkBuildResult>
                         </configuration>
                     </execution>
                 </executions>
@@ -405,7 +402,6 @@
                 <version>3.1.1</version>
                 <configuration>
                     <show>public</show>
-                    <outputDirectory>${project.build.directory}/apidocs</outputDirectory>
                 </configuration>
             </plugin>
         </plugins>
