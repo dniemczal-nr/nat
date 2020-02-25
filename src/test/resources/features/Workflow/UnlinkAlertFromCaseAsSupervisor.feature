@@ -57,10 +57,10 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts page:
-      | field         | value          |
-      | Date From     | 01/10/2009     |
-      | Case Name     | AXAGC-646-test |
-      | Type/Sub-Type | WLM            |
+      | field         | value                         |
+      | Date From     | 01/10/2009                    |
+      | Case Name     | AXAGC-646-test                |
+      | Type/Sub-Type | WLM                           |
     And I go to details of case from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__iCaseDetails"
     When I save case ID on WLM Case Details page

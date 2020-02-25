@@ -1,5 +1,6 @@
 package com.netreveal.pages.other;
 
+import com.netreveal.glue.AdministrationStepDefs;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
@@ -17,8 +18,6 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
         return new WlmCaseDetailsPage().get();
     }
 
-    private final static Logger LOGGER = Logger.getLogger(WlmCaseDetailsPage.class.getName());
-
     @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
@@ -30,7 +29,8 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
             + "//td[contains(concat(' ',normalize-space(@class),' '), 'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlertFromList;
 
-    @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable_info")
+    @FindBy(xpath = "//div[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable_info'] |"
+            + "//td[text() = 'No records found']")
     private WebElement currentAlertsTableInfo;
 
     @FindBy(id = "EIM_CaseKeyActiontab")
@@ -39,7 +39,6 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     private AllCasesPage allCasesPage;
     private CommonNetRevealPage commonNetRevealPage;
     private MainMenuPage mainMenuPage;
-    private ScenarioDataContainer scenarioDataContainer;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private WlmAlertDetailsPage wlmAlertDetailsPage;
 
@@ -83,7 +82,8 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
                 allCasesPage.selectFirstCase();
             }
         } else {
-            LOGGER.info("No alerts were linked to that case.");
+            Logger logger = Logger.getLogger(AdministrationStepDefs.class.getName());
+            logger.info("No alerts were linked to that case.");
         }
     }
 
