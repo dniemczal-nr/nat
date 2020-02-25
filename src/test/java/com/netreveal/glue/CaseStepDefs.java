@@ -30,12 +30,6 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
     }
 
-    @Then("^I click key action type: \"(.*)\" depending on the status \"(.*)\"$")
-    public void iClickKeyActionTypeDependingOnTheStatus(String action, String status) {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.selectCaseAction(action, status);
-    }
-
     @Then("^I enter the comment on Action Comment Section for action \"(.*)\" on Case Details Page$")
     public void iEnterTheCommentOnActionCommentSectionForActionOnCaseDetailsPage(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -175,5 +169,11 @@ public class CaseStepDefs {
     public void iAmGettingAlertIDFromFirstAlertInRelatedAlertsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getAlertIdFromFirstAlertInRelatedAlertsTab();
+    }
+
+    @When("^I click key action type: \"(.*)\" for Case$")
+    public void iClickKeyActionTypeForCase(String action) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectCaseAction(action);
     }
 }

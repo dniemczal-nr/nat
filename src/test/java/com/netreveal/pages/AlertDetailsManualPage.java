@@ -17,7 +17,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "EIM_AlertKeyActiontab")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "(//input[@name = \"ALERT_IDENTIFIER\"])[2]")
+    @FindBy(xpath = "//input[@name = \"ALERT_IDENTIFIER\"]")
     private WebElement alertIdentifier;
 
     @FindBy(xpath = "//span[@id=\"AML__uAssingAlert(Triage)_spanicon\"]")

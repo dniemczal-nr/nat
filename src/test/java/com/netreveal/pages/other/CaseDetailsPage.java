@@ -233,47 +233,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         commentFields.sendKeys("BEAST comment");
     }
 
-    /**
-     *
-     */
-    public void selectCaseAction(String action, String status) {
-        switch (action.toLowerCase()) {
-            case "propose as suspicious":
-                keyAction(proposeAsSuspiciousButton);
-                break;
-            case "propose as not suspicious":
-                keyAction(proposeAsNotSuspiciousButton);
-                break;
-            case "close":
-                if (utils.isElementPresent(firstAction)) {
-                    keyAction(closeButton);
-                } else {
-                    waits.waitForElementToBeClickableAndClick(closeButton);
-                }
-                break;
-            case "confirm suspicious":
-                keyAction(confirmSuspiciousButton);
-                break;
-            case "store as not suspicious":
-                if (status.toLowerCase().equals("proposed as suspicious")) {
-                    keyAction(storeAsNotSuspiciousButtonProposedAsSuspicious);
-                } else if (status.toLowerCase().equals("proposed as not suspicious")) {
-                    keyAction(storeAsNotSuspiciousButton);
-                }
-                break;
-            case "reopen":
-                if (status.toLowerCase().equals("proposed as suspicious")) {
-                    keyAction(reopenButtonStatusProposedAsSuspicious);
-                } else if (status.toLowerCase().equals("proposed as not suspicious")) {
-                    keyAction(reopenButtonStatusProposedAsNotSuspicious);
-                }
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
-        }
-    }
-
     private void keyAction(WebElement action) {
         waits.waitForElementToBeClickable(firstAction);
         new Actions(driver)
@@ -307,7 +266,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     return true;
                 }
                 break;
-            case "Confirmed Suspicious":
+            case "confirmed suspicious":
                 if (keyConfirmedSuspicious.getText().equals("Confirmed Suspicious: Key Actions")) {
                     return true;
                 }
@@ -522,5 +481,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickOnRelatedCasesTab() {
         waits.waitForElementToBeClickableAndClick(relatedCasesTab);
+    }
+
+    public void selectCaseAction(String action) {
+        String path = "//a[@class='textbutton left']/span[contains(text(),'" + action + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 }

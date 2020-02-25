@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CheckStatusChangeAfterPurposeAsSuspiciousOrNotSuspiciousActionFoUserWithPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_8_9_WITHOUT_PERMISSION_OTHER_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -19,7 +19,7 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Under Investigation" on All Cases Page
     And I click on Case Name to see Case Details
-    And I select key action type: "<action type>" depending on the status "<action type>"
+    And I click key action type: "<action type>" for Case
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "<action type>"
 

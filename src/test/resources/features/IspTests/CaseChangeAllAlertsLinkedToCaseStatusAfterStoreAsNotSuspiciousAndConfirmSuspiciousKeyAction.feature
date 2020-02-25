@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_12_13_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_12_13_WITHOUT_PERMISSION_OTHER_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -28,21 +28,21 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     And I click back button on Alert Details Page
     And I link Alert to current Case
     And I check if Case has appropriate Alert with correct status "Linked" in Current Alerts tab
-    And I select key action type: "<key action>" depending on the status "<status>"
+    And I click key action type: "<key action>" for Case
     And I enter the comment on Action Comment Section on Case Details Page
     And I assert that Case status is "<case status after action>"
     Then I check if Case has appropriate Alert with correct status "Linked Closed" in Current Alerts tab
 
     Examples:
-      | user        | status                     | case status after action |
+      | user        | status                     | case status after action | key action              |
      #AML_CASE_WORKFLOW_ACTION_12
-      | admin       | Proposed as Suspicious     | Stored as Not Suspicious |
-      | admin       | Proposed as Not Suspicious | Stored as Not Suspicious |
-      | aml_officer | Proposed as Suspicious     | Stored as Not Suspicious |
-      | aml_officer | Proposed as Not Suspicious | Stored as Not Suspicious |
+      | admin       | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
+      | admin       | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
+      | aml_officer | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
+      | aml_officer | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
      #AML_CASE_WORKFLOW_ACTION_13
-      | admin       | Proposed as Suspicious     | Confirmed Suspicious     |
-      | aml_officer | Proposed as Suspicious     | Confirmed Suspicious     |
+      | admin       | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
+      | aml_officer | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
 
 
   @AML_CASE_WORKFLOW_ACTION_12

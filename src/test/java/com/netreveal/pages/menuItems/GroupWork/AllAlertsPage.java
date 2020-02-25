@@ -153,6 +153,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name='checkedRow3697']")
     private WebElement checkboxButtonOnMatchingAlertsSection2;
 
+    @FindBy(xpath = "//input[@name='checkedRow3741']")
+    private WebElement checkboxButtonOnMatchingAlertsSection3;
+
     @FindBy(id = "EIM_AlertsSearchResults_2EIM_LinkAlertToCurrentCase_1_26_spanicon")
     private WebElement linkAlertToCurrentCaseButton;
 
@@ -584,6 +587,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void chooseFirstAlertCheckBox() {
         waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection2);
+    }
+
+    public void chooseFirstAlertCheckBoxOnMatchingAlertsSection() {
+        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection3);
     }
 
     public void linkAlertToCurrentCase() {
