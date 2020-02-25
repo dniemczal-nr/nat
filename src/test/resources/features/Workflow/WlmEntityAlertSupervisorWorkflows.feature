@@ -7,7 +7,6 @@
 @NetRevealNonSanity
 @AXAGC-577
 @TESTAUTOAI-376
-@Dungeons&Dragons
 @P2
 
 Feature: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
