@@ -898,4 +898,18 @@ public class StepDefs {
     public void iAssertThatStatusOfTheCaseIsOnWlmCaseDetailsPage(String expectedCaseStatus) {
         assertThat(wlmCaseDetailsPage.getCaseStatus()).isEqualTo(expectedCaseStatus);
     }
+
+    @Then("^I assert that Reason dropdown contains only following options on Select Reason and Comment page:$")
+    public void iAssertThatReasonDropdownContainsOnlyFollowingOptionsOnSelectReasonAndCommentPage(DataTable dataTable) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        List<String> listOfExpectedReasons = dataTable.asList(String.class);
+        assertThat(selectReasonAndCommentPage.getAvailableReasons()).isEqualTo(listOfExpectedReasons);
+        assertThat(selectReasonAndCommentPage.getAvailableReasons().size()).isEqualTo(listOfExpectedReasons.size());
+    }
+
+    @When("^I select Reason \"(.*)\" on Select Reason and Comment page$")
+    public void iSelectReasonOnSelectReasonAndCommentPage(String reason) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectReason(reason);
+    }
 }
