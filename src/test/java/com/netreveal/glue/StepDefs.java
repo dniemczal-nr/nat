@@ -842,4 +842,10 @@ public class StepDefs {
     public void iClickCreateDisclosureButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickCreateDisclosureButton();
     }
+
+    @When("^I reload queuing and routing configuration from Main Menu$")
+    public void iReloadQueuingAndRoutingConfigurationFromMainMenu() {
+        commonNetRevealPage = mainMenuPage.goToPage(
+                "Administration->Queuing and Routing->Reload Configuration");
+    }
 }
