@@ -34,9 +34,9 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    public void searchForUser(String username) {
+    public void searchForUser(String firstName, String lastName) {
         waits.waitForElementToBeClickable(userNameField);
-        String userCredentials = User.getCredentials(username);
+        String userCredentials = firstName + " " + lastName;
         userNameField.sendKeys(userCredentials);
         clickSearchButton();
         By xpath = By.xpath("//table[@id = 'wqr_matching_users_section_listTable']"

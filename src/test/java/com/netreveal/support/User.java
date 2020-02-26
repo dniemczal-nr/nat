@@ -180,38 +180,4 @@ public class User {
         }
         return priorities;
     }
-
-    public static String getCredentials(String username) {
-        String credentials = "";
-        switch (username) {
-            case "qatestuser_AT":
-                credentials = "Qa Testuser_AT";
-                break;
-            case "test_coe_analyst_AT":
-                credentials = "Coe Analyst_AT";
-                break;
-            case "test_coe_analyst2_AT":
-                credentials = "Coe Analyst2_AT";
-                break;
-            case "test_coe_analyst3_AT":
-                credentials = "Coe Analyst3_AT";
-                break;
-            case "test_coe_analyst4_AT":
-                credentials = "Coe Analyst4_AT";
-                break;
-            case "test_coe_investigator_AT":
-                credentials = "Coe Investigator_AT";
-                break;
-            case "test_coe_supervisor_l2_AT":
-                credentials = "Coe Supervisor_l2_AT";
-                break;
-            case "test_entity_alert_supervisor_AT":
-                credentials = "Entity Alert Supervisor_AT";
-                break;
-            default:
-                System.out.println("Invalid username.");
-                break;
-        }
-        return credentials;
-    }
 }

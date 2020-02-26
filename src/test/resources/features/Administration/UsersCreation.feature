@@ -22,7 +22,7 @@ Feature: Creates users and assign to them groups and queues
     And I assign groups to "<Username>" user on User Details page
     And I am on Main Menu
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
-    And I search for "<Username>" user and click search button on Manage Subscribers page
+    And I search for "<First Name>" "<Last Name>" and click search button on Manage Subscribers page
     And I subscribe queues for "<Username>" user on Manage Subscribers page
     Then I assert that "<Username>" user is subscribed to correct queues on Manage Subscribers page
     When I set priority for subscribed queues on Manage Subscribers page

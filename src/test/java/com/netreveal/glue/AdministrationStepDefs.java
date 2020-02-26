@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubs
 import com.netreveal.pages.other.UserDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
@@ -84,10 +85,10 @@ public class AdministrationStepDefs {
         userDetailsPage.assignGroupsToUser(username);
     }
 
-    @When("^I search for \"(.*)\" user and click search button on Manage Subscribers page$")
-    public void iSearchForUserAndClickSearchButtonOnManageSubscribersPage(String username) {
+    @When("^I search for \"(.*)\" \"(.*)\" and click search button on Manage Subscribers page$")
+    public void iSearchForAndClickSearchButtonOnManageSubscribersPage(String firstName, String lastName) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
-        manageSubscribersPage.searchForUser(username);
+        manageSubscribersPage.searchForUser(firstName, lastName);
     }
 
     @When("^I subscribe queues for \"(.*)\" user on Manage Subscribers page$")
