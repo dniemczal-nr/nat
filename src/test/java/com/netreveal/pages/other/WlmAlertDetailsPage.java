@@ -115,8 +115,6 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(@id, 'UnlinkAlertFromCase')]")
     private WebElement unlinkButton;
 
-    private CommonNetRevealPage commonNetRevealPage;
-
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
     }

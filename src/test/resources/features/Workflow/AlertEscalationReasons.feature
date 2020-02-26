@@ -56,4 +56,3 @@ Feature: Escalation reasons
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
-    

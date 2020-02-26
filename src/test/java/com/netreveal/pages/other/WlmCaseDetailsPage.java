@@ -1,6 +1,5 @@
 package com.netreveal.pages.other;
 
-import com.netreveal.glue.AdministrationStepDefs;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
@@ -11,7 +10,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
-import java.util.logging.Logger;
 
 public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> {
     public static WlmCaseDetailsPage initCaseDetailsPage() {
@@ -55,41 +53,22 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
         waits.waitForElementToBeClickableAndClick(firstAlertFromList);
     }
 
-    public void unlinkAllAlerts() throws Exception {
+    public List<WebElement> getListOfAlertsAssignedToCase() {
         By alertIdXpath = By.xpath("//table[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable']"
                 + "//td[contains(concat(' ',normalize-space(@class),' '), 'ALERT_IDENTIFIER')]/a");
 
         waits.waitForElementVisibility(currentAlertsTableInfo);
-        List<WebElement> listOfAlerts = driver.findElements(alertIdXpath);
-
-        if (listOfAlerts.size() > 0) {
-            while (listOfAlerts.size() > 0) {
-                waits.waitForElementVisibility(currentAlertsTableInfo);
-                waits.waitForElementToBeClickableAndClick(firstAlertFromList);
-
-                wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
-                wlmAlertDetailsPage.clickUnlinkButton();
-
-                selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
-                selectReasonAndCommentPage.clickSaveButton();
-
-                mainMenuPage = MainMenuPage.initMainMenuPage();
-                mainMenuPage.goToMainMenuSection();
-                commonNetRevealPage = mainMenuPage.goToPage("Group Work->All Cases");
-
-                allCasesPage = AllCasesPage.initAllCasesPage();
-                allCasesPage.searchForSavedCaseId();
-                allCasesPage.selectFirstCase();
-            }
-        } else {
-            Logger logger = Logger.getLogger(AdministrationStepDefs.class.getName());
-            logger.info("No alerts were linked to that case.");
-        }
+        return driver.findElements(alertIdXpath);
     }
 
     public String getCaseStatus() {
         waits.waitForElementVisibility(keyActionsTab);
         String[] splitSectionName = keyActionsTab.getText().split(": ");
         return splitSectionName[0];
+    }
+
+    public void clickFirstAlertFromList() {
+        waits.waitForElementVisibility(currentAlertsTableInfo);
+        waits.waitForElementToBeClickableAndClick(firstAlertFromList);
     }
 }

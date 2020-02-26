@@ -17,6 +17,8 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -25,11 +27,17 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
+
+    @FindBy(xpath = "//div[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable_info'] |"
+            + "//td[text() = 'No records found']")
+    private WebElement currentAlertsTableInfo;
+
     private AllCasesPage allCasesPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
@@ -891,7 +899,28 @@ public class StepDefs {
     @When("^I unlink alerts if there are any by entering them and clicking on Unlink buttons on WLM Case Details page$")
     public void iUnlinkAlertsIfThereAreAnyByEnteringThemAndClickingOnUnlinkButtonsOnWlmCaseDetailsPage()
             throws Exception {
-        wlmCaseDetailsPage.unlinkAllAlerts();
+        if (wlmCaseDetailsPage.getListOfAlertsAssignedToCase().size() > 0) {
+            while (wlmCaseDetailsPage.getListOfAlertsAssignedToCase().size() > 0) {
+                wlmCaseDetailsPage.clickFirstAlertFromList();
+
+                wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+                wlmAlertDetailsPage.clickUnlinkButton();
+
+                selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+                selectReasonAndCommentPage.clickSaveButton();
+
+                mainMenuPage = MainMenuPage.initMainMenuPage();
+                mainMenuPage.goToMainMenuSection();
+                commonNetRevealPage = mainMenuPage.goToPage("Group Work->All Cases");
+
+                allCasesPage = AllCasesPage.initAllCasesPage();
+                allCasesPage.searchForSavedCaseId();
+                allCasesPage.selectFirstCase();
+            }
+        } else {
+            Logger logger = Logger.getLogger(AdministrationStepDefs.class.getName());
+            logger.info("No alerts were linked to that case.");
+        }
     }
 
     @Then("^I assert that status of the case is \"(.*)\" on WLM Case Details page$")
