@@ -25,6 +25,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -746,13 +747,13 @@ public class StepDefs {
     }
 
     @When("^I click ReopenL1 button on WLM Alert Details page$")
-    public void iClickReopenL1ButtonOnWLMAlertDetailsPage() {
+    public void iClickReopenL1ButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.clickReopenL1Button();
     }
 
     @When("^I click ReopenL2 button on WLM Alert Details page$")
-    public void iClickReopenLButtonOnWLMAlertDetailsPage() {
+    public void iClickReopenLButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.clickReopenL2Button();
     }
@@ -792,7 +793,7 @@ public class StepDefs {
     }
 
     @When("^I provide and submit a search criteria on All Cases page:$")
-    public void iProvideAndSubmitASearchCriteriaOnAllCasesPage(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnAllCasesPage(DataTable dataTable) throws Exception {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllCases(list);
@@ -844,18 +845,18 @@ public class StepDefs {
     }
 
     @When("^I click Refresh button on WLM Alert Details page$")
-    public void iClickRefreshButtonOnWLMAlertDetailsPage() {
+    public void iClickRefreshButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.clickRefreshButton();
     }
 
     @When("^I click Back button on WLM Alert Details page$")
-    public void iClickBackButtonOnWLMAlertDetailsPage() {
+    public void iClickBackButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.clickBackButton();
     }
 
     @When("^I go to Search Alerts page via History List dropdown on WLM Alert Details page$")
-    public void iGoToSearchAlertsPageViaHistoryDropdownOnWLMAlertDetailsPage() {
+    public void iGoToSearchAlertsPageViaHistoryDropdownOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.goToPageUsingHistoryList("Search Alerts");
     }
 
@@ -863,5 +864,74 @@ public class StepDefs {
     public void iGoToTabWithLabelOnWlmAlertDetailsPage(String tabName) {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.goToTab(tabName);
+    }
+
+    @When("^I save case ID on WLM Case Details page$")
+    public void iSaveCaseIdOnWlmCaseDetailsPage() {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        wlmCaseDetailsPage.saveCaseId();
+    }
+
+    @When("^I go to details of alert from first row on WLM Case Details page$")
+    public void iGoToDetailsOfAlertFromFirstRowOnWlmCaseDetailsPage() {
+        wlmCaseDetailsPage.goToAlertDetailsFromFirstRow();
+    }
+
+    @When("^I click Unlink button on WLM Alert Details page$")
+    public void iClickUnlinkButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.clickUnlinkButton();
+    }
+
+    @When("^I click Save button on Select Reason and Comment page$")
+    public void iClickSaveButtonOnSelectReasonAndCommentPage() {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.clickSaveButton();
+    }
+
+    @When("^I unlink alerts if there are any by entering them and clicking on Unlink buttons on WLM Case Details page$")
+    public void iUnlinkAlertsIfThereAreAnyByEnteringThemAndClickingOnUnlinkButtonsOnWlmCaseDetailsPage()
+            throws Exception {
+        if (wlmCaseDetailsPage.getListOfAlertsAssignedToCase().size() > 0) {
+            while (wlmCaseDetailsPage.getListOfAlertsAssignedToCase().size() > 0) {
+                wlmCaseDetailsPage.clickFirstAlertFromList();
+
+                wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+                wlmAlertDetailsPage.clickUnlinkButton();
+
+                selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+                selectReasonAndCommentPage.clickSaveButton();
+
+                mainMenuPage = MainMenuPage.initMainMenuPage();
+                mainMenuPage.goToMainMenuSection();
+                commonNetRevealPage = mainMenuPage.goToPage("Group Work->All Cases");
+
+                allCasesPage = AllCasesPage.initAllCasesPage();
+                allCasesPage.searchForSavedCaseId();
+                allCasesPage.selectFirstCase();
+            }
+        } else {
+            Logger logger = Logger.getLogger(AdministrationStepDefs.class.getName());
+            logger.info("No alerts were linked to that case.");
+        }
+    }
+
+    @Then("^I assert that status of the case is \"(.*)\" on WLM Case Details page$")
+    public void iAssertThatStatusOfTheCaseIsOnWlmCaseDetailsPage(String expectedCaseStatus) {
+        assertThat(wlmCaseDetailsPage.getCaseStatus()).isEqualTo(expectedCaseStatus);
+    }
+
+    @Then("^I assert that Reason dropdown contains only following options on Select Reason and Comment page:$")
+    public void iAssertThatReasonDropdownContainsOnlyFollowingOptionsOnSelectReasonAndCommentPage(DataTable dataTable) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        List<String> listOfExpectedReasons = dataTable.asList(String.class);
+        assertThat(selectReasonAndCommentPage.getAvailableReasons()).isEqualTo(listOfExpectedReasons);
+        assertThat(selectReasonAndCommentPage.getAvailableReasons().size()).isEqualTo(listOfExpectedReasons.size());
+    }
+
+    @When("^I select Reason \"(.*)\" on Select Reason and Comment page$")
+    public void iSelectReasonOnSelectReasonAndCommentPage(String reason) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectReason(reason);
     }
 }

@@ -166,6 +166,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
 
+    @FindBy(id = "INS_AlertsSearch__INS_SearchCaseNane")
+    private WebElement caseName;
+
+    @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
+    private WebElement detailsOfTheCaseFromFirstRow;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -223,6 +229,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Status":
                         waits.waitForElementVisibility(statusDropdown);
                         utils.selectElementByVisibleText(statusDropdown, allAlerts.getStatus());
+                        break;
+                    case "Case Name":
+                        waits.waitForElementToBeClickable(caseName);
+                        caseName.clear();
+                        caseName.sendKeys(allAlerts.getCaseName());
                         break;
                     default:
                         break;
@@ -699,5 +710,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public String getUserAssignedToAlert() {
         waits.waitForElementVisibility(assignedToFromFirstRow);
         return assignedToFromFirstRow.getText();
+    }
+
+    public void openCaseDetailsFromFirstRow() {
+        waits.waitForElementToBeClickableAndClick(detailsOfTheCaseFromFirstRow);
     }
 }
