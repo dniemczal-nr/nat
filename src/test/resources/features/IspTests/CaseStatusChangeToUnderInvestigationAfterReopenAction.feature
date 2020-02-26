@@ -19,9 +19,9 @@ Feature: Change Case Status - Reopen KA - Workflow 10
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I click on Case Name to see Case Details
-    And I click key action type: "Reopen" for Case
+    And I click key action type: "Reopen" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
-    Then I assert that Case status is "Under Investigation"
+    Then I assert that Case status is "Under Investigation" on Case Details Page
 
     Examples:
       | user        | status                     |
@@ -55,7 +55,7 @@ Feature: Change Case Status - Reopen KA - Workflow 10
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I click on Case Name to see Case Details
-    Then I am not able to select key action type: "Reopen"
+    Then I am not able to select key action type: "Reopen" on Case Details Page
 
     Examples:
       | user                    | status                     |

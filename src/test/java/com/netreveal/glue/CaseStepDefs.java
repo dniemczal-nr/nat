@@ -17,14 +17,14 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I see successfully created Case$")
-    public void iSeeSuccessfullyCreatedCase() {
+    @Then("^I see successfully created Case on case Details Page$")
+    public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.verifyCaseCreatedSuccessfully());
     }
 
-    @Then("^I assert that Case is Assigned to \"(.*)\"$")
-    public void iAssertThatCaseIsAssignedTo(String assignment) {
+    @Then("^I assert that Case is Assigned to \"(.*)\" on Case Details Page$")
+    public void iAssertThatCaseIsAssignedToOnCaseDetailsPage(String assignment) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openCaseManagementSection();
         assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
@@ -43,14 +43,14 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
-    @Then("^I assert that Case status is \"(.*)\"$")
-    public void iAssertThatCaseStatusIs(String status) {
+    @Then("^I assert that Case status is \"(.*)\" on Case Details Page$")
+    public void iAssertThatCaseStatusIsOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    @Then("^I am not able to select key action type: \"(.*)\"$")
-    public void andINotAbleToSelectKeyActionType(String action) {
+    @Then("^I am not able to select key action type: \"(.*)\" on Case Details Page$")
+    public void andINotAbleToSelectKeyActionTypeOnCaseDetailsPage(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCorrectButtonPresent(action)).isFalse();
     }
@@ -61,8 +61,9 @@ public class CaseStepDefs {
         caseDetailsPage.getCaseIdFromMainContent();
     }
 
-    @Then("^I check if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab$")
-    public void iCheckIfCaseHasAppropriateAlertWithCorrectStatusInCurrentAlertsTab(String status) {
+    @Then("^I check if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab on Case Details "
+            + "Page$")
+    public void iCheckIfCaseHasAppropriateAlertWithCorrectStatusInCurrentAlertsTabOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAppropriateLinkdAlertStatusPresent(status)).isTrue();
     }
@@ -171,8 +172,8 @@ public class CaseStepDefs {
         caseDetailsPage.getAlertIdFromFirstAlertInRelatedAlertsTab();
     }
 
-    @When("^I click key action type: \"(.*)\" for Case$")
-    public void iClickKeyActionTypeForCase(String action) {
+    @When("^I click key action type: \"(.*)\" on Case Details Page$")
+    public void iClickKeyActionTypeOnCaseDetailsPage(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectCaseAction(action);
     }
