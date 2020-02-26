@@ -17,8 +17,6 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -33,11 +31,6 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
-
-    @FindBy(xpath = "//div[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable_info'] |"
-            + "//td[text() = 'No records found']")
-    private WebElement currentAlertsTableInfo;
-
     private AllCasesPage allCasesPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;

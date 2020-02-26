@@ -1,9 +1,6 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.MainMenuPage;
-import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
-import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -33,12 +30,6 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
 
     @FindBy(id = "EIM_CaseKeyActiontab")
     private WebElement keyActionsTab;
-
-    private AllCasesPage allCasesPage;
-    private CommonNetRevealPage commonNetRevealPage;
-    private MainMenuPage mainMenuPage;
-    private SelectReasonAndCommentPage selectReasonAndCommentPage;
-    private WlmAlertDetailsPage wlmAlertDetailsPage;
 
     public boolean isWorkflowActionSuccessPresent() {
         return utils.isElementPresent(workflowActionSuccess);
