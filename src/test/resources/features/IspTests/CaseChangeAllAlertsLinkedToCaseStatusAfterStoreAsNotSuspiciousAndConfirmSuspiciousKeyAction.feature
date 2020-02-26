@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_12_13_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_12_13_WITHOUT_PERMISSION_OTHER_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -23,26 +23,26 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
-    And I open alert in status "To be Escalated to Case"
-    And I am getting Alert ID from main content
+    And I open alert in status "To be Escalated to Case" on All Alerts Page
+    And I am getting Alert ID from main content on Alert Details Page
     And I click back button on Alert Details Page
-    And I link Alert to current Case
-    And I check if Case has appropriate Alert with correct status "Linked" in Current Alerts tab
-    And I select key action type: "<key action>" depending on the status "<status>"
+    And I link Alert to current Case on All Alerts Page
+    And I check if Case has appropriate Alert with correct status "Linked" in Current Alerts tab on Case Details Page
+    And I click key action type: "<key action>" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
-    And I assert that Case status is "<case status after action>"
-    Then I check if Case has appropriate Alert with correct status "Linked Closed" in Current Alerts tab
+    And I assert that Case status is "<case status after action>" on Case Details Page
+    Then I check if Case has appropriate Alert with correct status "Linked Closed" in Current Alerts tab on Case Details Page
 
     Examples:
-      | user        | status                     | case status after action |
+      | user        | status                     | case status after action | key action              |
      #AML_CASE_WORKFLOW_ACTION_12
-      | admin       | Proposed as Suspicious     | Stored as Not Suspicious |
-      | admin       | Proposed as Not Suspicious | Stored as Not Suspicious |
-      | aml_officer | Proposed as Suspicious     | Stored as Not Suspicious |
-      | aml_officer | Proposed as Not Suspicious | Stored as Not Suspicious |
+      | admin       | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
+      | admin       | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
+      | aml_officer | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
+      | aml_officer | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
      #AML_CASE_WORKFLOW_ACTION_13
-      | admin       | Proposed as Suspicious     | Confirmed Suspicious     |
-      | aml_officer | Proposed as Suspicious     | Confirmed Suspicious     |
+      | admin       | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
+      | aml_officer | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
 
 
   @AML_CASE_WORKFLOW_ACTION_12
@@ -69,7 +69,7 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
     And I click on Case Name to see Case Details
-    Then I am not able to select key action type: "<key action>"
+    Then I am not able to select key action type: "<key action>" on Case Details Page
 
     Examples:
       | user                    | status                     | key action              |

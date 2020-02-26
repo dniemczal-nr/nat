@@ -18,8 +18,8 @@ Feature: Change Case Status - Assign to Me - Workflow 04
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I am clicking on Assign To Me text to assign Case
-    Then I assert that Case is Assigned to "<assignment>"
+    And I am clicking on Assign To Me text to assign Case on All Cases Page
+    Then I assert that Case is Assigned to "<assignment>" on Case Details Page
 
     Examples:
       | user        | status                     | assignment      |

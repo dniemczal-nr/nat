@@ -118,8 +118,8 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @When("^I open alert in status \"(.*)\"$")
-    public void iOpenAlertInStatus(String status) {
+    @When("^I open alert in status \"(.*)\" on All Alerts Page$")
+    public void iOpenAlertInStatusOnAllAlertsPage(String status) {
         allAlertsPage.openAlertInStatus(status);
     }
 
@@ -192,8 +192,8 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
-    @When("^I am clicking on Assign To Me text to assign Case")
-    public void iAmClickingOnAssignToMeTextToAssignCase() {
+    @When("^I am clicking on Assign To Me text to assign Case on All Cases Page")
+    public void iAmClickingOnAssignToMeTextToAssignCaseOnAllCasesPage() {
         allCasesPage.assignToMeCase();
     }
 
@@ -222,10 +222,10 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
-    @When("^I link Alert to current Case$")
-    public void iLinkAlertToCurrentCase() {
+    @When("^I link Alert to current Case on All Alerts Page$")
+    public void iLinkAlertToCurrentCaseOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstAlertCheckBoxOnMatchingAlertsSection();
         allAlertsPage.linkAlertToCurrentCase();
         allAlertsPage.provideLinkActionComment();
     }
@@ -305,8 +305,8 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @When("^I am getting Alert ID from main content$")
-    public void iAmGettingAlertIDFromMainContent() {
+    @When("^I am getting Alert ID from main content on Alert Details Page$")
+    public void iAmGettingAlertIDFromMainContentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }

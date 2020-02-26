@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CreateCaseForUserWithoutPermission" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -22,7 +22,7 @@ Feature: Create a Case - Workflow 01
       | Name          | BEAST-TEST TC03.001       |
       | Description   | BEAST-TEST TC03.001       |
       | Type/Sub-Type | AML - Suspicious Activity |
-    Then I see successfully created Case
+    Then I see successfully created Case on case Details Page
 
     Examples:
       | user        |
