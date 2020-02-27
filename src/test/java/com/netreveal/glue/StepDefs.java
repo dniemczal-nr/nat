@@ -32,6 +32,7 @@ import static com.util.Config.getLoginURL;
 
 public class StepDefs {
     private AllCasesPage allCasesPage;
+    private AlertAuditLogPage alertAuditLogPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private CaseDetailsPage caseDetailsPage;
@@ -933,5 +934,28 @@ public class StepDefs {
     public void iSelectReasonOnSelectReasonAndCommentPage(String reason) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.selectReason(reason);
+    }
+
+    @When("^I click Audit button on WLM Alert Details Page$")
+    public void iClickAuditButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.clickAuditButton();
+    }
+
+    @When("^I provide and submit a search criteria on Alert Audit Log page:$")
+    public void iProvideAndSubmitASearchCriteriaOnAlertAuditLogPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAlertAuditLog(list);
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        alertAuditLogPage.fillAlertAuditLogFields(simpleSupport.getAlertAuditLog(), list);
+        alertAuditLogPage.clickSearch();
+    }
+
+    @Then("^I assert that elements are displayed on list table on Alert Audit Log page:$")
+    public void iAssertThatElementsAreDisplayedOnListTableOnAlertAuditLogPage(DataTable dataTable) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        //TODO
     }
 }

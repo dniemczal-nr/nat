@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>2.93.0-Version</version>
+    <version>2.97.0-Version</version>
     <name>NetReveal BEAST</name>
     <description>NetReveal BEAST</description>
     <scm>
@@ -15,10 +15,10 @@
     <properties>
         <!-- Versions need to match those in Frameworkium-core -->
         <aspectj.version>1.9.2</aspectj.version>
-        <allure.version>2.13.0</allure.version>
+        <allure.version>2.13.1</allure.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
         <threads>1</threads>
-        <tags>~@ignore</tags>
+        <tags>@SanityTest</tags>
         <customArgLine/>
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -337,9 +337,6 @@
                     <execution>
                         <id>execution</id>
                         <phase>verify</phase>
-                        <goals>
-                            <goal>generate</goal>
-                        </goals>
                         <configuration>
                             <projectName>BEAST</projectName>
                             <outputDirectory>${project.build.directory}/masterthought/cucumber-reports</outputDirectory>
@@ -347,7 +344,7 @@
                             <jsonFiles>
                                 <param>**/*.json</param>
                             </jsonFiles>
-                            <checkBuildResult>false</checkBuildResult>
+                            <checkBuildResult>true</checkBuildResult>
                         </configuration>
                     </execution>
                 </executions>
@@ -397,6 +394,14 @@
                 <configuration>
                     <!-- Keep version in sync with dependencies -->
                     <reportVersion>${allure.version}</reportVersion>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.1.1</version>
+                <configuration>
+                    <show>public</show>
                 </configuration>
             </plugin>
         </plugins>

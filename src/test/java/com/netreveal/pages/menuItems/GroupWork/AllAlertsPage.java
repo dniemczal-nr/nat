@@ -189,7 +189,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param mapList
+     * @param mapList - mapping list
+     * @param allAlerts - separate object for All Alerts
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
@@ -334,7 +335,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param status
+     * @param status - alert status
      */
     public void openAlertInStatus(String status) {
         boolean found = false;
@@ -360,12 +361,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 row = 1;
             }
         }
-    }
-
-    public void openFirstAlert() {
-        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
-                + "'ALERT_IDENTIFIER')]/a)[1]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     /**
@@ -580,12 +575,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void iOpenCustomerDetailsForFirstAlertFromList() {
+        processingWait();
         String path = "(//td[normalize-space(@class) = 'CUSTOMER_NAME']/a)[1]";
-        try {
-            waits.waitForElementToBeClickableAndClick(By.xpath(path));
-        } catch (Exception e) {
-            throw new NoSuchElementException(e.toString());
-        }
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public boolean checkIfDropdownContainsOption(List<Map<String, String>> mapList) {

@@ -6,6 +6,9 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
+@TESTAUTOAI-338
+@AXAGC-473
+@ignore
 
 Feature: Tests on the customer details screen entered from Group Work->All Alerts menu item
 
@@ -14,9 +17,6 @@ Feature: Tests on the customer details screen entered from Group Work->All Alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-  @TESTAUTOAI-338
-  @AXAGC-473
-  @ignore
   Scenario:
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

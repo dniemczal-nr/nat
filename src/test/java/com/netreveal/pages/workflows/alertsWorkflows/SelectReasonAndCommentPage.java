@@ -25,7 +25,7 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     @FindBy(xpath = "//span[@id = 'screenId']/a")
     private WebElement screenId;
 
-    @FindBy(id = "EIM_ReasonAndCommentEdit_1__REASON_CODE")
+    @FindBy(xpath = "//select['REASON_CODE']")
     private WebElement reasonsDropdown;
 
     public void enterCommentAndClickSaveButton(String text) {
