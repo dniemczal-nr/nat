@@ -520,4 +520,10 @@ public class GroupWorkStepDefs {
     public void iGoToDetailsOfCaseFromFirstRowOnAllAlertsPage() {
         allAlertsPage.openCaseDetailsFromFirstRow();
     }
+
+    @When("^I click on first customer name link on All Alerts page$")
+    public void iClickOnFirstCustomerNameLinkOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
+    }
 }
