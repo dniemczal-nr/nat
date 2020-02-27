@@ -219,11 +219,6 @@ public class GroupWorkStepDefs {
         allAlertsPage.iOpenDetailsOfAlertFetchedFromDatabase(databaseOperations.getAlertWithLinkedOperationId());
     }
 
-    @Then("^I go to details of customer from first row on All Alerts page$")
-    public void iGoToDetailsOfCustomerFromFirstRowOnAllAlertsPage() {
-        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
-    }
-
     @When("^I click Compare button on All Alerts page$")
     public void iClickCompareButtonOnAllAlertsPage() {
         allAlertsPage.clickOnCompareButton();
@@ -505,16 +500,10 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getUserAssignedToAlert()).isEqualTo(userName);
     }
 
-    @When("^I click on first customer name link on All Alerts page$")
-    public void iClickOnFirstCustomerNameLinkOnAllAlertsPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
-    }
-
     @When("^I click on first alert id link on All Alerts page$")
     public void iClickOnFirstAlertIdLinkOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
+        allAlertsPage.openFirstAvailableAlert();
     }
 
     @When("^I assert that Status fields have value Whitelisted on Alerts Comparison page$")

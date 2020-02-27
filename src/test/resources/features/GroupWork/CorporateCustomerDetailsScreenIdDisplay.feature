@@ -23,7 +23,7 @@ Feature: Check if Corporate Customer Details screen ID is displayed correctly
       | field      | value      |
       | Date From  | 01/10/2009 |
       | Party Type | Corporate  |
-    When I go to details of customer from first row on All Alerts page
+    When I click on first alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__CorporateCustomerSummary"
     When I am on Main Menu
     And I am logging out

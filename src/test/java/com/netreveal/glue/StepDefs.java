@@ -867,7 +867,7 @@ public class StepDefs {
     }
 
     @When("^I click Audit button on WLM Alert Details Page$")
-    public void iClickAuditButtonOnWLMAlertDetailsPage() {
+    public void iClickAuditButtonOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.clickAuditButton();
     }
@@ -887,5 +887,11 @@ public class StepDefs {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         List<String> listOfFields = dataTable.asList(String.class);
         //TODO
+    }
+
+    @Then("^I assert that Reason is populated with \"(.*)\" on Action Comment section$")
+    public void iAssertThatReasonIsPopulatedWithOnActionCommentSection(String reasonOption)  {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        assertThat(selectReasonAndCommentPage.isReasonOptionPresent(reasonOption)).isTrue();
     }
 }

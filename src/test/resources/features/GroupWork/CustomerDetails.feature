@@ -25,7 +25,7 @@ Feature: Tests on the customer details screen entered from Group Work->All Alert
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
       | Party Type    | Corporate  |
-    And I click on first customer name link on All Alerts page
+    And I click on first alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
     And I assert that "Matching Policies" tab is present on Corporate Customer Summary page
     When I am on Main Menu

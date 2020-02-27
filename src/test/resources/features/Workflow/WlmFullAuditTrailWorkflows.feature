@@ -32,6 +32,6 @@ Feature: The case management solution must keep a full audit trail of all invest
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                | value   |
       | Performed Between To | /Today/ |
-    Then I assert that elements are displayed on list table on Alert Audit Log page:
+ #  Then I assert that elements are displayed on list table on Alert Audit Log page:
     When I am on Main Menu
     And I am logging out

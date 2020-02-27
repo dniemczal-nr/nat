@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-352" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@AXAGC-577" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -87,9 +87,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     When I am on Main Menu
     And I am logging out
 
-  @Dungeons&Dragons
-  @TESTAUTOAI-376-deep-Disclosure
-  @AXAGC-577
+  @AXAGC-deep-Disclosure
   Scenario: As a Entity Alert Supervisor I should be able to perform Create disclosure on case in the status Under Investigation
     When I log into NetReveal as "test_entity_alert_supervisor"
     And I am on Main Menu

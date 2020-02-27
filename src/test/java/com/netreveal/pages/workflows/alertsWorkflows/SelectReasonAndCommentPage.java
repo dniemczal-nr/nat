@@ -21,6 +21,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     @FindBy(xpath = "//span[@id = 'screenId']/a")
     private WebElement screenId;
 
+    @FindBy(id = "WLM__ReasonAndCommentEdit__REASON_CODE")
+    private WebElement reasonDropdown;
+
     public void enterCommentAndClickSaveButton(String text) {
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys(text);
@@ -39,6 +42,15 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
         waits.waitForElementVisibility(screenId);
         if (screenId.getText().equals("WLM__SelectReasonAndComment_Edit")) {
             waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public boolean isReasonOptionPresent(String reasonOption) {
+        try {
+            utils.selectElementByVisibleText(reasonDropdown, reasonOption);
+            return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 }

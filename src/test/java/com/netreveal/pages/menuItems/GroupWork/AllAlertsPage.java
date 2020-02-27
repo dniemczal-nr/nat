@@ -352,12 +352,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void openFirstAlert() {
-        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
-                + "'ALERT_IDENTIFIER')]/a)[1]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
-    }
-
     /**
      *
      */
@@ -570,6 +564,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void iOpenCustomerDetailsForFirstAlertFromList() {
+        processingWait();
         String path = "(//td[normalize-space(@class) = 'CUSTOMER_NAME']/a)[1]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
