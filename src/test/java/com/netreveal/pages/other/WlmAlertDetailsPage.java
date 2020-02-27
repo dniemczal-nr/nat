@@ -115,7 +115,8 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//div[@class = 'toolBarLink']//a[@id = 'history']")
     private WebElement historyListDropdown;
 
-    private CommonNetRevealPage commonNetRevealPage;
+    @FindBy(xpath = "//span[contains(@id, 'UnlinkAlertFromCase')]")
+    private WebElement unlinkButton;
 
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
@@ -383,5 +384,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     public void goToTab(String tabName) {
         By xpath = By.xpath("//a[text() = '" + tabName + "']");
         waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
+    }
+
+    public void clickUnlinkButton() {
+        waits.waitForElementToBeClickableAndClick(unlinkButton);
     }
 }

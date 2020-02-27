@@ -1,8 +1,12 @@
 package com.netreveal.pages.workflows.alertsWorkflows;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This class is used in workflow screens for assigning and reopening alerts.
@@ -22,7 +26,7 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     private WebElement screenId;
 
     @FindBy(id = "WLM__ReasonAndCommentEdit__REASON_CODE")
-    private WebElement reasonDropdown;
+    private WebElement reasonsDropdown;
 
     public void enterCommentAndClickSaveButton(String text) {
         waits.waitForElementVisibility(commentField);
@@ -45,12 +49,22 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
         }
     }
 
-    public boolean isReasonOptionPresent(String reasonOption) {
-        try {
-            utils.selectElementByVisibleText(reasonDropdown, reasonOption);
-            return true;
-        } catch (Exception e) {
-            return false;
+    public List<String> getAvailableReasons() {
+        waits.waitForElementVisibility(reasonsDropdown);
+
+        By xpath = By.xpath("//select[@name = 'REASON_CODE']//option");
+        List<WebElement> listOfWebElements = driver.findElements(xpath);
+        List<String> reasonsList = new ArrayList<>();
+
+        for (WebElement element : listOfWebElements) {
+            reasonsList.add(element.getText());
         }
+
+        return reasonsList;
+    }
+
+    public void selectReason(String reason) {
+        waits.waitForElementVisibility(reasonsDropdown);
+        utils.selectElementByVisibleText(reasonsDropdown, reason);
     }
 }

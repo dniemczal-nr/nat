@@ -8,6 +8,7 @@ public class AllAlerts {
     private String partyType;
     private String activeInactive;
     private String status;
+    private String caseName;
 
     void setValues(String field, String value) {
         switch (field) {
@@ -31,6 +32,9 @@ public class AllAlerts {
                 break;
             case "Status":
                 status = value;
+                break;
+            case "Case Name":
+                caseName = value;
                 break;
             default:
                 break;
@@ -63,5 +67,9 @@ public class AllAlerts {
 
     public String getStatus() {
         return status;
+    }
+
+    public String getCaseName() {
+        return caseName;
     }
 }

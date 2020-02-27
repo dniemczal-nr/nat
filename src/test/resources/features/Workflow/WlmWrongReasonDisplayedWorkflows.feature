@@ -28,8 +28,9 @@ Feature: As a CoE Alert Analyst I want check if reason displayed
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
     When I click Info Received button on WLM Alert Details page
-    Then I assert that Reason is populated with "Information Received" on Action Comment section
-    When I enter a comment "test" and submit on Action Comment section
+    Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
+      | Information Received |
+    When I enter a comment "AT" and submit on Action Comment section
     Then I assert that status of the alert is "Referred" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
