@@ -7,15 +7,30 @@ import java.util.List;
 
 public class User {
 
-    private String login;
+    private String username;
     private String password;
     private String confirmPassword;
     private String firstName;
     private String lastName;
+    private List<String> userGroups;
+    private List<String> userQueues;
+//    private User qatestuser_AT = new User();
+//    private User test_coe_analyst_AT = new User();
+//    private User test_coe_analyst2_AT = new User();
+//    private User test_coe_analyst3_AT = new User();
+//    private User test_coe_analyst4_AT = new User();
+//    private User test_coe_investigator_AT = new User();
+//    private User test_coe_supervisor_l2_AT = new User();
+//    private User test_entity_alert_supervisor_AT = new User();
 
-    public static List<String> getGroupsList(String username) {
+    public void setUser() {
+        setUserGroups();
+        setQueuesList();
+    }
+
+    private List<String> setUserGroups() {
         List<String> userGroups = new ArrayList<>();
-        switch (username) {
+        switch (this.username) {
             case "qatestuser_AT":
                 userGroups.add("AML Investigator Report Group");
                 userGroups.add("AML SA Scenario Manager Groups");
@@ -44,62 +59,12 @@ public class User {
             default:
                 break;
         }
-        return userGroups;
+        return this.userGroups = userGroups;
     }
 
-    public String getLogin() {
-        return login;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public String getConfirmPassword() {
-        return confirmPassword;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    void setValues(String field, String value) {
-        switch (field) {
-            case "Login":
-                login = value;
-                break;
-            case "Password":
-                password = value;
-                break;
-            case "Confirm Password":
-                confirmPassword = value;
-                break;
-            case "First Name":
-                firstName = value;
-                break;
-            case "Last Name":
-                lastName = value;
-                break;
-            default:
-                break;
-        }
-    }
-
-    public void fillTextField(WebElement field, String text) {
-        if (!text.isEmpty()) {
-            field.clear();
-            field.click();
-            field.sendKeys(text);
-        }
-    }
-
-    public static List<String> getQueuesList(String username) {
+    private List<String> setQueuesList() {
         List<String> queues = new ArrayList<>();
-        switch (username) {
+        switch (this.username) {
             case "test_coe_analyst_AT":
                 queues.add("AXA GC WLM Sanctions Alert Analyst L1 Spain");
                 queues.add("AXA GC WLM Sanctions Alert Analyst L1 Italy");
@@ -141,7 +106,65 @@ public class User {
                 System.out.println("Invalid username.");
                 break;
         }
-        return queues;
+        return this.userQueues = queues;
+    }
+
+    public List<String> getUserGroups() {
+        return userGroups;
+    }
+
+    public List<String> getUserQueues() {
+        return userQueues;
+    }
+
+    public String getLogin() {
+        return username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    void setValues(String field, String value) {
+        switch (field) {
+            case "Login":
+                this.username = value;
+                break;
+            case "Password":
+                this.password = value;
+                break;
+            case "Confirm Password":
+                this.confirmPassword = value;
+                break;
+            case "First Name":
+                this.firstName = value;
+                break;
+            case "Last Name":
+                this.lastName = value;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            field.click();
+            field.sendKeys(text);
+        }
     }
 
     public static List<String> getExpectedPriorities(String username) {

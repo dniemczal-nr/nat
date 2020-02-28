@@ -49,9 +49,10 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     }
 
     public void subscribeUserToQueues(String username) {
+        User user = new User();
         if (!username.equals("qatestuser_AT") && !username.equals("test_coe_supervisor_l2_AT")
                 && !username.equals("test_entity_alert_supervisor_AT")) {
-            List<String> queuesList = User.getQueuesList(username);
+            List<String> queuesList = user.getUserQueues();
 
             for (String element : queuesList) {
                 By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']"
@@ -80,7 +81,8 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     }
 
     public List<String> getExpectedSubscriptions(String username) {
-        return User.getQueuesList(username);
+        User user = new User();
+        return user.getUserQueues();
     }
 
     public void setPriorityForSubscribedQueues() {

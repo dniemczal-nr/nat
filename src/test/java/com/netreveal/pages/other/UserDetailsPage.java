@@ -38,8 +38,8 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 
-    public void assignGroupsToUser(String username) {
-        List<String> userGroups = User.getGroupsList(username);
+    public void assignGroupsToUser(User user) {
+        List<String> userGroups = user.getUserGroups();
         moveGroupsToMemberOfColumnAndSave(userGroups);
     }
 

@@ -5,8 +5,8 @@ import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubscribersPage;
 import com.netreveal.pages.other.UserDetailsPage;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.User;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
@@ -24,6 +24,7 @@ public class AdministrationStepDefs {
     private Logger logger;
     private ManageSubscribersPage manageSubscribersPage;
     private SimpleSupport simpleSupport;
+    private User user;
     private UserDetailsPage userDetailsPage;
     private UsersPage usersPage;
 
@@ -56,6 +57,7 @@ public class AdministrationStepDefs {
         createUserPage.setEnglishLanguage();
         createUserPage.chooseHomePage(homePageNo);
         createUserPage.clickSaveButton();
+        user.setUser();
     }
 
     @When("^I am saving User Create$")
