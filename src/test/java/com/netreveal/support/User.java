@@ -41,6 +41,10 @@ public class User {
             case "test_entity_alert_supervisor_AT":
                 userGroups.add("Entity Alert Supervisor Group");
                 break;
+            case "test_cdd_supervisor_AT":
+                userGroups.add("CDD Investigation Group");
+                userGroups.add("CDD Supervision Group");
+                break;
             default:
                 break;
         }
@@ -101,33 +105,16 @@ public class User {
         List<String> queues = new ArrayList<>();
         switch (username) {
             case "test_coe_analyst_AT":
-                queues.add("AXA GC WLM Sanctions Alert Analyst L1 Spain");
-                queues.add("AXA GC WLM Sanctions Alert Analyst L1 Italy");
-                queues.add("AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl. CLP)");
-                queues.add("AXA GC WLM PEP Alert Analyst L1 Spain");
-                queues.add("AXA GC WLM PEP Alert Analyst L1 Italy");
-                queues.add("AXA GC WLM PEP Alert Analyst L1 AXA France (excl. CLP)");
-                queues.add("AXA GC WLM Other Alert Analyst L1 Spain");
-                queues.add("AXA GC WLM Other Alert Analyst L1 Italy");
-                queues.add("AXA GC WLM Other Alert Analyst L1 AXA France (excl. CLP)");
-                break;
             case "test_coe_analyst2_AT":
-                queues.add("AXA GC WLM Sanctions Alert Analyst L1 Spain");
-                queues.add("AXA GC WLM Sanctions Alert Analyst L1 Italy");
-                queues.add("AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl. CLP)");
-                break;
             case "test_coe_analyst3_AT":
-                queues.add("AXA GC WLM PEP Alert Analyst L1 Spain");
-                queues.add("AXA GC WLM PEP Alert Analyst L1 Italy");
-                queues.add("AXA GC WLM PEP Alert Analyst L1 AXA France (excl. CLP)");
-                break;
             case "test_coe_analyst4_AT":
-                queues.add("AXA GC WLM Other Alert Analyst L1 Spain");
-                queues.add("AXA GC WLM Other Alert Analyst L1 Italy");
-                queues.add("AXA GC WLM Other Alert Analyst L1 AXA France (excl. CLP)");
+                queues.add("AXA GC WLM Alert Analyst L1 Spain");
+                queues.add("AXA GC WLM Alert Analyst L1 Italy");
+                queues.add("AXA GC WLM Alert Analyst L1 Indonesia");
+                queues.add("AXA GC WLM Alert Analyst L1 France (excl. CLP)");
                 break;
             case "test_coe_investigator_AT":
-                queues.add("AXA GC WLM Sanctions Investigator L2 Spain");
+                queues.add("AXA GC WLM Investigator L2 Spain");
                 queues.add("AXA GC WLM Sanctions Investigator L2 Italy");
                 queues.add("AXA GC WLM Sanctions Investigator L2 AXA France (excl. CLP)");
                 queues.add("AXA GC WLM PEP Investigator L2 Spain");

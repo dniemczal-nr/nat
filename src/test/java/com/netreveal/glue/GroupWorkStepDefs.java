@@ -103,6 +103,7 @@ public class GroupWorkStepDefs {
     /**
      * @param id - Searched Alert Id,
      *           if set to "saved" will get this parameter from scenarioDataContainer.getValue("alertId")
+     * @throws Exception - exception
      */
     @When("^I search for alert with ID \"(.*)\" on All Alerts page$")
     public void iSearchForAlertWithIdOnAllAlertsPage(String id) throws Exception {
@@ -219,11 +220,6 @@ public class GroupWorkStepDefs {
         databaseOperations = new DatabaseOperations();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.iOpenDetailsOfAlertFetchedFromDatabase(databaseOperations.getAlertWithLinkedOperationId());
-    }
-
-    @Then("^I go to details of customer from first row on All Alerts page$")
-    public void iGoToDetailsOfCustomerFromFirstRowOnAllAlertsPage() {
-        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
     }
 
     @When("^I click Compare button on All Alerts page$")
@@ -507,14 +503,26 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getUserAssignedToAlert()).isEqualTo(userName);
     }
 
-    @When("^I click on first customer name link on All Alerts page$")
-    public void iClickOnFirstCustomerNameLinkOnAllAlertsPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
-    }
-
     @When("^I click on first alert id link on All Alerts page$")
     public void iClickOnFirstAlertIdLinkOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstAvailableAlert();
+    }
+
+    @When("^I assert that Status fields have value Whitelisted on Alerts Comparison page$")
+    public void iAssertThatStatusFieldsHaveValueWhitelistedOnAlertsComparisonPage() {
+        alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
+        assertThat(alertsComparisonPage.getStatusesFromAllAlertDetailsSection())
+                .isEqualTo(alertsComparisonPage.getExpectedStatusesForAllAlertDetailsSection());
+    }
+
+    @When("^I go to details of case from first row on All Alerts page$")
+    public void iGoToDetailsOfCaseFromFirstRowOnAllAlertsPage() {
+        allAlertsPage.openCaseDetailsFromFirstRow();
+    }
+
+    @When("^I click on first customer name link on All Alerts page$")
+    public void iClickOnFirstCustomerNameLinkOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
     }

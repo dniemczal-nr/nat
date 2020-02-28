@@ -149,7 +149,8 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     /**
-     *
+     * @param transactions - separate object of Transactions
+     * @param mapList - mapping list
      */
     public void fillTransactionFields(Transactions transactions, List<Map<String, String>> mapList) {
         expandOtherTransactionsAttributesLabel();
@@ -249,7 +250,10 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     /**
-     *
+     * @param allowedList - number of Allowed List
+     * @param columnName - name of the Column
+     * @param numberOfPages - number of pages
+     * @return TrueFalse value of allowed countries
      */
     public boolean areOnlyAllowedCountriesInTheColumn(String numberOfPages, String columnName, String allowedList) {
         waits.waitForElementVisibility(processing);

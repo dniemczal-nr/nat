@@ -1,0 +1,106 @@
+#mvn clean verify -Dtags="@AXAGC-577" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@GroupWork
+@NetReveal
+@NetRevealAxa
+@NetRevealNonSanity
+@AXAGC-577
+@TESTAUTOAI-376
+@P2
+
+Feature: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
+
+  Background:
+    Given I open NetReveal Environment
+
+  @AXAGC-Smoke
+  Scenario: As a Entity Alert Supervisor I should be able to see status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @AXAGC-ElementsCheck
+  Scenario: As a Entity Alert Supervisor I should be able to see key actions on case in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that "Rework needed" button is on WLM Alert Details page
+    And I assert that "Confirm" button is on WLM Alert Details page
+    And I assert that "Create disclosure" button is on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @AXAGC-Deep
+  Scenario: As a Entity Alert Supervisor I should be able to perform Rework needed on case in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that "Rework needed" button is on WLM Alert Details page
+    When I click Rework needed button on WLM Alert Details page
+    Then I assert that status of the alert is "Case Rejected" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @AXAGC-Deep
+  Scenario: As a Entity Alert Supervisor I should be able to perform Confirm on case in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that there is section Key Actions on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that "Confirm" button is on WLM Alert Details page
+    When I click Confirm button on WLM Alert Details page
+    Then I assert that status of the alert is "Approved" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out
+
+  @AXAGC-deep-Disclosure
+  Scenario: As a Entity Alert Supervisor I should be able to perform Create disclosure on case in the status Under Investigation
+    When I log into NetReveal as "test_entity_alert_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field                | value               |
+      | Created Between From | 01/02/2010          |
+      | Status               | Under Investigation |
+    And I select first case link on All Cases page
+    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    And I assert that "Create disclosure" button is on WLM Alert Details page
+    When I click Create Disclosure button on WLM Alert Details page
+    Then I assert that status of the alert is "Disclosure Determined" on WLM Alert Details page
+    When I am on Main Menu
+    And I am logging out

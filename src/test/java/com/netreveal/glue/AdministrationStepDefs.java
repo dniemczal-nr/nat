@@ -98,7 +98,7 @@ public class AdministrationStepDefs {
     @Then("^I assert that \"(.*)\" user is subscribed to correct queues on Manage Subscribers page$")
     public void iAssertThatUserIsSubscribedToCorrectQueuesOnManageSubscribersPage(String username) {
         if (!username.equals("qatestuser_AT") && !username.equals("test_coe_supervisor_l2_AT")
-                && !username.equals("test_entity_alert_supervisor_AT")) {
+                && !username.equals("test_entity_alert_supervisor_AT") && !username.equals("test_cdd_supervisor_AT")) {
             assertThat(manageSubscribersPage.getSubscriptions())
                     .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
         } else {

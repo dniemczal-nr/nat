@@ -87,6 +87,8 @@ public class LoginPage extends BasePage<LoginPage> {
 
     /**
      * @deprecated Replaced by {@link #loginToNetReveal(String username, String password, int tries)}
+     * @param username - username
+     * @param password - password
      */
     @Deprecated
     public void loginToNetReveal(String username, String password) {

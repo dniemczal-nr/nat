@@ -5,16 +5,30 @@
 @NetReveal
 @NetRevealAxa
 @NetRevealNonSanity
+@TESTAUTOAI-341
+@AXAGC-496
 @P2
+@HappyNewSprint
 
 Feature: Set of queues for WLM Sanction and PEP alerts
 
   Background:
     Given I open NetReveal Environment
 
-  @HappyNewSprint
-  @TESTAUTOAI-341
-  @AXAGC-496
+  @AXAGC-Smoke
+  Scenario Outline: To check if selected users are created
+    When I log into NetReveal as "<users>"
+    And I am on Home Page
+    Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
+    When I am on Main Menu
+    And I am logging out
+    Examples:
+      | users             |
+      | test_coe_analyst2 |
+      | test_coe_analyst3 |
+      | test_coe_analyst4 |
+
+  @AXAGC-Sanctions
   Scenario: To check next Sanction alerts
     When I log into NetReveal as "test_coe_analyst2"
     And I am on Main Menu
@@ -27,9 +41,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     When I am on Main Menu
     And I am logging out
 
-  @HappyNewSprint
-  @TESTAUTOAI-341
-  @AXAGC-496
+  @AXAGC-Pep
   Scenario: To check next PEP alerts
     When I log into NetReveal as "test_coe_analyst3"
     And I am on Main Menu
@@ -42,9 +54,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     When I am on Main Menu
     And I am logging out
 
-  @HappyNewSprint
-  @TESTAUTOAI-341
-  @AXAGC-496
+  @AXAGC-Others
   Scenario: To check next Other alerts
     When I log into NetReveal as "test_coe_analyst4"
     And I am on Main Menu
