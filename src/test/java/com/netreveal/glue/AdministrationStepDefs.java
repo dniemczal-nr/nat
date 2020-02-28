@@ -6,7 +6,6 @@ import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubs
 import com.netreveal.pages.other.UserDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 

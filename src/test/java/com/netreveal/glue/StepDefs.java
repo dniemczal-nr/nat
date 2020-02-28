@@ -845,6 +845,7 @@ public class StepDefs {
 
     @When("^I reload queuing and routing configuration from Main Menu$")
     public void iReloadQueuingAndRoutingConfigurationFromMainMenu() {
+        mainMenuPage.goToMainMenuSection();
         commonNetRevealPage = mainMenuPage.goToPage(
                 "Administration->Queuing and Routing->Reload Configuration");
     }
