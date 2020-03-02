@@ -15,8 +15,6 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
 
 public class AdministrationStepDefs {
 
@@ -24,7 +22,6 @@ public class AdministrationStepDefs {
     private Logger logger;
     private ManageSubscribersPage manageSubscribersPage;
     private SimpleSupport simpleSupport;
-    private User user;
     private UserDetailsPage userDetailsPage;
     private UsersPage usersPage;
 
@@ -57,7 +54,6 @@ public class AdministrationStepDefs {
         createUserPage.setEnglishLanguage();
         createUserPage.chooseHomePage(homePageNo);
         createUserPage.clickSaveButton();
-        user.setUser();
     }
 
     @When("^I am saving User Create$")
@@ -87,10 +83,15 @@ public class AdministrationStepDefs {
         userDetailsPage.assignGroupsToUser(username);
     }
 
-    @When("^I search for \"(.*)\" \"(.*)\" and click search button on Manage Subscribers page$")
-    public void iSearchForAndClickSearchButtonOnManageSubscribersPage(String firstName, String lastName) {
+    @When("^I search for \"(.*)\" and click search button on Manage Subscribers page$")
+    public void iSearchForAndClickSearchButtonOnManageSubscribersPage(String username) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
-        manageSubscribersPage.searchForUser(firstName, lastName);
+        if (!User.getUsersWithoutQueues().contains(username)) {
+            manageSubscribersPage.searchForUser(User.getFirstName(), User.getLastName());
+        } else {
+            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
+            logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
+        }
     }
 
     @When("^I subscribe queues for \"(.*)\" user on Manage Subscribers page$")
@@ -100,32 +101,9 @@ public class AdministrationStepDefs {
 
     @Then("^I assert that \"(.*)\" user is subscribed to correct queues on Manage Subscribers page$")
     public void iAssertThatUserIsSubscribedToCorrectQueuesOnManageSubscribersPage(String username) {
-        if (!username.equals("qatestuser_AT") && !username.equals("test_coe_supervisor_l2_AT")
-                && !username.equals("test_entity_alert_supervisor_AT") && !username.equals("test_cdd_supervisor_AT")) {
+        if (!User.getUsersWithoutQueues().contains(username)) {
             assertThat(manageSubscribersPage.getSubscriptions())
                     .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
-        } else {
-            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
-            logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
-        }
-    }
-
-    @When("^I set priority for subscribed queues on Manage Subscribers page$")
-    public void iSetPriorityForSubscribedQueuesOnManageSubscribersPage() {
-        manageSubscribersPage.setPriorityForSubscribedQueues();
-    }
-
-    @Then("^I assert that priority is set correctly for \"(.*)\" user on Manage Subscribers page$")
-    public void iAssertThatPriorityIsSetCorrectlyForUserOnManageSubscribersPage(String username) {
-        if (!username.equals("qatestuser_AT") && !username.equals("test_coe_supervisor_l2_AT")
-                && !username.equals("test_entity_alert_supervisor_AT")) {
-            assertThat(manageSubscribersPage.getQueuesAndPrioritiesMap(
-                    manageSubscribersPage.getSubscriptions(), manageSubscribersPage.getPriorities()), is(
-                    manageSubscribersPage.getExpectedQueuesAndPrioritiesMap(
-                            manageSubscribersPage.getExpectedSubscriptions(username),
-                            manageSubscribersPage.getExpectedPriorities(username))
-                    )
-            );
         } else {
             logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");

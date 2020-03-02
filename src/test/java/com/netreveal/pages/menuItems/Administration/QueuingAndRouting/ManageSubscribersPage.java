@@ -49,8 +49,7 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     }
 
     public void subscribeUserToQueues(String username) {
-        if (!username.equals("qatestuser_AT") && !username.equals("test_coe_supervisor_l2_AT")
-                && !username.equals("test_entity_alert_supervisor_AT") && !username.equals("test_cdd_supervisor_AT")) {
+        if (!User.getUsersWithoutQueues().contains(username)) {
             List<String> queuesList = User.getQueuesList(username);
 
             for (String element : queuesList) {
@@ -83,51 +82,6 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         return User.getQueuesList(username);
     }
 
-    public void setPriorityForSubscribedQueues() {
-        for (String queueName : getSubscriptions()) {
-            switch (queueName) {
-                case "AXA GC WLM Sanctions Alert Analyst L1 Spain":
-                case "AXA GC WLM Sanctions Investigator L2 Spain":
-                    setPriority(queueName, 1);
-                    break;
-                case "AXA GC WLM Sanctions Alert Analyst L1 Italy":
-                case "AXA GC WLM Sanctions Investigator L2 Italy":
-                    setPriority(queueName, 2);
-                    break;
-                case "AXA GC WLM Sanctions Alert Analyst L1 AXA France (excl. CLP)":
-                case "AXA GC WLM Sanctions Investigator L2 AXA France (excl. CLP)":
-                    setPriority(queueName, 3);
-                    break;
-                case "AXA GC WLM PEP Alert Analyst L1 Spain":
-                case "AXA GC WLM PEP Investigator L2 Spain":
-                    setPriority(queueName, 4);
-                    break;
-                case "AXA GC WLM PEP Alert Analyst L1 Italy":
-                case "AXA GC WLM PEP Investigator L2 Italy":
-                    setPriority(queueName, 5);
-                    break;
-                case "AXA GC WLM PEP Alert Analyst L1 AXA France (excl. CLP)":
-                case "AXA GC WLM PEP Investigator L2 AXA France (excl. CLP)":
-                    setPriority(queueName, 6);
-                    break;
-                case "AXA GC WLM Other Alert Analyst L1 Spain":
-                case "AXA GC WLM Other Investigator L2 Spain":
-                    setPriority(queueName, 7);
-                    break;
-                case "AXA GC WLM Other Alert Analyst L1 Italy":
-                case "AXA GC WLM Other Investigator L2 Italy":
-                    setPriority(queueName, 8);
-                    break;
-                case "AXA GC WLM Other Alert Analyst L1 AXA France (excl. CLP)":
-                case "AXA GC WLM Other Investigator L2 AXA France (excl. CLP)":
-                    setPriority(queueName, 9);
-                    break;
-                default:
-                    break;
-            }
-        }
-    }
-
     private void setPriority(String queueName, int number) {
         By xpath = By.xpath("//a[text() = '" + queueName + "']/parent::td/following-sibling::td/a");
 
@@ -158,9 +112,5 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     public <K, V> Map<K, V> getExpectedQueuesAndPrioritiesMap(List<K> expectedQueues, List<V> expectedPriorities) {
         return IntStream.range(0, expectedQueues.size()).boxed()
                 .collect(Collectors.toMap(expectedQueues::get, expectedPriorities::get));
-    }
-
-    public List<String> getExpectedPriorities(String username) {
-        return User.getExpectedPriorities(username);
     }
 }

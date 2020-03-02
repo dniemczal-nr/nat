@@ -20,9 +20,8 @@ Feature: Creates users and assign to them groups and queues
     Then I assert that action is completed successfully on User Details page
     When I go to tab with label "Groups" on User Details page
     And I assign groups to "<Username>" user on User Details page
-    And I am on Main Menu
-    And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
-    And I search for "<First Name>" "<Last Name>" and click search button on Manage Subscribers page
+    And I am on Main Menu and I open menu item "Administration->Queuing and Routing->Manage Subscribers" if "<Username>" subscribe to queues
+    And I search for "<Username>" and click search button on Manage Subscribers page
     And I subscribe queues for "<Username>" user on Manage Subscribers page
     Then I assert that "<Username>" user is subscribed to correct queues on Manage Subscribers page
     When I reload queuing and routing configuration from Main Menu
