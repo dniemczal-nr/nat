@@ -181,8 +181,6 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     private void processingWait() {
         try {
             waits.waitForElementVisibility(processingField);
-        } catch (Exception ignore) {
-            //ignore
         } finally {
             waits.waitForElementInvisibility(processingField);
         }
