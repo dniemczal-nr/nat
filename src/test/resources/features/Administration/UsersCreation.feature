@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@UsersCreation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.247
+#mvn clean verify -Dtags="@UsersCreation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TESTAUTOAI-373" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 
 
@@ -25,8 +25,6 @@ Feature: Creates users and assign to them groups and queues
     And I search for "<First Name>" "<Last Name>" and click search button on Manage Subscribers page
     And I subscribe queues for "<Username>" user on Manage Subscribers page
     Then I assert that "<Username>" user is subscribed to correct queues on Manage Subscribers page
-    When I set priority for subscribed queues on Manage Subscribers page
-    Then I assert that priority is set correctly for "<Username>" user on Manage Subscribers page
     When I reload queuing and routing configuration from Main Menu
     And I am on Main Menu
     And I am logging out
@@ -40,3 +38,4 @@ Feature: Creates users and assign to them groups and queues
       | test_coe_investigator_AT        | Test1234% | Test1234%        | Coe          | Investigator_AT  | 02        |
       | test_coe_supervisor_l2_AT       | Test1234% | Test1234%        | Coe          | Supervisor_l2_AT | 02        |
       | test_entity_alert_supervisor_AT | Test1234% | Test1234%        | Entity Alert | Supervisor_AT    | 02        |
+      | test_cdd_supervisor_AT          | Test1234% | Test1234%        | CDD          | Supervisor_AT    | 02        |

@@ -94,7 +94,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Unlink')]")
     private WebElement unlinkCaseButton;
 
-    @FindBy(xpath = "//span[contains(text(), 'Rework Needed')]")
+    @FindBy(xpath = "//span[contains(text(), 'Rework needed')]")
     private WebElement reworkNeededButton;
 
     @FindBy(xpath = "//span[contains(text(), 'Confirm')]")
@@ -103,7 +103,20 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Create disclosure')]")
     private WebElement createDisclosureButton;
 
-    private CommonNetRevealPage commonNetRevealPage;
+    @FindBy(xpath = "//span[contains(text(), 'Audit')]")
+    private WebElement auditButton;
+
+    @FindBy(xpath = "//img[@alt = 'Refresh']")
+    private WebElement refreshButton;
+
+    @FindBy(id = "back")
+    private WebElement backButton;
+
+    @FindBy(xpath = "//div[@class = 'toolBarLink']//a[@id = 'history']")
+    private WebElement historyListDropdown;
+
+    @FindBy(xpath = "//span[contains(@id, 'UnlinkAlertFromCase')]")
+    private WebElement unlinkButton;
 
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
@@ -348,5 +361,32 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public boolean isLabelPresent(String labelName) {
         return utils.isElementPresent(By.xpath("//span[text() = '" + labelName + "']"));
+    }
+
+    public void clickAuditButton() {
+        waits.waitForElementToBeClickableAndClick(auditButton);
+    }
+
+    public void clickRefreshButton() {
+        waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
+    public void clickBackButton() {
+        waits.waitForElementToBeClickableAndClick(backButton);
+    }
+
+    public void goToPageUsingHistoryList(String screenName) {
+        By xpath = By.xpath("//div[@class = 'toolBarLink']//a[contains(text(), '" + screenName + "')]");
+        waits.waitForElementToBeClickableAndClick(historyListDropdown);
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void goToTab(String tabName) {
+        By xpath = By.xpath("//a[text() = '" + tabName + "']");
+        waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
+    }
+
+    public void clickUnlinkButton() {
+        waits.waitForElementToBeClickableAndClick(unlinkButton);
     }
 }

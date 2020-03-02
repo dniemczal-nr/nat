@@ -11,6 +11,8 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.List;
 import java.util.Map;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.caseId;
+
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public static AllCasesPage initAllCasesPage() {
         return new AllCasesPage().get();
@@ -110,7 +112,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
-    public void fillAllCasesFields(AllCases allCases, List<Map<String, String>> mapList) {
+    public void fillAllCasesFields(AllCases allCases, List<Map<String, String>> mapList) throws Exception {
         expandLabels();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -120,7 +122,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                     case "Case Identifier":
                         waits.waitForElementVisibility(caseIdentifier);
                         caseIdentifier.clear();
-                        caseIdentifier.sendKeys(allCases.getCaseIdentifier());
+                        if (allCases.getCaseIdentifier().toLowerCase().equals("saved")) {
+                            caseIdentifier.sendKeys(scenarioDataContainer.getValue(caseId));
+                        } else {
+                            caseIdentifier.sendKeys(allCases.getCaseIdentifier());
+                        }
                         break;
                     case "Case Name":
                         waits.waitForElementVisibility(caseName);
@@ -233,6 +239,13 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             createdBetweenFrom.clear();
             createdBetweenFrom.sendKeys(date);
         }
+    }
+
+    public void searchForSavedCaseId() throws Exception {
+        waits.waitForElementVisibility(caseIdentifier);
+        caseIdentifier.clear();
+        caseIdentifier.sendKeys(scenarioDataContainer.getValue(caseId));
+        clickSearch();
     }
 
     public void clickSearch() {

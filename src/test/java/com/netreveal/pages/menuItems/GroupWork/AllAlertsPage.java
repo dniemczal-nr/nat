@@ -39,7 +39,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement alertsSearchResultsTable;
 
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
-    private WebElement typeSubTypeDropDown;
+    private WebElement typeSubTypeDropdown;
 
     @FindBy(id = "WLM_AlertsSearch__DOMAIN_ID")
     private WebElement typeSubTypeDropDownSelect;
@@ -166,6 +166,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
 
+    @FindBy(id = "INS_AlertsSearch__INS_SearchCaseNane")
+    private WebElement caseName;
+
+    @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
+    private WebElement detailsOfTheCaseFromFirstRow;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -183,54 +189,57 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param mapList
+     * @param mapList - mapping list
+     * @param allAlerts - separate object for All Alerts
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
         expandLinkedToLabel();
-        try {
-            for (Map<String, String> aList : mapList) {
-                String field = aList.get("field");
-                String value = aList.get("value");
-                if (value != null) {
-                    switch (field) {
-                        case "Type/Sub-Type":
-                            waits.waitForElementVisibility(typeSubTypeDropDown);
-                            utils.selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
-                            break;
-                        case "Alert Source":
-                            waits.waitForElementVisibility(alertSourceDropDown);
-                            utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
-                            break;
-                        case "Alert ID":
-                            waits.waitForElementVisibility(searchAlertId);
-                            searchAlertId.clear();
-                            searchAlertId.sendKeys(allAlerts.getSearchAlertId());
-                            break;
-                        case "Date From":
-                            waits.waitForElementVisibility(dateFrom);
-                            dateFrom.clear();
-                            dateFrom.sendKeys(allAlerts.getDateFrom());
-                            break;
-                        case "Party Type":
-                            waits.waitForElementVisibility(partyTypeDropDown);
-                            utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
-                            break;
-                        case "Active/Inactive":
-                            waits.waitForElementVisibility(activeInactiveDropdown);
-                            utils.selectElementByVisibleText(activeInactiveDropdown, allAlerts.getActiveInactive());
-                            break;
-                        case "Status":
-                            waits.waitForElementVisibility(statusDropdown);
-                            utils.selectElementByVisibleText(statusDropdown, allAlerts.getStatus());
-                            break;
-                        default:
-                            break;
-                    }
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                System.out.println(field);
+                switch (field) {
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropdown);
+                        utils.selectElementByVisibleText(typeSubTypeDropdown, allAlerts.getTypeSubType());
+                        break;
+                    case "Alert Source":
+                        waits.waitForElementVisibility(alertSourceDropDown);
+                        utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+                        break;
+                    case "Alert ID":
+                        waits.waitForElementVisibility(searchAlertId);
+                        searchAlertId.clear();
+                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                        break;
+                    case "Date From":
+                        waits.waitForElementVisibility(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Party Type":
+                        waits.waitForElementVisibility(partyTypeDropDown);
+                        utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
+                        break;
+                    case "Active/Inactive":
+                        waits.waitForElementVisibility(activeInactiveDropdown);
+                        utils.selectElementByVisibleText(activeInactiveDropdown, allAlerts.getActiveInactive());
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(statusDropdown);
+                        utils.selectElementByVisibleText(statusDropdown, allAlerts.getStatus());
+                        break;
+                    case "Case Name":
+                        waits.waitForElementToBeClickable(caseName);
+                        caseName.clear();
+                        caseName.sendKeys(allAlerts.getCaseName());
+                        break;
+                    default:
+                        break;
                 }
             }
-        } catch (Exception e) {
-            throw new NoSuchElementException();
         }
     }
 
@@ -326,7 +335,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param status
+     * @param status - alert status
      */
     public void openAlertInStatus(String status) {
         boolean found = false;
@@ -352,12 +361,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 row = 1;
             }
         }
-    }
-
-    public void openFirstAlert() {
-        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
-                + "'ALERT_IDENTIFIER')]/a)[1]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     /**
@@ -572,12 +575,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void iOpenCustomerDetailsForFirstAlertFromList() {
+        processingWait();
         String path = "(//td[normalize-space(@class) = 'CUSTOMER_NAME']/a)[1]";
-        try {
-            waits.waitForElementToBeClickableAndClick(By.xpath(path));
-        } catch (Exception e) {
-            throw new NoSuchElementException(e.toString());
-        }
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public boolean checkIfDropdownContainsOption(List<Map<String, String>> mapList) {
@@ -702,5 +702,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public String getUserAssignedToAlert() {
         waits.waitForElementVisibility(assignedToFromFirstRow);
         return assignedToFromFirstRow.getText();
+    }
+
+    public void openCaseDetailsFromFirstRow() {
+        waits.waitForElementToBeClickableAndClick(detailsOfTheCaseFromFirstRow);
     }
 }
