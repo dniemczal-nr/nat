@@ -11,6 +11,7 @@ import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.User;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -189,18 +190,18 @@ public class StepDefs {
         }
     }
 
-    @When("^I am on Main Menu")
+    @When("^I am on Main Menu$")
     public void iAmOnMainMenu() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
     }
 
-    @When("^I am on Home Page")
+    @When("^I am on Home Page$")
     public void iAmOnHomePage() {
         commonNetRevealPage = HomePage.initHomePage();
     }
 
-    @When("^I am logging out")
+    @When("^I am logging out$")
     public void iLogOut() {
         loginPage = mainMenuPage.clickOnLogout();
     }
@@ -964,5 +965,14 @@ public class StepDefs {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         List<String> listOfFields = dataTable.asList(String.class);
         //TODO
+    }
+
+    @When("^I am on Main Menu and I open menu item \"(.*)\" if \"(.*)\" subscribe to queues$")
+    public void iAmOnMainMenuAndIOpenMenuItem(String pageName, String username) {
+        if (!User.getUsersWithoutQueues().contains(username)) {
+            mainMenuPage = MainMenuPage.initMainMenuPage();
+            mainMenuPage.goToMainMenuSection();
+            commonNetRevealPage = mainMenuPage.goToPage(pageName);
+        }
     }
 }

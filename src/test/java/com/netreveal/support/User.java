@@ -7,11 +7,11 @@ import java.util.List;
 
 public class User {
 
-    private String login;
-    private String password;
-    private String confirmPassword;
-    private String firstName;
-    private String lastName;
+    private static String username;
+    private static String password;
+    private static String confirmPassword;
+    private static String firstName;
+    private static String lastName;
 
     public static List<String> getGroupsList(String username) {
         List<String> userGroups = new ArrayList<>();
@@ -51,54 +51,16 @@ public class User {
         return userGroups;
     }
 
-    public String getLogin() {
-        return login;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public String getConfirmPassword() {
-        return confirmPassword;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    void setValues(String field, String value) {
-        switch (field) {
-            case "Login":
-                login = value;
-                break;
-            case "Password":
-                password = value;
-                break;
-            case "Confirm Password":
-                confirmPassword = value;
-                break;
-            case "First Name":
-                firstName = value;
-                break;
-            case "Last Name":
-                lastName = value;
-                break;
-            default:
-                break;
-        }
-    }
-
-    public void fillTextField(WebElement field, String text) {
-        if (!text.isEmpty()) {
-            field.clear();
-            field.click();
-            field.sendKeys(text);
-        }
+    /**
+     * If user to be created is not supposed to have assigned queues, please add him to the list below.
+     */
+    public static List<String> getUsersWithoutQueues() {
+        List<String> usersWithoutQueuesList = new ArrayList<>();
+        usersWithoutQueuesList.add("qatestuser_AT");
+        usersWithoutQueuesList.add("test_coe_supervisor_l2_AT");
+        usersWithoutQueuesList.add("test_entity_alert_supervisor_AT");
+        usersWithoutQueuesList.add("test_cdd_supervisor_AT");
+        return usersWithoutQueuesList;
     }
 
     public static List<String> getQueuesList(String username) {
@@ -125,46 +87,59 @@ public class User {
                 queues.add("AXA GC WLM Other Investigator L2 AXA France (excl. CLP)");
                 break;
             default:
-                System.out.println("Invalid username.");
+                System.out.println("Invalid username or user is not supposed to have assigned queues.");
                 break;
         }
         return queues;
     }
 
-    public static List<String> getExpectedPriorities(String username) {
-        List<String> priorities = new ArrayList<>();
-        switch (username) {
-            case "test_coe_analyst_AT":
-            case "test_coe_investigator_AT":
-                priorities.add("1");
-                priorities.add("2");
-                priorities.add("3");
-                priorities.add("4");
-                priorities.add("5");
-                priorities.add("6");
-                priorities.add("7");
-                priorities.add("8");
-                priorities.add("9");
+    public static String getLogin() {
+        return username;
+    }
+
+    public static String getPassword() {
+        return password;
+    }
+
+    public static String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public static String getFirstName() {
+        return firstName;
+    }
+
+    public static String getLastName() {
+        return lastName;
+    }
+
+    void setValues(String field, String value) {
+        switch (field) {
+            case "Login":
+                username = value;
                 break;
-            case "test_coe_analyst2_AT":
-                priorities.add("1");
-                priorities.add("2");
-                priorities.add("3");
+            case "Password":
+                password = value;
                 break;
-            case "test_coe_analyst3_AT":
-                priorities.add("4");
-                priorities.add("5");
-                priorities.add("6");
+            case "Confirm Password":
+                confirmPassword = value;
                 break;
-            case "test_coe_analyst4_AT":
-                priorities.add("7");
-                priorities.add("8");
-                priorities.add("9");
+            case "First Name":
+                firstName = value;
+                break;
+            case "Last Name":
+                lastName = value;
                 break;
             default:
-                System.out.println("Invalid username.");
                 break;
         }
-        return priorities;
+    }
+
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            field.click();
+            field.sendKeys(text);
+        }
     }
 }
