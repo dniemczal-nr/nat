@@ -16,7 +16,7 @@ Feature: Tests alert comparison feature
     Given I open NetReveal Environment
 
   Scenario: Trying to compare other alerts than WLM
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
@@ -33,7 +33,7 @@ Feature: Tests alert comparison feature
     And I am logging out
 
   Scenario: Trying to compare WLM alerts without selecting any alert
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
@@ -49,7 +49,7 @@ Feature: Tests alert comparison feature
     And I am logging out
 
   Scenario: Trying to compare WLM alerts selecting only one alert
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
@@ -66,7 +66,7 @@ Feature: Tests alert comparison feature
     And I am logging out
 
   Scenario: Comparing WLM alerts selecting more than two alerts
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
@@ -83,7 +83,7 @@ Feature: Tests alert comparison feature
     And I am logging out
 
   Scenario: Comparing WLM alerts selecting two alerts
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
@@ -200,7 +200,7 @@ Feature: Tests alert comparison feature
     And I am logging out
 
   Scenario: Comparing WLM alerts selecting two alerts and checking correctness of section
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
