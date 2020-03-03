@@ -8,6 +8,7 @@
 @AXAGC-577
 @TESTAUTOAI-376
 @P2
+@GoldenCode
 
 Feature: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
 
