@@ -13,7 +13,7 @@ Feature: Check if Corporate Customer Details screen ID is displayed correctly
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
 
   Scenario: Check if Corporate Customer Details screen ID is displayed correctly
