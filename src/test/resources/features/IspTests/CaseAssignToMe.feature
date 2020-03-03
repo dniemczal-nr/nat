@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_4_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_4" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity

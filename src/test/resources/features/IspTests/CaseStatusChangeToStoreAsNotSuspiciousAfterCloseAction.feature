@@ -1,11 +1,10 @@
-#mvn clean verify -Dtags="@CheckStatusChangeAfterCloseActionFoUserWithoutPermissionOtherGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_15_WITHOUT_PERMISSION_OTHER_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
 @NetRevealIspCases
 @P3
-@ignore
 
 Feature: Change Case Status - Close KA - Workflow 15
 
