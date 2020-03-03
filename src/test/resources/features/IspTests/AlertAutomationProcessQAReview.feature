@@ -3,7 +3,7 @@
 @NetReveal
 @NetRevealNonSanity
 @NetRevealIsp
-@NetRevealIspCases
+@NetRevealIspAlerts
 @P3
 
 Feature: Alert - Automation Cron Process - Workflow 24
