@@ -42,6 +42,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
     When I click Close button on WLM Alert Details page
+    And I click Save button on Select Reason and Comment page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed L2" on WLM Alert Details page
     When I am on Main Menu
