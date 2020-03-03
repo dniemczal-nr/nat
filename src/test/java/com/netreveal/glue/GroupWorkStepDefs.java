@@ -534,7 +534,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I assert that there is no error message on WLM Alerts Comparison page$")
-    public void iAssertThatThereIsNoErrorMessageOnWLMAlertsComparisonPage() {
+    public void iAssertThatThereIsNoErrorMessageOnWlmAlertsComparisonPage() {
         assertThat(alertsComparisonPage.getCountOfErrorMessages()).isEqualTo(0);
     }
 }
