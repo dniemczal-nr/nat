@@ -109,6 +109,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//img[@alt = 'Refresh']")
     private WebElement refreshButton;
 
+    @FindBy(xpath = "//div[contains(@id, 'interactiveListTable_processing')]")
+    private WebElement processingField;
+
     @FindBy(id = "back")
     private WebElement backButton;
 
@@ -175,6 +178,14 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return utils.isElementPresent(noDataTable);
     }
 
+    private void processingWait() {
+        try {
+            waits.waitForElementVisibility(processingField);
+        } finally {
+            waits.waitForElementInvisibility(processingField);
+        }
+    }
+
     public void excludeAllMatches() {
         waits.waitForElementVisibility(allMatchesHeaderRow);
         List<WebElement> allMatchesRowsXpath = driver.findElements(By.xpath(
@@ -192,6 +203,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
             for (int i = 1; i <= allMatchesRowsXpath.size(); i++) {
                 waits.waitForElementToBeClickableAndClick(By.xpath(
                         "(//td[@class = 'cell_WLM_MatchSummary_Link_Limited_v47']/a)[" + i + "]"));
+                processingWait();
                 excludeIndividualScoreAlerts();
                 performWhitelistWorkflow();
             }
@@ -206,6 +218,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     private void performWhitelistWorkflow() {
         String commentFieldOnExcludeWorkflowXpath = "//textarea[contains(@id, 'ExcludeReasonComment') "
                 + "or contains(@id, 'WLM_SelectReasonAndComment_GetNext__EIM_Comment')]";
+        waits.waitForElementVisibility(By.xpath(commentFieldOnExcludeWorkflowXpath));
         WebElement commentField = driver.findElement(By.xpath(commentFieldOnExcludeWorkflowXpath));
         commentField.sendKeys("auto test");
         if (utils.isElementPresent(stayOnThisAlertRadioButton)) {
