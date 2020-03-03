@@ -526,4 +526,15 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.iOpenCustomerDetailsForFirstAlertFromList();
     }
+
+    @When("^I click on the section names on WLM Alerts Comparison page$")
+    public void iClickOnTheSectionNamesOnWLMAlertsComparisonPage() {
+        alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
+        alertsComparisonPage.clickOnAllSectionNames();
+    }
+
+    @Then("^I assert that there is no error message on WLM Alerts Comparison page$")
+    public void iAssertThatThereIsNoErrorMessageOnWlmAlertsComparisonPage() {
+        assertThat(alertsComparisonPage.getCountOfErrorMessages()).isEqualTo(0);
+    }
 }

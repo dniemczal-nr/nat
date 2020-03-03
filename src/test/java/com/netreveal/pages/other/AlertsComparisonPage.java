@@ -9,6 +9,8 @@ import org.openqa.selenium.support.FindBy;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPage> {
     public static AlertsComparisonPage initAlertsComparisonPage() {
         return new AlertsComparisonPage().get();
@@ -155,5 +157,19 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
         statuses.add("Whitelisted");
         statuses.add("Whitelisted");
         return statuses;
+    }
+
+    public void clickOnAllSectionNames() {
+        By xpath = By.xpath("//h3/a");
+        List<WebElement> sectionNamesList = driver.findElements(xpath);
+        assertThat(sectionNamesList.size() == 13);
+        for (WebElement element : sectionNamesList) {
+            waits.waitForElementToBeClickableAndClick(element);
+        }
+    }
+
+    public int getCountOfErrorMessages() {
+        By xpath = By.xpath("//div[@class = 'error']");
+        return driver.findElements(xpath).size();
     }
 }
