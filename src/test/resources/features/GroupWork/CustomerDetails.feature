@@ -14,7 +14,7 @@ Feature: Tests on the customer details screen entered from Group Work->All Alert
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
 
   Scenario:

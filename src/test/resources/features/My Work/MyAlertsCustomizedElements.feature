@@ -12,7 +12,7 @@ Feature: Changes on the screen My Active Alerts
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
 
   @FromAXAWithLove

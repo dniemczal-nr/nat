@@ -28,6 +28,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
       | test_coe_analyst3 |
       | test_coe_analyst4 |
 
+  @ignore
   @AXAGC-Sanctions
   Scenario: To check next Sanction alerts
     When I log into NetReveal as "test_coe_analyst2"
@@ -41,6 +42,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     When I am on Main Menu
     And I am logging out
 
+  @ignore
   @AXAGC-Pep
   Scenario: To check next PEP alerts
     When I log into NetReveal as "test_coe_analyst3"
@@ -54,6 +56,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     When I am on Main Menu
     And I am logging out
 
+  @ignore
   @AXAGC-Others
   Scenario: To check next Other alerts
     When I log into NetReveal as "test_coe_analyst4"
