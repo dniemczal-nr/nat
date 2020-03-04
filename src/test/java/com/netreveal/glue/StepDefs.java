@@ -975,4 +975,10 @@ public class StepDefs {
             commonNetRevealPage = mainMenuPage.goToPage(pageName);
         }
     }
+
+    @When("^I select Stay on this alert on Select Reason and Comment page$")
+    public void iSelectStayOnThisAlertOnSelectReasonAndCommentPage() {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectStayOnThisAlertOption();
+    }
 }
