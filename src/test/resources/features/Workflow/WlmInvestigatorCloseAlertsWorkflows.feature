@@ -41,6 +41,7 @@ Feature: As a CoE Alert Investigator I want to close WLM alerts as part of my in
     And I save alert identifier value for opened alert on WLM Alert Details page
     Then I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Close button on WLM Alert Details page
+    And I click Save button on Select Reason and Comment page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed L2" on WLM Alert Details page
     And I assert that Excluded statuses are unchanged on WLM Alert Details page
