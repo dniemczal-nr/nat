@@ -565,7 +565,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickLinkToNewCaseButton() throws InterruptedException {
         Thread.sleep(20000);
-        waits.waitForElementVisibility(linkToNewCaseButton);
+        //waits.waitForElementVisibility(linkToNewCaseButton);
         linkToNewCaseButton.click();
     }
 
