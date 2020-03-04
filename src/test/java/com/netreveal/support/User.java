@@ -4,6 +4,7 @@ import org.openqa.selenium.WebElement;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class User {
 
@@ -113,25 +114,27 @@ public class User {
         return lastName;
     }
 
-    void setValues(String field, String value) {
-        switch (field) {
-            case "Login":
-                username = value;
-                break;
-            case "Password":
-                password = value;
-                break;
-            case "Confirm Password":
-                confirmPassword = value;
-                break;
-            case "First Name":
-                firstName = value;
-                break;
-            case "Last Name":
-                lastName = value;
-                break;
-            default:
-                break;
+    public static void setUser(Map<String, String> map) {
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            switch (entry.getKey()) {
+                case "Username":
+                    username = entry.getValue();
+                    break;
+                case "Password":
+                    password = entry.getValue();
+                    break;
+                case "Confirm Password":
+                    confirmPassword = entry.getValue();
+                    break;
+                case "First Name":
+                    firstName = entry.getValue();
+                    break;
+                case "Last Name":
+                    lastName = entry.getValue();
+                    break;
+                default:
+                    break;
+            }
         }
     }
 

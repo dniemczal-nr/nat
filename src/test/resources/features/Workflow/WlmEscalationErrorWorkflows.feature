@@ -33,7 +33,7 @@ Feature: As CoE Alerts Investigator (L2) I should not see escalation error
     When I am on Main Menu
     And I am logging out
 
-  Scenario: As a COE Supervisor L2 I should not see escalation error
+  Scenario: As a CoE Supervisor L2 I should not see escalation error
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
