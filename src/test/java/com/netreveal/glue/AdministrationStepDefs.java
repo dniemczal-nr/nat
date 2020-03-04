@@ -1,18 +1,16 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
-import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubscribersPage;
 import com.netreveal.pages.other.UserDetailsPage;
-import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.User;
-import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
-import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -21,50 +19,27 @@ public class AdministrationStepDefs {
     private CreateUserPage createUserPage;
     private Logger logger;
     private ManageSubscribersPage manageSubscribersPage;
-    private SimpleSupport simpleSupport;
     private UserDetailsPage userDetailsPage;
-    private UsersPage usersPage;
-
-    @When("^On the page User Create I am filling fields with value and random id added to login:$")
-    public void onThePageUserCreateIAmFillingFieldsWithValueAndRandomIdAddedToLogin(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setUser(list);
-        createUserPage = CreateUserPage.initCreateUserPage();
-        createUserPage.fillUserFields(simpleSupport.getUser());
-    }
-
-    @When("^I fill and submit fields on Create User page:$")
-    public void iFillAndSubmitFieldsOnCreateUserPage(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setUser(list);
-        createUserPage = CreateUserPage.initCreateUserPage();
-        createUserPage.fillUserFields(simpleSupport.getUser());
-        createUserPage.saveCreatedUser();
-    }
 
     @When("^I fill and submit fields \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\" on Create User page$")
     public void iFillAndSubmitFieldsOnCreateUserPage(
             String username, String password, String confirmPassword, String firstName, String lastName,
             String homePageNo) {
+        Map<String, String> map = Stream.of(new String[][] {
+                { "Username", username },
+                { "Password", password },
+                { "Confirm Password", confirmPassword },
+                { "First Name", firstName },
+                { "Last Name", lastName },
+        }).collect(Collectors.toMap(data -> data[0], data -> data[1]));
+        User.setUser(map);
+
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
         createUserPage.checkNeverDisabledCheckbox();
         createUserPage.setEnglishLanguage();
         createUserPage.chooseHomePage(homePageNo);
         createUserPage.clickSaveButton();
-    }
-
-    @When("^I am saving User Create$")
-    public void iAmSavingUserCreate() {
-        createUserPage.saveCreatedUser();
-    }
-
-    @Then("^I am searching created User Login from list$")
-    public void iAmSearchingCreatedUserLoginFromList() {
-        usersPage = UsersPage.initUserPage();
-        userDetailsPage = usersPage.findUser(simpleSupport.getUser().getLogin());
     }
 
     @Then("^I assert that action is completed successfully on User Details page$")

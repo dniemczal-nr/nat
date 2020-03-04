@@ -9,21 +9,6 @@ import java.util.Map;
 
 public class SimpleSupport {
 
-    private User user;
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(List<Map<String, String>> list) {
-        user = new User();
-        for (Map<String, String> aList : list) {
-            String field = aList.get("field");
-            String value = aList.get("value");
-            user.setValues(field, value);
-        }
-    }
-
     public static String getXpathForListOfElementInElement(String webElementId) {
         return ".//table//div[@id='" + webElementId + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + webElementId
