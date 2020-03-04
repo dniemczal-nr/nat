@@ -1749,7 +1749,7 @@ public class StepDefs {
     }
 
     @When("^I am on Alert Details Page and I click Link Alert to New Case$")
-    public void iAmOnAlertDetailsPageAndiClickLinkAlertToNewCase() {
+    public void iAmOnAlertDetailsPageAndiClickLinkAlertToNewCase() throws Exception {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkToNewCaseButton();
     }
@@ -2813,7 +2813,7 @@ public class StepDefs {
     }
 
     @When("^I click Link Alert to New Case button from Key Actions$")
-    public void iClickLinkAlertToNewCaseButtonFromKeyActions() {
+    public void iClickLinkAlertToNewCaseButtonFromKeyActions() throws Exception {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkToNewCaseButton();
     }

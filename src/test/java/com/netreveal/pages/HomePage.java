@@ -4,9 +4,11 @@ import com.frameworkium.core.ui.annotations.Invisible;
 import com.netreveal.glue.ScenarioDataContainer;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 
 public class HomePage extends CommonNetRevealPage<HomePage> {
@@ -257,12 +259,25 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public void selectAlertFromNewEscalatedAutomatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAutomatedAlertsL2Div)) {
-            waits.waitForElementVisibility(By.xpath(".//a[contains(text(),'" + alertId + "')]"));
-            driver.findElement(By.xpath(".//a[contains(text(),'" + alertId + "')]")).click();
+            new WebDriverWait(driver, 20)
+                    .ignoring(StaleElementReferenceException.class)
+                    .until(new Function<WebDriver, Boolean>() {
+                        @Override
+                        public Boolean apply(WebDriver driver) {
+                            driver.findElement(By.xpath("//a[contains(text(),'" + alertId + "')]")).click();
+                            try {
+                                return !driver.findElement(By.xpath("//a[contains(text(),'" + alertId + "')]"))
+                                        .isDisplayed();
+                            } catch (NoSuchElementException e) {
+                                return true;
+                            }
+                        }
+                    });
         } else {
             throw new Exception("Could not find alert on New Escalated Automated Alerts L2 List!:" + alertId);
         }
     }
+    //todo refactor methods that selectAlert form table/queue --> arrayList version  + checking if alert is blocked
 
     public void linkSelectedAlertToNewCaseOnNewEscalatedAlertsL2(String alertId) throws Exception {
         if (isAlertOnTheList(alertId, newEscalatedAlertsL2Div)) {
@@ -275,7 +290,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         }
     }
 
-    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) throws Exception {
+    private boolean isAlertOnTheList(String alertId, WebElement contextDiv) {
         WebElement load = driver.findElement(By.xpath("//*[@id=\"load\"]"));
         WebElement alert = null;
         WebElement nextButton = null;
@@ -297,7 +312,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                         ".//a[contains(@title,'Go To Previous Page')]")));
                 waits.waitForElementInvisibility(load);
             } catch (Exception ignore) {
-                // ignore exception - we can process. There is 20 or less alerts on the list
+                // there is no previous button!
             }
         }
         boolean alertIsVisible = false;
@@ -327,13 +342,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
                 break;
             }
             try {
-                String lastPage = contextDiv.findElement(
-                        By.xpath(".//span[contains(@class,'currentPageNumber')]")).getText();
                 waits.waitForElementToBeClickableAndClick(nextButton);
-                String nextPage = lastPage + 1;
-                waits.waitForElementVisibility(contextDiv.findElement(By.xpath(
-                        ".//span[contains(@class,'currentPageNumber') and contains(text()," + nextPage + ")]")));
-                Thread.sleep(500);
             } catch (Exception e) {
                 continue;
             }
