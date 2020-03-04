@@ -28,6 +28,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     @FindBy(xpath = "//select['REASON_CODE']")
     private WebElement reasonsDropdown;
 
+    @FindBy(id = "WLM_SelectReasonAndComment_GetNext__EIM__GetNextAlert__1")
+    private WebElement stayOnThisAlertRadioButton;
+
     public void enterCommentAndClickSaveButton(String text) {
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys(text);
@@ -66,5 +69,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     public void selectReason(String reason) {
         waits.waitForElementVisibility(reasonsDropdown);
         utils.selectElementByVisibleText(reasonsDropdown, reason);
+    }
+
+    public void selectStayOnThisAlertOption() {
+        waits.waitForElementToBeClickableAndClick(stayOnThisAlertRadioButton);
     }
 }

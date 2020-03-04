@@ -7,8 +7,8 @@
 @NetRevealNonSanity
 @P2
 @GoldenCode
-@TESTAUTOAI-403
-@AXAGC-804
+@TESTAUTOAI-404
+@AXAGC-556
 
 Feature: Tests if sections are displayed correctly when clicked on WLM Alerts Comparison page
 
