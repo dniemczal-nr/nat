@@ -117,7 +117,7 @@ Feature: Tests alert comparison feature
       | Source of Alert:   |
       | Customer:          |
       | Customer Segment:  |
-      | Org.Unit:          |
+      | Org. Unit:         |
       | Correspondence:    |
     And I assert that All Details Customer sections are containing following fields on Alerts Comparison page:
       | Customer ID:                  |
@@ -142,7 +142,7 @@ Feature: Tests alert comparison feature
       | Last Name:                    |
       | Date of Birth:                |
       | Gender:                       |
-      | Special attention Requested:  |
+      | Special Attention Requested:  |
       | Customer Status:              |
       | Employer:                     |
       | Monitored:                    |

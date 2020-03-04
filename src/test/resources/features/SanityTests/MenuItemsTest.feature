@@ -152,7 +152,7 @@ Feature: NetReveal Menu Items test
 
       | Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager                           |
       | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager                         |
-      | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                          |
+      | Watchlist Manager->Lists->Factiva                                         | Dow Jones List Manager                          |
       | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager                            |
       | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                              |
       | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                         |
