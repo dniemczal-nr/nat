@@ -281,29 +281,32 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     private List<String> excludedStatuses() {
-        String path = "(//td[contains(@class, 'cell_WLM_Excluded')])";
+        By xpath = By.xpath("(//td[contains(@class, 'cell_WLM_Excluded')])");
         String listMatchesPath = "//tr[contains(@id, 'WLM_BatchMatchResult_ListMatches')]";
         String helperPath = "(//tr[contains(@id, 'WLM_AlertKeyInformation')])";
         String linkToWatchListEntryIdPath =
                 "(//tr[contains(@id, 'WLM_BatchMatchResult_ListMatches')]/td[@class = "
                         + "'cell_WLM_MatchSummary_Link_Limited_v47']/a)";
         List<WebElement> batchMatches = driver.findElements(By.xpath(listMatchesPath));
-        List<WebElement> watchListEntriesMatches = driver.findElements(By.xpath(helperPath));
-        List<WebElement> batchAndWatchListEntriesMatches = driver.findElements(By.xpath(path));
+        List<WebElement> watchListEntriesMatches;
+        List<WebElement> batchAndWatchListEntriesMatches = driver.findElements(xpath);
+        List<String> excludedStatuses = new ArrayList<>();
+        for (WebElement element : batchAndWatchListEntriesMatches) {
+            excludedStatuses.add(element.getText());
+        }
 
         if (batchMatches.size() > 1) {
             for (int i = 2; i < batchMatches.size(); i++) {
                 waits.waitForElementToBeClickableAndClick(By.xpath(linkToWatchListEntryIdPath + "[" + i + "]"));
                 waits.waitForElementVisibility(By.xpath(
                         "//table[@id = 'WLM_AlertKeyInformation_ScoreDetails_EimInt_v47_listTable']//tr[2]"));
-                batchAndWatchListEntriesMatches.addAll(watchListEntriesMatches);
+                watchListEntriesMatches = driver.findElements(By.xpath(helperPath));
+                for (WebElement element : watchListEntriesMatches) {
+                    excludedStatuses.add(element.getText());
+                }
             }
         }
 
-        List<String> excludedStatuses = new ArrayList<>();
-        for (WebElement element : batchAndWatchListEntriesMatches) {
-            excludedStatuses.add(element.getText());
-        }
         return excludedStatuses;
     }
 
