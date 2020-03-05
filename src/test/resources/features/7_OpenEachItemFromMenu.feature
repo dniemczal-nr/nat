@@ -25,7 +25,7 @@ Feature: 7 Open each item from menu
       | My Work->My Alerts->My Active Alerts                                      | EIM: My Alerts                                    |
       | My Work->My Alerts->Create Alert                                          | EIM: Create Alert                                 |
       | My Work->Get Next Alert                                                   |                                                   |
-      | My Work->Get Next TF Alert                                                | EIM: Alert:                                       |
+      | My Work->Get Next TF Alert                                                |                                                   |
       | My Work->My Cases->My Active Cases                                        | EIM: My Cases                                     |
       | My Work->My Cases->Create Case                                            | EIM: Create Case                                  |
       | My Work->My Minor Groups->My Minor Groups                                 | EIM: My Minor Groups                              |
@@ -202,7 +202,7 @@ Feature: 7 Open each item from menu
 
       | Scenario Manager - Correspondent Banking->Scenario Manager                | Configurations                                    |
 #      | Scenario Manager - Correspondent Banking->Scenario Manager Java Application   |                                                   |
-      | Scenario Manager - Correspondent Banking->Shared List Management          | CDD - Rescore All                                 |
+      | Scenario Manager - Correspondent Banking->Shared List Management          | AML - Correspondent Banking Configurations        |
       | Scenario Manager - Correspondent Banking->Refresh                         | Refresh AML - Correspondent Banking Configuration |
 
       | Services Manager->Services Configuration                                  | Services Manager                                  |

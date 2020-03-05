@@ -19,7 +19,6 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
@@ -221,9 +220,13 @@ public class StepDefs {
     public void iAssertThatTheTitleOfThePageContains(String title) {
         Utils utils = new Utils();
         if (!title.equals("")) {
+            await()
+                    .atMost(30, TimeUnit.SECONDS)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(5, TimeUnit.SECONDS)
+                    .until(() -> !commonNetRevealPage.getHeader().getText().isEmpty());
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
-        } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
-                || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
+        } else if (utils.isElementPresent(commonNetRevealPage.getHeader())) {
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else {
             mainMenuPage.closeMenu();

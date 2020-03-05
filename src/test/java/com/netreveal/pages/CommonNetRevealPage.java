@@ -4,19 +4,13 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
-    private static final String sHeaderId = "main-content";
-    private static final String sAlternativeHeaderId = "content";
 
-    @FindBy(id = sHeaderId)
+    @FindBy(xpath = "//h1[contains(@id, \"content\")]")
     private WebElement header;
-
-    @FindBy(id = sAlternativeHeaderId)
-    private WebElement alternativeHeader;
 
     @FindBy(id = "screenId")
     private WebElement footer;
@@ -37,19 +31,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
-    public String getsHeaderId() {
-        return sHeaderId;
-    }
-
-    public String getsAlternativeHeaderId() {
-        return sAlternativeHeaderId;
-    }
-
     public WebElement getHeader() {
-        if (utils.isElementPresent(By.id(sHeaderId))) {
+        if (utils.isElementPresent(header)) {
             return header;
-        } else if (utils.isElementPresent(By.id(sAlternativeHeaderId))) {
-            return alternativeHeader;
         } else {
             return null;
         }
