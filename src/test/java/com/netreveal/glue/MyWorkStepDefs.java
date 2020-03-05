@@ -81,7 +81,7 @@ public class MyWorkStepDefs {
     public void iAssertThatDropdownContainsOptionWithTextOnMyAlertsPage(DataTable dataTable) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        assertThat(myAlertsPage.checkIfDropdownContainsOption(list)).isTrue();
+        myAlertsPage.checkIfDropdownsContainOptions(list);
     }
 
     @When("^I select \"(.*)\" view on My Alerts page$")
@@ -98,8 +98,8 @@ public class MyWorkStepDefs {
                 databaseOperations.getOrgUnitsAssignedToUser())).isTrue();
     }
 
-    @Then("^I assert that fields on My Alerts page are:$")
-    public void iAssertThatFieldsOnMyAlertsPageAre(DataTable dataTable) {
+    @Then("^I assert that following fields on My Alerts page are present:$")
+    public void iAssertThatFollowingFieldsOnMyAlertsPageArePresent(DataTable dataTable) {
         List<String> listOfFields = dataTable.asList(String.class);
         assertThat(myAlertsPage.checkIfPageContainsFields(listOfFields)).isTrue();
     }
