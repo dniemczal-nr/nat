@@ -9,6 +9,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.*;
 
@@ -57,11 +58,11 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "home.services:send_test_message")
     private WebElement sendTestMessage;
 
-    private static final String sMainMenuButtonIdString = "dd-trigger";
-    @FindBy(id = sMainMenuButtonIdString)
+    private static final String sMainMenuButtonCSSString = "div#menu-trigger";
+    @FindBy(css = sMainMenuButtonCSSString)
     private WebElement mainMenuButton;
 
-    @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
+    @FindBy(xpath = "//span[@class=\'headerMenuTitle\']")
     private WebElement mainMenuHeader;
 
     protected Waits waits = new Waits();
@@ -74,10 +75,11 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public void goToMainMenuSection() {
         waits.waitForElementToBeClickable(mainMenuButton);
         new Actions(driver)
-                .moveToElement(driver.findElement(By.id(sMainMenuButtonIdString)))
+                .moveToElement(driver.findElement(By.cssSelector(sMainMenuButtonCSSString)))
                 .click()
                 .build().perform();
-        waits.waitForElementVisibility(mainMenuHeader);
+        //waits.waitForElementVisibility(mainMenuHeader);
+        wait.until(ExpectedConditions.attributeContains(mainMenuButton, "class", "cs-menutrigger active"));
     }
 
     public LoginPage clickOnLogout() {
