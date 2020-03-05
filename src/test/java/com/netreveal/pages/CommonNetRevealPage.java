@@ -21,6 +21,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(name = "FTS_SEARCH_TEXT")
     private WebElement ftsSearchTextBox;
 
+    @FindBy(xpath = "//div[contains(@class,\"error\")]")
+    private WebElement error;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     public Utils utils = new Utils();
@@ -46,6 +49,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement getFtsSearchTextBox() {
         waits.waitForElementToBeClickable(ftsSearchTextBox);
         return ftsSearchTextBox;
+    }
+
+    public WebElement getError() {
+        return error;
     }
 
     public void searchUsingFreeTextSearch(String name) {

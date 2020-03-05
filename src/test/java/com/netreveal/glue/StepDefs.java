@@ -232,6 +232,7 @@ public class StepDefs {
             mainMenuPage.closeMenu();
             assertThat((commonNetRevealPage.getFooter().getText()).contains("NRK-HOM"));
         }
+        assertThat(utils.isElementPresent(commonNetRevealPage.getError())).isFalse();
     }
 
     @When("^I search for \"(.*)\" using free text search$")
