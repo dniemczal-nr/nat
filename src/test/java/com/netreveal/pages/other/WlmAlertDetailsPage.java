@@ -411,5 +411,4 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         WebElement keyActionButton = driver.findElement(By.xpath(actionButtonsXpath));
         keyActionButton.click();
     }
-
 }
