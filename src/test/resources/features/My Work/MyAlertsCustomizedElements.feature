@@ -28,6 +28,6 @@ Feature: Changes on the screen My Active Alerts
       | Type/Sub-Type               | AML - Insurance |
       | Link alert(s) to a new case | AML - Insurance |
     When I select "Insurance" view on My Alerts page
-    Then I assert that fields on My Alerts page are:
+    Then I assert that following fields on My Alerts page are present:
       | Policy ID:          |
       | Policy Holder Name: |

@@ -98,8 +98,8 @@ public class MyWorkStepDefs {
                 databaseOperations.getOrgUnitsAssignedToUser())).isTrue();
     }
 
-    @Then("^I assert that fields on My Alerts page are:$")
-    public void iAssertThatFieldsOnMyAlertsPageAre(DataTable dataTable) {
+    @Then("^I assert that following fields on My Alerts page are present:$")
+    public void iAssertThatFollowingFieldsOnMyAlertsPageArePresent(DataTable dataTable) {
         List<String> listOfFields = dataTable.asList(String.class);
         assertThat(myAlertsPage.checkIfPageContainsFields(listOfFields)).isTrue();
     }
