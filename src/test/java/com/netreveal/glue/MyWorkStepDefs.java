@@ -81,7 +81,7 @@ public class MyWorkStepDefs {
     public void iAssertThatDropdownContainsOptionWithTextOnMyAlertsPage(DataTable dataTable) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        assertThat(myAlertsPage.checkIfDropdownContainsOption(list)).isTrue();
+        myAlertsPage.checkIfDropdownsContainOptions(list);
     }
 
     @When("^I select \"(.*)\" view on My Alerts page$")

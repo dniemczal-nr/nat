@@ -10,6 +10,9 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.*;
+import java.util.logging.Logger;
+
+import static com.google.common.truth.Truth.assertThat;
 
 public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public static MyAlertsPage initMyAlertsPage() {
@@ -207,7 +210,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         return driver.findElements(By.xpath(listXpath));
     }
 
-    public boolean checkIfDropdownContainsOption(List<Map<String, String>> mapList) {
+    public boolean checkIfAllDropdownsContainsOption(List<Map<String, String>> mapList) {
         if (utils.isElementPresent(maximiseButton)) {
             waits.waitForElementToBeClickableAndClick(maximiseButton);
         }
@@ -256,6 +259,70 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
             }
         }
         return result;
+    }
+
+    public void checkIfDropdownsContainOptions(List<Map<String, String>> mapList) {
+        if (utils.isElementPresent(maximiseButton)) {
+            waits.waitForElementToBeClickableAndClick(maximiseButton);
+        }
+        if (utils.isElementPresent(By.xpath(
+                "//a[@id = 'INS_FilterMyAlertsDetails']/img[@src='/netreveal/imgs/plus.gif']"))) {
+            waits.waitForElementToBeClickableAndClick(coreAttributesExpander);
+        }
+
+        for (Map<String, String> aList : mapList) {
+            String dropdownName = aList.get("dropdown name");
+            String dropdownOption = aList.get("dropdown option");
+            By xpath;
+            if (dropdownOption != null) {
+                switch (dropdownName) {
+                    case "Create New Case":
+                        xpath = By.xpath("//span[contains(@id, 'CreateCase')]");
+                        List<WebElement> createNewCaseOptions = driver.findElements(xpath);
+                        List<String> createNewCaseOptionsList = new ArrayList<>();
+                        for (WebElement element : createNewCaseOptions) {
+                            createNewCaseOptionsList.add(element.getAttribute("textContent"));
+                        }
+                        System.out.println("Create New Case dropdown");
+                        assertThat(createNewCaseOptionsList).contains(dropdownOption);
+                        break;
+                    case "Create New Alert":
+                        xpath = By.xpath("//span[contains(@id, 'CreateAlert')]");
+                        List<WebElement> createNewAlertOptions = driver.findElements(xpath);
+                        List<String> createNewAlertOptionsList = new ArrayList<>();
+                        for (WebElement element : createNewAlertOptions) {
+                            createNewAlertOptionsList.add(element.getAttribute("textContent"));
+                        }
+                        System.out.println("Create New Alert dropdown");
+                        assertThat(createNewAlertOptionsList).contains(dropdownOption);
+                        break;
+                    case "Link alert(s) to a new case":
+                        xpath = By.xpath("//a[contains(@id, 'NewCaseLinkAlert')]/span[text() != '']");
+                        List<WebElement> linkAlertToNewCaseOptions = driver.findElements(xpath);
+                        List<String> linkAlertToNewCaseOptionsList = new ArrayList<>();
+                        for (WebElement element : linkAlertToNewCaseOptions) {
+                            linkAlertToNewCaseOptionsList.add(element.getAttribute("textContent"));
+                        }
+                        System.out.println("Link alert(s) to a new case dropdown");
+                        assertThat(linkAlertToNewCaseOptionsList).contains(dropdownOption);
+                        break;
+                    case "Type/Sub-Type":
+                        xpath = By.xpath("//select[@name = 'DOMAIN_ID']/option[@value != '']");
+                        List<WebElement> typeSubTypeOptions = driver.findElements(xpath);
+                        List<String> typeSubTypeOptionsList = new ArrayList<>();
+                        for (WebElement element : typeSubTypeOptions) {
+                            typeSubTypeOptionsList.add(element.getAttribute("textContent"));
+                        }
+                        System.out.println("Type/Sub-Type dropdown");
+                        assertThat(typeSubTypeOptionsList).contains(dropdownOption);
+                        break;
+                    default:
+                        Logger logger = Logger.getLogger(MyAlertsPage.class.getName());
+                        logger.info("Check if dropdown is on the cases list.");
+                        break;
+                }
+            }
+        }
     }
 
     public void chooseView(String viewType) {
