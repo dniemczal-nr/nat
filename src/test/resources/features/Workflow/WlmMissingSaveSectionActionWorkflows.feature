@@ -8,7 +8,7 @@
 @P2
 @GoldenCode
 @TESTAUTOAI-380
-@AXAGC-331
+@AXAGC-617
 
 Feature: As a CoE Alert Investigator I want to check if an action on Save section is missing
 
