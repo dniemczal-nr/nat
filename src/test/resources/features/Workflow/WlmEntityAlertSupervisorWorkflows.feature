@@ -84,7 +84,10 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Confirm" button is on WLM Alert Details page
     When I click Confirm button on WLM Alert Details page
-    Then I assert that status of the alert is "Approved" on WLM Alert Details page
+    And I fill fields To, CC, Body with example data to complete Create Email workflow
+    And I click Send button on Create Email workflow
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Approved" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
 
