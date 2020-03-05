@@ -32,11 +32,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public WebElement getHeader() {
-        if (utils.isElementPresent(header)) {
-            return header;
-        } else {
-            return null;
-        }
+        return header;
     }
 
     public WebElement getFooter() {
