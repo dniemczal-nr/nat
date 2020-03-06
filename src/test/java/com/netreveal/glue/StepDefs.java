@@ -985,7 +985,7 @@ public class StepDefs {
     }
 
     @When("^I fill fields To, CC, Body with example data to complete Create Email workflow$")
-    public void iFillFieldsToCCBodyWithExampleDataToCompleteCreateEmailWorkflow() {
+    public void iFillFieldsToCcBodyWithExampleDataToCompleteCreateEmailWorkflow() {
         createEmailPage = CreateEmailPage.initCreateEmailPage();
         createEmailPage.fillToCcAndBodyFieldsWithExampleData();
     }
@@ -993,5 +993,11 @@ public class StepDefs {
     @When("^I click Send button on Create Email workflow$")
     public void iClickSendButtonOnCreateEmailWorkflow() {
         createEmailPage.clickSendButton();
+    }
+
+    @When("^I fill fields To and CC with example data to complete Create Email workflow$")
+    public void iFillFieldsToAndCcWithExampleDataToCompleteCreateEmailWorkflow() {
+        createEmailPage = CreateEmailPage.initCreateEmailPage();
+        createEmailPage.fillToAndCcFieldsWithExampleData();
     }
 }

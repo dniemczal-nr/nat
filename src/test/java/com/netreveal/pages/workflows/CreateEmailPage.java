@@ -23,13 +23,26 @@ public class CreateEmailPage extends CommonNetRevealPage<CreateEmailPage> {
 
     public void fillToCcAndBodyFieldsWithExampleData() {
         waits.waitForElementToBeClickable(toField);
+        toField.clear();
         toField.sendKeys("centos@localhost.ld");
 
         waits.waitForElementToBeClickable(ccField);
+        ccField.clear();
         ccField.sendKeys("centos@localhost.ld");
 
         waits.waitForElementToBeClickable(bodyField);
+        bodyField.clear();
         bodyField.sendKeys("AT");
+    }
+
+    public void fillToAndCcFieldsWithExampleData() {
+        waits.waitForElementToBeClickable(toField);
+        toField.clear();
+        toField.sendKeys("centos@localhost.ld");
+
+        waits.waitForElementToBeClickable(ccField);
+        ccField.clear();
+        ccField.sendKeys("centos@localhost.ld");
     }
 
     public void clickSendButton() {
