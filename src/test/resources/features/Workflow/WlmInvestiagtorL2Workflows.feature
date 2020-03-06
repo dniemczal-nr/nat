@@ -152,7 +152,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     When I am on Main Menu
     And I am logging out
 
-  @AXAGC-Escalation-awaiting_information_referred_linkedToExistingCase
+  @AXAGC-Escalation-awaiting_information_referred_linkedToNewCase
   Scenario: As a CoE Investigator I create case to make sure that I am able to link alert to an existing case
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
@@ -169,6 +169,8 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
       | Risk              | Low                                     |
       | Case Reason       | Further Investigation on Case           |
       | Due Date          | 01/01/2025                              |
+    And I fill fields To and CC with example data to complete Create Email workflow
+    And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on Case Details page
     When I am on Main Menu
     And I am logging out
@@ -212,6 +214,8 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
       | field     | value              |
       | Case Name | Case for AXAGC-418 |
     And I select first case link on All Alerts page
+    And I fill fields To, CC, Body with example data to complete Create Email workflow
+    And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
@@ -258,6 +262,8 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
       | Due Date          | 01/08/2021                    |
+    And I fill fields To and CC with example data to complete Create Email workflow
+    And I click Send button on Create Email workflow
     Then I assert that status of the case is "Under Investigation" on Case Details page
     When I click on first alert id link on Case Details page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
