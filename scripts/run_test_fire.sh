@@ -12,12 +12,12 @@ echo " << Starting @Permission_PNC due no tag been passed"
 # -Dbrowser=firefox -DcustomBrowserImpl=com.util.FirefoxOptionsImpl -Dmaximise=true
 export $(dbus-launch)
 export NSS_USE_SHARED_DB=ENABLE
-$MVN_TEST -o clean verify -Dtags="@Sanity_PNC";
+$MVN_TEST clean verify -Dtags="@Sanity_PNC";
 else 
 echo "Run with tag passed $TAGS"
 export $(dbus-launch)
 export NSS_USE_SHARED_DB=ENABLE
-$MVN_TEST -o clean verify -Dbrowser=firefox -DcustomBrowserImpl=com.util.FirefoxOptionsImpl -Dtags=$TAGS -Dmaximise=true;
+$MVN_TEST clean verify -Dbrowser=firefox -DcustomBrowserImpl=com.util.FirefoxOptionsImpl -Dtags=$TAGS -Dmaximise=true;
 fi
 done
 echo "<< Tests End >>"
