@@ -8,11 +8,11 @@ import java.util.Map;
 
 public class User {
 
-    private static String username;
-    private static String password;
-    private static String confirmPassword;
-    private static String firstName;
-    private static String lastName;
+    private String username;
+    private String password;
+    private String confirmPassword;
+    private String firstName;
+    private String lastName;
 
     public static List<String> getGroupsList(String username) {
         List<String> userGroups = new ArrayList<>();
@@ -94,27 +94,27 @@ public class User {
         return queues;
     }
 
-    public static String getLogin() {
+    public  String getLogin() {
         return username;
     }
 
-    public static String getPassword() {
+    public  String getPassword() {
         return password;
     }
 
-    public static String getConfirmPassword() {
+    public  String getConfirmPassword() {
         return confirmPassword;
     }
 
-    public static String getFirstName() {
+    public  String getFirstName() {
         return firstName;
     }
 
-    public static String getLastName() {
+    public  String getLastName() {
         return lastName;
     }
 
-    public static void setUser(Map<String, String> map) {
+    public void setUser(Map<String, String> map) {
         for (Map.Entry<String, String> entry : map.entrySet()) {
             switch (entry.getKey()) {
                 case "Username":

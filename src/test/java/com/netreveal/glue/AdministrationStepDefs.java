@@ -20,6 +20,7 @@ public class AdministrationStepDefs {
     private Logger logger;
     private ManageSubscribersPage manageSubscribersPage;
     private UserDetailsPage userDetailsPage;
+    private User user = new User();
 
     @When("^I fill and submit fields \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\" on Create User page$")
     public void iFillAndSubmitFieldsOnCreateUserPage(
@@ -32,7 +33,7 @@ public class AdministrationStepDefs {
                 { "First Name", firstName },
                 { "Last Name", lastName },
         }).collect(Collectors.toMap(data -> data[0], data -> data[1]));
-        User.setUser(map);
+        user.setUser(map);
 
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
@@ -62,7 +63,7 @@ public class AdministrationStepDefs {
     public void iSearchForAndClickSearchButtonOnManageSubscribersPage(String username) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         if (!User.getUsersWithoutQueues().contains(username)) {
-            manageSubscribersPage.searchForUser(User.getFirstName(), User.getLastName());
+            manageSubscribersPage.searchForUser(user.getFirstName(), user.getLastName());
         } else {
             logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
