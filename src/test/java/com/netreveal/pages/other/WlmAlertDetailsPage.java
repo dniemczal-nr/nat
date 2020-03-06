@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -179,11 +180,8 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     private void processingWait() {
-        try {
-            waits.waitForElementVisibility(processingField);
-        } finally {
-            waits.waitForElementInvisibility(processingField);
-        }
+        By xpath = By.xpath("//div[contains(@id, 'interactiveListTable_processing')]");
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(xpath));
     }
 
     public void excludeAllMatches() {

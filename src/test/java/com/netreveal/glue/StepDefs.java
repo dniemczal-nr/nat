@@ -5,6 +5,7 @@ import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.other.*;
+import com.netreveal.pages.workflows.CreateEmailPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
 import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
@@ -41,6 +42,7 @@ public class StepDefs {
     private CorporateCustomerSummaryPage corporateCustomerSummaryPage;
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
+    private CreateEmailPage createEmailPage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CustomerOperationsPage customerOperationsPage;
     private DatabaseOperations databaseOperations;
@@ -985,6 +987,23 @@ public class StepDefs {
     public void iSelectStayOnThisAlertOnSelectReasonAndCommentPage() {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.selectStayOnThisAlertOption();
+    }
+
+    @When("^I fill fields To, CC, Body with example data to complete Create Email workflow$")
+    public void iFillFieldsToCcBodyWithExampleDataToCompleteCreateEmailWorkflow() {
+        createEmailPage = CreateEmailPage.initCreateEmailPage();
+        createEmailPage.fillToCcAndBodyFieldsWithExampleData();
+    }
+
+    @When("^I click Send button on Create Email workflow$")
+    public void iClickSendButtonOnCreateEmailWorkflow() {
+        createEmailPage.clickSendButton();
+    }
+
+    @When("^I fill fields To and CC with example data to complete Create Email workflow$")
+    public void iFillFieldsToAndCcWithExampleDataToCompleteCreateEmailWorkflow() {
+        createEmailPage = CreateEmailPage.initCreateEmailPage();
+        createEmailPage.fillToAndCcFieldsWithExampleData();
     }
 
     @When("^I select action \"(.*)\" on save on Select Reason and Comment page$")

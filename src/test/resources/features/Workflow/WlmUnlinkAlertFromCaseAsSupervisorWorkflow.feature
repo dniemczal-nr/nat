@@ -38,6 +38,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     And I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Link alert to new case button on WLM Alert Details page
+    And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "AT" and submit on Action Comment section
     And I provide data and execute Create New Case workflow:
       | field             | value                         |
