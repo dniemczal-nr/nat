@@ -17,12 +17,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Path;
-import java.time.LocalDate;
-import java.time.Period;
-import java.util.*;
-import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -34,6 +28,12 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.Period;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class Utils extends BasePage<Utils> {
 
@@ -84,11 +84,11 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
+    public void hoverActionForElement(WebElement element, String xpathToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
-        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
+        waits.waitForElementToBeClickable(By.xpath(xpathToWaitFor));
     }
 
     public void hoverActionForElement(WebElement element, WebElement menuElementToWaitFor) {
@@ -98,25 +98,34 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(menuElementToWaitFor);
     }
 
+    /**
+     * This method will work for navigation item with at least 2 levels. Less than that would require modification.
+     * @param menuOption
+     */
+
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
+        String xpathToLast = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
-                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                hoverActionForElement(menuElement, menuPath.get(i + 1));
+                waits.waitForElementToBeClickable(By.xpath(xpathToLast));
+
+            } else if (i == menuPath.size() - 1) { // last menu option must be clicked
+                WebElement menuElement = driver.findElement(By.xpath(xpathToLast));
+                hoverActionForElement(menuElement, xpathToLast);
+                xpathToLast += "//a[contains(.,\'" + menuPath.get(i) + "\')]";
+
+                waits.waitForElementToBeClickable(By.xpath(xpathToLast));
+                WebElement lastMenuElement = driver.findElement(By.xpath(xpathToLast));
+
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", lastMenuElement);
+                waits.waitForElementToBeClickable(lastMenuElement);
+                lastMenuElement.click();
             } else {
-                By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
-                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
-                waits.waitForElementToBeClickable(submenuItem);
-                WebElement menuElement = driver.findElement(submenuItem);
-                if (i == menuPath.size() - 1) {  // last menu option must be clicked
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-                    waits.waitForElementToBeClickable(menuElement);
-                    menuElement.click();
-                } else {
-                    hoverActionForElement(menuElement, menuPath.get(i + 1));
-                }
+                WebElement menuElement = driver.findElement(By.xpath(xpathToLast));
+                hoverActionForElement(menuElement, xpathToLast);
+                xpathToLast += "//li[contains(.,\'" + menuPath.get(i) + "\')]";
+                waits.waitForElementToBeClickable(By.xpath(xpathToLast));
             }
         }
     }

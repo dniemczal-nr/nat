@@ -340,7 +340,7 @@
                 </executions>
             </plugin>
 
-            <!--Generates htm report from json file-->
+            <!--Generates html report from json file-->
             <plugin>
                 <groupId>net.masterthought</groupId>
                 <artifactId>maven-cucumber-reporting</artifactId>
@@ -349,6 +349,9 @@
                     <execution>
                         <id>execution</id>
                         <phase>verify</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
                         <configuration>
                             <projectName>BEAST</projectName>
                             <outputDirectory>${project.build.directory}/masterthought/cucumber-reports</outputDirectory>
@@ -356,7 +359,7 @@
                             <jsonFiles>
                                 <param>**/*.json</param>
                             </jsonFiles>
-                            <checkBuildResult>true</checkBuildResult>
+                            <checkBuildResult>false</checkBuildResult>
                         </configuration>
                     </execution>
                 </executions>

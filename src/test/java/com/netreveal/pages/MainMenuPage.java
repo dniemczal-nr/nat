@@ -6,6 +6,7 @@ import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -73,12 +74,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
+        wait.until(ExpectedConditions.attributeContains(mainMenuButton, "class", "cs-menutrigger"));
         waits.waitForElementToBeClickable(mainMenuButton);
-        new Actions(driver)
-                .moveToElement(driver.findElement(By.cssSelector(sMainMenuButtonCSSString)))
-                .click()
-                .build().perform();
-        //waits.waitForElementVisibility(mainMenuHeader);
+        driver.findElement(By.cssSelector("body")).sendKeys(Keys.chord(Keys.F9));
         wait.until(ExpectedConditions.attributeContains(mainMenuButton, "class", "cs-menutrigger active"));
     }
 
@@ -100,7 +98,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         List<String> menuPath = Arrays.asList(menuItem.split("->"));
         Deque<String> stack = new ArrayDeque<>(menuPath);
         String parentText = stack.pop();
-        By parentPath = By.xpath("//li[a[text()=\"" + parentText + "\"]]");
+        By parentPath = By.xpath("//nav//li[contains(.,\"" + parentText + "\")]");
         if (!utils.isElementPresent(parentPath)) {
             return false;
         }
@@ -118,11 +116,10 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             return true;
         }
         String nextElementText = stack.pop();
-        By nextElementPath = By.xpath(".//li[a[text()=\"" + nextElementText + "\"]]");
-        if (!utils.isElementPresent(nextElementPath)) {
+        WebElement nextElement = currentElement.findElement(By.xpath("//li[contains(.,\"" + nextElementText + "\")]"));
+        if (!utils.isElementPresent(nextElement)) {
             return false;
         }
-        WebElement nextElement = currentElement.findElement(nextElementPath);
         utils.hoverActionForElement(currentElement, nextElement);
         return findChild(nextElement, stack);
     }

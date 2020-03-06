@@ -116,5 +116,9 @@ public class LoginPage extends BasePage<LoginPage> {
             throw new IllegalStateException("Login Failed");
         }
     }
+
+    public boolean isLoginButtonPresent() {
+        return utils.isElementPresent(loginButton);
+    }
 }
 

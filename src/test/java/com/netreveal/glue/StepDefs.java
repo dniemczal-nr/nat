@@ -47,6 +47,7 @@ public class StepDefs {
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
     private LoginPage loginPage;
+    private LogoutPage logoutPage;
     private MainMenuPage mainMenuPage;
     private OperationCaseDetailsPage operationCaseDetailsPage;
     private SearchCasePage searchCasePage;
@@ -65,8 +66,9 @@ public class StepDefs {
 
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.getLoginFormTitle())
-                .contains("Login");
+        assertThat(loginPage.isLoginButtonPresent());
+        //assertTrue(loginPage.getLoginFormTitle())
+        //        .contains("Login");
     }
 
     @When("^I log into NetReveal as \"(.*)\"$")
@@ -203,7 +205,8 @@ public class StepDefs {
 
     @When("^I am logging out$")
     public void iLogOut() {
-        loginPage = mainMenuPage.clickOnLogout();
+        logoutPage = LogoutPage.initLogoutPage();
+        logoutPage.logout();
     }
 
     @When("^I open menu item: \"(.*)\"$")
