@@ -563,8 +563,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(escalateAlertKeyActionButton);
     }
 
-    public void clickLinkToNewCaseButton() {
-        waits.waitForElementVisibility(linkToNewCaseButton);
+    public void clickLinkToNewCaseButton() throws InterruptedException {
+        Thread.sleep(20000);
+        //waits.waitForElementVisibility(linkToNewCaseButton);
         linkToNewCaseButton.click();
     }
 
