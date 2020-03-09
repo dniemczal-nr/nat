@@ -648,6 +648,11 @@ public class StepDefs {
         wlmAlertDetailsPage.clickCloseButton();
     }
 
+    @When("^I click \"(.*)\" button on WLM Alert Details page$")
+    public void iClickButtonOnWlmAlertDetailsPage(String keyActionButton) {
+        wlmAlertDetailsPage.clickKeyActionButton(keyActionButton);
+    }
+
     @Then("^I assert that Excluded statuses are unchanged on WLM Alert Details page$")
     public void iAssertThatExcludedStatusesAreUnchangedOnWlmAlertDetailsPage() throws Exception {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
@@ -999,5 +1004,11 @@ public class StepDefs {
     public void iFillFieldsToAndCcWithExampleDataToCompleteCreateEmailWorkflow() {
         createEmailPage = CreateEmailPage.initCreateEmailPage();
         createEmailPage.fillToAndCcFieldsWithExampleData();
+    }
+
+    @When("^I select action \"(.*)\" on save on Select Reason and Comment page$")
+    public void iSelectActionOnSaveOnSelectReasonAndCommentPage(String actionOnSave) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectActionOnSave(actionOnSave);
     }
 }

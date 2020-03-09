@@ -35,7 +35,6 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     When I log into NetReveal as "test_coe_supervisor_l1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
@@ -69,7 +68,6 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |

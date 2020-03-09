@@ -403,4 +403,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     public void clickUnlinkButton() {
         waits.waitForElementToBeClickableAndClick(unlinkButton);
     }
+
+    public void clickKeyActionButton(String buttonName) {
+        String actionButtonsXpath = "//span[contains(text(), '" + buttonName + "')]";
+        WebElement keyActionButton = driver.findElement(By.xpath(actionButtonsXpath));
+        keyActionButton.click();
+    }
 }

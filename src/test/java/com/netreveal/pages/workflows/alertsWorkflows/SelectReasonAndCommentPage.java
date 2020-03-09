@@ -74,4 +74,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     public void selectStayOnThisAlertOption() {
         waits.waitForElementToBeClickableAndClick(stayOnThisAlertRadioButton);
     }
+
+    public void selectActionOnSave(String actionOnSave) {
+        String actionOnSavePath = "//label[text() = '" + actionOnSave + "']";
+        waits.waitForElementToBeClickableAndClick(By.xpath(actionOnSavePath));
+    }
 }
