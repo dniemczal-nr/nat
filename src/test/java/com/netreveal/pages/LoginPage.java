@@ -12,28 +12,28 @@ import java.util.List;
 
 public class LoginPage extends BasePage<LoginPage> {
 
-    @FindBy(css = "#username")
+    @FindBy(xpath = "//input[contains(@name,\'username\')]")
     private WebElement usernameField;
 
-    @FindBy(css = "#password")
+    @FindBy(xpath = "//input[contains(@name,\'password\')]")
     private WebElement passwordField;
 
-    @FindBy(id = "loginButton")
+    @FindBy(xpath = "//form[contains(@name,\'loginForm\')]//button[contains(@type,\'submit\')]")
     private WebElement loginButton;
 
     @FindBy(xpath = "/html/body/h1")
     private WebElement loginFormTitle;
 
-    @FindBy(xpath = "//div[@class='warning']")
+    @FindBy(xpath = "//div[@class=\'warning\']")
     private WebElement warning;
 
-    @FindBy(xpath = ("//button[@title='Search']"))
+    @FindBy(xpath = ("//button[@title=\'Search\']"))
     private WebElement searchButton;
 
-    @FindBy(xpath = "//span[contains(text(), 'Ok')]")
+    @FindBy(xpath = "//span[contains(text(), \'Ok\')]")
     private WebElement licenceOk;
 
-    @FindBy(xpath = "//span[@class='noticetext']")
+    @FindBy(xpath = "//span[@class=\'noticetext\']")
     private WebElement licenceNoticeText;
 
     protected Waits waits = new Waits();
@@ -62,8 +62,10 @@ public class LoginPage extends BasePage<LoginPage> {
 
     private List<Thread> getLoginWaitThreads() {
         List<Thread> threads = new ArrayList<>();
-        threads.add(new Thread(() -> waits.waitForElementVisibility(By.xpath("//div[@class='warning']"), 100), "fail"));
-        threads.add(new Thread(() -> waits.waitForElementVisibility(By.xpath("//button[@title='Search']")), "success"));
+        threads.add(new Thread(() -> waits.waitForElementVisibility(By.xpath("//div[@class=\'warning\']"),
+                100), "fail"));
+        threads.add(new Thread(() -> waits.waitForElementVisibility(By.xpath("//button[@title=\'Search\']")),
+                "success"));
         threads.forEach(t -> {
             t.setUncaughtExceptionHandler((thread, ignored) -> {
             });
@@ -113,6 +115,10 @@ public class LoginPage extends BasePage<LoginPage> {
         if (!success) {
             throw new IllegalStateException("Login Failed");
         }
+    }
+
+    public boolean isLoginButtonPresent() {
+        return utils.isElementPresent(loginButton);
     }
 }
 

@@ -1,7 +1,6 @@
 #mvn clean verify -Dtags="@SanityTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealAxa
+@NetRevealAxaUs
 @NetRevealSanity
 @SanityTest
 @P1
@@ -14,6 +13,5 @@ Feature: NetReveal sanity tests
 
   Scenario: A test for NetReveal Login and Logout
     When I log into NetReveal as "admin"
-    And I am on Main Menu
     And I am logging out
     Then I am on the NetReveal LoginPage
