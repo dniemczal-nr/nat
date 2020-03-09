@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>1.37.0-Version</version>
-    <name>BEAST</name>
+    <version>1.77.0-Version</version>
+    <name>NetReveal BEAST</name>
     <description>NetReveal BEAST</description>
     <scm>
         <connection>ssh://git@10.37.0.35:7999/testautoai/bae-sbe.git</connection>
@@ -15,7 +16,7 @@
     <properties>
         <!-- Versions need to match those in Frameworkium-core -->
         <aspectj.version>1.9.2</aspectj.version>
-        <allure.version>2.13.0</allure.version>
+        <allure.version>2.7.0</allure.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
         <threads>1</threads>
         <tags>~@ignore</tags>
@@ -29,7 +30,7 @@
         <dependency>
             <groupId>com.github.frameworkium</groupId>
             <artifactId>frameworkium-core</artifactId>
-            <version>3.0.0</version>
+            <version>3.0.0-BETA1</version>
         </dependency>
         <dependency>
             <groupId>org.awaitility</groupId>
@@ -49,11 +50,6 @@
             <version>1.3.1</version>
         </dependency>
         <dependency>
-            <groupId>com.hierynomus</groupId>
-            <artifactId>sshj</artifactId>
-            <version>0.27.0</version>
-        </dependency>
-        <dependency>
             <groupId>info.cukes</groupId>
             <artifactId>cucumber-core</artifactId>
             <version>${info-cukes.version}</version>
@@ -61,6 +57,12 @@
         <dependency>
             <groupId>info.cukes</groupId>
             <artifactId>cucumber-testng</artifactId>
+            <version>${info-cukes.version}</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/info.cukes/cucumber-picocontainer -->
+        <dependency>
+            <groupId>info.cukes</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
             <version>${info-cukes.version}</version>
         </dependency>
         <dependency>
@@ -130,9 +132,9 @@
             <version>12.1.0</version>
         </dependency>
         <dependency>
-            <groupId>com.zaxxer</groupId>
-            <artifactId>HikariCP</artifactId>
-            <version>3.4.0</version>
+            <groupId>com.hierynomus</groupId>
+            <artifactId>sshj</artifactId>
+            <version>0.23.0</version>
         </dependency>
     </dependencies>
     <repositories>
@@ -166,6 +168,7 @@
                             <consoleOutput>true</consoleOutput>
                             <failsOnError>true</failsOnError>
                             <includeTestSourceDirectory>true</includeTestSourceDirectory>
+                            <excludes>**/com/util/Constants.java</excludes>
                         </configuration>
                     </execution>
                 </executions>
@@ -231,7 +234,10 @@
                     <outputXML>true</outputXML>
                     <failOnWarning>false</failOnWarning>
                     <ignoreNonCompile>true</ignoreNonCompile>
-                    <usedDependencies>io.qameta.allure:allure-cucumber-jvm</usedDependencies>
+                    <usedDependencies>
+                        <dependency>io.qameta.allure:allure-cucumber-jvm</dependency>
+                        <dependency>info.cukes:cucumber-picocontainer</dependency>
+                    </usedDependencies>
                 </configuration>
             </plugin>
 
@@ -306,7 +312,7 @@
             <plugin>
                 <groupId>net.masterthought</groupId>
                 <artifactId>maven-cucumber-reporting</artifactId>
-                <version>3.20.0</version>
+                <version>4.7.0</version>
                 <executions>
                     <execution>
                         <id>execution</id>
@@ -323,7 +329,6 @@
                             </jsonFiles>
                             <checkBuildResult>false</checkBuildResult>
                         </configuration>
-
                     </execution>
                 </executions>
             </plugin>

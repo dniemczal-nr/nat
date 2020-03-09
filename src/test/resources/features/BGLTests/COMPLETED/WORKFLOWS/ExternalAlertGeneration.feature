@@ -12,8 +12,8 @@ Feature: External Alerts - Batch Bridge
   Scenario: External alerts
     When Prepare external alerts data file
     And I start generation of external alerts
-    Then I wait for files to be processed
-    When I log into NetReveal as "admin"
+    And I wait for files to be processed
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I am on All Alerts Page and I search for proceeded External Alert
@@ -23,11 +23,11 @@ Feature: External Alerts - Batch Bridge
   Scenario: External alerts - alert properties check
     When Prepare external alerts data file
     And I start generation of external alerts
-    Then I wait for files to be processed
-    When I log into NetReveal as "admin"
+    And I wait for files to be processed
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I am on All Alerts Page and I search for proceeded External Alert
+    And I am on All Alerts Page and I search for proceeded External Alert
     Then I assert that the alert properties are correct:
       | status        | Escalated            |
       | type/sub-type | UAR - Escalated BH   |

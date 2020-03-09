@@ -2254,7 +2254,7 @@ public class StepDefs {
     }
 
     @When("^I find in database alert:$")
-    public void iFindInDatabaseAlert(DataTable dataTable) throws  Exception {
+    public void iFindInDatabaseAlert(DataTable dataTable) throws Exception {
         DatabaseConnection databaseConnection = new DatabaseConnection();
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId,
@@ -2627,11 +2627,16 @@ public class StepDefs {
     }
 
     @When("^I wait for files to be processed$")
-    public void iWaitForFilesToBeProcessed() {
-        try {
-            Thread.sleep(5 * 60 * 1000L);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+    public void iWaitForFilesToBeProcessed() throws Exception {
+        DatabaseConnection databaseConnection = new DatabaseConnection();
+        int numberOfCheck = 0;
+        while (databaseConnection.getAlertFromTheDatabase(
+                scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId)) == null && numberOfCheck < 5
+        ) {
+            Thread.sleep(60000);
+            numberOfCheck++;
+            System.out.println("I check " + numberOfCheck + "/6 time if alert is in database. "
+                    + "Check is made every 60 sec.");
         }
     }
 

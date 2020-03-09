@@ -593,5 +593,19 @@ public class DatabaseConnection {
         closeConnection();
         return dbAlertCategory;
     }
+
+    public String getAlertFromTheDatabase(String alertId) throws Exception {
+        openConnection();
+        Statement stmt = connection.createStatement();
+        String strSelect = "SELECT ALERT_IDENTIFIER FROM V_ALERT_DETAILS_AML_FORTIS"
+                + " WHERE ALERT_IDENTIFIER ='" + alertId + "'";
+        ResultSet rset = stmt.executeQuery(strSelect);
+        String dbAlertIdentifier = null;
+        while (rset.next()) {
+            dbAlertIdentifier = rset.getString("ALERT_IDENTIFIER");
+        }
+        closeConnection();
+        return dbAlertIdentifier;
+    }
 }
 
