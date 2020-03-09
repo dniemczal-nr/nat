@@ -18,7 +18,6 @@ Feature: Filtering alerts by party type on All Alerts screen
   @TESTAUTOAI-288
   Scenario: Filtering alerts by party type (Corporate and Personal) on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field      | value      |
