@@ -67,8 +67,6 @@ public class StepDefs {
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.isLoginButtonPresent());
-        //assertTrue(loginPage.getLoginFormTitle())
-        //        .contains("Login");
     }
 
     @When("^I log into NetReveal as \"(.*)\"$")

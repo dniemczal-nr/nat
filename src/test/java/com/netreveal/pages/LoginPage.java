@@ -12,13 +12,13 @@ import java.util.List;
 
 public class LoginPage extends BasePage<LoginPage> {
 
-    @FindBy(css = "input[name=\'username\']")
+    @FindBy(xpath = "//input[contains(@name,\'username\')]")
     private WebElement usernameField;
 
-    @FindBy(css = "input[name=\'password\']")
+    @FindBy(xpath = "//input[contains(@name,\'password\')]")
     private WebElement passwordField;
 
-    @FindBy(css = "form[name=\'loginForm\'] button[type=\'submit\']")
+    @FindBy(xpath = "//form[contains(@name,\'loginForm\')]//button[contains(@type,\'submit\')]")
     private WebElement loginButton;
 
     @FindBy(xpath = "/html/body/h1")

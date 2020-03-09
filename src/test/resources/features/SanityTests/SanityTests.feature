@@ -1,7 +1,6 @@
 #mvn clean verify -Dtags="@SanityTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
-@NetRevealAxa
+@NetRevealAxaUs
 @NetRevealSanity
 @SanityTest
 @P1
