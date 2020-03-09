@@ -18,7 +18,6 @@ Feature: E-mail notification workflow action
   @FromAXAWithLove
   Scenario: Checking if e-mail notification workflow action is performed successfully
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     When I provide and submit a search criteria on All Alerts page:
       | field         | value           |
       | Date From     | 01/10/2009      |
