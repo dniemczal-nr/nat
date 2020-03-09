@@ -67,14 +67,6 @@ public class SshClient {
         System.out.println(IOUtils.readFully(changePermission.getInputStream()).toString());
     }
 
-    private void runCommandOnRemoteServer(SSHClient ssh, String dir, String scriptName) throws IOException {
-        makeFileExecutable(ssh, scriptName);
-        Session session = ssh.startSession();
-        Session.Command runScript = session.exec("cd " + dir + " && nohup ./"
-                + scriptName + " &");
-        System.out.println(IOUtils.readFully(runScript.getInputStream()).toString());
-    }
-
     public void loginToRemoteServerAndRunScript(String scriptName, String dir)
             throws IOException {
         SSHClient ssh = new SSHClient();
@@ -87,5 +79,13 @@ public class SshClient {
             ssh.disconnect();
             ssh.close();
         }
+    }
+
+    private void runCommandOnRemoteServer(SSHClient ssh, String dir, String scriptName) throws IOException {
+        makeFileExecutable(ssh, scriptName);
+        Session session = ssh.startSession();
+        Session.Command runScript = session.exec("cd " + dir + " && nohup ./"
+                + scriptName + " &");
+        System.out.println(IOUtils.readFully(runScript.getInputStream()).toString());
     }
 }
