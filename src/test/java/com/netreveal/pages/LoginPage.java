@@ -30,6 +30,8 @@ public class LoginPage extends BasePage<LoginPage> {
     private Utils utils = new Utils();
 
     private void fillUsernameAndPassword(String username, String password) {
+        usernameField.clear();
+        passwordField.clear();
         usernameField.sendKeys(username);
         passwordField.sendKeys(password);
     }
@@ -48,8 +50,14 @@ public class LoginPage extends BasePage<LoginPage> {
 
     public void loginToNetReveal(String username, String password) {
         if (!(utils.isElementPresent(searchButton))) {
-            fillUsernameAndPassword(username, password);
-            loginButton.click();
+            try {
+                fillUsernameAndPassword(username, password);
+                loginButton.click();
+                waits.waitForElementVisibility(searchButton);
+            } catch (Exception e) {
+                fillUsernameAndPassword(username, password);
+                loginButton.click();
+            }
         }
     }
 }
