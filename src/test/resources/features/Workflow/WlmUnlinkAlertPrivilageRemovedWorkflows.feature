@@ -41,6 +41,7 @@ Feature: To check if privilege to unlink alert for CoE Investigator is removed
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Link to existing case button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
+    And I click Save button on Select Reason and Comment page
     And I provide and submit a search criteria on Search Case page:
       | field           | value |
       | Case Identifier | %1    |

@@ -44,8 +44,8 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
     | Escalated           | Close              | Close          | Stay on this alert | Closed L2   |
     | Referred            | Close              | Close          | Stay on this alert | Closed L2   |
     | Under Investigation | Close              | Close          | Stay on this alert | Closed L2   |
-    | Escalated           | Close              | Close          | Get Next Alert     | Escalated   |
-    | Referred            | Close              | Close          | Get Next Alert     | Escalated   |
-    | Under Investigation | Close              | Close          | Get Next Alert     | Escalated   |
+    | Escalated           | Close              | Close          | Get next alert     | Escalated   |
+    | Referred            | Close              | Close          | Get next alert     | Escalated   |
+    | Under Investigation | Close              | Close          | Get next alert     | Escalated   |
     | Escalated           | Whitelist          | Close          | Stay on this alert | Closed L2   |
-    | Under Investigation | Whitelist          | Close          | Get Next Alert     | Escalated   |
+    | Under Investigation | Whitelist          | Close          | Get next alert     | Escalated   |

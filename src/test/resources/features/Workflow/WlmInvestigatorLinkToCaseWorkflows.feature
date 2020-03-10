@@ -41,6 +41,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Link alert to new case button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
+    And I click Save button on Select Reason and Comment page
     And I provide data and execute Create New Case workflow:
       | field             | value                         |
       | Name              | Test                          |
@@ -100,6 +101,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Link to existing case button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
+    And I click Save button on Select Reason and Comment page
     And I provide and submit a search criteria on Search Case page:
       | field           | value |
       | Case Identifier | %1    |

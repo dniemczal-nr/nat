@@ -40,6 +40,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     When I click Link alert to new case button on WLM Alert Details page
     And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "AT" and submit on Action Comment section
+    And I click Save button on Select Reason and Comment page
     And I provide data and execute Create New Case workflow:
       | field             | value                         |
       | Name              | AXAGC-646-test                |
