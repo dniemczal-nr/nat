@@ -251,6 +251,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     When I click Link alert to new case button on WLM Alert Details page
     And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "test" and submit on Action Comment section
+    And I click Save button on Select Reason and Comment page
     And I provide data and execute Create New Case workflow:
       | field             | value                         |
       | Name              | Case for AXAGC-418 (new case) |
