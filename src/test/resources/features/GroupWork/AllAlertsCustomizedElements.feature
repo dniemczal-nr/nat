@@ -72,7 +72,6 @@ Feature: Tests changes on All Alerts screen
     And I assert that following sections are present on Customer Operations Personal page:
       | Search for Operations |
       | Customer Operations   |
-    And I assert that date of Operation Date is set to "-60" days from today's date on Customer Operations Personal page
     And I am providing and submitting a search criteria on Customer Operations Personal page:
       | field                       | value      |
       | Operation Date Between From | 01/01/2009 |
