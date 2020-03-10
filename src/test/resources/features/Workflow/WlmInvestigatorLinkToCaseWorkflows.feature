@@ -50,6 +50,8 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
       | Due Date          | 01/08/2021                    |
+    And I fill fields To and CC with example data to complete Create Email workflow
+    And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
@@ -70,6 +72,8 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Risk              | Low                                     |
       | Case Reason       | Further Investigation on Case           |
       | Due Date          | 01/01/2025                              |
+    And I fill fields To and CC with example data to complete Create Email workflow
+    And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on Case Details page
     When I am on Main Menu
     And I am logging out
@@ -104,6 +108,8 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | field           | value |
       | Case Identifier | %1    |
     And I select first case link on All Alerts page
+    And I fill fields To and CC with example data to complete Create Email workflow
+    And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
