@@ -528,7 +528,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I click on the section names on WLM Alerts Comparison page$")
-    public void iClickOnTheSectionNamesOnWLMAlertsComparisonPage() {
+    public void iClickOnTheSectionNamesOnWlmAlertsComparisonPage() {
         alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
         alertsComparisonPage.clickOnAllSectionNames();
     }
@@ -536,5 +536,21 @@ public class GroupWorkStepDefs {
     @Then("^I assert that there is no error message on WLM Alerts Comparison page$")
     public void iAssertThatThereIsNoErrorMessageOnWlmAlertsComparisonPage() {
         assertThat(alertsComparisonPage.getCountOfErrorMessages()).isEqualTo(0);
+    }
+
+    @Then("^I assert highlighting is working correctly for Creation Date fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForCreationDateFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForCreationDateFields();
+    }
+
+    @Then("^I assert highlighting is working correctly for Modification Date fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForModificationDateFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForModificationDateFields();
+    }
+
+    @Then("^I assert highlighting is working correctly for Incorporation Date fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForIncorporationDateFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForIncorporationDateFields();
     }
 }

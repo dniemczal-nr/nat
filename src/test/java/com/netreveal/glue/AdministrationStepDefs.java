@@ -7,6 +7,8 @@ import com.netreveal.support.User;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -78,8 +80,15 @@ public class AdministrationStepDefs {
     @Then("^I assert that \"(.*)\" user is subscribed to correct queues on Manage Subscribers page$")
     public void iAssertThatUserIsSubscribedToCorrectQueuesOnManageSubscribersPage(String username) {
         if (!User.getUsersWithoutQueues().contains(username)) {
-            assertThat(manageSubscribersPage.getSubscriptions())
-                    .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
+
+            List<String> subscriptionsList = manageSubscribersPage.getSubscriptions();
+            List<String> expectedSubscriptionsList = manageSubscribersPage.getExpectedSubscriptions(username);
+
+            Collections.sort(subscriptionsList);
+            Collections.sort(expectedSubscriptionsList);
+
+            assertThat(subscriptionsList).isEqualTo(expectedSubscriptionsList);
+
         } else {
             logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");

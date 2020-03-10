@@ -8,6 +8,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -34,6 +35,50 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     @FindBy(xpath = "//div[@id = 'AXA_GC_Alert_RightComparison']"
             + "//span[contains(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_Status_Compare ')]")
     private WebElement statusValueForRightAllAlertDetailsSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_LeftComparison']//span"
+            + "[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_CreationDate')]")
+    private WebElement creationDateFromLeftSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_RightComparison']//span"
+            + "[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_CreationDate')]")
+    private WebElement creationDateFromRightSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_LeftComparison']//span"
+            + "[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_CreationDate')]/span")
+    private WebElement creationDateFromLeftSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_RightComparison']//span"
+            + "[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_CreationDate')]/span")
+    private WebElement creationDateFromRightSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_LeftComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_ModificationDate_Compare ')]")
+    private WebElement modificationDateFromLeftSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_RightComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_ModificationDate_Compare ')]")
+    private WebElement modificationDateFromRightSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_LeftComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_ModificationDate_Compare ')]/span")
+    private WebElement modificationDateFromLeftSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_RightComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_ModificationDate_Compare ')]/span")
+    private WebElement modificationDateFromRightSectionHighlighted;
+
+    @FindBy(xpath = "")
+    private WebElement incorporationDateFromLeftSection;
+
+    @FindBy(xpath = "")
+    private WebElement incorporationDateFromRightSection;
+
+    @FindBy(xpath = "")
+    private WebElement incorporationDateFromLeftSectionHighlighted;
+
+    @FindBy(xpath = "")
+    private WebElement incorporationDateFromRightSectionHighlighted;
 
     public boolean areDuplicatedSectionsPresent(List<String> sectionsList) {
         boolean result = true;
@@ -171,5 +216,63 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     public int getCountOfErrorMessages() {
         By xpath = By.xpath("//div[@class = 'error']");
         return driver.findElements(xpath).size();
+    }
+
+    public void isHighlightingWorkingCorrectlyForCreationDateFields() {
+        String checkedFields = "Creation Date";
+        if (utils.isElementPresent(creationDateFromLeftSectionHighlighted)) {
+            waits.waitForElementVisibility(creationDateFromRightSectionHighlighted);
+
+            checkIfFieldsHaveTheSameValueOrPrintMessageIfEmpty(creationDateFromLeftSectionHighlighted,
+                    creationDateFromRightSectionHighlighted, checkedFields);
+        } else {
+            waits.waitForElementVisibility(creationDateFromLeftSection);
+            waits.waitForElementVisibility(creationDateFromRightSection);
+
+            checkIfFieldsHaveTheSameValueOrPrintMessageIfEmpty(creationDateFromLeftSection,
+                    creationDateFromRightSection, checkedFields);
+        }
+    }
+
+    public void isHighlightingWorkingCorrectlyForModificationDateFields() {
+        String checkedFields = "Modification Date";
+        if (utils.isElementPresent(modificationDateFromLeftSectionHighlighted)) {
+            waits.waitForElementVisibility(modificationDateFromRightSectionHighlighted);
+
+            checkIfFieldsHaveTheSameValueOrPrintMessageIfEmpty(modificationDateFromLeftSectionHighlighted,
+                    modificationDateFromRightSectionHighlighted, checkedFields);
+        } else {
+            waits.waitForElementVisibility(modificationDateFromLeftSection);
+            waits.waitForElementVisibility(modificationDateFromRightSection);
+
+            checkIfFieldsHaveTheSameValueOrPrintMessageIfEmpty(modificationDateFromLeftSection,
+                    modificationDateFromRightSection, checkedFields);
+        }
+    }
+
+    private void checkIfFieldsHaveTheSameValueOrPrintMessageIfEmpty(
+            WebElement leftField, WebElement rightField, String checkedFields) {
+        if (!leftField.getText().isEmpty() && !rightField.getText().isEmpty()) {
+            assertThat(leftField.getText().equals(rightField.getText())).isFalse();
+        } else {
+            Logger logger = Logger.getLogger(AlertsComparisonPage.class.getName());
+            logger.info(checkedFields + "fields were empty. Cannot check if highlighting works properly.");
+        }
+    }
+
+    public void isHighlightingWorkingCorrectlyForIncorporationDateFields() {
+        String checkedFields = "Incorporation Date";
+        if (utils.isElementPresent(incorporationDateFromLeftSectionHighlighted)) {
+            waits.waitForElementVisibility(incorporationDateFromRightSectionHighlighted);
+
+            checkIfFieldsHaveTheSameValueOrPrintMessageIfEmpty(incorporationDateFromLeftSectionHighlighted,
+                    incorporationDateFromRightSectionHighlighted, checkedFields);
+        } else {
+            waits.waitForElementVisibility(incorporationDateFromLeftSection);
+            waits.waitForElementVisibility(incorporationDateFromRightSection);
+
+            checkIfFieldsHaveTheSameValueOrPrintMessageIfEmpty(incorporationDateFromLeftSection,
+                    incorporationDateFromRightSection, checkedFields);
+        }
     }
 }

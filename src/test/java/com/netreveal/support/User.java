@@ -78,14 +78,9 @@ public class User {
                 break;
             case "test_coe_investigator_AT":
                 queues.add("AXA GC WLM Investigator L2 Spain");
-                queues.add("AXA GC WLM Sanctions Investigator L2 Italy");
-                queues.add("AXA GC WLM Sanctions Investigator L2 AXA France (excl. CLP)");
-                queues.add("AXA GC WLM PEP Investigator L2 Spain");
-                queues.add("AXA GC WLM PEP Investigator L2 Italy");
-                queues.add("AXA GC WLM PEP Investigator L2 AXA France (excl. CLP)");
-                queues.add("AXA GC WLM Other Investigator L2 Spain");
-                queues.add("AXA GC WLM Other Investigator L2 Italy");
-                queues.add("AXA GC WLM Other Investigator L2 AXA France (excl. CLP)");
+                queues.add("AXA GC WLM Investigator L2 Italy");
+                queues.add("AXA GC WLM Investigator L2 Indonesia");
+                queues.add("AXA GC WLM Investigator L2 France (excl. CLP)");
                 break;
             default:
                 System.out.println("Invalid username or user is not supposed to have assigned queues.");

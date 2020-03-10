@@ -1,5 +1,5 @@
-#mvn clean verify -Dtags="@AXAGC-804" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AXAGC-556" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-556" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 
 @GroupWork
 @NetReveal
@@ -7,8 +7,8 @@
 @NetRevealNonSanity
 @P2
 @GoldenCode
-@TESTAUTOAI-403
-@AXAGC-804
+@TESTAUTOAI-404
+@AXAGC-556
 @draft
 @ignore
 
@@ -30,5 +30,10 @@ Feature: Tests if there are no discrepancies regarding highlighting on WLM Alert
     And I select check box for first "2" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
-    #And I assert that Creation Date fields are highlighted if they have different values on WLM Alerts Comparison page
-    #But I assert that Creation Date fields are not highlighted if they have same values on WLM Alerts Comparison page
+    And I assert highlighting is working correctly for Creation Date fields on WLM Alerts Comparison page
+    And I assert highlighting is working correctly for Modification Date fields on WLM Alerts Comparison page
+#    And I assert highlighting is working correctly for Incorporation Date fields on WLM Alerts Comparison page
+#    And I assert that highlighting is working correctly for Date of Birth fields on WLM Alerts Comparison page
+#    And I assert that highlighting is working correctly for Blacklisted fields on WLM Alerts Comparison page
+    When I am on Main Menu
+    And I am logging out
