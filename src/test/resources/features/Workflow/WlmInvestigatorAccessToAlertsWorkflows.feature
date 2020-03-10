@@ -46,6 +46,6 @@ Feature: As a CoE Alert Investigator I want to have access to alerts which shoul
       | Matches List                        |
       | Score Details                       |
       | Subject Details                     |
-      | Matching Information Section        |
+      | Watchperson Details                 |
     When I am on Main Menu
     And I am logging out

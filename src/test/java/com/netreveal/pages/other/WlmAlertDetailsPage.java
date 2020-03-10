@@ -59,8 +59,8 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "outerSectionWLM_SubjectAlertDetails_Section_EimInt_v47")
     private WebElement subjectDetailsSection;
 
-    @FindBy(id = "outerSectionWLM_AlertKeyMatchingInformation_WC_EimInt_v47")
-    private WebElement matchingInformationSection;
+    @FindBy(id = "outerSectionWLM_Compare_WPDetails_GenericList_EimInt_v47")
+    private WebElement watchpersonDetailsSection;
 
     @FindBy(id = "outerSectionWLM_AlertKeyInformation_ScoreDetails_EimInt_v47")
     private WebElement scoreDetailsSection;
@@ -346,8 +346,8 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
                 return utils.isElementPresent(keyActionsSection);
             case "Subject Details":
                 return utils.isElementPresent(subjectDetailsSection);
-            case "Matching Information Section":
-                return utils.isElementPresent(matchingInformationSection);
+            case "Watchperson Details":
+                return utils.isElementPresent(watchpersonDetailsSection);
             case "Matches List":
                 return utils.isElementPresent(matchesListSection);
             case "Score Details":
