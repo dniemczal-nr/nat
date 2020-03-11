@@ -9,16 +9,16 @@ import java.util.Map;
 
 public class SimpleSupport {
 
-    public static String getXpathForListOfElementInElement(String webElementId) {
-        return ".//table//div[@id='" + webElementId + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
-                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + webElementId
-                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
-    }
-
     private AllAlerts allAlerts;
 
     public AllAlerts getAllAlerts() {
         return allAlerts;
+    }
+
+    public static String getXpathForListOfElementInElement(String webElementId) {
+        return ".//table//div[@id='" + webElementId + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + webElementId
+                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
     }
 
     public void setAllAlerts(List<Map<String, String>> list) {
@@ -215,4 +215,34 @@ public class SimpleSupport {
         }
     }
 
+    private User user;
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(Map<String, String> map) {
+        user = new User();
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            switch (entry.getKey()) {
+                case "Username":
+                    user.setUsername(entry.getValue());
+                    break;
+                case "Password":
+                    user.setPassword(entry.getValue());
+                    break;
+                case "Confirm Password":
+                    user.setConfirmPassword(entry.getValue());
+                    break;
+                case "First Name":
+                    user.setFirstName(entry.getValue());
+                    break;
+                case "Last Name":
+                    user.setLastName(entry.getValue());
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
 }

@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubscribersPage;
 import com.netreveal.pages.other.UserDetailsPage;
+import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.User;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -21,8 +22,8 @@ public class AdministrationStepDefs {
     private CreateUserPage createUserPage;
     private Logger logger;
     private ManageSubscribersPage manageSubscribersPage;
+    private SimpleSupport simpleSupport;
     private UserDetailsPage userDetailsPage;
-    private User user = new User();
 
     @When("^I fill and submit fields \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\" on Create User page$")
     public void iFillAndSubmitFieldsOnCreateUserPage(
@@ -35,7 +36,8 @@ public class AdministrationStepDefs {
                 { "First Name", firstName },
                 { "Last Name", lastName },
         }).collect(Collectors.toMap(data -> data[0], data -> data[1]));
-        user.setUser(map);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUser(map);
 
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
@@ -65,7 +67,8 @@ public class AdministrationStepDefs {
     public void iSearchForAndClickSearchButtonOnManageSubscribersPage(String username) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         if (!User.getUsersWithoutQueues().contains(username)) {
-            manageSubscribersPage.searchForUser(user.getFirstName(), user.getLastName());
+            manageSubscribersPage.searchForUser(simpleSupport.getUser().getFirstName(),
+                    simpleSupport.getUser().getLastName());
         } else {
             logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
