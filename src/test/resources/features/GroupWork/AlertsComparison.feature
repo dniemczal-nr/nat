@@ -16,10 +16,9 @@ Feature: Tests alert comparison feature
     Given I open NetReveal Environment
 
   Scenario: Trying to compare other alerts than WLM
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field         | value           |
@@ -36,7 +35,6 @@ Feature: Tests alert comparison feature
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
@@ -52,7 +50,6 @@ Feature: Tests alert comparison feature
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
@@ -69,7 +66,6 @@ Feature: Tests alert comparison feature
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
@@ -86,7 +82,6 @@ Feature: Tests alert comparison feature
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field         | value      |
@@ -162,7 +157,7 @@ Feature: Tests alert comparison feature
       | Country Code:   |
       | Place of Birth: |
       | Source:         |
-      | Org.Unit:       |
+      | Org. Unit:      |
     And I assert that Watch List sections are containing following fields on Alerts Comparison page:
       | UID:                    |
       | Last Name:              |
@@ -203,7 +198,6 @@ Feature: Tests alert comparison feature
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field         | value      |

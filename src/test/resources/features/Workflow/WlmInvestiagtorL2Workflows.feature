@@ -169,8 +169,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
       | Risk              | Low                                     |
       | Case Reason       | Further Investigation on Case           |
       | Due Date          | 01/01/2025                              |
-    And I fill fields To and CC with example data to complete Create Email workflow
-    And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on Case Details page
     When I am on Main Menu
     And I am logging out
@@ -209,6 +207,8 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     When I click Link to existing case button on WLM Alert Details page
     And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "test" and submit on Action Comment section
+    And I click Save button on Select Reason and Comment page
+    And I click Save button on Select Reason and Comment page
     And I perform Link to existing case workflow on Select Reason And Comment page
     And I provide and submit a search criteria on Search Case page:
       | field     | value              |
@@ -253,6 +253,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     When I click Link alert to new case button on WLM Alert Details page
     And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "test" and submit on Action Comment section
+    And I click Save button on Select Reason and Comment page
     And I provide data and execute Create New Case workflow:
       | field             | value                         |
       | Name              | Case for AXAGC-418 (new case) |

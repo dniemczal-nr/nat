@@ -56,7 +56,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "outerSectionEIM_AssembleViewAlertInformation")
     private WebElement alertInformationSection;
 
-    @FindBy(id = "outerSectionWLM_AlertKeyInformation_ScoreDetails_EimInt_v47")
+    @FindBy(id = "outerSectionWLM_SubjectAlertDetails_Section_EimInt_v47")
     private WebElement subjectDetailsSection;
 
     @FindBy(id = "outerSectionWLM_Compare_WPDetails_GenericList_EimInt_v47")
@@ -402,5 +402,11 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickUnlinkButton() {
         waits.waitForElementToBeClickableAndClick(unlinkButton);
+    }
+
+    public void clickKeyActionButton(String buttonName) {
+        String actionButtonsXpath = "//span[contains(text(), '" + buttonName + "')]";
+        WebElement keyActionButton = driver.findElement(By.xpath(actionButtonsXpath));
+        keyActionButton.click();
     }
 }

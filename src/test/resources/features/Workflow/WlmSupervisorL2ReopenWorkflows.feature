@@ -17,6 +17,7 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   Scenario: As a CoE Alert Analyst I want to close alert so it can be reopened by Supervisor L1 in the next scenario
     When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu
@@ -35,7 +36,6 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     When I log into NetReveal as "test_coe_supervisor_l1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
@@ -60,6 +60,8 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     When I save alert identifier value for opened alert on WLM Alert Details page
     Then I assert that status of the alert is "New" on WLM Alert Details page
     When I click Close button on WLM Alert Details page
+    And I select Stay on this alert on Select Reason and Comment page
+    And I click Save button on Select Reason and Comment page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed" on WLM Alert Details page
     When I am on Main Menu
@@ -69,7 +71,6 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
