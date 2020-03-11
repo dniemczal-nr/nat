@@ -42,8 +42,6 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__LANGUAGE_CODE")
     private WebElement languageDropdown;
 
-    private SimpleSupport simpleSupport;
-
     public void saveCreatedUser() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
