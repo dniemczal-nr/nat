@@ -7,6 +7,7 @@
 @P1
 @Workflows
 @Screens
+
 Feature: 26 Case Details Screen
 
   Background:
