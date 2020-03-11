@@ -3,8 +3,10 @@ package com.netreveal.pages.menuItems.Administration.Authentication;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.User;
+import cucumber.api.java.ro.Si;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import sun.java2d.pipe.SpanShapeRenderer;
 
 public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
@@ -50,11 +52,11 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
     public void fillUserFields(User user) {
         waits.waitForElementVisibility(loginField);
-        user.fillTextField(loginField, simpleSupport.getUser().getUsername());
-        user.fillTextField(passwordField, simpleSupport.getUser().getPassword());
-        user.fillTextField(confirmPasswordField, simpleSupport.getUser().getConfirmPassword());
-        user.fillTextField(firstNameField, simpleSupport.getUser().getFirstName());
-        user.fillTextField(lastNameField, simpleSupport.getUser().getLastName());
+        user.fillTextField(loginField, user.getUsername());
+        user.fillTextField(passwordField, user.getPassword());
+        user.fillTextField(confirmPasswordField, user.getConfirmPassword());
+        user.fillTextField(firstNameField, user.getFirstName());
+        user.fillTextField(lastNameField, user.getLastName());
     }
 
     public void fillUserFields(
