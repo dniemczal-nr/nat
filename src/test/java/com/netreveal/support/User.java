@@ -57,7 +57,7 @@ public class User {
     public static List<String> getGroupsList(String username) {
         List<String> userGroups = new ArrayList<>();
         switch (username) {
-            case "qatestuser_AT_test":
+            case "qatestuser_AT":
                 userGroups.add("AML Investigator Report Group");
                 userGroups.add("AML SA Scenario Manager Groups");
                 userGroups.add("AML Supervisor Report Group");
