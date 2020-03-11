@@ -553,4 +553,14 @@ public class GroupWorkStepDefs {
     public void iAssertHighlightingIsWorkingCorrectlyForIncorporationDateFieldsOnWlmAlertsComparisonPage() {
         alertsComparisonPage.isHighlightingWorkingCorrectlyForIncorporationDateFields();
     }
+
+    @Then("^I assert highlighting is working correctly for Date of Birth fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForDateOfBirthFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForDateOfBirthFields();
+    }
+
+    @Then("^I assert highlighting is working correctly for Blacklisted fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForBlacklistedFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForBlacklistedFields();
+    }
 }
