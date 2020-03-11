@@ -1,18 +1,12 @@
 package com.netreveal.support;
 
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 public class User {
-
-    private String username;
-    private String password;
-    private String confirmPassword;
-    private String firstName;
-    private String lastName;
 
     public static List<String> getGroupsList(String username) {
         List<String> userGroups = new ArrayList<>();
@@ -47,7 +41,7 @@ public class User {
                 userGroups.add("CDD Supervision Group");
                 break;
             default:
-                break;
+                throw new InvalidArgumentException("Passed user is not supported.");
         }
         return userGroups;
     }
@@ -57,7 +51,6 @@ public class User {
      */
     public static List<String> getUsersWithoutQueues() {
         List<String> usersWithoutQueuesList = new ArrayList<>();
-        usersWithoutQueuesList.add("qatestuser_AT");
         usersWithoutQueuesList.add("test_coe_supervisor_l2_AT");
         usersWithoutQueuesList.add("test_entity_alert_supervisor_AT");
         usersWithoutQueuesList.add("test_cdd_supervisor_AT");
@@ -87,50 +80,6 @@ public class User {
                 break;
         }
         return queues;
-    }
-
-    public  String getLogin() {
-        return username;
-    }
-
-    public  String getPassword() {
-        return password;
-    }
-
-    public  String getConfirmPassword() {
-        return confirmPassword;
-    }
-
-    public  String getFirstName() {
-        return firstName;
-    }
-
-    public  String getLastName() {
-        return lastName;
-    }
-
-    public void setUser(Map<String, String> map) {
-        for (Map.Entry<String, String> entry : map.entrySet()) {
-            switch (entry.getKey()) {
-                case "Username":
-                    username = entry.getValue();
-                    break;
-                case "Password":
-                    password = entry.getValue();
-                    break;
-                case "Confirm Password":
-                    confirmPassword = entry.getValue();
-                    break;
-                case "First Name":
-                    firstName = entry.getValue();
-                    break;
-                case "Last Name":
-                    lastName = entry.getValue();
-                    break;
-                default:
-                    break;
-            }
-        }
     }
 
     public void fillTextField(WebElement field, String text) {

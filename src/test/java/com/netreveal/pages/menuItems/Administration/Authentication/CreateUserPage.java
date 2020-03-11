@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.Administration.Authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.User;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -41,17 +42,19 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     @FindBy(id = "base_UserCreateSection__LANGUAGE_CODE")
     private WebElement languageDropdown;
 
+    private SimpleSupport simpleSupport;
+
     public void saveCreatedUser() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void fillUserFields(User user) {
         waits.waitForElementVisibility(loginField);
-        user.fillTextField(loginField, user.getLogin());
-        user.fillTextField(passwordField, user.getPassword());
-        user.fillTextField(confirmPasswordField, user.getConfirmPassword());
-        user.fillTextField(firstNameField, user.getFirstName());
-        user.fillTextField(lastNameField, user.getLastName());
+        user.fillTextField(loginField, simpleSupport.getLogin());
+        user.fillTextField(passwordField, simpleSupport.getPassword());
+        user.fillTextField(confirmPasswordField, simpleSupport.getConfirmPassword());
+        user.fillTextField(firstNameField, simpleSupport.getFirstName());
+        user.fillTextField(lastNameField, simpleSupport.getLastName());
     }
 
     public void fillUserFields(
