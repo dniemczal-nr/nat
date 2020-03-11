@@ -1064,7 +1064,7 @@ public class StepDefs {
 
     @Then("^I assert that Case is assigned to \"(.*)\"$")
     public void iAssertThatCaseIsAssignedTo(String userName) {
-        caseDetailsPage = CaseDetailsPage.initCasedetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getAssignedToValue()).matches(userName);
     }
 
@@ -1091,21 +1091,24 @@ public class StepDefs {
         assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
     }
 
-    @When("^I go to EIM: Create Case to create a new Case:$")
-    public void iGoToEimCreateCaseToCreateANewCase(DataTable dataTable) {
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.goToCreateNewCase();
-        simpleSupport = new SimpleSupport();
+    @When("^I create a new case with the following data:$")
+    public void iCreateANewCaseWithTheFollowingData(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        SimpleSupport simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCase(list);
-        allCasesPage = AllCasesPage.initAllCasesPage();
         createCasePage = CreateCasePage.initCreateCasePage();
         createCasePage.fillCreateNewCaseFields(simpleSupport.getCreateCase());
     }
 
     @When("^In Key Actions section I click on \"(.*)\" button on Case Details screen$")
     public void inKeyActionsSectionIClickOnButtonOnCaseDetailsScreen(String actionButton) {
-        caseDetailsPage = CaseDetailsPage.initCasedetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickKeyActionButton(actionButton);
+    }
+
+    @Then("^I am on Case Details screen and I see case is in status \"(.*)\"$")
+    public void iAmOnCaseDetailsScreenAndISeeCaseIsInStatus(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getStatus()).matches(status);
     }
 }

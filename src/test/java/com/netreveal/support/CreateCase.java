@@ -8,6 +8,7 @@ public class CreateCase {
     private String description = "";
     private String orgUnit = "";
     private String typeSubType = "";
+    private String dueDate = "";
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -22,6 +23,9 @@ public class CreateCase {
                 break;
             case "Organization Unit":
                 orgUnit = value;
+                break;
+            case "Due Date":
+                dueDate = value;
                 break;
             default:
                 break;
@@ -38,6 +42,10 @@ public class CreateCase {
 
     public String getTypeSubType() {
         return Optional.ofNullable(typeSubType).orElse("");
+    }
+
+    public String getDueDate() {
+        return Optional.ofNullable(dueDate).orElse("");
     }
 
     public String getName() {
