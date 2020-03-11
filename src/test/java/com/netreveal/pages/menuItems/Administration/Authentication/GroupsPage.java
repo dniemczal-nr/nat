@@ -10,16 +10,13 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         return new GroupsPage().get();
     }
 
-    @FindBy(xpath = "//*[contains(@id,\'base_GroupList_interactiveListTable\')]")
-    private WebElement interactiveListTable;
-
-    @FindBy(xpath = "//*[contains(@id,\'base_GroupList_interactiveListTable_base_GroupName_filterCell_0\')]")
+    @FindBy(xpath = "//input[contains(@id,\'base_GroupList_interactiveListTable_base_GroupName_filterCell_0\')]")
     private WebElement searchGroupTextbox;
 
-    @FindBy(xpath = "//*[contains(@id,\'base_GroupList_interactiveListTable_processing\')]")
+    @FindBy(xpath = "//div[contains(@id,\'base_GroupList_interactiveListTable_processing\')]")
     private WebElement interactiveListTableProcessing;
 
-    @FindBy(xpath = "//*[contains(@id,\'base_GroupList_interactiveListTable\')]"
+    @FindBy(xpath = "//div[contains(@id,\'base_GroupList_interactiveListTable\')]"
             + "//tbody//td[contains(@class,\'NAME\')]//a")
     private WebElement existedGroupByGroupName;
 
@@ -30,15 +27,13 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         waits.waitForElementVisibility(existedGroupByGroupName);
     }
 
-    public GroupsDetailsPage findGroup(String groupName) {
+    public void findGroup(String groupName) {
         searchGroupByGroupName(groupName);
-        return new GroupsDetailsPage().get();
     }
 
-    public GroupsDetailsPage findAndClickGroup(String groupName) {
+    public void findAndClickGroup(String groupName) {
         searchGroupByGroupName(groupName);
         waits.waitForElementToBeClickableAndClick(existedGroupByGroupName);
-        return new GroupsDetailsPage().get();
     }
 
 }

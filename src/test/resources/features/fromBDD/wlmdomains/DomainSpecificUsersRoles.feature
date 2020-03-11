@@ -17,11 +17,11 @@ Feature: Creating Permission Roles, User groups for the WLM Domains
     And I search for the "<USER>" and click on User Page
     And I go to tab with label "Groups" on User Details page
     Then Respective "<GROUP>" should be assigned in the Member of Section of User
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I search for the "<GROUP>" and click on Group Page
     And I go to tab with label "Roles" on Group page
-    And Respective "<ROLE>" is displayed for the selected group on Roles Page
+    Then Respective "<ROLE>" is displayed for the selected group on Roles Page
 
     Examples:
       | USER     					| GROUP         									| ROLE                       	|
@@ -45,7 +45,7 @@ Feature: Creating Permission Roles, User groups for the WLM Domains
       | Data Source   | <DATA_SOURCE>          |
       | Alert Source  | <SOURCE>               |
     Then Listed alert should have "<DATA_SOURCE>" and "<SOURCE>" values in search result row on All Alerts Page
-    And I click on first alert id link on All Alerts page
+    When I click on first alert id link on All Alerts page
     And the Key Action buttons should be enabled on the Alert Details Page
 
     Examples:

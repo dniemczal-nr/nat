@@ -11,17 +11,14 @@ public class UsersPage extends CommonNetRevealPage<UsersPage> {
         return new UsersPage().get();
     }
 
-    @FindBy(xpath = "//*[contains(@id,\'base_userSearchResults_interactiveListTable\')]")
-    private WebElement interactiveListTable;
-
-    @FindBy(xpath = "//*[contains(@id,\'base_userSearchResults_interactiveListTable_base"
+    @FindBy(xpath = "//input[contains(@id,\'base_userSearchResults_interactiveListTable_base"
             + "_Users_Login_RO_filterCell_0\')]")
     private WebElement searchUsersLoginTextbox;
 
-    @FindBy(xpath = "//*[contains(@id,\'base_userSearchResults_interactiveListTable_processing\')]")
+    @FindBy(xpath = "//div[contains(@id,\'base_userSearchResults_interactiveListTable_processing\')]")
     private WebElement interactiveListTableProcessing;
 
-    @FindBy(xpath = "//*[contains(@id,\'base_userSearchResults_interactiveListTable\')]"
+    @FindBy(xpath = "//div[contains(@id,\'base_userSearchResults_interactiveListTable\')]"
             + "//tbody//td[contains(@class,\'LOGIN\')]//a")
     private WebElement existedUserByLogin;
 
@@ -32,14 +29,12 @@ public class UsersPage extends CommonNetRevealPage<UsersPage> {
         waits.waitForElementVisibility(existedUserByLogin);
     }
 
-    public UserDetailsPage findUser(String login) {
+    public void findUser(String login) {
         searchUserByLogin(login);
-        return new UserDetailsPage().get();
     }
 
-    public UserDetailsPage findAndClickOnUser(String login) {
+    public void findAndClickOnUser(String login) {
         searchUserByLogin(login);
         waits.waitForElementToBeClickableAndClick(existedUserByLogin);
-        return new UserDetailsPage().get();
     }
 }
