@@ -461,4 +461,14 @@ public class GroupWorkStepDefs {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         assertThat(allMinorGroupsPage.isAppropriateNotePresent()).isTrue();
     }
+
+    @When("^I am searching for Cases in status \"(.*)\" and assignment \"(.*)\" on All Cases Page$")
+    public void iAmSearchingForCasesInStatusAndAssignmentOnAllCasesPage(String status, String assignment) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectAssignment(assignment);
+        allCasesPage.openSupplementaryAttributesSection();
+        allCasesPage.selectStatus(status);
+        allCasesPage.clickSearch();
+
+    }
 }

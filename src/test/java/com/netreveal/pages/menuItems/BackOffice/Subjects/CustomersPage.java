@@ -160,4 +160,32 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public boolean isAlesrtIdentifierHyperlinkPresent() {
         return utils.isElementPresent(alertHyperlink);
     }
+
+    public boolean isCorrectStatusPresentInOpenAmlAlertsTab(String status) {
+        waits.waitForElementVisibility(firstAvailableAlert);
+        String path = "(//td[@class=\" STATUS_RESOURCE_KEY\"][contains(text(),'" + status + "')])[1]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isCorrectAssignmentPresentInOpenAmlAlertsTab(String assignment) {
+        String user;
+        switch (assignment.toLowerCase()) {
+            case "aml_officer":
+                user = "ISP AML Officer";
+                break;
+            case "aml_analyst":
+                user = "ISP AML Analyst";
+                break;
+            case "admin":
+                user = "admin lastname";
+                break;
+            default:
+                System.out.println("Action not found");
+                user = "error";
+                break;
+        }
+        waits.waitForElementVisibility(firstAvailableAlert);
+        String path = "(//td[@class=\" ASSIGNED_TO\"][contains(text(),'" + user + "')])[1]";
+        return utils.isElementPresent(By.xpath(path));
+    }
 }

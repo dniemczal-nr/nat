@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_08_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -12,7 +12,7 @@ Feature: Change Alert Status - Assign KA - Workflow 08
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_08
-    @AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -31,7 +31,7 @@ Feature: Change Alert Status - Assign KA - Workflow 08
 
 
   @AML_ALERT_WORKFLOW_ACTION_08
-    @AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Assign Key Action for user with permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -55,7 +55,7 @@ Feature: Change Alert Status - Assign KA - Workflow 08
 
 
   @AML_ALERT_WORKFLOW_ACTION_08
-    @AML_ALERT_WORKFLOW_ACTION_08_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_08_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

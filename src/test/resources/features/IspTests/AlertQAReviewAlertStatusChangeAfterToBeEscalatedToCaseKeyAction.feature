@@ -12,7 +12,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_10
-    @AML_ALERT_WORKFLOW_ACTION_10_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_10_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -35,7 +35,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
 
 
   @AML_ALERT_WORKFLOW_ACTION_10
-    @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -59,7 +59,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
 
 
   @AML_ALERT_WORKFLOW_ACTION_10
-    @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Kay Action for user without permissions - business role
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

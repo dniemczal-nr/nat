@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -12,7 +12,8 @@ Feature: Alert - Automation Cron Process - Workflow 24
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_24
-    @AML_ALERT_WORKFLOW_ACTION_24_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_24_WITH_PERMISSION
+  @ignore
   Scenario Outline: Checking if alert can update status after automatic cron action for users with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -26,7 +27,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
     And I select key action type: "Close as Non Suspicious"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Closed Non Suspicious"
-    And I am getting Alert ID from main content
+    And I am getting Alert ID from main content on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
@@ -52,7 +53,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
 
 
   @AML_ALERT_WORKFLOW_ACTION_24
-    @AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION
   Scenario Outline: Checking if alert can update status after automatic cron action for users without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -76,7 +77,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
 
 
   @AML_ALERT_WORKFLOW_ACTION_24
-    @AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_24_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if alert can update status after automatic cron action for users without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

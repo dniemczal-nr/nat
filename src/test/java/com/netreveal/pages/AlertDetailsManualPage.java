@@ -126,14 +126,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
-    @FindBy(xpath = "(//input[@name='checkedRow3212'])[1]")
-    private WebElement checkboxButtonOnOpenAmlAlertsSection;
-
     @FindBy(xpath = "(//input[@name='checkedRow3749'])[1]")
     private WebElement firstCheckboxButton;
 
-    @FindBy(xpath = "(//input[@name='checkedRow3212'])[2]")
-    private WebElement secondCheckboxButtonOnOpenAmlAlertsSection;
+    @FindBy(xpath = "(//input[@name='checkedRow3191'])[1]")
+    private WebElement firstCheckboxButtonOnOpenAmlAlertsSection;
 
     @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLAlertsCloseAsNonSuspiciousAML_OpenAMLALertsKey"
             + "Actions10_spanicon")
@@ -420,10 +417,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(warning);
     }
 
-    public void chooseFirstAlertCheckBox() {
-        waits.waitForElementToBeClickableAndClick(checkboxButtonOnOpenAmlAlertsSection);
-    }
-
     public void closeAlertAsNonSuspicious() {
         selectOverlapFromKeyActionTab(closeAsNonSuspiciousTab);
     }
@@ -479,8 +472,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(groupNameButton);
     }
 
-    public void chooseSecondAlertCheckBox() {
-        waits.waitForElementToBeClickableAndClick(secondCheckboxButtonOnOpenAmlAlertsSection);
+    public void chooseFirstAlertCheckBox() {
+        waits.waitForElementToBeClickableAndClick(firstCheckboxButtonOnOpenAmlAlertsSection);
     }
 
     public void assignAlertByClickinIcon() {
@@ -507,7 +500,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "aml_analyst":
                 user = "ISP AML Analyst";
                 break;
-            case "admin":
+            case "admin lastname":
                 user = "admin lastname";
                 break;
             default:
@@ -535,5 +528,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickBackButton() {
         waits.waitForElementToBeClickableAndClick(backButton);
+    }
+
+    public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) throws InterruptedException {
+        waits.waitForElementVisibility(firstAvailableAlert);
+        String path = "(//td[@class=\" ASSIGNED_TO\"][contains(text(),'" + assignment + "')])[1]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }

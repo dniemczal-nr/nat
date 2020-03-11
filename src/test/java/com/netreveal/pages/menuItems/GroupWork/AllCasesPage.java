@@ -53,6 +53,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
     private WebElement firstAvailableCase;
 
+    @FindBy(xpath = "//input[@id='EIM_SearchCase_ISP__EIM_SearchAssignedTo_3']")
+    private WebElement assignToTextArea;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -122,5 +125,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void clickOnFirstCaseName() {
         waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+    }
+
+    public void selectAssignment(String assignment) {
+        waits.waitForElementVisibility(assignToTextArea);
+        assignToTextArea.sendKeys(assignment);
     }
 }

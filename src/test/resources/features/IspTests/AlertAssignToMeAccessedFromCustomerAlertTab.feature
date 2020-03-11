@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_05_WITHOUT_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_05_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -13,7 +13,7 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_05
-    @AML_ALERT_WORKFLOW_ACTION_05_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_05_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign To Me Mass Action for user with permissions accessed from Customer page
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -24,8 +24,7 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
     And I access Open AML Alerts Tab in Alerts Tab on Customers Page
     And I assure that in Open AML Alerts Tab has at least one record on Customer Page
     And I select alert and choose icon Assign To Me (Mass Action) on Customers Page
-    And I select the first available alert on Customer Page
-    Then I assert that Alert status equals "Assigned" and Alert is assigned to "<user>"
+    Then I assert that Alert status equals "Assigned" and Alert is assigned to "<user>" in Open AML Alerts Tab on Customer Page
 
     Examples:
       | user        |
@@ -35,7 +34,7 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
 
 
   @AML_ALERT_WORKFLOW_ACTION_05
-    @AML_ALERT_WORKFLOW_ACTION_05_WITHOUT_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_05_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Assign To Me Mass Action for user without permissions accessed from Customer page - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -54,7 +53,7 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
 
 
   @AML_ALERT_WORKFLOW_ACTION_05
-    @AML_ALERT_WORKFLOW_ACTION_05_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_05_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Assign To Me Mass Action for user without permissions accessed from Customer page
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -62,7 +61,7 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
     And I am searching for all customers
     And I select the first available Customer on Customers Page
     And I access Alerts Tab on Customers Page
-    Then I assert that I can not select icon Assign  To Me (Mass Action) on Customers Page
+    Then I assert that I can not select icon Assign To Me (Mass Action) on Customers Page
 
     Examples:
       | user                    |

@@ -12,7 +12,7 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_13
-    @AML_ALERT_WORKFLOW_ACTION_13_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_13_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Reopen Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -34,7 +34,7 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
 
 
   @AML_ALERT_WORKFLOW_ACTION_13
-    @AML_ALERT_WORKFLOW_ACTION_13_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_13_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Reopen Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -60,7 +60,7 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
 
 
   @AML_ALERT_WORKFLOW_ACTION_13
-    @AML_ALERT_WORKFLOW_ACTION_13_WITHOUT_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_13_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Reopen Key Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

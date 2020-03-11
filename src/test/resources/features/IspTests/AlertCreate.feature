@@ -12,7 +12,7 @@ Feature: Create an Alert - Workflow 02
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_02
-    @AML_ALERT_WORKFLOW_ACTION_02_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_02_WITH_PERMISSION
   Scenario Outline: Check if specified user is allowed to create an alert
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -30,7 +30,7 @@ Feature: Create an Alert - Workflow 02
       | general_manager                |
 
   @AML_ALERT_WORKFLOW_ACTION_02
-    @AML_ALERT_WORKFLOW_ACTION_02_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_02_WITHOUT_PERMISSION
   Scenario Outline: Check if specified user is not allowed to create an alert
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
