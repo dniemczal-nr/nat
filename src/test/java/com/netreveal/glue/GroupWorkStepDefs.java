@@ -11,12 +11,14 @@ import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -29,6 +31,7 @@ public class GroupWorkStepDefs {
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private DatabaseOperations databaseOperations;
+    private Logger logger;
     private OperationAlertDetailsPage operationAlertDetailsPage;
     private SimpleSupport simpleSupport;
 
@@ -536,5 +539,34 @@ public class GroupWorkStepDefs {
     @Then("^I assert that there is no error message on WLM Alerts Comparison page$")
     public void iAssertThatThereIsNoErrorMessageOnWlmAlertsComparisonPage() {
         assertThat(alertsComparisonPage.getCountOfErrorMessages()).isEqualTo(0);
+    }
+
+    @Then("^Listed alert should have \"([^\"]*)\" and \"([^\"]*)\" values in search result row on All Alerts Page$")
+    public void listedAlertShouldHaveAndValuesInSearchResultRowOnAllAlertsPage(String firstValue, String secondValue) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchForAlertWithTwoGivenColumns(firstValue,secondValue);
+    }
+
+    @And("^the Key Action buttons should be enabled on the Alert Details Page$")
+    public void theKeyActionButtonsShouldBeEnabledOnTheAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.areAllKeyActionButtonsEnabled();
+    }
+
+    @And("^Select \"([^\"]*)\" does \"([^\"]*)\" the following values as an option in the dropdown$")
+    public void selectDoesTheFollowingValuesAsAnOptionInTheDropdown(String selectName, String required,
+                                                                    List<String> listOptions) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        if (required.equals("display")) {
+            assertThat(allAlertsPage.getAllOptionsFromDropdownByName(selectName))
+                    .containsAtLeastElementsIn(listOptions);
+        } else if (required.equals("not display")) {
+            assertThat(allAlertsPage.getAllOptionsFromDropdownByName(selectName))
+                    .containsNoneIn(listOptions);
+        } else {
+            logger = Logger.getLogger(GroupWorkStepDefs.class.getName());
+            logger.warning("\n\nBad value been passed for step. Please use (...) does display (...)"
+                    + "\nor (...) does not display (...) to have the proper result.\n\n");
+        }
     }
 }

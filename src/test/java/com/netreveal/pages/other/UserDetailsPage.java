@@ -15,7 +15,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         return new UserDetailsPage().get();
     }
 
-    @FindBy(xpath = "//div[contains(text(), 'Action')]")
+    @FindBy(xpath = "//div[contains(text(), \'Action\')]")
     private WebElement statusOfAction;
 
     @FindBy(id = "Save_spanicon")
@@ -24,7 +24,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(id = "base_UserDetailGroups__fromListField")
     private WebElement allGroupsList;
 
-    @FindBy(xpath = "//input[@alt = 'Move option to the right select list']")
+    @FindBy(xpath = "//input[@alt = \'Move option to the right select list\']")
     private WebElement moveToRightButton;
 
     public String isActionSuccessPresent() {
@@ -33,8 +33,8 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     }
 
     public void goToTab(String tabName) {
-        By xpath = By.xpath("//ul[contains(concat(' ',normalize-space(@class),' '),'tabs multipleTabs')]"
-                + "//a[text() = '" + tabName + "']");
+        By xpath = By.xpath("//ul[contains(concat(\' \',normalize-space(@class),\' \'),\'tabs multipleTabs\')]"
+                + "//a[text() = \'" + tabName + "\']");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 
@@ -49,7 +49,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         action.keyDown(Keys.LEFT_CONTROL);
         for (String element : listOfStrings) {
             By xpath = By.xpath(
-                    "//select[@id = 'base_UserDetailGroups__fromListField']/option[text() = '" + element + "']");
+                    "//select[@id = \'base_UserDetailGroups__fromListField\']/option[text() = \'" + element + "\']");
             waits.waitForElementToBeClickableAndClick(xpath);
         }
         action.keyUp(Keys.LEFT_CONTROL);

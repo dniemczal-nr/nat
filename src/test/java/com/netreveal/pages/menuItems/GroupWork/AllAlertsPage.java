@@ -10,10 +10,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.NoSuchElementException;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
@@ -35,17 +33,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = sBackButtonString)
     private WebElement backButton;
 
-    @FindBy(xpath = "//table[contains(@id, 'AlertsSearchResults_interactiveListTable')]")
+    @FindBy(xpath = "//table[contains(@id, \'AlertsSearchResults_interactiveListTable\')]")
     private WebElement alertsSearchResultsTable;
 
-    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
+    @FindBy(xpath = "//select[contains(@name, \'DOMAIN_ID\')]")
     private WebElement typeSubTypeDropdown;
 
-    @FindBy(id = "WLM_AlertsSearch__DOMAIN_ID")
-    private WebElement typeSubTypeDropDownSelect;
-
-    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
+    @FindBy(xpath = "//select[contains(@name, \'SOURCE_SYSTEM\')]")
     private WebElement alertSourceDropDown;
+
+    @FindBy(xpath = "//select[contains(@id, \'WLM_AlertsSearch__AT_DATASOURCE_ID\')]")
+    private WebElement dataSourceDropDown;
 
     @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
     private WebElement organizationUnitDropDown;
@@ -53,16 +51,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
     private WebElement scenarioTextbox;
 
-    @FindBy(xpath = "//a[contains(@id, 'SearchLinkedTo')]")
+    @FindBy(xpath = "//a[contains(@id, 'WLM_AlertsSearch_LinkedTo_Static')]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//a[contains(@id, 'AllAlerts_SupplementaryAttributes')]")
+    @FindBy(xpath = "//a[contains(@id, 'WLM_AlertsSearch_SupplementaryAttr_Static')]")
     private WebElement supplementaryAttributesLabel;
 
     @FindBy(id = "WLM_AlertsSearch_SupplementaryAttr_Static")
     private WebElement supplementaryAttributes;
 
-    @FindBy(xpath = "//input[contains(@id, 'SearchAlertCreatedBetween__FROM')]")
+    @FindBy(xpath = "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
     private WebElement dateFrom;
 
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
@@ -91,7 +89,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement descriptionLabel;
 
-    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__ACTIVE_FLAG')]")
+    @FindBy(xpath = "//select[contains(@name, \'ACTIVE_FLAG\')]")
     private WebElement activeFlag;
 
     @FindBy(id = "EIM_AlertsSearch__STATUS_ID")
@@ -112,8 +110,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextResultPage;
 
-    @FindBy(id = "INS_AlertsSearch__CUSTOMER_TYPE_DESC")
+    @FindBy(id = "WLM_AlertsSearch__SUBJECT_SOURCE")
     private WebElement partyTypeDropDown;
+
+    @FindBy(xpath = "//*[contains(@id,\'WLM_AlertsSearch__WLM_AlertsSearch_SubjectName\')]")
+    private WebElement subjectName;
 
     private static final String sScenarioNameFilterField =
             "EIM_AlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell_0";
@@ -172,6 +173,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
     private WebElement detailsOfTheCaseFromFirstRow;
 
+    @FindBy(xpath = "//td[contains(@class,\'ALERT_IDENTIFIER\')]//a")
+    private WebElement allAlertsResults;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -189,7 +193,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     * @param mapList - mapping list
+     * @param mapList   - mapping list
      * @param allAlerts - separate object for All Alerts
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
@@ -208,6 +212,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Alert Source":
                         waits.waitForElementVisibility(alertSourceDropDown);
                         utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+                        break;
+                    case "Data Source":
+                        waits.waitForElementVisibility(dataSourceDropDown);
+                        utils.selectElementByVisibleText(dataSourceDropDown, allAlerts.getDataSource());
                         break;
                     case "Alert ID":
                         waits.waitForElementVisibility(searchAlertId);
@@ -366,6 +374,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     /**
      *
      */
+    public void searchForAlertWithTwoGivenColumns(String firstValue, String secondValue) {
+        waits.waitForElementVisibility(allAlertsResults);
+        boolean found = false;
+        int row = 1;
+        while (!found) {
+            while (row <= 20 && !found) {
+                String path = "(//tr[contains(.,\'" + firstValue
+                        + "\')][contains(.,\'" + secondValue
+                        + "\')]/td[contains(@class,\'ALERT_IDENTIFIER\')]//a)[" + row + "]";
+                if (utils.isElementPresent(By.xpath(path))) {
+                    found = true;
+                    waits.waitForElementToBeClickable(By.xpath(path));
+                }
+                row++;
+            }
+            if (!found) {
+                nextResultPage.click();
+                row = 1;
+            }
+        }
+    }
+
+    /**
+     *
+     */
     public void openFirstAvailableAlert() {
         boolean found = false;
         int row = 1;
@@ -471,7 +504,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void expandLinkedToLabel() {
-        if (!partyTypeDropDown.isDisplayed()) {
+        if (!subjectName.isDisplayed()) {
             linkedToLabel.click();
         }
     }
@@ -481,11 +514,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillTypeSubType(String type) {
-        if (!typeSubTypeDropDownSelect.isDisplayed()) {
+        if (!typeSubTypeDropdown.isDisplayed()) {
             supplementaryAttributes.click();
         }
-        waits.waitForElementVisibility(typeSubTypeDropDownSelect);
-        utils.selectElementByVisibleText(typeSubTypeDropDownSelect, type);
+        waits.waitForElementVisibility(typeSubTypeDropdown);
+        utils.selectElementByVisibleText(typeSubTypeDropdown, type);
     }
 
     public String theAlertStatusIs(String id) throws Exception {
@@ -629,6 +662,22 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             throw new NoSuchElementException();
         }
         return result;
+    }
+
+    public List<String> getAllOptionsFromDropdownByName(String dropdownName) {
+        expandSupplementaryAttributesLabel();
+        expandLinkedToLabel();
+        String xpath = "//td[span[contains(.,\'"
+                + dropdownName + "\')]]//select";
+        return selectToListOfValues(driver.findElement(By.xpath(xpath)));
+    }
+
+    private List<String> selectToListOfValues(WebElement element) {
+        waits.waitForElementVisibility(element);
+        List<WebElement> selectOptions = new Select(element).getOptions();
+        return selectOptions.stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
     }
 
     public boolean checkIfPageContainsFields(List<String> listOfFields) {

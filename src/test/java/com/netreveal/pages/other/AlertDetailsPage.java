@@ -112,24 +112,27 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(id = "INS_AlertSubjectDetailsINS_AlertSubjectOperations5_spanicon")
     private WebElement operationsButton;
 
-    @FindBy(xpath = "(//tr[@role = 'row' and (contains(@class, 'odd'))])[1]")
+    @FindBy(xpath = "(//tr[@role = \'row\' and (contains(@class, \'odd\'))])[1]")
     private WebElement firstRowOfAlertScoreTable;
 
-    @FindBy(xpath = "//table[@id = 'INS_SMAlertCustomerPolicies_v46_listTable']/tbody/descendant::tr"
-            + "[contains(@id, 'INS_SMAlertCustomerPolicies')]")
+    @FindBy(xpath = "//table[@id = \'INS_SMAlertCustomerPolicies_v46_listTable\']/tbody/descendant::tr"
+            + "[contains(@id, \'INS_SMAlertCustomerPolicies\')]")
     private WebElement firstRowOfCustomerPoliciesTable;
 
-    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'DATASOURCE_RECORD_REF_ID']/a")
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = \'DATASOURCE_RECORD_REF_ID\']/a")
     private WebElement operationIdColumnHyperlink;
 
-    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'POLICY_SOURCE_REF_ID']/a")
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = \'POLICY_SOURCE_REF_ID\']/a")
     private WebElement policyIdColumnHyperlink;
 
-    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'POLICY_HOLDER_NAME']")
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = \'POLICY_HOLDER_NAME\']")
     private WebElement policyNameColumn;
 
-    @FindBy(xpath = "//tr/td[normalize-space(@class) = 'PROFILE_VIEWER']")
+    @FindBy(xpath = "//tr/td[normalize-space(@class) = \'PROFILE_VIEWER\']")
     private WebElement policyViewerColumn;
+
+    @FindBy(xpath = "//form[contains(@name,\'WLM_BatchAlertDetails_KeyActions_EimIntForm\')]//a")
+    private List<WebElement> listOfKeyActions;
 
     public String getUpdatedByValue() {
         return updatedBy.getText();
@@ -431,5 +434,15 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public boolean isOperationButtonPresent() {
         return utils.isElementPresent(operationsButton);
+    }
+
+    public boolean areAllKeyActionButtonsEnabled() {
+        for (WebElement element : listOfKeyActions) {
+            if (element.getClass().toString().contains("disabled")) {
+                logger.error("Key Action " + element.getText() + " is disabled;");
+                return false;
+            }
+        }
+        return true;
     }
 }

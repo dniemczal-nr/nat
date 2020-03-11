@@ -280,6 +280,54 @@ public class Config {
         return getProperty(sUserDataTestEntityAlertSupervisorPassword, false);
     }
 
+    public static String getUserTFInvestigatorUserName() {
+        return getProperty(sUserTFInvestigatorUserName,false);
+    }
+
+    public static String getUserTFInvestigatorPassword() {
+        return getProperty(sUserTFInvestigatorPassword,false);
+    }
+
+    public static String getUserTFSeniorInvestigatorUserName() {
+        return getProperty(sUserTFSeniorInvestigatorUserName,false);
+    }
+
+    public static String getUserTFSeniorInvestigatorPassword() {
+        return getProperty(sUserTFSeniorInvestigatorPassword,false);
+    }
+
+    public static String getUserTFSupervisorUserName() {
+        return getProperty(sUserTFSupervisorUserName,false);
+    }
+
+    public static String getSanPepInvestigatorUserName() {
+        return getProperty(sSanPepInvestigatorUserName,false);
+    }
+
+    public static String getSanPepInvestigatorPassword() {
+        return getProperty(sSanPepInvestigatorPassword,false);
+    }
+
+    public static String getSanPepSeniorInvestigatorUserName() {
+        return getProperty(sSanPepSeniorInvestigatorUserName,false);
+    }
+
+    public static String getSanPepSeniorInvestigatorPassword() {
+        return getProperty(sSanPepSeniorInvestigatorPassword,false);
+    }
+
+    public static String getSanPepSupervisorUserName() {
+        return getProperty(sSanPepSupervisorUserName,false);
+    }
+
+    public static String getSanPepSupervisorInvestigatorPassword() {
+        return getProperty(sSanPepSupervisorInvestigatorPassword,false);
+    }
+
+    public static String getUserTFSupervisorPassword() {
+        return getProperty(sUserTFSupervisorPassword,false);
+    }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }

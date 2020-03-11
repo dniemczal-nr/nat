@@ -1,9 +1,14 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
+import com.netreveal.pages.menuItems.Administration.Authentication.GroupsPage;
+import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
 import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubscribersPage;
+import com.netreveal.pages.other.GroupsDetailsPage;
+import com.netreveal.pages.other.GroupsRolesPage;
 import com.netreveal.pages.other.UserDetailsPage;
 import com.netreveal.support.User;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
@@ -17,8 +22,12 @@ import static com.google.common.truth.Truth.assertThat;
 public class AdministrationStepDefs {
 
     private CreateUserPage createUserPage;
+    private GroupsDetailsPage groupsDetailsPage;
+    private GroupsPage groupsPage;
+    private GroupsRolesPage groupsRolesPage;
     private Logger logger;
     private ManageSubscribersPage manageSubscribersPage;
+    private UsersPage usersPage;
     private UserDetailsPage userDetailsPage;
 
     @When("^I fill and submit fields \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\" on Create User page$")
@@ -50,6 +59,7 @@ public class AdministrationStepDefs {
 
     @When("^I go to tab with label \"(.*)\" on User Details page$")
     public void iGoToTabWithLabelOnUserDetailsPage(String tabName) {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
         userDetailsPage.goToTab(tabName);
     }
 
@@ -83,5 +93,35 @@ public class AdministrationStepDefs {
             logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
+    }
+
+    @And("^I search for the \"([^\"]*)\" and click on User Page$")
+    public void iSearchForTheAndClickOnUserPage(String userName) {
+        usersPage = UsersPage.initUserPage();
+        usersPage.findAndClickOnUser(userName);
+    }
+
+    @And("^I go to tab with label \"([^\"]*)\" on Group page$")
+    public void iGoToTabWithLabelOnGroupPage(String groupTab) {
+        groupsDetailsPage = GroupsDetailsPage.initGroupsDetailsPage();
+        groupsDetailsPage.goToTab(groupTab);
+    }
+
+    @And("^I search for the \"([^\"]*)\" and click on Group Page$")
+    public void iSearchForTheAndClickOnGroupPage(String groupName) {
+        groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.findAndClickGroup(groupName);
+    }
+
+    @Then("^Respective \"([^\"]*)\" should be assigned in the Member of Section of User$")
+    public void respectiveShouldBeAssignedInTheMemberOfSectionOfUser(String group) {
+        groupsDetailsPage = GroupsDetailsPage.initGroupsDetailsPage();
+        assertThat(groupsDetailsPage.isMemberOfGroup(group));
+    }
+
+    @And("^Respective \"([^\"]*)\" is displayed for the selected group on Roles Page$")
+    public void respectiveIsDisplayedForTheSelectedGroupOnRolesPage(String role) {
+        groupsRolesPage = GroupsRolesPage.initGroupRolesPage();
+        assertThat(groupsRolesPage.findRole(role));
     }
 }
