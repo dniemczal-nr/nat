@@ -24,7 +24,7 @@ Feature: Change Case Status - Reopen KA - Workflow 10
     Then I assert that Case status is "Under Investigation" on Case Details Page
 
     Examples:
-      | user        | status                     |assignment       |
+      | user        | status                     | assignment      |
       | admin       | Proposed as Suspicious     |                 |
       | admin       | Proposed as Not Suspicious |                 |
       | aml_officer | Proposed as Suspicious     |                 |
