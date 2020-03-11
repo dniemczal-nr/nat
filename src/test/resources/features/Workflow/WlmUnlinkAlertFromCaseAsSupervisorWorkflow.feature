@@ -50,6 +50,8 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
       | Due Date          | 01/08/2021                    |
+    And I fill fields To and CC with example data to complete Create Email workflow
+    And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
     And I am logging out
