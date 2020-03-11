@@ -67,7 +67,8 @@ public class AdministrationStepDefs {
     public void iSearchForAndClickSearchButtonOnManageSubscribersPage(String username) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         if (!User.getUsersWithoutQueues().contains(username)) {
-            manageSubscribersPage.searchForUser(simpleSupport.getFirstName(), simpleSupport.getLastName());
+            manageSubscribersPage.searchForUser(simpleSupport.getUser().getFirstName(),
+                    simpleSupport.getUser().getLastName());
         } else {
             logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");

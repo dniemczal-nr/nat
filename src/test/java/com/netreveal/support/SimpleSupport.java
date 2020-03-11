@@ -10,31 +10,6 @@ import java.util.Map;
 public class SimpleSupport {
 
     private AllAlerts allAlerts;
-    private String username;
-    private String password;
-    private String confirmPassword;
-    private String firstName;
-    private String lastName;
-
-    public String getLogin() {
-        return username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public String getConfirmPassword() {
-        return confirmPassword;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
 
     public AllAlerts getAllAlerts() {
         return allAlerts;
@@ -240,23 +215,30 @@ public class SimpleSupport {
         }
     }
 
+    private User user;
+
+    public User getUser() {
+        return user;
+    }
+
     public void setUser(Map<String, String> map) {
+        user = new User();
         for (Map.Entry<String, String> entry : map.entrySet()) {
             switch (entry.getKey()) {
                 case "Username":
-                    username = entry.getValue();
+                    user.setUsername(entry.getValue());
                     break;
                 case "Password":
-                    password = entry.getValue();
+                    user.setPassword(entry.getValue());
                     break;
                 case "Confirm Password":
-                    confirmPassword = entry.getValue();
+                    user.setConfirmPassword(entry.getValue());
                     break;
                 case "First Name":
-                    firstName = entry.getValue();
+                    user.setFirstName(entry.getValue());
                     break;
                 case "Last Name":
-                    lastName = entry.getValue();
+                    user.setLastName(entry.getValue());
                     break;
                 default:
                     break;

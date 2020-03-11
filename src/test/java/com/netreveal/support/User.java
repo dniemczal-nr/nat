@@ -8,10 +8,56 @@ import java.util.List;
 
 public class User {
 
+    private String username;
+    private String password;
+    private String confirmPassword;
+    private String firstName;
+    private String lastName;
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
     public static List<String> getGroupsList(String username) {
         List<String> userGroups = new ArrayList<>();
         switch (username) {
-            case "qatestuser_AT":
+            case "qatestuser_AT_test":
                 userGroups.add("AML Investigator Report Group");
                 userGroups.add("AML SA Scenario Manager Groups");
                 userGroups.add("AML Supervisor Report Group");
@@ -51,6 +97,7 @@ public class User {
      */
     public static List<String> getUsersWithoutQueues() {
         List<String> usersWithoutQueuesList = new ArrayList<>();
+        usersWithoutQueuesList.add("qatestuser_AT");
         usersWithoutQueuesList.add("test_coe_supervisor_l2_AT");
         usersWithoutQueuesList.add("test_entity_alert_supervisor_AT");
         usersWithoutQueuesList.add("test_cdd_supervisor_AT");
