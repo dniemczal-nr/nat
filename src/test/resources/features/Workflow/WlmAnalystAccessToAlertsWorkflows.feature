@@ -2,6 +2,7 @@
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
+@ignore
 @NetReveal
 @NetRevealAxa
 @NetRevealNonSanity
@@ -9,6 +10,8 @@
 @EnterTheDragon
 @TESTAUTOAI-320
 @AXAGC-319
+
+#nolockmodule
 
 Feature: As a CoE Alert Analyst I want to have access to alerts which should be investigated in the first place and they are not assigned to anybody
 
