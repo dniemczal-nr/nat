@@ -537,4 +537,28 @@ public class GroupWorkStepDefs {
     public void iAssertThatThereIsNoErrorMessageOnWlmAlertsComparisonPage() {
         assertThat(alertsComparisonPage.getCountOfErrorMessages()).isEqualTo(0);
     }
+
+    @When("^I search and save an alert from Qa Decisions on All Alerts page$")
+    public void iSearchAndSaveAnAlertFromQaDecisionsOnAllAlertsPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        String alertId = databaseOperations.getAlertFromQaDecisions();
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.iOpenDetailsOfAlertFetchedFromDatabase(alertId);
+        allAlertsPage.saveAlertId(alertId);
+    }
+
+    @When("^I provide \"(.*)\" comment into Comment QA Review and click on \"(.*)\" button on WLM Alert Details page$")
+    public void iProvideCommentIntoCommentQAReviewAndClickOnButton(String comment, String button) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.provideCommentAndClickPassFailButton(comment, button);
+    }
+
+    @Then("^I assert that alert has proper comment text \"(.*)\" and decision \"(.*)\" in database$")
+    public void iAssertThatAlertHasProperCommentTextAndDecisionInDatabase(String comment, String decision)
+            throws Exception {
+        databaseOperations = new DatabaseOperations();
+        String alertId = allAlertsPage.getSavedAlertId();
+        assertThat(databaseOperations.getCommentForAlertIdFromQaDecisions(alertId)).contains(comment);
+        assertThat(databaseOperations.getDecisionForAlertIdFromQaDecisions(alertId)).contains(decision);
+    }
 }

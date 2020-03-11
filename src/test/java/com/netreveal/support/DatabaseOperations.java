@@ -117,6 +117,48 @@ public class DatabaseOperations {
         return alertId;
     }
 
+    public String getAlertFromQaDecisions() throws SQLException {
+        openConnection();
+        String selectQuery = "SELECT alert_identifier FROM ALERT_HEADER "
+                + "WHERE alert_key IN (SELECT DISTINCT alert_key FROM QA_DECISIONS)";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String alertId = "";
+        while (resultSet.next()) {
+            alertId = resultSet.getString(1);
+        }
+        closeConnection();
+        return alertId;
+    }
+
+    public String getCommentForAlertIdFromQaDecisions(String alertId) throws SQLException {
+        openConnection();
+        String selectQuery = "SELECT comment_text FROM qa_decisions "
+                + "WHERE alert_key = (SELECT alert_key FROM ALERT_HEADER WHERE alert_identifier = '" + alertId + "')";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String comment = "";
+        while (resultSet.next()) {
+            comment = resultSet.getString(1);
+        }
+        closeConnection();
+        return comment;
+    }
+
+    public String getDecisionForAlertIdFromQaDecisions(String alertId) throws SQLException {
+        openConnection();
+        String selectQuery = "SELECT decision FROM qa_decisions "
+                + "WHERE alert_key = (SELECT alert_key FROM ALERT_HEADER WHERE alert_identifier = '" + alertId + "')";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String decision = "";
+        while (resultSet.next()) {
+            decision = resultSet.getString(1);
+        }
+        closeConnection();
+        return decision;
+    }
+
     public List<String> getOrgUnitsAssignedToUser() throws SQLException {
         openConnection();
         String selectQuery = ""; //TODO: pass the correct query here

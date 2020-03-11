@@ -172,6 +172,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
     private WebElement detailsOfTheCaseFromFirstRow;
 
+    @FindBy(id = "AXA_GC_QA_Review__AXA_GC_QA_Comment_Edit")
+    private WebElement commentQaReview;
+
+    @FindBy(id = "AXA_GC_QA_ReviewAXA_GC_QA_Pass2_spanicon")
+    private WebElement passQaReview;
+
+    @FindBy(id = "AXA_GC_QA_ReviewAXA_GC_QA_Fail1_spanicon")
+    private WebElement failQaReview;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -706,5 +715,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void openCaseDetailsFromFirstRow() {
         waits.waitForElementToBeClickableAndClick(detailsOfTheCaseFromFirstRow);
+    }
+
+    public void saveAlertId(String alertId) {
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertId, alertId);
+    }
+
+    public String getSavedAlertId() throws Exception {
+        return scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+    }
+
+    public void provideCommentAndClickPassFailButton(String comment, String button) {
+        waits.waitForElementVisibility(commentQaReview);
+        commentQaReview.sendKeys(comment);
+        if (button.equals("Fail")) {
+            failQaReview.click();
+        } else if (button.equals("Pass")) {
+            passQaReview.click();
+        } else {
+            logger.info("Wrong QA Review button name");
+        }
     }
 }
