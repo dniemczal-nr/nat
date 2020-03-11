@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.Administration.Authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.User;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
