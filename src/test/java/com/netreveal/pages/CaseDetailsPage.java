@@ -7,7 +7,6 @@ import org.openqa.selenium.support.FindBy;
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
     /**
-     *
      */
     public static CaseDetailsPage initCaseDetailsPage() {
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
@@ -28,7 +27,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         } else if (header.contains("EIM: WLM Case")) {
             caseDetailsPage = CaseDetailsWlmPage.initCaseDetailsWlmPage();
         } else {
-            System.out.println("Can't find case details page implementation ");
+            System.out.println("Can't find case details page implementation");
             throw new IllegalStateException();
         }
         return caseDetailsPage;
@@ -77,6 +76,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         return assignedTo.getText();
     }
 
+    /**
+     * Case status is not visible for any AML case
+     */
     public String getStatus() {
         openCaseManagementSection();
         waits.waitForElementVisibility(caseIdentifier);
@@ -86,7 +88,8 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         } else if (!closedOn.getText().isEmpty()) {
             currentStatus = "Closed";
         } else {
-            currentStatus = "";
+            System.out.println("Can't find case status. Status is not visible for any AML case!");
+            throw new IllegalStateException();
         }
         return currentStatus;
     }

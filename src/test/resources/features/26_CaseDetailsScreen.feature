@@ -6,7 +6,7 @@
 @NetRevealSanity
 @P1
 @Workflows
-
+@Screens
 Feature: 26 Case Details Screen
 
   Background:
@@ -17,8 +17,9 @@ Feature: 26 Case Details Screen
 
   @26-1
   @Sanctions&PEP
-  @Close
-  @ReOpen
+  @ActionClose
+  @ActionReOpen
+  @Positive
   Scenario: 26-1 Close and re-open Sanctions & PEP case
     When I create a new case with the following data:
       | field             | value               |
@@ -43,9 +44,10 @@ Feature: 26 Case Details Screen
 
   @26-2
   @FilteringTransactions
-  @RequestInfo
-  @InfoReceived
-  @CreateFinCenDisclosure
+  @ActionRequestInfo
+  @ActionInfoReceived
+  @ActionCreateFinCenDisclosure
+  @Positive
   Scenario: 26-2 Filtering Transactions case workflow
     When I create a new case with the following data:
       | field             | value               |
@@ -72,7 +74,8 @@ Feature: 26 Case Details Screen
 
   @26-3
   @Aml
-  @LinkToANewMinorGroup
+  @ActionLinkToANewMinorGroup
+  @Positive
   Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
     When I create a new case with the following data:
       | field             | value                     |
