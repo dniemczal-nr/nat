@@ -15,7 +15,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am on Main Menu
 
   @FromAXAWithLove
-  @TESTAUTOAI-304
+  @TestCaseId:TESTAUTOAI-304
   @AXAGC-187
   Scenario: Checking correct display of tabs, dropdowns, dates format for Policy Details screen
     When I open menu item: "Back Office->Policies"
@@ -52,7 +52,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am logging out
 
   @FromAXAWithLove
-  @TESTAUTOAI-305
+  @TestCaseId:TESTAUTOAI-305
   @AXAGC-187
   Scenario: Checking if Policy Intermediary Details is a second tab in order and if Intermediary Institution Name has a hyperlink as value
     When I open menu item: "Back Office->Policies"
@@ -78,7 +78,7 @@ Feature: Tests changes for Alert Details -> Policy Details
 
   @FromAXAWithLove
   @FistfulOfCommits
-  @TESTAUTOAI-306
+  @TestCaseId:TESTAUTOAI-306
   @AXAGC-187
   @AXAGC-303
   Scenario: Checking placement of sections, tabs. Checking if Hint field contains correct text on Policy Details page
@@ -101,7 +101,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I am logging out
 
   @FromAXAWithLove
-  @TESTAUTOAI-307
+  @TestCaseId:TESTAUTOAI-307
   @AXAGC-187
   Scenario: Checking placement order for Operations List section, presence of Policy Operations section and is Operation ID displayed as link on Policy Details Page
     When I open menu item: "Back Office->Policies"

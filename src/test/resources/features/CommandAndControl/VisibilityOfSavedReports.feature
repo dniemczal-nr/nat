@@ -12,7 +12,7 @@ Feature: Visibility of out of the box any saved reports by other user than admin
     Given I open NetReveal Environment
 
   @FromAXAWithLove
-  @TESTAUTOAI-287
+  @TestCaseId:TESTAUTOAI-287
   @AXAGC-170
   Scenario Outline: Checking if "<user>" user is able to access saved reports from "<channel>" channel on Report Builder - Saved Reports screen
     When I log into NetReveal as "<user>"

@@ -14,7 +14,7 @@ Feature: E-mail notification workflow action
     And I am on Main Menu
 
   @AXAGC-195
-  @TESTAUTOAI-286
+  @TestCaseId:TESTAUTOAI-286
   @FromAXAWithLove
   Scenario: Checking if e-mail notification workflow action is performed successfully
     When I open menu item: "Group Work->All Alerts"

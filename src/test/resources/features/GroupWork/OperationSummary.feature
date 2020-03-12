@@ -15,7 +15,7 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I am on Main Menu
 
   @FromAXAWithLove
-  @TESTAUTOAI-301
+  @TestCaseId:TESTAUTOAI-301
   @AXAGC-187
   Scenario: Check content of Operation Summary tab on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
@@ -62,8 +62,8 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I am logging out
 
   @FromAXAWithLove
-  @TESTAUTOAI-302
-  @AXAGC-187
+  @TestCaseId:TESTAUTOAI-302
+  @TestCaseId:AXAGC-187
   Scenario: Check content of Alerts tab on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -96,8 +96,8 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I am logging out
 
   @FromAXAWithLove
-  @TESTAUTOAI-303
-  @AXAGC-187
+  @TestCaseId:TESTAUTOAI-303
+  @TestCaseId:AXAGC-187
   Scenario: Check content of Cases tab on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -129,8 +129,8 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I am logging out
 
   @FistfulOfCommits
-  @TESTAUTOAI-318
-  @AXAGC-225
+  @TestCaseId:TESTAUTOAI-318
+  @TestCaseId:AXAGC-225
   Scenario: Check content of Operation Summary tab on Alert Details screen - operation summary
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

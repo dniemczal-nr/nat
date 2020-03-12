@@ -6,7 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
-@TESTAUTOAI-366
+@TestCaseId:TESTAUTOAI-366
 @AXAGC-312
 
 Feature: Check if Back/History button and switching tabs functions properly

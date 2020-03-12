@@ -8,7 +8,7 @@
 @P2
 @GoldenCode
 @AXAGC-717
-@TESTAUTOAI-391
+@TestCaseId:TESTAUTOAI-391
 
 Feature: QA Revision - checks
 

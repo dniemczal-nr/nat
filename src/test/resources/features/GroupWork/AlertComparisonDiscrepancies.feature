@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @GoldenCode
-@TESTAUTOAI-403
+@TestCaseId:TESTAUTOAI-403
 @AXAGC-804
 @draft
 @ignore

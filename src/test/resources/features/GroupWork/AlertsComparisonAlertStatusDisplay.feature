@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @GoldenCode
-@TESTAUTOAI-392
+@TestCaseId:TESTAUTOAI-392
 @AXAGC-737
 
 Feature: Tests display of alert status on WLM Alerts Comparison page
