@@ -7,10 +7,8 @@
 @NetRevealNonSanity
 @P2
 @GoldenCode
-@TESTAUTOAI-404
+@TestCaseId:@TESTAUTOAI-404
 @AXAGC-556
-@draft
-@ignore
 
 Feature: Tests if there are no discrepancies regarding highlighting on WLM Alerts Comparison Page
 

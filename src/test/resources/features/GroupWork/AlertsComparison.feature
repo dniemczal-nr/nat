@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @FistfulOfCommits
-@TESTAUTOAI-334
+@TestCaseId:TESTAUTOAI-334
 @AXAGC-34
 
 Feature: Tests alert comparison feature

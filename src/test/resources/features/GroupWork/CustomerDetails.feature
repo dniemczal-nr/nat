@@ -6,7 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
-@TESTAUTOAI-338
+@TestCaseId:TESTAUTOAI-338
 @AXAGC-473
 @ignore
 

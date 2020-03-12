@@ -208,7 +208,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "test" and submit on Action Comment section
     And I click Save button on Select Reason and Comment page
-    And I click Save button on Select Reason and Comment page
     And I perform Link to existing case workflow on Select Reason And Comment page
     And I provide and submit a search criteria on Search Case page:
       | field     | value              |
