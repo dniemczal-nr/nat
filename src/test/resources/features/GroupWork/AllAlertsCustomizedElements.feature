@@ -15,7 +15,7 @@ Feature: Tests changes on All Alerts screen
     And I am on Main Menu
 
   @FromAXAWithLove
-  @TESTAUTOAI-300
+  @TestCaseId:TESTAUTOAI-300
   @AXAGC-187
   Scenario: Check if drop downs items are added correctly on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
@@ -40,7 +40,7 @@ Feature: Tests changes on All Alerts screen
     And I am logging out
 
   @FromAXAWithLove
-  @TESTAUTOAI-316
+  @TestCaseId:TESTAUTOAI-316
   @AXAGC-187
   Scenario: Check if customer details page entered from Alert Details page has implemented changes
     When I open menu item: "Back Office->Subjects->Customers"

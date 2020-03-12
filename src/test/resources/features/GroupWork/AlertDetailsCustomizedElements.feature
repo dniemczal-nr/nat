@@ -15,7 +15,7 @@ Feature: Tests changes on Alert Details page
     And I am on Main Menu
 
   @FromAXAWithLove
-  @TESTAUTOAI-298
+  @TestCaseId:TESTAUTOAI-298
   @AXAGC-187
   Scenario: Check content of Alert Details page
     When I open menu item: "Group Work->All Alerts"

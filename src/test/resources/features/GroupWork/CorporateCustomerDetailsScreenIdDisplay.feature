@@ -6,7 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P3
-@TESTAUTOAI-381
+@TestCaseId:TESTAUTOAI-381
 @AXAGC-520
 
 Feature: Check if Corporate Customer Details screen ID is displayed correctly
