@@ -2,13 +2,14 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Logger;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -115,6 +116,8 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_RightComparison']//span[contains"
             + "(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_BlackFlag_Compare')]/span")
     private WebElement blacklistedFromRightSectionHighlighted;
+
+    private Logger logger = LogManager.getLogger(AlertsComparisonPage.class);
 
     public boolean areDuplicatedSectionsPresent(List<String> sectionsList) {
         boolean result = true;
@@ -339,7 +342,6 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
         if (!leftField.getText().equals(" ") && !rightField.getText().equals(" ")) {
             assertThat(leftField.getText().equals(rightField.getText()));
         } else {
-            Logger logger = Logger.getLogger(AlertsComparisonPage.class.getName());
             logger.info(checkedFields + "fields were empty. Cannot check if highlighting works properly.");
         }
     }
@@ -349,7 +351,6 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
         if (!leftField.getText().equals(" ") || !rightField.getText().equals(" ")) {
             assertThat(!leftField.getText().equals(rightField.getText()));
         } else {
-            Logger logger = Logger.getLogger(AlertsComparisonPage.class.getName());
             logger.info(checkedFields + "fields were empty. Cannot check if highlighting works properly.");
         }
     }

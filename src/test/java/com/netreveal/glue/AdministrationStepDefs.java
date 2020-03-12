@@ -7,11 +7,13 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.User;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Logger;
+
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -20,7 +22,7 @@ import static com.google.common.truth.Truth.assertThat;
 public class AdministrationStepDefs {
 
     private CreateUserPage createUserPage;
-    private Logger logger;
+    private Logger logger = LogManager.getLogger(AdministrationStepDefs.class);
     private ManageSubscribersPage manageSubscribersPage;
     private SimpleSupport simpleSupport;
     private UserDetailsPage userDetailsPage;
@@ -70,7 +72,6 @@ public class AdministrationStepDefs {
             manageSubscribersPage.searchForUser(simpleSupport.getUser().getFirstName(),
                     simpleSupport.getUser().getLastName());
         } else {
-            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
@@ -93,7 +94,6 @@ public class AdministrationStepDefs {
             assertThat(subscriptionsList).isEqualTo(expectedSubscriptionsList);
 
         } else {
-            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
