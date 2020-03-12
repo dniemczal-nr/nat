@@ -44,7 +44,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I provide and submit a search criteria on All Alerts page:$")
-    public void iProvideAndSubmitASearchCriteriaOnAllAlertsPage(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnAllAlertsPage(DataTable dataTable) throws Exception {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);

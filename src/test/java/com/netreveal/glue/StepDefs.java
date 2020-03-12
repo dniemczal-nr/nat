@@ -34,6 +34,7 @@ import static com.util.Config.getLoginURL;
 
 public class StepDefs {
     private AllCasesPage allCasesPage;
+    private AlertAssignPage alertAssignPage;
     private AlertAuditLogPage alertAuditLogPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
@@ -1014,5 +1015,38 @@ public class StepDefs {
     public void iSelectActionOnSaveOnSelectReasonAndCommentPage(String actionOnSave) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.selectActionOnSave(actionOnSave);
+    }
+
+    @Then("^I assert that there is no assignee for saved alert in database$")
+    public void iAssertThatThereIsNoAssigneeForSavedAlertInDatabase() throws Exception {
+        databaseOperations = new DatabaseOperations();
+        assertThat(databaseOperations.getFirstAndLastNameOfUserAssignedToAlert(
+                wlmAlertDetailsPage.getAlertIdValueFromContainer())).isEqualTo("unassigned");
+    }
+
+    @When("^I search for \"(.*)\" on Alert Assign page$")
+    public void iSearchForOnAlertAssignPage(String username) {
+        alertAssignPage = AlertAssignPage.initAlertAssignPage();
+        alertAssignPage.enterCredentials(username);
+        alertAssignPage.clickSearch();
+    }
+
+    @When("^I click on matching user credentials from first row on Alert Assign page$")
+    public void iClickOnMatchingUserCredentialsFromFirstRowOnAlertAssignPage() {
+        alertAssignPage.selectUserFromFirstRow();
+    }
+
+    @When("^I assert that alert ID from header is different than saved alert ID on WLM Alert Details page$")
+    public void iAssertThatAlertIDFromHeaderIsDifferentThanSavedAlertIdOnWlmAlertDetailsPage() throws Exception {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.getAlertIdValueFromContainer())
+                .isNotEqualTo(wlmAlertDetailsPage.getAlertIdFromHeader());
+    }
+
+    @Then("^I assert that saved alert is assigned to \"(.*)\" in database$")
+    public void iAssertThatSavedAlertIsAssignedToInDatabase(String userDetails) throws Exception {
+        databaseOperations = new DatabaseOperations();
+        assertThat(databaseOperations.getFirstAndLastNameOfUserAssignedToAlert(
+                wlmAlertDetailsPage.getAlertIdValueFromContainer())).isEqualTo(userDetails);
     }
 }

@@ -205,7 +205,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      * @param mapList - mapping list
      * @param allAlerts - separate object for All Alerts
      */
-    public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+    public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) throws Exception {
         expandSupplementaryAttributesLabel();
         expandLinkedToLabel();
         for (Map<String, String> aList : mapList) {
@@ -225,7 +225,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Alert ID":
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
-                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                        if (allAlerts.getSearchAlertId().toLowerCase().equals("saved")) {
+                            searchAlertId.sendKeys(scenarioDataContainer.getValue(alertId));
+                        } else {
+                            searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                        }
                         break;
                     case "Date From":
                         waits.waitForElementVisibility(dateFrom);
