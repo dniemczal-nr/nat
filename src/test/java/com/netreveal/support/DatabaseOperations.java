@@ -120,7 +120,8 @@ public class DatabaseOperations {
     public String getAlertFromQaDecisions() throws SQLException {
         openConnection();
         String selectQuery = "SELECT alert_identifier FROM ALERT_HEADER "
-                + "WHERE alert_key IN (SELECT DISTINCT alert_key FROM QA_DECISIONS)";
+                + "WHERE alert_key IN (SELECT DISTINCT alert_key FROM QA_DECISIONS) "
+                + "fetch first 1 rows only";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         String alertId = "";
@@ -134,7 +135,8 @@ public class DatabaseOperations {
     public String getCommentForAlertIdFromQaDecisions(String alertId) throws SQLException {
         openConnection();
         String selectQuery = "SELECT comment_text FROM qa_decisions "
-                + "WHERE alert_key = (SELECT alert_key FROM ALERT_HEADER WHERE alert_identifier = '" + alertId + "')";
+                + "WHERE alert_key = (SELECT alert_key FROM ALERT_HEADER WHERE alert_identifier = '" + alertId + "') "
+                + "fetch first 1 rows only";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         String comment = "";
@@ -148,7 +150,8 @@ public class DatabaseOperations {
     public String getDecisionForAlertIdFromQaDecisions(String alertId) throws SQLException {
         openConnection();
         String selectQuery = "SELECT decision FROM qa_decisions "
-                + "WHERE alert_key = (SELECT alert_key FROM ALERT_HEADER WHERE alert_identifier = '" + alertId + "')";
+                + "WHERE alert_key = (SELECT alert_key FROM ALERT_HEADER WHERE alert_identifier = '" + alertId + "') "
+                + "fetch first 1 rows only";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         String decision = "";

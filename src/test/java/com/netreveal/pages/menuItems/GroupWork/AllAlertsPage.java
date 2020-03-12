@@ -4,6 +4,8 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -180,6 +182,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "AXA_GC_QA_ReviewAXA_GC_QA_Fail1_spanicon")
     private WebElement failQaReview;
+
+    private Logger logger = LogManager.getLogger(AllAlertsPage.class);
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {

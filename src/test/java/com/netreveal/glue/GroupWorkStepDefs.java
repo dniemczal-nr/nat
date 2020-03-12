@@ -548,7 +548,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I provide \"(.*)\" comment into Comment QA Review and click on \"(.*)\" button on WLM Alert Details page$")
-    public void iProvideCommentIntoCommentQAReviewAndClickOnButton(String comment, String button) {
+    public void iProvideCommentIntoCommentQaReviewAndClickOnButtonOnWlmAlertDetailsPage(String comment, String button) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.provideCommentAndClickPassFailButton(comment, button);
     }
