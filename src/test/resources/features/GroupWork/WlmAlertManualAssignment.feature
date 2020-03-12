@@ -52,6 +52,6 @@ Feature: The CoE Supervisor should be able to assign manually alerts to the Anal
     And I am logging out
 
     Examples:
-      | User                  | Alert Status | User Details |
-#      | test_coe_analyst      | New | Coe Analyst_AT |
+      | User                  | Alert Status | User Details        |
+#     | test_coe_analyst      | New          | Coe Analyst_AT      |
       | test_coe_investigator | Escalated    | Coe Investigator_AT |
