@@ -2,6 +2,8 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -28,12 +30,94 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     private WebElement alertComparisonSummarySection;
 
     @FindBy(xpath = "//div[@id = 'AXA_GC_Alert_LeftComparison']"
-            + "//span[contains(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_Status_Compare ')]")
+            + "//span[contains(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_Status_Compare')]")
     private WebElement statusValueForLeftAllAlertDetailsSection;
 
     @FindBy(xpath = "//div[@id = 'AXA_GC_Alert_RightComparison']"
-            + "//span[contains(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_Status_Compare ')]")
+            + "//span[contains(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_Status_Compare')]")
     private WebElement statusValueForRightAllAlertDetailsSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_LeftComparison']//span"
+            + "[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_CreationDate')]")
+    private WebElement creationDateFromLeftSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_RightComparison']//span"
+            + "[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_CreationDate')]")
+    private WebElement creationDateFromRightSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_LeftComparison']//span"
+            + "[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_CreationDate')]/span")
+    private WebElement creationDateFromLeftSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_RightComparison']//span"
+            + "[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_CreationDate')]/span")
+    private WebElement creationDateFromRightSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_LeftComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_ModificationDate_Compare')]")
+    private WebElement modificationDateFromLeftSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_RightComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_ModificationDate_Compare')]")
+    private WebElement modificationDateFromRightSection;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_LeftComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_ModificationDate_Compare')]/span")
+    private WebElement modificationDateFromLeftSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'outerSectionAXA_GC_Alert_RightComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_AXA_GC_ModificationDate_Compare')]/span")
+    private WebElement modificationDateFromRightSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_LeftComparison']//span[contains(concat"
+            + "(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_IncorporationDate_Compare')]")
+    private WebElement incorporationDateFromLeftSection;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_RightComparison']//span[contains(concat"
+            + "(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_IncorporationDate_Compare')]")
+    private WebElement incorporationDateFromRightSection;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_LeftComparison']//span[contains(concat"
+            + "(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_IncorporationDate_Compare')]/span")
+    private WebElement incorporationDateFromLeftSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_RightComparison']//span[contains(concat"
+            + "(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_IncorporationDate_Compare')]/span")
+    private WebElement incorporationDateFromRightSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_LeftComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_dateOfBirth_Compare')]")
+    private WebElement dateOfBirthFromLeftSection;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_RightComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_dateOfBirth_Compare')]")
+    private WebElement dateOfBirthFromRightSection;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_LeftComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_dateOfBirth_Compare')]/span")
+    private WebElement dateOfBirthFromLeftSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_RightComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_dateOfBirth_Compare')]/span")
+    private WebElement dateOfBirthFromRightSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_LeftComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_BlackFlag_Compare')]")
+    private WebElement blacklistedFromLeftSection;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_RightComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_BlackFlag_Compare')]")
+    private WebElement blacklistedFromRightSection;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_LeftComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_BlackFlag_Compare')]/span")
+    private WebElement blacklistedFromLeftSectionHighlighted;
+
+    @FindBy(xpath = "//div[@id = 'AXA_GC_Customer_RightComparison']//span[contains"
+            + "(concat(' ',normalize-space(@class),' '), 'pairRight fieldspan_AXA_GC_BlackFlag_Compare')]/span")
+    private WebElement blacklistedFromRightSectionHighlighted;
+
+    private Logger logger = LogManager.getLogger(AlertsComparisonPage.class);
 
     public boolean areDuplicatedSectionsPresent(List<String> sectionsList) {
         boolean result = true;
@@ -171,5 +255,103 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     public int getCountOfErrorMessages() {
         By xpath = By.xpath("//div[@class = 'error']");
         return driver.findElements(xpath).size();
+    }
+
+    public void isHighlightingWorkingCorrectlyForCreationDateFields() {
+        String checkedFields = "Creation Date";
+        if (utils.isElementPresent(creationDateFromLeftSectionHighlighted)) {
+            waits.waitForElementVisibility(creationDateFromRightSectionHighlighted);
+
+            checkIfFieldsHaveDifferentValuesOrPrintMessageIfEmpty(creationDateFromLeftSectionHighlighted,
+                    creationDateFromRightSectionHighlighted, checkedFields);
+        } else {
+            waits.waitForElementVisibility(creationDateFromLeftSection);
+            waits.waitForElementVisibility(creationDateFromRightSection);
+
+            checkIfFieldsHaveTheSameValuesOrPrintMessageIfEmpty(creationDateFromLeftSection,
+                    creationDateFromRightSection, checkedFields);
+        }
+    }
+
+    public void isHighlightingWorkingCorrectlyForModificationDateFields() {
+        String checkedFields = "Modification Date";
+        if (utils.isElementPresent(modificationDateFromLeftSectionHighlighted)) {
+            waits.waitForElementVisibility(modificationDateFromRightSectionHighlighted);
+
+            checkIfFieldsHaveDifferentValuesOrPrintMessageIfEmpty(modificationDateFromLeftSectionHighlighted,
+                    modificationDateFromRightSectionHighlighted, checkedFields);
+        } else {
+            waits.waitForElementVisibility(modificationDateFromLeftSection);
+            waits.waitForElementVisibility(modificationDateFromRightSection);
+
+            checkIfFieldsHaveTheSameValuesOrPrintMessageIfEmpty(modificationDateFromLeftSection,
+                    modificationDateFromRightSection, checkedFields);
+        }
+    }
+
+    public void isHighlightingWorkingCorrectlyForIncorporationDateFields() {
+        String checkedFields = "Incorporation Date";
+        if (utils.isElementPresent(incorporationDateFromLeftSectionHighlighted)) {
+            waits.waitForElementVisibility(incorporationDateFromRightSectionHighlighted);
+
+            checkIfFieldsHaveDifferentValuesOrPrintMessageIfEmpty(incorporationDateFromLeftSectionHighlighted,
+                    incorporationDateFromRightSectionHighlighted, checkedFields);
+        } else {
+            waits.waitForElementVisibility(incorporationDateFromLeftSection);
+            waits.waitForElementVisibility(incorporationDateFromRightSection);
+
+            checkIfFieldsHaveTheSameValuesOrPrintMessageIfEmpty(incorporationDateFromLeftSection,
+                    incorporationDateFromRightSection, checkedFields);
+        }
+    }
+
+    public void isHighlightingWorkingCorrectlyForDateOfBirthFields() {
+        String checkedFields = "Date of Birth";
+        if (utils.isElementPresent(dateOfBirthFromLeftSectionHighlighted)) {
+            waits.waitForElementVisibility(dateOfBirthFromRightSectionHighlighted);
+
+            checkIfFieldsHaveDifferentValuesOrPrintMessageIfEmpty(dateOfBirthFromLeftSectionHighlighted,
+                    dateOfBirthFromRightSectionHighlighted, checkedFields);
+        } else {
+            waits.waitForElementVisibility(dateOfBirthFromLeftSection);
+            waits.waitForElementVisibility(dateOfBirthFromRightSection);
+
+            checkIfFieldsHaveTheSameValuesOrPrintMessageIfEmpty(dateOfBirthFromLeftSection,
+                    dateOfBirthFromRightSection, checkedFields);
+        }
+    }
+
+    public void isHighlightingWorkingCorrectlyForBlacklistedFields() {
+        String checkedFields = "Blacklisted";
+        if (utils.isElementPresent(blacklistedFromLeftSectionHighlighted)) {
+            waits.waitForElementVisibility(blacklistedFromRightSectionHighlighted);
+
+            checkIfFieldsHaveDifferentValuesOrPrintMessageIfEmpty(blacklistedFromLeftSectionHighlighted,
+                    blacklistedFromRightSectionHighlighted, checkedFields);
+        } else {
+            waits.waitForElementVisibility(blacklistedFromLeftSection);
+            waits.waitForElementVisibility(blacklistedFromRightSection);
+
+            checkIfFieldsHaveTheSameValuesOrPrintMessageIfEmpty(blacklistedFromLeftSection,
+                    blacklistedFromRightSection, checkedFields);
+        }
+    }
+
+    private void checkIfFieldsHaveTheSameValuesOrPrintMessageIfEmpty(
+            WebElement leftField, WebElement rightField, String checkedFields) {
+        if (!leftField.getText().equals(" ") && !rightField.getText().equals(" ")) {
+            assertThat(leftField.getText().equals(rightField.getText()));
+        } else {
+            logger.info(checkedFields + "fields were empty. Cannot check if highlighting works properly.");
+        }
+    }
+
+    private void checkIfFieldsHaveDifferentValuesOrPrintMessageIfEmpty(
+            WebElement leftField, WebElement rightField, String checkedFields) {
+        if (!leftField.getText().equals(" ") || !rightField.getText().equals(" ")) {
+            assertThat(!leftField.getText().equals(rightField.getText()));
+        } else {
+            logger.info(checkedFields + "fields were empty. Cannot check if highlighting works properly.");
+        }
     }
 }

@@ -3,12 +3,17 @@ package com.netreveal.glue;
 import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
 import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubscribersPage;
 import com.netreveal.pages.other.UserDetailsPage;
+import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.User;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
-import java.util.logging.Logger;
+
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -17,8 +22,9 @@ import static com.google.common.truth.Truth.assertThat;
 public class AdministrationStepDefs {
 
     private CreateUserPage createUserPage;
-    private Logger logger;
+    private Logger logger = LogManager.getLogger(AdministrationStepDefs.class);
     private ManageSubscribersPage manageSubscribersPage;
+    private SimpleSupport simpleSupport;
     private UserDetailsPage userDetailsPage;
 
     @When("^I fill and submit fields \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\" on Create User page$")
@@ -32,7 +38,8 @@ public class AdministrationStepDefs {
                 { "First Name", firstName },
                 { "Last Name", lastName },
         }).collect(Collectors.toMap(data -> data[0], data -> data[1]));
-        User.setUser(map);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUser(map);
 
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(username, password, confirmPassword, firstName, lastName);
@@ -62,9 +69,9 @@ public class AdministrationStepDefs {
     public void iSearchForAndClickSearchButtonOnManageSubscribersPage(String username) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         if (!User.getUsersWithoutQueues().contains(username)) {
-            manageSubscribersPage.searchForUser(User.getFirstName(), User.getLastName());
+            manageSubscribersPage.searchForUser(simpleSupport.getUser().getFirstName(),
+                    simpleSupport.getUser().getLastName());
         } else {
-            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }
@@ -77,10 +84,16 @@ public class AdministrationStepDefs {
     @Then("^I assert that \"(.*)\" user is subscribed to correct queues on Manage Subscribers page$")
     public void iAssertThatUserIsSubscribedToCorrectQueuesOnManageSubscribersPage(String username) {
         if (!User.getUsersWithoutQueues().contains(username)) {
-            assertThat(manageSubscribersPage.getSubscriptions())
-                    .isEqualTo(manageSubscribersPage.getExpectedSubscriptions(username));
+
+            List<String> subscriptionsList = manageSubscribersPage.getSubscriptions();
+            List<String> expectedSubscriptionsList = manageSubscribersPage.getExpectedSubscriptions(username);
+
+            Collections.sort(subscriptionsList);
+            Collections.sort(expectedSubscriptionsList);
+
+            assertThat(subscriptionsList).isEqualTo(expectedSubscriptionsList);
+
         } else {
-            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
     }

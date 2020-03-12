@@ -47,7 +47,7 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
     public void fillUserFields(User user) {
         waits.waitForElementVisibility(loginField);
-        user.fillTextField(loginField, user.getLogin());
+        user.fillTextField(loginField, user.getUsername());
         user.fillTextField(passwordField, user.getPassword());
         user.fillTextField(confirmPasswordField, user.getConfirmPassword());
         user.fillTextField(firstNameField, user.getFirstName());

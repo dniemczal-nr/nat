@@ -528,7 +528,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I click on the section names on WLM Alerts Comparison page$")
-    public void iClickOnTheSectionNamesOnWLMAlertsComparisonPage() {
+    public void iClickOnTheSectionNamesOnWlmAlertsComparisonPage() {
         alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
         alertsComparisonPage.clickOnAllSectionNames();
     }
@@ -560,5 +560,31 @@ public class GroupWorkStepDefs {
         String alertId = allAlertsPage.getSavedAlertId();
         assertThat(databaseOperations.getCommentForAlertIdFromQaDecisions(alertId)).contains(comment);
         assertThat(databaseOperations.getDecisionForAlertIdFromQaDecisions(alertId)).contains(decision);
+    }
+
+    @Then("^I assert highlighting is working correctly for Creation Date fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForCreationDateFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage = AlertsComparisonPage.initAlertsComparisonPage();
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForCreationDateFields();
+    }
+
+    @Then("^I assert highlighting is working correctly for Modification Date fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForModificationDateFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForModificationDateFields();
+    }
+
+    @Then("^I assert highlighting is working correctly for Incorporation Date fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForIncorporationDateFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForIncorporationDateFields();
+    }
+
+    @Then("^I assert highlighting is working correctly for Date of Birth fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForDateOfBirthFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForDateOfBirthFields();
+    }
+
+    @Then("^I assert highlighting is working correctly for Blacklisted fields on WLM Alerts Comparison page$")
+    public void iAssertHighlightingIsWorkingCorrectlyForBlacklistedFieldsOnWlmAlertsComparisonPage() {
+        alertsComparisonPage.isHighlightingWorkingCorrectlyForBlacklistedFields();
     }
 }

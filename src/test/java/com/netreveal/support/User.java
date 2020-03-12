@@ -1,18 +1,58 @@
 package com.netreveal.support;
 
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 public class User {
 
-    private static String username;
-    private static String password;
-    private static String confirmPassword;
-    private static String firstName;
-    private static String lastName;
+    private String username;
+    private String password;
+    private String confirmPassword;
+    private String firstName;
+    private String lastName;
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
 
     public static List<String> getGroupsList(String username) {
         List<String> userGroups = new ArrayList<>();
@@ -47,7 +87,7 @@ public class User {
                 userGroups.add("CDD Supervision Group");
                 break;
             default:
-                break;
+                throw new InvalidArgumentException("Passed user is not supported.");
         }
         return userGroups;
     }
@@ -78,64 +118,15 @@ public class User {
                 break;
             case "test_coe_investigator_AT":
                 queues.add("AXA GC WLM Investigator L2 Spain");
-                queues.add("AXA GC WLM Sanctions Investigator L2 Italy");
-                queues.add("AXA GC WLM Sanctions Investigator L2 AXA France (excl. CLP)");
-                queues.add("AXA GC WLM PEP Investigator L2 Spain");
-                queues.add("AXA GC WLM PEP Investigator L2 Italy");
-                queues.add("AXA GC WLM PEP Investigator L2 AXA France (excl. CLP)");
-                queues.add("AXA GC WLM Other Investigator L2 Spain");
-                queues.add("AXA GC WLM Other Investigator L2 Italy");
-                queues.add("AXA GC WLM Other Investigator L2 AXA France (excl. CLP)");
+                queues.add("AXA GC WLM Investigator L2 Italy");
+                queues.add("AXA GC WLM Investigator L2 Indonesia");
+                queues.add("AXA GC WLM Investigator L2 France (excl. CLP)");
                 break;
             default:
                 System.out.println("Invalid username or user is not supposed to have assigned queues.");
                 break;
         }
         return queues;
-    }
-
-    public static String getLogin() {
-        return username;
-    }
-
-    public static String getPassword() {
-        return password;
-    }
-
-    public static String getConfirmPassword() {
-        return confirmPassword;
-    }
-
-    public static String getFirstName() {
-        return firstName;
-    }
-
-    public static String getLastName() {
-        return lastName;
-    }
-
-    public static void setUser(Map<String, String> map) {
-        for (Map.Entry<String, String> entry : map.entrySet()) {
-            switch (entry.getKey()) {
-                case "Username":
-                    username = entry.getValue();
-                    break;
-                case "Password":
-                    password = entry.getValue();
-                    break;
-                case "Confirm Password":
-                    confirmPassword = entry.getValue();
-                    break;
-                case "First Name":
-                    firstName = entry.getValue();
-                    break;
-                case "Last Name":
-                    lastName = entry.getValue();
-                    break;
-                default:
-                    break;
-            }
-        }
     }
 
     public void fillTextField(WebElement field, String text) {
