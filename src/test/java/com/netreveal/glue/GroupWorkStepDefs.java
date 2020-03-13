@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
@@ -469,6 +470,16 @@ public class GroupWorkStepDefs {
         allCasesPage.openSupplementaryAttributesSection();
         allCasesPage.selectStatus(status);
         allCasesPage.clickSearch();
+    }
 
+    @And("^I am searching for alerts in status \"(.*)\" and assignment \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAlertsInStatusAndAssignmentOnAllAlertsPage(String status, String assignment) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField("A%");
+        allAlertsPage.fillSearchAsiggnedToField(assignment);
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectStatus(status);
+        allAlertsPage.clickSearch();
     }
 }

@@ -136,7 +136,7 @@ public class AlertStepDefs {
     @Then("^I assert that I can not go to Alert Details Page by clicking Alert Identifier$")
     public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifier() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.isAlertIdentifierIsClickable()).isFalse();
+        assertThat(allAlertsPage.isAlertIdentifierClickable()).isFalse();
     }
 
     @When("^I select first alert and choose icon Close as Non Suspicious \\(Mass Action\\)$")

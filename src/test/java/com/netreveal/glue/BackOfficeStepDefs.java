@@ -182,7 +182,7 @@ public class BackOfficeStepDefs {
 
     @Then("^I assert that Alert status equals \"(.*)\" and Alert is assigned to \"(.*)\" in Open AML Alerts Tab "
             + "on Customer Page$")
-    public void iAssertThatAlertStatusEqualsAndAlertIsAssignedToInOpenAMLAlertsTabOnCustomerPage(String status,
+    public void iAssertThatAlertStatusEqualsAndAlertIsAssignedToInOpenAmlAlertsTabOnCustomerPage(String status,
                                                                                                  String assignment) {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.isCorrectStatusPresentInOpenAmlAlertsTab(status)).isTrue();
