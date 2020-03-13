@@ -12,13 +12,13 @@ import java.util.List;
 
 public class LoginPage extends BasePage<LoginPage> {
 
-    @FindBy(css = "#username")
+    @FindBy(xpath = "//input[contains(@name,\'username\')]")
     private WebElement usernameField;
 
-    @FindBy(css = "#password")
+    @FindBy(xpath = "//input[contains(@name,\'password\')]")
     private WebElement passwordField;
 
-    @FindBy(id = "loginButton")
+    @FindBy(xpath = "//form[contains(@name,\'loginForm\')]//button[contains(@type,\'submit\')]")
     private WebElement loginButton;
 
     @FindBy(xpath = "/html/body/h1")
@@ -113,6 +113,10 @@ public class LoginPage extends BasePage<LoginPage> {
         if (!success) {
             throw new IllegalStateException("Login Failed");
         }
+    }
+
+    public boolean isLoginButtonPresent() {
+        return utils.isElementPresent(loginButton);
     }
 }
 

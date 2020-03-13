@@ -68,8 +68,7 @@ public class StepDefs {
 
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.getLoginFormTitle())
-                .contains("Login");
+        assertThat(loginPage.isLoginButtonPresent()).isTrue();
     }
 
     @When("^I log into NetReveal as \"(.*)\"$")
@@ -210,16 +209,19 @@ public class StepDefs {
 
     @When("^I am logging out$")
     public void iLogOut() {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
         loginPage = mainMenuPage.clickOnLogout();
     }
 
     @When("^I open menu item: \"(.*)\"$")
     public void iOpenMenuItem(String pageName) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         commonNetRevealPage.checkPageHeaderEquals(title);
     }
 

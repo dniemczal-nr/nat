@@ -15,10 +15,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
-    private static final String sHeaderId = "main-content";
+    private static final String sHeaderPath = "//h1";
     private static final String sAlternativeHeaderId = "content";
 
-    @FindBy(id = sHeaderId)
+    @FindBy(xpath = sHeaderPath)
     private WebElement header;
 
     @FindBy(id = sAlternativeHeaderId)
@@ -37,8 +37,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public Utils utils = new Utils();
     public Waits waits = new Waits();
 
-    public String getsHeaderId() {
-        return sHeaderId;
+    public String getsHeaderPath() {
+        return sHeaderPath;
     }
 
     public String getsAlternativeHeaderId() {
@@ -78,7 +78,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public void checkPageFooterEquals(String title) {
         if (!title.equals("")) {
             assertThat(getFooter().getText().contains(title));
-        } else if ((utils.isElementPresent(By.id(getsHeaderId())))
+        } else if ((utils.isElementPresent(By.xpath(getsHeaderPath())))
                 || (utils.isElementPresent(By.id(getsAlternativeHeaderId())))) {
             assertThat(getHeader().getText().contains(title));
         } else {
@@ -89,7 +89,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public void checkPageHeaderEquals(String title) {
         if (!title.equals("")) {
             assertThat(getHeader().getText().contains(title));
-        } else if ((utils.isElementPresent(By.id(getsHeaderId())))
+        } else if ((utils.isElementPresent(By.xpath(getsHeaderPath())))
                 || (utils.isElementPresent(By.id(getsAlternativeHeaderId())))) {
             assertThat(getHeader().getText().contains(title));
         } else {
