@@ -31,7 +31,7 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
     And I assert that "<keyActionAvailable>" button is on WLM Alert Details page
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "WLM__SelectReasonAndComment_GetNext"
-    And I select action "<actionOnSave>" on save on Select Reason and Comment page
+    When I select action "<actionOnSave>" on save on Select Reason and Comment page
     And I click Save button on Select Reason and Comment page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
@@ -74,7 +74,7 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
       | Case Identifier | %1    |
     And I select first case link on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
-    And I fill fields To and CC with example data to complete Create Email workflow
+    When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "<finalStatus>" on WLM Alert Details page
@@ -115,7 +115,7 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
     And I save alert status value for first alert in Matching Alerts section on All Alerts page
     And I select first case link on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
-    And I fill fields To and CC with example data to complete Create Email workflow
+    When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that the screen ID of the page contains: "WLM__iCaseDetails"
@@ -146,7 +146,7 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
     Then I select action "<actionOnSave>" on save on Select Reason and Comment page
     When I click Save button on Select Reason and Comment page
     Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
-    And I provide data and execute Create New Case workflow:
+    When I provide data and execute Create New Case workflow:
       | field             | value                         |
       | Name              | Test                          |
       | Description       | Test                          |
@@ -156,7 +156,7 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
       | Case Reason       | Further Investigation on Case |
       | Due Date          | 01/08/2021                    |
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
-    And I fill fields To and CC with example data to complete Create Email workflow
+    When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "<finalStatus>" on WLM Alert Details page
