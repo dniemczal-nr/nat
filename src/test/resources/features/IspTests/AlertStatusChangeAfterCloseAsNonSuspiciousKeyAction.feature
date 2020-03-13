@@ -12,7 +12,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_11
-    @AML_ALERT_WORKFLOW_ACTION_11_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_11_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -38,7 +38,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
 
   @AML_ALERT_WORKFLOW_ACTION_11
-    @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_MANUAL_ALERTS
+  @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_MANUAL_ALERTS
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions - manual alerts
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -60,7 +60,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
 
   @AML_ALERT_WORKFLOW_ACTION_11
-    @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -80,7 +80,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
 
 
   @AML_ALERT_WORKFLOW_ACTION_11
-    @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after Close As Non Suspicious Key Action for user without permissions - business gorup
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

@@ -12,14 +12,14 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_19
-    @AML_ALERT_WORKFLOW_ACTION_19_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_19_WITH_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
     And I select the first available alert on All Alerts Page
-    And I am getting Alert ID from main content
+    And I am getting Alert ID from main content on Alert Details Page
     And I link a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
     And I am on Main Menu
@@ -39,7 +39,7 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
 
 
   @AML_ALERT_WORKFLOW_ACTION_19
-    @AML_ALERT_WORKFLOW_ACTION_19_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_19_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -58,7 +58,7 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
 
 
   @AML_ALERT_WORKFLOW_ACTION_19
-    @AML_ALERT_WORKFLOW_ACTION_19_WITHOUT_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_19_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert linked entities status change after Link to Current Case Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

@@ -12,7 +12,7 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_09
-    @AML_ALERT_WORKFLOW_ACTION_09_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_09_WITH_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Key Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -31,7 +31,7 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
 
 
   @AML_ALERT_WORKFLOW_ACTION_09
-    @AML_ALERT_WORKFLOW_ACTION_09_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_09_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Key Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -46,16 +46,13 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
       | aml_governance                 |
       | aml_governance2                |
       | group_delegate                 |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
       | reviewer                       |
       | quality_assurance              |
       | quality_assurance_local        |
 
 
   @AML_ALERT_WORKFLOW_ACTION_09
-    @AML_ALERT_WORKFLOW_ACTION_09_WITHOUT_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_09_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert status change after To Be Escalated To Case Key Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

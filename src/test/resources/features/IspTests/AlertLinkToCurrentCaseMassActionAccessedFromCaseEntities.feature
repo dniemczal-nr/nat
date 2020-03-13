@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_21_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_21_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -13,7 +13,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_21
-    @AML_ALERT_WORKFLOW_ACTION_21_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_21_WITH_PERMISSION
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -22,7 +22,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I navigate to Related Alerts tab on Case Details Page
     And I am searching for all alerts in status "To be Escalated to Case" using subsearcher on Case Details Page
     And I select the first available alert on Case Details Page
-    And I am getting Alert ID from main content
+    And I am getting Alert ID from main content on Alert Details Page
     And I click back button on Alert Details Page
     And I select first alert and choose icon link Alert to current Case (Mass Action) in Related Alerts tab on Case Detail Page
     And I enter the comment on Action Comment Section for action "link Alert to current Case" on Case Details Page
@@ -32,12 +32,12 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Examples:
       | user        |
       | admin       |
-      | aml_officer |
-      | aml_analyst |
+#      | aml_officer |
+#      | aml_analyst |
 
 
   @AML_ALERT_WORKFLOW_ACTION_21
-    @AML_ALERT_WORKFLOW_ACTION_21_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_21_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -57,7 +57,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
 
 
   @AML_ALERT_WORKFLOW_ACTION_21
-    @AML_ALERT_WORKFLOW_ACTION_21_WITHOUT_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_21_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert move from Related to Current Alerts tab after Link to Current Case Mass Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

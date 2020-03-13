@@ -136,8 +136,7 @@ public class AlertStepDefs {
     @Then("^I assert that I can not go to Alert Details Page by clicking Alert Identifier$")
     public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifier() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectFirstAvailableAlert();
-        assertThat(allAlertsPage.isAlertDetailsPresent()).isFalse();
+        assertThat(allAlertsPage.isAlertIdentifierClickable()).isFalse();
     }
 
     @When("^I select first alert and choose icon Close as Non Suspicious \\(Mass Action\\)$")
@@ -179,10 +178,10 @@ public class AlertStepDefs {
         alertDetailsManualPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
     }
 
-    @Then("^I select second alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab$")
+    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab$")
     public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTab() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.chooseSecondAlertCheckBox();
+        alertDetailsManualPage.chooseFirstAlertCheckBox();
         alertDetailsManualPage.assignAlertByClickinIcon();
     }
 
@@ -246,5 +245,10 @@ public class AlertStepDefs {
     public void iClickBackButtonOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickBackButton();
+    }
+
+    @Then("^I assert that Alert is assigned to \"(.*)\" in Open AML Alerts Tab$")
+    public void iAssertThatAlertIsAssignedToInOpenAMLAlertsTab(String assignment) throws InterruptedException {
+        assertThat(alertDetailsManualPage.isAppropriateAssignmentPresentInOpenAMLAlertsTab(assignment)).isTrue();
     }
 }

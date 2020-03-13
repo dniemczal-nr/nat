@@ -15,7 +15,7 @@ Feature: Search based on main alert attributes using All Alerts search page - Sc
     And I open menu item: "Group Work->All Alerts"
 
   @SCREEN_4_1_ALL_ALERTS
-    @SCREEN_4_1_ALL_ALERTS_SUB_SEARCHER_FILTRATION_AND_SORTING
+  @SCREEN_4_1_ALL_ALERTS_SUB_SEARCHER_FILTRATION_AND_SORTING
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value            |

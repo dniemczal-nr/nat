@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_10_WITHOUT_PERMISSION_OTHER_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_10_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -17,20 +17,20 @@ Feature: Change Case Status - Reopen KA - Workflow 10
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "<status>" on All Cases Page
+    And I am searching for Cases in status "<status>" and assignment "<assignment>" on All Cases Page
     And I click on Case Name to see Case Details
     And I click key action type: "Reopen" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Under Investigation" on Case Details Page
 
     Examples:
-      | user        | status                     |
-      | admin       | Proposed as Suspicious     |
-      | admin       | Proposed as Not Suspicious |
-      | aml_officer | Proposed as Suspicious     |
-      | aml_officer | Proposed as Not Suspicious |
-      | aml_analyst | Proposed as Suspicious     |
-      | aml_analyst | Proposed as Not Suspicious |
+      | user        | status                     | assignment      |
+      | admin       | Proposed as Suspicious     |                 |
+      | admin       | Proposed as Not Suspicious |                 |
+      | aml_officer | Proposed as Suspicious     |                 |
+      | aml_officer | Proposed as Not Suspicious |                 |
+      | aml_analyst | Proposed as Suspicious     | ISP AML Analyst |
+      | aml_analyst | Proposed as Not Suspicious | ISP AML Analyst |
 
 
   @AML_CASE_WORKFLOW_ACTION_10

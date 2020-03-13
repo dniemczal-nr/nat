@@ -16,7 +16,7 @@ Feature: Search based on main alert attributes using My Alerts search page - Scr
     And I maximize Search My Alerts section
 
   @SCREEN_4_2_MY_ALERTS
-    @SCREEN_4_2_MY_ALERTS_SUB_SEARCHER_FILTRATION_AND_SORTING
+  @SCREEN_4_2_MY_ALERTS_SUB_SEARCHER_FILTRATION_AND_SORTING
   Scenario Outline: A test for NetReveal at least two alerts of selected type visible for user
     When I make sure that Search My Alerts section is maximized
     And I am providing and submitting a search criteria on My Alerts:
@@ -41,7 +41,7 @@ Feature: Search based on main alert attributes using My Alerts search page - Scr
 #      | RCA                  |                     |
 
   @SCREEN_4_2_MY_ALERTS
-    @SCREEN_4_2_MY_ALERTS_ADDING_COLUMN_TO_SORT
+  @SCREEN_4_2_MY_ALERTS_ADDING_COLUMN_TO_SORT
   Scenario Outline: A test for NetReveal to test adding new columns to result section
     When I am providing and submitting a search criteria on My Alerts:
       | field           | value  |

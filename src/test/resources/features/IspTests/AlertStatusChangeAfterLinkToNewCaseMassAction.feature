@@ -12,7 +12,7 @@ Feature: Change Alert Status - Link To New Case MA - Workflow 15
     Given I open NetReveal Environment
 
   @AML_ALERT_WORKFLOW_ACTION_15
-    @AML_ALERT_WORKFLOW_ACTION_15_WITH_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_15_WITH_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -42,7 +42,7 @@ Feature: Change Alert Status - Link To New Case MA - Workflow 15
 
 
   @AML_ALERT_WORKFLOW_ACTION_15
-    @AML_ALERT_WORKFLOW_ACTION_15_WITHOUT_PERMISSION
+  @AML_ALERT_WORKFLOW_ACTION_15_WITHOUT_PERMISSION
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user without permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
@@ -55,16 +55,13 @@ Feature: Change Alert Status - Link To New Case MA - Workflow 15
       | aml_governance                 |
       | aml_governance2                |
       | group_delegate                 |
-      | relationship_manager           |
-      | assistant_relationship_manager |
-      | general_manager                |
       | reviewer                       |
       | quality_assurance              |
       | quality_assurance_local        |
 
 
   @AML_ALERT_WORKFLOW_ACTION_15
-    @AML_ALERT_WORKFLOW_ACTION_15_WITHOUT_PERMISSION_BUSINESS_GROUP
+  @AML_ALERT_WORKFLOW_ACTION_15_WITHOUT_PERMISSION_BUSINESS_GROUP
   Scenario Outline: Checking if Alert linked entities status change after Link to New Case Mass Action for user without permissions - business group
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

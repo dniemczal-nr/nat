@@ -169,9 +169,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "/a[contains(text(),\"A\")])[1]")
     private WebElement firstAvailableAlert;
 
-    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
-    private WebElement firstAvailableAlertHyperlink;
-
     @FindBy(id = "EIM_AlertsSearchResults_2EIM_Nutto_MyAlertCreateNewCaseLinkAlert_3_25_spanicon")
     private WebElement linkAlertToNewCaseButton;
 
@@ -667,7 +664,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isAlertIdentifierHyperlinkPresent() {
-        return utils.isElementPresent(firstAvailableAlertHyperlink);
+        return utils.isElementPresent(firstAvailableAlert);
     }
 
     public boolean isAppropriateAlertIdPresent() {
@@ -711,5 +708,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public String getAssignment() {
         waits.waitForElementVisibility(getHeader());
         return assignment.getText();
+    }
+
+    public boolean isAlertIdentifierIsClickable() {
+        waits.waitForElementVisibility(getHeader());
+        return utils.isElementPresent(firstAlert);
     }
 }

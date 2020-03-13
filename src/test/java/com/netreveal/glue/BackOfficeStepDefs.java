@@ -168,7 +168,7 @@ public class BackOfficeStepDefs {
         assertThat(customersPage.isAdditionalAlertSectionDisplayedt()).isFalse();
     }
 
-    @Then("^I assert that I can not select icon Assign  To Me \\(Mass Action\\) on Customers Page$")
+    @Then("^I assert that I can not select icon Assign To Me \\(Mass Action\\) on Customers Page$")
     public void iAssertThatICanNotSelectIconAssignToMeMassActionOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.isAssignIconPresent()).isFalse();
@@ -178,5 +178,14 @@ public class BackOfficeStepDefs {
     public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifierOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.isAlesrtIdentifierHyperlinkPresent()).isFalse();
+    }
+
+    @Then("^I assert that Alert status equals \"(.*)\" and Alert is assigned to \"(.*)\" in Open AML Alerts Tab "
+            + "on Customer Page$")
+    public void iAssertThatAlertStatusEqualsAndAlertIsAssignedToInOpenAmlAlertsTabOnCustomerPage(String status,
+                                                                                                 String assignment) {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.isCorrectStatusPresentInOpenAmlAlertsTab(status)).isTrue();
+        assertThat(customersPage.isCorrectAssignmentPresentInOpenAmlAlertsTab(assignment)).isTrue();
     }
 }
