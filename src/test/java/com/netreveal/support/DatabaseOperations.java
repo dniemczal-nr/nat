@@ -223,6 +223,20 @@ public class DatabaseOperations {
         return login;
     }
 
+    public String getFirstAndLastNameOfUserAssignedToAlert(String alertId) throws SQLException {
+        openConnection();
+        String selectQuery =
+                "select IS_ASSIGNED_TO_USERNAME from ALERT_HEADER where ALERT_IDENTIFIER = '" + alertId + "'";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String firstAndLastNameOfUser = "";
+        while (resultSet.next()) {
+            firstAndLastNameOfUser = resultSet.getString(1);
+        }
+        closeConnection();
+        return firstAndLastNameOfUser;
+    }
+
     public List<String> getReasonGroupFromAlertReasons(String alertId) throws SQLException {
         openConnection();
         String selectQuery = "select reason_group from alert_reasons where alert_key = "
