@@ -76,6 +76,30 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
+            case "tfinvestigator":
+                loginPage.loginToNetReveal(Config.getUserTFInvestigatorUserName(),
+                        Config.getUserTFInvestigatorPassword(), 3);
+                break;
+            case "tfseniorinvestigator":
+                loginPage.loginToNetReveal(Config.getUserTFSeniorInvestigatorUserName(),
+                        Config.getUserTFSeniorInvestigatorPassword(), 3);
+                break;
+            case "tfsupervisor":
+                loginPage.loginToNetReveal(Config.getUserTFSupervisorUserName(),
+                        Config.getUserTFSupervisorPassword(), 3);
+                break;
+            case "sanpepinvestigator":
+                loginPage.loginToNetReveal(Config.getSanPepInvestigatorUserName(),
+                        Config.getSanPepInvestigatorPassword(), 3);
+                break;
+            case "sanpepseniorinvestigator":
+                loginPage.loginToNetReveal(Config.getSanPepSeniorInvestigatorUserName(),
+                        Config.getSanPepSeniorInvestigatorPassword(), 3);
+                break;
+            case "sanpepsupervisor":
+                loginPage.loginToNetReveal(Config.getSanPepSupervisorUserName(),
+                        Config.getSanPepSupervisorInvestigatorPassword(), 3);
+                break;
             case "sm_admin":
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
                         Config.getUserDataSmAdminPassword(), 3);

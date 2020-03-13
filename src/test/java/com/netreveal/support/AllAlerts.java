@@ -9,6 +9,7 @@ public class AllAlerts {
     private String activeInactive;
     private String status;
     private String caseName;
+    private String dataSource;
 
     void setValues(String field, String value) {
         switch (field) {
@@ -35,6 +36,9 @@ public class AllAlerts {
                 break;
             case "Case Name":
                 caseName = value;
+                break;
+            case "Data Source":
+                dataSource = value;
                 break;
             default:
                 break;
@@ -71,5 +75,9 @@ public class AllAlerts {
 
     public String getCaseName() {
         return caseName;
+    }
+
+    public String getDataSource() {
+        return dataSource;
     }
 }

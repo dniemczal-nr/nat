@@ -97,4 +97,22 @@ public class Constants {
 
     public static final String sUserDataTestEntityAlertSupervisorUsername = "userDataTestEntityAlertSupervisor";
     public static final String sUserDataTestEntityAlertSupervisorPassword = "userDataTestPassword";
+
+    public static final String sUserTFInvestigatorUserName = "userTFInvestigatorUserName";
+    public static final String sUserTFInvestigatorPassword = "userTFInvestigatorPassword";
+
+    public static final String sUserTFSeniorInvestigatorUserName = "userTFSeniorInvestigatorUserName";
+    public static final String sUserTFSeniorInvestigatorPassword = "userTFSeniorInvestigatorPassword";
+
+    public static final String sUserTFSupervisorUserName = "userTFSupervisorUserName";
+    public static final String sUserTFSupervisorPassword = "userTFSupervisorPassword";
+
+    public static final String sSanPepInvestigatorUserName = "userSanPepInvestigatorUserName";
+    public static final String sSanPepInvestigatorPassword = "userSanPepInvestigatorPassword";
+
+    public static final String sSanPepSeniorInvestigatorUserName = "userSanPepSeniorInvestigatorUserName";
+    public static final String sSanPepSeniorInvestigatorPassword = "userSanPepSeniorInvestigatorPassword";
+
+    public static final String sSanPepSupervisorUserName = "userSanPepSupervisorUserName";
+    public static final String sSanPepSupervisorInvestigatorPassword = "userSanPepSupervisorPassword";
 }
