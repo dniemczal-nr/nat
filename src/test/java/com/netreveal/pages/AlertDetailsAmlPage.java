@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.Utils;
 import org.apache.commons.lang.NotImplementedException;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
@@ -111,6 +112,9 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(id = "Save_spanicon")
     private WebElement addCommentSaveButton;
 
+    @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert__EIM__GetNextAlert__1")
+    private WebElement stayOnThisAlert;
+
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 
     public String getFirstMatchingTimePeriod() {
@@ -186,6 +190,10 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     public void workflowAddComment() {
         waits.waitForElementVisibility(addCommentField);
         addCommentField.sendKeys("test01");
+        Utils utils = new Utils();
+        if (utils.isElementPresent(stayOnThisAlert)) {
+            stayOnThisAlert.click();
+        }
         addCommentSaveButton.click();
     }
 
@@ -223,12 +231,15 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @Override
     public String getAlertsStatus() {
+        openTab("Alert Management");
         waits.waitForElementVisibility(alertsStatus);
         return alertsStatus.getText();
     }
 
     @Override
     public String getAssignedToValue() {
+        openTab("Alert Management");
+        waits.waitForElementVisibility(alertsId);
         openPeopleAndDatesSection();
         waits.waitForElementVisibility(assignedTo);
         return assignedTo.getText();

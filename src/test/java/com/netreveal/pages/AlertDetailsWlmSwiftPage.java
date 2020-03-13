@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
@@ -108,6 +109,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "Save_spanicon")
     private WebElement addCommentSaveButton;
 
+    @FindBy(id = "WLM_SelectReasonAndComment_GetNext__EIM__GetNextAlert__1")
+    private WebElement stayOnThisAlert;
 
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
@@ -295,6 +298,10 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     public void workflowAddComment() {
         waits.waitForElementVisibility(addCommentField);
         addCommentField.sendKeys("test01");
+        Utils utils = new Utils();
+        if (utils.isElementPresent(stayOnThisAlert)) {
+            stayOnThisAlert.click();
+        }
         addCommentSaveButton.click();
     }
 

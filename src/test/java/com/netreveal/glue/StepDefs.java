@@ -19,6 +19,7 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
@@ -167,10 +168,10 @@ public class StepDefs {
         sendTestMessagePage.clickOnSend();
     }
 
-    @Then("^The Action completed successfully message is displayed$")
-    public void theActionCompletedSuccessfullyMessageIsDisplayed() {
-        assertThat(sendTestMessagePage.getSuccessMessage())
-                .contains("Action completed successfully");
+    @Then("^Success message is displayed$")
+    public void successMessageIsDisplayed() {
+        Utils utils = new Utils();
+        assertThat(utils.isElementPresent(By.className("success"))).isTrue();
     }
 
     @Then("^The Action completed successfully message is displayed for all files from the SVN directory")
@@ -774,8 +775,9 @@ public class StepDefs {
         assertThat(alertDetailsPage.getAssignedToValue()).matches(assignee);
     }
 
-    @Then("^The alert is still in status \"(.*)\"$")
-    public void theAlertIsStillInStatus(String status) throws Exception {
+    @Then("^The alert is still in status \"(.*)\" on Alert Details screen$")
+    public void theAlertIsStillInStatusOnAlertDetailsScreen(String status) throws Exception {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.scenarioDataContainer.getValue(alertStatus)).matches(status);
     }
 
@@ -1027,8 +1029,7 @@ public class StepDefs {
 
     @When("^I add comment in Action Comment Section and click Save button$")
     public void iAddCommentInActionCommentSectionAndClickSaveButton() {
-        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
-        alertDetailsAmlPage.workflowAddComment();
+        alertDetailsPage.workflowAddComment();
     }
 
     @When("^I store alert identifier on Alert Details screen$")
@@ -1110,5 +1111,11 @@ public class StepDefs {
     public void iAmOnCaseDetailsScreenAndISeeCaseIsInStatus(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getStatus()).matches(status);
+    }
+
+    @Then("^I see alert in status \"(.*)\" on Alert Details screen$")
+    public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
     }
 }

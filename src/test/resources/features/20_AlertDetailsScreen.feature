@@ -196,7 +196,7 @@ Feature: 20 Alert Details Screen
     And I select "admin lastname" from search results list in Matching Users section
     And I go to Alert Details tab
     Then I see that "admin lastname" is displayed in Assigned To field
-    And The alert is still in status "<Status>"
+    And The alert is still in status "<string>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -241,8 +241,8 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User                                      | Status Before | Status After     |
-      | WLM Real-Time L1 Investigator (4-eyes ON) | New           | Review Requested |
+      | User                                          | Status Before    | Status After     |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Released         |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Released         |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
@@ -348,7 +348,6 @@ Feature: 20 Alert Details Screen
   @NetReveal
   @P2
   @Permissions
-  @AlertDetailsScreen
   @Visibility
   @Negative
   @RelatedAlertsTab
@@ -382,7 +381,6 @@ Feature: 20 Alert Details Screen
   @AML
   @NetReveal
   @P1
-  @AlertDetailsScreen
   @ActionCloseAsSuspicious
   @ActionCloseAsNonSuspicious
   @ChangingStatus
@@ -397,21 +395,16 @@ Feature: 20 Alert Details Screen
       | field                  | value                     |
       | Created Between (From) | 01/01/2000                |
       | Active/Inactive        | Active                    |
-      | Status                 | New                       |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked alert from the search results list
     And I go to EIM: screen by clicking on "Assign" button
     And I add comment in Action Comment Section and click Save button
     And I search for "admin lastname" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section
-    And I store alert identifier on Alert Details screen
     Then I see that "admin lastname" is displayed in Assigned To field
     When I go to EIM: screen by clicking on "<Action>" button
     And I add comment in Action Comment Section and click Save button
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I search for an alert by previously stored alert identifier on All Alerts screen
-    Then I see alert in status "<Status>" on All Alerts screen
+    Then I see alert in status "<Status>" on Alert Details screen
     When I am on Main Menu
     Then I log out
 
@@ -420,17 +413,15 @@ Feature: 20 Alert Details Screen
       | Close as Suspicious     | Closed Suspicious     |
       | Close as Non Suspicious | Closed Non Suspicious |
 
-  @ignore
   @20-18
   @AML
   @NetReveal
   @P1
-  @AlertDetailsScreen
   @ActionReopen
   @ChangingStatus
   @Positive
   @Functional
-  Scenario Outline: <Action> changes inactive Aml Suspicious Activity Alert status to <Status>
+  Scenario: Reopen action changes inactive Aml Suspicious Activity Alert status to Triage
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -441,16 +432,101 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Inactive                  |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked alert from the search results list
-    And I store alert identifier on Alert Details screen
-    And I go to EIM: screen by clicking on "<Action>" button
+    And I go to EIM: screen by clicking on "Reopen" button
     And I add comment in Action Comment Section and click Save button
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I search for an alert by previously stored alert identifier on All Alerts screen
-    Then I see alert in status "<Status>" on All Alerts screen
+    Then I see alert in status "Triage" on Alert Details screen
     When I am on Main Menu
     Then I log out
 
-    Examples:
-      | Action | Status |
-      | Reopen | Triage |
+  @20-19
+  @Batch
+  @NetReveal
+  @P1
+  Scenario: Filtering Transaction alert
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Active/Inactive        | Active                 |
+      | Status                 | New                    |
+      | Source                 | Batch                  |
+      | Type/Sub-Type          | Filtering Transactions |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "Assign" button
+    And I search for "admin lastname" Name in Find User section
+    And I select "admin lastname" from search results list in Matching Users section
+    And I add comment in Action Comment Section and click Save button
+    Then I see that "admin lastname" is displayed in Assigned To field
+    When I go to EIM: screen by clicking on "Match" button
+    And Success message is displayed
+    And I go to EIM: screen by clicking on "Confirm" button
+    And I add comment in Action Comment Section and click Save button
+    Then I see alert in status "Confirmed" on Alert Details screen
+    When I am on Main Menu
+    Then I log out
+
+  @20-20
+  @RealTime
+  @NetReveal
+  @NetRevealSanity
+  @NoWLM
+  @P1
+  Scenario:
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Active/Inactive        | Active                 |
+      | Status                 | New                    |
+      | Type/Sub-Type          | Filtering Transactions |
+
+
+    And I select an unlocked alert without "admin lastname" value in Assigned to column
+    And I assign new Key Action
+    And I am providing and submitting a search criteria on Matching users
+      | field | value          |
+      | Name  | admin lastname |
+    Then I assert that alert is assigned to "admin lastname"
+    When In Key Actions Section I submit a Request review
+    Then I assert that Alert has now Review Requested status
+    When I click element by id: "Review Completed button ID"
+    And I click element by id: "Confirm Release button ID"
+    And I click element by id: "Save button ID"
+    Then I assert that Status is updated to Released
+
+  @20-21
+  @Sanctions
+  @NetRevealSanity
+  @NoWLM
+  @P1
+  Scenario:
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Active/Inactive        | Active                 |
+      | Status                 | New                    |
+      | Type/Sub-Type          | Filtering Transactions |
+
+
+
+    And In Matching Alerts Section in Status field type "New" and submit
+    And In "Key Actions" section click on a "Assign button"
+    And I type "admin lastname" in Name section and press Search button
+    And I click element by id: "admin lastname hyperlink ID"
+    And I click element by id: "Save button ID"
+    Then I assert that  Alert is assigned to "admin lastname"
+    When I check at first checkbox next to list type
+    And I type mandatory comment in Comment section and submit
+    And I change aletr status to Reopen
+    And I click element by id: "Disprove button ID"
+    Then I assert that alert status is changed to "Disproved"

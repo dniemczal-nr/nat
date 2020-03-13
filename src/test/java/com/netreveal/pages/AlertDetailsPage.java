@@ -10,12 +10,18 @@ import static com.netreveal.support.ScenarioDataContainer.Property.alertStatus;
 
 public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends CommonNetRevealPage<T> {
 
+    /**
+    *
+     */
     public static AlertDetailsPage initAlertDetailsPage() {
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         AlertDetailsPage alertDetailsPage;
         switch (commonNetRevealPage.getFooter().getText()) {
             case "WLM__RTAlertDetails_Swift_EimInt_v46":
                 alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+                break;
+            case "WLM__BatchAlertDetails_Swift_EimInt_v46":
+                alertDetailsPage = AlertDetailsWlmSwiftBatchPage.initAlertDetailsWlmSwiftBatchPage();
                 break;
             case "NORD_WLM__Base_AlertDetails_Swift_EimInt_v46":
                 alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
