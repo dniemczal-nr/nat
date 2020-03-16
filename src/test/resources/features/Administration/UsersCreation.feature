@@ -31,8 +31,6 @@ Feature: Creates users and assign to them groups and queues
       | qatestuser_AT                   | Test1234% | Test1234%        | Qa           | Testuser_AT      | 02        |
       | test_coe_analyst_AT             | Test1234% | Test1234%        | Coe          | Analyst_AT       | 02        |
       | test_coe_analyst2_AT            | Test1234% | Test1234%        | Coe          | Analyst2_AT      | 02        |
-      | test_coe_analyst3_AT            | Test1234% | Test1234%        | Coe          | Analyst3_AT      | 02        |
-      | test_coe_analyst4_AT            | Test1234% | Test1234%        | Coe          | Analyst4_AT      | 02        |
       | test_coe_investigator_AT        | Test1234% | Test1234%        | Coe          | Investigator_AT  | 02        |
       | test_coe_investigator2_AT       | Test1234% | Test1234%        | Coe          | Investigator2_AT | 02        |
       | test_coe_supervisor_l2_AT       | Test1234% | Test1234%        | Coe          | Supervisor_l2_AT | 02        |

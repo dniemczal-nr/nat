@@ -69,8 +69,6 @@ public class User {
                 break;
             case "test_coe_analyst_AT":
             case "test_coe_analyst2_AT":
-            case "test_coe_analyst3_AT":
-            case "test_coe_analyst4_AT":
                 userGroups.add("CoE Alert Analysts");
                 break;
             case "test_coe_investigator_AT":
@@ -109,20 +107,22 @@ public class User {
         List<String> queues = new ArrayList<>();
         switch (username) {
             case "test_coe_analyst_AT":
-            case "test_coe_analyst2_AT":
-            case "test_coe_analyst3_AT":
-            case "test_coe_analyst4_AT":
                 queues.add("AXA GC WLM Alert Analyst L1 Spain");
                 queues.add("AXA GC WLM Alert Analyst L1 Italy");
                 queues.add("AXA GC WLM Alert Analyst L1 Indonesia");
                 queues.add("AXA GC WLM Alert Analyst L1 France (excl. CLP)");
                 break;
+            case "test_coe_analyst2_AT":
+                queues.add("AXA GC WLM Alert Analyst L1 Indonesia");
+                break;
             case "test_coe_investigator_AT":
-            case "test_coe_investigator2_AT":
                 queues.add("AXA GC WLM Investigator L2 Spain");
                 queues.add("AXA GC WLM Investigator L2 Italy");
                 queues.add("AXA GC WLM Investigator L2 Indonesia");
                 queues.add("AXA GC WLM Investigator L2 France (excl. CLP)");
+                break;
+            case "test_coe_investigator2_AT":
+                queues.add("AXA GC WLM Investigator L2 Indonesia");
                 break;
             default:
                 System.out.println("Invalid username or user is not supposed to have assigned queues.");

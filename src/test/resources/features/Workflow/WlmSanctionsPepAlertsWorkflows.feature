@@ -25,8 +25,6 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     Examples:
       | users             |
       | test_coe_analyst2 |
-      | test_coe_analyst3 |
-      | test_coe_analyst4 |
 
   @ignore
   @AXAGC-Sanctions

@@ -162,15 +162,11 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst2UserName(),
                         Config.getUserDataTestCoeAnalystUserPassword(), 3);
                 break;
-            case "test_coe_analyst3":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst3UserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
-                break;
-            case "test_coe_analyst4":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst4UserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
-                break;
             case "test_coe_investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
+                        Config.getUserDataTestCoeInvestigatorUserPassword(), 3);
+                break;
+            case "test_coe_investigator2":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
                         Config.getUserDataTestCoeInvestigatorUserPassword(), 3);
                 break;
