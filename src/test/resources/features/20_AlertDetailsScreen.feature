@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @20
+@NetReveal
 @AlertDetailsScreen
 
 Feature: 20 Alert Details Screen
@@ -12,7 +13,6 @@ Feature: 20 Alert Details Screen
   @20-1
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @Visibility
   @Screens
@@ -52,7 +52,6 @@ Feature: 20 Alert Details Screen
   @20-2
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @Screens
   @Functional
@@ -124,7 +123,6 @@ Feature: 20 Alert Details Screen
   @20-11
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @TssLevel1
   @Workflows
@@ -167,7 +165,6 @@ Feature: 20 Alert Details Screen
   @20-12
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @TssLevel1
   @Workflows
@@ -209,7 +206,6 @@ Feature: 20 Alert Details Screen
   @20-13
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @Workflows
   @TssLevel1
@@ -252,7 +248,6 @@ Feature: 20 Alert Details Screen
   @20-14
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @TssLevel1
   @Workflows
@@ -307,7 +302,6 @@ Feature: 20 Alert Details Screen
   @20-15
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @TssLevel1
   @Workflows
@@ -345,7 +339,6 @@ Feature: 20 Alert Details Screen
   @20-16
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @Permissions
   @Visibility
@@ -379,7 +372,6 @@ Feature: 20 Alert Details Screen
 
   @20-17
   @AML
-  @NetReveal
   @P1
   @ActionCloseAsSuspicious
   @ActionCloseAsNonSuspicious
@@ -415,7 +407,6 @@ Feature: 20 Alert Details Screen
 
   @20-18
   @AML
-  @NetReveal
   @P1
   @ActionReopen
   @ChangingStatus
@@ -439,9 +430,14 @@ Feature: 20 Alert Details Screen
     Then I log out
 
   @20-19
+  @FilteringTransactions
   @Batch
-  @NetReveal
   @P1
+  @ChangingStatus
+  @ActionMatch
+  @ActionConfirm
+  @Positive
+  @Functional
   Scenario: Filtering Transaction alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -469,41 +465,13 @@ Feature: 20 Alert Details Screen
     Then I log out
 
   @20-20
+  @Sanctions&Pep
   @RealTime
-  @NetReveal
-  @NetRevealSanity
-  @NoWLM
   @P1
-  Scenario:
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2000      |
-      | Active/Inactive        | Active          |
-      | Status                 | New             |
-      | Type/Sub-Type          | Sanctions & PEP |
-    And I go to EIM: screen by clicking on "Assign" button
-    And I search for "admin lastname" Name in Find User section
-    And I select "admin lastname" from search results list in Matching Users section
-    And I add comment in Action Comment Section and click Save button
-    Then I see that "admin lastname" is displayed in Assigned To field
-
-
-    When In Key Actions Section I submit a Request review
-    Then I assert that Alert has now Review Requested status
-    When I click element by id: "Review Completed button ID"
-    And I click element by id: "Confirm Release button ID"
-    And I click element by id: "Save button ID"
-    Then I assert that Status is updated to Released
-
-  @20-21
-  @Sanctions
-  @NetRevealSanity
-  @NoWLM
-  @P1
+  @ChangingStatus
+  @ActionMatch
+  @Positive
+  @Functional
   Scenario:
     When I log into NetReveal as "admin"
     And I am on Main Menu
