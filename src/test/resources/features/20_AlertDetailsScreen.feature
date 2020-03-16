@@ -480,19 +480,18 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2000             |
-      | Active/Inactive        | Active                 |
-      | Status                 | New                    |
-      | Type/Sub-Type          | Filtering Transactions |
+      | field                  | value           |
+      | Created Between (From) | 01/01/2000      |
+      | Active/Inactive        | Active          |
+      | Status                 | New             |
+      | Type/Sub-Type          | Sanctions & PEP |
+    And I go to EIM: screen by clicking on "Assign" button
+    And I search for "admin lastname" Name in Find User section
+    And I select "admin lastname" from search results list in Matching Users section
+    And I add comment in Action Comment Section and click Save button
+    Then I see that "admin lastname" is displayed in Assigned To field
 
 
-    And I select an unlocked alert without "admin lastname" value in Assigned to column
-    And I assign new Key Action
-    And I am providing and submitting a search criteria on Matching users
-      | field | value          |
-      | Name  | admin lastname |
-    Then I assert that alert is assigned to "admin lastname"
     When In Key Actions Section I submit a Request review
     Then I assert that Alert has now Review Requested status
     When I click element by id: "Review Completed button ID"
@@ -511,22 +510,18 @@ Feature: 20 Alert Details Screen
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Created Between (From) | 01/01/2000             |
-      | Active/Inactive        | Active                 |
-      | Status                 | New                    |
-      | Type/Sub-Type          | Filtering Transactions |
-
-
-
-    And In Matching Alerts Section in Status field type "New" and submit
-    And In "Key Actions" section click on a "Assign button"
-    And I type "admin lastname" in Name section and press Search button
-    And I click element by id: "admin lastname hyperlink ID"
-    And I click element by id: "Save button ID"
-    Then I assert that  Alert is assigned to "admin lastname"
-    When I check at first checkbox next to list type
-    And I type mandatory comment in Comment section and submit
-    And I change aletr status to Reopen
-    And I click element by id: "Disprove button ID"
-    Then I assert that alert status is changed to "Disproved"
+      | field                  | value           |
+      | Created Between (From) | 01/01/2000      |
+      | Active/Inactive        | Active          |
+      | Status                 | New             |
+      | Type/Sub-Type          | Sanctions & PEP |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "Assign" button
+    And I search for "admin lastname" Name in Find User section
+    And I select "admin lastname" from search results list in Matching Users section
+    And I add comment in Action Comment Section and click Save button
+    Then I see that "admin lastname" is displayed in Assigned To field
+    When I go to EIM: screen by clicking on "Match" button
+    Then I see alert in status "Suspected" on Alert Details screen
+    When I am on Main Menu
+    Then I log out

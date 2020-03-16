@@ -11,7 +11,7 @@ import static com.netreveal.support.ScenarioDataContainer.Property.alertStatus;
 public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends CommonNetRevealPage<T> {
 
     /**
-    *
+     *
      */
     public static AlertDetailsPage initAlertDetailsPage() {
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
@@ -31,6 +31,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 break;
             case "AML__iAlertDetails_Manual_v32":
                 alertDetailsPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+                break;
+            case "WLM__BatchAlertDetails_Subject_EimInt_v47":
+                alertDetailsPage = AlertDetailsSaPepBatchPage.initAlertDetailsSaPepBatchPage();
                 break;
             default:
                 System.out.println("Can't find alert details page implementation ");

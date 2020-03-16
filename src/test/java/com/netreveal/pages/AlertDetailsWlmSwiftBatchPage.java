@@ -22,10 +22,10 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
     @FindBy(id = "outerSectionWLM_BatchAlertDetails_KeyActions_EimInt_1")
     private WebElement bottomKeyActionSection;
 
-    @FindBy(id = "//div[contains(@id, \"outerSection\")][contains(@id, \"_AlertDetailsMessageDetails\")]")
+    @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_AlertDetailsMessageDetails\")]")
     private WebElement alertDetailsSection;
 
-    @FindBy(id = "WLM_AlertDetailsSWIFT_EimInt_v46tab")
+    @FindBy(xpath = "//a[contains(@id,\"WLM_AlertDetailsSWIFT\")][contains(@id,\"tab\")]")
     private WebElement alertDetailsTab;
 
     @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AlertID\")]")
@@ -100,7 +100,7 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable_processing")
     private WebElement wlmProcessing;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"WLM__ReasonAndCommentEdit\")]")
+    @FindBy(xpath = "//textarea[contains(@id,\"ReasonAndComment\")]")
     private WebElement addCommentField;
 
     @FindBy(id = "Save_spanicon")
