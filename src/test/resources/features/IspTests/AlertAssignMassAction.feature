@@ -98,10 +98,10 @@ Feature: Change Alert Status - Assign MA - Workflow 07
 
     Examples:
       | user                    |
-#      | aml_governance          |
-#      | aml_governance2         |
-#      | group_delegate          |
-#      | reviewer                |
+      | aml_governance          |
+      | aml_governance2         |
+      | group_delegate          |
+      | reviewer                |
       | aml_analyst             |
-#      | quality_assurance       |
-#      | quality_assurance_local |
+      | quality_assurance       |
+      | quality_assurance_local |

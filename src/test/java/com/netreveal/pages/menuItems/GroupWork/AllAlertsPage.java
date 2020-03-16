@@ -150,7 +150,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name='checkedRow3927']")
     private WebElement checkboxButtonOnMatchingAlertsSection;
 
-    @FindBy(xpath = "//input[@name='checkedRow3697']")
+    @FindBy(xpath = "(//td[@class=' check']/input[@type='checkbox'])[1]")
     private WebElement checkboxButtonOnMatchingAlertsSection2;
 
     @FindBy(xpath = "//input[@name='checkedRow3741']")
@@ -181,7 +181,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
     private WebElement searchCaseId;
 
-    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CASE')])[1]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CASE')]/a)[1]")
     private WebElement firstAvailableCase;
 
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
@@ -204,6 +204,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//td[@class=\" ASSIGNED_TO\"]")
     private WebElement assignment;
+
+    @FindBy(xpath = "//input[@id='EIM_AlertsSearch_ISP__EIM_AssignedToSep_1']")
+    private WebElement assignToTextArea;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -710,8 +713,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return assignment.getText();
     }
 
-    public boolean isAlertIdentifierIsClickable() {
+    public boolean isAlertIdentifierClickable() {
         waits.waitForElementVisibility(getHeader());
         return utils.isElementPresent(firstAlert);
+    }
+
+    public void fillSearchAssignedToField(String assignment) {
+        waits.waitForElementVisibility(assignToTextArea);
+        assignToTextArea.sendKeys(assignment);
     }
 }

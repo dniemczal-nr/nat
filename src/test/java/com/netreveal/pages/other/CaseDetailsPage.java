@@ -107,6 +107,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = sEentitiesButtonIdString)
     private WebElement entitiesButton;
 
+    @FindBy(xpath = "//span[@id='EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities3_spanicon']")
+    private WebElement entitiesOverlap;
+
+    @FindBy(xpath = "//a[@id='EIM_CaseEntitiesCardstab']")
+    private WebElement cardEntitiesOverlap;
+
     @FindBy(id = "EIM_CaseEntitiesCards_interactiveListTable_info")
     private WebElement endOfTableWithMatchingCards;
 
@@ -353,7 +359,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getIntoCardsTab() {
-        selectOverlapFromEntitiesTab(cardsTab);
+        waits.waitForElementToBeClickableAndClick(entitiesOverlap);
+        waits.waitForElementToBeClickableAndClick(cardEntitiesOverlap);
     }
 
     private void selectOverlapFromEntitiesTab(WebElement action) {

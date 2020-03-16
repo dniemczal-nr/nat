@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_11_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -21,20 +21,19 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
       | field         | value                     |
       | Type/Sub-Type | AML - Suspicious Activity |
       | Alert Source  | SM                        |
-    And I am searching for all alerts in status "<status>" on All Alerts Page
+    And I am searching for alerts in status "<status>" and assignment "<assignment>" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Closed Non Suspicious"
 
     Examples:
-      | user        | status   |
-      | admin       | New      |
-      | admin       | Assigned |
-      | aml_analyst | New      |
-      | aml_analyst | Assigned |
-      | aml_officer | New      |
-      | aml_officer | Assigned |
+      | user        | status   | assignment      |
+      | admin       | New      |                 |
+      | admin       | Assigned |                 |
+      | aml_analyst | Assigned | ISP AML Analyst |
+      | aml_officer | New      |                 |
+      | aml_officer | Assigned |                 |
 
 
   @AML_ALERT_WORKFLOW_ACTION_11
@@ -86,17 +85,15 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                     |
-      | Type/Sub-Type | AML - Suspicious Activity |
-      | Alert Source  | SM                        |
+      | field        | value |
+      | Alert Source | SM    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                     |
-      | Type/Sub-Type | AML - Suspicious Activity |
-      | Alert Source  | MANUAL                    |
+      | field        | value  |
+      | Alert Source | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select the first available alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert
