@@ -74,6 +74,7 @@ public class User {
                 userGroups.add("CoE Alert Analysts");
                 break;
             case "test_coe_investigator_AT":
+            case "test_coe_investigator2_AT":
                 userGroups.add("CoE Alert Investigators");
                 break;
             case "test_coe_supervisor_l2_AT":
@@ -117,6 +118,7 @@ public class User {
                 queues.add("AXA GC WLM Alert Analyst L1 France (excl. CLP)");
                 break;
             case "test_coe_investigator_AT":
+            case "test_coe_investigator2_AT":
                 queues.add("AXA GC WLM Investigator L2 Spain");
                 queues.add("AXA GC WLM Investigator L2 Italy");
                 queues.add("AXA GC WLM Investigator L2 Indonesia");
