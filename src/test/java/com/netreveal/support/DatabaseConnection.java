@@ -338,6 +338,9 @@ public class DatabaseConnection {
                     case "last created":
                         strSelect = addToQueryLastCreatedAlertCondition(strSelect, conditions.get(key).toLowerCase());
                         break;
+                    case "branch is not null":
+                        strSelect = addToQueryBranchIsNotNullCondition(strSelect, conditions.get(key).toLowerCase());
+                        break;
                     default:
                         break;
                 }
@@ -360,12 +363,26 @@ public class DatabaseConnection {
         String anyOngoingCase;
         switch (condition.toLowerCase()) {
             case "no":
-                anyOngoingCase = "customer_source_ref_id IN  (SELECT customer_source_ref_id FROM V_ALERTS_LIST_Fortis "
-                        + "group by customer_source_ref_id having count(case_name) = 0)";
+                anyOngoingCase = "customer_source_ref_id  NOT IN  (SELECT DISTINCT a.customer_source_ref_id FROM "
+                        + "V_ALERTS_LIST_Fortis a "
+                        + "JOIN "
+                        + "(SELECT a.customer_source_ref_id as customer_source_ref_id, MIN(c.created_on) as first_case "
+                        + "FROM V_ALERTS_LIST_Fortis a INNER JOIN v_case_entity_fortis c "
+                        + "ON a.case_identifier = c.IDENTIFIER "
+                        + "GROUP BY a.customer_source_ref_id) sub2 "
+                        + "ON a.customer_source_ref_id = sub2.customer_source_ref_id "
+                        + "WHERE a.creation_timestamp > sub2.first_case) ";
                 break;
             case "yes":
-                anyOngoingCase = "customer_source_ref_id IN  (SELECT customer_source_ref_id FROM V_ALERTS_LIST_Fortis "
-                        + "group by customer_source_ref_id having count(case_name) > 0)";;
+                anyOngoingCase = "customer_source_ref_id  IN  (SELECT DISTINCT a.customer_source_ref_id FROM "
+                        + "V_ALERTS_LIST_Fortis a "
+                        + "JOIN "
+                        + "(SELECT a.customer_source_ref_id as customer_source_ref_id, MIN(c.created_on) as first_case "
+                        + "FROM V_ALERTS_LIST_Fortis a INNER JOIN v_case_entity_fortis c "
+                        + "ON a.case_identifier = c.IDENTIFIER "
+                        + "GROUP BY a.customer_source_ref_id) sub2 "
+                        + "ON a.customer_source_ref_id = sub2.customer_source_ref_id "
+                        + "WHERE a.creation_timestamp > sub2.first_case) ";
                 break;
             default:
                 throw new Exception("Exception: Ongoing case param not recognised!");
@@ -571,6 +588,24 @@ public class DatabaseConnection {
 
             default:
                 throw new Exception("Exception: Owner not recognised!");
+        }
+        if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
+            strSelect = strSelect + " " + domainName;
+        } else {
+            strSelect = strSelect + " AND " + domainName;
+        }
+        return strSelect;
+    }
+
+    private String addToQueryBranchIsNotNullCondition(String strSelect, String condition) throws Exception {
+        String domainName;
+        switch (condition.toLowerCase()) {
+            case "yes":
+                domainName = "BRANCH_NAME IS NOT NULL";
+                break;
+
+            default:
+                throw new Exception("Exception: There is no alert with filled branch parameter!");
         }
         if (strSelect.substring(strSelect.lastIndexOf(" ") + 1).toLowerCase().equals("where")) {
             strSelect = strSelect + " " + domainName;
