@@ -19,7 +19,7 @@ public class CddConfigurationDetailsPage extends CommonNetRevealPage<CddConfigur
     @FindBy(id = "sys_sm_section_shared_list_detailssys_sm_button_manage_shared_list_data0_spanicon")
     private WebElement manageData;
 
-    @FindBy(xpath = "//a[img[@id=\"bInfoListsParentNode\"]]")
+    @FindBy(id = "bInfoListsParentNode")
     private WebElement expandList;
 
     @FindBy(xpath = "(//div[@class=\"shared-list-data-sort-wrapper\"])[1]")
