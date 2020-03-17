@@ -19,7 +19,6 @@ Feature: Tests changes on Alert Details page
   @AXAGC-187
   Scenario: Check content of Alert Details page
     When I open menu item: "Group Work->All Alerts"
-    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I search for alert that has linked operation ID on All Alerts page
     And I go to details of alert from first row on All Alerts page
@@ -43,3 +42,5 @@ Feature: Tests changes on Alert Details page
       | Policy Name   |
       | Policy Viewer |
     And I assert that Operation button is present on Alert Details page
+    When I am on Main Menu
+    And I am logging out
