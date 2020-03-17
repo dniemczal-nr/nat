@@ -10,17 +10,20 @@ Feature: Alert decoration rules - at least one active case
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Check post processing of system generated alerts (FS Incident flag - Y)
+  Scenario: Check post processing of system generated alerts
     When I find in database alert:
       | If user has made any actions on alert | No             |
       | Org Unit                              | Retail Banking |
       | Source                                | SM             |
       | Fs flag                               | No             |
       | Customer has any ongoing case         | Yes            |
+      | Branch is not null                    | Yes            |
     Then I assert on database that alert category equals "Norkom"
     And I log into NetReveal as "demo.l2investigatorretailbanking"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I am on All Alerts Page and I select the first non locked alert from the list
     Then I assert that the alert properties are correct:
       | status        | Escalated            |
       | assigned To   | Tech L2 Investigator |

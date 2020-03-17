@@ -16,10 +16,13 @@ Feature: Alert decoration rules - fs incident flag
       | Org Unit                              | <org unit> |
       | Source                                | SM         |
       | Fs flag                               | Yes        |
+      | Branch is not null                    | Yes        |
     Then I assert on database that alert category equals "Norkom"
     And I log into NetReveal as "<user>"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I am on All Alerts Page and I select the first non locked alert from the list
     Then I assert that the alert properties are correct:
       | status        | Escalated            |
       | assigned To   | Tech L2 Investigator |
