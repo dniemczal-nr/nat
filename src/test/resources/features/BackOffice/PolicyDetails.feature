@@ -72,7 +72,7 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Go back to Alert->Entities | Transactions    |
       | Go back to Alert->Entities | CB Transactions |
     And I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page
-    And I assert that field "Intermediary Institution Name:" has a hyperlink as value on Policy Details page
+    And I assert that field "Intermediary Institution Name" has a hyperlink as value on Policy Details page
     And I am on Main Menu
     And I am logging out
 
