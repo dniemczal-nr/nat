@@ -57,6 +57,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             + "AlertDetailsAssembleViewCaseInformation_Entities30_spanicon")
     private WebElement cardsTab;
 
+    @FindBy(xpath = "//span[@id='EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30"
+            + "_spanicon']/img[@alt='Alerts, Accounts, Cards and Transactions']")
+    private WebElement entitiesOverlap;
+
+    @FindBy(xpath = "//a[@id='EIM_AlertCardstab']")
+    private WebElement cardEntitiesOverlap;
+
     @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert_1__EIM_Comment_2")
     private WebElement commentFieldToBeEscalatedToCase;
 
@@ -81,7 +88,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(id = "EIM_AlertCardsEIM_LinkCardToAlert2_spanicon")
     private WebElement linkCardToNewAlertButton;
 
-    @FindBy(id = "EIM__SearchCard_Search__EIM__SearchCard_CardHolderName")
+    @FindBy(xpath = "//input[@id='EIM__SearchCard_Search__EIM__SearchCard_CardHolderName']")
     private WebElement searchCardName;
 
     @FindBy(id = "Search_spanicon")
@@ -230,11 +237,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectAlertAction(String action) {
         switch (action.toLowerCase()) {
             case "to be escalated to case":
-                if (utils.isElementPresent(firstAction)) {
-                    keyAction(toBeEscalatedToCase);
-                } else {
-                    waits.waitForElementToBeClickableAndClick(toBeEscalatedToCase);
-                }
+                waits.waitForElementToBeClickableAndClick(toBeEscalatedToCase);
                 break;
             case "link to new case":
                 waits.waitForElementToBeClickableAndClick(linkToNewCase);
@@ -282,7 +285,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getIntoCardsTab() {
-        selectOverlapFromEntitiesTab(cardsTab);
+        waits.waitForElementToBeClickableAndClick(entitiesOverlap);
+        waits.waitForElementToBeClickableAndClick(cardEntitiesOverlap);
     }
 
     private void selectOverlapFromEntitiesTab(WebElement action) {
@@ -307,6 +311,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void fillSearchCaseNameField(String name) {
         searchCardName.clear();
         searchCardName.sendKeys(name);
+
     }
 
     public void clickSearch() {

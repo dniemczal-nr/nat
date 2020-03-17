@@ -32,8 +32,8 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Examples:
       | user        |
       | admin       |
-#      | aml_officer |
-#      | aml_analyst |
+      | aml_officer |
+      | aml_analyst |
 
 
   @AML_ALERT_WORKFLOW_ACTION_21

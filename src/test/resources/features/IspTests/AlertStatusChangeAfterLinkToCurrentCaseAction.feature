@@ -17,13 +17,14 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alerts in status "To be Escalated to Case", and type "AML - Suspicious Activity" on All Alerts Page
+    And I am searching for alerts in status "To be Escalated to Case" and assignment "<assignment>" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I link a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am searching for Cases in status "Proposed as Suspicious" and assignment "<assignment>" on All Cases Page
     And I select the first available case on All Cases Page
     And I link a specific Alert to Current Case on Case Details Page - Mass Action
     And I enter the comment on Action Comment Section on Alert Details Page
@@ -32,10 +33,10 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
     Then I assert that Alert status is "Linked"
 
     Examples:
-      | user        |
-      | admin       |
-      | aml_analyst |
-      | aml_officer |
+      | user        | assignment      |
+      | admin       |                 |
+      | aml_analyst | ISP AML Analyst |
+      | aml_officer |                 |
 
 
   @AML_ALERT_WORKFLOW_ACTION_19
