@@ -170,7 +170,7 @@ public class GroupWorkStepDefs {
 
     @Then("^I assert that workflow action is completed successfully on All Alerts page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnAllAlertsPage() {
-        assertThat(allAlertsPage.getStatusOfWorkflowAction()).isEqualTo("success");
+        assertThat(allAlertsPage.getStatusOfWorkflowAction()).contains("success");
     }
 
     @When("^I go to details of alert: \"(.*)\" on All Alerts page$")
