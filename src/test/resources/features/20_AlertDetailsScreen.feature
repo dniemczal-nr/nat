@@ -371,6 +371,7 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required |
 
   @20-17
+  @NetRevealSanity
   @AML
   @P1
   @ActionCloseAsSuspicious
@@ -406,6 +407,7 @@ Feature: 20 Alert Details Screen
       | Close as Non Suspicious | Closed Non Suspicious |
 
   @20-18
+  @NetRevealSanity
   @AML
   @P1
   @ActionReopen
@@ -430,6 +432,8 @@ Feature: 20 Alert Details Screen
     Then I log out
 
   @20-19
+  @NetRevealSanity
+  @WLM
   @FilteringTransactions
   @Batch
   @P1
@@ -438,7 +442,7 @@ Feature: 20 Alert Details Screen
   @ActionConfirm
   @Positive
   @Functional
-  Scenario: Filtering Transaction alert
+  Scenario: Match and Confirm Filtering Transactions Batch Alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -465,6 +469,8 @@ Feature: 20 Alert Details Screen
     Then I log out
 
   @20-20
+  @NetRevealSanity
+  @WLM
   @Sanctions&Pep
   @RealTime
   @P1
@@ -472,7 +478,7 @@ Feature: 20 Alert Details Screen
   @ActionMatch
   @Positive
   @Functional
-  Scenario:
+  Scenario: Match Sanctions & Pep alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
