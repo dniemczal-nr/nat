@@ -93,7 +93,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alerts in status "Assigned", and type "AML - Suspicious Activity" on All Alerts Page
+    And I am searching for all alerts in status "Assigned" on All Alerts Page
     Then I assert that I am not able to select icon type: "Assign" for Mass Action Alerts on All Alerts Page
 
     Examples:
