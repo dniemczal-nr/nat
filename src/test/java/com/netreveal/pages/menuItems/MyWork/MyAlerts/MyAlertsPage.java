@@ -76,13 +76,15 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
     private WebElement expandViewDropDownButton;
 
-    @FindBy(xpath = "//a[@title = 'Maximise']")
+    @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),'collapsed') and @title = 'Maximise']")
     private WebElement maximiseButton;
 
-    @FindBy(id = "INS_FilterMyAlertsDetails")
+    @FindBy(xpath = "//a[@id = 'INS_FilterMyAlertsDetails'"
+            + "and contains(concat(' ',normalize-space(@class),' '),'collapsed')]")
     private WebElement coreAttributesExpander;
 
-    @FindBy(id = "INS_FilterMyAlertsLinkedTo")
+    @FindBy(xpath = "//a[@id = 'INS_FilterMyAlertsLinkedTo'"
+            + "and contains(concat(' ',normalize-space(@class),' '),'collapsed')]")
     private WebElement linkedToExpander;
 
     public Boolean checkOpenForColumn(String name) {

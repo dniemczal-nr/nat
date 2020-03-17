@@ -16,7 +16,7 @@ Feature: Changes on the screen My Active Alerts
     And I am on Main Menu
 
   @FromAXAWithLove
-  @TESTAUTOAI-317
+  @TestCaseId:TESTAUTOAI-317
   @AXAGC-187
   Scenario: Checking correct display of dropdowns and added fields on My Alerts page
     When I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -27,7 +27,8 @@ Feature: Changes on the screen My Active Alerts
       | Create New Alert            | AML - Insurance |
       | Type/Sub-Type               | AML - Insurance |
       | Link alert(s) to a new case | AML - Insurance |
-    When I select "Insurance" view on My Alerts page
-    Then I assert that following fields on My Alerts page are present:
-      | Policy ID:          |
-      | Policy Holder Name: |
+    And I assert that following fields on My Alerts page are present:
+      | Policy ID          |
+      | Policy Holder Name |
+    When I am on Main Menu
+    And I am logging out
