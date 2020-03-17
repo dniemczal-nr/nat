@@ -39,15 +39,15 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Go back to Alert->Entities | CB Transactions |
     And I assert that field Primary Customer ID has a hyperlink as value on Policy Details page
     And I assert that for below fields dates are in format DD/MM/YYYY:
-      | Surrender Date:                 |
-      | Beneficiary Clause Last Update: |
-      | Last Value Date:                |
-      | Subscription Date:              |
-      | Last Reimbursement Date:        |
-      | Inception Date:                 |
-      | Last Single Premium Date:       |
-      | Last Advance Date:              |
-      | Last Withdrawal Date:           |
+      | Surrender Date                 |
+      | Beneficiary Clause Last Update |
+      | Last Value Date                |
+      | Subscription Date              |
+      | Last Reimbursement Date        |
+      | Inception Date                 |
+      | Last Single Premium Date       |
+      | Last Advance Date              |
+      | Last Withdrawal Date           |
     And I am on Main Menu
     And I am logging out
 
@@ -61,16 +61,16 @@ Feature: Tests changes for Alert Details -> Policy Details
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     When I click on tab Policy Intermediary Details on Policy Details page
     Then I assert that dropdown contains option with text on Policy Details page
-      | dropdown name    | dropdown option  |
-      | Create New Case  | AML - Insurance  |
-      | Create New Alert | AML - Insurance  |
+      | dropdown name    | dropdown option |
+      | Create New Case  | AML - Insurance |
+      | Create New Alert | AML - Insurance |
     And I assert that dropdown does not contain option with text on Policy Details page
-      | dropdown name              | dropdown option  |
-      | Go back to Alert->Subjects | Counterparties   |
-      | Go back to Alert->Entities | Cards            |
-      | Go back to Alert->Entities | Accounts         |
-      | Go back to Alert->Entities | Transactions     |
-      | Go back to Alert->Entities | CB Transactions  |
+      | dropdown name              | dropdown option |
+      | Go back to Alert->Subjects | Counterparties  |
+      | Go back to Alert->Entities | Cards           |
+      | Go back to Alert->Entities | Accounts        |
+      | Go back to Alert->Entities | Transactions    |
+      | Go back to Alert->Entities | CB Transactions |
     And I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page
     And I assert that field "Intermediary Institution Name:" has a hyperlink as value on Policy Details page
     And I am on Main Menu
