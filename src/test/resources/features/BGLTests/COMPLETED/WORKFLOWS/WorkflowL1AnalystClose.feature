@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CloseAlertCaNonSensitive" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#
 
 @CloseAlertCaNonSensitive
 @BGL

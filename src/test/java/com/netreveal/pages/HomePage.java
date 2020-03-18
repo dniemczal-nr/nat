@@ -1,6 +1,5 @@
 package com.netreveal.pages;
 
-import com.frameworkium.core.ui.annotations.Invisible;
 import com.netreveal.glue.ScenarioDataContainer;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
@@ -72,7 +71,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "F_AML_HomePageActiveCases_interactiveListTable_processing")
     private WebElement myActiveCasesProcessing;
 
-    @Invisible
     @FindBy(id = "F_EIM_MyAlertsSearchResults_interactiveListTable_processing")
     private WebElement myAlertsProcessing;
 
@@ -575,14 +573,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             }
         }
         String alertId = alert.getAttribute("textContent");
-        try {
-            while (true) {
-                alert.click();
-                alert.click();
-            }
-        } catch (StaleElementReferenceException ignore) {
-            //
-        }
+        waits.waitForElementToBeClickableAndClick(alert);
         return alertId;
     }
 

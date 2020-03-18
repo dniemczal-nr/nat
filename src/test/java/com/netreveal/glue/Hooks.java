@@ -9,7 +9,7 @@ import org.openqa.selenium.TakesScreenshot;
 
 import static com.frameworkium.core.ui.tests.BaseUITest.getWebDriver;
 
-public class Hooks {
+public class Hooks  {
     private ScenarioDataContainer scenarioDataContainer;
 
     public Hooks(ScenarioDataContainer scenarioDataContainer) {
@@ -26,7 +26,7 @@ public class Hooks {
     }
 
     @After
-    public void embedScreenshot(Scenario scenario) {
+    public void embedScreenshot(Scenario scenario)  {
         if (scenario.isFailed()) {
             try {
                 byte[] screenshot = ((TakesScreenshot) getWebDriver())
