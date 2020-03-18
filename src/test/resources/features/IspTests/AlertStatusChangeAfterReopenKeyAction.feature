@@ -17,8 +17,8 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alerts in status "<status>"
-    And I select the first available alert on All Alerts Page and assignment "<assignment>" on All Alerts Page
+    And I am searching for alerts in status "<status>" and assignment "<assignment>" on All Alerts Page
+    And I select the first available alert on All Alerts Page
     And I select key action type: "Reopen"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Assigned"
