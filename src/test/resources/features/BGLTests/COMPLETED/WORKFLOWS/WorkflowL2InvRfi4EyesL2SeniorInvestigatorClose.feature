@@ -23,6 +23,8 @@ Feature: Workflow: L2 Inv RFI, info result, 4 eyes --> L2 Senior Inv, close
       | Status            | Escalated            |
       | Organization Unit | Commercial           |
       | Assigned To       | Tech L2 Investigator |
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
@@ -129,6 +131,8 @@ Feature: Workflow: L2 Inv RFI, info result, 4 eyes --> L2 Senior Inv, close
       | Status            | Escalated            |
       | Organization Unit | Commercial           |
       | Assigned To       | Tech L2 Investigator |
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     And I click Link Alert to New Case button from Key Actions

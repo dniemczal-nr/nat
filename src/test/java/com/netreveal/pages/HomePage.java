@@ -389,6 +389,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         switch (tab.toLowerCase()) {
             case "my active alerts":
                 waits.waitForElementToBeClickableAndClick(myActiveAlertsTab);
+                waits.waitForElementVisibility(myActiveAlertsTabBody);
                 return isDisplayedOnMyActiveAlertsTab(alertId);
             case "new escalated alerts l2":
                 waits.waitForElementToBeClickableAndClick(newEscalatedAlertsL2Tab);
@@ -436,8 +437,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     private boolean isDisplayedOnMyActiveAlertsTab(String alertId) {
         waits.waitForElementVisibility(myActiveAlertsAlertIdInputSearch);
-        myActiveAlertsAlertIdInputSearch.sendKeys(alertId);
-        waits.waitForElementVisibility(myActiveAlertsTabBody);
+        myActiveAlertsAlertIdInputSearch.clear();
+        for (int i = 0; i < alertId.length(); i++) {
+            myActiveAlertsAlertIdInputSearch.sendKeys(Character.toString(alertId.toCharArray()[i]));
+            waits.waitForElementInvisibility(myAlertsProcessing);
+        }
+        myActiveAlertsAlertIdInputSearch.sendKeys(Keys.ENTER);
         waits.waitForElementInvisibility(myAlertsProcessing);
         try {
             return myActiveAlertsTabBody.findElement(
@@ -554,6 +559,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public String selectTheFirstNonLockedAlertOnMyActiveAlertsTab() throws Exception {
         waits.waitForElementInvisibility(myAlertsProcessing);
+        waits.waitForElementVisibility(myActiveAlertsTabBody);
         List<WebElement> rows = driver.findElements(By.xpath("//tbody/tr[@role='row']"));
         if (rows.isEmpty()) {
             throw new Exception("Exception: "

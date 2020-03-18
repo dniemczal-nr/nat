@@ -22,6 +22,8 @@ Feature: Workflow: Case suspicious fact analyst, rework
 
   Scenario: L2 Investigator X -  create case, suspicious fact analyst to Y, L2 Investigator Y - rework to X
     When I log into NetReveal as "l2_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions

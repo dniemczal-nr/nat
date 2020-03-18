@@ -28,6 +28,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, check alert X properties and homepage sections display
     When I log into NetReveal as "l2_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     Then I assert that the alert properties are correct:
@@ -74,6 +76,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, link alert X to new case - assert domain options
     When I log into NetReveal as "l2_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
@@ -89,6 +93,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, link alert X to new case
     When I log into NetReveal as "l2_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
@@ -125,6 +131,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, link alert Y to existing case
      When I log into NetReveal as "l2_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
@@ -181,6 +189,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, suspicious fact analysis
     When I log into NetReveal as "l2_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
@@ -239,6 +249,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator Y, SAR Sign Off
     When I log into NetReveal as "l2_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
@@ -315,6 +327,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L3 Investigator, assign to me and decline
     When I log into NetReveal as "l2_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
     And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions

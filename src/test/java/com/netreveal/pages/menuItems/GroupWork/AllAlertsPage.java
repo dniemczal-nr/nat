@@ -197,6 +197,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_EIM_AlertShortDescription_filterCell_0")
     private WebElement alertDescriptionFilterInput;
 
+    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_EIM_AlertId_2_filterCell_0")
+    private WebElement alertIdentifierFilterInput;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM")
+    private WebElement createdFromInput;
+
+    @FindBy(id = "EIM_AlertsSearch__EIM_SearchAlertId")
+    private WebElement alertIdentifierSearchInput;
+
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable")
     private WebElement allAlertsTable;
 
