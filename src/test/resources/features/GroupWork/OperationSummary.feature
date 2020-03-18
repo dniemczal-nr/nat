@@ -89,9 +89,9 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Go back to Alert->Entities | Transactions     |
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that the fields for Alerts tab on Operation Alert Details page are:
-      | Alerts For:    |
-      | Customer:      |
-      | Date of Birth: |
+      | Alerts For    |
+      | Customer      |
+      | Date of Birth |
     When I am on Main Menu
     And I am logging out
 
