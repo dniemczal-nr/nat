@@ -122,9 +122,9 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Go back to Alert->Entities | Transactions     |
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that the fields for Cases tab on Operation Case Details page are:
-      | Cases For:     |
-      | Customer:      |
-      | Date of Birth: |
+      | Cases For     |
+      | Customer      |
+      | Date of Birth |
     When I am on Main Menu
     And I am logging out
 
