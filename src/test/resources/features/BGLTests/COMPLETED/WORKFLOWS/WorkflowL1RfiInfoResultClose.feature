@@ -24,9 +24,9 @@ Feature: Workflow: L1 request for info, info result, close
        | Status        | New                |
     And I log into NetReveal as "l1_analyst_commercial"
     And I am on Main Menu
-    And I open menu item: "My Work->Home"
-    And At Home Page I switch to "New Alerts L1" tab
-    And I search for and select the alert on New Alerts L1
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     Then I assert that the alert properties are correct:
       | Assigned to   | Tech L1 Analyst    |
       | Org Unit      | Commercial         |

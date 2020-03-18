@@ -21,9 +21,9 @@ Feature: Workflow: L2 'assign to me' automated alert (ca non sensitive, noEOB cu
       | Customer has any ongoing case         | Yes                |
     And I log into NetReveal as "l2_investigator_retail_banking"
     And I am on Main Menu
-    And I open menu item: "My Work->Home"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     And I am on Alert Details Page and I assign the alert to myself
     Then I am on Alert Details Page and I see success label
     And I assert that the alert properties are correct:

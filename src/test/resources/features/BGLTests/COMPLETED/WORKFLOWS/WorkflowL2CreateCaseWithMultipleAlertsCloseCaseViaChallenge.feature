@@ -28,8 +28,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, check alert X properties and homepage sections display
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     Then I assert that the alert properties are correct:
       | Assigned to   | Tech L2 Investigator |
       | Type/sub-type | CA - Sensitive       |
@@ -74,8 +74,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, link alert X to new case - assert domain options
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
     Then I am on create case page and I assert that domain dropdown contains only options:
       | CA - Non Sensitive      |
@@ -89,8 +89,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, link alert X to new case
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field         | value                            |
@@ -125,8 +125,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, link alert Y to existing case
      When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field         | value                            |
@@ -181,8 +181,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator, suspicious fact analysis
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field         | value                            |
@@ -239,8 +239,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L2 Investigator Y, SAR Sign Off
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field         | value                            |
@@ -315,8 +315,8 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L3 Investigator, assign to me and decline
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field         | value                            |
@@ -396,10 +396,10 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
       | Status      | Linked                                           |
       | Assigned to | Demo BGL group L3 Senior Investigator Commercial |
     And I assert that action is visible in case audit log and has correct data:
-      | Action  | Update Case Narrative               |
+      | Action  | Update Case Narrative                        |
       | Comment | Investigation test narrative updated updated |
     And I assert that action is visible in case audit log and has correct data:
-      | Action  | Update SAR narrative      |
+      | Action  | Update SAR narrative               |
       | Comment | SAR test narrative updated updated |
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Decline                                   |
@@ -420,8 +420,10 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
 
   Scenario: L3 Senior Investigator, close via challenge
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field         | value                            |

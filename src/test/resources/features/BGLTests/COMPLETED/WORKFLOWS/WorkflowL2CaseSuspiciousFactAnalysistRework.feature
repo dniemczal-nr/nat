@@ -22,8 +22,8 @@ Feature: Workflow: Case suspicious fact analyst, rework
 
   Scenario: L2 Investigator X -  create case, suspicious fact analyst to Y, L2 Investigator Y - rework to X
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     When I click Link Alert to New Case button from Key Actions
     And I create a new case with the following data:
       | field         | value                                       |
@@ -78,9 +78,9 @@ Feature: Workflow: Case suspicious fact analyst, rework
       | Status        | Suspicious Facts Analysis               |
       | Type/Sub-Type | CA - Sensitive                          |
     And I am on case details page and  assert that linked alerts properties are correct:
-      | Status        | Linked               |
-      | Assigned to   |  Demo BGL role EIM Case Investigator BGL |
-      | Type/sub-type | CA - Sensitive       |
+      | Status        | Linked                                  |
+      | Assigned to   | Demo BGL role EIM Case Investigator BGL |
+      | Type/sub-type | CA - Sensitive                          |
     And I assert that action is visible in case audit log and has correct data:
       | Action  | Analyse                        |
       | Comment | Suspicious Facts Analysis Test |

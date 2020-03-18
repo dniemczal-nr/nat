@@ -67,8 +67,10 @@ Feature: Workflow: Encoder UAR Other Department create manual alert (L2), L2  'a
     When I am on Main Menu
     And I am logging out
     And I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Alerts L2" tab
-    And I search for and select the alert on New Escalated Alerts L2
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I am on All Alerts Page and I select the first non locked alert from the list
     And I am on Alert Details Page and I assign the alert to myself
     Then I am on Alert Details Page and I see success label
     And I assert that the alert properties are correct:

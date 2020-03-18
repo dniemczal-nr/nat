@@ -19,7 +19,7 @@ Feature: Workflow: L2,  'assign to me' external alert (UAR - Escalated BH)
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
-    And I am on All Alerts Page and I select the first non locked alert from the list
+    And I select searched alert on All Alerts Page
     And I assert that the alert properties are correct:
       | status        | Escalated            |
       | type/sub-type | UAR - Escalated BH   |

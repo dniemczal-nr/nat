@@ -734,4 +734,5 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         alertFsIncidentFilterInput.sendKeys(Keys.ENTER);
         waits.waitForElementInvisibility(processing);
     }
+
 }

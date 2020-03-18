@@ -32,10 +32,5 @@ Feature: Workflow: L1 Create a manual alert (L1) with fiscal flag
     And I assert that action is visible in audit log and has correct data:
       | Action      | Create Alert                         |
       | PerformedBy | Demo BGL group L1 Analyst Commercial |
-    When I am on Main Menu
-    And I open menu item: "My Work->Home"
-    Then I assert that the alert is correctly displayed on Home Page Sections:
-      | My Active Alerts | Not Visible |
-      | New Alerts L1    | Visible     |
     And I am on Main Menu
     And I am logging out

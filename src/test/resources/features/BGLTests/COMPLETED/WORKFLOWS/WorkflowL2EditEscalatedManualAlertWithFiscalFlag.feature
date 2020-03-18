@@ -34,8 +34,10 @@ Feature: Workflow: L2 edit escalated manual alert (L1) with fiscal flag
     And I am on Main Menu
     And I am logging out
     When I log into NetReveal as "l2_investigator_commercial"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     Then I assert that user can not perform any action on alert
     When I am on Alert Details Page and I assign the alert to myself
     And I assert that the alert properties are correct:

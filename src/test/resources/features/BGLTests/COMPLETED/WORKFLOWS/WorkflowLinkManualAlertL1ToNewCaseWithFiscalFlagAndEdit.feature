@@ -34,9 +34,9 @@ Feature: Workflow: link manual alert (L1) with fiscal flag to new case, edit ale
     And I am logging out
     And I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
-    And I open menu item: "My Work->Home"
-    And At Home Page I switch to "New Escalated Automated Alerts L2" tab
-    And I search for and select the alert on New Escalated Automated Alerts L2
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     And I am on Alert Details Page and I click Link Alert to New Case
     And I create a new case with the following data:
       | field             | value                             |
