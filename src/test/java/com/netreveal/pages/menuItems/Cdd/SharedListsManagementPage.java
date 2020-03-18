@@ -10,7 +10,7 @@ public class SharedListsManagementPage extends CommonNetRevealPage<SharedListsMa
         return new SharedListsManagementPage().get();
     }
 
-    @FindBy(xpath = "//tr[td[text()=\"Currently in production\"]]//a")
+    @FindBy(xpath = "//tr[td[span[text()='Currently in production']]]//a")
     private WebElement productionConfiguration;
 
     @FindBy(xpath = "//tr/td/a[contains(text(), 'Next')]")

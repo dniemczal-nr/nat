@@ -37,27 +37,27 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Go back to Alert->Entities | Transactions     |
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that the fields for Operation Summary tab on Operation Summary Details page are:
-      | Summary For:       |
-      | Customer:          |
-      | Date of Birth:     |
-      | Customer ID:       |
-      | Policy ID:         |
-      | Operation Type:    |
-      | Operation Channel: |
-      | Base Amount:       |
-      | Currency:          |
-      | Original Amount:   |
-      | Original Currency: |
-      | OrgUnit Code:      |
-      | Branch ID:         |
-      | Account Number:    |
-      | Credit or Debit?:  |
-      | IBAN:              |
-      | BIC:               |
-      | Foreign Flag:      |
-      | Intermediary ID:   |
-      | Payment Method:    |
-      | Source of Funds:   |
+      | Summary For       |
+      | Customer          |
+      | Date of Birth     |
+      | Customer ID       |
+      | Policy ID         |
+      | Operation Type    |
+      | Operation Channel |
+      | Base Amount       |
+      | Currency          |
+      | Original Amount   |
+      | Original Currency |
+      | OrgUnit Code      |
+      | Branch ID         |
+      | Account Number    |
+      | Credit or Debit?  |
+      | IBAN              |
+      | BIC               |
+      | Foreign Flag      |
+      | Intermediary ID   |
+      | Payment Method    |
+      | Source of Funds   |
     When I am on Main Menu
     And I am logging out
 
@@ -89,9 +89,9 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Go back to Alert->Entities | Transactions     |
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that the fields for Alerts tab on Operation Alert Details page are:
-      | Alerts For:    |
-      | Customer:      |
-      | Date of Birth: |
+      | Alerts For    |
+      | Customer      |
+      | Date of Birth |
     When I am on Main Menu
     And I am logging out
 
@@ -122,9 +122,9 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Go back to Alert->Entities | Transactions     |
       | Go back to Alert->Entities | CB Transactions  |
     And I assert that the fields for Cases tab on Operation Case Details page are:
-      | Cases For:     |
-      | Customer:      |
-      | Date of Birth: |
+      | Cases For     |
+      | Customer      |
+      | Date of Birth |
     When I am on Main Menu
     And I am logging out
 

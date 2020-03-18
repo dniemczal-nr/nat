@@ -74,7 +74,7 @@ public class PolicyDetailsPage extends CommonNetRevealPage<PolicyDetailsPage> {
 
     public boolean checkIfFieldPrimaryCustomerIdHasHyperlinkAsValue() {
         return utils.isElementPresent(By.xpath(
-                "//label[text() = 'Primary Customer ID:']/ancestor::td/span[contains(@class, 'pairRight')]/a"));
+                "//label[text() = 'Primary Customer ID']/ancestor::td/span[contains(@class, 'pairRight')]/a"));
     }
 
     public boolean checkIfFieldHasHyperlinkAsValue(String fieldName) {

@@ -236,14 +236,6 @@ public class Config {
         return getProperty(sUserDataTestCoeAnalyst2Username, false);
     }
 
-    public static String getUserDataTestCoeAnalyst3UserName() {
-        return getProperty(sUserDataTestCoeAnalyst3Username, false);
-    }
-
-    public static String getUserDataTestCoeAnalyst4UserName() {
-        return getProperty(sUserDataTestCoeAnalyst4Username, false);
-    }
-
     public static String getUserDataTestCoeAnalystUserPassword() {
         return getProperty(sUserDataTestCoeAnalystPassword, false);
     }
@@ -254,6 +246,14 @@ public class Config {
 
     public static String getUserDataTestCoeInvestigatorUserPassword() {
         return getProperty(sUserDataTestCoeInvestigatorPassword, false);
+    }
+
+    public static String getUserDataTestCoeInvestigator2UserName() {
+        return getProperty(sUserDataTestCoeInvestigator2Username, false);
+    }
+
+    public static String getUserDataTestCoeInvestigator2UserPassword() {
+        return getProperty(sUserDataTestCoeInvestigator2Password, false);
     }
 
     public static String getUserDataTestCoeSupervisorL1UserName() {

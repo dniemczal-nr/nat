@@ -23,7 +23,7 @@ public class AssignAlertFindUserPage extends CommonNetRevealPage<AssignAlertFind
         waits.waitForElementVisibility(searchButton);
         searchButton.click();
 
-        String selectUserXpath = "//a[contains(text(), '" + name + "')]";
+        String selectUserXpath = "//a/span[contains(text(), '" + name + "')]";
         driver.findElement(By.xpath(selectUserXpath)).click();
     }
 }
