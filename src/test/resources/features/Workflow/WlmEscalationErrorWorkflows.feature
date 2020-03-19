@@ -34,7 +34,7 @@ Feature: As CoE Alerts Investigator (L2) I should not see escalation error
     And I am logging out
 
   Scenario: As a CoE Supervisor L2 I should not see escalation error
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -44,7 +44,7 @@ Feature: As CoE Alerts Investigator (L2) I should not see escalation error
       | Active/Inactive | Active     |
       | Status          | Escalated  |
     And I click on first alert id link on All Alerts page
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"47"
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page

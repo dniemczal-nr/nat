@@ -611,7 +611,7 @@ public class StepDefs {
 
     @Then("^I assert that workflow action is completed successfully on WLM Alert Details page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnWlmAlertDetailsPage() {
-        assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).isEqualTo("success");
+        assertThat(wlmAlertDetailsPage.isWorkflowActionSuccessPresent()).contains("success");
     }
 
     @Then("^I assert that status of the alert is \"(.*)\" on WLM Alert Details page$")
@@ -906,6 +906,12 @@ public class StepDefs {
     public void iClickSaveButtonOnSelectReasonAndCommentPage() {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.clickSaveButton();
+    }
+
+    @When("^I click Continue button on Select Reason and Comment page$")
+    public void iClickContinueButtonOnSelectReasonAndCommentPage() {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.clickContinueButton();
     }
 
     @When("^I unlink alerts if there are any by entering them and clicking on Unlink buttons on WLM Case Details page$")

@@ -80,7 +80,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             assertThat(getFooter().getText().contains(title));
         } else if ((utils.isElementPresent(By.xpath(getsHeaderPath())))
                 || (utils.isElementPresent(By.id(getsAlternativeHeaderId())))) {
-            assertThat(getHeader().getText().contains(title));
+            assertThat(getFooter().getText().contains(title));
         } else {
             assertThat((getFooter().getText().contains("NRK-HOM")));
         }

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-352" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@TESTAUTOAI-351" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -29,7 +29,6 @@ Feature: To check if privilege to unlink alert for CoE Investigator is removed
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   Scenario: To check if privilege to unlink alert for CoE Investigator is removed
@@ -40,6 +39,7 @@ Feature: To check if privilege to unlink alert for CoE Investigator is removed
     And I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Link to existing case button on WLM Alert Details page
+    And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "test" and submit on Action Comment section
     And I click Save button on Select Reason and Comment page
     And I provide and submit a search criteria on Search Case page:
@@ -51,5 +51,4 @@ Feature: To check if privilege to unlink alert for CoE Investigator is removed
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I assert that there is section Key Actions on WLM Alert Details page
     But I assert that Key Actions section do not have option Unlink on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out

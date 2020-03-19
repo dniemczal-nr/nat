@@ -27,5 +27,4 @@ Feature: As a CoE Alert Analyst I want to close WLM alerts as part of my investi
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed" on WLM Alert Details page
     And I assert that Excluded statuses are unchanged on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out

@@ -10,7 +10,7 @@ public class AssignAlertFindUserPage extends CommonNetRevealPage<AssignAlertFind
         return new AssignAlertFindUserPage().get();
     }
 
-    @FindBy(id = "EIM_searchEIMUser_8__EIM_searchEIMUser_userName_8")
+    @FindBy(xpath = "//input[contains(@id, 'userName')]")
     private WebElement nameInput;
 
     @FindBy(id = "Search_spanicon")
