@@ -27,12 +27,9 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
       | Status        | Escalated            |
       | Fs Flag       | Yes                  |
 
-  Scenario: L2 Investigator, check alert X properties and homepage sections display
+  Scenario: L2 Investigator, link alert X to new case and link alert Y to existing case X
     When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am searching for an alert with ID on all alerts page
-    And I select searched alert on All Alerts Page
     Then I assert that the alert properties are correct:
       | Assigned to   | Tech L2 Investigator |
       | Type/sub-type | CA - Sensitive       |
@@ -43,40 +40,6 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
     Then I assert that the alert is correctly displayed on Home Page Sections:
       | My Active Alerts                  | Not Visible |
       | New Escalated Automated Alerts L2 | Visible     |
-    And I am on Main Menu
-    And I am logging out
-
-  Scenario: L2 Investigator, check alert Y properties, audit log and homepage sections display
-    When I log into NetReveal as "l2_investigator_commercial"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
-    And I search for a customer using Customer ID: "*"
-    And I select first customer from the list
-    And I fill the step2 fields with the following data:
-      | field         | value                                       |
-      | Description   | AutoTest - L2, Create a manual alert Y (L2) |
-      | Type/Sub-Type | UAR - Other Department                      |
-      | Score         | 8888                                        |
-    And I click save button to create new alert
-    Then The alert Y is created and I am on details page
-    Then I assert that the alert properties are correct:
-      | Assigned to   | Tech L2 Investigator                        |
-      | Type/sub-type | UAR - Other Department                      |
-      | Status        | Escalated                                   |
-    And I assert that action is visible in audit log and has correct data:
-      | Action      | Create L2 Alert                           |
-      | PerformedBy | Demo BGL group L2 Investigator Commercial |
-      | AssignedTo  | Tech L2 Investigator                      |
-    When I am on Main Menu
-    And I open menu item: "My Work->Home"
-    Then I assert that the alert Y is correctly displayed on Home Page Sections:
-      | My Active Alerts        | Not Visible |
-      | New Escalated Alerts L2 | Visible     |
-    And I am on Main Menu
-    And I am logging out
-
-  Scenario: L2 Investigator, link alert X to new case - assert domain options
-    When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
@@ -91,8 +54,6 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
       | UAR - Spontaneous       |
     And I am on Main Menu
     And I am logging out
-
-  Scenario: L2 Investigator, link alert X to new case
     When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -129,8 +90,33 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
       | My Active Cases | Visible |
     And I am on Main Menu
     And I am logging out
-
-  Scenario: L2 Investigator, link alert Y to existing case
+    When I log into NetReveal as "l2_investigator_commercial"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Level 2 Alert"
+    And I search for a customer using Customer ID: "*"
+    And I select first customer from the list
+    And I fill the step2 fields with the following data:
+      | field         | value                                       |
+      | Description   | AutoTest - L2, Create a manual alert Y (L2) |
+      | Type/Sub-Type | UAR - Other Department                      |
+      | Score         | 8888                                        |
+    And I click save button to create new alert
+    Then The alert Y is created and I am on details page
+    Then I assert that the alert properties are correct:
+      | Assigned to   | Tech L2 Investigator                        |
+      | Type/sub-type | UAR - Other Department                      |
+      | Status        | Escalated                                   |
+    And I assert that action is visible in audit log and has correct data:
+      | Action      | Create L2 Alert                           |
+      | PerformedBy | Demo BGL group L2 Investigator Commercial |
+      | AssignedTo  | Tech L2 Investigator                      |
+    When I am on Main Menu
+    And I open menu item: "My Work->Home"
+    Then I assert that the alert Y is correctly displayed on Home Page Sections:
+      | My Active Alerts        | Not Visible |
+      | New Escalated Alerts L2 | Visible     |
+    And I am on Main Menu
+    And I am logging out
      When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
