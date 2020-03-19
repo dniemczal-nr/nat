@@ -14,7 +14,7 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_coe_supervisor_l2"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
