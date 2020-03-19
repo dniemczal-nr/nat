@@ -30,6 +30,9 @@ Feature: Workflow: Create case with multiple alerts and close via challenge
   Scenario: L2 Investigator, link alert X to new case and link alert Y to existing case X
     When I log into NetReveal as "l2_investigator_commercial"
     And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for an alert with ID on all alerts page
+    And I select searched alert on All Alerts Page
     Then I assert that the alert properties are correct:
       | Assigned to   | Tech L2 Investigator |
       | Type/sub-type | CA - Sensitive       |
