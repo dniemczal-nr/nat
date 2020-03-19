@@ -22,9 +22,6 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    @FindBy(id = "Continue_spanicon")
-    private WebElement continueButton;
-
     @FindBy(xpath = "//span[@id = 'screenId']/a")
     private WebElement screenId;
 
@@ -44,10 +41,6 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
 
     public void clickSaveButton() {
         waits.waitForElementToBeClickableAndClick(saveButton);
-    }
-
-    public void clickContinueButton() {
-        waits.waitForElementToBeClickableAndClick(continueButton);
     }
 
     public void performLinkToExistingCaseWorkflow() {

@@ -908,12 +908,6 @@ public class StepDefs {
         selectReasonAndCommentPage.clickSaveButton();
     }
 
-    @When("^I click Continue button on Select Reason and Comment page$")
-    public void iClickContinueButtonOnSelectReasonAndCommentPage() {
-        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
-        selectReasonAndCommentPage.clickContinueButton();
-    }
-
     @When("^I unlink alerts if there are any by entering them and clicking on Unlink buttons on WLM Case Details page$")
     public void iUnlinkAlertsIfThereAreAnyByEnteringThemAndClickingOnUnlinkButtonsOnWlmCaseDetailsPage()
             throws Exception {
