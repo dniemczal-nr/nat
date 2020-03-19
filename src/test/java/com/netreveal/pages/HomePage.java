@@ -361,7 +361,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public String selectTheFirstNotLockedAlertFromNewAlertsL1Tab() throws Exception {
-        waits.waitForElementInvisibility(processing);
+        waits.waitForElementInvisibility(processing,120);
         waits.waitForElementVisibility(newAlertsL1TabBody);
         waits.waitForElementVisibility(newAlertsL1TabBody.findElement(By.id("F_AML_HomePageNewAlertsL1row0")));
         List<WebElement> rows = newAlertsL1TabBody.findElements(
@@ -502,6 +502,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public String selectTheFirstAlertOnWorkloadL1Tab() throws Exception {
+        waits.waitForElementInvisibility(processing);
         waits.waitForElementVisibility(workloadL1TabBody);
         List<WebElement> alerts = workloadL1TabBody.findElements(
                 By.xpath(".//td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
@@ -532,7 +533,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             }
         }
         String alertId = alert.getText();
-        alert.click();
+        waits.waitForElementToBeClickableAndClick(alert);
         return alertId;
     }
 
@@ -543,6 +544,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public String selectTheAlertOnMyActiveAlertsTab(String alertId) throws Exception {
+        waits.waitForElementInvisibility(myAlertsProcessing,120);
         waits.waitForElementVisibility(myActiveAlertsTabBody);
         waits.waitForElementVisibility(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]"));
         List<WebElement> alerts = myActiveAlertsTabBody.findElements(By.xpath(".//a[contains(text(),'"
@@ -556,7 +558,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public String selectTheFirstNonLockedAlertOnMyActiveAlertsTab() throws Exception {
-        waits.waitForElementInvisibility(myAlertsProcessing);
+        waits.waitForElementInvisibility(myAlertsProcessing,120);
         waits.waitForElementVisibility(myActiveAlertsTabBody);
         List<WebElement> rows = driver.findElements(By.xpath("//tbody/tr[@role='row']"));
         if (rows.isEmpty()) {
@@ -566,7 +568,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
         WebElement alert = null;
         for (WebElement row : rows) {
             try {
-                row.findElement(By.xpath(".//img[@alt='Row locked']"));
+                alert = row.findElement(By.xpath(".//img[@alt='Row locked']"));
             } catch (NoSuchElementException e) {
                 alert = row.findElement(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/a"));
                 break;
