@@ -558,7 +558,6 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public String selectTheFirstNonLockedAlertOnMyActiveAlertsTab() throws Exception {
-        waits.waitForElementVisibility(myAlertsProcessing);
         waits.waitForElementInvisibility(myAlertsProcessing);
         List<WebElement> rows = driver.findElements(By.xpath("//tbody/tr[@role='row']"));
         if (rows.isEmpty()) {
