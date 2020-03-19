@@ -30,5 +30,4 @@ Feature: Changes on the screen My Active Alerts
     And I assert that following fields on My Alerts page are present:
       | Policy ID          |
       | Policy Holder Name |
-    When I am on Main Menu
     And I am logging out
