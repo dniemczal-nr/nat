@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @Dungeons&Dragons
-@TESTAUTOAI-352
+@TestCaseId:TESTAUTOAI-352
 @AXAGC-510
 
 Feature: To check if privilege to unlink alert for CoE Supervisor is visible
