@@ -3,6 +3,7 @@
 @PriorityFlagChange
 @EBE000407-215
 @BGL
+@TESTBUGS
 
 Feature: Flags: Priority flag change for cases
   Description:
@@ -44,7 +45,7 @@ Feature: Flags: Priority flag change for cases
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
     And I am on All Cases Page and I filter the list with Status "Suspicious Facts Analysis"
-    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL role"
+    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL role*"
     And I am on All Cases Page and I select the first not locked case from the list
     Then I am on Case Details Page and I assert that priority flag change is not available
     When I am on Case Details Page and I click Assign to me action button
@@ -56,14 +57,12 @@ Feature: Flags: Priority flag change for cases
     And I am on Case Details page and I assert that Priority flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Priority Flag                      |
-      | Comment     | changed to value: Y                       |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
       | FromStatus  | Suspicious Facts Analysis                 |
       | ToStatus    | Suspicious Facts Analysis                 |
       | Reason      | Update Priority Flag                      |
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Priority Flag                      |
-      | Comment     | changed to value: N                       |
       | PerformedBy | Demo BGL group L2 Investigator Commercial |
       | FromStatus  | Suspicious Facts Analysis                 |
       | ToStatus    | Suspicious Facts Analysis                 |
@@ -114,14 +113,12 @@ Feature: Flags: Priority flag change for cases
     And I am on Case Details page and I assert that Priority flag is set to "no"
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Priority Flag                 |
-      | Comment     | changed to value: Y                  |
       | PerformedBy | Demo BGL group L2 Support Commercial |
       | FromStatus  | Suspicious Facts Analysis            |
       | ToStatus    | Suspicious Facts Analysis            |
       | Reason      | Update Priority Flag                 |
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Priority Flag                 |
-      | Comment     | changed to value: N                  |
       | PerformedBy | Demo BGL group L2 Support Commercial |
       | FromStatus  | Suspicious Facts Analysis            |
       | ToStatus    | Suspicious Facts Analysis            |

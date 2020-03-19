@@ -801,7 +801,7 @@ public class StepDefs {
     @When("^I open menu item: \"(.*)\"$")
     public void iOpenMenuItem(String pageName) {
         mainMenuPage = MainMenuPage.initMainMenuPage();
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 5; i++) {
             try {
                 commonNetRevealPage = mainMenuPage.goToPage(pageName);
                 break;

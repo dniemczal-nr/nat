@@ -30,6 +30,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(id = "EIM_SearchCase_1__EIM_SearchCaseIdentifier_4")
     private WebElement caseIdInputSearch;
 
+    @FindBy(id = "EIM_SearchCase_1__EIM_SearchAssignedTo_3")
+    private WebElement caseAssigneeInputSearch;
+
     @FindBy(xpath = "//td[@id=\"EIM_ListCaseSearchResults_1_interactiveListTable_EIM_"
             + "CaseStatusResourceKey_filterCell\"]//input")
     private WebElement caseStatusFilerInput;
@@ -89,10 +92,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void filterListWithAssignee(String assignedTo) {
         waits.waitForElementInvisibility(processing);
-        waits.waitForElementVisibility(caseAssigneeFilterInput);
-        caseAssigneeFilterInput.clear();
-        caseAssigneeFilterInput.sendKeys(assignedTo);
-        caseAssigneeFilterInput.sendKeys(Keys.ENTER);
+        waits.waitForElementVisibility(caseAssigneeInputSearch);
+        caseAssigneeInputSearch.clear();
+        caseAssigneeInputSearch.sendKeys(assignedTo);
+        waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementInvisibility(processing);
     }
 

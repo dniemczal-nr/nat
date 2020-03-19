@@ -3,6 +3,7 @@
 @FiscalFlagChange
 @BGL
 @EBE000407-216
+@TESTBUGS
 
 Feature: Flags: Fiscal flag change for cases
   Description:
@@ -46,7 +47,7 @@ Feature: Flags: Fiscal flag change for cases
     And I open menu item: "Group Work->All Cases"
     And I am on All Cases Page and I list all cases
     And I am on All Cases Page and I filter the list with Status "Suspicious Facts Analysis"
-    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL group L2"
+    And I am on All Cases Page and I filter the list with user Assignee "Demo BGL group L2*"
     And I am on All Cases Page and I select the first not locked case from the list
     Then I am on Case Details Page and I assert that fiscal flag change is not available
     When I am on Case Details Page and I click Assign to me action button
@@ -57,12 +58,12 @@ Feature: Flags: Fiscal flag change for cases
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag        |
-      | Comment    | changed to value: Y       |
+      | Comment    | Y for alert               |
       | FromStatus | Suspicious Facts Analysis |
       | ToStatus   | Suspicious Facts Analysis |
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag        |
-      | Comment    | changed to value: empty   |
+      | Comment    | empty for alert           |
       | FromStatus | Suspicious Facts Analysis |
       | ToStatus   | Suspicious Facts Analysis |
     And I am on Main Menu
@@ -112,14 +113,14 @@ Feature: Flags: Fiscal flag change for cases
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag   |
-      | Comment    | changed to value: Y  |
+      | Comment    | Y for alert          |
       | FromStatus | Awaiting Information |
       | ToStatus   | Awaiting Information |
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag      |
-      | Comment    | changed to value: empty |
-      | FromStatus | Awaiting Information    |
-      | ToStatus   | Awaiting Information    |
+      | Action     | Update Fiscal Flag   |
+      | Comment    | empty for alert      |
+      | FromStatus | Awaiting Information |
+      | ToStatus   | Awaiting Information |
     And I am on Main Menu
     And I am logging out
 
@@ -179,15 +180,15 @@ Feature: Flags: Fiscal flag change for cases
     When I am on Case Details page and I change Fiscal flag to "Empty"
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag  |
-      | Comment    | changed to value: Y |
-      | FromStatus | SAR Ready           |
-      | ToStatus   | SAR Ready           |
+      | Action     | Update Fiscal Flag |
+      | Comment    | Y for alert        |
+      | FromStatus | SAR Ready          |
+      | ToStatus   | SAR Ready          |
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag      |
-      | Comment    | changed to value: empty |
-      | FromStatus | SAR Ready               |
-      | ToStatus   | SAR Ready               |
+      | Action     | Update Fiscal Flag |
+      | Comment    | empty for alert    |
+      | FromStatus | SAR Ready          |
+      | ToStatus   | SAR Ready          |
     And I am on Main Menu
     And I am logging out
 
@@ -251,12 +252,12 @@ Feature: Flags: Fiscal flag change for cases
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag         |
-      | Comment    | changed to value: Y        |
+      | Comment    | Y for alert                |
       | FromStatus | Update SAR / Investigation |
       | ToStatus   | Update SAR / Investigation |
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag         |
-      | Comment    | changed to value: empty    |
+      | Comment    | empty for alert            |
       | FromStatus | Update SAR / Investigation |
       | ToStatus   | Update SAR / Investigation |
     And I am on Main Menu
@@ -305,13 +306,13 @@ Feature: Flags: Fiscal flag change for cases
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Fiscal Flag                        |
-      | Comment     | changed to value: Y                       |
+      | Comment     | Y for alert                               |
       | PerformedBy | Demo BGL group L3 Investigator Commercial |
       | FromStatus  | Awaiting Information                      |
       | ToStatus    | Awaiting Information                      |
     And I assert that action is visible in case audit log and has correct data:
       | Action      | Update Fiscal Flag                        |
-      | Comment     | changed to value: empty                   |
+      | Comment     | empty for alert                           |
       | PerformedBy | Demo BGL group L3 Investigator Commercial |
       | FromStatus  | Awaiting Information                      |
       | ToStatus    | Awaiting Information                      |
@@ -355,14 +356,14 @@ Feature: Flags: Fiscal flag change for cases
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag  |
-      | Comment    | changed to value: Y |
+      | Comment    | Y for alert         |
       | FromStatus | Under Investigation |
       | ToStatus   | Under Investigation |
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag      |
-      | Comment    | changed to value: empty |
-      | FromStatus | Under Investigation     |
-      | ToStatus   | Under Investigation     |
+      | Action     | Update Fiscal Flag  |
+      | Comment    | empty for alert     |
+      | FromStatus | Under Investigation |
+      | ToStatus   | Under Investigation |
     And I am on Main Menu
     And I am logging out
 
@@ -407,15 +408,15 @@ Feature: Flags: Fiscal flag change for cases
     When I am on Case Details page and I change Fiscal flag to "Empty"
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag  |
-      | Comment    | changed to value: Y |
-      | FromStatus | 4 Eye               |
-      | ToStatus   | 4 Eye               |
+      | Action     | Update Fiscal Flag |
+      | Comment    | Y for alert        |
+      | FromStatus | 4 Eye              |
+      | ToStatus   | 4 Eye              |
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag      |
-      | Comment    | changed to value: empty |
-      | FromStatus | 4 Eye                   |
-      | ToStatus   | 4 Eye                   |
+      | Action     | Update Fiscal Flag |
+      | Comment    | empty for alert    |
+      | FromStatus | 4 Eye              |
+      | ToStatus   | 4 Eye              |
     And I am on Main Menu
     And I am logging out
 
@@ -462,12 +463,12 @@ Feature: Flags: Fiscal flag change for cases
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag        |
-      | Comment    | changed to value: Y       |
+      | Comment    | Y for alert               |
       | FromStatus | Suspicious Facts Analysis |
       | ToStatus   | Suspicious Facts Analysis |
     And I assert that action is visible in case audit log and has correct data:
       | Action     | Update Fiscal Flag        |
-      | Comment    | changed to value: empty   |
+      | Comment    | empty for alert           |
       | FromStatus | Suspicious Facts Analysis |
       | ToStatus   | Suspicious Facts Analysis |
     And I am on Main Menu
@@ -527,15 +528,15 @@ Feature: Flags: Fiscal flag change for cases
     When I am on Case Details page and I change Fiscal flag to "Empty"
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag  |
-      | Comment    | changed to value: Y |
-      | FromStatus | SAR Ready           |
-      | ToStatus   | SAR Ready           |
+      | Action     | Update Fiscal Flag |
+      | Comment    | Y for alert        |
+      | FromStatus | SAR Ready          |
+      | ToStatus   | SAR Ready          |
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag      |
-      | Comment    | changed to value: empty |
-      | FromStatus | SAR Ready               |
-      | ToStatus   | SAR Ready               |
+      | Action     | Update Fiscal Flag |
+      | Comment    | empty for alert    |
+      | FromStatus | SAR Ready          |
+      | ToStatus   | SAR Ready          |
     And I am on Main Menu
     And I am logging out
 
@@ -582,15 +583,15 @@ Feature: Flags: Fiscal flag change for cases
     When I am on Case Details page and I change Fiscal flag to "Empty"
     And I am on Case Details page and I see success label
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag  |
-      | Comment    | changed to value: Y |
-      | FromStatus | SAR Review          |
-      | ToStatus   | SAR Review          |
+      | Action     | Update Fiscal Flag |
+      | Comment    | Y for alert        |
+      | FromStatus | SAR Review         |
+      | ToStatus   | SAR Review         |
     And I assert that action is visible in case audit log and has correct data:
-      | Action     | Update Fiscal Flag      |
-      | Comment    | changed to value: empty |
-      | FromStatus | SAR Review              |
-      | ToStatus   | SAR Review              |
+      | Action     | Update Fiscal Flag |
+      | Comment    | empty for alert    |
+      | FromStatus | SAR Review         |
+      | ToStatus   | SAR Review         |
     And I am on Main Menu
     And I am logging out
 

@@ -3,6 +3,7 @@
 @L2InvestigatorCreateCaseRfi4EyesL2SeniorInvestigatorClose
 @BGL
 @WORKFLOWS
+@TESTBUGS
 
 Feature: Workflow: L2 Inv RFI, info result, 4 eyes --> L2 Senior Inv, close
   Description:

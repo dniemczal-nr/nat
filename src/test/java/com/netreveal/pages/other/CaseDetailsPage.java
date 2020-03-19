@@ -622,8 +622,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void iSelectTheAlertFromCurrentAlertsSectionOnCaseDetailsPage(String alertId) {
         waits.waitForElementVisibility(alertIdSarReviewCasesInputSearch);
         alertIdSarReviewCasesInputSearch.clear();
-        alertIdSarReviewCasesInputSearch.sendKeys(alertId);
-        waits.waitForElementVisibility(alertIdCasesTabBody);
+        for (int i = 0; i < alertId.length(); i++) {
+            alertIdSarReviewCasesInputSearch.sendKeys(Character.toString(alertId.toCharArray()[i]));
+            waits.waitForElementInvisibility(processing);
+        }
         waits.waitForElementToBeClickableAndClick(alertIdCasesTabBody.findElement(
                 By.xpath("tr/td/a[contains(text(),'" + alertId + "')]")));
     }

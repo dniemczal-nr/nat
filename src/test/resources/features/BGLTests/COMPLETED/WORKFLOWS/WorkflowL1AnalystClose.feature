@@ -3,6 +3,7 @@
 @CloseAlertCaNonSensitive
 @BGL
 @WORKFLOWS
+@TESTBUGS
 
 Feature: Close an alert (CA - Non sensitive)
   Description: Smoke Tests P0

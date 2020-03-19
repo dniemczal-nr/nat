@@ -558,8 +558,8 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public String selectTheFirstNonLockedAlertOnMyActiveAlertsTab() throws Exception {
-        waits.waitForElementInvisibility(myAlertsProcessing,120);
-        waits.waitForElementVisibility(myActiveAlertsTabBody);
+        waits.waitForElementVisibility(myAlertsProcessing);
+        waits.waitForElementInvisibility(myAlertsProcessing);
         List<WebElement> rows = driver.findElements(By.xpath("//tbody/tr[@role='row']"));
         if (rows.isEmpty()) {
             throw new Exception("Exception: "
@@ -575,7 +575,12 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
             }
         }
         String alertId = alert.getAttribute("textContent");
-        waits.waitForElementToBeClickableAndClick(alert);
+        int i = 0;
+        while (utils.isElementPresent(alert) & i < 5) {
+            waits.waitForElementToBeClickableAndClick(alert);
+            Thread.sleep(500);
+            i ++;
+        }
         return alertId;
     }
 

@@ -3,6 +3,7 @@
 @L2InvestigatorCreateCaseWithMultipleAlertsCloseCaseViaChallenge
 @BGL
 @WORKFLOWS
+@TESTBUGS
 
 
 Feature: Workflow: Create case with multiple alerts and close via challenge
