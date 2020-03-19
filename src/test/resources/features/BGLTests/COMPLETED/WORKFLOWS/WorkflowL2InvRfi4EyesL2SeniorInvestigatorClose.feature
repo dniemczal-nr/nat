@@ -17,7 +17,7 @@ Feature: Workflow: L2 Inv RFI, info result, 4 eyes --> L2 Senior Inv, close
     Given I open NetReveal Environment
 
 
-  Scenario: L2 Investigator, case creation, request for info, info result
+  Scenario: L2 Investigator, case creation, request for info, info result, 4 Eyes
     When I log into NetReveal as "l2_investigator_commercial"
     And I find in database alert:
       | Type/sub-type     | CA - Sensitive       |
@@ -124,14 +124,7 @@ Feature: Workflow: L2 Inv RFI, info result, 4 eyes --> L2 Senior Inv, close
       | Assigned To | Demo BGL group L2 Investigator Commercial |
     When I am on Main Menu
     And I am logging out
-
-  Scenario: L2 Investigator, 4 Eyes
     When I log into NetReveal as "l2_investigator_commercial"
-    And I find in database alert:
-      | Type/sub-type     | CA - Sensitive       |
-      | Status            | Escalated            |
-      | Organization Unit | Commercial           |
-      | Assigned To       | Tech L2 Investigator |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for an alert with ID on all alerts page
