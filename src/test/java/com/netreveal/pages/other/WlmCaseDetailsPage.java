@@ -13,7 +13,7 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
         return new WlmCaseDetailsPage().get();
     }
 
-    @FindBy(xpath = "//div[@class = 'success']")
+    @FindBy(xpath = "//div[contains(@class, 'success')]")
     private WebElement workflowActionSuccess;
 
     @FindBy(xpath = "//div[@id = 'WLM_CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"

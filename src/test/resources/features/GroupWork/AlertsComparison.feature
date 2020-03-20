@@ -28,7 +28,6 @@ Feature: Tests alert comparison feature
     And I click Compare button on All Alerts page
     Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
-    When I am on Main Menu
     And I am logging out
 
   Scenario: Trying to compare WLM alerts without selecting any alert
@@ -43,7 +42,6 @@ Feature: Tests alert comparison feature
     And I click Compare button on All Alerts page
     Then I assert I receive following warning message on All Alerts page:
       | CFG-10033 - No items are selected. |
-    When I am on Main Menu
     And I am logging out
 
   Scenario: Trying to compare WLM alerts selecting only one alert
@@ -59,7 +57,6 @@ Feature: Tests alert comparison feature
     And I click Compare button on All Alerts page
     Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
-    Then I am on Main Menu
     And I am logging out
 
   Scenario: Comparing WLM alerts selecting more than two alerts
@@ -75,7 +72,6 @@ Feature: Tests alert comparison feature
     And I click Compare button on All Alerts page
     Then I assert I receive following warning message on All Alerts page:
       | AXAWRN0001 - You must select 2 WLM Alerts to run a comparison |
-    When I am on Main Menu
     And I am logging out
 
   Scenario: Comparing WLM alerts selecting two alerts
@@ -191,7 +187,6 @@ Feature: Tests alert comparison feature
       | Age Date(As of Date):   |
     And I assert that there are text areas next to Further Information fields on Alerts Comparison page
     And I assert that there is section Alert Comparison Summary on Alerts Comparison page
-    When I am on Main Menu
     And I am logging out
 
   Scenario: Comparing WLM alerts selecting two alerts and checking correctness of section
@@ -207,5 +202,4 @@ Feature: Tests alert comparison feature
     And I save alert identifier values for first "2" alerts in Matching Alerts section on All Alerts page
     And I click Compare button on All Alerts page
     Then I assert that Alert Comparison Summary table contains saved alert id on Alerts Comparison page
-    When I am on Main Menu
     And I am logging out

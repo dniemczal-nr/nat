@@ -20,7 +20,6 @@ Feature: CDD Shared Lists Access
     And I open production Configuration on CDD Page
     And I open "<List>" list details on CDD Configuration details page
     Then I assert that ORGUNIT_CODE is restricted to one specific ORGUNIT on CDD Configuration details page
-    And I am on Main Menu
     And I am logging out
     Examples:
       | List        |

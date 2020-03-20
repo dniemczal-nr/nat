@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-811" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@AXAGC-811" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.247
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
@@ -15,7 +15,7 @@ Feature: As a CoE Alert Analyst I want check if reason displayed
     Given I open NetReveal Environment
 
   Scenario: As a CoE Alert Analyst I want check if reason displayed is correct
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -32,5 +32,4 @@ Feature: As a CoE Alert Analyst I want check if reason displayed
       | Information Received |
     When I enter a comment "AT" and submit on Action Comment section
     Then I assert that status of the alert is "Referred" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out

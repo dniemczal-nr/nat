@@ -7,6 +7,7 @@ import com.netreveal.support.SimpleSupport;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -43,13 +44,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__DOMAIN_ID')]")
     private WebElement typeSubTypeDropdown;
 
-    @FindBy(id = "WLM_AlertsSearch__DOMAIN_ID")
+    @FindBy(id = "//select[contains(@id, 'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDownSelect;
 
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
-    @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
+    @FindBy(id = "//select[contains(@id, 'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
@@ -60,9 +61,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//a[contains(@id, 'AllAlerts_SupplementaryAttributes')]")
     private WebElement supplementaryAttributesLabel;
-
-    @FindBy(id = "WLM_AlertsSearch_SupplementaryAttr_Static")
-    private WebElement supplementaryAttributes;
 
     @FindBy(xpath = "//input[contains(@id, 'SearchAlertCreatedBetween__FROM')]")
     private WebElement dateFrom;
@@ -105,16 +103,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
 
-    @FindBy(xpath = "//div[@class=\"warning\"]")
+    @FindBy(xpath = "//div[contains(@class, 'warning')]")
     private WebElement warning;
 
-    @FindBy(xpath = "//div[text()=\"Description\"]")
+    @FindBy(xpath = "//div[text() = 'Description']")
     private WebElement description;
 
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
     private WebElement nextResultPage;
 
-    @FindBy(id = "INS_AlertsSearch__CUSTOMER_TYPE_DESC")
+    @FindBy(xpath = "//select[contains(@id, 'CUSTOMER_TYPE_DESC')]")
     private WebElement partyTypeDropDown;
 
     private static final String sScenarioNameFilterField =
@@ -140,7 +138,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon")
     private WebElement expandViewDropDownButton;
 
-    @FindBy(id = "INS_AlertsSearchResultsINS_AssignAlert_38_spanicon")
+    @FindBy(xpath = "//span[contains(@id, 'AssignAlert_38_spanicon')]")
     private WebElement assignButton;
 
     @FindBy(xpath = "//div[@class = 'success' "
@@ -159,16 +157,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//tr[1]/descendant::td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')]")
     private WebElement assignedToFromFirstRow;
 
-    @FindBy(id = "INS_AlertsSearch__ACTIVE_FLAG")
+    @FindBy(xpath = "//select[contains(@id, 'ACTIVE_FLAG')]")
     private WebElement activeInactiveDropdown;
 
-    @FindBy(id = "INS_AlertsSearch__STATUS_ID")
+    @FindBy(xpath = "//select[contains(@id, 'STATUS_ID')]")
     private WebElement statusDropdown;
 
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
 
-    @FindBy(id = "INS_AlertsSearch__INS_SearchCaseNane")
+    @FindBy(xpath = "//input[contains(@id, 'SearchCaseNane')]")
     private WebElement caseName;
 
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
@@ -275,8 +273,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             searchAlertId = searchAlertIdWlm;
         }
         if (id.toLowerCase().equals("saved")) {
+            List<String> alertIds = scenarioDataContainer.getValues(alertId);
             searchAlertId.clear();
-            searchAlertId.sendKeys(scenarioDataContainer.getValue(alertId));
+            searchAlertId.sendKeys(alertIds.get(0));
         } else {
             searchAlertId.clear();
             searchAlertId.sendKeys(id);
@@ -363,9 +362,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver).pause(2000)
-                            .moveToElement(driver.findElement(By.id(sBackButtonString)))
-                            .click()
+                    new Actions(driver)
+                            .sendKeys(Keys.chord(Keys.ALT + "B"))
                             .build()
                             .perform();
                     row++;
@@ -392,9 +390,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver).pause(2000)
-                            .moveToElement(driver.findElement(By.id(sBackButtonString)))
-                            .click()
+                    new Actions(driver)
+                            .sendKeys(Keys.chord(Keys.ALT + "B"))
                             .build()
                             .perform();
                     row++;
@@ -488,7 +485,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void expandLinkedToLabel() {
-        if (!partyTypeDropDown.isDisplayed()) {
+        if (!caseName.isDisplayed()) {
             linkedToLabel.click();
         }
     }
@@ -499,7 +496,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillTypeSubType(String type) {
         if (!typeSubTypeDropDownSelect.isDisplayed()) {
-            supplementaryAttributes.click();
+            supplementaryAttributesLabel.click();
         }
         waits.waitForElementVisibility(typeSubTypeDropDownSelect);
         utils.selectElementByVisibleText(typeSubTypeDropDownSelect, type);
@@ -524,7 +521,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectCheckBoxesForFirstAlerts(int numberOfAlerts) {
-        processingWait();
         if (checkIfAlertsAreFound(numberOfAlerts)) {
             for (int i = 1; i <= numberOfAlerts; i++) {
                 WebElement alertCheck = driver.findElement(
@@ -537,6 +533,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void saveAlertIdentifierValuesForAlerts(int numberOfAlerts) {
+        processingWait();
         List<String> alertIds = new ArrayList<>();
         if (checkIfAlertsAreFound(numberOfAlerts)) {
             for (int i = 1; i <= numberOfAlerts; i++) {
@@ -707,8 +704,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void saveAlertStatusValueForFirstAlert() {
         waits.waitForElementVisibility(statusOfAlertFromFirstRow);
-        String firstAlertStatus = statusOfAlertFromFirstRow.getText();
-        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertStatus, firstAlertStatus);
+        System.out.println("status1: " + statusOfAlertFromFirstRow.getText());
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.alertStatus, statusOfAlertFromFirstRow.getText());
     }
 
     public String getActualStatusOfAlertFromFirstRow() {
@@ -731,6 +728,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public String getSavedAlertId() throws Exception {
         return scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertId);
+    }
+
+    public String getSavedAlertStatus() throws Exception {
+        return scenarioDataContainer.getValue(ScenarioDataContainer.Property.alertStatus);
     }
 
     public void provideCommentAndClickPassFailButton(String comment, String button) {

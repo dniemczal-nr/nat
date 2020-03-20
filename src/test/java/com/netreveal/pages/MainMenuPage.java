@@ -10,7 +10,6 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.*;
 
@@ -83,11 +82,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        wait.until(ExpectedConditions.attributeContains(mainMenuButton, "class", "cs-menutrigger"));
-        waits.waitForElementToBeClickable(mainMenuButton);
-        driver.findElement(By.cssSelector("body")).sendKeys(Keys.chord(Keys.F9));
-        wait.until(ExpectedConditions.attributeContains(
-                mainMenuButton, "class", "cs-menutrigger active"));
+        new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
     }
 
     @Deprecated

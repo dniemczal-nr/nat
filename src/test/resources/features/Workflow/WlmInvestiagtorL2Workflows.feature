@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-418" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@TESTAUTOAI-349" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -31,7 +31,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Escalation-Closed
@@ -46,7 +45,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     And I click Save button on Select Reason and Comment page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed L2" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Escalation-Whitelisted
@@ -63,7 +61,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Whitelisted
@@ -75,7 +72,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Escalation-Awaiting_information_referred_closed
@@ -92,7 +88,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Awaiting_information_referred_closed
@@ -113,7 +108,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     And I click Save button on Select Reason and Comment page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed L2" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Escalation-Awaiting_information_referred_whitelisted
@@ -130,7 +124,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Awaiting_information_referred_whitelisted
@@ -149,7 +142,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Escalation-awaiting_information_referred_linkedToNewCase
@@ -170,7 +162,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
       | Case Reason       | Further Investigation on Case           |
       | Due Date          | 01/01/2025                              |
     Then I assert that workflow action is completed successfully on Case Details page
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Escalation-Awaiting_information_referred_linkedToExistingCase
@@ -187,7 +178,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Awaiting_information_referred_linkedToExistingCase
@@ -215,8 +205,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     And I select first case link on All Alerts page
     And I fill fields To, CC, Body with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
-    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
-    When I am on Main Menu
+    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I am logging out
 
   @AXAGC-Escalation-awaiting_information_referred_linkedToNewCase
@@ -233,7 +222,6 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Awaiting_information_referred_linkedToNewCase
@@ -267,5 +255,4 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that status of the case is "Under Investigation" on Case Details page
     When I click on first alert id link on Case Details page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out

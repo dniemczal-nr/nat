@@ -48,7 +48,6 @@ Feature: The CoE Supervisor should be able to assign manually alerts to the Anal
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     But I assert that alert ID from header is different than saved alert ID on WLM Alert Details page
     And I assert that saved alert is assigned to "<User Details>" in database
-    When I am on Main Menu
     And I am logging out
 
     Examples:

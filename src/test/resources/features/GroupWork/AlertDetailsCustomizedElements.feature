@@ -42,5 +42,4 @@ Feature: Tests changes on Alert Details page
       | Policy Name   |
       | Policy Viewer |
     And I assert that Operation button is present on Alert Details page
-    When I am on Main Menu
     And I am logging out

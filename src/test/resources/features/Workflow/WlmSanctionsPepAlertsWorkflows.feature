@@ -20,7 +20,6 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     When I log into NetReveal as "<users>"
     And I am on Home Page
     Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
-    When I am on Main Menu
     And I am logging out
     Examples:
       | users             |
@@ -37,7 +36,6 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     Then I assert that Check Name column contains following key words on WLM Alert Details page:
       | black list |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "black list" in database
-    When I am on Main Menu
     And I am logging out
 
   @ignore
@@ -51,7 +49,6 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     Then I assert that Check Name column contains following key words on WLM Alert Details page:
      | PEP |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "PEP" in database
-    When I am on Main Menu
     And I am logging out
 
   @ignore
@@ -65,5 +62,4 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     Then I assert that Check Name column contains following key words on WLM Alert Details page:
      | negative media |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "negative media" in database
-    When I am on Main Menu
     And I am logging out
