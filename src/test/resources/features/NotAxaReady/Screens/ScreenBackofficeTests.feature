@@ -141,7 +141,7 @@ Feature: Screen back office
       | Type personne | Personne Morale |
     And I open first available Customer
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
-    When I select view full details on Corporate Customers Page
+    When I click view full details on Corporate Customers Page
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerFullDetails"
     And I assert that the following fields are displayed on Full Corporate Customer Record section
       | field                                            |

@@ -33,7 +33,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | field           | value            |
       | Date From       | 01/10/2009       |
       | Type/Sub-Type   | WLM              |
-      | Active/Inactive | Active           |
+      | Active/Inactive | Active       S    |
       | Status          | Linked/Confirmed |
     And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page

@@ -13,12 +13,12 @@ import java.util.List;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
-public class CorporateCustomerSummaryPage extends CommonNetRevealPage<CorporateCustomerSummaryPage> {
-    public static CorporateCustomerSummaryPage initCorporateCustomerSummaryPage() {
-        return new CorporateCustomerSummaryPage().get();
+public class CustomerSummaryPage extends CommonNetRevealPage<CustomerSummaryPage> {
+    public static CustomerSummaryPage initCorporateCustomerSummaryPage() {
+        return new CustomerSummaryPage().get();
     }
 
-    @FindBy(id = "EIM_CustBioSummaryCorporateEIM_SctnBioSummary_1_viewFullCorpDetails0_spanicon")
+    @FindBy(xpath = "//img[@alt = 'View Full Details']")
     private WebElement viewFullDetails;
 
     @FindBy(id = "EIM_CustTransHeadtab")

@@ -9,6 +9,7 @@ public class Customers {
     void setValues(String field, String value) {
         switch (field) {
             case "ID Client":
+            case "Customer ID":
                 customerId = value;
                 break;
             case "Customer Name":
