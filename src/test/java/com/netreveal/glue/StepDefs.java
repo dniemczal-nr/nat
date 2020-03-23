@@ -40,7 +40,8 @@ public class StepDefs {
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private CaseDetailsPage caseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
-    private CorporateCustomerSummaryPage corporateCustomerSummaryPage;
+    private CustomerFullDetailsPage customerFullDetailsPage;
+    private CustomerSummaryPage customerSummaryPage;
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
     private CreateEmailPage createEmailPage;
@@ -418,17 +419,17 @@ public class StepDefs {
 
     @When("^I select \"(.*)\" tab on Corporate Customer Summary screen$")
     public void iSelectTabOnCorporateCustomerSummaryScreen(String tab) {
-        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
-        corporateCustomerSummaryPage.selectTab(tab);
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
+        customerSummaryPage.selectTab(tab);
     }
 
     @Then("^I assert that the page Corporate Customer Summary contains following tabs:$")
     public void iAssertThatThePageCorporateCustomerSummaryContainsFollowingTabs(DataTable dataTable) {
         List<Map<String, String>> corporateCustomerSummaryTabList = dataTable.asMaps(String.class, String.class);
-        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
         for (Map<String, String> aList : corporateCustomerSummaryTabList) {
             String tab = aList.get("tab");
-            assertThat(corporateCustomerSummaryPage.isTabPresent(tab)).isTrue();
+            assertThat(customerSummaryPage.isTabPresent(tab)).isTrue();
         }
     }
 
@@ -455,51 +456,51 @@ public class StepDefs {
     @Then("^I assert that the following fields are displayed on Full Corporate Customer Record section$")
     public void iAssertThatTheFollowingFieldsAreDisplayedOnFullCorporateCustomerRecordSection(DataTable dataTable) {
         List<Map<String, String>> listOfFieldNames = dataTable.asMaps(String.class, String.class);
-        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
         for (Map<String, String> aList : listOfFieldNames) {
             String field = aList.get("field");
-            assertThat(corporateCustomerSummaryPage.isFieldVisible(field)).isTrue();
+            assertThat(customerSummaryPage.isFieldVisible(field)).isTrue();
         }
     }
 
-    @When("^I select view full details on Corporate Customers Page$")
-    public void iSelectViewFullDetailsOnCorporateCustomersPage() {
-        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
-        corporateCustomerSummaryPage.openFullDetailsView();
+    @When("^I click view full details on Customers Summary Page$")
+    public void iClickViewFullDetailsOnCustomersSummaryPage() {
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
+        customerSummaryPage.openFullDetailsView();
     }
 
     @When("^I save country list \"(.*)\" in data container on Risque client tab on Corporate Customer Summary page$")
     public void iSaveCountryListInDataContainerOnRisqueClientTabOnCorporateCustomerSummaryPage(String valueName)
             throws Exception {
-        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
-        corporateCustomerSummaryPage.saveScoreAndCountryListInDataContainer(valueName);
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
+        customerSummaryPage.saveScoreAndCountryListInDataContainer(valueName);
     }
 
     @Then("^I assert that \"(.*)\" field is not present on Risque client tab on Corporate Customer Summary page$")
     public void iAssertThatFieldIsNotPresentOnRisqueClientTabOnCorporateCustomerSummaryPage(String fieldName) {
-        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
-        assertThat(corporateCustomerSummaryPage.isScoreFieldPresent(fieldName)).isFalse();
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(customerSummaryPage.isScoreFieldPresent(fieldName)).isFalse();
     }
 
     @Then("^I verify Date of creation and save age of the customer$")
     public void iVerifyDateOfCreationAndSaveAgeOfTheCustomer() {
-        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
-        assertThat(corporateCustomerSummaryPage.isDateOfCreationFieldPresent()).isTrue();
-        corporateCustomerSummaryPage.saveCustomerAge();
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(customerSummaryPage.isDateOfCreationFieldPresent()).isTrue();
+        customerSummaryPage.saveCustomerAge();
     }
 
     @When("^I save age score \"(.*)\" in data container on Risque client tab on Corporate Customer Summary page$")
     public void iSaveAgeScoreInDataContainerOnRisqueClientTabOnCorporateCustomerSummaryPage(String valueName)
             throws Exception {
-        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
-        corporateCustomerSummaryPage.saveScoreInDataContainer(valueName);
-        assertThat(corporateCustomerSummaryPage.isCustomerAgeCorrect(valueName)).isTrue();
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
+        customerSummaryPage.saveScoreInDataContainer(valueName);
+        assertThat(customerSummaryPage.isCustomerAgeCorrect(valueName)).isTrue();
     }
 
     @Then("^I verify Date of birth of the customer is present$")
     public void iVerifyDateOfBirthOfTheCustomerIsPresent() {
-        corporateCustomerSummaryPage = CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
-        assertThat(corporateCustomerSummaryPage.isDateOfBirthPresent()).isTrue();
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(customerSummaryPage.isDateOfBirthPresent()).isTrue();
     }
 
     @When("^I search and select user \"(.*)\" on Assign Alert workflow$")
@@ -715,8 +716,8 @@ public class StepDefs {
 
     @Then("^I assert that \"(.*)\" tab is present on Corporate Customer Summary page$")
     public void iAssertThatTabIsPresentOnCorporateCustomerSummaryPage(String tabName) {
-        CorporateCustomerSummaryPage.initCorporateCustomerSummaryPage();
-        assertThat(corporateCustomerSummaryPage.isTabPresent(tabName)).isTrue();
+        CustomerSummaryPage.initCorporateCustomerSummaryPage();
+        assertThat(customerSummaryPage.isTabPresent(tabName)).isTrue();
     }
 
     @When("^I click Reopen button on WLM Alert Details page$")
@@ -1046,5 +1047,23 @@ public class StepDefs {
         databaseOperations = new DatabaseOperations();
         assertThat(databaseOperations.getFirstAndLastNameOfUserAssignedToAlert(
                 wlmAlertDetailsPage.getAlertIdValueFromContainer())).isEqualTo(userDetails);
+    }
+
+    @Then("^I assert that Full Customer Record section contains following fields on "
+            + "Corporate Customer Full Details Page:$")
+    public void iAssertThatFullCustomerRecordContainsFollowingFieldsOnCorpCustomerFullDetailsPage(DataTable dataTable) {
+        customerFullDetailsPage = CustomerFullDetailsPage.initCorporateCustomerFullDetailsPage();
+        List<String> listOfFields = dataTable.asList(String.class);
+        for (String field : listOfFields) {
+            assertThat(customerFullDetailsPage.getFieldsList()).contains(field);
+        }
+    }
+
+    @Then("^I assert that following tabs are not present on Customer Full Details Page:$")
+    public void iAssertThatFollowingTabsAreNotPresentOnCustomerFullDetailsPage(DataTable dataTable) {
+        List<String> listOfTabs = dataTable.asList(String.class);
+        for (String tab : listOfTabs) {
+            assertThat(customerFullDetailsPage.getTabsList()).doesNotContain(tab);
+        }
     }
 }
