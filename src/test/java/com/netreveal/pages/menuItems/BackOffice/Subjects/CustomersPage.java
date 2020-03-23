@@ -166,8 +166,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         }
     }
 
-    public void selectCustomerType(String customerType) {
+    public void selectCustomerType(String type) {
         waits.waitForElementToBeClickable(this.customerType);
-        utils.selectElementByVisibleText(this.customerType, customerType);
+        utils.selectElementByVisibleText(this.customerType, type);
     }
 }
