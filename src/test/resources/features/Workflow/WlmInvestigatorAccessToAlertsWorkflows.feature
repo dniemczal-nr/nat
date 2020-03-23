@@ -36,6 +36,7 @@ Feature: As a CoE Alert Investigator I want to have access to alerts which shoul
     And I am on Home Page
     Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
     When I am on Main Menu
+
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
