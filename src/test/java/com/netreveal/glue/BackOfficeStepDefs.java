@@ -726,4 +726,9 @@ public class BackOfficeStepDefs {
         policySearchPage.iOpenDetailsOfPolicyFetchedFromDatabase(
                 databaseOperations.getPolicyWithAllDateFieldsFilled());
     }
+
+    @When("^I select \"(.*)\" customer from Customer Type dropdown on Customers Page$")
+    public void iSelectCustomerFromCustomerTypeDropdownOnCustomersPage(String customerType) {
+        customersPage.selectCustomerType(customerType);
+    }
 }

@@ -165,4 +165,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
             throw new NoSuchElementException(e.toString());
         }
     }
+
+    public void selectCustomerType(String type) {
+        waits.waitForElementToBeClickable(customerType);
+        utils.selectElementByVisibleText(customerType, type);
+    }
 }
