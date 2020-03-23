@@ -22,7 +22,6 @@ Feature: Visibility of out of the box any saved reports by other user than admin
     When I go to tab with label Saved Reports on Report Builder - Saved Reports screen
     And I select option "<channel>" from Channel dropdown list and search on Report Builder - Saved Reports screen
     Then I assert that table in Saved Reports section on Report Builder - Saved Reports screen contains any data
-    And I am on Main Menu
     And I am logging out
     Examples:
       | user       | channel                   |

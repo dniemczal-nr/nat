@@ -40,10 +40,10 @@ public class LoginPage extends BasePage<LoginPage> {
     private Utils utils = new Utils();
 
     private void fillUsernameAndPassword(String username, String password) {
-        waits.waitForElementToBeClickable(usernameField);
+        waits.waitForElementVisibility(usernameField);
         usernameField.clear();
         usernameField.sendKeys(username);
-        waits.waitForElementToBeClickable(passwordField);
+        waits.waitForElementVisibility(passwordField);
         passwordField.clear();
         passwordField.sendKeys(password);
     }

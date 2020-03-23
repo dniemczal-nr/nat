@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-352" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@TESTAUTOAI-331" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -29,7 +29,6 @@ Feature: As a CoE Alert Investigator I want to close WLM alerts as part of my in
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   Scenario: As a CoE Alert Investigator I want to close WLM alerts as part of my investigation without excluding any alert matches
@@ -46,5 +45,4 @@ Feature: As a CoE Alert Investigator I want to close WLM alerts as part of my in
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed L2" on WLM Alert Details page
     And I assert that Excluded statuses are unchanged on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out

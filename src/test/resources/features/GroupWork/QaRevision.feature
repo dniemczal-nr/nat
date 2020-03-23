@@ -27,7 +27,6 @@ Feature: QA Revision - checks
     When I go to tab with label "QA Review" on WLM Alert Details page
     And I provide "<CommentText>" comment into Comment QA Review and click on "<DecisionButton>" button on WLM Alert Details page
     Then I assert that alert has proper comment text "<CommentText>" and decision "<DecisionStatus>" in database
-    When I am on Main Menu
     And I am logging out
     Examples:
     | CommentText       | DecisionButton | DecisionStatus |

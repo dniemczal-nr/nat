@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-352" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@TESTAUTOAI-327" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -29,7 +29,6 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
@@ -40,6 +39,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Link alert to new case button on WLM Alert Details page
+    And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "test" and submit on Action Comment section
     And I click Save button on Select Reason and Comment page
     And I provide data and execute Create New Case workflow:
@@ -53,8 +53,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Due Date          | 01/08/2021                    |
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
-    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
-    When I am on Main Menu
+    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I am logging out
 
   Scenario: As a CoE investigator I create case to make sure that I am able to link alert to an existing case
@@ -74,7 +73,6 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Case Reason       | Further Investigation on Case           |
       | Due Date          | 01/01/2025                              |
     Then I assert that workflow action is completed successfully on Case Details page
-    When I am on Main Menu
     And I am logging out
 
   @AXAGC-Escalation
@@ -91,7 +89,6 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    When I am on Main Menu
     And I am logging out
 
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
@@ -102,6 +99,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I click Link to existing case button on WLM Alert Details page
+    And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "test" and submit on Action Comment section
     And I click Save button on Select Reason and Comment page
     And I provide and submit a search criteria on Search Case page:
@@ -111,5 +109,4 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-617v2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@AXAGC-617" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -14,7 +14,7 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_coe_supervisor_l2"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -36,7 +36,6 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "<finalStatus>" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out
 
     Examples:
@@ -78,7 +77,6 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "<finalStatus>" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out
 
     Examples:
@@ -120,7 +118,6 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that the screen ID of the page contains: "WLM__iCaseDetails"
     And I assert that saved alert status is unchanged on All Alerts page
-    When I am on Main Menu
     And I am logging out
 
     Examples:
@@ -160,7 +157,6 @@ Feature: As a CoE Alert Investigator I want to check if an action on Save sectio
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "<finalStatus>" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out
 
     Examples:

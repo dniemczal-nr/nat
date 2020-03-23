@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@TESTAUTOAI-352" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@TESTAUTOAI-329" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ignore
@@ -31,12 +31,10 @@ Feature: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE
     And I save alert status value for first alert in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
     And I click on Assign button on All Alerts page
-    And I search and select user "Coe Analyst" on Assign Alert workflow
+    And I search and select user "Test CoE Analyst" on Assign Alert workflow
     And I enter a comment "AT test" and submit on Action Comment section
-    And I enter email address "centos@localhost.ld" and send a test message on Assign Alert workflow
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
-    And I assert that first alert is assigned to user "test_coe_analyst" on All Alerts page
-    When I am on Main Menu
+    And I assert that first alert is assigned to user "Test CoE Analyst" on All Alerts page
     And I am logging out

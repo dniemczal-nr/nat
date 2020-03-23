@@ -68,7 +68,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(id = "outerSectionWLM_BatchMatchResult_ListMatches_Limited_EimInt_v47")
     private WebElement matchesListSection;
 
-    @FindBy(id = "WLM_SelectReasonAndComment_GetNext__EIM__GetNextAlert__1")
+    @FindBy(xpath = "//label[text() = 'Stay on this alert']")
     private WebElement stayOnThisAlertRadioButton;
 
     @FindBy(xpath = "//span[contains(text(), 'Request Information')]")
@@ -121,6 +121,12 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     @FindBy(xpath = "//span[contains(@id, 'UnlinkAlertFromCase')]")
     private WebElement unlinkButton;
+
+    @FindBy(xpath = "(//label[contains(@for, 'allbox')])[2]")
+    private WebElement selectAllIndividualScoreAlerts;
+
+    @FindBy(xpath = "(//span[text() = 'Exclude'])[2]")
+    private WebElement excludeAllIndividualScoreAlerts;
 
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
@@ -209,8 +215,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     private void excludeIndividualScoreAlerts() {
-        waits.waitForElementToBeClickableAndClick(By.xpath("(//input[@name = 'allbox'])[2]"));
-        waits.waitForElementToBeClickableAndClick(By.xpath("(//span[text() = 'Exclude'])[2]"));
+        waits.waitForElementVisibility(selectAllIndividualScoreAlerts);
+        waits.waitForElementToBeClickableAndClick(selectAllIndividualScoreAlerts);
+        waits.waitForElementToBeClickableAndClick(excludeAllIndividualScoreAlerts);
     }
 
     private void performWhitelistWorkflow() {

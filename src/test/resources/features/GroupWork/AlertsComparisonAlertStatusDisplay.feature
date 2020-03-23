@@ -30,7 +30,6 @@ Feature: Tests display of alert status on WLM Alerts Comparison page
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
-    When I am on Main Menu
     And I am logging out
 
   Scenario: Checking that status of whitelisted WLM alerts is displayed properly on WLM Alerts Comparison page
@@ -48,5 +47,4 @@ Feature: Tests display of alert status on WLM Alerts Comparison page
     And I click Compare button on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
     And I assert that Status fields have value Whitelisted on Alerts Comparison page
-    When I am on Main Menu
     And I am logging out
