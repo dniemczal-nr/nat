@@ -51,13 +51,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
     private WebElement scenarioTextbox;
 
-    @FindBy(xpath = "//a[contains(@id, 'WLM_AlertsSearch_LinkedTo_Static')]")
+    @FindBy(xpath = "//a[contains(@id, 'SearchLinkedTo')]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//a[contains(@id, 'WLM_AlertsSearch_SupplementaryAttr_Static')]")
+    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(id = "WLM_AlertsSearch_SupplementaryAttr_Static")
+    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
     private WebElement supplementaryAttributes;
 
     @FindBy(xpath = "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
@@ -101,7 +101,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
 
-    @FindBy(xpath = "//div[@class=\"warning\"]")
+    @FindBy(xpath = "//div[contains(@class,\'warning\')]")
     private WebElement warning;
 
     @FindBy(xpath = "//div[text()=\"Description\"]")
@@ -113,8 +113,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "WLM_AlertsSearch__SUBJECT_SOURCE")
     private WebElement partyTypeDropDown;
 
-    @FindBy(xpath = "//*[contains(@id,\'WLM_AlertsSearch__WLM_AlertsSearch_SubjectName\')]")
+    @FindBy(xpath = "//a[contains(@id,\'SubjectName\')]")
     private WebElement subjectName;
+
+    @FindBy(xpath = "//input[contains(@id,\'SearchCaseIdentifier\')]")
+    private WebElement caseId;
 
     private static final String sScenarioNameFilterField =
             "EIM_AlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell_0";
@@ -158,10 +161,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//tr[1]/descendant::td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO')]")
     private WebElement assignedToFromFirstRow;
 
-    @FindBy(id = "INS_AlertsSearch__ACTIVE_FLAG")
+    @FindBy(xpath = "//select[contains(@name,\'ACTIVE_FLAG\')]")
     private WebElement activeInactiveDropdown;
 
-    @FindBy(id = "INS_AlertsSearch__STATUS_ID")
+    @FindBy(xpath = "//select[contains(@name,\'STATUS_ID\')]")
     private WebElement statusDropdown;
 
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
@@ -504,7 +507,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void expandLinkedToLabel() {
-        if (!subjectName.isDisplayed()) {
+        if (!caseId.isDisplayed()) {
             linkedToLabel.click();
         }
     }
@@ -755,5 +758,58 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void openCaseDetailsFromFirstRow() {
         waits.waitForElementToBeClickableAndClick(detailsOfTheCaseFromFirstRow);
+    }
+
+    /**
+     *
+     */
+    public void checkNotLockedAlert(String amountToFound) {
+        int foundCount = 0;
+        int row = 1;
+        int requiredNumberOfFound = new Integer(amountToFound);
+        List<String> listOfAlertsIds = new ArrayList<>();
+        while (foundCount < requiredNumberOfFound) {
+            while (row <= 20 && foundCount < requiredNumberOfFound) {
+                waits.waitForElementVisibility(allAlertsResults);
+                if (!isAlertLocked(row)) {
+                    foundCount++;
+                    clickOnCheckboxByRow(row);
+                    listOfAlertsIds.add(returnAlertIdByRow(row));
+                }
+                row++;
+            }
+            if (foundCount < requiredNumberOfFound) {
+                row = 1;
+                nextResultPage.click();
+            }
+        }
+        if (!listOfAlertsIds.isEmpty()) {
+            scenarioDataContainer.putValue(alertId, listOfAlertsIds);
+        }
+    }
+
+    private boolean isAlertLocked(int rowNumber) {
+        String path = "(//tr/td[contains(@class,\'ROW_LOCK\')])["
+                + rowNumber + "]//img";
+        try {
+            utils.isElementPresent(driver.findElement(By.xpath(path)));
+            return true;
+        } catch (Exception e) {
+            System.out.println("Alert is not locked on row number " + rowNumber);
+            return false;
+        }
+    }
+
+    private void clickOnCheckboxByRow(int rowNumber) {
+        String path = "(//td/*[contains(@type,\'checkbox\')])["
+                + rowNumber + "]";
+        driver.findElement(By.xpath(path)).click();
+    }
+
+    private String returnAlertIdByRow(int rowNumber) {
+        WebElement element = driver.findElement(By.xpath("(//td[contains(@class,\'ALERT_IDENTIFIER\')]/*)["
+                + rowNumber + "]"));
+        waits.waitForElementVisibility(element);
+        return element.getText();
     }
 }

@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.*;
 
@@ -42,23 +43,23 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//span[@class=\"pairRight fieldspan_AML__Status_RO_v32 \"]")
     private WebElement alertStatus;
 
-    @FindBy(id = "AML__SMAlertManagement_v32tab")
+    @FindBy(id = "WLM_BatchAlertDetails_Section_EimInt_v47tab")
     private WebElement managementTab;
 
     private static final String sFrontOfficeSolicitationString = "AML__uAskFrontOffice(Assigned)_spanicon";
     @FindBy(id = sFrontOfficeSolicitationString)
     private WebElement frontOfficeSolicitation;
 
-    @FindBy(xpath = "//span[input[@name=\"ASSIGNED_TO\"]]")
+    @FindBy(xpath = "//td[span[contains(.,\'Assigned To\')]]//span[contains(@class,\'pairRight\')]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//span[input[@name=\"LAST_UPDATED_BY\"]]")
+    @FindBy(xpath = "//td[span[contains(.,\'Last Updated By\')]]//span[contains(@class,\'pairRight\')]")
     private WebElement updatedBy;
 
-    @FindBy(xpath = "//span[input[@name=\"ASSIGNED_BY\"]]")
+    @FindBy(xpath = "//td[span[contains(.,\'Assigned By\')]]//span[contains(@class,\'pairRight\')]")
     private WebElement assignedBy;
 
-    @FindBy(xpath = "//td[@class=\"cell_EIM_AlertUserNameResults\"]/a")
+    @FindBy(xpath = "//td[@class=\'cell_EIM_AlertUserNameResults\']/a")
     private WebElement firstUserResult;
 
     @FindBy(id = "AML__PeopleAndDates_RO_v32")
@@ -131,8 +132,16 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//tr/td[normalize-space(@class) = \'PROFILE_VIEWER\']")
     private WebElement policyViewerColumn;
 
-    @FindBy(xpath = "//form[contains(@name,\'WLM_BatchAlertDetails_KeyActions_EimIntForm\')]//a")
-    private List<WebElement> listOfKeyActions;
+    @FindBy(xpath = "//form[contains(@name,\'KeyActions\')]")
+    private WebElement keyActionsForm;
+
+    private final String actionListXpath = "(//form[contains("
+            + "@name,\'KeyActions\')]//a)[1]";
+    @FindBy(xpath = actionListXpath)
+    private WebElement firstKeyAction;
+
+    @FindBy(xpath = "//form[contains(@name,\'KeyActions\')]//a")
+    private List<WebElement> listOfAllActionsLists;
 
     public String getUpdatedByValue() {
         return updatedBy.getText();
@@ -146,10 +155,17 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         return assignedBy.getText();
     }
 
+    public List<String> getValuesFromAlertManagementTab() {
+        List<String> listOfAMT = new ArrayList<>();
+        listOfAMT.add(getAssignedByValue());
+        listOfAMT.add(getAssignedToValue());
+        listOfAMT.add(getUpdatedByValue());
+        return listOfAMT;
+    }
 
     public void selectAlertAction(String action) {
         switch (action) {
-            case "Nouvelle alerte":
+            case "Assign":
                 assignAlertToUser("admin");
                 break;
             case "Assigner à moi-même":
@@ -209,6 +225,19 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys("Automatic Test " + Calendar.getInstance().getTime());
         saveButton.click();
+    }
+
+    private void clickOnKeyAction(String keyActionName) {
+        String xpath = "//form[contains(@name,\'KeyActions\')]//a[contains(.,\'" + keyActionName + "\')]";
+        String xpathFirst = "(//form[contains(@name,\'KeyActions\')]//a)[1]";
+        waits.waitForElementToBeClickable(firstKeyAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(driver.findElement(By.xpath(xpathFirst)))
+                .pause(3000)
+                .moveToElement(driver.findElement(By.xpath(xpath)))
+                .click(driver.findElement(By.xpath(xpath)))
+                .build()
+                .perform();
     }
 
     private void assignToFrontOfficeSolicitation(AlertDetails alertDetails) {
@@ -437,12 +466,47 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     }
 
     public boolean areAllKeyActionButtonsEnabled() {
-        for (WebElement element : listOfKeyActions) {
+        for (WebElement element : listOfAllActionsLists) {
             if (element.getClass().toString().contains("disabled")) {
                 logger.error("Key Action " + element.getText() + " is disabled;");
                 return false;
             }
         }
         return true;
+    }
+
+    public List<String> getListOfActionsFromDropdown() {
+        List<String> listOfReasons = new ArrayList<>();
+        String reason;
+        wait.until(ExpectedConditions.visibilityOf(firstKeyAction));
+        for (WebElement elem : listOfAllActionsLists) {
+            reason = elem.getText();
+            if (!reason.isEmpty()) {
+                listOfReasons.add(reason);
+            }
+        }
+        return listOfReasons;
+    }
+
+    public List<String> returnUserExpectedValuesList(List<Map<String, String>> mapList) {
+        List<String> tempList = new ArrayList<>();
+        for (Map<String, String> aList : mapList) {
+            String value = aList.get("value");
+            if (value != null) {
+                tempList.add(value);
+            }
+        }
+        return tempList;
+    }
+
+    public void performKeyAction(String keyActionName) {
+        switch (keyActionName) {
+            case "Assign":
+                clickOnKeyAction(keyActionName);
+                break;
+            default:
+                this.logger.info("Bad value been passed for key action parameter");
+                break;
+        }
     }
 }

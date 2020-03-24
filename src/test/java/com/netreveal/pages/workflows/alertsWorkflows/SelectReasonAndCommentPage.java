@@ -16,19 +16,19 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
         return new SelectReasonAndCommentPage().get();
     }
 
-    @FindBy(xpath = "//textarea['EIM_ReasonAndCommentEdit']")
+    @FindBy(xpath = "//textarea[\'EIM_ReasonAndCommentEdit\']")
     private WebElement commentField;
 
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//span[@id = 'screenId']/a")
+    @FindBy(xpath = "//span[@id = \'screenId\']/a")
     private WebElement screenId;
 
-    @FindBy(xpath = "//select['REASON_CODE']")
+    @FindBy(xpath = "//select[\'REASON_CODE\']")
     private WebElement reasonsDropdown;
 
-    @FindBy(xpath = "//label[text() = 'Stay on this alert']")
+    @FindBy(xpath = "//label[text() = \'Stay on this alert\']")
     private WebElement stayOnThisAlertRadioButton;
 
     public void enterCommentAndClickSaveButton(String text) {
@@ -55,7 +55,7 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     public List<String> getAvailableReasons() {
         waits.waitForElementVisibility(reasonsDropdown);
 
-        By xpath = By.xpath("//select[@name = 'REASON_CODE']//option");
+        By xpath = By.xpath("//select[@name = \'REASON_CODE\']//option");
         List<WebElement> listOfWebElements = driver.findElements(xpath);
         List<String> reasonsList = new ArrayList<>();
 

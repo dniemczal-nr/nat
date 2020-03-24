@@ -1,10 +1,9 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.Utils;
-import com.netreveal.support.Waits;
+import com.netreveal.support.*;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -17,12 +16,16 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     private static final String sHeaderId = "main-content";
     private static final String sAlternativeHeaderId = "content";
+    private static final String sHeaderNavigationBarXpath = "//div[contains(@class,\'cs-heading-navigation\')]";
 
     @FindBy(id = sHeaderId)
     private WebElement header;
 
     @FindBy(id = sAlternativeHeaderId)
     private WebElement alternativeHeader;
+
+    @FindBy(xpath = sHeaderNavigationBarXpath)
+    private WebElement headerNavigationBar;
 
     @FindBy(id = "screenId")
     private WebElement footer;
@@ -32,6 +35,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     @FindBy(xpath = "//input[@class=\"nw-search-box-input pi-text-box\"]")
     private WebElement ftsSearchTextBox;
+
+    @FindBy(xpath = "//div[contains(@class,\'success\')]")
+    private WebElement successPrompt;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
@@ -50,6 +56,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             return header;
         } else if (utils.isElementPresent(alternativeHeader)) {
             return alternativeHeader;
+        } else if (utils.isElementPresent(headerNavigationBar)) {
+            return headerNavigationBar;
         } else {
             return null;
         }
@@ -96,4 +104,16 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             assertThat((getFooter().getText().contains("NRK-HOM")));
         }
     }
+
+    public boolean checkIsSuccessPromptVisible() {
+        try {
+            waits.waitForElementVisibility(getHeader());
+            PromptHandler.isElementPresentHasText(successPrompt,"CFG-20009");
+            return true;
+        } catch (NoSuchElementException ex) {
+            ExceptionHelper.noSuccessPromptExc(getHeader().getText());
+            return false;
+        }
+    }
+
 }

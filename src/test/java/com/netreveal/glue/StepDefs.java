@@ -15,6 +15,7 @@ import com.netreveal.support.User;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -98,7 +99,7 @@ public class StepDefs {
                 break;
             case "sanpepsupervisor":
                 loginPage.loginToNetReveal(Config.getSanPepSupervisorUserName(),
-                        Config.getSanPepSupervisorInvestigatorPassword(), 3);
+                        Config.getSanPepSupervisorPassword(), 3);
                 break;
             case "sm_admin":
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
@@ -207,6 +208,10 @@ public class StepDefs {
             case "test_entity_alert_supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
                         Config.getUserDataTestEntityAlertSupervisorPassword(), 3);
+                break;
+            case "wlmsupervisor":
+                loginPage.loginToNetReveal(Config.getWlmSupervisorUserName(),
+                        Config.getWlmSupervisorPassword(), 3);
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
@@ -1005,5 +1010,27 @@ public class StepDefs {
     public void iSelectStayOnThisAlertOnSelectReasonAndCommentPage() {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.selectStayOnThisAlertOption();
+    }
+
+    @Then("^Success prompt is visible on Any Page$")
+    public void successPromptIsVisibleOnAnyPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.checkIsSuccessPromptVisible()).isTrue();
+    }
+
+    @And("^I assert that status did not changed on Audit Log Page$")
+    public void iAssertThatStatusDidNotChangedOnAuditLogPage() {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.returnValueFromResultAuditLog("From Status"))
+                .matches(alertAuditLogPage.returnValueFromResultAuditLog("To Status"));
+    }
+
+    @And("^Subject Alert Audit Log Table shows values as follows in Audit Log:$")
+    public void subjectAlertAuditLogTableShowsValuesAsFollowsInAuditLog(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        alertAuditLogPage.returnAuditLogResultList(list);
+        assertThat(alertAuditLogPage.returnAuditLogResultList(list))
+                .containsExactlyElementsIn(alertAuditLogPage.returnUserExpectedValuesList(list));
     }
 }

@@ -10,10 +10,10 @@ public class AssignAlertFindUserPage extends CommonNetRevealPage<AssignAlertFind
         return new AssignAlertFindUserPage().get();
     }
 
-    @FindBy(id = "EIM_searchEIMUser_8__EIM_searchEIMUser_userName_8")
+    @FindBy(xpath = "//input[contains(@name,\'USER_NAME\')]")
     private WebElement nameInput;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//a[contains(@id,\'Search\')]")
     private WebElement searchButton;
 
     public void findAndSelectUser(String name) {
@@ -23,7 +23,8 @@ public class AssignAlertFindUserPage extends CommonNetRevealPage<AssignAlertFind
         waits.waitForElementVisibility(searchButton);
         searchButton.click();
 
-        String selectUserXpath = "//a[contains(text(), '" + name + "')]";
+        String selectUserXpath = "//a[contains(@title,\'Select User\')][contains(.,\'"
+                + name + "\')]";
         driver.findElement(By.xpath(selectUserXpath)).click();
     }
 }

@@ -19,8 +19,11 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GroupWorkStepDefs {
 
@@ -299,7 +302,6 @@ public class GroupWorkStepDefs {
     public void iOpenAlertManagementTabOnTheAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.selectManagementOfTheAlertTab();
-        alertDetailsPage.openPeoplesAndDates();
     }
 
     @Then("^I save value of \"(.*)\" field on Alert details screen$")
@@ -568,5 +570,36 @@ public class GroupWorkStepDefs {
             logger.warning("\n\nBad value been passed for step. Please use (...) does display (...)"
                     + "\nor (...) does not display (...) to have the proper result.\n\n");
         }
+    }
+
+    @And("^I checked \"([^\"]*)\" checkbox of the first record listed in Search results on All Alerts Page$")
+    public void iCheckedCheckboxOfTheFirstRecordListedInSearchResultsOnAllAlertsPage(String amountOfRows) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.checkNotLockedAlert(amountOfRows);
+    }
+
+    @And("^the only Key Action Buttons present and enabled on the Alert Details page are: \"([^\"]*)\"$")
+    public void theOnlyKeyActionButtonsPresentAndEnabledOnTheAlertDetailsPageAre(String massActions) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<String> listOfMassActions = Stream.of(massActions.split(",")).collect(Collectors.toList());
+        assertWithMessage("The list of Actions on the WLM - Batch actions page are incorrect")
+                .that(listOfMassActions)
+                .containsExactlyElementsIn(alertDetailsPage.getListOfActionsFromDropdown());
+
+    }
+
+    @And("^I verify the following fields in Sanctions & PEP Alert Management Tab:$")
+    public void iVerifyTheFollowingFieldsInSanctionsPEPAlertManagementTab(DataTable dataTable) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<Map<String, String>> alertManagementTabList = dataTable.asMaps(String.class, String.class);
+        assertWithMessage("Value in one of the fields is different")
+                .that(alertDetailsPage.getValuesFromAlertManagementTab())
+                .containsExactlyElementsIn(alertDetailsPage.returnUserExpectedValuesList(alertManagementTabList));
+    }
+
+    @When("^I select key action \"([^\"]*)\" on Alert Details Page$")
+    public void iSelectKeyActionOnAlertDetailsPage(String keyActionName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.performKeyAction(keyActionName);
     }
 }

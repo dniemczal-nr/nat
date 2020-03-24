@@ -5,7 +5,7 @@ public class Constants {
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
-    public static final String sDefaultAppHostname = "10.194.1.21";
+    public static final String sDefaultAppHostname = "10.222.2.126";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
 
@@ -114,5 +114,8 @@ public class Constants {
     public static final String sSanPepSeniorInvestigatorPassword = "userSanPepSeniorInvestigatorPassword";
 
     public static final String sSanPepSupervisorUserName = "userSanPepSupervisorUserName";
-    public static final String sSanPepSupervisorInvestigatorPassword = "userSanPepSupervisorPassword";
+    public static final String sSanPepSupervisorPassword = "userSanPepSupervisorPassword";
+
+    public static final String sWlmSupervisorUserName = "userWlmSupervisorUserName";
+    public static final String sWlmSupervisorPassword = "userWlmSupervisorPassword";
 }
