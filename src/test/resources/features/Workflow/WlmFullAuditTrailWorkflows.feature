@@ -1,5 +1,5 @@
 #mvn clean verify -Dtags="@TESTAUTOAI-378" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-618" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
 @NetReveal
@@ -86,8 +86,8 @@ Feature: The case management solution must keep a full audit trail of all invest
       | field                | value   |
       | Performed Between To | /Today/ |
     Then I assert that elements are displayed on list table on Alert Audit Log page:
-      | field           | value        |
-      | Action          | Close        |
-      | From Status     | New          |
-      | To Status       | Closed       |
+      | field       | value  |
+      | Action      | Close  |
+      | From Status | New    |
+      | To Status   | Closed |
     And I am logging out

@@ -84,37 +84,34 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
 
     public boolean hasAuditLogEntrySpecifiedData(AlertAuditLog alertAuditLog, List<Map<String, String>> mapList) {
         boolean flag = true;
-        while (flag) {
-            for (Map<String, String> aList : mapList) {
-                String field = aList.get("field");
-                String value = aList.get("value");
-                if (value != null) {
-                    switch (field) {
-                        case "Action":
-                            flag = utils.containsName(actionAuditLogValues, alertAuditLog.getAction());
-                            break;
-                        case "Comment":
-                            flag = utils.containsName(commentAuditLogValues, alertAuditLog.getComment());
-                            break;
-                        case "Performed By":
-                            flag = utils.containsName(performedByAuditLogValues, alertAuditLog.getPerformedBy());
-                            break;
-                        case "From Status":
-                            flag = utils.containsName(fromStatusAuditLogValues, alertAuditLog.getFromStatus());
-                            break;
-                        case "To Status":
-                            flag = utils.containsName(toStatusAuditLogValues, alertAuditLog.getToStatus());
-                            break;
-                        case "Reason":
-                            flag = utils.containsName(reasonAuditLogValues, alertAuditLog.getReason());
-                            break;
-                        default:
-                            flag = false;
-                            break;
-                    }
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Action":
+                        flag &= utils.containsName(actionAuditLogValues, alertAuditLog.getAction());
+                        break;
+                    case "Comment":
+                        flag &= utils.containsName(commentAuditLogValues, alertAuditLog.getComment());
+                        break;
+                    case "Performed By":
+                        flag &= utils.containsName(performedByAuditLogValues, alertAuditLog.getPerformedBy());
+                        break;
+                    case "From Status":
+                        flag &= utils.containsName(fromStatusAuditLogValues, alertAuditLog.getFromStatus());
+                        break;
+                    case "To Status":
+                        flag &= utils.containsName(toStatusAuditLogValues, alertAuditLog.getToStatus());
+                        break;
+                    case "Reason":
+                        flag &= utils.containsName(reasonAuditLogValues, alertAuditLog.getReason());
+                        break;
+                    default:
+                        flag = false;
+                        break;
                 }
             }
-            break;
         }
         return flag;
     }
