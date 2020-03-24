@@ -128,6 +128,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "(//span[text() = 'Exclude'])[2]")
     private WebElement excludeAllIndividualScoreAlerts;
 
+    @FindBy(xpath = "//span[contains(@class, 'WLM_StatusName')]/span[contains(@class, 'text-field')]")
+    private WebElement statusAlertManagement;
+
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
     }
@@ -243,6 +246,12 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         String[] splitSectionName = keyActionsTab.getText().split(": ");
         return splitSectionName[0];
     }
+
+    public String getStatusOfAlertInAlertManagement() {
+        waits.waitForElementVisibility(statusAlertManagement);
+        return statusAlertManagement.getText();
+    }
+
 
     public void saveAlertIdValue() {
         scenarioDataContainer.putValue(alertId, getAlertIdFromHeader());
