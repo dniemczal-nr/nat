@@ -622,6 +622,12 @@ public class StepDefs {
         assertThat(wlmAlertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
     }
 
+    @Then("^I assert that status of the alert is \"(.*)\" in Alert Management Tab on WLM Alert Details page$")
+    public void iAssertThatStatusOfTheAlertIsInAlertManagementTabOnWlmAlertDetailsPage(String statusOfAlert) {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.getStatusOfAlertInAlertManagement()).isEqualTo(statusOfAlert);
+    }
+
     @Then("^I assert that alert is assigned to user \"(.*)\" in database$")
     public void iAssertThatAlertIsAssignedToUserInDatabase(String user) throws Exception {
         databaseOperations = new DatabaseOperations();
