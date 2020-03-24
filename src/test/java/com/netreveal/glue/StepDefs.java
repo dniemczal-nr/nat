@@ -649,11 +649,13 @@ public class StepDefs {
 
     @When("^I click Close button on WLM Alert Details page$")
     public void iClickCloseButtonOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.clickCloseButton();
     }
 
     @When("^I click \"(.*)\" button on WLM Alert Details page$")
     public void iClickButtonOnWlmAlertDetailsPage(String keyActionButton) {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.clickKeyActionButton(keyActionButton);
     }
 
@@ -974,8 +976,10 @@ public class StepDefs {
     @Then("^I assert that elements are displayed on list table on Alert Audit Log page:$")
     public void iAssertThatElementsAreDisplayedOnListTableOnAlertAuditLogPage(DataTable dataTable) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        List<String> listOfFields = dataTable.asList(String.class);
-        //TODO
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAlertAuditLog(list);
+        assertThat(alertAuditLogPage.hasAuditLogEntrySpecifiedData(simpleSupport.getAlertAuditLog(), list)).isTrue();
     }
 
     @When("^I am on Main Menu and I open menu item \"(.*)\" if \"(.*)\" subscribe to queues$")

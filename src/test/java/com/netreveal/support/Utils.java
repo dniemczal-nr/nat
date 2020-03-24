@@ -429,4 +429,8 @@ public class Utils extends BasePage<Utils> {
             return 0;
         }
     }
+
+    public boolean containsName(final List<WebElement> list, final String name) {
+        return list.stream().anyMatch(o -> o.getText().contains(name));
+    }
 }
