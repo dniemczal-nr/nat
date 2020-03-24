@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.Administration.Authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.User;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -28,9 +29,6 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
     @FindBy(id = "save_spanicon")
     private WebElement saveButton;
-
-    @FindBy(id = "checkbox_base_UserCreateSection__base_Users_NeverDisabled")
-    private WebElement neverDisabledCheckbox;
 
     @FindBy(id = "base_UserCreateSection__base_Users_NeverDisabled")
     private WebElement neverDisabledValueStorageField;
@@ -84,9 +82,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
     }
 
     public void checkNeverDisabledCheckbox() {
-        if (neverDisabledValueStorageField.getAttribute("value").equals("N")) {
-            waits.waitForElementToBeClickableAndClick(neverDisabledCheckbox);
-        }
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("document.getElementById('base_UserCreateSection__base_Users_NeverDisabled')"
+                + ".setAttribute('value', 'Y')");
     }
 
     public void chooseHomePage(String homePageNo) {

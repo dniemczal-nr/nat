@@ -24,7 +24,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(id = "base_UserDetailGroups__fromListField")
     private WebElement allGroupsList;
 
-    @FindBy(xpath = "//input[@alt = 'Move option to the right select list']")
+    @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),'ab-icon ab-icon-next')]")
     private WebElement moveToRightButton;
 
     public String isActionSuccessPresent() {
