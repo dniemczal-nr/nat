@@ -131,6 +131,9 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//tr/td[normalize-space(@class) = 'PROFILE_VIEWER']")
     private WebElement policyViewerColumn;
 
+    @FindBy(xpath = "//label[text() = 'Subject ID']/ancestor::td/span[contains(@class, 'pairRight')]/a")
+    private WebElement subjectIdHyperlink;
+
     public String getUpdatedByValue() {
         return updatedBy.getText();
     }
@@ -431,5 +434,13 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public boolean isOperationButtonPresent() {
         return utils.isElementPresent(operationsButton);
+    }
+
+    public boolean checkIfFieldSubjectIdHasHyperlinkAsValue() {
+        return utils.isElementPresent(subjectIdHyperlink);
+    }
+
+    public void clickSubjectIdHyperlink() {
+        waits.waitForElementToBeClickableAndClick(subjectIdHyperlink);
     }
 }

@@ -52,7 +52,7 @@ public class AdministrationStepDefs {
     @Then("^I assert that action is completed successfully on User Details page$")
     public void iAssertThatActionIsCompletedSuccessfullyOnUserDetailsPage() {
         userDetailsPage = UserDetailsPage.initUserDetailPage();
-        assertThat(userDetailsPage.isActionSuccessPresent()).isEqualTo("success");
+        assertThat(userDetailsPage.isActionSuccessPresent()).contains("success");
     }
 
     @When("^I go to tab with label \"(.*)\" on User Details page$")

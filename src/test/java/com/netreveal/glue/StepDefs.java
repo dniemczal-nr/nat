@@ -36,6 +36,7 @@ public class StepDefs {
     private AllCasesPage allCasesPage;
     private AlertAssignPage alertAssignPage;
     private AlertAuditLogPage alertAuditLogPage;
+    private AlertDetailsPage alertDetailsPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private CaseDetailsPage caseDetailsPage;
@@ -1075,5 +1076,16 @@ public class StepDefs {
         for (String tab : listOfTabs) {
             assertThat(customerFullDetailsPage.getTabsList()).doesNotContain(tab);
         }
+    }
+
+    @Then("^I assert that field Subject ID has hyperlink as value on Alert Details page$")
+    public void iAssertThatFieldSubjectIdHasHyperlinkAsValueOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.checkIfFieldSubjectIdHasHyperlinkAsValue()).isTrue();
+    }
+
+    @When("^I click on Subject ID hyperlink on Alert Details page$")
+    public void iClickOnSubjectIdHyperlinkOnAlertDetailsPage() {
+        alertDetailsPage.clickSubjectIdHyperlink();
     }
 }

@@ -40,7 +40,7 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         userNameField.sendKeys(userCredentials);
         clickSearchButton();
         By xpath = By.xpath("//table[@id = 'wqr_matching_users_section_listTable']"
-                + "//a[text() = '" + userCredentials + "']");
+                + "//span[text() = '" + userCredentials + "']");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 
@@ -53,8 +53,8 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
             List<String> queuesList = User.getQueuesList(username);
 
             for (String element : queuesList) {
-                By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']"
-                        + "//a[text() = '" + element + "']/parent::td/preceding-sibling::td/input");
+                By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']//span[text() = '"
+                        + element + "']/ancestor::td/preceding-sibling::td/label");
                 waits.waitForElementToBeClickableAndClick(xpath);
             }
             waits.waitForElementToBeClickableAndClick(subscribeButton);
@@ -68,7 +68,7 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
 
     public List<String> getSubscriptions() {
         By xpath = By.xpath("//table[@id = 'wqr_user_is_subscribed_section_listTable']"
-                + "//td[@class = 'cell_wqr_list_queue_name_field']/a");
+                + "//td[@class = 'cell_wqr_list_queue_name_field']/a/span");
         List<WebElement> listOfSubscribedQueues = driver.findElements(xpath);
         List<String> listOfStrings = new ArrayList<>();
 
