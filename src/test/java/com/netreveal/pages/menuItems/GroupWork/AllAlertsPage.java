@@ -521,6 +521,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectCheckBoxesForFirstAlerts(int numberOfAlerts) {
+        processingWait();
         if (checkIfAlertsAreFound(numberOfAlerts)) {
             for (int i = 1; i <= numberOfAlerts; i++) {
                 WebElement alertCheck = driver.findElement(
