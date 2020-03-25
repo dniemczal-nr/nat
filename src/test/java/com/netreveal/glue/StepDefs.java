@@ -1054,11 +1054,17 @@ public class StepDefs {
         alertAssignPage.selectUserFromFirstRow();
     }
 
-    @When("^I assert that alert ID from header is different than saved alert ID on WLM Alert Details page$")
+    @Then("^I assert that alert ID from header is different than saved alert ID on WLM Alert Details page$")
     public void iAssertThatAlertIDFromHeaderIsDifferentThanSavedAlertIdOnWlmAlertDetailsPage() throws Exception {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.getAlertIdValueFromContainer())
                 .isNotEqualTo(wlmAlertDetailsPage.getAlertIdFromHeader());
+    }
+
+    @Then("^I assert that alert ID from header contains \"(.*)\" on WLM Alert Details page$")
+    public void iAssertThatAlertIDFromHeaderContainsOnWlmAlertDetailsPage(String name) throws Exception {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.getAlertIdFromHeader()).contains(name);
     }
 
     @Then("^I assert that saved alert is assigned to \"(.*)\" in database$")

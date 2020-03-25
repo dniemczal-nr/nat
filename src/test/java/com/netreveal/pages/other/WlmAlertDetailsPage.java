@@ -252,7 +252,6 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return statusAlertManagement.getText();
     }
 
-
     public void saveAlertIdValue() {
         scenarioDataContainer.putValue(alertId, getAlertIdFromHeader());
     }
