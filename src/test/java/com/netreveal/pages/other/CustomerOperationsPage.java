@@ -5,6 +5,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -24,8 +25,8 @@ public class CustomerOperationsPage extends CommonNetRevealPage<CustomerOperatio
         boolean result = false;
         try {
             for (Map<String, String> aList : mapList) {
-                String dropdownName = aList.get("drop down name");
-                String dropdownOption = aList.get("drop down option");
+                String dropdownName = aList.get("dropdown name");
+                String dropdownOption = aList.get("dropdown option");
                 if (dropdownOption != null) {
                     switch (dropdownName) {
                         case "Create New Case":
@@ -36,11 +37,11 @@ public class CustomerOperationsPage extends CommonNetRevealPage<CustomerOperatio
                             result = utils.isElementPresent(By.xpath(
                                     "//span[text() = '" + dropdownOption + "' and contains(@id, 'CreateAlert')]"));
                             break;
-                        case "Go back to Alert->Subjects":
+                        case "Subjects":
                             result = utils.isElementPresent(By.xpath("//span[text() = "
                                     + "'Subjects']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
                             break;
-                        case "Go back to Alert->Entities":
+                        case "Entities":
                             result = utils.isElementPresent(By.xpath("//span[text() = "
                                     + "'Entities']/ancestor::li/descendant::span[text() = '" + dropdownOption + "']"));
                             break;
@@ -54,6 +55,38 @@ public class CustomerOperationsPage extends CommonNetRevealPage<CustomerOperatio
             throw new NoSuchElementException();
         }
         return result;
+    }
+
+    public List<String> getDropdownOptions(String dropdown) {
+        List<String> dropdownOptions = new ArrayList<>();
+        List<WebElement> listOfWebElements;
+        By xpath;
+        switch (dropdown) {
+            case "Create New Case":
+                xpath = By.xpath("(//a[@title = 'Create New Case'])[1]/ancestor::li/ul//a");
+                listOfWebElements = driver.findElements(xpath);
+                listOfWebElements.forEach(element -> dropdownOptions.add(element.getAttribute("textContent")));
+                break;
+            case "Create New Alert":
+                xpath = By.xpath("(//a[@title = 'Create New Alert'])[1]/ancestor::li/ul//a");
+                listOfWebElements = driver.findElements(xpath);
+                listOfWebElements.forEach(element -> dropdownOptions.add(element.getAttribute("textContent")));
+                break;
+            case "Subjects":
+                xpath = By.xpath("//span[text() = 'Subjects']/ancestor::li/ul//span");
+                listOfWebElements = driver.findElements(xpath);
+                listOfWebElements.forEach(element -> dropdownOptions.add(element.getAttribute("textContent")));
+                break;
+            case "Entities":
+                xpath = By.xpath("//span[text() = 'Subjects']/ancestor::li/ul/li/a/span");
+                listOfWebElements = driver.findElements(xpath);
+                listOfWebElements.forEach(element -> dropdownOptions.add(element.getAttribute("textContent")));
+                break;
+            default:
+                System.out.println("No case matched name of dropdown.");
+                break;
+        }
+        return dropdownOptions;
     }
 
     public boolean checkIfPageContainsFields(List<String> listOfFields) {
