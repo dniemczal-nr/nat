@@ -1,5 +1,5 @@
-#mvn clean verify -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TestCaseId:TESTAUTOAI-301" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.247
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@TestCaseId:TESTAUTOAI-301" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.247
 
 @GroupWork
 @NetReveal
@@ -26,16 +26,16 @@ Feature: Tests changes on Alert Details screen - operation summary
     When I click on first operation ID link on Alert Details page
     Then I assert that the screen ID of the page contains: "INS__iOperationSummaryDetails"
     And I assert that dropdown contains option with text on Operation Summary page
-      | drop down name   | drop down option |
-      | Create New Case  | AML - Insurance  |
-      | Create New Alert | AML - Insurance  |
+      | dropdown name    | dropdown option |
+      | Create New Case  | AML - Insurance |
+      | Create New Alert | AML - Insurance |
     And I assert that dropdown does not contain option with text on Operation Summary page
-      | drop down name             | drop down option |
-      | Go back to Alert->Subjects | Counterparties   |
-      | Go back to Alert->Entities | Cards            |
-      | Go back to Alert->Entities | Accounts         |
-      | Go back to Alert->Entities | Transactions     |
-      | Go back to Alert->Entities | CB Transactions  |
+      | dropdown name | dropdown option |
+      | Subjects      | Counterparties  |
+      | Entities      | Cards           |
+      | Entities      | Accounts        |
+      | Entities      | Transactions    |
+      | Entities      | CB Transactions |
     And I assert that the fields for Operation Summary tab on Operation Summary Details page are:
       | Summary For       |
       | Customer          |
