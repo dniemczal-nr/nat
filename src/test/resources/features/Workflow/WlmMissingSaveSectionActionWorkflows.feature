@@ -10,11 +10,11 @@
 @TESTAUTOAI-380
 @AXAGC-617
 
-Feature: As a CoE Alert Investigator I want to check if an action on Save section is missing
+Feature: As a CoE Alert Supervisor I want to check if an action on Save section is missing
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
