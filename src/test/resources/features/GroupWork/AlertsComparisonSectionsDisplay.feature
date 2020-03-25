@@ -29,4 +29,4 @@ Feature: Tests if sections are displayed correctly when clicked on WLM Alerts Co
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_Comparison"
     When I click on the section names on WLM Alerts Comparison page
     Then I assert that there is no error message on WLM Alerts Comparison page
-    And I am logging out
+    And I log out

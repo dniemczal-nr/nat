@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @EnterTheDragon
-@TESTAUTOAI-321
+@TestCaseId:TESTAUTOAI-321
 @AXAGC-321
 
 Feature: As a CoE Alert Analyst I want to close WLM alerts as part of my investigation without excluding any alert matches
@@ -27,4 +27,4 @@ Feature: As a CoE Alert Analyst I want to close WLM alerts as part of my investi
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed" on WLM Alert Details page
     And I assert that Excluded statuses are unchanged on WLM Alert Details page
-    And I am logging out
+    And I log out

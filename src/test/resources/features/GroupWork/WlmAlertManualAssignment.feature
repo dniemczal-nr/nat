@@ -22,7 +22,7 @@ Feature: The CoE Supervisor should be able to assign manually alerts to the Anal
     When I save alert identifier value for opened alert on WLM Alert Details page
     #Then I assert that alert is locked by checking in database
     When I am on Main Menu
-    And I am logging out
+    And I log out
     Then I assert that there is no assignee for saved alert in database
     When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
@@ -41,14 +41,14 @@ Feature: The CoE Supervisor should be able to assign manually alerts to the Anal
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "<Alert Status>" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
     And I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     But I assert that alert ID from header is different than saved alert ID on WLM Alert Details page
     And I assert that saved alert is assigned to "<User Details>" in database
-    And I am logging out
+    And I log out
 
     Examples:
       | User                  | Alert Status | User Details        |

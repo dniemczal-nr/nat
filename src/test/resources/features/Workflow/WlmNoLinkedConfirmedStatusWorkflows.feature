@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @GoldenCode
-@TESTAUTOAI-410
+@TestCaseId:TESTAUTOAI-410
 @AXAGC-812
 
 Feature: As a CoE Alert Supervisor L2 I want to check if Status is correct in Alerts Management Tab
@@ -29,4 +29,4 @@ Feature: As a CoE Alert Supervisor L2 I want to check if Status is correct in Al
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I go to tab with label "Alert Management" on WLM Alert Details page
     Then I assert that status of the alert is "Linked/Confirmed" in Alert Management Tab on WLM Alert Details page
-    And I am logging out
+    And I log out

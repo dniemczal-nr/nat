@@ -6,7 +6,7 @@
 @NetRevealNonSanity
 @P2
 @ReportedDefect
-@TESTAUTOAI-XXX
+@TestCaseId:TESTAUTOAI-402
 @AXAGC-811
 
 Feature: As a CoE Alert Analyst I want check if reason displayed
@@ -32,4 +32,4 @@ Feature: As a CoE Alert Analyst I want check if reason displayed
       | Information Received |
     When I enter a comment "AT" and submit on Action Comment section
     Then I assert that status of the alert is "Referred" on WLM Alert Details page
-    And I am logging out
+    And I log out

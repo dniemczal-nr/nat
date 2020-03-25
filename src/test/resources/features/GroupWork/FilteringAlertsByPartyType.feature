@@ -29,4 +29,4 @@ Feature: Filtering alerts by party type on All Alerts screen
       | Date From  | 01/09/2009 |
       | Party Type | Personal   |
     Then I see at least: "1" rows in All Alerts section
-    And I am logging out
+    And I log out

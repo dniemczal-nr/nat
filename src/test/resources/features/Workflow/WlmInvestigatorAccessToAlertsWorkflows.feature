@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @EnterTheDragon
-@TESTAUTOAI-325
+@TestCaseId:TESTAUTOAI-325
 @AXAGC-324
 
 Feature: As a CoE Alert Investigator I want to have access to alerts which should be investigated in the first place in L2 and they are not assigned to anybody
@@ -29,14 +29,13 @@ Feature: As a CoE Alert Investigator I want to have access to alerts which shoul
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Alert Investigator I want to have access to alerts which should be investigated in the first place
     When I log into NetReveal as "test_coe_investigator"
     And I am on Home Page
     Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
     When I am on Main Menu
-
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
@@ -47,4 +46,4 @@ Feature: As a CoE Alert Investigator I want to have access to alerts which shoul
       | Score Details                       |
       | Subject Details                     |
       | Watchperson Details                 |
-    And I am logging out
+    And I log out

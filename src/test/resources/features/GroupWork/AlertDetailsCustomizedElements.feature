@@ -42,4 +42,4 @@ Feature: Tests changes on Alert Details page
       | Policy Name   |
       | Policy Viewer |
     And I assert that Operation button is present on Alert Details page
-    And I am logging out
+    And I log out

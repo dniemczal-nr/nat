@@ -58,7 +58,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Intermediary ID   |
       | Payment Method    |
       | Source of Funds   |
-    And I am logging out
+    And I log out
 
   @FromAXAWithLove
   @TestCaseId:TESTAUTOAI-302
@@ -91,7 +91,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Alerts For    |
       | Customer      |
       | Date of Birth |
-    And I am logging out
+    And I log out
 
   @FromAXAWithLove
   @TestCaseId:TESTAUTOAI-303
@@ -123,7 +123,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Cases For     |
       | Customer      |
       | Date of Birth |
-    And I am logging out
+    And I log out
 
   @FistfulOfCommits
   @TestCaseId:TESTAUTOAI-318
@@ -140,4 +140,4 @@ Feature: Tests changes on Alert Details screen - operation summary
     And I assert that there are tabs with below labels on Alert Details page:
       | Subject Details   |
       | Customer Policies |
-    And I am logging out
+    And I log out
