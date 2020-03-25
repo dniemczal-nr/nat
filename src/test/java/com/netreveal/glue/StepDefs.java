@@ -528,13 +528,21 @@ public class StepDefs {
     public void iAssertThatDropdownContainsOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         customerOperationsPage = CustomerOperationsPage.initCustomerOperationsPage();
-        assertThat(customerOperationsPage.checkIfDropdownContainsOption(list)).isTrue();
+        for (Map<String, String> mapEntry : list) {
+            String dropdown = mapEntry.get("dropdown name");
+            String dropdownOption = mapEntry.get("dropdown option");
+            assertThat(customerOperationsPage.getDropdownOptions(dropdown)).contains(dropdownOption);
+        }
     }
 
     @Then("^I assert that dropdown does not contain option with text on Operation Summary page$")
     public void iAssertThatDropdownDoesNotContainOptionWithTextOnOperationSummaryPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        assertThat(customerOperationsPage.checkIfDropdownContainsOption(list)).isFalse();
+        for (Map<String, String> mapEntry : list) {
+            String dropdown = mapEntry.get("dropdown name");
+            String dropdownOption = mapEntry.get("dropdown option");
+            assertThat(customerOperationsPage.getDropdownOptions(dropdown)).doesNotContain(dropdownOption);
+        }
     }
 
     @Then("^I assert that the fields for Operation Summary tab on Operation Summary Details page are:$")
