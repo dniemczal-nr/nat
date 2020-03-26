@@ -258,8 +258,8 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public String getAlertIdFromHeader() {
         waits.waitForElementVisibility(getHeader());
-        String[] splitedHeader = getHeader().getText().split(": ");
-        String lastPartOfSplittedHeader = splitedHeader[splitedHeader.length - 1];
+        String[] splittedHeader = getHeader().getText().split(": ");
+        String lastPartOfSplittedHeader = splittedHeader[splittedHeader.length - 1];
         String alertId;
         if (lastPartOfSplittedHeader.contains("-")) {
             String[] alertIdWithName = lastPartOfSplittedHeader.split(" - ");
