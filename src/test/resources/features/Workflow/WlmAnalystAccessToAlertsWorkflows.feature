@@ -8,7 +8,7 @@
 @NetRevealNonSanity
 @P2
 @EnterTheDragon
-@TESTAUTOAI-320
+@TestCaseId:TESTAUTOAI-320
 @AXAGC-319
 
 Feature: As a CoE Alert Analyst I want to have access to alerts which should be investigated in the first place and they are not assigned to anybody
@@ -26,4 +26,4 @@ Feature: As a CoE Alert Analyst I want to have access to alerts which should be 
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that saved alert identifier value is same as opened alert on WLM Alert Details page
-    And I am logging out
+    And I log out

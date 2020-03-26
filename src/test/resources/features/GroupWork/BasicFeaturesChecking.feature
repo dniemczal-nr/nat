@@ -33,7 +33,7 @@ Feature: Check if Back/History button and switching tabs functions properly
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I go to Search Alerts page via History List dropdown on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    And I am logging out
+    And I log out
 
   Scenario: Check if switching tabs not causes user to be logged out from application
     When I open menu item: "Group Work->All Alerts"
@@ -50,4 +50,4 @@ Feature: Check if Back/History button and switching tabs functions properly
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I go to tab with label "All Matches" on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I am logging out
+    And I log out

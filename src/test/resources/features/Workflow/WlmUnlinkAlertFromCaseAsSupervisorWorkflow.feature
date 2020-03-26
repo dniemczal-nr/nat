@@ -6,7 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
-@TESTAUTOAI-375
+@TestCaseId:TESTAUTOAI-375
 @AXAGC-646
 
 Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
@@ -26,7 +26,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   @AXAGC-helper
   Scenario: As a CoE Alert Investigator I want to link an alert to new case so CoE Supervisor L2 can unlink it
@@ -52,7 +52,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
   Scenario: As CoE Alert Supervisor L2 I want to unlink alert from the case
     When I log into NetReveal as "test_coe_supervisor_l2"
@@ -78,4 +78,4 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     And I select first case link on All Cases page
     And I unlink alerts if there are any by entering them and clicking on Unlink buttons on WLM Case Details page
     Then I assert that status of the case is "Inactive" on WLM Case Details page
-    And I am logging out
+    And I log out

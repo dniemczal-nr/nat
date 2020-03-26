@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @EnterTheDragon
-@TESTAUTOAI-327
+@TestCaseId:TESTAUTOAI-327
 @AXAGC-329
 
 Feature: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
@@ -29,7 +29,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
     When I log into NetReveal as "test_coe_investigator"
@@ -54,7 +54,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE investigator I create case to make sure that I am able to link alert to an existing case
     When I log into NetReveal as "test_coe_investigator"
@@ -73,7 +73,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Case Reason       | Further Investigation on Case           |
       | Due Date          | 01/01/2025                              |
     Then I assert that workflow action is completed successfully on Case Details page
-    And I am logging out
+    And I log out
 
   @AXAGC-Escalation
   Scenario: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
@@ -89,7 +89,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
     When I log into NetReveal as "test_coe_investigator"
@@ -109,4 +109,4 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
-    And I am logging out
+    And I log out

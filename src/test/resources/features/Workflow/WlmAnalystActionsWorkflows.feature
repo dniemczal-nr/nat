@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @EnterTheDragon
-@TESTAUTOAI-322
+@TestCaseId:TESTAUTOAI-322
 @AXAGC-323
 
 Feature: As a CoE Alert Analyst I only want to perform the following actions for WLM alerts as part of my investigation
@@ -23,4 +23,4 @@ Feature: As a CoE Alert Analyst I only want to perform the following actions for
     And I assert that "Close" button is on WLM Alert Details page
     And I assert that "Escalate" button is on WLM Alert Details page
     And I assert that "Whitelist" button is on WLM Alert Details page
-    And I am logging out
+    And I log out

@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @EnterTheDragon
-@TESTAUTOAI-326
+@TestCaseId:TESTAUTOAI-326
 @AXAGC-327
 
 Feature: As a CoE Alert Investigator I want to move the alert to awaiting information in case I need external information for the investigations
@@ -29,7 +29,7 @@ Feature: As a CoE Alert Investigator I want to move the alert to awaiting inform
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Alert Investigator I want to move the alert to awaiting information in case I need external information for the investigations
     When I log into NetReveal as "test_coe_investigator"
@@ -40,4 +40,4 @@ Feature: As a CoE Alert Investigator I want to move the alert to awaiting inform
     When I click Request Information button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
-    And I am logging out
+    And I log out

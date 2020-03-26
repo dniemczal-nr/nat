@@ -6,7 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
-@TESTAUTOAI-383
+@TestCaseId:TESTAUTOAI-383
 @AXAGC-476
 
 Feature: Escalation reasons
@@ -26,7 +26,7 @@ Feature: Escalation reasons
       | Further investigation required |
       | Suspected match                |
     When I enter a comment "AT" and submit on Action Comment section
-    And I am logging out
+    And I log out
 
   Scenario: As CoE Analyst I want to select reason Further investigation required when escalating
     When I log into NetReveal as "test_coe_analyst"
@@ -39,7 +39,7 @@ Feature: Escalation reasons
     And I enter a comment "AT" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
   Scenario: As CoE Analyst I want to select reason Suspected match required when escalating
     When I log into NetReveal as "test_coe_analyst"
@@ -52,4 +52,4 @@ Feature: Escalation reasons
     And I enter a comment "AT" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
-    And I am logging out
+    And I log out

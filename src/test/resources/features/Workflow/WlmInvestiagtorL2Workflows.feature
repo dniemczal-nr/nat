@@ -9,7 +9,7 @@
 @EnterTheDragon
 @HappyNewSprint
 @Dungeons&Dragons
-@TESTAUTOAI-349
+@TestCaseId:TESTAUTOAI-349
 @AXAGC-418
 
 Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
@@ -31,7 +31,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   @AXAGC-Escalation-Closed
   Scenario: As a COE Supervisor L2 I should be able to close escalated alert
@@ -45,7 +45,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     And I click Save button on Select Reason and Comment page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed L2" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
   @AXAGC-Escalation-Whitelisted
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
@@ -61,7 +61,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   @AXAGC-Whitelisted
   Scenario: As a COE Supervisor L2 I should be able to whitelist escalated alert
@@ -72,7 +72,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
   @AXAGC-Escalation-Awaiting_information_referred_closed
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
@@ -88,7 +88,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   @AXAGC-Awaiting_information_referred_closed
   Scenario: As a COE Supervisor L2 I should be able to perform awaiting information, info received workflow from escalated alert and close workflow from referred alert
@@ -108,7 +108,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     And I click Save button on Select Reason and Comment page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed L2" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
   @AXAGC-Escalation-Awaiting_information_referred_whitelisted
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
@@ -124,7 +124,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   @AXAGC-Awaiting_information_referred_whitelisted
   Scenario: As a COE Supervisor L2 I should be able to perform whitelist workflow from referred alert
@@ -142,7 +142,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
   @AXAGC-Escalation-awaiting_information_referred_linkedToNewCase
   Scenario: As a CoE Investigator I create case to make sure that I am able to link alert to an existing case
@@ -162,7 +162,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
       | Case Reason       | Further Investigation on Case           |
       | Due Date          | 01/01/2025                              |
     Then I assert that workflow action is completed successfully on Case Details page
-    And I am logging out
+    And I log out
 
   @AXAGC-Escalation-Awaiting_information_referred_linkedToExistingCase
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
@@ -178,7 +178,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   @AXAGC-Awaiting_information_referred_linkedToExistingCase
   Scenario: As a CoE Alert Investigator I want to link an alert to the existing case from alert with status referred
@@ -206,7 +206,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     And I fill fields To, CC, Body with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Escalated" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
   @AXAGC-Escalation-awaiting_information_referred_linkedToNewCase
   Scenario: As a CoE Alert Analyst I am escalating alert so it can be found in the L2 queue
@@ -222,7 +222,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   @AXAGC-Awaiting_information_referred_linkedToNewCase
   Scenario: As a CoE Alert Investigator I want to link an alert to new case from alert with status referred
@@ -255,4 +255,4 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     Then I assert that status of the case is "Under Investigation" on Case Details page
     When I click on first alert id link on Case Details page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
-    And I am logging out
+    And I log out

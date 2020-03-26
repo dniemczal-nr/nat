@@ -23,7 +23,7 @@ Feature: Checks if workflow users can access customer summary screen
       | Customer ID | %1%   |
     Then I assert that the screen ID of the page contains: "CustomerSummary"
     When I am on Home Page
-    And I am logging out
+    And I log out
 
     Examples:
       | User                   |

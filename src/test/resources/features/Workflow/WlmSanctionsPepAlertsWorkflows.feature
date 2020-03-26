@@ -5,10 +5,12 @@
 @NetReveal
 @NetRevealAxa
 @NetRevealNonSanity
-@TESTAUTOAI-341
+@TestCaseId:TESTAUTOAI-341
 @AXAGC-496
 @P2
 @HappyNewSprint
+@NoTimeToFail
+@GoldenCode
 
 Feature: Set of queues for WLM Sanction and PEP alerts
 
@@ -20,7 +22,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     When I log into NetReveal as "<users>"
     And I am on Home Page
     Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
-    And I am logging out
+    And I log out
     Examples:
       | users             |
       | test_coe_analyst2 |
@@ -36,7 +38,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     Then I assert that Check Name column contains following key words on WLM Alert Details page:
       | black list |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "black list" in database
-    And I am logging out
+    And I log out
 
   @ignore
   @AXAGC-Pep
@@ -49,7 +51,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     Then I assert that Check Name column contains following key words on WLM Alert Details page:
      | PEP |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "PEP" in database
-    And I am logging out
+    And I log out
 
   @ignore
   @AXAGC-Others
@@ -62,4 +64,4 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     Then I assert that Check Name column contains following key words on WLM Alert Details page:
      | negative media |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "negative media" in database
-    And I am logging out
+    And I log out

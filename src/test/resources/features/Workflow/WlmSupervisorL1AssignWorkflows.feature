@@ -10,7 +10,7 @@
 @EnterTheDragon
 @HappyNewSprint
 @Dungeons&Dragons
-@TESTAUTOAI-329
+@TestCaseId:TESTAUTOAI-329
 @AXAGC-330
 
 Feature: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE Alert Analyst
@@ -37,4 +37,4 @@ Feature: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE
     And I assert that workflow action is completed successfully on All Alerts page
     And I assert that saved alert status is unchanged on All Alerts page
     And I assert that first alert is assigned to user "Test CoE Analyst" on All Alerts page
-    And I am logging out
+    And I log out
