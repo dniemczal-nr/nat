@@ -29,7 +29,7 @@ Feature: Checks if users have assigned alerts from Indonesia queues
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   Scenario Outline: For "<User>" user check if he gets alerts only from Indonesia organization unit
     When I log into NetReveal as "<User>"
@@ -37,7 +37,7 @@ Feature: Checks if users have assigned alerts from Indonesia queues
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that alert ID from header belongs to "<Queue>" queue on database
-    And I am logging out
+    And I log out
 
     Examples:
       | User                   | Queue                          |
