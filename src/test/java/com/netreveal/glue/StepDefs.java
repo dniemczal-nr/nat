@@ -169,8 +169,8 @@ public class StepDefs {
                         Config.getUserDataTestCoeInvestigatorUserPassword(), 3);
                 break;
             case "test_coe_investigator2":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
-                        Config.getUserDataTestCoeInvestigatorUserPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigator2UserName(),
+                        Config.getUserDataTestCoeInvestigator2UserPassword(), 3);
                 break;
             case "test_coe_supervisor_l1":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL1UserName(),
@@ -1055,7 +1055,7 @@ public class StepDefs {
     }
 
     @When("^I assert that alert ID from header is different than saved alert ID on WLM Alert Details page$")
-    public void iAssertThatAlertIDFromHeaderIsDifferentThanSavedAlertIdOnWlmAlertDetailsPage() throws Exception {
+    public void iAssertThatAlertIdFromHeaderIsDifferentThanSavedAlertIdOnWlmAlertDetailsPage() throws Exception {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.getAlertIdValueFromContainer())
                 .isNotEqualTo(wlmAlertDetailsPage.getAlertIdFromHeader());
@@ -1095,5 +1095,13 @@ public class StepDefs {
     @When("^I click on Subject ID hyperlink on Alert Details page$")
     public void iClickOnSubjectIdHyperlinkOnAlertDetailsPage() {
         alertDetailsPage.clickSubjectIdHyperlink();
+    }
+
+    @Then("^I assert that alert ID from header belongs to \"(.*)\" queue on database$")
+    public void iAssertThatAlertIdFromHeaderBelongsToQueueOnDatabase(String queue) throws SQLException {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        databaseOperations = new DatabaseOperations();
+        assertThat(wlmAlertDetailsPage.getAlertIdFromHeader()).isIn(
+                databaseOperations.getAlertsFromQueue(queue));
     }
 }
