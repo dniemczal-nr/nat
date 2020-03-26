@@ -10,6 +10,7 @@
 @P2
 @NoTimeToFail
 @GoldenCode
+@draft
 
 Feature: Set of RT queues for WLM Sanction and PEP alerts
 
