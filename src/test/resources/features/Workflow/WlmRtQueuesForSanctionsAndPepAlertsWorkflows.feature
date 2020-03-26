@@ -22,7 +22,7 @@ Feature: Set of RT queues for WLM Sanction and PEP alerts
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that alert ID from header contains "<HEADER>" on WLM Alert Details page
+    And I assert that Alert ID from header contains "<HEADER>" on WLM Alert Details page
     And I log out
 
     Examples:

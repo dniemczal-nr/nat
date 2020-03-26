@@ -1061,8 +1061,8 @@ public class StepDefs {
                 .isNotEqualTo(wlmAlertDetailsPage.getAlertIdFromHeader());
     }
 
-    @Then("^I assert that alert ID from header contains \"(.*)\" on WLM Alert Details page$")
-    public void iAssertThatAlertIDFromHeaderContainsOnWlmAlertDetailsPage(String name) throws Exception {
+    @Then("^I assert that Alert ID from header contains \"(.*)\" on WLM Alert Details page$")
+    public void iAssertThatAlertIdFromHeaderContainsOnWlmAlertDetailsPage(String name) throws Exception {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.getAlertIdFromHeader()).contains(name);
     }
