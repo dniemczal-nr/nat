@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @GoldenCode
-@TESTAUTOAI-380
+@TestCaseId:TESTAUTOAI-380
 @AXAGC-617
 
 Feature: As a CoE Alert Supervisor I want to check if an action on Save section is missing
@@ -36,7 +36,7 @@ Feature: As a CoE Alert Supervisor I want to check if an action on Save section 
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "<finalStatus>" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
     Examples:
     | status              | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
@@ -77,7 +77,7 @@ Feature: As a CoE Alert Supervisor I want to check if an action on Save section 
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "<finalStatus>" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
     Examples:
       | status              | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
@@ -118,7 +118,7 @@ Feature: As a CoE Alert Supervisor I want to check if an action on Save section 
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that the screen ID of the page contains: "WLM__iCaseDetails"
     And I assert that saved alert status is unchanged on All Alerts page
-    And I am logging out
+    And I log out
 
     Examples:
       | status              | keyActionAvailable    | keyActionClick        | actionOnSave       |
@@ -157,7 +157,7 @@ Feature: As a CoE Alert Supervisor I want to check if an action on Save section 
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "<finalStatus>" on WLM Alert Details page
-    And I am logging out
+    And I log out
 
     Examples:
       | status              | keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
@@ -170,4 +170,3 @@ Feature: As a CoE Alert Supervisor I want to check if an action on Save section 
       | Escalated           | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
       | Referred            | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
       | Under Investigation | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
-

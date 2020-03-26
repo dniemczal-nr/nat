@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @Dungeons&Dragons
-@TESTAUTOAI-351
+@TestCaseId:TESTAUTOAI-351
 @AXAGC-509
 
 Feature: To check if privilege to unlink alert for CoE Investigator is removed
@@ -29,7 +29,7 @@ Feature: To check if privilege to unlink alert for CoE Investigator is removed
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   Scenario: To check if privilege to unlink alert for CoE Investigator is removed
     When I log into NetReveal as "test_coe_investigator"
@@ -51,4 +51,4 @@ Feature: To check if privilege to unlink alert for CoE Investigator is removed
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I assert that there is section Key Actions on WLM Alert Details page
     But I assert that Key Actions section do not have option Unlink on WLM Alert Details page
-    And I am logging out
+    And I log out

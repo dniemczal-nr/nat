@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @EnterTheDragon
-@TESTAUTOAI-333
+@TestCaseId:TESTAUTOAI-333
 @AXAGC-320
 
 Feature: As a CoE Alert Analyst I want to mark false-positive WLM alerts as part of my investigation so they are no longer raised in the system
@@ -23,4 +23,4 @@ Feature: As a CoE Alert Analyst I want to mark false-positive WLM alerts as part
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
-    And I am logging out
+    And I log out

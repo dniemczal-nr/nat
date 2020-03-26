@@ -6,7 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
-@TESTAUTOAI-350
+@TestCaseId:TESTAUTOAI-350
 @AXAGC-508
 @HappyNewSprint
 
@@ -36,7 +36,7 @@ Feature: As a CoE Alert Investigator and Analyst I have privileges to access the
       | Subjects      |
       | Entities      |
       | Content       |
-    And I am logging out
+    And I log out
     Examples:
       | user                  |
       | test_coe_analyst      |
@@ -51,7 +51,7 @@ Feature: As a CoE Alert Investigator and Analyst I have privileges to access the
       | Audit Logs |
     And I assert that there are labels with below names on WLM Alert Details page:
       | Audit |
-    And I am logging out
+    And I log out
     Examples:
       | user                  |
       | test_coe_analyst      |

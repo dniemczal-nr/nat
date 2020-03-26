@@ -26,5 +26,4 @@ Feature: Checks if value for field Subject ID in alert details has hyperlink to 
       Then I assert that field Subject ID has hyperlink as value on Alert Details page
       When I click on Subject ID hyperlink on Alert Details page
       Then I assert that the screen ID of the page contains: "CustomerSummary"
-      When I am on Home Page
-      And I am logging out
+      And I log out

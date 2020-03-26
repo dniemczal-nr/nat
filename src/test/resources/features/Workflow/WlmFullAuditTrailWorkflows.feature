@@ -6,7 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @GoldenCode
-@TESTAUTOAI-378
+@TestCaseId:TESTAUTOAI-378
 @AXAGC-618
 @P2
 
@@ -38,7 +38,7 @@ Feature: The case management solution must keep a full audit trail of all invest
       | From Status     | New          |
       | To Status       | Closed       |
       | Reason          | Alert Closed |
-    And I am logging out
+    And I log out
 
   Scenario: The case management solution must keep a full audit trail of all investigation results and decisions
     When I log into NetReveal as "test_coe_analyst"
@@ -59,7 +59,7 @@ Feature: The case management solution must keep a full audit trail of all invest
       | field           | value                        |
       | Action          | Exclude                      |
       | Reason          | Match Disproved and Excluded |
-    And I am logging out
+    And I log out
 
   Scenario: The case management solution must keep a full audit trail of all investigation results and decisions
     When I log into NetReveal as "test_coe_supervisor_l2"
@@ -90,4 +90,4 @@ Feature: The case management solution must keep a full audit trail of all invest
       | Action      | Close  |
       | From Status | New    |
       | To Status   | Closed |
-    And I am logging out
+    And I log out

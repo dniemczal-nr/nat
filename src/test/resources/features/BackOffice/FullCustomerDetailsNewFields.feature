@@ -34,7 +34,7 @@ Feature: Checks if new fields are displayed and tabs connected to transactions a
       | Transactions    |
       | CB Transactions |
     When I am on Home Page
-    And I am logging out
+    And I log out
 
     Examples:
       | Customer Type | Screen ID                     | Screen ID2                        |

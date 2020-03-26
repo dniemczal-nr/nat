@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @EnterTheDragon
-@TESTAUTOAI-328
+@TestCaseId:TESTAUTOAI-328
 @AXAGC-328
 
 Feature: As a CoE Alert Investigator when I receive external information I want to come back to investigation
@@ -29,7 +29,7 @@ Feature: As a CoE Alert Investigator when I receive external information I want 
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Alert Investigator when I receive external information I want to come back to investigation
     When I log into NetReveal as "test_coe_investigator"
@@ -43,4 +43,4 @@ Feature: As a CoE Alert Investigator when I receive external information I want 
     When I click Info Received button on WLM Alert Details page
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that status of the alert is "Referred" on WLM Alert Details page
-    And I am logging out
+    And I log out

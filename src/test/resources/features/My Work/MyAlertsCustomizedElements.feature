@@ -30,4 +30,4 @@ Feature: Changes on the screen My Active Alerts
     And I assert that following fields on My Alerts page are present:
       | Policy ID          |
       | Policy Holder Name |
-    And I am logging out
+    And I log out

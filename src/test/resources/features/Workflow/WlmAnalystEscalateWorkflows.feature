@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @EnterTheDragon
-@TESTAUTOAI-323
+@TestCaseId:TESTAUTOAI-323
 @AXAGC-322
 
 Feature: As a CoE Alert Analyst I want to escalate WLM alerts as part of my investigation in case I suspect it is a match or I have no sufficient information to decide on alert outcome
@@ -26,4 +26,4 @@ Feature: As a CoE Alert Analyst I want to escalate WLM alerts as part of my inve
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
-    And I am logging out
+    And I log out

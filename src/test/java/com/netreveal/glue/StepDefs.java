@@ -205,7 +205,7 @@ public class StepDefs {
         commonNetRevealPage = HomePage.initHomePage();
     }
 
-    @When("^I am logging out$")
+    @When("^I log out$")
     public void iLogOut() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         loginPage = mainMenuPage.clickOnLogout();
@@ -1059,6 +1059,12 @@ public class StepDefs {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.getAlertIdValueFromContainer())
                 .isNotEqualTo(wlmAlertDetailsPage.getAlertIdFromHeader());
+    }
+
+    @Then("^I assert that Alert ID from header contains \"(.*)\" on WLM Alert Details page$")
+    public void iAssertThatAlertIdFromHeaderContainsOnWlmAlertDetailsPage(String name) throws Exception {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.getAlertIdFromHeader()).contains(name);
     }
 
     @Then("^I assert that saved alert is assigned to \"(.*)\" in database$")

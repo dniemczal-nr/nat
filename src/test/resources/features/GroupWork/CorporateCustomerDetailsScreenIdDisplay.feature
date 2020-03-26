@@ -25,4 +25,4 @@ Feature: Check if Corporate Customer Details screen ID is displayed correctly
       | Party Type | Corporate  |
     When I click on first alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__CorporateCustomerSummary"
-    And I am logging out
+    And I log out
