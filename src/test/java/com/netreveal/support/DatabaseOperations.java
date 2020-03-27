@@ -253,6 +253,23 @@ public class DatabaseOperations {
         return reasonGroup;
     }
 
+    public String getAlertIdFromAlertHeaderWithSelectedOrgUnit() throws SQLException {
+        openConnection();
+        String selectQuery = "select alert_identifier from alert_header where "
+                + "(alert_identifier like 'WSS%' or alert_identifier like 'WSB%') and "
+                + "(ww_orgunit_code = 'ES' or ww_orgunit_code = 'IT' or ww_orgunit_code = 'FR' "
+                + "or ww_orgunit_code = 'ID') and is_assigned_to_username = 'unassigned' order by alert_identifier, "
+                + "wlm_alert_type desc";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String firstAlertId = "";
+        while (resultSet.next()) {
+            firstAlertId = resultSet.getString(1);
+        }
+        closeConnection();
+        return firstAlertId;
+    }
+
     public String getPolicyWithAllDateFieldsFilled() throws SQLException {
         openConnection();
         String selectQuery = "select policy_id from policies"
