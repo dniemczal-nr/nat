@@ -1062,9 +1062,16 @@ public class StepDefs {
     }
 
     @Then("^I assert that Alert ID from header contains \"(.*)\" on WLM Alert Details page$")
-    public void iAssertThatAlertIdFromHeaderContainsOnWlmAlertDetailsPage(String name) throws Exception {
+    public void iAssertThatAlertIdFromHeaderContainsOnWlmAlertDetailsPage(String name) {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(wlmAlertDetailsPage.getAlertIdFromHeader()).contains(name);
+    }
+
+    @Then("^I assert that Alert ID from header contains saved prefix on WLM Alert Details page$")
+    public void iAssertThatAlertIdFromHeaderContainsOnWlmAlertDetailsPage() throws Exception {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.getAlertIdFromHeader())
+                .contains(wlmAlertDetailsPage.getPrefixFromAlertId(wlmAlertDetailsPage.getAlertIdValueFromContainer()));
     }
 
     @Then("^I assert that saved alert is assigned to \"(.*)\" in database$")
@@ -1072,6 +1079,13 @@ public class StepDefs {
         databaseOperations = new DatabaseOperations();
         assertThat(databaseOperations.getFirstAndLastNameOfUserAssignedToAlert(
                 wlmAlertDetailsPage.getAlertIdValueFromContainer())).isEqualTo(userDetails);
+    }
+
+    @When("^I save first Alert ID from specific OrgUnit queues from database$")
+    public void iSaveFirstAlertIdFromSpecificOrgUnitQueuesFromDatabase() throws Exception {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        databaseOperations = new DatabaseOperations();
+        wlmAlertDetailsPage.saveTypeOfAlertIdValue(databaseOperations.getAlertIdFromAlertHeaderWithSelectedOrgUnit());
     }
 
     @Then("^I assert that Full Customer Record section contains following fields on "
