@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_07_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_07" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -18,8 +18,8 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                     |
-      | Alert Source  | MANUAL                    |
+      | field         | value  |
+      | Alert Source  | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
@@ -40,8 +40,8 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                     |
-      | Alert Source  | MANUAL                    |
+      | field         | value  |
+      | Alert Source  | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select first alert and choose icon Assign (Mass Action) on All Alerts Page
     And I select group "admin lastname" to whom the alert will be assigned
@@ -50,8 +50,8 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                     |
-      | Alert Source  | SM                        |
+      | field         | value |
+      | Alert Source  | SM    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select first alert and choose icon Assign (Mass Action) on All Alerts Page
     And I select group "admin lastname" to whom the alert will be assigned
@@ -70,8 +70,8 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                     |
-      | Alert Source  | MANUAL                    |
+      | field         | value  |
+      | Alert Source  | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select first alert and choose icon Assign (Mass Action) on All Alerts Page
     And I select group "admin lastname" to whom the alert will be assigned

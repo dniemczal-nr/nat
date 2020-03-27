@@ -5,7 +5,6 @@
 @NetRevealIsp
 @NetRevealIspPermissions
 @P3
-@ignore
 
 Feature: EIM Workflow 4.3 - Minor Groups - Permissions
 

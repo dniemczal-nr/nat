@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_20_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_20_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -20,7 +20,11 @@ Feature: Change Alert Status - Link To Current Case KA - Workflow 20
     And I select the first available case on All Cases Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alerts in status "To be Escalated to Case" and assignment "<assignment>" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value        |
+      | Type/Sub-Type | AML          |
+      | Assigned to   | <assignment> |
+    And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I link a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
@@ -43,7 +47,7 @@ Feature: Change Alert Status - Link To Current Case KA - Workflow 20
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
+    And I am searching for alerts in status "To be Escalated to Case", and type "AML" on All Alerts Page
     And I select the first available alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Link to Current Case" for Alert
 
@@ -64,15 +68,17 @@ Feature: Change Alert Status - Link To Current Case KA - Workflow 20
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field        | value |
-      | Alert Source | SM    |
+      | field         | value |
+      | Type/Sub-Type | AML   |
+      | Alert Source  | SM    |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field        | value  |
-      | Alert Source | MANUAL |
+      | field         | value  |
+      | Type/Sub-Type | AML    |
+      | Alert Source  | MANUAL |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     And I select the first available alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Link to Current Case" for Alert

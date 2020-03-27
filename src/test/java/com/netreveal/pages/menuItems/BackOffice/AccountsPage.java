@@ -15,6 +15,12 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//input[@id='EIM_SearchAccount__EIM_SearchAccountName']")
+    private WebElement accountNameTextField;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
+    private WebElement firstAvailableAccount;
+
     public static AccountsPage initAccountsPage() {
         return new AccountsPage().get();
     }
@@ -26,5 +32,18 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
         searchButton.click();
         waits.waitForElementVisibility(firstMatchingAccountName);
         return firstMatchingAccountName.getText().equals(accountName.toUpperCase());
+    }
+
+    public void fillSearchAccountNameField(String accountName) {
+        waits.waitForElementVisibility(getHeader());
+        accountNameTextField.sendKeys(accountName);
+    }
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void selectFirstAvailableAccount() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAccount);
     }
 }

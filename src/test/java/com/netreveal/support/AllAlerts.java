@@ -1,6 +1,7 @@
 package com.netreveal.support;
 
 public class AllAlerts {
+    private String assignedTo;
     private String typeSubType;
     private String alertSource;
     private String searchAlertId;
@@ -15,6 +16,10 @@ public class AllAlerts {
 
     void setValues(String field, String value) {
         switch (field) {
+
+            case "Assigned to":
+                assignedTo = value;
+                break;
             case "Type/Sub-Type":
                 typeSubType = value;
                 break;
@@ -67,6 +72,10 @@ public class AllAlerts {
 
     public String getDateFrom() {
         return dateFrom;
+    }
+
+    public String getAssignedTo() {
+        return assignedTo;
     }
 
     public String getCustomerRiskRate() {

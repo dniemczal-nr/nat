@@ -54,6 +54,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertCreatedBetween_1__FROM")
     private WebElement dateFrom;
 
+    @FindBy(xpath = "//input[@id='EIM_AlertsSearch_ISP__EIM_AssignedToSep_1']")
+    private WebElement assignedToField;
+
     @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertId_1")
     private WebElement searchAlertId;
 
@@ -253,6 +256,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Assigned to":
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(allAlerts.getAssignedTo());
                         break;
                     default:
                         break;
@@ -720,6 +728,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillSearchAssignedToField(String assignment) {
         waits.waitForElementVisibility(assignToTextArea);
+        assignToTextArea.clear();
         assignToTextArea.sendKeys(assignment);
     }
 }
