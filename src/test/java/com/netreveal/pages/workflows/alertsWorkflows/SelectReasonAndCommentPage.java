@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -30,6 +31,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
 
     @FindBy(xpath = "//label[text() = 'Stay on this alert']")
     private WebElement stayOnThisAlertRadioButton;
+
+    @FindBy(xpath = "//span[text() = 'Cancel']")
+    private WebElement cancelButton;
 
     public void enterCommentAndClickSaveButton(String text) {
         waits.waitForElementVisibility(commentField);
@@ -63,6 +67,8 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
             reasonsList.add(element.getText());
         }
 
+        Collections.sort(reasonsList);
+
         return reasonsList;
     }
 
@@ -78,5 +84,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     public void selectActionOnSave(String actionOnSave) {
         String actionOnSavePath = "//label[text() = '" + actionOnSave + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(actionOnSavePath));
+    }
+
+    public void clickCancelButton() {
+        waits.waitForElementToBeClickableAndClick(cancelButton);
     }
 }
