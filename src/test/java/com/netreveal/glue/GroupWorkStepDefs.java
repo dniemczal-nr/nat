@@ -11,7 +11,7 @@ import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
+import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
@@ -158,7 +158,6 @@ public class GroupWorkStepDefs {
     @When("^I open first available alert$")
     public void iOpenFirstAvailableAlert() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.clickSearch();
         allAlertsPage.openFirstAvailableAlert();
     }
@@ -549,13 +548,13 @@ public class GroupWorkStepDefs {
         allAlertsPage.searchForAlertWithTwoGivenColumns(firstValue,secondValue);
     }
 
-    @And("^the Key Action buttons should be enabled on the Alert Details Page$")
+    @Then("^the Key Action buttons should be enabled on the Alert Details Page$")
     public void theKeyActionButtonsShouldBeEnabledOnTheAlertDetailsPage() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.areAllKeyActionButtonsEnabled();
     }
 
-    @And("^Select \"([^\"]*)\" does \"([^\"]*)\" the following values as an option in the dropdown$")
+    @Then("^Select \"([^\"]*)\" does \"([^\"]*)\" the following values as an option in the dropdown$")
     public void selectDoesTheFollowingValuesAsAnOptionInTheDropdown(String selectName, String required,
                                                                     List<String> listOptions) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -572,13 +571,13 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @And("^I checked \"([^\"]*)\" checkbox of the first record listed in Search results on All Alerts Page$")
+    @When("^I checked \"([^\"]*)\" checkbox of the first record listed in Search results on All Alerts Page$")
     public void iCheckedCheckboxOfTheFirstRecordListedInSearchResultsOnAllAlertsPage(String amountOfRows) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.checkNotLockedAlert(amountOfRows);
     }
 
-    @And("^the only Key Action Buttons present and enabled on the Alert Details page are: \"([^\"]*)\"$")
+    @Then("^The only Key Action Buttons present and enabled on the Alert Details page are: \"([^\"]*)\"$")
     public void theOnlyKeyActionButtonsPresentAndEnabledOnTheAlertDetailsPageAre(String massActions) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<String> listOfMassActions = Stream.of(massActions.split(",")).collect(Collectors.toList());
@@ -588,7 +587,7 @@ public class GroupWorkStepDefs {
 
     }
 
-    @And("^I verify the following fields in Sanctions & PEP Alert Management Tab:$")
+    @Then("^I verify the following fields in Sanctions & PEP Alert Management Tab:$")
     public void iVerifyTheFollowingFieldsInSanctionsPEPAlertManagementTab(DataTable dataTable) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<Map<String, String>> alertManagementTabList = dataTable.asMaps(String.class, String.class);
@@ -601,5 +600,43 @@ public class GroupWorkStepDefs {
     public void iSelectKeyActionOnAlertDetailsPage(String keyActionName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.performKeyAction(keyActionName);
+    }
+
+    @When("^I search for alert ID saved in container$")
+    public void iSearchForAlertIDSavedInContainer() throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickClear();
+        ScenarioDataContainer instanceContainer = ScenarioDataContainer.getInstance();
+        String alertId = instanceContainer.getFromListAndDeleteValue(ScenarioDataContainer.Property.alertId);
+        allAlertsPage.fillSearchAlertIdField(alertId);
+        allAlertsPage.clickSearch();
+    }
+
+    @Given("^I open Watch list Manager View o n all Alerts Page$")
+    public void iOpenWatchListManagerViewONAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeView("Watch List Manager");
+    }
+
+    @Given("^I provide all fields for Mass Action on All Alerts page:$")
+    public void iProvideAllFieldsForMassActionOnAllAlertsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAllMassActionDropdown(list);
+    }
+
+    @When("^I open \"([^\"]*)\" Mass Action window on All Alert Page$")
+    public void iOpenMassActionWindowOnAllAlertPage(String option) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openMassActionWindow(option);
+    }
+
+    @Then("^I verify that Action dropdown in has mass actions: \"([^\"]*)\" on All Alert Page$")
+    public void iVerifyThatActionDropdownInHasMassActionsOnAllAlertPage(String massActions) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        List<String> listOfMassActions = Stream.of(massActions.split(",")).collect(Collectors.toList());
+        assertWithMessage("The list of Mass Actions on the WLM - Batch actions page are incorrect")
+                .that(listOfMassActions)
+                .containsExactlyElementsIn(allAlertsPage.getListOfMassActionsFromDropdown());
     }
 }

@@ -15,7 +15,6 @@ import com.netreveal.support.User;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -990,13 +989,6 @@ public class StepDefs {
         alertAuditLogPage.clickSearch();
     }
 
-    @Then("^I assert that elements are displayed on list table on Alert Audit Log page:$")
-    public void iAssertThatElementsAreDisplayedOnListTableOnAlertAuditLogPage(DataTable dataTable) {
-        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        List<String> listOfFields = dataTable.asList(String.class);
-        //TODO
-    }
-
     @When("^I am on Main Menu and I open menu item \"(.*)\" if \"(.*)\" subscribe to queues$")
     public void iAmOnMainMenuAndIOpenMenuItem(String pageName, String username) {
         if (!User.getUsersWithoutQueues().contains(username)) {
@@ -1018,19 +1010,26 @@ public class StepDefs {
         assertThat(commonNetRevealPage.checkIsSuccessPromptVisible()).isTrue();
     }
 
-    @And("^I assert that status did not changed on Audit Log Page$")
+    @Then("^I assert that status did not changed on Audit Log Page$")
     public void iAssertThatStatusDidNotChangedOnAuditLogPage() {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertThat(alertAuditLogPage.returnValueFromResultAuditLog("From Status"))
                 .matches(alertAuditLogPage.returnValueFromResultAuditLog("To Status"));
     }
 
-    @And("^Subject Alert Audit Log Table shows values as follows in Audit Log:$")
+    @Then("^Subject Alert Audit Log Table shows values as follows in Audit Log:$")
     public void subjectAlertAuditLogTableShowsValuesAsFollowsInAuditLog(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         alertAuditLogPage.returnAuditLogResultList(list);
         assertThat(alertAuditLogPage.returnAuditLogResultList(list))
                 .containsExactlyElementsIn(alertAuditLogPage.returnUserExpectedValuesList(list));
+    }
+
+    @Then("^I assert that Reason dropdown has at least following options on Select Reason and Comment page:$")
+    public void iAssertThatReasonDropdownHasAtLeastFollowingOptionsOnSelectReasonAndCommentPage(DataTable dataTable) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        List<String> listOfExpectedReasons = dataTable.asList(String.class);
+        assertThat(selectReasonAndCommentPage.getAvailableReasons()).containsAtLeastElementsIn(listOfExpectedReasons);
     }
 }

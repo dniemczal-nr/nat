@@ -381,6 +381,11 @@ public class Utils extends BasePage<Utils> {
         dropdown.selectByVisibleText(value);
     }
 
+    public void sendKeyByWebElementAndText(WebElement element, String value) {
+        waits.waitForElementVisibility(element);
+        element.sendKeys(value);
+    }
+
     private List<Integer> splitDate(String date) {
         String[] splitDate = date.split("/");
         List<Integer> list = new ArrayList<>();
@@ -434,6 +439,26 @@ public class Utils extends BasePage<Utils> {
             return Period.between(birthDate, currentDate).getYears();
         } else {
             return 0;
+        }
+    }
+
+    public void clickOnLowerLevelWebElementByXpath(String start, String destination) {
+        waits.waitForElementToBeClickableAndClick(By.xpath(start));
+        waits.waitForElementVisibility(By.xpath(destination));
+        new Actions(driver)
+                .moveToElement(driver.findElement(By.xpath(start)))
+                .pause(3000)
+                .moveToElement(driver.findElement(By.xpath(destination)))
+                .click(driver.findElement(By.xpath(destination)));
+        waits.waitForElementVisibility(By.xpath(destination));
+    }
+
+    public boolean isDropdown(WebElement element) {
+        try {
+            element.findElement(By.xpath(".//option"));
+            return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 }

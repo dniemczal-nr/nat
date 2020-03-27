@@ -2,6 +2,7 @@ package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.*;
+import com.netreveal.support.mapHelper.MapHelper;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
@@ -42,6 +43,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
+    public MapHelper mapHelper = new MapHelper();
 
     public String getsHeaderId() {
         return sHeaderId;
@@ -108,12 +110,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public boolean checkIsSuccessPromptVisible() {
         try {
             waits.waitForElementVisibility(getHeader());
-            PromptHandler.isElementPresentHasText(successPrompt,"CFG-20009");
+            waits.waitForElementVisibility(successPrompt);
+            PromptHandler.isElementPresentHasText(successPrompt, "CFG-20009");
             return true;
         } catch (NoSuchElementException ex) {
             ExceptionHelper.noSuccessPromptExc(getHeader().getText());
             return false;
         }
     }
-
 }

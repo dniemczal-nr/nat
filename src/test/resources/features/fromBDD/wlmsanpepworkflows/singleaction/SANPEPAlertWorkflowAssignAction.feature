@@ -1,4 +1,4 @@
-@WLMSANPEPAlertWorkflowSingleAction @WLMSANPEPAlertWorkflowAssign @NowTesting
+@WLMSANPEPAlertWorkflowSingleAction @WLMSANPEPAlertWorkflowAssign
 
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
@@ -21,14 +21,14 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Status          | <INITIAL_STATUS>       |
       | Subject         | Customer               |
     And I open first available alert
-    And the only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
+    And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
     And I search and select user "<USER_VALUE>" on Assign Alert workflow
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Alert ready for treatment   |
       | Other                       |
       | Reassign in absence         |
-    And I enter a comment "COMMENT_TO_CHANGE" and submit on Action Comment section
+    And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     Then Success prompt is visible on Any Page
     And I assert that status of the alert is "<INITIAL_STATUS>" on WLM Alert Details page
     And I open Alert Management tab on the Alert details screen
@@ -41,14 +41,15 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     And I provide and submit a search criteria on Alert Audit Log page:
       | field                | value           |
       | Action               | <USER_ACTION>   |
-    And Subject Alert Audit Log Table shows values as follows in Audit Log:
+    Then Subject Alert Audit Log Table shows values as follows in Audit Log:
       | field         | value                     |
       | Action        | <USER_ACTION>             |
       | Performed By  | <USER_VALUE>              |
-      | From Status   | <INITIAL_STATUS>a          |
+      | From Status   | <INITIAL_STATUS>          |
       | To Status     | <INITIAL_STATUS>          |
       | Reason        | Alert ready for treatment |
     And I assert that status did not changed on Audit Log Page
+    And I am logging out
 
 
     Examples:

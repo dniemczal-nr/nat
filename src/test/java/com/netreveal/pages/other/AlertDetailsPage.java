@@ -6,7 +6,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.*;
 
@@ -168,13 +167,13 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
             case "Assign":
                 assignAlertToUser("admin");
                 break;
-            case "Assigner à moi-même":
+            case "Assign to me":
                 assignAlertToMe();
                 break;
-            case "Clôturer avec clarification satisfaisante":
+            case "Close alert with clarification":
                 closeAlertForSpecificAction(closeWithClarificationButton);
                 break;
-            case "Clôturer dans l’absence d’indice LCB":
+            case "Close lack of LCB index":
                 closeAlertForSpecificAction(closeAlertNonSuspButton);
                 break;
             default:
@@ -185,7 +184,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public void selectAlertAction(String action, AlertDetails alertDetails) {
         switch (action) {
-            case "Solliciter Front Office":
+            case "Front Officer Solicitation":
                 assignToFrontOfficeSolicitation(alertDetails);
                 break;
             default:
@@ -478,7 +477,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     public List<String> getListOfActionsFromDropdown() {
         List<String> listOfReasons = new ArrayList<>();
         String reason;
-        wait.until(ExpectedConditions.visibilityOf(firstKeyAction));
+        waits.waitForElementVisibility(firstKeyAction);
         for (WebElement elem : listOfAllActionsLists) {
             reason = elem.getText();
             if (!reason.isEmpty()) {

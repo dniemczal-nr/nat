@@ -95,7 +95,4 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         waits.waitForElementVisibility(driver.findElement(By.cssSelector(cssSelector)));
         return driver.findElement(By.cssSelector(cssSelector)).getText();
     }
-
 }
-
-

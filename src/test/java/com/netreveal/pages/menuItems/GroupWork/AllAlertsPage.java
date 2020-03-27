@@ -4,13 +4,17 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.mapOfValues.AllAlerts.MapOfMassAction;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
@@ -51,7 +55,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
     private WebElement scenarioTextbox;
 
-    @FindBy(xpath = "//a[contains(@id, 'SearchLinkedTo')]")
+    @FindBy(xpath = "//div[contains(.,\'Linked To\')]/a")
     private WebElement linkedToLabel;
 
     @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
@@ -66,7 +70,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
     private WebElement createdBetween;
 
-    @FindBy(xpath = "//input[contains(@id, 'SearchAlertId')]")
+    @FindBy(xpath = "//input[contains(@name,\'ALERT_IDENTIFIER\')]")
     private WebElement searchAlertId;
 
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_AlertID")
@@ -116,7 +120,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,\'SubjectName\')]")
     private WebElement subjectName;
 
-    @FindBy(xpath = "//input[contains(@id,\'SearchCaseIdentifier\')]")
+    @FindBy(xpath = "//input[contains(@name,\'CASE_IDENTIFIER\')]")
     private WebElement caseId;
 
     private static final String sScenarioNameFilterField =
@@ -178,6 +182,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//td[contains(@class,\'ALERT_IDENTIFIER\')]//a")
     private WebElement allAlertsResults;
+
+    @FindBy(xpath = "//div[contains(@id,\'screenPopupContainer\')]")
+    private WebElement massActionPopUp;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -801,7 +808,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void clickOnCheckboxByRow(int rowNumber) {
-        String path = "(//td/*[contains(@type,\'checkbox\')])["
+        String path = "(//td[input[contains(@type,\'checkbox\')]]/label)["
                 + rowNumber + "]";
         driver.findElement(By.xpath(path)).click();
     }
@@ -811,5 +818,70 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 + rowNumber + "]"));
         waits.waitForElementVisibility(element);
         return element.getText();
+    }
+
+    public void clickClear() {
+        WebElement element = driver.findElement(By.xpath("//a[contains(@id,\'clear\')][contains(@role,\'button\')]"));
+        waits.waitForElementVisibility(element);
+        waits.waitForElementToBeClickableAndClick(element);
+    }
+
+    public void changeView(String viewName) {
+        switch (viewName) {
+            case "Generic":
+                changeAllAlertViewByViewName("Generic");
+                break;
+            case "Watch List Manager":
+                changeAllAlertViewByViewName("Watch List Manager");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void changeAllAlertViewByViewName(String viewName) {
+        String xpathViewList = "//a[contains(@title,\'Select View\')]";
+        String xpathViewOption = "//a[contains(.,\'"
+                + viewName + "\')]";
+        utils.clickOnLowerLevelWebElementByXpath(xpathViewList, xpathViewOption);
+    }
+
+    public void openMassActionWindow(String option) {
+        String massAction = "//a[contains(@id,\'MassActionWorkflows\')][contains(.,\'Key Actions\')]";
+        String xpathWithOption = "//a[contains(@id,\'MassActionWorkflows\')][contains(.,\'"
+                + option + "\')]";
+        waits.waitForElementVisibility(driver.findElement(By.xpath(massAction)));
+        utils.hoverActionForElement(driver.findElement(By.xpath(massAction)), xpathWithOption);
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(xpathWithOption)));
+        waits.waitForElementVisibility(massActionPopUp);
+    }
+
+    public void fillAllMassActionDropdown(List<Map<String, String>> mapList) {
+        for (Map<String, String> aList : mapList) {
+            String name = aList.get("field");
+            String value = aList.get("value");
+            if (name != null) {
+                System.out.println("\n\n is Dropdown "
+                        + utils.isDropdown(mapHelper.returnWebElementByNameAndMap(name,
+                        MapOfMassAction.getMapOfSelectsNames())) + "\n\n");
+                if (utils.isDropdown(mapHelper.returnWebElementByNameAndMap(name,
+                        MapOfMassAction.getMapOfSelectsNames()))) {
+                    System.out.println("\n\n inside is Dropdown  true "
+                            + name + " " + value + "\n\n");
+                    mapHelper.selectOptionFromDropdownByNameAndOption(name,
+                            value, MapOfMassAction.getMapOfSelectsNames());
+                } else {
+                    System.out.println("\n\n inside is Dropdown  false "
+                            + name + " " + value + "\n\n");
+                    mapHelper.sendKeyByNameAndValue(name,
+                            value, MapOfMassAction.getMapOfSelectsNames());
+                }
+            }
+        }
+    }
+
+    public List<String> getListOfMassActionsFromDropdown() {
+        return mapHelper.getListOfOptionFromDropdownNameAndMap("Action",
+                MapOfMassAction.getMapOfSelectsNames());
     }
 }
