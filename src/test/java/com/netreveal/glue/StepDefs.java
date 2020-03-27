@@ -1131,4 +1131,9 @@ public class StepDefs {
         List<String> expectedActions = dataTable.asList(String.class);
         assertThat(wlmAlertDetailsPage.getListOfKeyActions()).containsExactlyElementsIn(expectedActions);
     }
+
+    @When("^I click Cancel button on Select Reason and Comment page$")
+    public void iClickCancelButtonOnSelectReasonAndCommentPage() {
+        selectReasonAndCommentPage.clickCancelButton();
+    }
 }
