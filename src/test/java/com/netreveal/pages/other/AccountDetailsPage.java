@@ -13,22 +13,19 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         return new AccountDetailsPage().get();
     }
 
-    @FindBy(xpath = "//input[@id='EIM_AccExemptAccount__EIM_NewExpiryDate']")
+    @FindBy(xpath = "//input[contains(@id,'EIM_NewExpiryDate')]")
     private WebElement newExpiryDateTextFieldExemptions;
 
-    @FindBy(xpath = "//textarea[@id='EIM_AccExemptAccount__EIM_Comments']")
+    @FindBy(xpath = "//textarea[contains(@id,'EIM_Comments')]")
     private WebElement commentsTextFieldExemptions;
 
-    @FindBy(id = "EIM_AccExemptAccountEIM_AccExemptAddOrUpdate0_spanicon")
-    private WebElement addOrUpdateExemptionsButton;
+    @FindBy(xpath = "//span[contains(@id,'AddOrUpdate')]")
+    private WebElement addOrUpdateButton;
 
-    @FindBy(id = "EIM_AccMonAccountEIM_AccMonitorAddOrUpdate0_spanicon")
-    private WebElement addOrUpdateMonitorsButton;
-
-    @FindBy(xpath = "//input[@id='EIM_AccMonAccount__EIM_AccMonAccountExpiryDate']")
+    @FindBy(xpath = "//input[contains(@id,'MonAccountExpiryDate')]")
     private WebElement newExpiryDateTextFieldMonitors;
 
-    @FindBy(xpath = "//textarea[@id='EIM_AccMonAccount__EIM_AccMonAccountComments']")
+    @FindBy(xpath = "//textarea[contains(@id,'MonAccountComments')]")
     private WebElement commentsTextFieldMonitors;
 
     protected Timestamp timestamp = new Timestamp(Calendar.getInstance().getTimeInMillis());
@@ -49,11 +46,10 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         newExpiryDateTextFieldExemptions.sendKeys(beastUpdateExpiryDate);
         commentsTextFieldExemptions.clear();
         commentsTextFieldExemptions.sendKeys(beastUpdateComment);
-
     }
 
-    public void addOrUpdateExemptionsChanges() {
-        waits.waitForElementToBeClickableAndClick(addOrUpdateExemptionsButton);
+    public void addOrUpdateChanges() {
+        waits.waitForElementToBeClickableAndClick(addOrUpdateButton);
     }
 
     public boolean isUpdatedExemptionsDataPresent() {
@@ -64,10 +60,6 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         boolean result = utils.isElementPresent(By.xpath(updatedExpiryDatePath))
                 && utils.isElementPresent(By.xpath(updatedCommentPath));
         return result;
-    }
-
-    public void addOrUpdateMonitorsChanges() {
-        waits.waitForElementToBeClickableAndClick(addOrUpdateMonitorsButton);
     }
 
     public void overwriteTheMonitorsData() {

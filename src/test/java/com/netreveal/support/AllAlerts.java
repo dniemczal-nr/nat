@@ -16,7 +16,6 @@ public class AllAlerts {
 
     void setValues(String field, String value) {
         switch (field) {
-
             case "Assigned to":
                 assignedTo = value;
                 break;

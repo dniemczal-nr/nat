@@ -15,7 +15,7 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//input[@id='EIM_SearchAccount__EIM_SearchAccountName']")
+    @FindBy(xpath = "//input[contains(@id, 'SearchAccountName')]")
     private WebElement accountNameTextField;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a)[1]")

@@ -225,7 +225,7 @@ public class GroupWorkStepDefs {
     @When("^I link Alert to current Case on All Alerts Page$")
     public void iLinkAlertToCurrentCaseOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBoxOnMatchingAlertsSection();
+        allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.linkAlertToCurrentCase();
         allAlertsPage.provideLinkActionComment();
     }

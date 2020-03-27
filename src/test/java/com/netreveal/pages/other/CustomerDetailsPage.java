@@ -10,7 +10,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return new CustomerDetailsPage().get();
     }
 
-    @FindBy(xpath = "//a[@id='EIM_AssocInfo_TreeViewtab'][contains(text(),'Associated Information')]")
+    @FindBy(xpath = "//a[contains(@id,'AssocInfo')][contains(text(),'Associated Information')]")
     private WebElement associatedInformationTab;
 
     public void accessAssociatedInformationTab() {

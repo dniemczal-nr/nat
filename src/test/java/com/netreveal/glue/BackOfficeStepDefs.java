@@ -216,7 +216,7 @@ public class BackOfficeStepDefs {
     public void iOverwriteTheExemptionsData() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailPage.overwriteTheExemptionsData();
-        accountDetailPage.addOrUpdateExemptionsChanges();
+        accountDetailPage.addOrUpdateChanges();
     }
 
     @Then("^I assert that Exemptions tab is updated with correct data$")
@@ -229,7 +229,7 @@ public class BackOfficeStepDefs {
     public void iOverwriteTheMonitorsData() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailPage.overwriteTheMonitorsData();
-        accountDetailPage.addOrUpdateMonitorsChanges();
+        accountDetailPage.addOrUpdateChanges();
     }
 
     @Then("^I assert that Monitors tab is updated with correct data$")
