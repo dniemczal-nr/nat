@@ -6,7 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
-@EnterTheDragon
+@Dungeons&Dragons
 @TestCaseId:TESTAUTOAI-445
 @AXAGC-654
 
