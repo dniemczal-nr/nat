@@ -6,7 +6,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -66,8 +65,6 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
         for (WebElement element : listOfWebElements) {
             reasonsList.add(element.getText());
         }
-
-        Collections.sort(reasonsList);
 
         return reasonsList;
     }
