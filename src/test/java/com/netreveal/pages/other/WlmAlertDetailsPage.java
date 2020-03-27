@@ -241,6 +241,16 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public String getPrefixFromAlertId(String alertId) {
+        String prefix = "";
+        if (alertId.length() > 3) {
+            prefix = alertId.substring(0, 3);
+        } else {
+            prefix = alertId;
+        }
+        return prefix;
+    }
+
     public String getStatusOfAlert() {
         waits.waitForElementVisibility(keyActionsTab);
         String[] splitSectionName = keyActionsTab.getText().split(": ");
@@ -254,6 +264,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void saveAlertIdValue() {
         scenarioDataContainer.putValue(alertId, getAlertIdFromHeader());
+    }
+
+    public void saveTypeOfAlertIdValue(String alertIdentifier) {
+        scenarioDataContainer.putValue(alertId, alertIdentifier);
     }
 
     public String getAlertIdFromHeader() {
