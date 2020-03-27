@@ -1124,4 +1124,11 @@ public class StepDefs {
         assertThat(wlmAlertDetailsPage.getAlertIdFromHeader()).isIn(
                 databaseOperations.getAlertsFromQueue(queue));
     }
+
+    @Then("^I assert that in Key Actions section available actions on WLM Alert Details page are:$")
+    public void iAssertThatInKeyActionsSectionAvailableActionsOnWlmAlertDetailsPageAre(DataTable dataTable) {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        List<String> expectedActions = dataTable.asList(String.class);
+        assertThat(wlmAlertDetailsPage.getListOfKeyActions()).containsExactlyElementsIn(expectedActions);
+    }
 }
