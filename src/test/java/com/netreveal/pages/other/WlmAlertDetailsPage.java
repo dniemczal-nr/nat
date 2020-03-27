@@ -10,7 +10,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.*;
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+import static com.netreveal.support.ScenarioDataContainer.Property.excludedStatusesList;
+import static com.netreveal.support.ScenarioDataContainer.Property.secondExcludedStatusesList;
 
 public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage> {
     public static WlmAlertDetailsPage initWlmAlertDetailsPage() {
