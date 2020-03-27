@@ -7,11 +7,10 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
-import static com.netreveal.support.ScenarioDataContainer.Property.excludedStatusesList;
-import static com.netreveal.support.ScenarioDataContainer.Property.secondExcludedStatusesList;
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage> {
     public static WlmAlertDetailsPage initWlmAlertDetailsPage() {
@@ -423,5 +422,14 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         String actionButtonsXpath = "//span[contains(text(), '" + buttonName + "')]";
         WebElement keyActionButton = driver.findElement(By.xpath(actionButtonsXpath));
         keyActionButton.click();
+    }
+
+    public List<String> getListOfKeyActions() {
+        By xpath = By.xpath("//div[@id = 'WLM_BatchAlert_Actions_EimInt_v47']//a/span");
+        List<WebElement> webElements = driver.findElements(xpath);
+        List<String> listOfKeyActions = new ArrayList<>();
+        webElements.forEach(webElement -> listOfKeyActions.add(webElement.getText()));
+        Collections.sort(listOfKeyActions);
+        return listOfKeyActions;
     }
 }
