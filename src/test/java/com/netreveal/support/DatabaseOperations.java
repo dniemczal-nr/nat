@@ -1,5 +1,7 @@
 package com.netreveal.support;
 
+import org.openqa.selenium.InvalidArgumentException;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -282,11 +284,38 @@ public class DatabaseOperations {
                 + " last_reimbursment_date IS NULL)";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
-        String  policyId = "";
+        String policyId = "";
         while (resultSet.next()) {
             policyId = resultSet.getString(1);
         }
         closeConnection();
         return policyId;
+    }
+
+    public List<String> getAlertsFromQueue(String queueName) throws SQLException {
+        openConnection();
+        String selectQuery = "";
+        switch (queueName) {
+            case "WLM Alert Analyst L1 Indonesia":
+                selectQuery = "select alert_identifier from alert_header where ww_orgunit_code = 'ID'"
+                        + "and is_assigned_to_username= 'unassigned' and ww_domain_code = 'WLM_PEP'"
+                        + "and ww_status_code = 'S_EIM_AL_004'";
+                break;
+            case "WLM Investigator L2 Indonesia":
+                selectQuery = "select alert_identifier from alert_header where ww_orgunit_code = 'ID'"
+                        + "and is_assigned_to_username= 'unassigned' and ww_domain_code = 'WLM_PEP'"
+                        + "and ww_status_code = 'S_AXA_GC_AL_002'";
+                break;
+            default:
+                throw new InvalidArgumentException("Incorrect queue name.");
+        }
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        List<String> alertsList = new ArrayList<>();
+        while (resultSet.next()) {
+            alertsList.add(resultSet.getString("ALERT_IDENTIFIER"));
+        }
+        closeConnection();
+        return alertsList;
     }
 }
