@@ -17,7 +17,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         return new WlmAlertDetailsPage().get();
     }
 
-    @FindBy(xpath = "//a[@id = 'WLM_BatchAlert_Actions_EimInt_v47tab' or @id = 'EIM_CaseKeyActiontab']")
+    @FindBy(xpath = "//a[contains(@id,'KeyActions')]")
     private WebElement keyActionsTab;
 
     @FindBy(xpath = "//div[@id = 'outerSectionWLM_BatchAlert_Actions_EimInt_v47' "
@@ -103,7 +103,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Create disclosure')]")
     private WebElement createDisclosureButton;
 
-    @FindBy(xpath = "//span[contains(text(), 'Audit')]")
+    @FindBy(xpath = "//span[img[contains(@alt, \'Alert Audit Log\')]]")
     private WebElement auditButton;
 
     @FindBy(xpath = "//img[@alt = 'Refresh']")

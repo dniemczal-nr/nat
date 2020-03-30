@@ -34,12 +34,7 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.file.Path;
-import java.time.LocalDate;
-import java.time.Period;
-import java.util.*;
-import java.util.stream.Collectors;
+
 
 public class Utils extends BasePage<Utils> {
 
@@ -386,6 +381,11 @@ public class Utils extends BasePage<Utils> {
         dropdown.selectByVisibleText(value);
     }
 
+    public void sendKeyByWebElementAndText(WebElement element, String value) {
+        waits.waitForElementVisibility(element);
+        element.sendKeys(value);
+    }
+
     private List<Integer> splitDate(String date) {
         String[] splitDate = date.split("/");
         List<Integer> list = new ArrayList<>();
@@ -439,6 +439,26 @@ public class Utils extends BasePage<Utils> {
             return Period.between(birthDate, currentDate).getYears();
         } else {
             return 0;
+        }
+    }
+
+    public void clickOnLowerLevelWebElementByXpath(String start, String destination) {
+        waits.waitForElementToBeClickableAndClick(By.xpath(start));
+        waits.waitForElementVisibility(By.xpath(destination));
+        new Actions(driver)
+                .moveToElement(driver.findElement(By.xpath(start)))
+                .pause(3000)
+                .moveToElement(driver.findElement(By.xpath(destination)))
+                .click(driver.findElement(By.xpath(destination)));
+        waits.waitForElementVisibility(By.xpath(destination));
+    }
+
+    public boolean isDropdown(WebElement element) {
+        try {
+            element.findElement(By.xpath(".//option"));
+            return true;
+        } catch (Exception e) {
+            return false;
         }
     }
 }

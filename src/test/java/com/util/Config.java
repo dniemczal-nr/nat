@@ -320,9 +320,18 @@ public class Config {
         return getProperty(sSanPepSupervisorUserName,false);
     }
 
-    public static String getSanPepSupervisorInvestigatorPassword() {
-        return getProperty(sSanPepSupervisorInvestigatorPassword,false);
+    public static String getSanPepSupervisorPassword() {
+        return getProperty(sSanPepSupervisorPassword,false);
     }
+
+    public static String getWlmSupervisorUserName() {
+        return getProperty(sWlmSupervisorUserName,false);
+    }
+
+    public static String getWlmSupervisorPassword() {
+        return getProperty(sWlmSupervisorPassword,false);
+    }
+
 
     public static String getUserTFSupervisorPassword() {
         return getProperty(sUserTFSupervisorPassword,false);

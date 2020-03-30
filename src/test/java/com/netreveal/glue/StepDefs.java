@@ -98,7 +98,7 @@ public class StepDefs {
                 break;
             case "sanpepsupervisor":
                 loginPage.loginToNetReveal(Config.getSanPepSupervisorUserName(),
-                        Config.getSanPepSupervisorInvestigatorPassword(), 3);
+                        Config.getSanPepSupervisorPassword(), 3);
                 break;
             case "sm_admin":
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
@@ -207,6 +207,10 @@ public class StepDefs {
             case "test_entity_alert_supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
                         Config.getUserDataTestEntityAlertSupervisorPassword(), 3);
+                break;
+            case "wlmsupervisor":
+                loginPage.loginToNetReveal(Config.getWlmSupervisorUserName(),
+                        Config.getWlmSupervisorPassword(), 3);
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
@@ -985,13 +989,6 @@ public class StepDefs {
         alertAuditLogPage.clickSearch();
     }
 
-    @Then("^I assert that elements are displayed on list table on Alert Audit Log page:$")
-    public void iAssertThatElementsAreDisplayedOnListTableOnAlertAuditLogPage(DataTable dataTable) {
-        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        List<String> listOfFields = dataTable.asList(String.class);
-        //TODO
-    }
-
     @When("^I am on Main Menu and I open menu item \"(.*)\" if \"(.*)\" subscribe to queues$")
     public void iAmOnMainMenuAndIOpenMenuItem(String pageName, String username) {
         if (!User.getUsersWithoutQueues().contains(username)) {
@@ -1005,5 +1002,34 @@ public class StepDefs {
     public void iSelectStayOnThisAlertOnSelectReasonAndCommentPage() {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.selectStayOnThisAlertOption();
+    }
+
+    @Then("^Success prompt is visible on Any Page$")
+    public void successPromptIsVisibleOnAnyPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.checkIsSuccessPromptVisible()).isTrue();
+    }
+
+    @Then("^I assert that status did not changed on Audit Log Page$")
+    public void iAssertThatStatusDidNotChangedOnAuditLogPage() {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getValueFromResultAuditLog("From Status"))
+                .matches(alertAuditLogPage.getValueFromResultAuditLog("To Status"));
+    }
+
+    @Then("^Subject Alert Audit Log Table shows values as follows in Audit Log:$")
+    public void subjectAlertAuditLogTableShowsValuesAsFollowsInAuditLog(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        alertAuditLogPage.returnAuditLogResultList(list);
+        assertThat(alertAuditLogPage.returnAuditLogResultList(list))
+                .containsExactlyElementsIn(alertAuditLogPage.getUserExpectedValuesList(list));
+    }
+
+    @Then("^I assert that Reason dropdown has at least following options on Select Reason and Comment page:$")
+    public void iAssertThatReasonDropdownHasAtLeastFollowingOptionsOnSelectReasonAndCommentPage(DataTable dataTable) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        List<String> listOfExpectedReasons = dataTable.asList(String.class);
+        assertThat(selectReasonAndCommentPage.getAvailableReasons()).containsAtLeastElementsIn(listOfExpectedReasons);
     }
 }

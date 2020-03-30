@@ -65,4 +65,24 @@ public class ScenarioDataContainer {
     public void removeValue(Property property) {
         container.remove(property);
     }
+
+    public String getFromListAndDeleteValue(Property property) throws Exception {
+        int firstIndex = 0;
+        if (!(container.get(property) instanceof List)) {
+            throw new Exception("ScenarioDataContainer: Object is not an instance of List!");
+        } else if (((List) container.get(property)).isEmpty()) {
+            throw new Exception("ScenarioDataContainer: List is empty or null");
+        } else {
+            String temp = (String) ((List) container.get(property)).get(firstIndex);
+            removeValueFromList(property,firstIndex);
+            return temp;
+        }
+    }
+
+    private void removeValueFromList(Property property, int index) throws Exception {
+        List newList = getValues(property);
+        newList.remove(index);
+        removeValue(property);
+        container.put(property,newList);
+    }
 }
