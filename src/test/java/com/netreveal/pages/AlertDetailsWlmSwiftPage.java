@@ -109,8 +109,11 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "Save_spanicon")
     private WebElement addCommentSaveButton;
 
-    @FindBy(id = "WLM_SelectReasonAndComment_GetNext__EIM__GetNextAlert__1")
+    @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
     private WebElement stayOnThisAlert;
+
+    @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
+    private WebElement getNextAlert;
 
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);

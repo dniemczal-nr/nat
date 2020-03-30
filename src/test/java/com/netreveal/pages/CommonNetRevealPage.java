@@ -24,6 +24,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(@class,\"error\")]")
     private WebElement error;
 
+    @FindBy(xpath = "//div[contains(@class,\"success\")]")
+    private WebElement success;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     public Utils utils = new Utils();
@@ -53,6 +56,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public WebElement getError() {
         return error;
+    }
+
+    public WebElement getSuccess() {
+        return success;
     }
 
     public void searchUsingFreeTextSearch(String name) {

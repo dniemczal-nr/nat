@@ -376,18 +376,20 @@ Feature: 20 Alert Details Screen
   @P1
   @ActionCloseAsSuspicious
   @ActionCloseAsNonSuspicious
+  @ActionReopen
   @ChangingStatus
   @Positive
   @Functional
-  Scenario Outline: <Action> changes active Aml Suspicious Activity Alert status to <Status>
+  Scenario Outline: <Action> changes <StatusBefore> Aml Suspicious Activity Alert status to <Status>
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
+    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                     |
       | Created Between (From) | 01/01/2000                |
-      | Active/Inactive        | Active                    |
+      | Active/Inactive        | <Active/Inactive>         |
+      | Status                 | <StatusBefore>            |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked alert from the search results list
     And I go to EIM: screen by clicking on "Assign" button
@@ -397,41 +399,19 @@ Feature: 20 Alert Details Screen
     Then I see that "admin lastname" is displayed in Assigned To field
     When I go to EIM: screen by clicking on "<Action>" button
     And I add comment in Action Comment Section and click Save button
-    Then I see alert in status "<Status>" on Alert Details screen
+    Then I see alert in status "<StatusAfter>" on Alert Details screen
     When I am on Main Menu
     Then I log out
 
     Examples:
-      | Action                  | Status                |
-      | Close as Suspicious     | Closed Suspicious     |
-      | Close as Non Suspicious | Closed Non Suspicious |
+      | Active/Inactive | StatusBefore          | Action                  | StatusAfter           |
+      | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
+      | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
+
+      | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
+      | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
 
   @20-18
-  @NetRevealSanity
-  @AML
-  @P1
-  @ActionReopen
-  @ChangingStatus
-  @Positive
-  @Functional
-  Scenario: Reopen action changes inactive Aml Suspicious Activity Alert status to Triage
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                     |
-      | Created Between (From) | 01/01/2000                |
-      | Active/Inactive        | Inactive                  |
-      | Type/Sub-Type          | AML - Suspicious Activity |
-    And I open the first not locked alert from the search results list
-    And I go to EIM: screen by clicking on "Reopen" button
-    And I add comment in Action Comment Section and click Save button
-    Then I see alert in status "Triage" on Alert Details screen
-    When I am on Main Menu
-    Then I log out
-
-  @20-19
   @NetRevealSanity
   @WLM
   @FilteringTransactions
@@ -468,7 +448,7 @@ Feature: 20 Alert Details Screen
     When I am on Main Menu
     Then I log out
 
-  @20-20
+  @20-19
   @NetRevealSanity
   @WLM
   @Sanctions&Pep

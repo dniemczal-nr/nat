@@ -112,8 +112,11 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(id = "Save_spanicon")
     private WebElement addCommentSaveButton;
 
-    @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert__EIM__GetNextAlert__1")
+    @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
     private WebElement stayOnThisAlert;
+
+    @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
+    private WebElement getNextAlert;
 
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 

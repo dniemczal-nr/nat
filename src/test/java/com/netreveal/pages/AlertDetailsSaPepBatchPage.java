@@ -107,8 +107,11 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
     @FindBy(id = "Save_spanicon")
     private WebElement addCommentSaveButton;
 
-    @FindBy(id = "WLM_SelectReasonAndComment_GetNext__EIM__GetNextAlert__1")
+    @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
     private WebElement stayOnThisAlert;
+
+    @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
+    private WebElement getNextAlert;
 
     @FindBy(id = "WLM_SubjectAlertDetails_Section_EimInt_v47tab")
     private WebElement subjectDetailsTab;

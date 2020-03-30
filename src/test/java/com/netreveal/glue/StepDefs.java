@@ -19,7 +19,6 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
@@ -171,7 +170,7 @@ public class StepDefs {
     @Then("^Success message is displayed$")
     public void successMessageIsDisplayed() {
         Utils utils = new Utils();
-        assertThat(utils.isElementPresent(By.className("success"))).isTrue();
+        assertThat(utils.isElementPresent(commonNetRevealPage.getSuccess())).isTrue();
     }
 
     @Then("^The Action completed successfully message is displayed for all files from the SVN directory")
