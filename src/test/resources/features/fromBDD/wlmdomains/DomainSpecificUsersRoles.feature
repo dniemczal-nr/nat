@@ -46,7 +46,7 @@ Feature: Creating Permission Roles, User groups for the WLM Domains
       | Alert Source  | <SOURCE>               |
     Then Listed alert should have "<DATA_SOURCE>" and "<SOURCE>" values in search result row on All Alerts Page
     When I click on first alert id link on All Alerts page
-    And the Key Action buttons should be enabled on the Alert Details Page
+    Then The Key Action buttons should be enabled on the Alert Details Page
 
     Examples:
       | USER   	   	   		    | SOURCE          | DATA_SOURCE       |
@@ -86,7 +86,7 @@ Feature: Creating Permission Roles, User groups for the WLM Domains
       | Alert Source  | <SOURCE>               |
     Then Listed alert should have "<DATA_SOURCE>" and "<SOURCE>" values in search result row on All Alerts Page
     And I click on first alert id link on All Alerts page
-    And the Key Action buttons should be enabled on the Alert Details Page
+    And The Key Action buttons should be enabled on the Alert Details Page
 
     Examples:
       | USER   	   	   		        | SOURCE          | DATA_SOURCE      |

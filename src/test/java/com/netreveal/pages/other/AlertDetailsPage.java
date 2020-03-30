@@ -487,7 +487,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         return listOfReasons;
     }
 
-    public List<String> returnUserExpectedValuesList(List<Map<String, String>> mapList) {
+    public List<String> getUserExpectedValuesList(List<Map<String, String>> mapList) {
         List<String> tempList = new ArrayList<>();
         for (Map<String, String> aList : mapList) {
             String value = aList.get("value");

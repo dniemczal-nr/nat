@@ -862,9 +862,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String value = aList.get("value");
             if (name != null) {
                 System.out.println("\n\n is Dropdown "
-                        + utils.isDropdown(mapHelper.returnWebElementByNameAndMap(name,
+                        + utils.isDropdown(mapHelper.getWebElementByNameAndMap(name,
                         MapOfMassAction.getMapOfSelectsNames())) + "\n\n");
-                if (utils.isDropdown(mapHelper.returnWebElementByNameAndMap(name,
+                if (utils.isDropdown(mapHelper.getWebElementByNameAndMap(name,
                         MapOfMassAction.getMapOfSelectsNames()))) {
                     System.out.println("\n\n inside is Dropdown  true "
                             + name + " " + value + "\n\n");

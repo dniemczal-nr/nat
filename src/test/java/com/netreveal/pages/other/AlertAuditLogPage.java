@@ -72,13 +72,13 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             if (field != null) {
-                auditLogResultList.add(returnValueFromResultAuditLog(field));
+                auditLogResultList.add(getValueFromResultAuditLog(field));
             }
         }
         return auditLogResultList;
     }
 
-    public List<String> returnUserExpectedValuesList(List<Map<String, String>> mapList) {
+    public List<String> getUserExpectedValuesList(List<Map<String, String>> mapList) {
         List<String> tempList = new ArrayList<>();
         for (Map<String, String> aList : mapList) {
             String value = aList.get("value");
@@ -89,7 +89,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         return tempList;
     }
 
-    public String returnValueFromResultAuditLog(String columnName) {
+    public String getValueFromResultAuditLog(String columnName) {
         String cssSelector = "td[class$=\'Audit"
                 + MapOfAuditLogResult.getMapOfAuditLogResultCellsClasses().get(columnName) + "\']";
         waits.waitForElementVisibility(driver.findElement(By.cssSelector(cssSelector)));

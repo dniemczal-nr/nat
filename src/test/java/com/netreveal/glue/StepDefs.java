@@ -1013,8 +1013,8 @@ public class StepDefs {
     @Then("^I assert that status did not changed on Audit Log Page$")
     public void iAssertThatStatusDidNotChangedOnAuditLogPage() {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        assertThat(alertAuditLogPage.returnValueFromResultAuditLog("From Status"))
-                .matches(alertAuditLogPage.returnValueFromResultAuditLog("To Status"));
+        assertThat(alertAuditLogPage.getValueFromResultAuditLog("From Status"))
+                .matches(alertAuditLogPage.getValueFromResultAuditLog("To Status"));
     }
 
     @Then("^Subject Alert Audit Log Table shows values as follows in Audit Log:$")
@@ -1023,7 +1023,7 @@ public class StepDefs {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         alertAuditLogPage.returnAuditLogResultList(list);
         assertThat(alertAuditLogPage.returnAuditLogResultList(list))
-                .containsExactlyElementsIn(alertAuditLogPage.returnUserExpectedValuesList(list));
+                .containsExactlyElementsIn(alertAuditLogPage.getUserExpectedValuesList(list));
     }
 
     @Then("^I assert that Reason dropdown has at least following options on Select Reason and Comment page:$")

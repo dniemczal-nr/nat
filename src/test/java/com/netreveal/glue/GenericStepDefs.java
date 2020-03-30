@@ -416,7 +416,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.putVariable(variableName, value);
     }
 
-    @And("^I click button with role button and title \"([^\"]*)\"$")
+    @And("^I click button with role button and title \"(.*)\"$")
     public void iClickButtonWithRoleButtonAndTitle(String title) {
         String xpath = "//a[contains(@role,'button')][contains(.,\'"
                 + title + "\')]";

@@ -95,31 +95,31 @@ public class AdministrationStepDefs {
         }
     }
 
-    @And("^I search for the \"([^\"]*)\" and click on User Page$")
+    @And("^I search for the \"(.*)\" and click on User Page$")
     public void iSearchForTheAndClickOnUserPage(String userName) {
         usersPage = UsersPage.initUserPage();
         usersPage.findAndClickOnUser(userName);
     }
 
-    @And("^I go to tab with label \"([^\"]*)\" on Group page$")
+    @And("^I go to tab with label \"(.*)\" on Group page$")
     public void iGoToTabWithLabelOnGroupPage(String groupTab) {
         groupsDetailsPage = GroupsDetailsPage.initGroupsDetailsPage();
         groupsDetailsPage.goToTab(groupTab);
     }
 
-    @And("^I search for the \"([^\"]*)\" and click on Group Page$")
+    @And("^I search for the \"(.*)\" and click on Group Page$")
     public void iSearchForTheAndClickOnGroupPage(String groupName) {
         groupsPage = GroupsPage.initGroupsPage();
         groupsPage.findAndClickGroup(groupName);
     }
 
-    @Then("^Respective \"([^\"]*)\" should be assigned in the Member of Section of User$")
+    @Then("^Respective \"(.*)\" should be assigned in the Member of Section of User$")
     public void respectiveShouldBeAssignedInTheMemberOfSectionOfUser(String group) {
         groupsDetailsPage = GroupsDetailsPage.initGroupsDetailsPage();
         assertThat(groupsDetailsPage.isMemberOfGroup(group));
     }
 
-    @And("^Respective \"([^\"]*)\" is displayed for the selected group on Roles Page$")
+    @And("^Respective \"(.*)\" is displayed for the selected group on Roles Page$")
     public void respectiveIsDisplayedForTheSelectedGroupOnRolesPage(String role) {
         groupsRolesPage = GroupsRolesPage.initGroupRolesPage();
         assertThat(groupsRolesPage.findRole(role));

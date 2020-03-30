@@ -27,7 +27,7 @@ public class MapHelper extends BasePage<MapHelper> {
                 option);
     }
 
-    public WebElement returnWebElementByNameAndMap(String name,Map<String,String> map) {
+    public WebElement getWebElementByNameAndMap(String name, Map<String,String> map) {
         String cssSelector = "*[name$=\'" + map.get(name) + "\']";
         waits.waitForElementVisibility(driver.findElement(By.cssSelector(cssSelector)));
         return driver.findElement(By.cssSelector(cssSelector));
@@ -35,7 +35,7 @@ public class MapHelper extends BasePage<MapHelper> {
 
     public List<String> getListOfOptionFromDropdownNameAndMap(String name,Map<String,String> map) {
         List<String> listOptions = new ArrayList<>();
-        List<WebElement> optionsList = returnWebElementByNameAndMap(name, map).findElements(By.cssSelector(" option"));
+        List<WebElement> optionsList = getWebElementByNameAndMap(name, map).findElements(By.cssSelector(" option"));
         WebElement firstOption = optionsList.get(0);
         String tempValue;
         waits.waitForElementVisibility(firstOption);

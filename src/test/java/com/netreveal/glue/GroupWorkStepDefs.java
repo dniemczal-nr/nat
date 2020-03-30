@@ -542,19 +542,19 @@ public class GroupWorkStepDefs {
         assertThat(alertsComparisonPage.getCountOfErrorMessages()).isEqualTo(0);
     }
 
-    @Then("^Listed alert should have \"([^\"]*)\" and \"([^\"]*)\" values in search result row on All Alerts Page$")
+    @Then("^Listed alert should have \"(.*)\" and \"(.*)\" values in search result row on All Alerts Page$")
     public void listedAlertShouldHaveAndValuesInSearchResultRowOnAllAlertsPage(String firstValue, String secondValue) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.searchForAlertWithTwoGivenColumns(firstValue,secondValue);
     }
 
-    @Then("^the Key Action buttons should be enabled on the Alert Details Page$")
+    @Then("^The Key Action buttons should be enabled on the Alert Details Page$")
     public void theKeyActionButtonsShouldBeEnabledOnTheAlertDetailsPage() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.areAllKeyActionButtonsEnabled();
     }
 
-    @Then("^Select \"([^\"]*)\" does \"([^\"]*)\" the following values as an option in the dropdown$")
+    @Then("^Select \"(.*)\" does \"(.*)\" the following values as an option in the dropdown$")
     public void selectDoesTheFollowingValuesAsAnOptionInTheDropdown(String selectName, String required,
                                                                     List<String> listOptions) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -571,13 +571,13 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @When("^I checked \"([^\"]*)\" checkbox of the first record listed in Search results on All Alerts Page$")
+    @When("^I checked \"(.*)\" checkbox of the first record listed in Search results on All Alerts Page$")
     public void iCheckedCheckboxOfTheFirstRecordListedInSearchResultsOnAllAlertsPage(String amountOfRows) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.checkNotLockedAlert(amountOfRows);
     }
 
-    @Then("^The only Key Action Buttons present and enabled on the Alert Details page are: \"([^\"]*)\"$")
+    @Then("^The only Key Action Buttons present and enabled on the Alert Details page are: \"(.*)\"$")
     public void theOnlyKeyActionButtonsPresentAndEnabledOnTheAlertDetailsPageAre(String massActions) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<String> listOfMassActions = Stream.of(massActions.split(",")).collect(Collectors.toList());
@@ -593,10 +593,10 @@ public class GroupWorkStepDefs {
         List<Map<String, String>> alertManagementTabList = dataTable.asMaps(String.class, String.class);
         assertWithMessage("Value in one of the fields is different")
                 .that(alertDetailsPage.getValuesFromAlertManagementTab())
-                .containsExactlyElementsIn(alertDetailsPage.returnUserExpectedValuesList(alertManagementTabList));
+                .containsExactlyElementsIn(alertDetailsPage.getUserExpectedValuesList(alertManagementTabList));
     }
 
-    @When("^I select key action \"([^\"]*)\" on Alert Details Page$")
+    @When("^I select key action \"(.*)\" on Alert Details Page$")
     public void iSelectKeyActionOnAlertDetailsPage(String keyActionName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.performKeyAction(keyActionName);
@@ -625,13 +625,13 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillAllMassActionDropdown(list);
     }
 
-    @When("^I open \"([^\"]*)\" Mass Action window on All Alert Page$")
+    @When("^I open \"(.*)\" Mass Action window on All Alert Page$")
     public void iOpenMassActionWindowOnAllAlertPage(String option) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openMassActionWindow(option);
     }
 
-    @Then("^I verify that Action dropdown in has mass actions: \"([^\"]*)\" on All Alert Page$")
+    @Then("^I verify that Action dropdown in has mass actions: \"(.*)\" on All Alert Page$")
     public void iVerifyThatActionDropdownInHasMassActionsOnAllAlertPage(String massActions) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         List<String> listOfMassActions = Stream.of(massActions.split(",")).collect(Collectors.toList());
