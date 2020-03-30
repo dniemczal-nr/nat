@@ -33,6 +33,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//input[@class=\"nw-search-box-input pi-text-box\"]")
     private WebElement ftsSearchTextBox;
 
+    @FindBy(id = "back")
+    private WebElement backButton;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
@@ -95,5 +98,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         } else {
             assertThat((getFooter().getText().contains("NRK-HOM")));
         }
+    }
+
+    public void clickBackButton() {
+        waits.waitForElementToBeClickableAndClick(backButton);
     }
 }

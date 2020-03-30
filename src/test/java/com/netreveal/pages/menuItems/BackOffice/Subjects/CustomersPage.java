@@ -16,8 +16,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         return new CustomersPage().get();
     }
 
-    @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
-    private WebElement customerName;
+    @FindBy(xpath = "//input[contains(@id, 'SearchCustomerName')]")
+    private WebElement customerNameField;
 
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
@@ -44,15 +44,21 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_ListCustomersMatching_interactiveListTable_next")
     private WebElement nextResultPage;
 
-    @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerSourceRefId")
-    private WebElement searchCustomerSourceRefId;
+    @FindBy(xpath = "//input[contains(@id, 'SearchCustomerSourceRefId')]")
+    private WebElement customerIdField;
 
     @FindBy(xpath = "//td[contains(concat(' ',normalize-space(@class),' '),\"CUSTOMER_NAME\")]/a[1]")
     private WebElement firstCustomerLink;
 
+    @FindBy(xpath = "//input[@name = 'RUN_TIMESTAMP_FROM']")
+    private WebElement dateFrom;
+
+    @FindBy(xpath = "//a[contains(@id, 'AdditionalAttributes')]")
+    private WebElement additionalAttributesButton;
+
     /**
      * @param customers - separate object for Customers
-     * @param mapList - mapping list
+     * @param mapList   - mapping list
      */
     public void fillAccountsFields(Customers customers, List<Map<String, String>> mapList) {
         openAdditionalAttributesSection();
@@ -62,12 +68,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
             if (value != null) {
                 switch (field) {
                     case "Customer ID":
-                        waits.waitForElementVisibility(searchCustomerSourceRefId);
-                        searchCustomerSourceRefId.sendKeys(customers.getCustomerId());
+                        waits.waitForElementVisibility(customerIdField);
+                        customerIdField.sendKeys(customers.getCustomerId());
                         break;
                     case "Customer Name":
-                        waits.waitForElementVisibility(customerName);
-                        customerName.sendKeys(customers.getCustomerName());
+                        waits.waitForElementVisibility(customerNameField);
+                        customerNameField.sendKeys(customers.getCustomerName());
                         break;
                     case "Customer Type":
                         waits.waitForElementVisibility(customerType);
@@ -138,12 +144,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void searchForCustomerUsingId(String idValue) {
-        waits.waitForElementVisibility(searchCustomerSourceRefId);
-        searchCustomerSourceRefId.clear();
-        searchCustomerSourceRefId.sendKeys(idValue);
+        waits.waitForElementVisibility(customerIdField);
+        customerIdField.clear();
+        customerIdField.sendKeys(idValue);
         rechercherButton.click();
     }
-
 
     public void openCustomerWithId(String idValue) {
         waits.waitForElementToBeClickable(firstCustomerLink);
@@ -151,9 +156,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void searchCustomerIdField(String customerId) {
-        waits.waitForElementToBeClickable(searchCustomerSourceRefId);
-        searchCustomerSourceRefId.click();
-        searchCustomerSourceRefId.sendKeys(customerId);
+        waits.waitForElementToBeClickable(customerIdField);
+        customerIdField.click();
+        customerIdField.sendKeys(customerId);
         searchButton.click();
     }
 
@@ -169,5 +174,31 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public void selectCustomerType(String type) {
         waits.waitForElementToBeClickable(customerType);
         utils.selectElementByVisibleText(customerType, type);
+    }
+
+    public void searchForCustomerUsingRefIdAndName(String customerRefId, String name) {
+        waits.waitForElementVisibility(customerIdField);
+        waits.waitForElementVisibility(customerNameField);
+        if (!dateFrom.isDisplayed()) {
+            expandAdditionalAttributes();
+        }
+
+        dateFrom.clear();
+        customerIdField.sendKeys(customerRefId);
+        customerNameField.sendKeys(name);
+
+        searchButton.click();
+    }
+
+    private void expandAdditionalAttributes() {
+        waits.waitForElementToBeClickableAndClick(additionalAttributesButton);
+    }
+
+    public int getNumberOfRecordsFound() {
+        By resultsFirstRow = By.xpath("(//tr[@role = 'row' and @class])[1] | //td[@class = 'dataTables_empty']");
+        waits.waitForElementVisibility(resultsFirstRow);
+        By xpath = By.xpath("//tr[@role = 'row' and @class]");
+        List<WebElement> foundRecords = driver.findElements(xpath);
+        return foundRecords.size();
     }
 }
