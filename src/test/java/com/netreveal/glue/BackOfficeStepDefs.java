@@ -5,6 +5,8 @@ import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.BackOffice.Subjects.CustomersPage;
 import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
+import com.netreveal.pages.other.AccountDetailsPage;
+import com.netreveal.pages.other.CustomerDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
@@ -17,8 +19,10 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class BackOfficeStepDefs {
     private AccountsPage accountsPage;
+    private AccountDetailsPage accountDetailPage;
     private CounterpartiesPage counterpartiesPage;
     private CounterpartsFSGs counterpartsFSGs;
+    private CustomerDetailsPage customerDetailsPage;
     private CustomersPage customersPage;
     private SimpleSupport simpleSupport;
     private TransactionsPage transactionsPage;
@@ -187,5 +191,56 @@ public class BackOfficeStepDefs {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.isCorrectStatusPresentInOpenAmlAlertsTab(status)).isTrue();
         assertThat(customersPage.isCorrectAssignmentPresentInOpenAmlAlertsTab(assignment)).isTrue();
+    }
+
+    @When("^I search a sample account on Accounts Page$")
+    public void iSearchASampleAccountOnAccountsPage() {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.fillSearchAccountNameField("A%");
+        accountsPage.clickSearch();
+    }
+
+    @When("^I select the first available account on Accounts Page$")
+    public void iSelectTheFirstAvailableAccountOnAccountsPage() {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.selectFirstAvailableAccount();
+    }
+
+    @When("^I navigate to \"(.*)\" tab on Account Details Page$")
+    public void iNavigateToTabOnAccountDetailsPage(String tab) {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.navigateToTab(tab);
+    }
+
+    @When("^I overwrite the exemptions data$")
+    public void iOverwriteTheExemptionsData() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.overwriteTheExemptionsData();
+        accountDetailPage.addOrUpdateChanges();
+    }
+
+    @Then("^I assert that Exemptions tab is updated with correct data$")
+    public void iAssertThatExemptionsTabIsUpdatedWithCorrectData() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        assertThat(accountDetailPage.isUpdatedExemptionsDataPresent()).isTrue();
+    }
+
+    @When("^I overwrite the monitors data$")
+    public void iOverwriteTheMonitorsData() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.overwriteTheMonitorsData();
+        accountDetailPage.addOrUpdateChanges();
+    }
+
+    @Then("^I assert that Monitors tab is updated with correct data$")
+    public void iAssertThatMonitorsTabIsUpdatedWithCorrectData() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        assertThat(accountDetailPage.isUpdatedMonitorsDataPresent()).isTrue();
+    }
+
+    @When("^I access Associated Information tab on Customer Details Page$")
+    public void iAccessAssociatedInformationTabOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.accessAssociatedInformationTab();
     }
 }

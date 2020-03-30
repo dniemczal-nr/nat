@@ -18,9 +18,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return new AllAlertsPage().get();
     }
 
-    @FindBy(id = "main-content")
-    private WebElement header;
-
     @FindBy(id = "screenId")
     private WebElement footer;
 
@@ -36,25 +33,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_processing")
     private WebElement alertSearchResultsTableProcessing;
 
-    @FindBy(id = "EIM_AlertsSearch_ISP__DOMAIN_ID")
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
-    @FindBy(id = "EIM_AlertsSearch_ISP__SOURCE_SYSTEM")
+    @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
-    @FindBy(id = "EIM_AlertsSearch__ORGUNIT_ID")
+    @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
-    private WebElement scenarioTextbox;
-
-    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes_1")
+    @FindBy(xpath = "//a[contains(@id,'SupplementaryAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertCreatedBetween_1__FROM")
+    @FindBy(xpath = "(//input[contains(@id,'SearchAlertCreatedBetween')])[1]")
     private WebElement dateFrom;
 
-    @FindBy(id = "EIM_AlertsSearch_ISP__EIM_SearchAlertId_1")
+    @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
+    private WebElement assignedToField;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchAlertId')]")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//th[contains(concat(\" \",normalize-space(@class),\" \"),\"AGE_IN_DAYS\")]"
@@ -88,7 +85,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = ("//div[text()=\"Description\"]"))
     private WebElement description;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextResultPage;
 
     @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell_0")
@@ -147,19 +144,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_EIM_RcaFlag_2_filterCell_0")
     private WebElement rcaFilterCell;
 
-    @FindBy(xpath = "//input[@name='checkedRow3927']")
+    @FindBy(xpath = "(//td[@class=' check']/input[@type='checkbox'])[1]")
     private WebElement checkboxButtonOnMatchingAlertsSection;
 
-    @FindBy(xpath = "(//td[@class=' check']/input[@type='checkbox'])[1]")
-    private WebElement checkboxButtonOnMatchingAlertsSection2;
-
-    @FindBy(xpath = "//input[@name='checkedRow3741']")
-    private WebElement checkboxButtonOnMatchingAlertsSection3;
-
-    @FindBy(id = "EIM_AlertsSearchResults_2EIM_LinkAlertToCurrentCase_1_26_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkAlertToCurrentCaseButton;
 
-    @FindBy(id = "EIM_ReasonAndCommentEdit__EIM_Comment")
+    @FindBy(xpath = "//textarea[contains(@id,'ReasonAndComment')]")
     private WebElement commentField;
 
     @FindBy(id = "Save_spanicon")
@@ -169,16 +160,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "/a[contains(text(),\"A\")])[1]")
     private WebElement firstAvailableAlert;
 
-    @FindBy(id = "EIM_AlertsSearchResults_2EIM_Nutto_MyAlertCreateNewCaseLinkAlert_3_25_spanicon")
+    @FindBy(xpath = "(//span[contains(@id,'MyAlertCreateNewCaseLinkAlert')])[1]")
     private WebElement linkAlertToNewCaseButton;
 
-    @FindBy(id = "EIM_AlertsSearchResults_2EIM_MyAlert_LinkToExistingCase_2_27_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]")
     private WebElement linkAlertToExistingCaseButton;
 
-    @FindBy(id = "EIM_AlertsSearchResults_2EIM_LinkAlertToCurrentCase_1_26_spanicon")
-    private WebElement linkAlertToCurentCaseButton;
-
-    @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
+    @FindBy(xpath = "//input[contains(@id,'SearchCases_CaseIdentifier')]")
     private WebElement searchCaseId;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CASE')]/a)[1]")
@@ -187,7 +175,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement alertDetailsHeader;
 
-    @FindBy(id = "EIM_AlertsSearchResults_2_interactiveListTable_paginate")
+    @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
     private WebElement previousNextButton;
 
     @FindBy(id = "clear_spanicon")
@@ -202,10 +190,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
 
-    @FindBy(xpath = "//td[@class=\" ASSIGNED_TO\"]")
+    @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
 
-    @FindBy(xpath = "//input[@id='EIM_AlertsSearch_ISP__EIM_AssignedToSep_1']")
+    @FindBy(xpath = "//input[contains(@id,'AssignedTo')]")
     private WebElement assignToTextArea;
 
     public void clickSearch() {
@@ -253,6 +241,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Assigned to":
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(allAlerts.getAssignedTo());
                         break;
                     default:
                         break;
@@ -586,11 +579,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseFirstAlertCheckBox() {
-        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection2);
-    }
-
-    public void chooseFirstAlertCheckBoxOnMatchingAlertsSection() {
-        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection3);
+        waits.waitForElementToBeClickableAndClick(checkboxButtonOnMatchingAlertsSection);
     }
 
     public void linkAlertToCurrentCase() {
@@ -659,7 +648,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseLinkAlertToCurentCaseIcon() {
-        waits.waitForElementToBeClickableAndClick(linkAlertToCurentCaseButton);
+        waits.waitForElementToBeClickableAndClick(linkAlertToCurrentCaseButton);
     }
 
     public boolean isAlertDetailsPresent() {
@@ -720,6 +709,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillSearchAssignedToField(String assignment) {
         waits.waitForElementVisibility(assignToTextArea);
+        assignToTextArea.clear();
         assignToTextArea.sendKeys(assignment);
     }
 }

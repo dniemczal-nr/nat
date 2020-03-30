@@ -9,17 +9,11 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
         return new CreateAlertStepOnePage().get();
     }
 
-    @FindBy(xpath = "//div[@id='EIM_ChangeAlertType_1__EIM_AlertDetails_1']//descendant::textarea[1]")
+    @FindBy(xpath = "(//div[contains(@id,'EIM_AlertDetails')]//textarea)[1]")
     private WebElement alertDescription;
 
-    @FindBy(xpath = "//td[@class='sectionDetailRow  row-2 col-0  first-col']//descendant::select[1]")
-    private WebElement typeSubtype;
-
-    @FindBy(xpath = "//td[@class='sectionDetailRow  row-2 col-1  ']//descendant::select[1][1]")
-    private WebElement organizationUnit;
-
-    @FindBy(xpath = "//a[@class='textbutton right']//descendant::span[1]")
-    private WebElement save;
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
 
     public void fillAlertDescription(String description) {
         waits.waitForElementVisibility(alertDescription);
@@ -27,6 +21,6 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
     }
 
     public void clickNextPageButton() {
-        waits.waitForElementToBeClickableAndClick(save);
+        waits.waitForElementToBeClickableAndClick(continueButton);
     }
 }

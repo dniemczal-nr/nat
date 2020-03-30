@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_22_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_22" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -20,6 +20,10 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I select the first available case on All Cases Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value        |
+      | Type/Sub-Type | AML          |
+      | Assigned to   | <assignment> |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
@@ -27,6 +31,10 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I am getting Card ID from related Card
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value        |
+      | Type/Sub-Type | AML          |
+      | Assigned to   | <assignment> |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     And I select alert and choose icon link Alert to current Case (Mass Action)
     And I enter the comment on Action Comment Section on Alert Details Page
@@ -35,10 +43,10 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     Then I assert that Alert status is "Linked"
 
     Examples:
-      | user        |
-      | admin       |
-      | aml_analyst |
-      | aml_officer |
+      | user        | assignment      |
+      | admin       |                 |
+      | aml_analyst | ISP AML Analyst |
+      | aml_officer |                 |
 
 
   @AML_ALERT_WORKFLOW_ACTION_22
@@ -47,7 +55,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
+    And I am searching for alerts in status "To be Escalated to Case", and type "AML" on All Alerts Page
     Then I assert that I am not able to select icon type: "Link to Current Case" for Mass Action Alerts on All Alerts Page
 
     Examples:
@@ -67,8 +75,9 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                     |
-      | Alert Source  | SM                        |
+      | field         | value |
+      | Type/Sub-Type | AML   |
+      | Alert Source  | SM    |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
 

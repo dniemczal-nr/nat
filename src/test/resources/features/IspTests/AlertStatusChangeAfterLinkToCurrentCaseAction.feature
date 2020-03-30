@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_19_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_19" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -17,7 +17,11 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alerts in status "To be Escalated to Case" and assignment "<assignment>" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value        |
+      | Type/Sub-Type | AML          |
+      | Assigned to   | <assignment> |
+    And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I link a Card to Alert on Alert Details Page

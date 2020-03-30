@@ -37,12 +37,12 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
       | user        | status                     | case status after action | key action              |
      #AML_CASE_WORKFLOW_ACTION_12
       | admin       | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
-      | admin       | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
-      | aml_officer | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
-      | aml_officer | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
-     #AML_CASE_WORKFLOW_ACTION_13
-      | admin       | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
-      | aml_officer | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
+#      | admin       | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
+#      | aml_officer | Proposed as Suspicious     | Stored as Not Suspicious | Store as Not Suspicious |
+#      | aml_officer | Proposed as Not Suspicious | Stored as Not Suspicious | Store as Not Suspicious |
+#     #AML_CASE_WORKFLOW_ACTION_13
+#      | admin       | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
+#      | aml_officer | Proposed as Suspicious     | Confirmed Suspicious     | Confirm Suspicious      |
 
 
   @AML_CASE_WORKFLOW_ACTION_12

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_09_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_09" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -17,6 +17,9 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field         | value |
+      | Type/Sub-Type | AML   |
     And I am searching for alerts in status "Assigned" and assignment "<assignment>" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I select key action type: "To be Escalated to Case"
@@ -36,7 +39,7 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts in status "Assigned" on All Alerts Page
+    And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I am on Alert Details Page
     Then I assert that I am not able to select key action type: "To be Escalated to Case" for Alert
@@ -58,8 +61,9 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                     |
-      | Alert Source  | SM                        |
+      | field         | value |
+      | Type/Sub-Type | AML   |
+      | Alert Source  | SM    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier
 
