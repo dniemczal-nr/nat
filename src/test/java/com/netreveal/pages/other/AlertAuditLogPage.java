@@ -16,13 +16,13 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         return new AlertAuditLogPage().get();
     }
 
-    @FindBy(id = "EIM_AlertAuditLogs__EIM_AlertAuditPreformedBy")
+    @FindBy(xpath = "//input[contains(@name,\'PERFORMED_BY\')]")
     private WebElement performedBy;
 
-    @FindBy(id = "EIM_AlertAuditLogs__EIM_AlertAuditLogs__FROM")
+    @FindBy(xpath = "//input[contains(@name,\'ACTION_DATE_FROM\')]")
     private WebElement performedFrom;
 
-    @FindBy(id = "EIM_AlertAuditLogs__EIM_AlertAuditLogs__TO")
+    @FindBy(xpath = "//input[contains(@name,\'ACTION_DATE_TO\')]")
     private WebElement performedTo;
 
     @FindBy(xpath = "//select[contains(@name,\'ACTION\')]")
@@ -94,5 +94,21 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
                 + MapOfAuditLogResult.getMapOfAuditLogResultCellsClasses().get(columnName) + "\']";
         waits.waitForElementVisibility(driver.findElement(By.cssSelector(cssSelector)));
         return driver.findElement(By.cssSelector(cssSelector)).getText();
+    }
+
+    public List<String> getListOfVisibleColumns() {
+        List<String> listOfColumnsHeadings = new ArrayList<>();
+        String xpath = "//th[contains(@class,\'Audit\')]";
+        waits.waitForElementVisibility(driver.findElement(By.xpath(xpath)));
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        for (WebElement element : elements) {
+            listOfColumnsHeadings.add(element.getText().replaceAll("\\d+","").trim());
+        }
+        return listOfColumnsHeadings;
+    }
+
+    public boolean isExportToCSVButton() {
+        String xpath = "//a[contains(@role,\'button\')]//img[contains(@alt,\'Export to CSV\')]";
+        return utils.isElementPresent(By.xpath(xpath));
     }
 }

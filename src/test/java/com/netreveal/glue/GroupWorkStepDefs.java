@@ -612,8 +612,8 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @Given("^I open Watch list Manager View o n all Alerts Page$")
-    public void iOpenWatchListManagerViewONAllAlertsPage() {
+    @Given("^I open Watch list Manager View on all Alerts Page$")
+    public void iOpenWatchListManagerViewOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeView("Watch List Manager");
     }

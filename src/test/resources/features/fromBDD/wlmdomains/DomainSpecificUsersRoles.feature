@@ -34,6 +34,7 @@ Feature: Creating Permission Roles, User groups for the WLM Domains
 
 
     #Not sure why but I think that this work for admin admin only it could be due to some kind of permission or roles
+
   Scenario Outline: Verify TF users should be able to access only TF screens
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu

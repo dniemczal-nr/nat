@@ -1,4 +1,6 @@
-@WLMSANPEPAlertWorkflowSingleAction @WLMSANPEPAlertWorkflowAssign
+@NetRevealAxaUs
+@WLMSANPEPAlertWorkflowSingleAction
+@WLMSANPEPAlertWorkflowAssign
 
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User

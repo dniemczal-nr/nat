@@ -1,6 +1,7 @@
 package com.netreveal.support.mapHelper;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.ExceptionHelper;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
@@ -16,21 +17,34 @@ public class MapHelper extends BasePage<MapHelper> {
     Waits waits = new Waits();
 
     public void selectOptionFromDropdownByNameAndOption(String name, String option, Map<String,String> map) {
-        String cssSelector = "select[name$=\'" + map.get(name) + "\']";
-        utils.selectElementByVisibleText(driver.findElement(By.cssSelector(cssSelector)),
-                option);
+        if (map.get(name).isEmpty()) {
+            ExceptionHelper.wrongTestValueExc(getAllPossibleValuesFromMap(map));
+        } else {
+            String cssSelector = "select[name$=\'" + map.get(name) + "\']";
+            utils.selectElementByVisibleText(driver.findElement(By.cssSelector(cssSelector)),
+                    option);
+        }
     }
 
     public void sendKeyByNameAndValue(String name, String option, Map<String,String> map) {
-        String cssSelector = "*[name$=\'" + map.get(name) + "\']";
-        utils.sendKeyByWebElementAndText(driver.findElement(By.cssSelector(cssSelector)),
-                option);
+        if (map.get(name).isEmpty()) {
+            ExceptionHelper.wrongTestValueExc(getAllPossibleValuesFromMap(map));
+        } else {
+            String cssSelector = "*[name$=\'" + map.get(name) + "\']";
+            utils.sendKeyByWebElementAndText(driver.findElement(By.cssSelector(cssSelector)),
+                    option);
+        }
     }
 
     public WebElement getWebElementByNameAndMap(String name, Map<String,String> map) {
-        String cssSelector = "*[name$=\'" + map.get(name) + "\']";
-        waits.waitForElementVisibility(driver.findElement(By.cssSelector(cssSelector)));
-        return driver.findElement(By.cssSelector(cssSelector));
+        if (map.get(name).isEmpty()) {
+            ExceptionHelper.wrongTestValueExc(getAllPossibleValuesFromMap(map));
+            return null;
+        } else {
+            String cssSelector = "*[name$=\'" + map.get(name) + "\']";
+            waits.waitForElementVisibility(driver.findElement(By.cssSelector(cssSelector)));
+            return driver.findElement(By.cssSelector(cssSelector));
+        }
     }
 
     public List<String> getListOfOptionFromDropdownNameAndMap(String name,Map<String,String> map) {
@@ -48,4 +62,12 @@ public class MapHelper extends BasePage<MapHelper> {
         return listOptions;
     }
 
+    private String getAllPossibleValuesFromMap(Map<String,String> map) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("\nWrong value been passed correct are:\n");
+        for (Map.Entry<String, String> value : map.entrySet()) {
+            sb.append(value.getKey()).append(", ");
+        }
+        return sb.toString();
+    }
 }

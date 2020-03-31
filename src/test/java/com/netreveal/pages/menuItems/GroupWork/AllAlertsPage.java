@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.mapOfValues.AllAlerts.MapOfInputNames;
 import com.netreveal.support.mapOfValues.AllAlerts.MapOfMassAction;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -214,48 +215,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String value = aList.get("value");
             if (value != null) {
                 System.out.println(field);
-                switch (field) {
-                    case "Type/Sub-Type":
-                        waits.waitForElementVisibility(typeSubTypeDropdown);
-                        utils.selectElementByVisibleText(typeSubTypeDropdown, allAlerts.getTypeSubType());
-                        break;
-                    case "Alert Source":
-                        waits.waitForElementVisibility(alertSourceDropDown);
-                        utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
-                        break;
-                    case "Data Source":
-                        waits.waitForElementVisibility(dataSourceDropDown);
-                        utils.selectElementByVisibleText(dataSourceDropDown, allAlerts.getDataSource());
-                        break;
-                    case "Alert ID":
-                        waits.waitForElementVisibility(searchAlertId);
-                        searchAlertId.clear();
-                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
-                        break;
-                    case "Date From":
-                        waits.waitForElementVisibility(dateFrom);
-                        dateFrom.clear();
-                        dateFrom.sendKeys(allAlerts.getDateFrom());
-                        break;
-                    case "Party Type":
-                        waits.waitForElementVisibility(partyTypeDropDown);
-                        utils.selectElementByVisibleText(partyTypeDropDown, allAlerts.getPartyType());
-                        break;
-                    case "Active/Inactive":
-                        waits.waitForElementVisibility(activeInactiveDropdown);
-                        utils.selectElementByVisibleText(activeInactiveDropdown, allAlerts.getActiveInactive());
-                        break;
-                    case "Status":
-                        waits.waitForElementVisibility(statusDropdown);
-                        utils.selectElementByVisibleText(statusDropdown, allAlerts.getStatus());
-                        break;
-                    case "Case Name":
-                        waits.waitForElementToBeClickable(caseName);
-                        caseName.clear();
-                        caseName.sendKeys(allAlerts.getCaseName());
-                        break;
-                    default:
-                        break;
+                if (field.equals("Date From")) {
+                    waits.waitForElementVisibility(dateFrom);
+                    dateFrom.clear();
+                    dateFrom.sendKeys(allAlerts.getDateFrom());
+                } else if (utils.isDropdown(mapHelper.getWebElementByNameAndMap(field,
+                        MapOfInputNames.getMapOfNames()))) {
+                    mapHelper.selectOptionFromDropdownByNameAndOption(field,
+                            value, MapOfInputNames.getMapOfNames());
+                } else {
+                    mapHelper.sendKeyByNameAndValue(field,
+                            value, MapOfInputNames.getMapOfNames());
                 }
             }
         }
@@ -861,18 +831,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String name = aList.get("field");
             String value = aList.get("value");
             if (name != null) {
-                System.out.println("\n\n is Dropdown "
-                        + utils.isDropdown(mapHelper.getWebElementByNameAndMap(name,
-                        MapOfMassAction.getMapOfSelectsNames())) + "\n\n");
                 if (utils.isDropdown(mapHelper.getWebElementByNameAndMap(name,
                         MapOfMassAction.getMapOfSelectsNames()))) {
-                    System.out.println("\n\n inside is Dropdown  true "
-                            + name + " " + value + "\n\n");
                     mapHelper.selectOptionFromDropdownByNameAndOption(name,
                             value, MapOfMassAction.getMapOfSelectsNames());
                 } else {
-                    System.out.println("\n\n inside is Dropdown  false "
-                            + name + " " + value + "\n\n");
                     mapHelper.sendKeyByNameAndValue(name,
                             value, MapOfMassAction.getMapOfSelectsNames());
                 }
