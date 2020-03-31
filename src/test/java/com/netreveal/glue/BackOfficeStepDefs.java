@@ -731,4 +731,19 @@ public class BackOfficeStepDefs {
     public void iSelectCustomerFromCustomerTypeDropdownOnCustomersPage(String customerType) {
         customersPage.selectCustomerType(customerType);
     }
+
+    @When("^I search for customer that has operations using ref_id on Customers page$")
+    public void iSearchForCustomerThatHasOperationsUsingRefIdOnCustomersPage() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        String customerRefId = databaseOperations.getCustomerRefIdWhichHasOperations();
+        String customerName =
+                databaseOperations.getCustomerNameUsingRefId(databaseOperations.getCustomerRefIdWhichHasOperations());
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.searchForCustomerUsingRefIdAndName(customerRefId, customerName);
+    }
+
+    @Then("^I assert that in Search Results section there is at least one record found on Customers page$")
+    public void iAssertThatInSearchResultsSectionThereIsAtLeastOneRecordFoundOnCustomersPage() {
+        assertThat(customersPage.getNumberOfRecordsFound()).isGreaterThan(0);
+    }
 }

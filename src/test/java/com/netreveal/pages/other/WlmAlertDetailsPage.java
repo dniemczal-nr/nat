@@ -132,6 +132,12 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(@class, 'WLM_StatusName')]/span[contains(@class, 'text-field')]")
     private WebElement statusAlertManagement;
 
+    @FindBy(xpath = "//label[text() = 'Subject ID']/ancestor::td/span[contains(@class, 'pairRight')]/a")
+    private WebElement subjectIdHyperlink;
+
+    @FindBy(xpath = "(//td[@class = 'cell_WLM_MatchDetailed_Link_Limited_v47']//span[text() = 'Detailed'])[1]")
+    private WebElement detailedHyperlink;
+
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
     }
@@ -447,5 +453,13 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         webElements.forEach(webElement -> listOfKeyActions.add(webElement.getText()));
         Collections.sort(listOfKeyActions);
         return listOfKeyActions;
+    }
+
+    public void clickSubjectIdHyperlink() {
+        waits.waitForElementToBeClickableAndClick(subjectIdHyperlink);
+    }
+
+    public void clickDetailedHyperlink() {
+        waits.waitForElementToBeClickableAndClick(detailedHyperlink);
     }
 }

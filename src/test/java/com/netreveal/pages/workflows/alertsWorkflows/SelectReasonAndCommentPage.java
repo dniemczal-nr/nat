@@ -31,6 +31,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     @FindBy(xpath = "//label[text() = 'Stay on this alert']")
     private WebElement stayOnThisAlertRadioButton;
 
+    @FindBy(xpath = "//span[text() = 'Cancel']")
+    private WebElement cancelButton;
+
     public void enterCommentAndClickSaveButton(String text) {
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys(text);
@@ -78,5 +81,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     public void selectActionOnSave(String actionOnSave) {
         String actionOnSavePath = "//label[text() = '" + actionOnSave + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(actionOnSavePath));
+    }
+
+    public void clickCancelButton() {
+        waits.waitForElementToBeClickableAndClick(cancelButton);
     }
 }

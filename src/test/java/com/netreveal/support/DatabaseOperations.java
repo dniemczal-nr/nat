@@ -318,4 +318,37 @@ public class DatabaseOperations {
         closeConnection();
         return alertsList;
     }
+
+
+    /**
+     * returning customer_source_ref_ID which is different than customer_source_unique_ID and has any operations
+     */
+    public String getCustomerRefIdWhichHasOperations() throws SQLException {
+        openConnection();
+        String selectQuery = "select customer_source_ref_id from customers where customer_id in (select unique"
+                + "(customer_id) from operations where customer_id in (select customer_id from customers where "
+                + "customer_source_ref_id != customer_source_unique_id)) fetch first 1 rows only";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String customerId = "";
+        while (resultSet.next()) {
+            customerId = resultSet.getString(1);
+        }
+        closeConnection();
+        return customerId;
+    }
+
+    public String getCustomerNameUsingRefId(String customerRefId) throws SQLException {
+        openConnection();
+        String selectQuery = "select customer_name from customers where customer_source_ref_id = "
+                + "'" + customerRefId + "'";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String customerName = "";
+        while (resultSet.next()) {
+            customerName = resultSet.getString(1);
+        }
+        closeConnection();
+        return customerName;
+    }
 }
