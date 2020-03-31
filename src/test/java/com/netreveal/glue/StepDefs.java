@@ -1148,4 +1148,9 @@ public class StepDefs {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.clickDetailedHyperlink();
     }
+
+    @When("^I hover mouse over available Key Actions area on WLM Alert Details page$")
+    public void iHoverMouseOverAvailableKeyActionsAreaOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+    }
 }
