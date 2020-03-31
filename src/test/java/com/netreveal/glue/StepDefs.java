@@ -1136,4 +1136,16 @@ public class StepDefs {
     public void iClickCancelButtonOnSelectReasonAndCommentPage() {
         selectReasonAndCommentPage.clickCancelButton();
     }
+
+    @When("^I click on Subject ID hyperlink on WLM Alert Details page$")
+    public void iClickOnSubjectIdHyperlinkOnWlmAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.clickSubjectIdHyperlink();
+    }
+
+    @When("^I click on Detailed hyperlink on WLM Alert Details page$")
+    public void iClickOnDetailedHyperlinkOnWLMAlertDetailsPage() {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        wlmAlertDetailsPage.clickDetailedHyperlink();
+    }
 }
