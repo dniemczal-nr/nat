@@ -197,6 +197,21 @@ public class SimpleSupport {
         }
     }
 
+    private WlmCases wlmCases;
+
+    public WlmCases getWlmCases() {
+        return wlmCases;
+    }
+
+    public void setWlmCases(List<Map<String, String>> list) {
+        wlmCases = new WlmCases();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            wlmCases.setValues(field, value);
+        }
+    }
+
     private AlertAuditLog alertAuditLog;
 
     public AlertAuditLog getAlertAuditLog() {

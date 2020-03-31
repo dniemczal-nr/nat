@@ -1,5 +1,6 @@
-package com.netreveal.pages;
+package com.netreveal.pages.other;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;

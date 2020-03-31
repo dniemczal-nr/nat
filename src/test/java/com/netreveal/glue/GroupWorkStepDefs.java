@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
+import com.netreveal.pages.menuItems.GroupWork.WlmCasesPage;
 import com.netreveal.pages.other.AlertDetailsPage;
 import com.netreveal.pages.other.AlertEntitiesPage;
 import com.netreveal.pages.other.AlertsComparisonPage;
@@ -30,6 +31,7 @@ public class GroupWorkStepDefs {
     private DatabaseOperations databaseOperations;
     private OperationAlertDetailsPage operationAlertDetailsPage;
     private SimpleSupport simpleSupport;
+    private WlmCasesPage wlmCasesPage;
 
     @When("^I am searching default alerts$")
     public void iAmSearchingDefaultAlerts() {
@@ -586,5 +588,32 @@ public class GroupWorkStepDefs {
     @Then("^I assert highlighting is working correctly for Blacklisted fields on WLM Alerts Comparison page$")
     public void iAssertHighlightingIsWorkingCorrectlyForBlacklistedFieldsOnWlmAlertsComparisonPage() {
         alertsComparisonPage.isHighlightingWorkingCorrectlyForBlacklistedFields();
+    }
+
+    @When("^I provide and submit a search criteria on Wlm Cases page:$")
+    public void iProvideAndSubmitASearchCriteriaOnWlmCasesPage(DataTable dataTable) throws Exception {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setWlmCases(list);
+        wlmCasesPage = WlmCasesPage.initWlmCasesPage();
+        wlmCasesPage.fillWlmCasesFields(simpleSupport.getWlmCases(), list);
+        wlmCasesPage.clickSearch();
+    }
+
+    @When("^I select first case link on Wlm Cases page$")
+    public void iClickOnFirstAlertLinkOnWlmCasesPage() {
+        wlmCasesPage.selectFirstCase();
+    }
+
+    @When("^I open first available case on Wlm Cases page$")
+    public void iOpenFirstAvailableCaseOnWlmCasesPage() {
+        wlmCasesPage = WlmCasesPage.initWlmCasesPage();
+        wlmCasesPage.openFirstAvailableCase();
+    }
+
+    @When("^I sort Case Age column table on Wlm Cases page$")
+    public void iSortCaseAgeColumnTableOnWlmCasesPage() {
+        wlmCasesPage = WlmCasesPage.initWlmCasesPage();
+        wlmCasesPage.sortMatchingCasesTableByCaseAge();
     }
 }
