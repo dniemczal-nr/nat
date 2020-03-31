@@ -281,7 +281,7 @@ public class DatabaseOperations {
                 + " last_advance_date IS NULL OR"
                 + " last_withdrawal_date IS NULL OR"
                 + " effective_date IS NULL OR"
-                + " last_reimbursment_date IS NULL)";
+                + " last_reimbursment_date IS NULL) fetch first 1 rows only";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         String policyId = "";
@@ -318,7 +318,6 @@ public class DatabaseOperations {
         closeConnection();
         return alertsList;
     }
-
 
     /**
      * returning customer_source_ref_ID which is different than customer_source_unique_ID and has any operations

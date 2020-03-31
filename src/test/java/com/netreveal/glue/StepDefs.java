@@ -1144,7 +1144,7 @@ public class StepDefs {
     }
 
     @When("^I click on Detailed hyperlink on WLM Alert Details page$")
-    public void iClickOnDetailedHyperlinkOnWLMAlertDetailsPage() {
+    public void iClickOnDetailedHyperlinkOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
         wlmAlertDetailsPage.clickDetailedHyperlink();
     }
