@@ -1,6 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.menuItems.Cdd.SharedListsManagementPage;
+import com.netreveal.pages.menuItems.cdd.SharedListsManagementPage;
 import com.netreveal.pages.other.CddConfigurationDetailsPage;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
