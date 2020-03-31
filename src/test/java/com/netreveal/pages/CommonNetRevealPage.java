@@ -34,7 +34,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement ftsSearchTextBox;
 
     @FindBy(id = "back")
-    private WebElement backButton;
+    protected WebElement backButton;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();

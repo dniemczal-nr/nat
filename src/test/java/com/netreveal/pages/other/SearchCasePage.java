@@ -69,7 +69,7 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     @FindBy(id = "Search")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//div[contains(@id, 'AlertsSearchResults_interactiveListTable_processing')]")
+    @FindBy(xpath = "//div[contains(@id, 'interactiveListTable_processing')]")
     private WebElement processingField;
 
     public boolean isOrgUnitOptionPresent(String option) {

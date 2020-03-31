@@ -1,6 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.other.AlertDetailsManualPage;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.EimCounterpartPage;
 import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
