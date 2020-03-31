@@ -6,7 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
-@Dungeons&Dragons
+@NoTimeToFail
 @TestCaseId:TESTAUTOAI-446
 @AXAGC-484
 
