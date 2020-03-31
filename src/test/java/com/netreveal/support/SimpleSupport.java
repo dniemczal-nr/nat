@@ -212,7 +212,6 @@ public class SimpleSupport {
         }
     }
 
-
     private AlertAuditLog alertAuditLog;
 
     public AlertAuditLog getAlertAuditLog() {
