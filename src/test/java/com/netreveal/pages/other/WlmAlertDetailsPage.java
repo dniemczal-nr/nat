@@ -209,6 +209,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
                 "//tr[contains(@id, 'WLM_AlertKeyInformation_ScoreDetails')]"));
 
         if (allMatchesRowsXpath.size() == 1 && individualScoreDetailsMatchesXpath.size() == 1) {
+            hoverMouseOverAvailableKeyActionsArea();
             waits.waitForElementToBeClickableAndClick(whitelistButton);
             performWhitelistWorkflow();
         } else if (allMatchesRowsXpath.size() < 2) {
