@@ -10,16 +10,16 @@
 @TestCaseId:TESTAUTOAI-380
 @AXAGC-617
 
-Feature: As a CoE Alert Supervisor I want to check if an action on Save section is missing
+Feature: As admin I want to check if an action on Save section is not missing
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_coe_supervisor_l2"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
 
-  Scenario Outline: As a CoE Alert Supervisor L2 I want to check if an action on Save section is missing close positive Close Disprove Whitelist Alert
+  Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Close Disprove Whitelist Alert
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
@@ -50,7 +50,7 @@ Feature: As a CoE Alert Supervisor I want to check if an action on Save section 
     | Under Investigation | Whitelist          | Close          | Get next alert     | Escalated   |
 
   @AXAGC-617v2
-  Scenario Outline: As a CoE Alert Supervisor L2 I want to check if an action on Save section is missing close positive Link Single Alert To Existing Case
+  Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
@@ -89,7 +89,7 @@ Feature: As a CoE Alert Supervisor I want to check if an action on Save section 
       | Under Investigation | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
   @AXAGC-617v2
-  Scenario Outline: As a CoE Alert Supervisor L2 I want to check if an action on Save section is missing close positive Link Single Alert To Existing Case
+  Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
@@ -127,7 +127,7 @@ Feature: As a CoE Alert Supervisor I want to check if an action on Save section 
       | Under Investigation | Link to existing case | Link to existing case | Go to case details |
 
   @AXAGC-617v2
-  Scenario Outline: As a CoE Alert Supervisor L2 I want to check if an action on Save section is missing close positive Link Single Alert To New Case
+  Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
