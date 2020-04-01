@@ -1,7 +1,7 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
-import com.netreveal.pages.menuItems.Administration.QueuingAndRouting.ManageSubscribersPage;
+import com.netreveal.pages.menuItems.administration.authentication.CreateUserPage;
+import com.netreveal.pages.menuItems.administration.queuingAndRouting.ManageSubscribersPage;
 import com.netreveal.pages.other.UserDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.User;

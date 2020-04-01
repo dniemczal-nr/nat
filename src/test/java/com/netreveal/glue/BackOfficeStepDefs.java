@@ -2,12 +2,12 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.EimCounterpartPage;
-import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
-import com.netreveal.pages.menuItems.BackOffice.Subjects.AssociatedPartiesPage;
-import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartiesPage;
-import com.netreveal.pages.menuItems.BackOffice.Subjects.CounterpartsFSGs;
-import com.netreveal.pages.menuItems.BackOffice.Subjects.CustomersPage;
-import com.netreveal.pages.menuItems.BackOffice.TransactionsPage;
+import com.netreveal.pages.menuItems.backOffice.AccountsPage;
+import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
+import com.netreveal.pages.menuItems.backOffice.subjects.CounterpartiesPage;
+import com.netreveal.pages.menuItems.backOffice.subjects.CounterpartsFSGs;
+import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
+import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;

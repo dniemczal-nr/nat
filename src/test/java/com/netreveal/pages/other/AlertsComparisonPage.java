@@ -189,13 +189,13 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     }
 
     public boolean areAlertIdsPresentForAlertComparisonSummaryTableSection() throws Exception {
-        List<String> alertIds = scenarioDataContainer.getValues(ScenarioDataContainer.Property.alertId);
+        List alertIds = scenarioDataContainer.getValues(ScenarioDataContainer.Property.alertId);
 
         String alertIdColumnPath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]";
         waits.waitForElementVisibility(By.xpath(alertIdColumnPath));
 
-        for (String alertId : alertIds) {
-            String alertIdElementPath = "//a[contains(text(),'" + alertId + "')]";
+        for (Object alertId : alertIds) {
+            String alertIdElementPath = "//a[contains(text(),'" + alertId.toString() + "')]";
             if (!utils.isElementPresent(By.xpath(alertIdColumnPath + alertIdElementPath))) {
                 return false;
             }
