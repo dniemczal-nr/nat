@@ -357,7 +357,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         return result;
     }
 
-    public void hoverMouseOverSelectViewArea() {
+    private void hoverMouseOverSelectViewArea() {
         By xpath = By.xpath("//a[@title = 'Select View']/span");
 
         WebElement element = driver.findElement(xpath);
