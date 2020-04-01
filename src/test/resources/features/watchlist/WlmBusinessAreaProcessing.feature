@@ -3,6 +3,7 @@
 
 @NetRevealAxaBAP
 @BusinessAreaProcessing
+#todo
 
 Feature: To process WLM alerts by Business Area Processing
 
@@ -13,8 +14,7 @@ Feature: To process WLM alerts by Business Area Processing
 
   Scenario Outline: To process WLM alerts by Business Area Processing
     When I open menu item: ""Watchlist Manager->Processing->Business Area Processing"
-#    And I check if batch processing is not currently running on database
-#  (query: select bi.batch_name, bi.batch_state, ba.name from batch_info bi left outer join business_areas ba on ba.id=bi.business_area_id where batch_state not in (-5,-10); - to be modified to return only one value)
+    And I check if batch processing is not currently running on database
     And I select "Subject Delta Screening" from Business Area dropdown on Business Area Processing page
     And I enter "Batch Name" as Batch Name on Business Area Processing page
     And I click on Next button on Business Area Processing page
@@ -22,8 +22,7 @@ Feature: To process WLM alerts by Business Area Processing
     When I click Process! button on Business Area Processing Confirmation page
     Then I assert that the screen ID of the page contains: "sys_wlm_screen_BusinessAreaProcessing_succeeded"
     Then I assert that workflow action is completed successfully on Business Area Processing Succeeded page
-    When I query database until <"Batch Name"> is no longer processing
-#  ( select bi.batch_name from batch_info bi left outer join business_areas ba on ba.id=bi.business_area_id where batch_state not in (-5,-10) and batch_name = "<Batch Name">;
+    When I wait until "Batch Name" is no longer processing on database
     Then I assert that Number of Records for "Batch Name" is greater than 0 on Business Area Processing Succeeded page
     And I assert that Alerting Records for "Batch Name" is greater than 0 on Business Area Processing Succeeded page
     And I log out

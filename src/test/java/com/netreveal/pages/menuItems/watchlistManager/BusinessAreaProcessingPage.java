@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -49,8 +50,14 @@ public class BusinessAreaProcessingPage extends CommonNetRevealPage<BusinessArea
     }
 
     public int getNumberOfRecordsValueForSelectedBatch(String batchName) {
-        String xpath = "//tr/td[contains(@class, 'fieldNumberOfRecords')"
-                + "/preceding-sibling::td/span[contains(text(), '" + batchName + "')]/span";
-        return 0;
+        By xpath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::td"
+                + "//tr/td[contains(@class, 'fieldNumberOfRecords')]/span");
+        return Integer.parseInt(driver.findElement(xpath).getText());
+    }
+
+    public int getAlertingRecordsValueForSelectedBatch(String batchName) {
+        By xpath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::td"
+                + "//tr/td[contains(@class, 'fieldAlertingRecords')]/span");
+        return Integer.parseInt(driver.findElement(xpath).getText());
     }
 }

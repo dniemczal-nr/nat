@@ -1,19 +1,25 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.watchlistManager.BusinessAreaProcessingPage;
+import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.sql.SQLException;
+
 import static com.google.common.truth.Truth.assertThat;
 
 public class WatchlistManagerStepDefs {
+
+    private BusinessAreaProcessingPage businessAreaProcessingPage;
+    private DatabaseOperations databaseOperations;
     private Logger logger = LogManager.getLogger(AdministrationStepDefs.class);
     private SimpleSupport simpleSupport;
-    private BusinessAreaProcessingPage businessAreaProcessingPage;
 
     @When("^I select \"(.*)\" from Business Area dropdown on Business Area Processing page$")
     public void iSelectFromBusinessAreaDropdownOnBusinessAreaProcessingPage(String businessAreaOption) {
@@ -51,5 +57,25 @@ public class WatchlistManagerStepDefs {
         businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
         assertThat(businessAreaProcessingPage.getNumberOfRecordsValueForSelectedBatch(batchName))
                 .isGreaterThan(expectedNumberOfRecords);
+    }
+
+    @Then("^I assert that Alerting Records for \"(.*)\" is greater than (\\d+) on Business Area Processing Succeeded page$")
+    public void iAssertThatAlertingRecordsForIsGreaterThanOnBusinessAreaProcessingSucceededPage
+            (String batchName, int expectedAlertingRecords) {
+        businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
+        assertThat(businessAreaProcessingPage.getAlertingRecordsValueForSelectedBatch(batchName))
+                .isGreaterThan(expectedAlertingRecords);
+    }
+
+    @When("^I check if batch processing is not currently running on database$")
+    public void iCheckIfBatchProcessingIsNotCurrentlyRunningOnDatabase() throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        databaseOperations.getBatchProcessingStatus();
+    }
+
+    @When("^I wait until \"(.*)\" is no longer processing on database$")
+    public void iWaitUntilIsNoLongerProcessingOnDatabase(String batchName) throws SQLException {
+        databaseOperations = new DatabaseOperations();
+        databaseOperations.waitUntilProcessingIsOver(batchName);
     }
 }
