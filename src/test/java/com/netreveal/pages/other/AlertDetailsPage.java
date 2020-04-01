@@ -53,21 +53,6 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//td[span[contains(.,\'Assigned To\')]]//span[contains(@class,\'pairRight\')]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//td[span[contains(.,\'Last Updated By\')]]//span[contains(@class,\'pairRight\')]")
-    private WebElement updatedBy;
-
-    @FindBy(xpath = "//td[span[contains(.,\'Assigned By\')]]//span[contains(@class,\'pairRight\')]")
-    private WebElement assignedBy;
-
-    @FindBy(xpath = "//td[span[contains(.,\'Assigned To\')]]//span[contains(@class,\'pairLeft\')]")
-    private WebElement assignedToLabel;
-
-    @FindBy(xpath = "//td[span[contains(.,\'Last Updated By\')]]//span[contains(@class,\'pairLeft\')]")
-    private WebElement updatedByLabel;
-
-    @FindBy(xpath = "//td[span[contains(.,\'Assigned By\')]]//span[contains(@class,\'pairLeft\')]")
-    private WebElement assignedByLabel;
-
     @FindBy(xpath = "//td[@class=\'cell_EIM_AlertUserNameResults\']/a")
     private WebElement firstUserResult;
 
@@ -153,46 +138,62 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     private List<WebElement> listOfAllActionsLists;
 
     public String getUpdatedByValue() {
-        return updatedBy.getText();
+        return getLabelOrValueByLabelName("Updated By","value");
     }
 
     public String getAssignedToValue() {
-        return assignedTo.getText();
+        return getLabelOrValueByLabelName("Assigned To","value");
     }
 
     public String getAssignedByValue() {
-        return assignedBy.getText();
+        return getLabelOrValueByLabelName("Assigned By","value");
     }
 
-    public String getUpdatedByLabel() {
-        return updatedByLabel.getText();
-    }
-
-    public String getAssignedToLabel() {
-        return assignedToLabel.getText();
-    }
-
-    public String getAssignedByLabel() {
-        return assignedByLabel.getText();
-    }
-
-    public List<String> getValuesFromAlertManagementTab() {
+    public List<String> getValuesOrLabelsFromAlertManagementTab(String required) {
         List<String> listOfAMT = new ArrayList<>();
-        listOfAMT.add(getAssignedByValue());
-        listOfAMT.add(getAssignedToValue());
-        listOfAMT.add(getUpdatedByValue());
+        listOfAMT.add(getLabelOrValueByLabelName("Updated By",required));
+        listOfAMT.add(getLabelOrValueByLabelName("Assigned To",required));
+        listOfAMT.add(getLabelOrValueByLabelName("Assigned By",required));
         return listOfAMT;
     }
 
-    public List<String> getLabelsFromAlertManagementTab() {
-        List<String> listOfAMT = new ArrayList<>();
-        listOfAMT.add(getUpdatedByLabel());
-        listOfAMT.add(getAssignedToLabel());
-        listOfAMT.add(getAssignedByLabel());
-        return listOfAMT;
+    public List<Map<String,String>> getListOfValuesByLabels(List<String> labelList,
+                                                            String required) {
+        List<Map<String,String>> listOfMaps;
+        return getListOfMapsLabelOrValueByLabelList(labelList,required);
     }
 
+    private String getLabelOrValueByLabelName(String labelName,String required) {
+        String xpathPrefix = "//td[span[contains(.,\'";
+        String xpath = "";
+        switch (required) {
+            case "label":
+                xpath = xpathPrefix + labelName
+                        + "\')]]//span[contains(@class,\'pairLeft\')]";
+                break;
+            case "value":
+                xpath = xpathPrefix + labelName
+                        + "\')]]//span[contains(@class,\'pairRight\')]";
+                break;
+            default:
+                ExceptionHelper.wrongTestValueExc(labelName + " or " + required);
+                break;
+        }
+        waits.waitForElementVisibility(assignedTo);
+        WebElement element = driver.findElement(By.xpath(xpath));
+        return element.getText();
+    }
 
+    private List<Map<String,String>> getListOfMapsLabelOrValueByLabelList(List<String> labelList,String required) {
+        List<Map<String,String>> mapList = new ArrayList<>();
+        for (String labelName : labelList) {
+            Map<String,String> tempMap = new HashMap<>();
+            tempMap.put("field",labelName);
+            tempMap.put("value",getLabelOrValueByLabelName(labelName,required));
+            mapList.add(tempMap);
+        }
+        return mapList;
+    }
 
     public void selectAlertAction(String action) {
         switch (action) {
@@ -521,17 +522,6 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
             logger.info("Action are empty or not found");
         }
         return listOfReasons;
-    }
-
-    public List<String> getUserExpectedValuesList(List<Map<String, String>> mapList) {
-        List<String> tempList = new ArrayList<>();
-        for (Map<String, String> aList : mapList) {
-            String value = aList.get("value");
-            if (value != null) {
-                tempList.add(value);
-            }
-        }
-        return tempList;
     }
 
     public void performKeyAction(String keyActionName) {

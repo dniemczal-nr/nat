@@ -39,18 +39,18 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Assigned To           | <USER_VALUE>                |
       | Assigned By           | <USER_VALUE>                |
       | Last Updated By       | <USER_VALUE>                |
-    When I click Audit button on WLM Alert Details Page
-    And I provide and submit a search criteria on Alert Audit Log page:
-      | field                | value           |
-      | Action               | <USER_ACTION>   |
-    Then Subject Alert Audit Log Table shows values as follows in Audit Log:
-      | field         | value                     |
-      | Action        | <USER_ACTION>             |
-      | Performed By  | <USER_VALUE>              |
-      | From Status   | <INITIAL_STATUS>          |
-      | To Status     | <INITIAL_STATUS>          |
-      | Reason        | Alert ready for treatment |
-    And I assert that status did not changed on Audit Log Page
+#    When I click Audit button on WLM Alert Details Page
+#    And I provide and submit a search criteria on Alert Audit Log page:
+#      | field                | value           |
+#      | Action               | <USER_ACTION>   |
+#    Then Subject Alert Audit Log Table shows values as follows in Audit Log:
+#      | field         | value                     |
+#      | Action        | <USER_ACTION>             |
+#      | Performed By  | <USER_VALUE>              |
+#      | From Status   | <INITIAL_STATUS>          |
+#      | To Status     | <INITIAL_STATUS>          |
+#      | Reason        | Alert ready for treatment |
+#    And I assert that status did not changed on Audit Log Page
     And I am logging out
 
 

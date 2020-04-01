@@ -11,6 +11,7 @@ import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -590,9 +591,11 @@ public class GroupWorkStepDefs {
     public void iVerifyTheFollowingFieldsInSanctionsPEPAlertManagementTab(DataTable dataTable) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<Map<String, String>> alertManagementTabList = dataTable.asMaps(String.class, String.class);
-        assertWithMessage("Value in one of the fields is different")
-                .that(alertDetailsPage.getValuesFromAlertManagementTab())
-                .containsExactlyElementsIn(alertDetailsPage.getUserExpectedValuesList(alertManagementTabList));
+        simpleSupport = new SimpleSupport();
+        List<String> valueList = simpleSupport.getUserExpectedValuesList(alertManagementTabList, "value");
+        assertWithMessage("Value in one or more of the fields is different")
+                .that(alertDetailsPage.getListOfValuesByLabels(valueList,"value"))
+                .containsExactlyElementsIn(alertManagementTabList);
     }
 
     @When("^I select key action \"(.*)\" on Alert Details Page$")
@@ -644,7 +647,7 @@ public class GroupWorkStepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertWithMessage("The label in Alert Management Tab is incorrect")
                 .that(list)
-                .containsExactlyElementsIn(alertDetailsPage.getLabelsFromAlertManagementTab());
+                .containsExactlyElementsIn(alertDetailsPage.getValuesOrLabelsFromAlertManagementTab("label"));
     }
 
     @Then("^The Key Action Buttons not present on the Alert Details page: \"([^\"]*)\"$")
@@ -654,5 +657,10 @@ public class GroupWorkStepDefs {
         assertWithMessage("The list of Actions on the WLM - Batch actions page are incorrect")
                 .that(listOfMassActions)
                 .containsNoneIn(alertDetailsPage.getListOfActions());
+    }
+
+    @And("^I verify the following fields in Main KYC/CDD Risk Factors Section:$")
+    public void iVerifyTheFollowingFieldsInMainKtcCddRiskFactorsSection() {
+
     }
 }
