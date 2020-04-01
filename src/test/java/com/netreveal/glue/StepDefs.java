@@ -1153,4 +1153,9 @@ public class StepDefs {
     public void iHoverMouseOverAvailableKeyActionsAreaOnWlmAlertDetailsPage() {
         wlmAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
     }
+
+    @Then("^I assert that notification with text \"(.*)\" is displayed on WLM Alert Details page$")
+    public void iAssertThatNotificationWithTextIsDisplayedOnWlmAlertDetailsPage(String text) {
+        assertThat(wlmAlertDetailsPage.getNotificationMessage()).contains(text);
+    }
 }

@@ -15,18 +15,14 @@ Feature: Checking if hyperlinks on WLM__BatchAlertDetails_Subject_EimInt_v47 do 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if Subject ID hyperlink does not log off user
+  Scenario Outline: Checking if Subject ID hyperlink does not redirect user to Customer Summary page
     When I log into NetReveal as "<User>"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts page:
-      | field         | value      |
-      | Date From     | 01/10/2009 |
-      | Type/Sub-Type | WLM        |
-    And I click on first alert id link on All Alerts page
+    And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click on Subject ID hyperlink on WLM Alert Details page
-    Then I assert that the screen ID of the page contains: "CustomerSummary"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that notification with text "Your privileges do not allow you to view this screen." is displayed on WLM Alert Details page
     And I log out
 
     Examples:
@@ -34,18 +30,14 @@ Feature: Checking if hyperlinks on WLM__BatchAlertDetails_Subject_EimInt_v47 do 
       | test_coe_analyst      |
       | test_coe_investigator |
 
-  Scenario Outline: Checking if Detailed hyperlink does not log off user
+  Scenario Outline: Checking if Detailed hyperlink does not redirect user to Customer Summary page
     When I log into NetReveal as "<User>"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts page:
-      | field         | value      |
-      | Date From     | 01/10/2009 |
-      | Type/Sub-Type | WLM        |
-    And I click on first alert id link on All Alerts page
+    And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click on Detailed hyperlink on WLM Alert Details page
-    Then I assert that the screen ID of the page contains: "CustomerSummary"
+    And I assert that the title of the page contains: "Matching Watchperson and Customer Details Screen"
+    Then I assert that the screen ID of the page contains: "WLM__WatchPersonAndSubjectDetailsCustomer_v47"
     And I log out
 
     Examples:

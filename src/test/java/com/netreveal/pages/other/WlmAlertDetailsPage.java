@@ -176,6 +176,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public void clickLinkAlertToNewCaseButton() {
+        hoverMouseOverAvailableKeyActionsArea();
         waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
     }
 
@@ -472,5 +473,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         WebElement element = driver.findElement(xpath);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
+    }
+
+    public String getNotificationMessage() {
+        By xpath = By.xpath("//div[contains(concat(' ',normalize-space(@class),' '),'ab-notification')]");
+        return driver.findElement(xpath).getText();
     }
 }
