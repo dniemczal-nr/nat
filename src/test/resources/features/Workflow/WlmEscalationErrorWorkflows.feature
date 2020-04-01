@@ -11,7 +11,7 @@
 @TestCaseId:TESTAUTOAI-401
 @AXAGC-808
 
-Feature: As CoE Alerts Investigator (L2) I should not see escalation error
+Feature: As CoE Alerts Supervisor (L2) I should not see escalation error
 
   Background:
     Given I open NetReveal Environment
