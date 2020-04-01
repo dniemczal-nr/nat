@@ -2,9 +2,13 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.watchlistManager.BusinessAreaProcessingPage;
 import com.netreveal.support.SimpleSupport;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import static com.google.common.truth.Truth.assertThat;
 
 public class WatchlistManagerStepDefs {
     private Logger logger = LogManager.getLogger(AdministrationStepDefs.class);
@@ -14,5 +18,38 @@ public class WatchlistManagerStepDefs {
     @When("^I select \"(.*)\" from Business Area dropdown on Business Area Processing page$")
     public void iSelectFromBusinessAreaDropdownOnBusinessAreaProcessingPage(String businessAreaOption) {
         businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
+        businessAreaProcessingPage.selectBusinessAreaOption(businessAreaOption);
+    }
+
+    @When("^I enter \"(.*)\" as Batch Name on Business Area Processing page$")
+    public void iEnterAsBatchNameOnBusinessAreaProcessingPage(String batchName) {
+        businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
+        businessAreaProcessingPage.enterBatchName(batchName);
+    }
+
+    @When("^I click on Next button on Business Area Processing page$")
+    public void iClickOnNextButtonOnBusinessAreaProcessingPage() {
+        businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
+        businessAreaProcessingPage.clickNextButton();
+    }
+
+    @When("^I click Process! button on Business Area Processing Confirmation page$")
+    public void iClickProcessButtonOnBusinessAreaProcessingConfirmationPage() {
+        businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
+        businessAreaProcessingPage.clickProcessButton();
+    }
+
+    @Then("^I assert that workflow action is completed successfully on Business Area Processing Succeeded page$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnBusinessAreaProcessingSucceededPage() {
+        businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
+        assertThat(businessAreaProcessingPage.isWorkflowActionCompletedSuccessfully()).isTrue();
+    }
+
+    @Then("^I assert that Number of Records for \"(.*)\" is greater than (\\d+) on Business Area Processing Succeeded page$")
+    public void iAssertThatNumberOfRecordsForIsGreaterThanOnBusinessAreaProcessingSucceededPage
+            (String batchName, int expectedNumberOfRecords) {
+        businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
+        assertThat(businessAreaProcessingPage.getNumberOfRecordsValueForSelectedBatch(batchName))
+                .isGreaterThan(expectedNumberOfRecords);
     }
 }
