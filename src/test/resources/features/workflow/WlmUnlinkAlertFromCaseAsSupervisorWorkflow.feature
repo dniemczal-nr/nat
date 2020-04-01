@@ -36,6 +36,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    When I hover mouse over available Key Actions area on WLM Alert Details page
     When I click Link alert to new case button on WLM Alert Details page
     And I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "AT" and submit on Action Comment section

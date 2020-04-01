@@ -22,7 +22,7 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//span[@id = 'screenId']/a")
+    @FindBy(xpath = "//span[@id = 'screenId']/a | //span[@id = 'screenId']")
     private WebElement screenId;
 
     @FindBy(xpath = "//select['REASON_CODE']")

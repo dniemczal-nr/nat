@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
@@ -208,6 +209,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
                 "//tr[contains(@id, 'WLM_AlertKeyInformation_ScoreDetails')]"));
 
         if (allMatchesRowsXpath.size() == 1 && individualScoreDetailsMatchesXpath.size() == 1) {
+            hoverMouseOverAvailableKeyActionsArea();
             waits.waitForElementToBeClickableAndClick(whitelistButton);
             performWhitelistWorkflow();
         } else if (allMatchesRowsXpath.size() < 2) {
@@ -461,5 +463,14 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickDetailedHyperlink() {
         waits.waitForElementToBeClickableAndClick(detailedHyperlink);
+    }
+
+    public void hoverMouseOverAvailableKeyActionsArea() {
+        By xpath = By.xpath("//div[@id = 'WLM_BatchAlert_Actions_EimInt_v47']"
+                + "//div[@class = 'collapsibleButtonsOuter']");
+
+        WebElement element = driver.findElement(xpath);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
     }
 }
