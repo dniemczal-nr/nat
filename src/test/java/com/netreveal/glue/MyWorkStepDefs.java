@@ -86,6 +86,7 @@ public class MyWorkStepDefs {
 
     @When("^I select \"(.*)\" view on My Alerts page$")
     public void iSelectViewOnMyAlertsPage(String viewType) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.chooseView(viewType);
     }
 
