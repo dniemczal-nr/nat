@@ -364,7 +364,7 @@ public class DatabaseOperations {
         }
         closeConnection();
         return status;
-    } ;
+    }
 
     public String waitUntilProcessingIsOver(String batchName) throws SQLException {
         openConnection();
