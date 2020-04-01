@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
-import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
+import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
+import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
+import com.netreveal.pages.menuItems.myWork.myMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.pages.workflows.CreateEmailPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
