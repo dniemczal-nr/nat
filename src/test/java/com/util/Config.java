@@ -352,4 +352,12 @@ public class Config {
     public static String getServerHostName() {
         return getProperty(serverHostName, true);
     }
+
+    public static String getWlmInvestigatorUserName() {
+        return getProperty(sWlmInvestigatorUserName,false);
+    }
+
+    public static String getWlmInvestigatorPassword() {
+        return getProperty(sWlmInvestigatorPassword,false);
+    }
 }

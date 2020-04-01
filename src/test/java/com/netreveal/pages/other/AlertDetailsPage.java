@@ -2,6 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AlertDetails;
+import com.netreveal.support.ExceptionHelper;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -57,6 +58,15 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     @FindBy(xpath = "//td[span[contains(.,\'Assigned By\')]]//span[contains(@class,\'pairRight\')]")
     private WebElement assignedBy;
+
+    @FindBy(xpath = "//td[span[contains(.,\'Assigned To\')]]//span[contains(@class,\'pairLeft\')]")
+    private WebElement assignedToLabel;
+
+    @FindBy(xpath = "//td[span[contains(.,\'Last Updated By\')]]//span[contains(@class,\'pairLeft\')]")
+    private WebElement updatedByLabel;
+
+    @FindBy(xpath = "//td[span[contains(.,\'Assigned By\')]]//span[contains(@class,\'pairLeft\')]")
+    private WebElement assignedByLabel;
 
     @FindBy(xpath = "//td[@class=\'cell_EIM_AlertUserNameResults\']/a")
     private WebElement firstUserResult;
@@ -154,6 +164,18 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         return assignedBy.getText();
     }
 
+    public String getUpdatedByLabel() {
+        return updatedByLabel.getText();
+    }
+
+    public String getAssignedToLabel() {
+        return assignedToLabel.getText();
+    }
+
+    public String getAssignedByLabel() {
+        return assignedByLabel.getText();
+    }
+
     public List<String> getValuesFromAlertManagementTab() {
         List<String> listOfAMT = new ArrayList<>();
         listOfAMT.add(getAssignedByValue());
@@ -161,6 +183,16 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         listOfAMT.add(getUpdatedByValue());
         return listOfAMT;
     }
+
+    public List<String> getLabelsFromAlertManagementTab() {
+        List<String> listOfAMT = new ArrayList<>();
+        listOfAMT.add(getUpdatedByLabel());
+        listOfAMT.add(getAssignedToLabel());
+        listOfAMT.add(getAssignedByLabel());
+        return listOfAMT;
+    }
+
+
 
     public void selectAlertAction(String action) {
         switch (action) {
@@ -474,7 +506,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         return true;
     }
 
-    public List<String> getListOfActionsFromDropdown() {
+    public List<String> getListOfActions() {
         List<String> listOfReasons = new ArrayList<>();
         String reason;
         waits.waitForElementVisibility(firstKeyAction);
@@ -499,13 +531,11 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     }
 
     public void performKeyAction(String keyActionName) {
-        switch (keyActionName) {
-            case "Assign":
-                clickOnKeyAction(keyActionName);
-                break;
-            default:
-                this.logger.info("Bad value been passed for key action parameter");
-                break;
+        List<String> listOfActions = getListOfActions();
+        if (listOfActions.contains(keyActionName)) {
+            clickOnKeyAction(keyActionName);
+        } else {
+            ExceptionHelper.wrongTestValueExc(keyActionName);
         }
     }
 }

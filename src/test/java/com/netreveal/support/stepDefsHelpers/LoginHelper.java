@@ -147,6 +147,10 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getWlmSupervisorUserName(),
                         Config.getWlmSupervisorPassword(), 3);
                 break;
+            case "wlminvestigator":
+                loginPage.loginToNetReveal(Config.getWlmInvestigatorUserName(),
+                        Config.getWlmInvestigatorPassword(), 3);
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userName);
                 break;

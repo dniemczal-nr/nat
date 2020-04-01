@@ -583,7 +583,7 @@ public class GroupWorkStepDefs {
         List<String> listOfMassActions = Stream.of(massActions.split(",")).collect(Collectors.toList());
         assertWithMessage("The list of Actions on the WLM - Batch actions page are incorrect")
                 .that(listOfMassActions)
-                .containsExactlyElementsIn(alertDetailsPage.getListOfActionsFromDropdown());
+                .containsExactlyElementsIn(alertDetailsPage.getListOfActions());
 
     }
 
@@ -638,5 +638,13 @@ public class GroupWorkStepDefs {
         assertWithMessage("The list of Mass Actions on the WLM - Batch actions page are incorrect")
                 .that(listOfMassActions)
                 .containsExactlyElementsIn(allAlertsPage.getListOfMassActionsFromDropdown());
+    }
+
+    @Then("^I verify the following fields are visible in Sanctions & PEP Alert Management Tab:$")
+    public void iVerifyTheFollowingFieldsAreVisibleInSanctionsPEPAlertManagementTab(List<String> list) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertWithMessage("The label in Alert Management Tab is incorrect")
+                .that(list)
+                .containsExactlyElementsIn(alertDetailsPage.getLabelsFromAlertManagementTab());
     }
 }
