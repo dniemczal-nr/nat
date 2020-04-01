@@ -22,9 +22,8 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
     #      | Subject         | Customer               |
-    #need to test
     And I open first available alert
-    And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
+    Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
     Then Success prompt is visible on Any Page
     And I assert that status of the alert is "Suspected" on WLM Alert Details page
