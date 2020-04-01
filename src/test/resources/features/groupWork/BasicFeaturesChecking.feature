@@ -13,7 +13,7 @@ Feature: Check if Back/History button and switching tabs functions properly
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
 
   Scenario: Check if Back/History button functions properly

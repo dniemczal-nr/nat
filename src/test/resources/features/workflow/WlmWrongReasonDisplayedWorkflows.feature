@@ -8,14 +8,15 @@
 @ReportedDefect
 @TestCaseId:TESTAUTOAI-402
 @AXAGC-811
+@ignore
 
-Feature: As a CoE Alert Analyst I want check if reason displayed
+Feature: As a CoE Investigator L2 I want check if reason displayed
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: As a CoE Alert Analyst I want check if reason displayed is correct
-    When I log into NetReveal as "test_coe_supervisor_l2"
+  Scenario: As a CoE Investigator L2 I want check if reason displayed is correct
+    When I log into NetReveal as "test_coe_investigator_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
