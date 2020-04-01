@@ -11,7 +11,7 @@
 @TestCaseId:TESTAUTOAI-401
 @AXAGC-808
 
-Feature: As CoE Alerts Supervisor (L2) I should not see escalation error
+Feature: As CoE Alerts Investigator (L2) I should not see escalation error
 
   Background:
     Given I open NetReveal Environment
@@ -32,17 +32,10 @@ Feature: As CoE Alerts Supervisor (L2) I should not see escalation error
     But I assert that alert has no assignee on Database
     And I log out
 
-  Scenario: As a CoE Supervisor L2 I should not see escalation error
-    When I log into NetReveal as "test_coe_supervisor_l2"
+  Scenario: As a CoE Investigator L2 I should not see escalation error
+    When I log into NetReveal as "test_coe_investigator_l2"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I provide and submit a search criteria on All Alerts page:
-      | field           | value      |
-      | Date From       | 01/10/2009 |
-      | Active/Inactive | Active     |
-      | Status          | Escalated  |
-    And I click on first alert id link on All Alerts page
+    And I open menu item: "Group Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I select all matches and click on Exclude button on WLM Alert Details page
     Then I assert that workflow action is completed successfully on WLM Alert Details page
