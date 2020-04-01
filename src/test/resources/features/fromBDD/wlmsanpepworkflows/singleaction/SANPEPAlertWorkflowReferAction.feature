@@ -31,7 +31,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     Then Success prompt is visible on Any Page
     And I assert that status of the alert is "<NEW_STATUS>" on WLM Alert Details page
-    And I open Alert Management tab on the Alert details screen
+    When I open Alert Management tab on the Alert details screen
     And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To           |
       | Assigned By           |

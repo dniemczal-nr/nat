@@ -584,7 +584,6 @@ public class GroupWorkStepDefs {
         assertWithMessage("The list of Actions on the WLM - Batch actions page are incorrect")
                 .that(listOfMassActions)
                 .containsExactlyElementsIn(alertDetailsPage.getListOfActions());
-
     }
 
     @Then("^I verify the following fields in Sanctions & PEP Alert Management Tab:$")
@@ -646,5 +645,14 @@ public class GroupWorkStepDefs {
         assertWithMessage("The label in Alert Management Tab is incorrect")
                 .that(list)
                 .containsExactlyElementsIn(alertDetailsPage.getLabelsFromAlertManagementTab());
+    }
+
+    @Then("^The Key Action Buttons not present on the Alert Details page: \"([^\"]*)\"$")
+    public void theKeyActionButtonsNotPresentOnTheAlertDetailsPage(String list) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<String> listOfMassActions = Stream.of(list.split(",")).collect(Collectors.toList());
+        assertWithMessage("The list of Actions on the WLM - Batch actions page are incorrect")
+                .that(listOfMassActions)
+                .containsNoneIn(alertDetailsPage.getListOfActions());
     }
 }

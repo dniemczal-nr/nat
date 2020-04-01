@@ -509,12 +509,16 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     public List<String> getListOfActions() {
         List<String> listOfReasons = new ArrayList<>();
         String reason;
-        waits.waitForElementVisibility(firstKeyAction);
-        for (WebElement elem : listOfAllActionsLists) {
-            reason = elem.getText();
-            if (!reason.isEmpty()) {
-                listOfReasons.add(reason);
+        waits.waitForElementVisibility(keyActionsForm);
+        try {
+            for (WebElement elem : listOfAllActionsLists) {
+                reason = elem.getText();
+                if (!reason.isEmpty()) {
+                    listOfReasons.add(reason);
+                }
             }
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            logger.info("Action are empty or not found");
         }
         return listOfReasons;
     }
