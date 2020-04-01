@@ -473,4 +473,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
     }
+
+    public String getNotificationMessage() {
+        By xpath = By.xpath("//div[contains(concat(' ',normalize-space(@class),' '),'ab-notification')]");
+        return driver.findElement(xpath).getText();
+    }
 }
