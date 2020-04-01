@@ -23,7 +23,6 @@ Feature: Checking if hyperlinks on WLM__BatchAlertDetails_Subject_EimInt_v47 do 
     When I click on Subject ID hyperlink on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that notification with text "Your privileges do not allow you to view this screen." is displayed on WLM Alert Details page
-      | Your privileges do not allow you to view this screen. |
     And I log out
 
     Examples:
