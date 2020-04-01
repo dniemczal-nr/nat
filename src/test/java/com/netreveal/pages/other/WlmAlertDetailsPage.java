@@ -176,6 +176,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public void clickLinkAlertToNewCaseButton() {
+        hoverMouseOverAvailableKeyActionsArea();
         waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
     }
 
