@@ -36,8 +36,8 @@ Feature: Checking if hyperlinks on WLM__BatchAlertDetails_Subject_EimInt_v47 do 
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click on Detailed hyperlink on WLM Alert Details page
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that the title of the page contains: "Matching Watchperson and Customer Details Screen"
+    Then I assert that the screen ID of the page contains: "WLM__WatchPersonAndSubjectDetailsCustomer_v47"
     And I log out
 
     Examples:
