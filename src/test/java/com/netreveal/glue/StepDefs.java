@@ -819,11 +819,10 @@ public class StepDefs {
     }
 
     @Then("^I assert that Reason dropdown contains only following options on Select Reason and Comment page:$")
-    public void iAssertThatReasonDropdownContainsOnlyFollowingOptionsOnSelectReasonAndCommentPage(DataTable dataTable) {
+    public void iAssertThatReasonDropdownContainsOnlyFollowingOptionsOnSelectReasonAndCommentPage(List<String> list) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
-        List<String> listOfExpectedReasons = dataTable.asList(String.class);
-        assertThat(selectReasonAndCommentPage.getAvailableReasons()).isEqualTo(listOfExpectedReasons);
-        assertThat(selectReasonAndCommentPage.getAvailableReasons().size()).isEqualTo(listOfExpectedReasons.size());
+        assertThat(selectReasonAndCommentPage.getAvailableReasons()).isEqualTo(list);
+        assertThat(selectReasonAndCommentPage.getAvailableReasons().size()).isEqualTo(list.size());
     }
 
     @When("^I select Reason \"(.*)\" on Select Reason and Comment page$")
@@ -908,5 +907,34 @@ public class StepDefs {
     public void iCheckIsExportButtonIsDisplayedOnAlertLog() {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertThat(alertAuditLogPage.isExportToCSVButton()).isTrue();
+    }
+
+    @Then("^I verify that the PEP Type dropdown has the following values on Select Reason and Comment page:$")
+    public void iVerifyThatThePEPTypeDropdownInActionCommentSectionHasTheFollowingValues(List<String> list) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        assertThat(selectReasonAndCommentPage.getAvailablePepType()).containsAtLeastElementsIn(list);
+        assertThat(selectReasonAndCommentPage.getAvailablePepType().size()).isAtLeast(list.size());
+    }
+
+    @Then("^I select \"([^\"]*)\" PEP Type from dropdown on Select Reason and Comment page$")
+    public void iSelectPEPTypeFromDropdownOnSelectReasonAndCommentPage(String option) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectPepType(option);
+    }
+
+    @When("^I select the following Sanctions & PEP flags in the Action Comment Section:$")
+    public void iSelectTheFollowingSanctionsPEPFlagsInTheActionCommentSection(List<String> list) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectCheckboxByLabelList(list);
+    }
+
+    @When("^I provide data and execute Create New Case workflow next Page:$")
+    public void iProvideDataAndExecuteCreateNewCaseWorkflowNextPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFieldsNextPage(simpleSupport.getCreateCase(), list);
+        createCasePage.clickSaveButton();
     }
 }

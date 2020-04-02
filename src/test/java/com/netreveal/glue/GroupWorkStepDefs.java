@@ -660,7 +660,13 @@ public class GroupWorkStepDefs {
     }
 
     @And("^I verify the following fields in Main KYC/CDD Risk Factors Section:$")
-    public void iVerifyTheFollowingFieldsInMainKtcCddRiskFactorsSection() {
-
+    public void iVerifyTheFollowingFieldsInMainKtcCddRiskFactorsSection(DataTable dataTable) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<Map<String, String>> alertManagementTabList = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        List<String> valueList = simpleSupport.getUserExpectedValuesList(alertManagementTabList, "value");
+        assertWithMessage("Value in one or more of the fields is different")
+                .that(alertDetailsPage.getListOfValuesByLabels(valueList,"value"))
+                .containsExactlyElementsIn(alertManagementTabList);
     }
 }

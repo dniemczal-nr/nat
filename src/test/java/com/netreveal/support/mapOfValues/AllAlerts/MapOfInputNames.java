@@ -16,6 +16,7 @@ public class MapOfInputNames {
         MAP_OF_NAMES.put("Party Type","SUBJECT_SOURCE");
         MAP_OF_NAMES.put("Active/Inactive","ACTIVE_FLAG");
         MAP_OF_NAMES.put("Status","STATUS_ID");
+        MAP_OF_NAMES.put("Subject","SUBJECT_SOURCE");
         MAP_OF_NAMES.put("Case Name","CASE_NAME");
     }
 

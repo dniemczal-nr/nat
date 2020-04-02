@@ -485,7 +485,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     private void expandLinkedToLabel() {
         if (!caseId.isDisplayed()) {
-            linkedToLabel.click();
+            //linkedToLabel.click();
         }
     }
 
