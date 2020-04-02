@@ -9,6 +9,7 @@
 @TestCaseId:TESTAUTOAI-376
 @P2
 @GoldenCode
+@Dungeons&Dragons
 
 Feature: As a Entity Alert Supervisor I should be able to perform actions on cases in the status Under Investigation
 

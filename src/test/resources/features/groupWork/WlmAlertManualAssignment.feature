@@ -8,6 +8,7 @@
 @P2
 @TestCaseId:TESTAUTOAI-386
 @AXAGC-723
+@GoldenCode
 
 Feature: The CoE Supervisor should be able to assign manually alerts to the Analyst or Investigator.
 

@@ -8,7 +8,6 @@
 @TestCaseId:TESTAUTOAI-385
 @AXAGC-700
 @P2
-@NoTimeToFail
 @GoldenCode
 @draft
 
