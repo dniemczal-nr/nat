@@ -3,8 +3,6 @@ package com.netreveal.glue;
 import com.netreveal.pages.menuItems.watchlistManager.BusinessAreaProcessingPage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.apache.logging.log4j.LogManager;
