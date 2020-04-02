@@ -336,7 +336,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
             for (int i = 2; i < batchMatches.size(); i++) {
                 waits.waitForElementToBeClickableAndClick(By.xpath(linkToWatchListEntryIdPath + "[" + i + "]"));
                 waits.waitForElementVisibility(By.xpath(
-                        "//table[@id = 'WLM_AlertKeyInformation_ScoreDetails_EimInt_v47_listTable']//tr[2]"));
+                        "//table[@id = 'WLM_AlertKeyInformation_ScoreDetails_EimInt_v47_listTable']/tbody/tr[1]"));
                 watchListEntriesMatches = driver.findElements(By.xpath(helperPath));
                 for (WebElement element : watchListEntriesMatches) {
                     excludedStatuses.add(element.getText());
