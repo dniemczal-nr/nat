@@ -33,7 +33,7 @@ Feature: Tests display of alert status on WLM Alerts Comparison page
     And I log out
 
   Scenario: Checking that status of whitelisted WLM alerts is displayed properly on WLM Alerts Comparison page
-    When I log into NetReveal as "test_coe_supervisor_l2_at"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

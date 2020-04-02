@@ -33,7 +33,7 @@ Feature: As CoE Alerts Investigator (L2) I should not see escalation error
     And I log out
 
   Scenario: As a CoE Investigator L2 I should not see escalation error
-    When I log into NetReveal as "test_coe_investigator_l2"
+    When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "Group Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"

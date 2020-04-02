@@ -512,11 +512,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseView(String viewType) {
-        waits.waitForElementVisibility(expandViewDropDownButton);
-        expandViewDropDownButton.click();
+        hoverMouseOverSelectViewArea();
         String xpathToView =
-                "//span[text() = '" + viewType + "']/ancestor::a[@id='EIM_buttonSection_14_context_alert"
-                        + "INS_ContextSwitch_Alert_INSEIM_Toolbar_Item_ContextSwitch_Alert50']";
+                "//span[text() = '" + viewType + "']/ancestor::a";
         driver.findElement(By.xpath(xpathToView)).click();
     }
 
@@ -745,5 +743,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } else {
             logger.info("Wrong QA Review button name");
         }
+    }
+
+    private void hoverMouseOverSelectViewArea() {
+        By xpath = By.xpath("//a[@title = 'Select View']/span");
+
+        WebElement element = driver.findElement(xpath);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
     }
 }
