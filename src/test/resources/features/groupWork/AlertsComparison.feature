@@ -31,7 +31,7 @@ Feature: Tests alert comparison feature
     And I log out
 
   Scenario: Trying to compare WLM alerts without selecting any alert
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -45,7 +45,7 @@ Feature: Tests alert comparison feature
     And I log out
 
   Scenario: Trying to compare WLM alerts selecting only one alert
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -60,7 +60,7 @@ Feature: Tests alert comparison feature
     And I log out
 
   Scenario: Comparing WLM alerts selecting more than two alerts
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -75,7 +75,7 @@ Feature: Tests alert comparison feature
     And I log out
 
   Scenario: Comparing WLM alerts selecting two alerts
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -190,7 +190,7 @@ Feature: Tests alert comparison feature
     And I log out
 
   Scenario: Comparing WLM alerts selecting two alerts and checking correctness of section
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "test_coe_supervisor_l2"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
