@@ -6,6 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
+@Dungeons&Dragons
 @GoldenCode
 @TestCaseId:@TESTAUTOAI-404
 @AXAGC-556

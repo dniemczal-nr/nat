@@ -8,6 +8,8 @@
 @P2
 @TestCaseId:TESTAUTOAI-409
 @AXAGC-809
+@GoldenCode
+@NoTimeToFail
 
 Feature: Checks if new fields are displayed and tabs connected to transactions are hidden for CustomerFullDetails screens
 
