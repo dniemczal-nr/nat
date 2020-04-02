@@ -28,4 +28,3 @@ Feature: Checks if workflow users can access customer summary screen
     Examples:
       | User                   |
       | test_coe_investigator  |
-      | test_coe_supervisor_l2 |
