@@ -104,6 +104,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement assignmentAttributesLabel;
 
     private void expandLabels() {
+        waits.waitForElementToBeClickableAndClick(caseIdentifier);
         if (!customerName.isDisplayed()) {
             linkedToLabel.click();
         }

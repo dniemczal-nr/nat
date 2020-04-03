@@ -16,6 +16,26 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
   Background:
     Given I open NetReveal Environment
 
+  @AXAGC-helper
+  Scenario: As a CoE investigator I create case to make sure that case with status Under Investigation exist for further tests
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I click button with label Create New Case on All Cases page
+    Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
+    When I provide data and execute Create New Case workflow:
+      | field             | value                                   |
+      | Name              | Case for AXAGC-577                      |
+      | Description       | Case created by AT for ticket AXAGC-577 |
+      | Type/Sub-Type     | WLM                                     |
+      | Organization Unit | ES                                      |
+      | Risk              | Low                                     |
+      | Case Reason       | Further Investigation on Case           |
+      | Due Date          | 01/01/2025                              |
+    Then I assert that workflow action is completed successfully on Case Details page
+    And I log out
+
   @AXAGC-Smoke
   Scenario: As a Entity Alert Supervisor I should be able to see status Under Investigation
     When I log into NetReveal as "test_entity_alert_supervisor"
@@ -67,6 +87,26 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     Then I assert that status of the alert is "Case Rejected" on WLM Alert Details page
     And I log out
 
+  @AXAGC-helper
+  Scenario: As a CoE investigator I create case to make sure that case with status Under Investigation exist for further tests
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I click button with label Create New Case on All Cases page
+    Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
+    When I provide data and execute Create New Case workflow:
+      | field             | value                                   |
+      | Name              | Case for AXAGC-577                      |
+      | Description       | Case created by AT for ticket AXAGC-577 |
+      | Type/Sub-Type     | WLM                                     |
+      | Organization Unit | ES                                      |
+      | Risk              | Low                                     |
+      | Case Reason       | Further Investigation on Case           |
+      | Due Date          | 01/01/2025                              |
+    Then I assert that workflow action is completed successfully on Case Details page
+    And I log out
+
   @AXAGC-Deep
   Scenario: As a Entity Alert Supervisor I should be able to perform Confirm on case in the status Under Investigation
     When I log into NetReveal as "test_entity_alert_supervisor"
@@ -86,6 +126,26 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Approved" on WLM Alert Details page
+    And I log out
+
+  @AXAGC-helper
+  Scenario: As a CoE investigator I create case to make sure that case with status Under Investigation exist for further tests
+    When I log into NetReveal as "test_coe_investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I click button with label Create New Case on All Cases page
+    Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
+    When I provide data and execute Create New Case workflow:
+      | field             | value                                   |
+      | Name              | Case for AXAGC-577                      |
+      | Description       | Case created by AT for ticket AXAGC-577 |
+      | Type/Sub-Type     | WLM                                     |
+      | Organization Unit | ES                                      |
+      | Risk              | Low                                     |
+      | Case Reason       | Further Investigation on Case           |
+      | Due Date          | 01/01/2025                              |
+    Then I assert that workflow action is completed successfully on Case Details page
     And I log out
 
   @AXAGC-deep-Disclosure

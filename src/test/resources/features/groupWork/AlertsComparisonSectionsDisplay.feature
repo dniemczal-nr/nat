@@ -9,6 +9,7 @@
 @GoldenCode
 @TestCaseId:TESTAUTOAI-403
 @AXAGC-804
+@ignore
 
 Feature: Tests if sections are displayed correctly when clicked on WLM Alerts Comparison page
 
@@ -20,7 +21,8 @@ Feature: Tests if sections are displayed correctly when clicked on WLM Alerts Co
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I provide and submit a search criteria on All Alerts page:
+    When I select "Insurance" view on My Alerts page
+    And I provide and submit a search criteria on All Alerts page:
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |

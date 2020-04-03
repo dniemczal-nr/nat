@@ -85,6 +85,9 @@ public class User {
                 userGroups.add("CDD Investigation Group");
                 userGroups.add("CDD Supervision Group");
                 break;
+            case "test_coe_qa_analyst_AT":
+                userGroups.add("CoE QA Analysts");
+                break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
         }
@@ -100,6 +103,7 @@ public class User {
         usersWithoutQueuesList.add("test_coe_supervisor_l2_AT");
         usersWithoutQueuesList.add("test_entity_alert_supervisor_AT");
         usersWithoutQueuesList.add("test_cdd_supervisor_AT");
+        usersWithoutQueuesList.add("test_coe_qa_analyst_AT");
         return usersWithoutQueuesList;
     }
 

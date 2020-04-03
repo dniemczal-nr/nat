@@ -75,13 +75,13 @@ Feature: Tests changes on Alert Details screen - operation summary
     Then I assert that the screen ID of the page contains: "INS_OperationAlertDetails"
     And I assert that section Alerts List is present on Operation Alert Details page
     And I assert that dropdown contains option with text on Operation Alert Details page
-      | drop down name                 | drop down option |
+      | dropdown name                 | dropdown option |
       | Create New Case                | AML - Insurance  |
       | Create New Alert               | AML - Insurance  |
       | Link alert(s) to a new case    | AML - Insurance  |
       | Create an Alert on Transaction | AML - Insurance  |
     And I assert that dropdown does not contain option with text on Operation Alert Details page
-      | drop down name             | drop down option |
+      | dropdown name             | dropdown option |
       | Go back to Alert->Subjects | Counterparties   |
       | Go back to Alert->Entities | Cards            |
       | Go back to Alert->Entities | Accounts         |
