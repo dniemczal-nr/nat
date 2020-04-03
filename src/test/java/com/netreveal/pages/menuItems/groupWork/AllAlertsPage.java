@@ -233,6 +233,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
+                        searchAlertId.click();
                         break;
                     case "Party Type":
                         waits.waitForElementVisibility(partyTypeDropDown);
@@ -645,6 +646,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean checkIfPageContainsFields(List<String> listOfFields) {
+        expandLinkedToLabel();
+        expandSupplementaryAttributesLabel();
         boolean result = false;
         for (String element : listOfFields) {
             result = utils.isElementPresent(By.xpath("//label[text() = '" + element + "']"));

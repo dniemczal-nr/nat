@@ -30,9 +30,9 @@ Feature: Tests changes on All Alerts screen
       | Link alert(s) to a new case | AML - Insurance |
 #      | Organization Unit           | Europe             | - waiting for data
     And I assert that fields on All Alerts page are:
-      | Policy Holder Name: |
-      | Policy ID:          |
-      | Party Type:         |
+      | Policy Holder Name |
+      | Policy ID          |
+      | Party Type         |
     And I assert that elements are displayed on list table on All Alerts page:
       | Party Type |
       | Compare    |

@@ -109,7 +109,7 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Audit')]")
     private WebElement auditButton;
 
-    @FindBy(xpath = "//img[@alt = 'Refresh']")
+    @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
     private WebElement refreshButton;
 
     @FindBy(xpath = "//div[contains(@id, 'interactiveListTable_processing')]")
