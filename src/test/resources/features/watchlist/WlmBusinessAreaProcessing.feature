@@ -3,7 +3,6 @@
 
 @NetRevealAxaBAP
 @BusinessAreaProcessing
-#todo
 
 Feature: To process WLM alerts by Business Area Processing
 
@@ -13,18 +12,19 @@ Feature: To process WLM alerts by Business Area Processing
     And I am on Main Menu
 
   Scenario Outline: To process WLM alerts by Business Area Processing
-    When I open menu item: ""Watchlist Manager->Processing->Business Area Processing"
+    When I open menu item: "Watchlist Manager->Processing->Business Area Processing"
     And I check if batch processing is not currently running on database
-    And I select "Subject Delta Screening" from Business Area dropdown on Business Area Processing page
-    And I enter "Batch Name" as Batch Name on Business Area Processing page
+    And I select "<BUSINESS AREA DROPDOWN>" from Business Area dropdown on Business Area Processing page
+    And I enter "<BATCH NAME>" as Batch Name on Business Area Processing page
     And I click on Next button on Business Area Processing page
     Then I assert that the screen ID of the page contains: "sys_wlm_screen_BusinessAreaProcessingConfirmation"
     When I click Process! button on Business Area Processing Confirmation page
     Then I assert that the screen ID of the page contains: "sys_wlm_screen_BusinessAreaProcessing_succeeded"
     Then I assert that workflow action is completed successfully on Business Area Processing Succeeded page
-    When I wait until "Batch Name" is no longer processing on database
-    Then I assert that Number of Records for "Batch Name" is greater than 0 on Business Area Processing Succeeded page
-    And I assert that Alerting Records for "Batch Name" is greater than 0 on Business Area Processing Succeeded page
+    When I wait until "<BATCH NAME>" is no longer processing on database
+    Then I assert that Number of Records for "<BATCH NAME>" is greater than 0 on Business Area Processing Succeeded page
+    And I assert that Alerting Records for "<BATCH NAME>" is greater than 0 on Business Area Processing Succeeded page
     And I log out
     Examples:
-     | abc |
+     | BATCH NAME | BUSINESS AREA DROPDOWN   |
+     | AT_testing | Subjects Delta Screening |

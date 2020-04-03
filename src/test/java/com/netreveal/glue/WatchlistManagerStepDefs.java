@@ -49,17 +49,19 @@ public class WatchlistManagerStepDefs {
         assertThat(businessAreaProcessingPage.isWorkflowActionCompletedSuccessfully()).isTrue();
     }
 
-    @Then("^I assert that Number of Records for \"(.*)\" is greater than (\\d+) on Business Area Processing Succeeded page$")
-    public void iAssertThatNumberOfRecordsForIsGreaterThanOnBusinessAreaProcessingSucceededPage
-            (String batchName, int expectedNumberOfRecords) {
+    @Then("^I assert that Number of Records for \"(.*)\" is greater than (\\d+) on Business Area Processing "
+            + "Succeeded page$")
+    public void iAssertThatNumberOfRecordsForIsGreaterThanOnBusinessAreaProcessingSucceededPage(String batchName,
+            int expectedNumberOfRecords) {
         businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
         assertThat(businessAreaProcessingPage.getNumberOfRecordsValueForSelectedBatch(batchName))
                 .isGreaterThan(expectedNumberOfRecords);
     }
 
-    @Then("^I assert that Alerting Records for \"(.*)\" is greater than (\\d+) on Business Area Processing Succeeded page$")
-    public void iAssertThatAlertingRecordsForIsGreaterThanOnBusinessAreaProcessingSucceededPage
-            (String batchName, int expectedAlertingRecords) {
+    @Then("^I assert that Alerting Records for \"(.*)\" is greater than (\\d+) on Business Area Processing "
+            + "Succeeded page$")
+    public void iAssertThatAlertingRecordsForIsGreaterThanOnBusinessAreaProcessingSucceededPage(String batchName,
+            int expectedAlertingRecords) {
         businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
         assertThat(businessAreaProcessingPage.getAlertingRecordsValueForSelectedBatch(batchName))
                 .isGreaterThan(expectedAlertingRecords);

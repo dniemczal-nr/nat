@@ -107,5 +107,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         waits.waitForElementToBeClickableAndClick(backButton);
     }
 
-    public WebElement getBackButton() { return backButton; }
+    public WebElement getBackButton() {
+        return backButton;
+    }
 }
