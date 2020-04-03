@@ -48,14 +48,18 @@ public class BusinessAreaProcessingPage extends CommonNetRevealPage<BusinessArea
     }
 
     public int getNumberOfRecordsValueForSelectedBatch(String batchName) {
-        By xpath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::td"
-                + "//tr/td[contains(@class, 'fieldNumberOfRecords')]/span");
-        return Integer.parseInt(driver.findElement(xpath).getText());
+        clickRefreshButton();
+        By xpath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::"
+                + "tr/td[contains(@class, 'fieldNumberOfRecords')]/span");
+        waits.waitForElementVisibility(xpath);
+        return Integer.parseInt(driver.findElement(xpath).getText().replace(",", ""));
     }
 
     public int getAlertingRecordsValueForSelectedBatch(String batchName) {
-        By xpath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::td"
-                + "//tr/td[contains(@class, 'fieldAlertingRecords')]/span");
-        return Integer.parseInt(driver.findElement(xpath).getText());
+        clickRefreshButton();
+        By xpath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::"
+                + "tr/td[contains(@class, 'fieldAlertingRecords')]/span");
+        waits.waitForElementVisibility(xpath);
+        return Integer.parseInt(driver.findElement(xpath).getText().replace(",", ""));
     }
 }

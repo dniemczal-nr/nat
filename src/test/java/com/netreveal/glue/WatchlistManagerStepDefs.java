@@ -49,7 +49,7 @@ public class WatchlistManagerStepDefs {
         assertThat(businessAreaProcessingPage.isWorkflowActionCompletedSuccessfully()).isTrue();
     }
 
-    @Then("^I assert that Number of Records for \"(.*)\" is greater than (\\d+) on Business Area Processing "
+    @Then("^I assert that Number of Records for \"(.*)\" is greater than \"(\\d+)\" on Business Area Processing "
             + "Succeeded page$")
     public void iAssertThatNumberOfRecordsForIsGreaterThanOnBusinessAreaProcessingSucceededPage(String batchName,
             int expectedNumberOfRecords) {
@@ -58,24 +58,31 @@ public class WatchlistManagerStepDefs {
                 .isGreaterThan(expectedNumberOfRecords);
     }
 
-    @Then("^I assert that Alerting Records for \"(.*)\" is greater than (\\d+) on Business Area Processing "
+    @Then("^I assert that Alerting Records for \"(.*)\" is at least \"(\\d+)\" on Business Area Processing "
             + "Succeeded page$")
-    public void iAssertThatAlertingRecordsForIsGreaterThanOnBusinessAreaProcessingSucceededPage(String batchName,
+    public void iAssertThatAlertingRecordsForIsAtLeastOnBusinessAreaProcessingSucceededPage(String batchName,
             int expectedAlertingRecords) {
         businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
         assertThat(businessAreaProcessingPage.getAlertingRecordsValueForSelectedBatch(batchName))
-                .isGreaterThan(expectedAlertingRecords);
+                .isAtLeast(expectedAlertingRecords);
     }
 
-    @When("^I check if batch processing is not currently running on database$")
+    @Then("^I check if batch processing is not currently running on database$")
     public void iCheckIfBatchProcessingIsNotCurrentlyRunningOnDatabase() throws SQLException {
         databaseOperations = new DatabaseOperations();
-        databaseOperations.getBatchProcessingStatus();
+        assertThat(databaseOperations.getBatchProcessingStatus()).isEmpty();
     }
 
     @When("^I wait until \"(.*)\" is no longer processing on database$")
-    public void iWaitUntilIsNoLongerProcessingOnDatabase(String batchName) throws SQLException {
+    public void iWaitUntilIsNoLongerProcessingOnDatabase(String batchName) throws SQLException, InterruptedException {
         databaseOperations = new DatabaseOperations();
-        databaseOperations.waitUntilProcessingIsOver(batchName);
+        int counter = 0;
+        while (!databaseOperations.waitUntilProcessingIsOver(batchName).isEmpty()) {
+            if (counter == 10) {
+                break;
+            } else {
+                counter++;
+            }
+        }
     }
 }

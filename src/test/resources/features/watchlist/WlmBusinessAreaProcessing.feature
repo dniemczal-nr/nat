@@ -13,18 +13,21 @@ Feature: To process WLM alerts by Business Area Processing
 
   Scenario Outline: To process WLM alerts by Business Area Processing
     When I open menu item: "Watchlist Manager->Processing->Business Area Processing"
-    And I check if batch processing is not currently running on database
-    And I select "<BUSINESS AREA DROPDOWN>" from Business Area dropdown on Business Area Processing page
+    Then I check if batch processing is not currently running on database
+    When I select "<BUSINESS AREA DROPDOWN>" from Business Area dropdown on Business Area Processing page
     And I enter "<BATCH NAME>" as Batch Name on Business Area Processing page
     And I click on Next button on Business Area Processing page
     Then I assert that the screen ID of the page contains: "sys_wlm_screen_BusinessAreaProcessingConfirmation"
     When I click Process! button on Business Area Processing Confirmation page
     Then I assert that the screen ID of the page contains: "sys_wlm_screen_BusinessAreaProcessing_succeeded"
     Then I assert that workflow action is completed successfully on Business Area Processing Succeeded page
-    When I wait until "<BATCH NAME>" is no longer processing on database
-    Then I assert that Number of Records for "<BATCH NAME>" is greater than 0 on Business Area Processing Succeeded page
-    And I assert that Alerting Records for "<BATCH NAME>" is greater than 0 on Business Area Processing Succeeded page
+    And I wait until "<BATCH NAME>" is no longer processing on database
+    And I assert that Number of Records for "<BATCH NAME>" is greater than "0" on Business Area Processing Succeeded page
+    And I assert that Alerting Records for "<BATCH NAME>" is at least "0" on Business Area Processing Succeeded page
     And I log out
     Examples:
-     | BATCH NAME | BUSINESS AREA DROPDOWN   |
-     | AT_testing | Subjects Delta Screening |
+     | BATCH NAME    | BUSINESS AREA DROPDOWN      |
+     | AT_testing12  | Subjects Delta Screening    |
+     | AT_testingCH2 | Subjects Delta Screening CH |
+     | AT_testingES2 | Subjects Delta Screening ES |
+     | AT_testingFR2 | Subjects Delta Screening FR |

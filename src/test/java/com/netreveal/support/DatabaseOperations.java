@@ -370,7 +370,7 @@ public class DatabaseOperations {
         openConnection();
         String selectQuery = "select bi.batch_name "
                 + "from batch_info bi left outer join business_areas ba on ba.id=bi.business_area_id "
-                + "where batch_state not in (-5,-10) and batch_name = " + batchName;
+                + "where batch_state not in (-5,-10) and batch_name = '%" + batchName + "%'";
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(selectQuery);
         String status = "";

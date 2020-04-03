@@ -110,4 +110,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public WebElement getBackButton() {
         return backButton;
     }
+
+    public void clickRefreshButton() {
+        waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
 }
