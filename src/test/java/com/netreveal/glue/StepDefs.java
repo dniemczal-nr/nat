@@ -1,25 +1,29 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.menuItems.Administration.CreateUserPage;
-import com.netreveal.pages.menuItems.Administration.ManageSubscribersPage;
-import com.netreveal.pages.menuItems.Administration.UserPage;
-import com.netreveal.pages.menuItems.BackOffice.AccountsPage;
-import com.netreveal.pages.menuItems.BackOffice.CustomersPage;
-import com.netreveal.pages.menuItems.GroupWork.*;
-import com.netreveal.pages.menuItems.MyWork.CreateAlertPage;
-import com.netreveal.pages.menuItems.MyWork.CreateCasePage;
-import com.netreveal.pages.menuItems.MyWork.CreateMyMinorGroupsPage;
-import com.netreveal.pages.menuItems.MyWork.MyActiveAlertsPage;
-import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
-import com.netreveal.pages.menuItems.WatchlistManager.DowJonesPFAPage;
+import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
+import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
+import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
+import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
+import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
+import com.netreveal.pages.menuItems.administration.CreateUserPage;
+import com.netreveal.pages.menuItems.administration.ManageSubscribersPage;
+import com.netreveal.pages.menuItems.administration.UserPage;
+import com.netreveal.pages.menuItems.backOffice.AccountsPage;
+import com.netreveal.pages.menuItems.backOffice.CustomersPage;
+import com.netreveal.pages.menuItems.groupWork.*;
+import com.netreveal.pages.menuItems.myWork.CreateAlertPage;
+import com.netreveal.pages.menuItems.myWork.CreateCasePage;
+import com.netreveal.pages.menuItems.myWork.CreateMyMinorGroupsPage;
+import com.netreveal.pages.menuItems.myWork.MyActiveAlertsPage;
+import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
+import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -167,10 +171,10 @@ public class StepDefs {
         sendTestMessagePage.clickOnSend();
     }
 
-    @Then("^The Action completed successfully message is displayed$")
-    public void theActionCompletedSuccessfullyMessageIsDisplayed() {
-        assertThat(sendTestMessagePage.getSuccessMessage())
-                .contains("Action completed successfully");
+    @Then("^Success message is displayed$")
+    public void successMessageIsDisplayed() {
+        Utils utils = new Utils();
+        assertThat(utils.isElementPresent(commonNetRevealPage.getSuccess())).isTrue();
     }
 
     @Then("^The Action completed successfully message is displayed for all files from the SVN directory")
@@ -203,14 +207,14 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         switch (allAlertsPage.getActualViewName()) {
             case "View: Generic":
-                allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+                allAlertsPage.fillAllAlertsFieldsGeneric(simpleSupport.getAllAlerts());
                 break;
             case "View: Watch List Manager":
-                allAlertsPage.fillAllAlertsFieldsWLM(simpleSupport.getAllAlerts());
+                allAlertsPage.fillAllAlertsFieldsWlm(simpleSupport.getAllAlerts());
                 break;
             default:
                 System.out.println("Could't find view name, using generic view");
-                allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+                allAlertsPage.fillAllAlertsFieldsGeneric(simpleSupport.getAllAlerts());
                 break;
         }
         allAlertsPage.clickSearch();
@@ -371,8 +375,8 @@ public class StepDefs {
     public void searchedAlertIsDisplayedInSelectedTransactionsSection(String transactionReference) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         assertThat(transactionWorklistPage.getListOfDisplayedAlerts()).isNotEmpty();
-        for (WebElement tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
-            assertThat(tableRow.getText()).matches(transactionReference);
+        for (String tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
+            assertThat(tableRow).matches(transactionReference);
         }
     }
 
@@ -395,16 +399,16 @@ public class StepDefs {
     @Then("^I see a match in the All Matches section with \"(.*)\" in Check Name column$")
     public void iSeeAMatchInTheAllMatchesSectionWithInCheckNameColumn(String checkName) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        for (WebElement tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
-            assertThat(tableRow.getText()).matches(checkName);
+        for (String tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
+            assertThat(tableRow).matches(checkName);
         }
     }
 
     @Then("^I see that \"(.*)\" is highlighted in yellow in the match's entry$")
     public void iSeeThatIsHighlightedInYellowInTheMatchsEntry(String matchText) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
-            assertThat(highlitedText.getText()).containsMatch(matchText);
+        for (String highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
+            assertThat(highlitedText).containsMatch(matchText);
         }
     }
 
@@ -412,7 +416,11 @@ public class StepDefs {
     public void iFindMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         Queries queries = new Queries();
-        assertThat(queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
+        await()
+                .atMost(1, TimeUnit.MINUTES)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(30, TimeUnit.SECONDS)
+                .until(() -> !queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName).isEmpty());
         assertThat(queries.getMessageContentFromDb(transactionReference, checkName)).isNotEmpty();
         for (String result : queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName)) {
             assertThat(result).matches(checkName);
@@ -674,16 +682,16 @@ public class StepDefs {
         assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
     }
 
-    @Then("^I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on All Alerts screen$")
-    public void iDontSeeButtonInMatchingAlertsSectionOnViewOnAllAlertsScreen(String actionButton, String viewName) {
+    @Then("^I don't see \"(.*)\" button in Matching Alerts section on All Alerts screen$")
+    public void iDontSeeButtonInMatchingAlertsSectionOnAllAlertsScreen(String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
+        assertThat(allAlertsPage.checkIfElementIsPresentInMatchingAlertsSection(actionButton)).isFalse();
     }
 
     @Then("^I don't see \"(.*)\" button in Toolbar section on All Alerts screen$")
     public void iDontSeeButtonInToolbarSectionOnAllAlertsScreen(String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
+        assertThat(allAlertsPage.checkIfElementIsPresentInToolbar(actionButton)).isFalse();
     }
 
     @Then("^I see \"(.*)\" link in Matching Alerts section$")
@@ -774,8 +782,9 @@ public class StepDefs {
         assertThat(alertDetailsPage.getAssignedToValue()).matches(assignee);
     }
 
-    @Then("^The alert is still in status \"(.*)\"$")
-    public void theAlertIsStillInStatus(String status) throws Exception {
+    @Then("^The alert is still in status \"(.*)\" on Alert Details screen$")
+    public void theAlertIsStillInStatusOnAlertDetailsScreen(String status) throws Exception {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.scenarioDataContainer.getValue(alertStatus)).matches(status);
     }
 
@@ -1027,8 +1036,7 @@ public class StepDefs {
 
     @When("^I add comment in Action Comment Section and click Save button$")
     public void iAddCommentInActionCommentSectionAndClickSaveButton() {
-        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
-        alertDetailsAmlPage.workflowAddComment();
+        alertDetailsPage.workflowAddComment();
     }
 
     @When("^I store alert identifier on Alert Details screen$")
@@ -1038,7 +1046,7 @@ public class StepDefs {
 
     @When("^I search for an alert by previously stored alert identifier on All Alerts screen$")
     public void iSearchForAnAlertByPreviouslyStoredAlertIdentifierOnAllAlertsScreen() throws Exception {
-        allAlertsPage.searchForAnAlertByAlreadyStoredIdWlmView();
+        allAlertsPage.searchForAnAlertByAlreadyStoredId();
     }
 
     @Then("^Customer with ID \"(.*)\" have following alert:$")
@@ -1064,7 +1072,7 @@ public class StepDefs {
 
     @Then("^I assert that Case is assigned to \"(.*)\"$")
     public void iAssertThatCaseIsAssignedTo(String userName) {
-        caseDetailsPage = CaseDetailsPage.initCasedetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getAssignedToValue()).matches(userName);
     }
 
@@ -1091,21 +1099,30 @@ public class StepDefs {
         assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isTrue();
     }
 
-    @When("^I go to EIM: Create Case to create a new Case:$")
-    public void iGoToEimCreateCaseToCreateANewCase(DataTable dataTable) {
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.goToCreateNewCase();
-        simpleSupport = new SimpleSupport();
+    @When("^I create a new case with the following data:$")
+    public void iCreateANewCaseWithTheFollowingData(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        SimpleSupport simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCase(list);
-        allCasesPage = AllCasesPage.initAllCasesPage();
         createCasePage = CreateCasePage.initCreateCasePage();
         createCasePage.fillCreateNewCaseFields(simpleSupport.getCreateCase());
     }
 
     @When("^In Key Actions section I click on \"(.*)\" button on Case Details screen$")
     public void inKeyActionsSectionIClickOnButtonOnCaseDetailsScreen(String actionButton) {
-        caseDetailsPage = CaseDetailsPage.initCasedetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickKeyActionButton(actionButton);
+    }
+
+    @Then("^I am on Case Details screen and I see case is in status \"(.*)\"$")
+    public void iAmOnCaseDetailsScreenAndISeeCaseIsInStatus(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getStatus()).matches(status);
+    }
+
+    @Then("^I see alert in status \"(.*)\" on Alert Details screen$")
+    public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
     }
 }

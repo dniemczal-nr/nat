@@ -29,7 +29,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I don't see "<Actions>" button in Matching Alerts section on "<View>" view on All Alerts screen
+    Then I don't see "<Actions>" button in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -233,7 +233,7 @@ Feature: 22 All Alerts Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
-    Then I don't see "<Actions>" button in Matching Alerts section on "<View>" view on All Alerts screen
+    Then I don't see "<Actions>" button in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 

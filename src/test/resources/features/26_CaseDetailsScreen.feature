@@ -1,11 +1,12 @@
 #mvn clean verify -Dtags="@26" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@ignore
 @26
 @CaseDetailsScreen
 @NetReveal
 @NetRevealSanity
 @P1
+@Workflows
+@Screens
 
 Feature: 26 Case Details Screen
 
@@ -13,15 +14,74 @@ Feature: 26 Case Details Screen
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
 
   @26-1
+  @Sanctions&PEP
+  @ActionClose
+  @ActionReOpen
+  @Positive
+  Scenario: 26-1 Close and re-open Sanctions & PEP case
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | testCasePep         |
+      | Description       | testCasePep         |
+      | Type/Sub-Type     | Sanctions & PEP     |
+      | Organization Unit | Nordea Bank Finland |
+      | Due Date          | 01/01/2022          |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "admin lastname" Name in Find User section
+    And I click on link with text: "admin lastname"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "admin lastname"
+    When In Key Actions section I click on "Close" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I am on Case Details screen and I see case is in status "Closed"
+    When In Key Actions section I click on "Re-Open" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I am on Case Details screen and I see case is in status "Under Investigation"
+    When I am on Main Menu
+    Then I log out
+
+  @26-2
+  @FilteringTransactions
+  @ActionRequestInfo
+  @ActionInfoReceived
+  @ActionCreateFinCenDisclosure
+  @Positive
+  Scenario: 26-2 Filtering Transactions case workflow
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | testCasePep         |
+      | Description       | testCasePep         |
+      | Type/Sub-Type     | Sanctions & PEP     |
+      | Organization Unit | Nordea Bank Finland |
+      | Due Date          | 01/01/2022          |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "admin lastname" Name in Find User section
+    And I click on link with text: "admin lastname"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "admin lastname"
+    When In Key Actions section I click on "Request Info" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I am on Case Details screen and I see case is in status "Awaiting Information"
+    When In Key Actions section I click on "Info Received" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I am on Case Details screen and I see case is in status "Under Investigation"
+    When In Key Actions section I click on "Create FinCEN Disclosure" button on Case Details screen
+    Then I assert that the title of the page contains: "Disclosure"
+    When I am on Main Menu
+    Then I log out
+
+  @26-3
   @Aml
-  Scenario: 26-1 Link an AML - Suspicious Activity case to a New Minor Group
-    When I open menu item: "Group Work->All Cases"
-    And I go to EIM: Create Case to create a new Case:
+  @ActionLinkToANewMinorGroup
+  @Positive
+  Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
+    When I create a new case with the following data:
       | field             | value                     |
-      | Name              | testCase                  |
-      | Description       | testCase                  |
+      | Name              | testCaseAmlSa             |
+      | Description       | testCaseAmlSa             |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
     And In Key Actions section I click on "Assign" button on Case Details screen
@@ -32,14 +92,14 @@ Feature: 26 Case Details Screen
     When In Key Actions section I click on "Link to a New Minor Group" button on Case Details screen
     And I create a new Minor Group with following data:
       | field             | value                     |
-      | Name              | testMinorGroup            |
+      | Name              | testMinorGroupAmlSa       |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I provide and submit a search criteria on All Minor Groups screen:
-      | field | value          |
-      | Name  | testMinorGroup |
-    Then I see "testMinorGroup" link in Matching Matching Minor Groups section
+      | field | value               |
+      | Name  | testMinorGroupAmlSa |
+    Then I see "testMinorGroupAmlSa" link in Matching Matching Minor Groups section
     When I am on Main Menu
     Then I log out

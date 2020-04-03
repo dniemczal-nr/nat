@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @20
+@NetReveal
 @AlertDetailsScreen
 
 Feature: 20 Alert Details Screen
@@ -12,7 +13,6 @@ Feature: 20 Alert Details Screen
   @20-1
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @Visibility
   @Screens
@@ -52,7 +52,6 @@ Feature: 20 Alert Details Screen
   @20-2
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @Screens
   @Functional
@@ -124,7 +123,6 @@ Feature: 20 Alert Details Screen
   @20-11
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @TssLevel1
   @Workflows
@@ -167,7 +165,6 @@ Feature: 20 Alert Details Screen
   @20-12
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @TssLevel1
   @Workflows
@@ -196,7 +193,7 @@ Feature: 20 Alert Details Screen
     And I select "admin lastname" from search results list in Matching Users section
     And I go to Alert Details tab
     Then I see that "admin lastname" is displayed in Assigned To field
-    And The alert is still in status "<Status>"
+    And The alert is still in status "<string>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
@@ -209,7 +206,6 @@ Feature: 20 Alert Details Screen
   @20-13
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @Workflows
   @TssLevel1
@@ -252,7 +248,6 @@ Feature: 20 Alert Details Screen
   @20-14
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @TssLevel1
   @Workflows
@@ -307,7 +302,6 @@ Feature: 20 Alert Details Screen
   @20-15
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @TssLevel1
   @Workflows
@@ -345,10 +339,8 @@ Feature: 20 Alert Details Screen
   @20-16
   @WLM
   @Permissions
-  @NetReveal
   @P2
   @Permissions
-  @AlertDetailsScreen
   @Visibility
   @Negative
   @RelatedAlertsTab
@@ -379,78 +371,139 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required |
 
   @20-17
+  @NetRevealSanity
   @AML
-  @NetReveal
   @P1
-  @AlertDetailsScreen
   @ActionCloseAsSuspicious
   @ActionCloseAsNonSuspicious
   @ChangingStatus
   @Positive
   @Functional
-  Scenario Outline: <Action> changes active Aml Suspicious Activity Alert status to <Status>
+  Scenario Outline: <Action> changes active <StatusBefore> Aml Suspicious Activity Alert status to <Status>
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
+    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                     |
       | Created Between (From) | 01/01/2000                |
       | Active/Inactive        | Active                    |
-      | Status                 | New                       |
+      | Status                 | <StatusBefore>            |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked alert from the search results list
     And I go to EIM: screen by clicking on "Assign" button
     And I add comment in Action Comment Section and click Save button
     And I search for "admin lastname" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section
-    And I store alert identifier on Alert Details screen
     Then I see that "admin lastname" is displayed in Assigned To field
     When I go to EIM: screen by clicking on "<Action>" button
     And I add comment in Action Comment Section and click Save button
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I search for an alert by previously stored alert identifier on All Alerts screen
-    Then I see alert in status "<Status>" on All Alerts screen
+    Then I see alert in status "<StatusAfter>" on Alert Details screen
     When I am on Main Menu
     Then I log out
 
     Examples:
-      | Action                  | Status                |
-      | Close as Suspicious     | Closed Suspicious     |
-      | Close as Non Suspicious | Closed Non Suspicious |
+      | StatusBefore | Action                  | StatusAfter           |
+      | New          | Close as Suspicious     | Closed Suspicious     |
+      | New          | Close as Non Suspicious | Closed Non Suspicious |
 
   @ignore
   @20-18
+  @NetRevealSanity
   @AML
-  @NetReveal
   @P1
-  @AlertDetailsScreen
   @ActionReopen
   @ChangingStatus
   @Positive
   @Functional
-  Scenario Outline: <Action> changes inactive Aml Suspicious Activity Alert status to <Status>
+  Scenario Outline: <Action> changes inactive <StatusBefore> Aml Suspicious Activity Alert status to <Status>
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                     |
+      | Created Between (From) | 01/01/2000                |
+      | Active/Inactive        | Inactive                  |
+      | Status                 | <StatusBefore>            |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "<Action>" button
+    And I add comment in Action Comment Section and click Save button
+    Then I see alert in status "<StatusAfter>" on Alert Details screen
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | StatusBefore          | Action | StatusAfter |
+      | Closed Suspicious     | Reopen | Triage      |
+      | Closed Non Suspicious | Reopen | Triage      |
+
+  @20-19
+  @NetRevealSanity
+  @WLM
+  @FilteringTransactions
+  @Batch
+  @P1
+  @ChangingStatus
+  @ActionMatch
+  @ActionConfirm
+  @Positive
+  @Functional
+  Scenario: Match and Confirm Filtering Transactions Batch Alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                     |
-      | Created Between (From) | 01/01/2000                |
-      | Active/Inactive        | Inactive                  |
-      | Type/Sub-Type          | AML - Suspicious Activity |
+      | field                  | value                  |
+      | Created Between (From) | 01/01/2000             |
+      | Active/Inactive        | Active                 |
+      | Status                 | New                    |
+      | Source                 | Batch                  |
+      | Type/Sub-Type          | Filtering Transactions |
     And I open the first not locked alert from the search results list
-    And I store alert identifier on Alert Details screen
-    And I go to EIM: screen by clicking on "<Action>" button
+    And I go to EIM: screen by clicking on "Assign" button
+    And I search for "admin lastname" Name in Find User section
+    And I select "admin lastname" from search results list in Matching Users section
     And I add comment in Action Comment Section and click Save button
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I search for an alert by previously stored alert identifier on All Alerts screen
-    Then I see alert in status "<Status>" on All Alerts screen
+    Then I see that "admin lastname" is displayed in Assigned To field
+    When I go to EIM: screen by clicking on "Match" button
+    And Success message is displayed
+    And I go to EIM: screen by clicking on "Confirm" button
+    And I add comment in Action Comment Section and click Save button
+    Then I see alert in status "Confirmed" on Alert Details screen
     When I am on Main Menu
     Then I log out
 
-    Examples:
-      | Action | Status |
-      | Reopen | Triage |
+  @20-20
+  @NetRevealSanity
+  @WLM
+  @Sanctions&Pep
+  @RealTime
+  @P1
+  @ChangingStatus
+  @ActionMatch
+  @Positive
+  @Functional
+  Scenario: Match Sanctions & Pep alert
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2000      |
+      | Active/Inactive        | Active          |
+      | Status                 | New             |
+      | Type/Sub-Type          | Sanctions & PEP |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "Assign" button
+    And I search for "admin lastname" Name in Find User section
+    And I select "admin lastname" from search results list in Matching Users section
+    And I add comment in Action Comment Section and click Save button
+    Then I see that "admin lastname" is displayed in Assigned To field
+    When I go to EIM: screen by clicking on "Match" button
+    Then I see alert in status "Suspected" on Alert Details screen
+    When I am on Main Menu
+    Then I log out
