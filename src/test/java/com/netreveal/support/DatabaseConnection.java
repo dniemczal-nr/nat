@@ -5,6 +5,7 @@ import com.zaxxer.hikari.HikariDataSource;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.concurrent.TimeUnit;
 
 import static com.util.Config.*;
 
@@ -14,6 +15,7 @@ public class DatabaseConnection {
     private static HikariDataSource dataSource;
 
     static {
+        config.setConnectionTimeout(TimeUnit.MINUTES.toMillis(1));
         config.setJdbcUrl(getDBConnectString());
         config.setUsername(getDBUserName());
         config.setPassword(getDBPassword());

@@ -225,6 +225,8 @@ public class Queries {
                 String dbIndexName = rset.getString("INDEX_NAME");
                 dbIndexNameResultList.add(dbIndexName);
             }
+        } catch (NoClassDefFoundError error) {
+            return dbIndexNameResultList;
         }
         return dbIndexNameResultList;
     }
@@ -295,6 +297,8 @@ public class Queries {
             while (rset.next()) {
                 dbCustomersCount = rset.getInt("COUNT(*)");
             }
+        } catch (NoClassDefFoundError error) {
+            return dbCustomersCount;
         }
         return dbCustomersCount;
     }
@@ -318,6 +322,8 @@ public class Queries {
             while (rset.next()) {
                 dbAccountsCount = rset.getInt("COUNT(*)");
             }
+        } catch (NoClassDefFoundError error) {
+            return dbAccountsCount;
         }
         return dbAccountsCount;
     }
