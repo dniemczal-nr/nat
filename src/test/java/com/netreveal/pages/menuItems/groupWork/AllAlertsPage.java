@@ -148,7 +148,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "INS_AlertsSearchResultsAXA_GC_Alert_Compare9")
     private WebElement compareButton;
 
-    @FindBy(xpath = "//div[@class = 'warning']")
+    @FindBy(xpath = "//div[contains(@class, 'warning')]")
     private WebElement warningMessage;
 
     @FindBy(xpath = "//tr[1]/descendant::td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')]")
