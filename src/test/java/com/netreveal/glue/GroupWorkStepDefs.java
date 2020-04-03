@@ -11,7 +11,6 @@ import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -650,7 +649,7 @@ public class GroupWorkStepDefs {
                 .containsExactlyElementsIn(alertDetailsPage.getValuesOrLabelsFromAlertManagementTab("label"));
     }
 
-    @Then("^The Key Action Buttons not present on the Alert Details page: \"([^\"]*)\"$")
+    @Then("^The Key Action Buttons not present on the Alert Details page: \"(.*)\"$")
     public void theKeyActionButtonsNotPresentOnTheAlertDetailsPage(String list) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<String> listOfMassActions = Stream.of(list.split(",")).collect(Collectors.toList());
@@ -659,14 +658,14 @@ public class GroupWorkStepDefs {
                 .containsNoneIn(alertDetailsPage.getListOfActions());
     }
 
-    @And("^I verify the following fields in Main KYC/CDD Risk Factors Section:$")
+    @Then("^I verify the following fields in Main KYC/CDD Risk Factors Section:$")
     public void iVerifyTheFollowingFieldsInMainKtcCddRiskFactorsSection(DataTable dataTable) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<Map<String, String>> alertManagementTabList = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
-        List<String> valueList = simpleSupport.getUserExpectedValuesList(alertManagementTabList, "value");
+        List<String> valueList = simpleSupport.getUserExpectedValuesList(alertManagementTabList, "field");
         assertWithMessage("Value in one or more of the fields is different")
-                .that(alertDetailsPage.getListOfValuesByLabels(valueList,"value"))
+                .that(alertDetailsPage.getListOfCddKyc(valueList,"value"))
                 .containsExactlyElementsIn(alertManagementTabList);
     }
 }

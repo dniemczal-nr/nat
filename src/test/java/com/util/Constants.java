@@ -121,6 +121,4 @@ public class Constants {
 
     public static final String sWlmInvestigatorUserName = "userWlmInvestigatorUserName";
     public static final String sWlmInvestigatorPassword = "userWlmInvestigatorPassword";
-
-
 }

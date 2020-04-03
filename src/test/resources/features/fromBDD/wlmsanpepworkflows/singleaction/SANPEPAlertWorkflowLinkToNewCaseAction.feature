@@ -1,7 +1,7 @@
 @NetRevealAxaUs
 @WLMSANPEPAlertWorkflowSingleAction
 @WLMSANPEPAlertWorkflowLinkToNewCase
-@NowTesting
+
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
   I want to be able to perform the Single workflow action on Sanctions & PEP Alerts
@@ -21,9 +21,10 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Alert Source    | Batch                  |
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
-    #      | Subject         | Customer               |
+      | Subject         | Customer               |
     And I open first available alert
     Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
+    And I save alert identifier value for opened alert on WLM Alert Details page
     When I select key action "<USER_ACTION>" on Alert Details Page
     And I verify that the PEP Type dropdown has the following values on Select Reason and Comment page:
       | Domestic                |
@@ -50,8 +51,14 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | field             | value             |
       | Due Date          | 10/10/2021        |
     Then Success prompt is visible on Any Page
+    And I am logging out
+    Given I log into NetReveal as "<USER>"
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search for alert with ID "saved" on All Alerts page
+    And I open first available alert
     And I verify the following fields in Main KYC/CDD Risk Factors Section:
-      | Field                 | Value |
+      | field                 | value |
       | PEP                   | Yes   |
       | RCA                   | Yes   |
       | On Other Watch List   | Yes   |
@@ -70,15 +77,11 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | field         | value                       |
       | Action        | <USER_ACTION>               |
       | Performed By  | <USER_VALUE>                |
-      | From Status   | <INITIAL_STATUS>            |
+#      | From Status   | <INITIAL_STATUS>            |
       | To Status     | <NEW_STATUS>                |
       | Reason        | Doubt Present               |
     And I am logging out
 
     Examples:
       | USER              | USER_VALUE       | INITIAL_STATUS | NEW_STATUS | USER_ACTION      | ENABLED_KEY_ACTIONS                                                                              |
-      | admin             | admin lastname   | Suspected      | Linked     | Link to New Case | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case              |
-#      | wlminvestigator   | wlm investigator | Suspected      | Linked     | Link to New Case | Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case                     |
-#      | wlminvestigator   | Reopened               | Link to New Case | Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case         |
-#      | wlmsupervisor     | wlm supervisor | Suspected      | Linked     | Link to New Case | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case              |
-#      | wlmsupervisor     | wlm supervisor | Reopened       | Linked     | Link to New Case | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case  |
+      | admin             | System User      | Suspected      | Linked     | Link to New Case | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case              |

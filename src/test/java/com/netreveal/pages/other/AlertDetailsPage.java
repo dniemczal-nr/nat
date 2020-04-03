@@ -53,6 +53,9 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//td[span[contains(.,\'Assigned To\')]]//span[contains(@class,\'pairRight\')]")
     private WebElement assignedTo;
 
+    @FindBy(xpath = "//td[span[contains(.,\'PEP Type\')]]//span[contains(@class,\'pairRight\')]")
+    private WebElement pepType;
+
     @FindBy(xpath = "//td[@class=\'cell_EIM_AlertUserNameResults\']/a")
     private WebElement firstUserResult;
 
@@ -150,6 +153,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     }
 
     public List<String> getValuesOrLabelsFromAlertManagementTab(String required) {
+        waits.waitForElementVisibility(assignedTo);
         List<String> listOfAMT = new ArrayList<>();
         listOfAMT.add(getLabelOrValueByLabelName("Updated By",required));
         listOfAMT.add(getLabelOrValueByLabelName("Assigned To",required));
@@ -157,9 +161,14 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         return listOfAMT;
     }
 
+    public List<Map<String,String>> getListOfCddKyc(List<String> labelList,
+                                                            String required) {
+        waits.waitForElementVisibility(pepType);
+        return getListOfValuesByLabels(labelList, required);
+    }
+
     public List<Map<String,String>> getListOfValuesByLabels(List<String> labelList,
                                                             String required) {
-        List<Map<String,String>> listOfMaps;
         return getListOfMapsLabelOrValueByLabelList(labelList,required);
     }
 
@@ -179,9 +188,8 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
                 ExceptionHelper.wrongTestValueExc(labelName + " or " + required);
                 break;
         }
-        waits.waitForElementVisibility(assignedTo);
         WebElement element = driver.findElement(By.xpath(xpath));
-        return element.getText();
+        return element.getText().trim();
     }
 
     private List<Map<String,String>> getListOfMapsLabelOrValueByLabelList(List<String> labelList,String required) {
