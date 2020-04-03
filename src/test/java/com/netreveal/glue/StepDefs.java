@@ -618,7 +618,6 @@ public class StepDefs {
 
     @Then("^Linked As value is changed to \"(.*)\"$")
     public void linkedAsValueIsChangedToEvidence(String linkedAs) {
-
         assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
                 .matches(linkedAs);
     }
