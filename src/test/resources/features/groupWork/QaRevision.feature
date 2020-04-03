@@ -15,7 +15,7 @@ Feature: QA Revision - checks
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_coe_supervisor_l2"
+    When I log into NetReveal as "test_coe_qa_analyst"
     And I am on Main Menu
 
   Scenario Outline: Check QA Revision tab on Alert Details screen - operation summary
