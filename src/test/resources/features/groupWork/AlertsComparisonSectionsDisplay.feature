@@ -9,6 +9,7 @@
 @GoldenCode
 @TestCaseId:TESTAUTOAI-403
 @AXAGC-804
+@ignore
 
 Feature: Tests if sections are displayed correctly when clicked on WLM Alerts Comparison page
 
