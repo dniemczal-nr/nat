@@ -19,7 +19,6 @@ import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.WebElement;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -203,14 +202,14 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         switch (allAlertsPage.getActualViewName()) {
             case "View: Generic":
-                allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+                allAlertsPage.fillAllAlertsFieldsGeneric(simpleSupport.getAllAlerts());
                 break;
             case "View: Watch List Manager":
-                allAlertsPage.fillAllAlertsFieldsWLM(simpleSupport.getAllAlerts());
+                allAlertsPage.fillAllAlertsFieldsWlm(simpleSupport.getAllAlerts());
                 break;
             default:
                 System.out.println("Could't find view name, using generic view");
-                allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+                allAlertsPage.fillAllAlertsFieldsGeneric(simpleSupport.getAllAlerts());
                 break;
         }
         allAlertsPage.clickSearch();
@@ -371,8 +370,8 @@ public class StepDefs {
     public void searchedAlertIsDisplayedInSelectedTransactionsSection(String transactionReference) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         assertThat(transactionWorklistPage.getListOfDisplayedAlerts()).isNotEmpty();
-        for (WebElement tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
-            assertThat(tableRow.getText()).matches(transactionReference);
+        for (String tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
+            assertThat(tableRow).matches(transactionReference);
         }
     }
 
@@ -395,16 +394,16 @@ public class StepDefs {
     @Then("^I see a match in the All Matches section with \"(.*)\" in Check Name column$")
     public void iSeeAMatchInTheAllMatchesSectionWithInCheckNameColumn(String checkName) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        for (WebElement tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
-            assertThat(tableRow.getText()).matches(checkName);
+        for (String tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
+            assertThat(tableRow).matches(checkName);
         }
     }
 
     @Then("^I see that \"(.*)\" is highlighted in yellow in the match's entry$")
     public void iSeeThatIsHighlightedInYellowInTheMatchsEntry(String matchText) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        for (WebElement highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
-            assertThat(highlitedText.getText()).containsMatch(matchText);
+        for (String highlitedText : transactionWorklistPage.getListOfMatchDataFieldValues()) {
+            assertThat(highlitedText).containsMatch(matchText);
         }
     }
 
@@ -412,7 +411,11 @@ public class StepDefs {
     public void iFindMatchingEntryWithTransactionReferenceAndCheckNameInDatabase(
             String transactionReference, String checkName) throws SQLException {
         Queries queries = new Queries();
-        assertThat(queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName)).isNotEmpty();
+        await()
+                .atMost(1, TimeUnit.MINUTES)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(30, TimeUnit.SECONDS)
+                .until(() -> !queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName).isEmpty());
         assertThat(queries.getMessageContentFromDb(transactionReference, checkName)).isNotEmpty();
         for (String result : queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName)) {
             assertThat(result).matches(checkName);
@@ -674,16 +677,16 @@ public class StepDefs {
         assertThat(new Utils().checkIfElementLocatedByLinkTextIsPresent(actionLink)).isFalse();
     }
 
-    @Then("^I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on All Alerts screen$")
-    public void iDontSeeButtonInMatchingAlertsSectionOnViewOnAllAlertsScreen(String actionButton, String viewName) {
+    @Then("^I don't see \"(.*)\" button in Matching Alerts section on All Alerts screen$")
+    public void iDontSeeButtonInMatchingAlertsSectionOnAllAlertsScreen(String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
+        assertThat(allAlertsPage.checkIfElementIsPresentInMatchingAlertsSection(actionButton)).isFalse();
     }
 
     @Then("^I don't see \"(.*)\" button in Toolbar section on All Alerts screen$")
     public void iDontSeeButtonInToolbarSectionOnAllAlertsScreen(String actionButton) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
+        assertThat(allAlertsPage.checkIfElementIsPresentInToolbar(actionButton)).isFalse();
     }
 
     @Then("^I see \"(.*)\" link in Matching Alerts section$")
@@ -1038,7 +1041,7 @@ public class StepDefs {
 
     @When("^I search for an alert by previously stored alert identifier on All Alerts screen$")
     public void iSearchForAnAlertByPreviouslyStoredAlertIdentifierOnAllAlertsScreen() throws Exception {
-        allAlertsPage.searchForAnAlertByAlreadyStoredIdWlmView();
+        allAlertsPage.searchForAnAlertByAlreadyStoredId();
     }
 
     @Then("^Customer with ID \"(.*)\" have following alert:$")

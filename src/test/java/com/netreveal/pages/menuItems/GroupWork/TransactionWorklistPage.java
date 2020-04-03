@@ -8,6 +8,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
 
@@ -68,14 +69,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         searchButton.click();
     }
 
-    public List<WebElement> getListOfDisplayedAlerts() {
-        waits.waitForElementVisibility(alertsSearchResultsTable);
-        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
-        return alertsSearchResultsTable.findElements(By
-                .xpath("//table[@id=\"WLM_TransactionWorklist_SelectedTransactions_interactiveListTable\"]"
-                        + "//td[@class=\" REFERENCE\"]"));
-    }
-
     public void clickSearchedRealTimeAlertHyperlink(String transactionReference) throws SQLException {
         Queries queries = new Queries();
         waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
@@ -92,18 +85,28 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         alertHyperlink.click();
     }
 
-    public List<WebElement> getListOfCheckNameFieldValues() {
+    public List<String> getListOfDisplayedAlerts() {
+        waits.waitForElementVisibility(alertsSearchResultsTable);
+        waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
+        return alertsSearchResultsTable.findElements(By.xpath("//table[@id=\"WLM_TransactionWorklist_"
+                + "SelectedTransactions_interactiveListTable\"]//td[@class=\" REFERENCE\"]")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
+    }
+
+    public List<String> getListOfCheckNameFieldValues() {
         utils.maximiseSection(getAllMatchesSection);
         waits.waitForElementVisibility(highlightedText);
         return allMatchesSection.findElements(By
-                .xpath("//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
-                        + "(@id, \"interactiveListTable\")]//td[contains(@class, \"CHECK_NAME\")]"));
+                .xpath("//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains(@id, "
+                        + "\"interactiveListTable\")]//td[contains(@class, \"CHECK_NAME\")]")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
     }
 
-    public List<WebElement> getListOfMatchDataFieldValues() {
+    public List<String> getListOfMatchDataFieldValues() {
         waits.waitForElementVisibility(highlightedText);
         return allMatchesSection.findElements(By
-                .xpath("//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains"
-                        + "(@id, \"interactiveListTable\")]//span[@class='platformHighlighted']"));
+                .xpath("//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains(@id, "
+                        + "\"interactiveListTable\")]//span[@class='platformHighlighted']")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
     }
 }

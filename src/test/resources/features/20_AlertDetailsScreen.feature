@@ -376,11 +376,10 @@ Feature: 20 Alert Details Screen
   @P1
   @ActionCloseAsSuspicious
   @ActionCloseAsNonSuspicious
-  @ActionReopen
   @ChangingStatus
   @Positive
   @Functional
-  Scenario Outline: <Action> changes <StatusBefore> Aml Suspicious Activity Alert status to <Status>
+  Scenario Outline: <Action> changes active <StatusBefore> Aml Suspicious Activity Alert status to <Status>
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -388,7 +387,7 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                     |
       | Created Between (From) | 01/01/2000                |
-      | Active/Inactive        | <Active/Inactive>         |
+      | Active/Inactive        | Active                    |
       | Status                 | <StatusBefore>            |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked alert from the search results list
@@ -404,14 +403,42 @@ Feature: 20 Alert Details Screen
     Then I log out
 
     Examples:
-      | Active/Inactive | StatusBefore          | Action                  | StatusAfter           |
-      | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
-      | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
-
-      | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
-      | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
+      | StatusBefore | Action                  | StatusAfter           |
+      | New          | Close as Suspicious     | Closed Suspicious     |
+      | New          | Close as Non Suspicious | Closed Non Suspicious |
 
   @20-18
+  @NetRevealSanity
+  @AML
+  @P1
+  @ActionReopen
+  @ChangingStatus
+  @Positive
+  @Functional
+  Scenario Outline: <Action> changes inactive <StatusBefore> Aml Suspicious Activity Alert status to <Status>
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                     |
+      | Created Between (From) | 01/01/2000                |
+      | Active/Inactive        | Inactive                  |
+      | Status                 | <StatusBefore>            |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "<Action>" button
+    And I add comment in Action Comment Section and click Save button
+    Then I see alert in status "<StatusAfter>" on Alert Details screen
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | StatusBefore          | Action | StatusAfter |
+      | Closed Suspicious     | Reopen | Triage      |
+      | Closed Non Suspicious | Reopen | Triage      |
+
+  @20-19
   @NetRevealSanity
   @WLM
   @FilteringTransactions
@@ -448,7 +475,7 @@ Feature: 20 Alert Details Screen
     When I am on Main Menu
     Then I log out
 
-  @20-19
+  @20-20
   @NetRevealSanity
   @WLM
   @Sanctions&Pep
