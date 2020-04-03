@@ -1,0 +1,97 @@
+package com.netreveal.pages.caseDetailsPages;
+
+import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
+
+    /**
+     */
+    public static CaseDetailsPage initCaseDetailsPage() {
+        CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        CaseDetailsPage caseDetailsPage;
+        String header = commonNetRevealPage.getHeader().getText();
+        if (header.contains("EIM: AML Case")) {
+            caseDetailsPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        } else if (header.contains("EIM: AML - Suspicious Activity Case")) {
+            caseDetailsPage = CaseDetailsAmlSaPage.initCaseDetailsAmlSaPage();
+        } else if (header.contains("EIM: AML-Correspondent Banking Case")) {
+            caseDetailsPage = CaseDetailsCbPage.initCaseDetailsCbPage();
+        } else if (header.contains("EIM: CDD - ODD Case")) {
+            caseDetailsPage = CaseDetailsCddPage.initCaseDetailsCddPage();
+        } else if (header.contains("EIM: Sanction & PEP screening Case")) {
+            caseDetailsPage = CaseDetailsSAPepPage.initCaseDetailsSAPepPage();
+        } else if (header.contains("EIM: Transaction Filtering Case")) {
+            caseDetailsPage = CaseDetailsTfPage.initCaseDetailsTfPage();
+        } else if (header.contains("EIM: WLM Case")) {
+            caseDetailsPage = CaseDetailsWlmPage.initCaseDetailsWlmPage();
+        } else {
+            System.out.println("Can't find case details page implementation");
+            throw new IllegalStateException();
+        }
+        return caseDetailsPage;
+    }
+
+    @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
+    private WebElement caseDetailsSection;
+
+    @FindBy(xpath = "//a[contains(@id,\"AML__CaseDetails_CaseManagement\")]")
+    private WebElement caseManagementSection;
+
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
+    private WebElement caseIdentifier;
+
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
+    private WebElement assignedTo;
+
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
+    private WebElement status;
+
+    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseClosedOn\")]")
+    private WebElement closedOn;
+
+    @FindBy(id = "load")
+    private WebElement processingField;
+
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
+    private WebElement keyActionsSection;
+
+    public void clickKeyActionButton(String buttonText) {
+        waits.waitForElementVisibility(keyActionsSection);
+        keyActionsSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
+    }
+
+    private void openCaseManagementSection() {
+        utils.maximiseSection(caseDetailsSection);
+        if (utils.isElementPresent(By.xpath("//a[contains(@id,\"CaseDetails_CaseManagement\")]"
+                + "//img[contains(@src, \"plus\")]"))) {
+            caseManagementSection.click();
+        }
+    }
+
+    public String getAssignedToValue() {
+        openCaseManagementSection();
+        waits.waitForElementVisibility(assignedTo);
+        return assignedTo.getText();
+    }
+
+    /**
+     * Case status is not visible for any AML case
+     */
+    public String getStatus() {
+        openCaseManagementSection();
+        waits.waitForElementVisibility(caseIdentifier);
+        String currentStatus;
+        if (utils.isElementPresent(status)) {
+            currentStatus = status.getText();
+        } else if (!closedOn.getText().isEmpty()) {
+            currentStatus = "Closed";
+        } else {
+            System.out.println("Can't find case status. Status is not visible for any AML case!");
+            throw new IllegalStateException();
+        }
+        return currentStatus;
+    }
+}

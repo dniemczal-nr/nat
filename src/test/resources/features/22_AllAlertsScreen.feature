@@ -34,7 +34,7 @@ Feature: 22 All Alerts Screen
     And I log out
 
     Examples:
-      | User  | Actions                  | View               |
+      | User                                          | Actions                  | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to a new Case       | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to a new Case       | Generic            |
@@ -53,8 +53,6 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to the current Case | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to the current Case | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
-
-
 
   @ignore
   @22-4
