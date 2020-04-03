@@ -1,6 +1,5 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.Utils;
 import org.apache.commons.lang.NotImplementedException;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
@@ -106,18 +105,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
     private WebElement tasksButton;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"EIM_ReasonAndCommentEdit\")]")
-    private WebElement addCommentField;
-
-    @FindBy(id = "Save_spanicon")
-    private WebElement addCommentSaveButton;
-
-    @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
-    private WebElement stayOnThisAlert;
-
-    @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
-    private WebElement getNextAlert;
-
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 
     public String getFirstMatchingTimePeriod() {
@@ -187,17 +174,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
                 + "//img[contains(@src, \"plus\")]"))) {
             peopleAndDatesDivider.click();
         }
-    }
-
-    @Override
-    public void workflowAddComment() {
-        waits.waitForElementVisibility(addCommentField);
-        addCommentField.sendKeys("test01");
-        Utils utils = new Utils();
-        if (utils.isElementPresent(stayOnThisAlert)) {
-            stayOnThisAlert.click();
-        }
-        addCommentSaveButton.click();
     }
 
     @Override

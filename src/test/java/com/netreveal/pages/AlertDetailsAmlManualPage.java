@@ -23,12 +23,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     @FindBy(xpath = "//div[contains(@id,\"SectionAML__ManualAlertDetails\")])")
     private WebElement manualAlertDetailsSection;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"EIM_ReasonAndCommentEdit\")]")
-    private WebElement addCommentField;
-
-    @FindBy(id = "Save_spanicon")
-    private WebElement addCommentSaveButton;
-
     @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__Status\")]")
     private WebElement alertsStatus;
 
@@ -63,13 +57,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
                 + "//img[contains(@src, \"plus\")]"))) {
             peopleAndDatesDivider.click();
         }
-    }
-
-    @Override
-    public void workflowAddComment() {
-        waits.waitForElementVisibility(addCommentField);
-        addCommentField.sendKeys("test01");
-        addCommentSaveButton.click();
     }
 
     @Override

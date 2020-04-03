@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.Utils;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -45,6 +46,18 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(id = "load")
     private WebElement processingField;
 
+    @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
+    private WebElement stayOnThisAlert;
+
+    @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
+    private WebElement getNextAlert;
+
+    @FindBy(xpath = "//textarea[contains(@id,\"EIM_ReasonAndCommentEdit\")]")
+    private WebElement addCommentField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement addCommentSaveButton;
+
     public abstract void addNote(String note);
 
     public abstract boolean isButtonOnToolbarVisible(String buttonName);
@@ -71,8 +84,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract void maximizeSection(String section);
 
-    public abstract void workflowAddComment();
-
     public void saveAlertsId() {
         scenarioDataContainer.putValue(alertId, getAlertsId());
     }
@@ -87,5 +98,15 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             waits.waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
         }
+    }
+
+    public void workflowAddComment() {
+        waits.waitForElementVisibility(addCommentField);
+        addCommentField.sendKeys("test01");
+        Utils utils = new Utils();
+        if (utils.isElementPresent(stayOnThisAlert)) {
+            stayOnThisAlert.click();
+        }
+        addCommentSaveButton.click();
     }
 }

@@ -1,6 +1,5 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
@@ -102,18 +101,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable_processing")
     private WebElement wlmProcessing;
-
-    @FindBy(xpath = "//textarea[contains(@id,\"WLM__ReasonAndCommentEdit\")]")
-    private WebElement addCommentField;
-
-    @FindBy(id = "Save_spanicon")
-    private WebElement addCommentSaveButton;
-
-    @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
-    private WebElement stayOnThisAlert;
-
-    @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
-    private WebElement getNextAlert;
 
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
@@ -295,17 +282,6 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
             default:
                 throw new InvalidArgumentException("Can't find section to maximize");
         }
-    }
-
-    @Override
-    public void workflowAddComment() {
-        waits.waitForElementVisibility(addCommentField);
-        addCommentField.sendKeys("test01");
-        Utils utils = new Utils();
-        if (utils.isElementPresent(stayOnThisAlert)) {
-            stayOnThisAlert.click();
-        }
-        addCommentSaveButton.click();
     }
 
     public int getNumberOfMatches() {

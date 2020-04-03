@@ -370,6 +370,7 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator (4-eyes OFF)    |
       | WLM Real-Time L1 Investigator 4-eyes Required |
 
+  @ignore
   @20-17
   @NetRevealSanity
   @AML
@@ -404,9 +405,10 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | StatusBefore | Action                  | StatusAfter           |
-      | New          | Close as Suspicious     | Closed Suspicious     |
-      | New          | Close as Non Suspicious | Closed Non Suspicious |
+      | Triage       | Close as Suspicious     | Closed Suspicious     |
+      | Triage       | Close as Non Suspicious | Closed Non Suspicious |
 
+  @ignore
   @20-18
   @NetRevealSanity
   @AML

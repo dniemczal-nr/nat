@@ -18,8 +18,8 @@ Feature: 14 Generate Swift alerts
   @SwiftBatch
   @Functional
   Scenario Outline: Generate SWIFT alert using <filename> via batch
-    And I have file "<filename>" available in SVN
-    When I put "SWIFT" batch named "<filename>" from SVN dir "" with its corresponding flag file
+    When I have file "<filename>" available in SVN
+    And I put "SWIFT" batch named "<filename>" from SVN dir "" with its corresponding flag file
     Then I find matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
     And I see that the match with transaction reference: "<transaction reference>" was created against index: "<index>"
     When I open menu item: "Group Work->Transaction Worklist"
@@ -39,8 +39,8 @@ Feature: 14 Generate Swift alerts
   @SendTestMessage
   @Functional
   Scenario Outline: Generate SWIFT alert using <filename> via Send Test Message
-    And I have file "<filename>" available in SVN
-    When I open menu item: "Services Manager->Send Test Message"
+    When I have file "<filename>" available in SVN
+    And I open menu item: "Services Manager->Send Test Message"
     And I send this "<filename>" through NetReveal SVN
     And The message gets successfully processed
     Then I find matching entry with transaction reference: "<transaction reference>" and check name: "<check name>" in database
