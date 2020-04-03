@@ -2,6 +2,7 @@ package com.netreveal.pages.workflows.createCase;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CreateCase;
+import com.netreveal.support.mapOfValues.NewCase.MapOfInputNames;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -14,14 +15,8 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         return new CreateCasePage().get();
     }
 
-    @FindBy(id = "EIM_CreateCase_1__EIM_NameCreateCase")
+    @FindBy(xpath = "//input[contains(@name,\'CASE_NAME\')]")
     private WebElement name;
-
-    @FindBy(id = "EIM_CreateCase_1__EIM_DescriptionCreateCase")
-    private WebElement description;
-
-    @FindBy(xpath = "//select[@id = 'EIM_CreateCase_1__DOMAIN_ID']")
-    private WebElement domainType;
 
     @FindBy(xpath = "//select[@id = 'EIM_CreateCase_1__ORGANIZATION_UNIT']")
     private WebElement organizationUnit;
@@ -29,23 +24,14 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(xpath = "//select[@id = 'WLM_CreateCaseStep2__EIM_CreateCaseStep2AML_DueDate']")
     private WebElement organizationUnitDropDown2;
 
-    @FindBy(id = "Suite_spanicon")
-    private WebElement suiteButton;
+    @FindBy(xpath = "//a[contains(@role,\'button\')][contains(.,\'Save\')]")
+    private WebElement saveButton;
 
-    @FindBy(xpath = "//select[@id = 'WLM_CreateCaseStep2__CASE_RISK']")
-    private WebElement risk;
-
-    @FindBy(xpath = "//select[@id = 'WLM_CreateCaseStep2__REASONS_FOR_SUSPICIONS']")
-    private WebElement caseReason;
-
-    @FindBy(xpath = "//input[@id = 'WLM_CreateCaseStep2__EIM_CreateCaseStep2AML_DueDate']")
-    private WebElement dueDate;
-
-    @FindBy(id = "Continue_spanicon")
+    @FindBy(xpath = "//a[contains(@role,\'button\')][contains(.,\'Continue\')]")
     private WebElement continueButton;
 
-    @FindBy(id = "Save_spanicon")
-    private WebElement saveButton;
+    @FindBy(xpath = "//input[contains(@name,\'DUE_DATE\')]")
+    private WebElement dueDate;
 
     public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
         Select orgUnitDropDown = new Select(
@@ -59,54 +45,51 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     }
 
     public void clickSaveButton() {
-        waits.waitForElementToBeClickableAndClick(saveButton);
+        if (utils.isElementPresent(saveButton)) {
+            waits.waitForElementVisibility(saveButton);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        } else {
+            waits.waitForElementVisibility(continueButton);
+            waits.waitForElementToBeClickableAndClick(continueButton);
+        }
     }
 
     public void fillCreateCaseFields(CreateCase createCase, List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
+            waits.waitForElementVisibility(name);
             if (value != null) {
-                switch (field) {
-                    case "Name":
-                        waits.waitForElementVisibility(name);
-                        name.clear();
-                        name.sendKeys(createCase.getName());
-                        break;
-                    case "Description":
-                        waits.waitForElementVisibility(description);
-                        description.clear();
-                        description.sendKeys(createCase.getDescription());
-                        break;
-                    case "Type/Sub-Type":
-                        waits.waitForElementVisibility(domainType);
-                        utils.selectElementByVisibleText(domainType, createCase.getDomainType());
-                        break;
-                    case "Organization Unit":
-                        waits.waitForElementVisibility(organizationUnit);
-                        utils.selectElementByVisibleText(organizationUnit, createCase.getOrgUnit());
-                        if (!utils.isElementPresent(risk)) {
-                            waits.waitForElementToBeClickableAndClick(continueButton);
-                        }
-                        break;
-                    case "Risk":
-                        waits.waitForElementVisibility(risk);
-                        utils.selectElementByVisibleText(risk, createCase.getRisk());
-                        break;
-                    case "Case Reason":
-                        waits.waitForElementVisibility(caseReason);
-                        utils.selectElementByVisibleText(caseReason, createCase.getCaseReason());
-                        break;
-                    case "Due Date":
-                        waits.waitForElementVisibility(dueDate);
-                        dueDate.clear();
-                        dueDate.sendKeys(createCase.getDueDate());
-                        break;
-                    default:
-                        break;
+                if (utils.isDropdown(mapHelper.getWebElementByNameAndMap(field,
+                        MapOfInputNames.getMapOfNames()))) {
+                    mapHelper.selectOptionFromDropdownByNameAndOption(field,
+                            value, MapOfInputNames.getMapOfNames());
+                } else {
+                    mapHelper.sendKeyByNameAndValue(field,
+                            value, MapOfInputNames.getMapOfNames());
                 }
             }
         }
+    }
 
+    public void fillCreateCaseFieldsNextPage(CreateCase createCase, List<Map<String, String>> mapList) {
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            waits.waitForElementVisibility(name);
+            if (value != null) {
+                if (field.equals("Due Date")) {
+                    waits.waitForElementVisibility(dueDate);
+                    dueDate.sendKeys(value);
+                } else if (utils.isDropdown(mapHelper.getWebElementByNameAndMap(field,
+                        MapOfInputNames.getMapOfNames()))) {
+                    mapHelper.selectOptionFromDropdownByNameAndOption(field,
+                            value, MapOfInputNames.getMapOfNames());
+                } else {
+                    mapHelper.sendKeyByNameAndValue(field,
+                            value, MapOfInputNames.getMapOfNames());
+                }
+            }
+        }
     }
 }

@@ -2,6 +2,7 @@ package com.netreveal.pages.workflows.alertsWorkflows;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -16,7 +17,7 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
         return new SelectReasonAndCommentPage().get();
     }
 
-    @FindBy(xpath = "//textarea[\'EIM_ReasonAndCommentEdit\']")
+    @FindBy(xpath = "//textarea[contains(@name,\'COMMENT\')]")
     private WebElement commentField;
 
     @FindBy(id = "Save_spanicon")
@@ -25,8 +26,14 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     @FindBy(xpath = "//span[@id = \'screenId\']/a")
     private WebElement screenId;
 
-    @FindBy(xpath = "//select[\'REASON_CODE\']")
+    @FindBy(xpath = "//select[contains(@name,\'REASON_CODE\')]")
     private WebElement reasonsDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,\'PEP_TYPE\')]")
+    private WebElement pepTypeDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,\'PEP_TYPE\')]")
+    private WebElement pepType;
 
     @FindBy(xpath = "//label[text() = \'Stay on this alert\']")
     private WebElement stayOnThisAlertRadioButton;
@@ -34,7 +41,6 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     public void enterCommentAndClickSaveButton(String text) {
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys(text);
-
         waits.waitForElementVisibility(saveButton);
         saveButton.click();
     }
@@ -54,21 +60,50 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
 
     public List<String> getAvailableReasons() {
         waits.waitForElementVisibility(reasonsDropdown);
-
         By xpath = By.xpath("//select[@name = \'REASON_CODE\']//option");
         List<WebElement> listOfWebElements = driver.findElements(xpath);
         List<String> reasonsList = new ArrayList<>();
-
         for (WebElement element : listOfWebElements) {
             reasonsList.add(element.getText());
         }
+        return reasonsList;
+    }
 
+    public List<String> getAvailablePepType() {
+        waits.waitForElementVisibility(reasonsDropdown);
+        By xpath = By.xpath("//select[@name = \'PEP_TYPE\']//option");
+        List<WebElement> listOfWebElements = driver.findElements(xpath);
+        List<String> reasonsList = new ArrayList<>();
+        for (WebElement element : listOfWebElements) {
+            reasonsList.add(element.getText());
+        }
         return reasonsList;
     }
 
     public void selectReason(String reason) {
         waits.waitForElementVisibility(reasonsDropdown);
         utils.selectElementByVisibleText(reasonsDropdown, reason);
+    }
+
+    public void selectPepType(String reason) {
+        waits.waitForElementVisibility(pepTypeDropdown);
+        utils.selectElementByVisibleText(pepTypeDropdown, reason);
+    }
+
+    public void selectCheckboxByLabelList(List<String> stringList) {
+        waits.waitForElementVisibility(reasonsDropdown);
+        for (String label : stringList) {
+            WebElement element = driver.findElement(By.xpath(xpathFactoryForCheckboxByLabel(label)));
+            if (!(element.isSelected())) {
+                element.sendKeys(Keys.SPACE);
+            }
+        }
+    }
+
+    private String xpathFactoryForCheckboxByLabel(String label) {
+        String xpathPrefix = "//td[span[contains(.,\'";
+        String xpathSuffix = "')]]//span/input[contains(@id,\'ReasonComment\')][contains(@id,\'checkbox\')]";
+        return xpathPrefix + label + xpathSuffix;
     }
 
     public void selectStayOnThisAlertOption() {

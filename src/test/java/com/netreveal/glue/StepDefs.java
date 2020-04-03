@@ -13,7 +13,7 @@ import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.User;
 import com.netreveal.support.Utils;
-import com.util.Config;
+import com.netreveal.support.stepDefsHelpers.LoginHelper;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
@@ -24,11 +24,13 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
@@ -46,6 +48,7 @@ public class StepDefs {
     private DatabaseOperations databaseOperations;
     private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
+    private LoginHelper loginHelper = new LoginHelper();
     private LoginPage loginPage;
     private LogoutPage logoutPage;
     private MainMenuPage mainMenuPage;
@@ -71,151 +74,7 @@ public class StepDefs {
 
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
-        switch (userType.toLowerCase()) {
-            case "admin":
-                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                        Config.getUserDataAdminPassword(), 3);
-                break;
-            case "tfinvestigator":
-                loginPage.loginToNetReveal(Config.getUserTFInvestigatorUserName(),
-                        Config.getUserTFInvestigatorPassword(), 3);
-                break;
-            case "tfseniorinvestigator":
-                loginPage.loginToNetReveal(Config.getUserTFSeniorInvestigatorUserName(),
-                        Config.getUserTFSeniorInvestigatorPassword(), 3);
-                break;
-            case "tfsupervisor":
-                loginPage.loginToNetReveal(Config.getUserTFSupervisorUserName(),
-                        Config.getUserTFSupervisorPassword(), 3);
-                break;
-            case "sanpepinvestigator":
-                loginPage.loginToNetReveal(Config.getSanPepInvestigatorUserName(),
-                        Config.getSanPepInvestigatorPassword(), 3);
-                break;
-            case "sanpepseniorinvestigator":
-                loginPage.loginToNetReveal(Config.getSanPepSeniorInvestigatorUserName(),
-                        Config.getSanPepSeniorInvestigatorPassword(), 3);
-                break;
-            case "sanpepsupervisor":
-                loginPage.loginToNetReveal(Config.getSanPepSupervisorUserName(),
-                        Config.getSanPepSupervisorPassword(), 3);
-                break;
-            case "sm_admin":
-                loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
-                        Config.getUserDataSmAdminPassword(), 3);
-                break;
-            case "qatestuser":
-                loginPage.loginToNetReveal(Config.getUserDataQaTestUserUsername(),
-                        Config.getUserDataQaTestUserPassword(), 3);
-                break;
-            case "test_asia_aml_inv":
-                loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlInvUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "test_asia_aml_sup":
-                loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlSupUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "test_asia_cdd_inv":
-                loginPage.loginToNetReveal(Config.getUserDataTestAsiaCddInvUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "test_asia_cdd_sup":
-                loginPage.loginToNetReveal(Config.getUserDataTestAsiaCddSupUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "test_global_admin":
-                loginPage.loginToNetReveal(Config.getUserDataTestGlobalAdminUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "test_asia_user_admin":
-                loginPage.loginToNetReveal(Config.getUserDataTestAsiaUserAdminUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "test_asia_investigator_wlm":
-                loginPage.loginToNetReveal(Config.getUserDataTestAsiaInvestigatorWlmUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "test_asia_wlm_sup":
-                loginPage.loginToNetReveal(Config.getUserDataTestAsiaWlmSupUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "axagcinvasia":
-                loginPage.loginToNetReveal(Config.getUserDataTestAsiaAmlInvUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "axagcgfcc":
-                loginPage.loginToNetReveal(Config.getUserDataTestGlobalAdminUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "testasianuseradmin":
-                loginPage.loginToNetReveal(Config.getUserDataTestAsiaUserAdminUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "axagcuseradmeu":
-                loginPage.loginToNetReveal(Config.getUserDataTestEuropeUserAdminUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "europeconfigadmin":
-                loginPage.loginToNetReveal(Config.getUserDataTestEuropeConfigAdminUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "indonesiainvestigator":
-                loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaAmlInvUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "testinvestigatorwlm":
-                loginPage.loginToNetReveal(Config.getUserDataTestIndonesiaWlmInvUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "amleuropeinv":
-                loginPage.loginToNetReveal(Config.getUserDataTestEuropeAmlInvUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "inveurope":
-                loginPage.loginToNetReveal(Config.getUserDataTestEuropeCddInvUsername(),
-                        Config.getUserDataTestPassword(), 3);
-                break;
-            case "test_coe_analyst":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalystUserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
-                break;
-            case "test_coe_analyst2":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst2UserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
-                break;
-            case "test_coe_analyst3":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst3UserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
-                break;
-            case "test_coe_analyst4":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeAnalyst4UserName(),
-                        Config.getUserDataTestCoeAnalystUserPassword(), 3);
-                break;
-            case "test_coe_investigator":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeInvestigatorUserName(),
-                        Config.getUserDataTestCoeInvestigatorUserPassword(), 3);
-                break;
-            case "test_coe_supervisor_l1":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL1UserName(),
-                        Config.getUserDataTestCoeSupervisorL1UserPassword(), 3);
-                break;
-            case "test_coe_supervisor_l2":
-                loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL2UserName(),
-                        Config.getUserDataTestCoeSupervisorL2UserPassword(), 3);
-                break;
-            case "test_entity_alert_supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
-                        Config.getUserDataTestEntityAlertSupervisorPassword(), 3);
-                break;
-            case "wlmsupervisor":
-                loginPage.loginToNetReveal(Config.getWlmSupervisorUserName(),
-                        Config.getWlmSupervisorPassword(), 3);
-                break;
-            default:
-                System.out.println("Enter the correct user type: [admin, investigator] " + userType);
-                break;
-        }
+        loginHelper.loginAsUser(userType,loginPage);
     }
 
     @When("^I am on Main Menu$")
@@ -960,11 +819,10 @@ public class StepDefs {
     }
 
     @Then("^I assert that Reason dropdown contains only following options on Select Reason and Comment page:$")
-    public void iAssertThatReasonDropdownContainsOnlyFollowingOptionsOnSelectReasonAndCommentPage(DataTable dataTable) {
+    public void iAssertThatReasonDropdownContainsOnlyFollowingOptionsOnSelectReasonAndCommentPage(List<String> list) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
-        List<String> listOfExpectedReasons = dataTable.asList(String.class);
-        assertThat(selectReasonAndCommentPage.getAvailableReasons()).isEqualTo(listOfExpectedReasons);
-        assertThat(selectReasonAndCommentPage.getAvailableReasons().size()).isEqualTo(listOfExpectedReasons.size());
+        assertThat(selectReasonAndCommentPage.getAvailableReasons()).isEqualTo(list);
+        assertThat(selectReasonAndCommentPage.getAvailableReasons().size()).isEqualTo(list.size());
     }
 
     @When("^I select Reason \"(.*)\" on Select Reason and Comment page$")
@@ -1031,5 +889,52 @@ public class StepDefs {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         List<String> listOfExpectedReasons = dataTable.asList(String.class);
         assertThat(selectReasonAndCommentPage.getAvailableReasons()).containsAtLeastElementsIn(listOfExpectedReasons);
+    }
+
+    @Then("^I assert that fields \"(.*)\" are displayed in Audit Log$")
+    public void iAssertThatFieldsAreDisplayedInAuditLog(String fields) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        List<String> listOfAuditLogColumns = new ArrayList<>();
+        for (String value : fields.split(",")) {
+            listOfAuditLogColumns.add(value.trim());
+        }
+        assertWithMessage("The list of Audit Log - columns is incorrect")
+                .that(alertAuditLogPage.getListOfVisibleColumns())
+                .containsExactlyElementsIn(listOfAuditLogColumns);
+    }
+
+    @Then("^I check is export button is displayed on Alert Log$")
+    public void iCheckIsExportButtonIsDisplayedOnAlertLog() {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.isExportToCSVButton()).isTrue();
+    }
+
+    @Then("^I verify that the PEP Type dropdown has the following values on Select Reason and Comment page:$")
+    public void iVerifyThatThePEPTypeDropdownInActionCommentSectionHasTheFollowingValues(List<String> list) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        assertThat(selectReasonAndCommentPage.getAvailablePepType()).containsAtLeastElementsIn(list);
+        assertThat(selectReasonAndCommentPage.getAvailablePepType().size()).isAtLeast(list.size());
+    }
+
+    @Then("^I select \"([^\"]*)\" PEP Type from dropdown on Select Reason and Comment page$")
+    public void iSelectPEPTypeFromDropdownOnSelectReasonAndCommentPage(String option) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectPepType(option);
+    }
+
+    @When("^I select the following Sanctions & PEP flags in the Action Comment Section:$")
+    public void iSelectTheFollowingSanctionsPEPFlagsInTheActionCommentSection(List<String> list) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectCheckboxByLabelList(list);
+    }
+
+    @When("^I provide data and execute Create New Case workflow next Page:$")
+    public void iProvideDataAndExecuteCreateNewCaseWorkflowNextPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFieldsNextPage(simpleSupport.getCreateCase(), list);
+        createCasePage.clickSaveButton();
     }
 }

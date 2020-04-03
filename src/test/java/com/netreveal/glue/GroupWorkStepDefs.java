@@ -583,17 +583,18 @@ public class GroupWorkStepDefs {
         List<String> listOfMassActions = Stream.of(massActions.split(",")).collect(Collectors.toList());
         assertWithMessage("The list of Actions on the WLM - Batch actions page are incorrect")
                 .that(listOfMassActions)
-                .containsExactlyElementsIn(alertDetailsPage.getListOfActionsFromDropdown());
-
+                .containsExactlyElementsIn(alertDetailsPage.getListOfActions());
     }
 
     @Then("^I verify the following fields in Sanctions & PEP Alert Management Tab:$")
     public void iVerifyTheFollowingFieldsInSanctionsPEPAlertManagementTab(DataTable dataTable) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         List<Map<String, String>> alertManagementTabList = dataTable.asMaps(String.class, String.class);
-        assertWithMessage("Value in one of the fields is different")
-                .that(alertDetailsPage.getValuesFromAlertManagementTab())
-                .containsExactlyElementsIn(alertDetailsPage.getUserExpectedValuesList(alertManagementTabList));
+        simpleSupport = new SimpleSupport();
+        List<String> valueList = simpleSupport.getUserExpectedValuesList(alertManagementTabList, "value");
+        assertWithMessage("Value in one or more of the fields is different")
+                .that(alertDetailsPage.getListOfValuesByLabels(valueList,"value"))
+                .containsExactlyElementsIn(alertManagementTabList);
     }
 
     @When("^I select key action \"(.*)\" on Alert Details Page$")
@@ -612,8 +613,8 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @Given("^I open Watch list Manager View o n all Alerts Page$")
-    public void iOpenWatchListManagerViewONAllAlertsPage() {
+    @Given("^I open Watch list Manager View on all Alerts Page$")
+    public void iOpenWatchListManagerViewOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeView("Watch List Manager");
     }
@@ -638,5 +639,33 @@ public class GroupWorkStepDefs {
         assertWithMessage("The list of Mass Actions on the WLM - Batch actions page are incorrect")
                 .that(listOfMassActions)
                 .containsExactlyElementsIn(allAlertsPage.getListOfMassActionsFromDropdown());
+    }
+
+    @Then("^I verify the following fields are visible in Sanctions & PEP Alert Management Tab:$")
+    public void iVerifyTheFollowingFieldsAreVisibleInSanctionsPEPAlertManagementTab(List<String> list) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertWithMessage("The label in Alert Management Tab is incorrect")
+                .that(list)
+                .containsExactlyElementsIn(alertDetailsPage.getValuesOrLabelsFromAlertManagementTab("label"));
+    }
+
+    @Then("^The Key Action Buttons not present on the Alert Details page: \"(.*)\"$")
+    public void theKeyActionButtonsNotPresentOnTheAlertDetailsPage(String list) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<String> listOfMassActions = Stream.of(list.split(",")).collect(Collectors.toList());
+        assertWithMessage("The list of Actions on the WLM - Batch actions page are incorrect")
+                .that(listOfMassActions)
+                .containsNoneIn(alertDetailsPage.getListOfActions());
+    }
+
+    @Then("^I verify the following fields in Main KYC/CDD Risk Factors Section:$")
+    public void iVerifyTheFollowingFieldsInMainKtcCddRiskFactorsSection(DataTable dataTable) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<Map<String, String>> alertManagementTabList = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        List<String> valueList = simpleSupport.getUserExpectedValuesList(alertManagementTabList, "field");
+        assertWithMessage("Value in one or more of the fields is different")
+                .that(alertDetailsPage.getListOfCddKyc(valueList,"value"))
+                .containsExactlyElementsIn(alertManagementTabList);
     }
 }

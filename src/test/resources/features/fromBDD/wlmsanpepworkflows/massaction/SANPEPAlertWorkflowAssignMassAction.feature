@@ -1,4 +1,6 @@
-@WLMSANPEPAlertWorkflowMassAction @WLMSANPEPAlertWorkflowAssign @NowTesting
+@NetRevealAxaUs
+@WLMSANPEPAlertWorkflowMassAction
+@WLMSANPEPAlertWorkflowAssign
 
 Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
   As a WLM User
@@ -20,7 +22,7 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
       | Alert Source    | Batch                  |
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
-    And I open Watch list Manager View o n all Alerts Page
+    And I open Watch list Manager View on all Alerts Page
     And I checked "2" checkbox of the first record listed in Search results on All Alerts Page
     Then I open "Sanctions & PEP" Mass Action window on All Alert Page
     And I verify that Action dropdown in has mass actions: "<MASS_ACTIONS>" on All Alert Page

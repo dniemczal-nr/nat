@@ -2,6 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AlertDetails;
+import com.netreveal.support.ExceptionHelper;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -52,11 +53,8 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//td[span[contains(.,\'Assigned To\')]]//span[contains(@class,\'pairRight\')]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//td[span[contains(.,\'Last Updated By\')]]//span[contains(@class,\'pairRight\')]")
-    private WebElement updatedBy;
-
-    @FindBy(xpath = "//td[span[contains(.,\'Assigned By\')]]//span[contains(@class,\'pairRight\')]")
-    private WebElement assignedBy;
+    @FindBy(xpath = "//td[span[contains(.,\'PEP Type\')]]//span[contains(@class,\'pairRight\')]")
+    private WebElement pepType;
 
     @FindBy(xpath = "//td[@class=\'cell_EIM_AlertUserNameResults\']/a")
     private WebElement firstUserResult;
@@ -143,23 +141,66 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     private List<WebElement> listOfAllActionsLists;
 
     public String getUpdatedByValue() {
-        return updatedBy.getText();
+        return getLabelOrValueByLabelName("Updated By","value");
     }
 
     public String getAssignedToValue() {
-        return assignedTo.getText();
+        return getLabelOrValueByLabelName("Assigned To","value");
     }
 
     public String getAssignedByValue() {
-        return assignedBy.getText();
+        return getLabelOrValueByLabelName("Assigned By","value");
     }
 
-    public List<String> getValuesFromAlertManagementTab() {
+    public List<String> getValuesOrLabelsFromAlertManagementTab(String required) {
+        waits.waitForElementVisibility(assignedTo);
         List<String> listOfAMT = new ArrayList<>();
-        listOfAMT.add(getAssignedByValue());
-        listOfAMT.add(getAssignedToValue());
-        listOfAMT.add(getUpdatedByValue());
+        listOfAMT.add(getLabelOrValueByLabelName("Updated By",required));
+        listOfAMT.add(getLabelOrValueByLabelName("Assigned To",required));
+        listOfAMT.add(getLabelOrValueByLabelName("Assigned By",required));
         return listOfAMT;
+    }
+
+    public List<Map<String,String>> getListOfCddKyc(List<String> labelList,
+                                                            String required) {
+        waits.waitForElementVisibility(pepType);
+        return getListOfValuesByLabels(labelList, required);
+    }
+
+    public List<Map<String,String>> getListOfValuesByLabels(List<String> labelList,
+                                                            String required) {
+        return getListOfMapsLabelOrValueByLabelList(labelList,required);
+    }
+
+    private String getLabelOrValueByLabelName(String labelName,String required) {
+        String xpathPrefix = "//td[span[contains(.,\'";
+        String xpath = "";
+        switch (required) {
+            case "label":
+                xpath = xpathPrefix + labelName
+                        + "\')]]//span[contains(@class,\'pairLeft\')]";
+                break;
+            case "value":
+                xpath = xpathPrefix + labelName
+                        + "\')]]//span[contains(@class,\'pairRight\')]";
+                break;
+            default:
+                ExceptionHelper.wrongTestValueExc(labelName + " or " + required);
+                break;
+        }
+        WebElement element = driver.findElement(By.xpath(xpath));
+        return element.getText().trim();
+    }
+
+    private List<Map<String,String>> getListOfMapsLabelOrValueByLabelList(List<String> labelList,String required) {
+        List<Map<String,String>> mapList = new ArrayList<>();
+        for (String labelName : labelList) {
+            Map<String,String> tempMap = new HashMap<>();
+            tempMap.put("field",labelName);
+            tempMap.put("value",getLabelOrValueByLabelName(labelName,required));
+            mapList.add(tempMap);
+        }
+        return mapList;
     }
 
     public void selectAlertAction(String action) {
@@ -474,38 +515,29 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         return true;
     }
 
-    public List<String> getListOfActionsFromDropdown() {
+    public List<String> getListOfActions() {
         List<String> listOfReasons = new ArrayList<>();
         String reason;
-        waits.waitForElementVisibility(firstKeyAction);
-        for (WebElement elem : listOfAllActionsLists) {
-            reason = elem.getText();
-            if (!reason.isEmpty()) {
-                listOfReasons.add(reason);
+        waits.waitForElementVisibility(keyActionsForm);
+        try {
+            for (WebElement elem : listOfAllActionsLists) {
+                reason = elem.getText();
+                if (!reason.isEmpty()) {
+                    listOfReasons.add(reason);
+                }
             }
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            logger.info("Action are empty or not found");
         }
         return listOfReasons;
     }
 
-    public List<String> getUserExpectedValuesList(List<Map<String, String>> mapList) {
-        List<String> tempList = new ArrayList<>();
-        for (Map<String, String> aList : mapList) {
-            String value = aList.get("value");
-            if (value != null) {
-                tempList.add(value);
-            }
-        }
-        return tempList;
-    }
-
     public void performKeyAction(String keyActionName) {
-        switch (keyActionName) {
-            case "Assign":
-                clickOnKeyAction(keyActionName);
-                break;
-            default:
-                this.logger.info("Bad value been passed for key action parameter");
-                break;
+        List<String> listOfActions = getListOfActions();
+        if (listOfActions.contains(keyActionName)) {
+            clickOnKeyAction(keyActionName);
+        } else {
+            ExceptionHelper.wrongTestValueExc(keyActionName);
         }
     }
 }

@@ -2,10 +2,7 @@ package com.netreveal.support;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class SimpleSupport {
 
@@ -212,6 +209,22 @@ public class SimpleSupport {
                 value = getDateString(new Date());
             }
             alertAuditLog.setValues(field, value);
+        }
+    }
+
+    public List<String> getUserExpectedValuesList(List<Map<String, String>> mapList, String required) {
+        List<String> tempList = new ArrayList<>();
+        if (required.equals("value") || required.equals("field")) {
+            for (Map<String, String> aList : mapList) {
+                String value = aList.get(required);
+                if (value != null) {
+                    tempList.add(value);
+                }
+            }
+            return tempList;
+        } else {
+            ExceptionHelper.wrongTestValueExc(required);
+            return null;
         }
     }
 
