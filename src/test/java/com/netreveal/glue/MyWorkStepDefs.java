@@ -125,4 +125,10 @@ public class MyWorkStepDefs {
         myMinorGroupsPage = MyMinorGroupsPage.initMyMinorGroupsPage();
         assertThat(myMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
+
+    @Then("^I verify the Alert ID is present in the Current Alerts Tab with \"(.*)\" Status and click link$")
+    public void iVerifyTheAlertIDIsPresentInTheCurrentAlertsTabWithStatusAndClickLink(String status ) {
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        myCasesPage.findAndClickOnSavedAlertNumberWithStatus(status);
+    }
 }

@@ -1,9 +1,6 @@
 package com.netreveal.support;
 
-import com.netreveal.support.customExceptions.NavigationItemNotFoundException;
-import com.netreveal.support.customExceptions.NoSuccessPromptException;
-import com.netreveal.support.customExceptions.ValueNotFoundInDropdown;
-import com.netreveal.support.customExceptions.WrongTestValueException;
+import com.netreveal.support.customExceptions.*;
 
 public class ExceptionHelper {
 
@@ -21,6 +18,18 @@ public class ExceptionHelper {
 
     public static void wrongTestValueExc(String text) {
         throw new WrongTestValueException(text);
+    }
+
+    public static void valueNotFoundInList(String text) {
+        throw new ValueNotFoundException(text);
+    }
+
+    public static void valueNotFoundInList() {
+        throw new ValueNotFoundException();
+    }
+
+    public static void entityInStatusNotFoundException(String text) {
+        throw new EntityInStatusNotFoundException(text);
     }
 
 }
