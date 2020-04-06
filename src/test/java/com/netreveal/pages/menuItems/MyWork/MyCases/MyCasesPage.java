@@ -1,7 +1,9 @@
 package com.netreveal.pages.menuItems.myWork.myCases;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ExceptionHelper;
 import com.netreveal.support.MyCases;
+import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -41,6 +43,10 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
 
     @FindBy(id = "EIM_CaseFilter__EIM_SearchMyCaseCreatedOn__FROM")
     private WebElement createdBetweenFrom;
+
+    @FindBy(id = "EIM_CaseEntitiesAlerts_interactiveListTable")
+    private WebElement tableOfEntities;
+
 
     public Boolean checkOpenForColumn(String name) {
         return ageInDaysColumn.getText().equals(name);
@@ -91,6 +97,19 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     public void fillMyAlertsFields(MyCases myCases) {
         waits.waitForElementVisibility(createdBetweenFrom);
         createdBetweenFrom.sendKeys(myCases.getCreateBetweenFrom());
+    }
+
+    public void findAndClickOnSavedAlertNumberWithStatus(String status) {
+        try {
+            waits.waitForElementVisibility(tableOfEntities);
+            ScenarioDataContainer sc = ScenarioDataContainer.getInstance();
+            String value = sc.getValue(ScenarioDataContainer.Property.alertId);
+            WebElement element = driver.findElement(By.xpath("//table[contains(.,\'" + status + "\')]"
+                    + "//a[contains(.,\'" + value + "\')]"));
+            waits.waitForElementToBeClickableAndClick(element);
+        } catch (Exception e) {
+            ExceptionHelper.entityInStatusNotFoundException(status);
+        }
     }
 
     public boolean isDescriptionVisible() {
