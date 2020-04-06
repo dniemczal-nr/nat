@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.ApplicationBuilder;
+package com.netreveal.pages.menuItems.applicationBuilder;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

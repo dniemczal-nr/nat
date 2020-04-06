@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Administration.Authorisation;
+package com.netreveal.pages.menuItems.administration.authorisation;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

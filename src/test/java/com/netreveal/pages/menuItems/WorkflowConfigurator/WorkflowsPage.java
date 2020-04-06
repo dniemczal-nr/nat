@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.WorkflowConfigurator;
+package com.netreveal.pages.menuItems.workflowConfigurator;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

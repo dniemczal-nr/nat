@@ -1,8 +1,8 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
-import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
+import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
+import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.AlertDetailsPage;
 import com.netreveal.pages.other.AlertEntitiesPage;
 import com.netreveal.pages.other.AlertsComparisonPage;

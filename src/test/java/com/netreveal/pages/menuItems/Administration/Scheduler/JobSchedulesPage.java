@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Administration.Scheduler;
+package com.netreveal.pages.menuItems.administration.scheduler;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Cdd.RiskModelAdministration;
+package com.netreveal.pages.menuItems.cdd.riskModelAdministration;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

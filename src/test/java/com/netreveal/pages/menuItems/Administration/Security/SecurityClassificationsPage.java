@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Administration.Security;
+package com.netreveal.pages.menuItems.administration.security;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
