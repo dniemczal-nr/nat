@@ -24,7 +24,7 @@ Feature: Checks if new fields are displayed and tabs connected to transactions a
       | field       | value |
       | Customer ID | %1%   |
     And I select "<Customer Type>" customer from Customer Type dropdown on Customers Page
-    And I click on "1" account id link on Customers
+    And I click on first not locked account id link on Customers
     Then I assert that the screen ID of the page contains: "<Screen ID>"
     When I click view full details on Customers Summary Page
     Then I assert that the screen ID of the page contains: "<Screen ID2>"

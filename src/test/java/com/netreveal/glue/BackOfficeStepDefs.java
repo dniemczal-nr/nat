@@ -200,7 +200,6 @@ public class BackOfficeStepDefs {
         customersPage.openFirstAvailableCustomer();
     }
 
-
     @When("^I select \"(.*)\" tab on Customer Search screen$")
     public void iSelectTabOnCustomerSearchScreen(String tab) {
         customersPage = CustomersPage.initCustomersPage();
@@ -744,5 +743,10 @@ public class BackOfficeStepDefs {
     @Then("^I assert that in Search Results section there is at least one record found on Customers page$")
     public void iAssertThatInSearchResultsSectionThereIsAtLeastOneRecordFoundOnCustomersPage() {
         assertThat(customersPage.getNumberOfRecordsFound()).isGreaterThan(0);
+    }
+
+    @When("^I click on first not locked account id link on Customers$")
+    public void iClickOnFirstNotLockedAccountIdLinkOnCustomers() {
+        customersPage.openDetailsOfFirstNotLockedCustomer();
     }
 }
