@@ -24,7 +24,7 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
     private WebElement caseIdentifer;
 
-    @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseName")
+    @FindBy(xpath = "//input[contains(@name,\'CASE_NAME\')]")
     private WebElement caseName;
 
     @FindBy(id = "EIM__SearchCase_Search__STATUS_ID")
@@ -66,7 +66,7 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     @FindBy(xpath = "//a[contains(@id, 'SearchCases_LinkedTo')]")
     private WebElement linkedToLabel;
 
-    @FindBy(id = "Search")
+    @FindBy(xpath = "//a[contains(@role,'button')][contains(.,\'Search\')]")
     private WebElement searchButton;
 
     @FindBy(xpath = "//div[contains(@id, 'AlertsSearchResults_interactiveListTable_processing')]")
@@ -92,7 +92,7 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     }
 
     public void fillSearchCaseFields(SearchCase searchCase, List<Map<String, String>> mapList) {
-        expandLinkedToLabel();
+        //expandLinkedToLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
