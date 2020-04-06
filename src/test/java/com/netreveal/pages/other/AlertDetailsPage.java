@@ -537,7 +537,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         if (listOfActions.contains(keyActionName)) {
             clickOnKeyAction(keyActionName);
         } else {
-            ExceptionHelper.wrongTestValueExc(keyActionName);
+            ExceptionHelper.wrongTestValueExc(getListOfActions().toString());
         }
     }
 }
