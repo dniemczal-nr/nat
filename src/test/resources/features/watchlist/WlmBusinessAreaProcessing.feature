@@ -21,13 +21,13 @@ Feature: To process WLM alerts by Business Area Processing
     When I click Process! button on Business Area Processing Confirmation page
     Then I assert that the screen ID of the page contains: "sys_wlm_screen_BusinessAreaProcessing_succeeded"
     Then I assert that workflow action is completed successfully on Business Area Processing Succeeded page
-    And I wait until "<BATCH NAME>" is no longer processing on database
+    And I wait until "<BATCH NAME>" is no longer processing on Business Area Processing Succeeded page and database
     And I assert that Number of Records for "<BATCH NAME>" is greater than "0" on Business Area Processing Succeeded page
     And I assert that Alerting Records for "<BATCH NAME>" is at least "0" on Business Area Processing Succeeded page
     And I log out
     Examples:
-     | BATCH NAME    | BUSINESS AREA DROPDOWN      |
-     | AT_testing12  | Subjects Delta Screening    |
-     | AT_testingCH2 | Subjects Delta Screening CH |
-     | AT_testingES2 | Subjects Delta Screening ES |
-     | AT_testingFR2 | Subjects Delta Screening FR |
+     | BATCH NAME   | BUSINESS AREA DROPDOWN      |
+     | AT_testingES | Subjects Delta Screening ES |
+     | AT_testingFR | Subjects Delta Screening FR |
+     | AT_testingIT | Subjects Delta Screening IT |
+     | AT_testingID | Subjects Delta Screening ID |

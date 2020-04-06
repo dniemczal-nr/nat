@@ -73,16 +73,12 @@ public class WatchlistManagerStepDefs {
         assertThat(databaseOperations.getBatchProcessingStatus()).isEmpty();
     }
 
-    @When("^I wait until \"(.*)\" is no longer processing on database$")
-    public void iWaitUntilIsNoLongerProcessingOnDatabase(String batchName) throws SQLException, InterruptedException {
+    @When("^I wait until \"(.*)\" is no longer processing on Business Area Processing Succeeded page and database$")
+    public void iWaitUntilIsNoLongerProcessingOnBusinessAreaProcessingSucceededPageAndDatabase(String batchName)
+            throws SQLException, InterruptedException {
+        businessAreaProcessingPage = BusinessAreaProcessingPage.initBusinessAreaProcessingPage();
         databaseOperations = new DatabaseOperations();
-        int counter = 0;
-        while (!databaseOperations.waitUntilProcessingIsOver(batchName).isEmpty()) {
-            if (counter == 10) {
-                break;
-            } else {
-                counter++;
-            }
-        }
+        businessAreaProcessingPage.waitUntilEndTimeIsVisible(batchName);
+        assertThat(databaseOperations.waitUntilProcessingIsOver(batchName)).isNotEmpty();
     }
 }

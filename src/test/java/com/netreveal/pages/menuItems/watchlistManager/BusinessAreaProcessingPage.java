@@ -57,9 +57,23 @@ public class BusinessAreaProcessingPage extends CommonNetRevealPage<BusinessArea
 
     public int getAlertingRecordsValueForSelectedBatch(String batchName) {
         clickRefreshButton();
-        By xpath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::"
+        By fieldAlertingRecords = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::"
                 + "tr/td[contains(@class, 'fieldAlertingRecords')]/span");
-        waits.waitForElementVisibility(xpath);
-        return Integer.parseInt(driver.findElement(xpath).getText().replace(",", ""));
+        waits.waitForElementVisibility(fieldAlertingRecords);
+        return Integer.parseInt(driver.findElement(fieldAlertingRecords).getText().replace(",", ""));
+    }
+
+    public void waitUntilEndTimeIsVisible(String batchName) throws InterruptedException {
+        By endTimePath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::"
+                + "tr/td[contains(@class, 'cell_fieldEndTime')]/span");
+        WebElement endTimeElement = driver.findElement(endTimePath);
+        waits.waitForElementVisibility(endTimeElement);
+        int timeout = 60000;
+        int timestamp = 0;
+        while (endTimeElement.getText().equals("&nbsp;") && timestamp < 600000) {
+            waits.waitForElementVisibility(endTimeElement, timeout);
+            timestamp += timeout;
+            clickRefreshButton();
+        }
     }
 }
