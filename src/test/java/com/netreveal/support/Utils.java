@@ -21,12 +21,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -38,6 +32,12 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -442,10 +442,19 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void maximiseSection(WebElement section) {
-        WebElement minmaxButton = section.findElement(By.className("minMaxButton"));
-        waits.waitForElementToBeClickable(minmaxButton);
-        if (minmaxButton.getAttribute("title").equals("Maximise")) {
-            minmaxButton.click();
+        WebElement minMaxButton = section.findElement(By.className("minMaxButton"));
+        waits.waitForElementToBeClickable(minMaxButton);
+        if (minMaxButton.getAttribute("title").equals("Maximise")) {
+            minMaxButton.click();
+        }
+    }
+
+    public void waitForTableProcessingToFinish() {
+        String tableProcessing = ".//div[contains(@class, \"dataTables_processing\")]";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing));
+            waits.waitForElementInvisibility(By.xpath(tableProcessing));
+        } catch (Exception ignored) {
         }
     }
 
@@ -468,5 +477,6 @@ public class Utils extends BasePage<Utils> {
         } else if (currentSortOrder.contains("descending") && order.contains("asc")) {
             driver.findElement(By.xpath(columnLabelXpath + columnLabel + "']")).click();
         }
+        waitForTableProcessingToFinish();
     }
 }

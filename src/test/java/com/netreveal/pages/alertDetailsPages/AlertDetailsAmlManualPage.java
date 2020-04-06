@@ -8,19 +8,10 @@ import java.util.List;
 
 public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlManualPage> {
 
-    @FindBy(xpath = "//div[contains(@class, \"success\")]")
-    private WebElement successLabel;
-
-    @FindBy(xpath = "//span[contains(@class, \"pairRight fieldspan_AML__AlertIdentifier_RO\")]")
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
     private WebElement alertsId;
 
-    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
-    private WebElement toolbarCreateNewCaseButton;
-
-    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
-    private WebElement toolbarMyCases;
-
-    @FindBy(xpath = "//div[contains(@id,\"SectionAML__ManualAlertDetails\")])")
+    @FindBy(xpath = "//div[contains(@id,\"outerSectionAML\")][contains(@id,\"ManualAlertDetails\")]")
     private WebElement manualAlertDetailsSection;
 
     @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__Status\")]")
@@ -29,11 +20,32 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__AssignedTo\")]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//a[contains(@id,\"AML__PeopleAndDates_RO\")]")
+    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
     private WebElement peopleAndDatesDivider;
 
     @FindBy(id = "outerSectionEIM_AlertKeyAction")
     private WebElement keyActionSection;
+
+    @FindBy(xpath = "//a[contains(@id, \"Notes\")][contains(@id, \"tab\")]")
+    private WebElement notesTab;
+
+    @FindBy(xpath = "//span[contains(@id,\"Notes\")][contains(@id,\"AddNote\")]")
+    private WebElement addNoteIcon;
+
+    @FindBy(xpath = "//textarea[contains(@id,\"Note\")][contains(@id,\"AddNote\")]")
+    private WebElement addNotePopupText;
+
+    @FindBy(xpath = "//span[contains(@id,\"Note\")][text()=\"Save\"]")
+    private WebElement saveNoteButton;
+
+    @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
+    private WebElement notesTable;
+
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
+    private WebElement toolbarCreateNewCaseButton;
+
+    @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
+    private WebElement toolbarMyCases;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -42,7 +54,7 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     }
 
     public boolean verifyAlertCreatedSuccessfully() {
-        return alertsId.getText().startsWith("A") && successLabel.getText().matches(succesLabelCorrect);
+        return alertsId.getText().startsWith("A") && getSuccess().getText().matches(succesLabelCorrect);
     }
 
     private void openManualAlertDetailsSection() {

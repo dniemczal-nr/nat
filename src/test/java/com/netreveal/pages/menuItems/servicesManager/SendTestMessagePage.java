@@ -30,7 +30,7 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         return new SendTestMessagePage().get();
     }
 
-    @FindBy(id = "acq_send_realtime_message_section__acq_message_text")
+    @FindBy(xpath = "//textarea[@name=\"MESSAGE_TEXT\"]")
     private WebElement messageTextField;
 
     @FindBy(id = "Send_spanicon")

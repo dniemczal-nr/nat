@@ -15,92 +15,86 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return new AlertDetailsWlmSwiftPage().get();
     }
 
-    @FindBy(id = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt_1")
+    @FindBy(id = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt")
     private WebElement topKeyActionSection;
 
-    @FindBy(id = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt_1_1")
+    @FindBy(id = "outerSectionWLM_RTAlertDetails_KeyActions_EimInt_1")
     private WebElement bottomKeyActionSection;
 
-    @FindBy(id = "outerSectionWLM_AlertDetailsMessageDetails_EimInt_v46_1")
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MessageDetails\")]")
     private WebElement alertDetailsSection;
 
-    @FindBy(id = "WLM_AlertDetailsSWIFT_EimInt_v46_1tab")
+    @FindBy(xpath = "//a[contains(@id,\"AlertDetailsSWIFT\")][contains(@id,\"tab\")]")
     private WebElement alertDetailsTab;
 
-    @FindBy(xpath = "//div[@id=\"WLM_AlertDetailsSWIFT_EimInt_v46_1\"]"
-            + "//div[(contains(@id, 'sectionContent-section'))]//tr[1]/td[1]/span[2]")
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AlertID\")]")
     private WebElement alertsId;
 
-    @FindBy(xpath = "//div[@id=\"WLM_AlertDetailsSWIFT_EimInt_v46_1\"]"
-            + "//div[(contains(@id, 'sectionContent-section'))]//tr[7]/td[1]/span[2]")
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//div[@id=\"WLM_AlertDetailsSWIFT_EimInt_v46_1\"]"
-            + "//div[(contains(@id, 'sectionContent-section'))]//tr[2]/td[1]/span[2]")
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
     private WebElement alertsStatus;
 
-    @FindBy(id = "WLM_AlertNotes_EimInt_v46_1tab")
+    @FindBy(xpath = "//a[contains(@id, \"Notes\")][contains(@id, \"tab\")]")
     private WebElement notesTab;
 
-    @FindBy(id = "WLM_AlertNotes_EimInt_v46_1WLM_Alert_AddNoteBtn_EimInt_v46_110_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"Notes\")][contains(@id,\"AddNote\")]")
     private WebElement addNoteIcon;
 
-    @FindBy(id = "WLM__Alert_AddNote_EimInt_v46__WLM__Alert_AddNote_Note")
+    @FindBy(xpath = "//textarea[contains(@id,\"Note\")][contains(@id,\"AddNote\")]")
     private WebElement addNotePopupText;
 
-    @FindBy(id = "WLM__Alert_AddNote_EimInt_v46WLM__Alert_AddNote_Save_EimInt_v4610_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"Note\")][text()=\"Save\"]")
     private WebElement saveNoteButton;
 
-    @FindBy(xpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_1_listTable\"]//tbody")
+    @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
     private WebElement notesTable;
+
+    @FindBy(xpath = "//table[contains(@id,\"RelatedAlerts\")]//tbody")
+    private WebElement relatedAlertsTable;
+
+    @FindBy(xpath = "//table[contains(@id,\"AllMatches\")]//tbody")
+    private WebElement allMatchesTable;
+
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"AllMatches\")]")
+    private WebElement allMatchesSection;
+
+    @FindBy(xpath = "//a[contains(@id,\"AllMatches\")][contains(@id,\"tab\")]")
+    private WebElement allMatchesTab;
+
+    @FindBy(xpath = "//a[contains(@id,\"AuditLog\")][contains(@id,\"tab\")]")
+    private WebElement auditLogTab;
+
+    @FindBy(xpath = "//table[contains(@id,\"AuditLog\")]//tbody")
+    private WebElement auditLogTable;
+
+    @FindBy(id = "WLM_AllMatchesOutcome_Popup")
+    private WebElement outcomeSection;
+
+    @FindBy(xpath = "//textarea[contains(@id,\"AllMatchesOutcome_Popup\")][contains(@id,\"Outcome_Description\")]")
+    private WebElement outcomeTextBox;
+
+    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Outcome\"]")
+    private WebElement outcomeButton;
+
+    @FindBy(xpath = "//select[@name =\"MATCH_OUTCOME\"]")
+    private WebElement outcomeDropdown;
+
+    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Save\"]")
+    private WebElement outcomeSaveButton;
+
+    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Exclude\"]")
+    private WebElement excludeButton;
+
+    @FindBy(xpath = "//a[contains(@id,\"RelatedAlerts\")][contains(@id,\"tab\")]")
+    private WebElement relatedAlertsTab;
 
     @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1684_button_120_spanicon")
     private WebElement toolbarCreateNewCaseButton;
 
     @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1683_button_150")
     private WebElement toolbarMyCases;
-
-    @FindBy(id = "outerSectionWLM_AllMatchesOutcome_Popup_1_1")
-    private WebElement outcomeSection;
-
-    @FindBy(id = "WLM_AllMatchesOutcome_Popup_1_1__WLM_AllMatchesOutcome_Description_1_1")
-    private WebElement outcomeTextBox;
-
-    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Outcome2_spanicon")
-    private WebElement outcomeButton;
-
-    @FindBy(id = "WLM_AllMatchesOutcome_Popup_1_1__MATCH_OUTCOME")
-    private WebElement outcomeDropdown;
-
-    @FindBy(id = "WLM_AllMatchesOutcome_Popup_1_1WLM_AllMatchesOutcome_Save_1_110_spanicon")
-    private WebElement outcomeSaveButton;
-
-    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Exclude_EimInt_v461_spanicon")
-    private WebElement excludeButton;
-
-    @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_1tab")
-    private WebElement relatedAlertsTab;
-
-    @FindBy(xpath = "//table[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_1_interactiveListTable\"]//tbody")
-    private WebElement relatedAlertsTable;
-
-    @FindBy(xpath = "//table[@id=\"WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable\"]//tbody")
-    private WebElement allMatchesTable;
-
-    @FindBy(id = "outerSectionWLM_AlertDetailsAllMatches_EimInt_v46_1")
-    private WebElement allMatchesSection;
-
-    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_1tab")
-    private WebElement allMatchesTab;
-
-    @FindBy(id = "WLM_AlertAuditLog_EimInt_v46_1tab")
-    private WebElement auditLogTab;
-
-    @FindBy(xpath = "//table[@id=\"WLM_AlertAuditLog_EimInt_v46_1_listTable\"]//tbody")
-    private WebElement auditLogTable;
-
-    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_1_interactiveListTable_processing")
-    private WebElement wlmProcessing;
 
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
@@ -329,13 +323,5 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         maximizeSection("All Matches Section");
         waits.waitForElementVisibility(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")]"));
         return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
-    }
-
-    public void waitForWlmProcessing() {
-        try {
-            waits.waitForElementVisibility(wlmProcessing, 10);
-            waits.waitForElementInvisibility(wlmProcessing);
-        } catch (Exception ignored) {
-        }
     }
 }

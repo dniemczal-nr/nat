@@ -19,6 +19,6 @@ Feature: 11 Send value hardcoded in test via Send Test Message
     And I open menu item: "Services Manager->Send Test Message"
     And I provide any value for Message Text field
     And I send the test message
-    Then The Action completed successfully message is displayed
+    Then The message gets successfully processed
     And I am on Main Menu
     And I log out

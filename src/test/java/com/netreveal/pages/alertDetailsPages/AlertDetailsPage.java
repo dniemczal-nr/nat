@@ -44,8 +44,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         return alertDetailsPage;
     }
 
-    @FindBy(id = "load")
-    private WebElement processingField;
+    @FindBy(xpath = "//div[contains(@class, \"dataTables_processing\")]")
+    private WebElement tableProcessing;
 
     @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
     private WebElement stayOnThisAlert;
@@ -53,7 +53,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
     private WebElement getNextAlert;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"EIM_ReasonAndCommentEdit\")]")
+    @FindBy(xpath = "//textarea[contains(@id,\"ReasonAndComment\")]")
     private WebElement addCommentField;
 
     @FindBy(id = "Save_spanicon")
@@ -93,10 +93,10 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         scenarioDataContainer.putValue(alertStatus, getAlertsStatus());
     }
 
-    void waitForProcessingToFinish() {
+    public void waitForProcessingToFinish() {
         try {
-            waits.waitForElementVisibility(processingField, 5);
-            waits.waitForElementInvisibility(processingField);
+            waits.waitForElementVisibility(tableProcessing, 5);
+            waits.waitForElementInvisibility(tableProcessing);
         } catch (Exception ignored) {
         }
     }
