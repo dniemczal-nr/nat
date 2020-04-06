@@ -201,4 +201,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         List<WebElement> foundRecords = driver.findElements(xpath);
         return foundRecords.size();
     }
+
+    public void openDetailsOfFirstNotLockedCustomer() {
+        By xpath = By.xpath("(//div[contains(@id, 'CustomersMatching_interactiveListTable')]//tbody//tr[not(.//img)]"
+                + "//td[contains(concat(' ',normalize-space(@class),' '),' CUSTOMER_NAME')]/a)[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
 }

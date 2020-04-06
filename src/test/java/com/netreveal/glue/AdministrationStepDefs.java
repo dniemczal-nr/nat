@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.administration.authentication.CreateUserPage;
+import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
 import com.netreveal.pages.menuItems.administration.queuingAndRouting.ManageSubscribersPage;
 import com.netreveal.pages.other.UserDetailsPage;
 import com.netreveal.support.SimpleSupport;
@@ -13,7 +14,6 @@ import org.apache.logging.log4j.Logger;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -26,17 +26,18 @@ public class AdministrationStepDefs {
     private ManageSubscribersPage manageSubscribersPage;
     private SimpleSupport simpleSupport;
     private UserDetailsPage userDetailsPage;
+    private UsersPage usersPage;
 
     @When("^I fill and submit fields \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\", \"(.*)\" on Create User page$")
     public void iFillAndSubmitFieldsOnCreateUserPage(
             String username, String password, String confirmPassword, String firstName, String lastName,
             String homePageNo) {
-        Map<String, String> map = Stream.of(new String[][] {
-                { "Username", username },
-                { "Password", password },
-                { "Confirm Password", confirmPassword },
-                { "First Name", firstName },
-                { "Last Name", lastName },
+        Map<String, String> map = Stream.of(new String[][]{
+                {"Username", username},
+                {"Password", password},
+                {"Confirm Password", confirmPassword},
+                {"First Name", firstName},
+                {"Last Name", lastName},
         }).collect(Collectors.toMap(data -> data[0], data -> data[1]));
         simpleSupport = new SimpleSupport();
         simpleSupport.setUser(map);
@@ -57,6 +58,7 @@ public class AdministrationStepDefs {
 
     @When("^I go to tab with label \"(.*)\" on User Details page$")
     public void iGoToTabWithLabelOnUserDetailsPage(String tabName) {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
         userDetailsPage.goToTab(tabName);
     }
 
@@ -96,5 +98,22 @@ public class AdministrationStepDefs {
         } else {
             logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
+    }
+
+    @When("^I search and select \"(.*)\" on Users page$")
+    public void iSearchAndSelectOnUsersPage(String username) {
+        usersPage = UsersPage.initUserPage();
+        usersPage.searchUserByLogin(username);
+    }
+
+    @When("^I set user using \"(.*)\", \"(.*)\", \"(.*)\" fields$")
+    public void iSetUserUsingFields(String username, String firstName, String lastName) {
+        Map<String, String> map = Stream.of(new String[][]{
+                {"Username", username},
+                {"First Name", firstName},
+                {"Last Name", lastName},
+        }).collect(Collectors.toMap(data -> data[0], data -> data[1]));
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUser(map);
     }
 }
