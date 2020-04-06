@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.MyWork.MyDelegatedTasks;
+package com.netreveal.pages.menuItems.myWork.myDelegatedTasks;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

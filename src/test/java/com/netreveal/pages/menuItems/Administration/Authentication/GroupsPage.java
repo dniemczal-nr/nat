@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Administration.Authentication;
+package com.netreveal.pages.menuItems.administration.authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;

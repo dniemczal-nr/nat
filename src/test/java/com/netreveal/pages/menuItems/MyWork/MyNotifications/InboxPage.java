@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.MyWork.MyNotifications;
+package com.netreveal.pages.menuItems.myWork.myNotifications;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

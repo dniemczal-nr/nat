@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.GroupWork;
+package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllAlerts;

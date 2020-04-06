@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.CommandAndControl;
+package com.netreveal.pages.menuItems.commandAndControl;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

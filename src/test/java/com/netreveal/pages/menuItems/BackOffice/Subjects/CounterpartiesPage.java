@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.BackOffice.Subjects;
+package com.netreveal.pages.menuItems.backOffice.subjects;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;

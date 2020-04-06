@@ -1,6 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.menuItems.CommandAndControl.ReportBuilderSavedReportsPage;
+import com.netreveal.pages.menuItems.commandAndControl.ReportBuilderSavedReportsPage;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 

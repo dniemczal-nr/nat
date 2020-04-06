@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Administration.Auditing;
+package com.netreveal.pages.menuItems.administration.auditing;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Administration.QueuingAndRouting;
+package com.netreveal.pages.menuItems.administration.queuingAndRouting;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
