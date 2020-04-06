@@ -1,7 +1,7 @@
 @NetRevealAxaUs
 @WLMSANPEPAlertWorkflowSingleAction
 @WLMSANPEPAlertWorkflowInfoReceived
-@NowTesting
+
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
   I want to be able to perform the Single workflow action on Sanctions & PEP Alerts
@@ -50,5 +50,4 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
 
     Examples:
       | USER              | USER_VALUE       | INITIAL_STATUS         | NEW_STATUS | USER_ACTION   | ENABLED_KEY_ACTIONS                                                                  |
-      | admin             | System User      | Awaiting Information   | Referred   | Info Received | Assign,Confirm,Disprove,Match,Info Received                                                 |
-#      | wlmsupervisor     | Awaiting Information   | Assign,Confirm,Disprove,Match,Info Received                                          |
+      | admin             | System User      | Awaiting Information   | Referred   | Info Received | Assign,Confirm,Disprove,Match,Info Received                                          |

@@ -9,7 +9,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
 
   Background:
     Given I open NetReveal Environment
-#need to be tested when linked alert is available
+
   Scenario Outline: WLM SAN & PEP Alert Workflow Action=UNLINK; TC-438639
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
@@ -21,11 +21,10 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Alert Source    | Batch                  |
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
-    #      | Subject         | Customer               |
+      | Subject         | Customer               |
     And I open first available alert
     Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
-    And I search and select user "<USER_VALUE>" on Assign Alert workflow
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Creation of a specific Case  |
       | Irrelevant regroupment       |
@@ -45,12 +44,10 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | field         | value                       |
       | Action        | <USER_ACTION>               |
       | Performed By  | <USER_VALUE>                |
-      | From Status   | <INITIAL_STATUS>            |
       | To Status     | Suspected                   |
       | Reason        | Creation of a specific Case |
     And I am logging out
 
     Examples:
       | USER              | USER_VALUE       | USER_ACTION | INITIAL_STATUS         | ENABLED_KEY_ACTIONS                                     |
-      | wlminvestigator   | wlm investigator | Unlink      | Linked                 | Unlink                                                  |
-      | wlmsupervisor     | wlm supervisor   | Unlink      | Linked                 | Assign,Unlink                                           |
+      | admin             | System User      | Unlink      | Linked                 | Assign,Unlink                                           |
