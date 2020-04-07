@@ -1,7 +1,7 @@
 @NetRevealAxaUs
 @WLMSANPEPAlertWorkflowSingleAction
 @WLMSANPEPAlertWorkflowLinkToExistingCase
-@NowTesting
+
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
   I want to be able to perform the Single workflow action on Sanctions & PEP Alerts
@@ -73,5 +73,3 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     Examples:
       | USER              | USER_VALUE  | INITIAL_STATUS  | NEW_STATUS | USER_ACTION           | ENABLED_KEY_ACTIONS                                                                              |
       | admin             | System User | Suspected       | Linked     | Link to Existing Case | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case              |
-#      | wlmsupervisor     | Suspected              | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case              |
-#      | wlmsupervisor     | Reopened               | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case  |
