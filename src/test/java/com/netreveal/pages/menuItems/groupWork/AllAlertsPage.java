@@ -145,8 +145,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "and contains(normalize-space(text()), 'CFG-20009 - Workflow action completed.')]")
     private WebElement workflowActionSuccess;
 
-    @FindBy(id = "INS_AlertsSearchResultsAXA_GC_Alert_Compare9")
+    @FindBy(xpath = "//span[contains(@id, 'Alert_Compare')]")
     private WebElement compareButton;
+
     @FindBy(xpath = "//tr[1]/descendant::td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')]")
     private WebElement statusOfAlertFromFirstRow;
 

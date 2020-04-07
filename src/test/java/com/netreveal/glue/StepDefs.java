@@ -742,12 +742,6 @@ public class StepDefs {
         wlmAlertDetailsPage.clickReopenButton();
     }
 
-    @When("^I click button with label Create New Case on All Cases page$")
-    public void iClickButtonWithLabelOnAllCasesPage() {
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.clickCreateNewButton();
-    }
-
     @Then("^I assert that workflow action is completed successfully on Case Details page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCaseDetailsPage() {
         wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
@@ -820,21 +814,6 @@ public class StepDefs {
     @Then("^I assert that Key Actions section has option Unlink on WLM Alert Details page$")
     public void iAssertThatKeyActionsSectionHasOptionUnlinkOnWlmAlertDetailsPage() {
         assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isTrue();
-    }
-
-    @When("^I provide and submit a search criteria on All Cases page:$")
-    public void iProvideAndSubmitASearchCriteriaOnAllCasesPage(DataTable dataTable) throws Exception {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setAllCases(list);
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
-        allCasesPage.clickSearch();
-    }
-
-    @When("^I select first case link on All Cases page$")
-    public void iClickOnFirstAlertLinkOnAllCasesPage() {
-        allCasesPage.selectFirstCase();
     }
 
     @Then("^I assert that status of the case is \"(.*)\" on Case Details page$")
@@ -1157,5 +1136,11 @@ public class StepDefs {
     @Then("^I assert that notification with text \"(.*)\" is displayed on WLM Alert Details page$")
     public void iAssertThatNotificationWithTextIsDisplayedOnWlmAlertDetailsPage(String text) {
         assertThat(wlmAlertDetailsPage.getNotificationMessage()).contains(text);
+    }
+
+    @Then("^I assert that Compare button is visible on Home page$")
+    public void iAssertThatCompareButtonIsVisibleOnHomePage() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isCompareButtonVisible()).isTrue();
     }
 }

@@ -9,7 +9,7 @@
 @TestCaseId:TESTAUTOAI-451
 @AXAGC-1208
 
-Feature: Tests alert comparison button visibility on All Alerts page
+Feature: Tests alert comparison button visibility on Home page
 
   Background:
     Given I open NetReveal Environment
@@ -17,10 +17,7 @@ Feature: Tests alert comparison button visibility on All Alerts page
   @AXAGC-Smoke
   Scenario Outline: Check if compare button is visible for user
     When I log into NetReveal as "<USER>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    And I assert that Compare button is visible on All Alerts page
+    And I assert that Compare button is visible on Home page
     And I log out
 
     Examples:

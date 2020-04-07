@@ -25,6 +25,9 @@ public class BusinessAreaProcessingPage extends CommonNetRevealPage<BusinessArea
     @FindBy(xpath = "//div[contains(@class, 'success')]")
     private WebElement successLabel;
 
+    @FindBy(xpath = "//div[@id = 'sectionBusinessAreaProcessing_succeeded']")
+    private WebElement sectionBusinessAreaProcessing;
+
     public void selectBusinessAreaOption(String businessAreaOption) {
         waits.waitForElementVisibility(businessAreaDropdown);
         utils.selectElementByVisibleText(businessAreaDropdown, businessAreaOption);
@@ -64,13 +67,18 @@ public class BusinessAreaProcessingPage extends CommonNetRevealPage<BusinessArea
     }
 
     public void waitUntilEndTimeIsVisible(String batchName) throws InterruptedException {
+        clickRefreshButton();
+        waits.waitForElementVisibility(sectionBusinessAreaProcessing);
+
         By endTimePath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::"
                 + "tr/td[contains(@class, 'cell_fieldEndTime')]/span");
         WebElement endTimeElement = driver.findElement(endTimePath);
         waits.waitForElementVisibility(endTimeElement);
+
         int timeout = 60000;
         int timestamp = 0;
         while (endTimeElement.getText().equals("&nbsp;") && timestamp < 600000) {
+            waits.waitForElementVisibility(sectionBusinessAreaProcessing);
             waits.waitForElementVisibility(endTimeElement, timeout);
             timestamp += timeout;
             clickRefreshButton();
