@@ -13,51 +13,43 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return new AlertDetailsAmlPage().get();
     }
 
-    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_AML_"
-            + "SMAlertDetDetailsReasonTimePeriod_filterCell_0")
+    @FindBy(xpath = "//input[contains(@title,\"Time Period\")]")
     private WebElement timePeriodFilter;
 
-    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_processing")
-    private WebElement alertDetailsTableProcessing;
-
-    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_AML_SMAlertDetDetailsScenarioName_filterCell_0")
+    @FindBy(xpath = "//input[contains(@title,\"Scenario Name\")]")
     private WebElement scenarioNameFilter;
 
-    @FindBy(id = "AML__SMAlertDetectionDetails_v45_interactiveListTable_EIM_AlertAccountsrcID_filterCell_0")
+    @FindBy(xpath = "//input[contains(@title,\"Account ID\")]")
     private WebElement accountIdFilter;
 
-    @FindBy(xpath = "//td[contains(@class,\"REASON_TIME_PERIOD\")][1]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_TIME_PERIOD\")]")
     private WebElement firstMatchingTimePeriod;
 
-    @FindBy(xpath = "//td[contains(@class,\"REASON_NAME\")][1]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_NAME\")]")
     private WebElement firstMatchingScenarioName;
 
-    @FindBy(xpath = "//td[contains(@class,\"ACCOUNT_SOURCE_REF_ID\")][1]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"ACCOUNT_SOURCE_REF_ID\")]")
     private WebElement firstMatchingAccountId;
 
-    @FindBy(xpath = "//td[contains(@class,\"TRANSACTIONS\")][1]//a")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"TRANSACTIONS\")]//a")
     private WebElement firstMatchingContributingTransactionsView;
 
-    @FindBy(id = "AML_Alert_ContributingTransactions_interactiveListTable_processing")
-    private WebElement contributingTransactionsTableProcessing;
-
-    @FindBy(xpath = "//td[contains(@class,\"SOURCE_TXN_NUM\")][1]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"SOURCE_TXN_NUM\")]")
     private WebElement firstMatchingIdFromContributingTransactions;
 
-    @FindBy(xpath = "//td[contains(@class,\"LINK_TYPE\")][1]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"LINK_TYPE\")]")
     private WebElement firstMatchingLinkedAsFromContributingTransactions;
 
-    @FindBy(xpath = "//td[contains(@class,\"UNLINK_IMG_SRC_IMG\")][1]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"UNLINK_IMG_SRC_IMG\")]")
     private WebElement firstMatchingUnlinkFromContributingTransactions;
 
-    @FindBy(id = "AML_Alert_ContributingTransactionsEIM__LinkTransactionsToCurrentAlert6_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"LinkTransactionsToCurrentAlert\")]")
     private WebElement linkTransactionsToCurrentAlert;
 
-    @FindBy(id = "imgAML_Alert_ContributingTransactions__EIM_AlertEntity_Unlink__AML_Alert_"
-            + "ContributingTransactionsrow0")
+    @FindBy(xpath = "//img[contains(@id,\"Unlink\")]")
     private WebElement unlinkTransactionFromAlertIcon;
 
-    @FindBy(xpath = "//td[contains(@class,\"check\")][1]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"check\")]")
     private WebElement firstMatchingContributingTransactionsCheckbox;
 
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
@@ -66,44 +58,41 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
 
-    @FindBy(id = "EIM_AlertKeyActiontab")
-    private WebElement keyActionStatus;
-
-    @FindBy(id = "EIM_AlertKeyAction")
+    @FindBy(id = "outerSectionEIM_AlertKeyAction")
     private WebElement keyActionSection;
 
-    @FindBy(xpath = "//a[contains(@id,\"AML__Notes\")][contains(@id,\"tab\")]")
-    private WebElement notesTab;
-
     @FindBy(xpath = "//a[contains(@id,\"AML__SMAlertManagement\")][contains(@id,\"tab\")]")
-    private WebElement alertManagement;
+    private WebElement alertManagementTab;
 
-    @FindBy(xpath = "//span[contains(@id,\"AML__Notes\")][contains(@id,\"AML__AddNote\")]")
-    private WebElement addNoteIcon;
-
-    @FindBy(xpath = "//textarea[contains(@id,\"AML__AddNote_PopUp\")][contains(@id,\"AML__Note_Edit\")]")
-    private WebElement addNotePopupText;
-
-    @FindBy(xpath = "//span[contains(@id,\"AML__AddNote_PopUp\")][contains(@id,\"AddNote_Save\")]")
-    private WebElement saveNoteButton;
-
-    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__AlertIdentifier\")]")
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
     private WebElement alertsId;
 
-    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__Status\")]")
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
     private WebElement alertsStatus;
 
-    @FindBy(xpath = "//span[contains(@class,\"pairRight fieldspan_AML__AssignedTo\")]")
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//a[contains(@id,\"AML__PeopleAndDates_RO\")]")
+    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
     private WebElement peopleAndDatesDivider;
-
-    @FindBy(xpath = "//table[contains(@id,\"AML__Notes\")][contains(@id,\"listTable\")]")
-    private WebElement notesTable;
 
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
     private WebElement tasksButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"Notes\")][contains(@id, \"tab\")]")
+    private WebElement notesTab;
+
+    @FindBy(xpath = "//span[contains(@id,\"Notes\")][contains(@id,\"AddNote\")]")
+    private WebElement addNoteIcon;
+
+    @FindBy(xpath = "//textarea[contains(@id,\"Note\")][contains(@id,\"AddNote\")]")
+    private WebElement addNotePopupText;
+
+    @FindBy(xpath = "//span[contains(@id,\"Note\")][text()=\"Save\"]")
+    private WebElement saveNoteButton;
+
+    @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
+    private WebElement notesTable;
 
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 
@@ -123,13 +112,13 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         waits.waitForElementVisibility(timePeriodFilter);
         timePeriodFilter.clear();
         timePeriodFilter.sendKeys(timePeriod);
-        waits.waitForElementInvisibility(alertDetailsTableProcessing);
+        waitForProcessingToFinish();
         scenarioNameFilter.clear();
         scenarioNameFilter.sendKeys(scenarioName);
-        waits.waitForElementInvisibility(alertDetailsTableProcessing);
+        waitForProcessingToFinish();
         accountIdFilter.clear();
         accountIdFilter.sendKeys(accountId);
-        waits.waitForElementInvisibility(alertDetailsTableProcessing);
+        waitForProcessingToFinish();
     }
 
     public void clickOnTheFirstContributingTransactionsView() {
@@ -137,19 +126,19 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     public String getFirstMatchingIdFromContributingTransactions() {
-        waits.waitForElementInvisibility(contributingTransactionsTableProcessing);
+        waits.waitForElementInvisibility(getProcessing());
         waits.waitForElementVisibility(firstMatchingIdFromContributingTransactions);
         return firstMatchingIdFromContributingTransactions.getText();
     }
 
     public String getFirstMatchingLinkedAsFromContributingTransactions() {
-        waits.waitForElementInvisibility(contributingTransactionsTableProcessing);
+        waits.waitForElementInvisibility(getProcessing());
         waits.waitForElementVisibility(firstMatchingLinkedAsFromContributingTransactions);
         return firstMatchingLinkedAsFromContributingTransactions.getText();
     }
 
     public String getFirstMatchingUnlinkFromContributingTransactions() {
-        waits.waitForElementInvisibility(contributingTransactionsTableProcessing);
+        waits.waitForElementInvisibility(getProcessing());
         waits.waitForElementVisibility(firstMatchingUnlinkFromContributingTransactions);
         return firstMatchingUnlinkFromContributingTransactions.getText();
     }
@@ -253,7 +242,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
                 waits.waitForElementToBeClickableAndClick(notesTab);
                 break;
             case "Alert Management":
-                waits.waitForElementToBeClickableAndClick(alertManagement);
+                waits.waitForElementToBeClickableAndClick(alertManagementTab);
                 break;
             default:
                 throw new IllegalArgumentException();

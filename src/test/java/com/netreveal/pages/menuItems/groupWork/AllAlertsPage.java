@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.groupWork;
 
-import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
 import com.netreveal.support.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
@@ -33,11 +33,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id, \"AlertsSearch__ORGUNIT_ID\")]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//input[contains(@id, \"EIM_AlertsSearch__EIM_SMAlertScenario\")]")
+    @FindBy(xpath = "//input[@name=\"SCENARIO\"]")
     private WebElement scenarioTextbox;
+
+    @FindBy(xpath = "//input[@name=\"AT_MESSAGE_IDENTIFIER\"]")
+    private WebElement messageIdTextBoxWLM;
 
     @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]")
     private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
+    private WebElement linkedToLabel;
 
     @FindBy(xpath = "//span[contains(@id, \"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert\")]")
     private WebElement viewButton;
@@ -54,19 +60,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "Item_ContextSwitch_Alert\")]")
     private WebElement watchListManagerViewButton;
 
-    @FindBy(xpath = "//input[contains(@id,\"AlertsSearch_\")][contains(@id,\"CreatedBetween__FROM\")]")
+    @FindBy(xpath = "//input[@name=\"CREATION_TIMESTAMP_FROM\"]")
     private WebElement createdBetweenFromTextbox;
 
-    @FindBy(xpath = "//input[contains(@id,\"AlertsSearch_\")][contains(@id,\"AlertI\")]")
+    @FindBy(xpath = "//input[@name=\"ALERT_IDENTIFIER\"]")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[contains(@id,\"AlertsSearch__ACTIVE_FLAG\")]")
+    @FindBy(xpath = "//select[@name=\"ACTIVE_FLAG\"]")
     private WebElement activeInactiveDropDown;
 
-    @FindBy(xpath = "//select[contains(@id,\"AlertsSearch__STATUS_ID\")]")
+    @FindBy(xpath = "//select[@name=\"STATUS_ID\"]")
     private WebElement statusDropDown;
 
-    @FindBy(xpath = "//select[contains(@id,\"AlertsSearch__AT_DATASOURCE_ID\")]")
+    @FindBy(xpath = "//select[@name=\"AT_DATASOURCE_ID\"]")
     private WebElement dataSourceDropDown;
 
     @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
@@ -120,10 +126,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690\")]")
     private WebElement myNotificationsButtonToolbar;
 
-    @FindBy(xpath = "//td[contains(@id,\"WLM_AlertsSearchResults_interactiveListTable_WLM_MessageIDSearch_"
-            + "filterCell\")]")
-    private WebElement messageIdTextBoxWLM;
-
     @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next ui-state-disabled']")
     private WebElement nextPageDisabled;
 
@@ -166,13 +168,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillAllAlertsFieldsWlm(AllAlerts allAlerts) {
         supplementaryAttributesLabel.click();
         waits.waitForElementVisibility(typeSubTypeDropDown);
-        waits.waitForElementVisibility(messageIdTextBoxWLM);
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
         selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
         selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
         selectElementByVisibleText(dataSourceDropDown, allAlerts.getDataSource());
+        linkedToLabel.click();
+        waits.waitForElementVisibility(messageIdTextBoxWLM);
         utils.fillTextField(messageIdTextBoxWLM, allAlerts.getMessageId());
     }
 
@@ -202,9 +205,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     Available actions:
-     Link to a new Case, Link to an existing Case, Link to the current Case,
-     Add Note, Send Email, Send Notification, Create new Task
+     * Available actions:
+     * Link to a new Case, Link to an existing Case, Link to the current Case,
+     * Add Note, Send Email, Send Notification, Create new Task
      */
     public boolean checkIfElementIsPresentInMatchingAlertsSection(String element) {
         boolean isPresent = false;
@@ -238,8 +241,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /**
-     Available actions:
-     My Cases, My Alerts, My Tasks, My Notifications, Create New Case, Create New Alert
+     * Available actions:
+     * My Cases, My Alerts, My Tasks, My Notifications, Create New Case, Create New Alert
      */
     public boolean checkIfElementIsPresentInToolbar(String element) {
         boolean isPresent = false;

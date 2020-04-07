@@ -82,6 +82,7 @@ Feature: 20 Alert Details Screen
       | User                        |
       | WLM Real-Time L1 Supervisor |
 
+  @ignore
   @20-9
   @WLM
   @Permissions

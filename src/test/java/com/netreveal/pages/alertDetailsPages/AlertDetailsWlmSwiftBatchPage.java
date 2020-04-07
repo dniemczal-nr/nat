@@ -21,10 +21,10 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
     @FindBy(id = "outerSectionWLM_BatchAlertDetails_KeyActions_EimInt_1")
     private WebElement bottomKeyActionSection;
 
-    @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_AlertDetailsMessageDetails\")]")
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MessageDetails\")]")
     private WebElement alertDetailsSection;
 
-    @FindBy(xpath = "//a[contains(@id,\"WLM_AlertDetailsSWIFT\")][contains(@id,\"tab\")]")
+    @FindBy(xpath = "//a[contains(@id,\"AlertDetailsSWIFT\")][contains(@id,\"tab\")]")
     private WebElement alertDetailsTab;
 
     @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AlertID\")]")
@@ -36,68 +36,65 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
     @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
     private WebElement alertsStatus;
 
-    @FindBy(id = "WLM_AlertNotes_EimInt_v46tab")
+    @FindBy(xpath = "//a[contains(@id, \"Notes\")][contains(@id, \"tab\")]")
     private WebElement notesTab;
 
-    @FindBy(id = "WLM_AlertNotes_EimInt_v46WLM_Alert_AddNoteBtn_EimInt_v4610")
+    @FindBy(xpath = "//span[contains(@id,\"Notes\")][contains(@id,\"AddNote\")]")
     private WebElement addNoteIcon;
 
-    @FindBy(id = "WLM__Alert_AddNote_EimInt_v46__WLM__Alert_AddNote_Note")
+    @FindBy(xpath = "//textarea[contains(@id,\"Note\")][contains(@id,\"AddNote\")]")
     private WebElement addNotePopupText;
 
-    @FindBy(id = "WLM__Alert_AddNote_EimInt_v46WLM__Alert_AddNote_Save_EimInt_v4610_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"Note\")][text()=\"Save\"]")
     private WebElement saveNoteButton;
 
-    @FindBy(xpath = "//table[@id=\"WLM_AlertNotes_EimInt_v46_listTable\"]//tbody")
+    @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
     private WebElement notesTable;
 
-    @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1684_button20_spanicon")
-    private WebElement toolbarCreateNewCaseButton;
+    @FindBy(xpath = "//table[contains(@id,\"RelatedAlerts\")]//tbody")
+    private WebElement relatedAlertsTable;
 
-    @FindBy(id = "WLM_AlertDetails_ToolbarEIM_Toolbar_Item_1683_button50_spanicon")
-    private WebElement toolbarMyCases;
+    @FindBy(xpath = "//table[contains(@id,\"AllMatches\")]//tbody")
+    private WebElement allMatchesTable;
+
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"AllMatches\")]")
+    private WebElement allMatchesSection;
+
+    @FindBy(xpath = "//a[contains(@id,\"AllMatches\")][contains(@id,\"tab\")]")
+    private WebElement allMatchesTab;
+
+    @FindBy(xpath = "//a[contains(@id,\"AuditLog\")][contains(@id,\"tab\")]")
+    private WebElement auditLogTab;
+
+    @FindBy(xpath = "//table[contains(@id,\"AuditLog\")]//tbody")
+    private WebElement auditLogTable;
 
     @FindBy(id = "WLM_AllMatchesOutcome_Popup")
     private WebElement outcomeSection;
 
-    @FindBy(id = "WLM_AllMatchesOutcome_Popup__WLM_AllMatchesOutcome_Description")
+    @FindBy(xpath = "//textarea[contains(@id,\"AllMatchesOutcome_Popup\")][contains(@id,\"Outcome_Description\")]")
     private WebElement outcomeTextBox;
 
-    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Outcome2_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Outcome\"]")
     private WebElement outcomeButton;
 
-    @FindBy(id = "WLM_AllMatchesOutcome_Popup__MATCH_OUTCOME")
+    @FindBy(xpath = "//select[@name =\"MATCH_OUTCOME\"]")
     private WebElement outcomeDropdown;
 
-    @FindBy(id = "WLM_AllMatchesOutcome_PopupWLM_AllMatchesOutcome_Save10_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Save\"]")
     private WebElement outcomeSaveButton;
 
-    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46WLM_AllMatches_Exclude_EimInt_v461_spanicon")
+    @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Exclude\"]")
     private WebElement excludeButton;
 
-    @FindBy(id = "WLMNORD_RelatedAlerts_SWIFT_EimInt_v46tab")
+    @FindBy(xpath = "//a[contains(@id,\"RelatedAlerts\")][contains(@id,\"tab\")]")
     private WebElement relatedAlertsTab;
 
-    @FindBy(xpath = "//table[@id=\"WLMNORD_RelatedAlerts_SWIFT_EimInt_v46_interactiveListTable\"]//tbody")
-    private WebElement relatedAlertsTable;
+    @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1684_button_120_spanicon")
+    private WebElement toolbarCreateNewCaseButton;
 
-    @FindBy(xpath = "//table[@id=\"WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable\"]//tbody")
-    private WebElement allMatchesTable;
-
-    @FindBy(id = "outerSectionWLM_AlertDetailsAllMatches_EimInt_v46")
-    private WebElement allMatchesSection;
-
-    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46tab")
-    private WebElement allMatchesTab;
-
-    @FindBy(id = "WLM_AlertAuditLog_EimInt_v46tab")
-    private WebElement auditLogTab;
-
-    @FindBy(xpath = "//table[@id=\"WLM_AlertAuditLog_EimInt_v46_listTable\"]//tbody")
-    private WebElement auditLogTable;
-
-    @FindBy(id = "WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable_processing")
-    private WebElement wlmProcessing;
+    @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1683_button_150")
+    private WebElement toolbarMyCases;
 
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
@@ -137,13 +134,6 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
         openTab("Alert Details");
         waits.waitForElementVisibility(assignedTo);
         return assignedTo.getText();
-    }
-
-    public void addNote(String note) {
-        addNoteIcon.click();
-        waits.waitForElementVisibility(addNotePopupText);
-        addNotePopupText.sendKeys(note);
-        saveNoteButton.click();
     }
 
     public boolean findProvidedNotesText(String text) {
@@ -282,6 +272,14 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
         }
     }
 
+    public void addNote(String note) {
+        openTab("Notes");
+        addNoteIcon.click();
+        waits.waitForElementVisibility(addNotePopupText);
+        addNotePopupText.sendKeys(note);
+        saveNoteButton.click();
+    }
+
     public int getNumberOfMatches() {
         return allMatchesTable.findElements(By.tagName("tr")).size();
     }
@@ -327,13 +325,5 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
         maximizeSection("All Matches Section");
         waits.waitForElementVisibility(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")]"));
         return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
-    }
-
-    public void waitForWlmProcessing() {
-        try {
-            waits.waitForElementVisibility(wlmProcessing, 10);
-            waits.waitForElementInvisibility(wlmProcessing);
-        } catch (Exception ignored) {
-        }
     }
 }
