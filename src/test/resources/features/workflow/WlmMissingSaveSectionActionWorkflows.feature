@@ -14,7 +14,7 @@ Feature: As admin I want to check if an action on Save section is not missing
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_at"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

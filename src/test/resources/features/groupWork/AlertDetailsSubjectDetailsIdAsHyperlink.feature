@@ -15,7 +15,7 @@ Feature: Checks if value for field Subject ID in alert details has hyperlink to 
     Given I open NetReveal Environment
 
     Scenario: Checks if value for field Subject ID in alert details has hyperlink to customer
-      When I log into NetReveal as "admin"
+      When I log into NetReveal as "admin_at"
       And I am on Main Menu
       And I open menu item: "Group Work->All Alerts"
       And I provide and submit a search criteria on All Alerts page:

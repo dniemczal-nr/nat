@@ -18,7 +18,7 @@ Feature: New alert creation - Removing one option.
     Then I assert that the "AML - Activité suspecte" option is "visible" on the label Create New Alert drop down list on Home Page
     And I assert that the "AML" option is "not visible" on the label Create New Alert drop down list on Home Page
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: Checking Create New Alert dropdown options as investigator_ch
     When I log into NetReveal as "supervisor_ch"
@@ -27,4 +27,4 @@ Feature: New alert creation - Removing one option.
     Then I assert that the "AML - Activité suspecte" option is "visible" on the label Create New Alert drop down list on Home Page
     And I assert that the "AML" option is "not visible" on the label Create New Alert drop down list on Home Page
     And I am on Main Menu
-    And I am logging out
+    And I log out

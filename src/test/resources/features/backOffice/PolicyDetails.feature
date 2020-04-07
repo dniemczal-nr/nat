@@ -11,7 +11,7 @@ Feature: Tests changes for Alert Details -> Policy Details
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_at"
     And I am on Main Menu
 
   @FromAXAWithLove

@@ -28,4 +28,4 @@ Feature: Adding a constraint regarding the choice of the Organisation Unit
       | Singapour - Gestion de Fortune | 2    |
       | Suisse - Gestion de Fortune    | 2    |
     And I am on Main Menu
-    And I am logging out
+    And I log out

@@ -14,7 +14,7 @@ Feature: CDD Shared Lists Access
   @TestCaseId:TESTAUTOAI-289
   @AXAGC-51
   Scenario Outline: CDD Shared Lists Access - no org unit filtering (AXA GC)
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_at"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Shared List Management"
     And I open production Configuration on CDD Page

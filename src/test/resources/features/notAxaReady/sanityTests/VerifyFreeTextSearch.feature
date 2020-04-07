@@ -10,7 +10,7 @@ Feature: NetReveal Free Text Search Verification
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_at"
 #    And I am on Main Menu
 #    And I open menu item: "Back Office->Subjects->Counterparts / FSGs"
 #    Then I verify that the customer: "Customer MTE 4 CAI001" exists
@@ -23,7 +23,7 @@ Feature: NetReveal Free Text Search Verification
     Then I should see "<name>" as "<type>" on search results
     And I should be able to open and close the show more section of the free text search
     And I am on Main Menu
-    And I am logging out
+    And I log out
     Examples:
       | name                        | type     |
       | Customer CIB MTE 4 CAI001 1 | Customer |

@@ -20,7 +20,7 @@ Feature: The column "Scenario name" displays all the scenarios in case of alert 
     When I filter Scenario name on all alerts page using: "IWM-MNE-2 High number and amount of cheque deposits"
     Then I see exactly: "1" rows in All Alerts section
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: The column "Scenario name" in the "My Alerts"
     When I open menu item: "Mon travail->Mes alertes->Mes alertes"
@@ -29,4 +29,4 @@ Feature: The column "Scenario name" displays all the scenarios in case of alert 
     When I filter Scenario name on my alerts page using: "IWM-MNE-2 High number and amount of cheque deposits"
     Then I see exactly: "1" rows in My Alerts section
     And I am on Main Menu
-    And I am logging out
+    And I log out

@@ -21,6 +21,9 @@ public class Constants {
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
+    public static final String sUserDataAdminAtUsername = "userDataAdminAtUsername";
+    public static final String sUserDataAdminAtPassword = "userDataAdminAtPassword";
+
     public static final String sUserDataQaTestUserUsername = "userDataQaTestUserUsername";
     public static final String sUserDataQaTestUserPassword = "userDataQaTestUserPassword";
 

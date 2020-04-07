@@ -16,7 +16,7 @@ Feature: Tests alert comparison feature
     Given I open NetReveal Environment
 
   Scenario: Trying to compare other alerts than WLM
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_at"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

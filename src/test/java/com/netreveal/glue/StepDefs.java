@@ -80,6 +80,9 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
+            case "admin_at":
+                loginPage.loginToNetReveal(Config.getUserDataAdminAtUsername(),
+                        Config.getUserDataAdminAtPassword(), 3);
             case "sm_admin":
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
                         Config.getUserDataSmAdminPassword(), 3);

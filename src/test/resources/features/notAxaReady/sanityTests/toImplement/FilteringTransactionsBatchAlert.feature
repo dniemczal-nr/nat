@@ -10,7 +10,7 @@ Feature: NetReveal sanity tests - Filtering Transactions Batch Alert
   Background:
     Given Transactions are loaded via Batch
     And I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "admin_at"
     And I am on Main Menu
 
   Scenario:

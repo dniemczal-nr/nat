@@ -10,7 +10,7 @@ Feature: E-mail notification workflow action
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_at"
     And I am on Main Menu
 
   @AXAGC-195
