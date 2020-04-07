@@ -280,7 +280,6 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
         saveNoteButton.click();
     }
 
-
     public int getNumberOfMatches() {
         return allMatchesTable.findElements(By.tagName("tr")).size();
     }
