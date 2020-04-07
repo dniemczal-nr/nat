@@ -643,8 +643,8 @@ public class GroupWorkStepDefs {
     public void iVerifyTheFollowingFieldsAreVisibleInSanctionsPEPAlertManagementTab(List<String> list) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertWithMessage("The label in Alert Management Tab is incorrect")
-                .that(list)
-                .containsExactlyElementsIn(alertDetailsPage.getValuesOrLabelsFromAlertManagementTab("label"));
+                .that(alertDetailsPage.getListOfSancAndPepManTab(list,"label"))
+                .containsExactlyElementsIn(list);
     }
 
     @Then("^The Key Action Buttons not present on the Alert Details page: \"(.*)\"$")
