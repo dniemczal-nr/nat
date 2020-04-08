@@ -40,7 +40,7 @@ Feature: Unlink Alert from case
     And I assert field status from "<fromStatus>" saved in "Alert" Audit Log
     And I assert field to status "<toStatus>"saved in "Alert" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | fromStatus | toStatus      | keyAction | reason                      |

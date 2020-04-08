@@ -33,7 +33,7 @@ Feature: Investigator assign queued alert to user
     And I assert field status from "<fromStatus>" saved in "<type>" Audit Log
     And I assert field to status "<toStatus>"saved in "<type>" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | type  | fromStatus | toStatus | keyAction | reason |
@@ -91,7 +91,7 @@ Feature: Investigator assign queued alert to user
     And I assert default field comment saved in "<type>" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | type  | fromStatus | toStatus | keyAction | reason | performedBy              | path                   |

@@ -47,7 +47,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | From Status   | <INITIAL_STATUS>          |
       | To Status     | <NEW_STATUS>              |
       | Reason        | Investigation Needed      |
-    And I am logging out
+    And I log out
 
     Examples:
       | USER              | USER_VALUE       | USER_ACTION | INITIAL_STATUS | NEW_STATUS | ENABLED_KEY_ACTIONS                                                                            |

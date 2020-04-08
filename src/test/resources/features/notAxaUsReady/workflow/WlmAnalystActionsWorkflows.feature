@@ -24,4 +24,4 @@ Feature: As a CoE Alert Analyst I only want to perform the following actions for
     And I assert that "Escalate" button is on WLM Alert Details page
     And I assert that "Whitelist" button is on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

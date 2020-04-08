@@ -27,4 +27,4 @@ Feature: As a CoE Alert Analyst I want to escalate WLM alerts as part of my inve
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
     When I am on Main Menu
-    And I am logging out
+    And I log out

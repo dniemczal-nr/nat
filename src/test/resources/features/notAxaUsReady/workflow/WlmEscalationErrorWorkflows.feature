@@ -31,7 +31,7 @@ Feature: As CoE Alerts Investigator (L2) I should not see escalation error
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Supervisor L2 I should not see escalation error
     When I log into NetReveal as "test_coe_investigator"
@@ -49,4 +49,4 @@ Feature: As CoE Alerts Investigator (L2) I should not see escalation error
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

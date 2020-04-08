@@ -44,7 +44,7 @@ Feature: Add Commentary - Adding note, sending email, send notification to alert
 #    Date not working time difference between users
 #    And I assert date from Audit Log with date saved to temporary container
     When I am on Main Menu
-    Then I am logging out
+    Then I log out
 
     Examples:
       | keyAction   | reason   | comment    | performedBy       |
@@ -76,7 +76,7 @@ Feature: Add Commentary - Adding note, sending email, send notification to alert
     #    Date not working time difference between users
 #    And I assert date from Audit Log with date saved to temporary container
     When I am on Main Menu
-    Then I am logging out
+    Then I log out
 
     Examples:
       | keyAction         | reason                  | comment    | performedBy              |
@@ -113,7 +113,7 @@ Feature: Add Commentary - Adding note, sending email, send notification to alert
     #    Date not working time difference between users
 #    And I assert date from Audit Log with date saved to temporary container
     When I am on Main Menu
-    Then I am logging out
+    Then I log out
 
     Examples:
       | keyAction         | reason                  | comment    | performedBy              |

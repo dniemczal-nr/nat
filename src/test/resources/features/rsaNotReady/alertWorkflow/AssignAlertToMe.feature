@@ -34,7 +34,7 @@ Feature: Alert Workflow - Assign To Me alert in status
     And I assert field comment "<comment>" saved in "Alert" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | fromStatus | toStatus | keyAction       | comment               | reason          |
@@ -64,7 +64,7 @@ Feature: Alert Workflow - Assign To Me alert in status
     And I assert field comment "<comment>" saved in "Alert" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | fromStatus          | toStatus      | keyAction       | comment                            | reason                 |

@@ -13,5 +13,5 @@ Feature: NetReveal sanity tests
 
   Scenario: A test for NetReveal Login and Logout
     When I log into NetReveal as "admin"
-    And I am logging out
+    And I log out
     Then I am on the NetReveal LoginPage

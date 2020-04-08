@@ -56,7 +56,7 @@ Feature: AlertWorkflow - Link to Current Case Action from status
       And I assert default field comment saved in "<type>" Audit Log
       And I assert date from Audit Log with date saved to temporary container
       And I am on Main Menu
-      And I am logging out
+      And I log out
 
       Examples:
         | type  | fromStatus | toStatus | keyAction            | reason        | fromStatusAudit   |
@@ -121,7 +121,7 @@ Feature: AlertWorkflow - Link to Current Case Action from status
       And I assert field status from "<fromStatus>" saved in "<type>" Audit Log
       And I assert field to status "<toStatus>"saved in "<type>" Audit Log
       Then I am on Main Menu
-      And I am logging out
+      And I log out
 
       Examples:
         | type  | fromStatus   | toStatus | keyAction            | reason        | performedBy              | path                   |

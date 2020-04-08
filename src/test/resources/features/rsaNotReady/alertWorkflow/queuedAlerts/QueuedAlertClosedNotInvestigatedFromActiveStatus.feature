@@ -50,7 +50,7 @@ Feature: Investigator close queued alert without investigation
     And I assert field reason "<reason>" saved in "<type>" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | type  | keyAction              | reason     | performedBy              |

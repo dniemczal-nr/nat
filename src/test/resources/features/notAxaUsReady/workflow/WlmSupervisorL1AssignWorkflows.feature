@@ -39,4 +39,4 @@ Feature: As a CoE Alert Supervisor L1 I want to assign/reassign the alert to CoE
     And I assert that saved alert status is unchanged on All Alerts page
     And I assert that first alert is assigned to user "test_coe_analyst" on All Alerts page
     When I am on Main Menu
-    And I am logging out
+    And I log out

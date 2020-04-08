@@ -37,7 +37,7 @@ Feature: Unlink subject from alert
     And I assert field reason "<reason>" saved in "Alert" Audit Log
     #
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | keyAction          | reason                  |

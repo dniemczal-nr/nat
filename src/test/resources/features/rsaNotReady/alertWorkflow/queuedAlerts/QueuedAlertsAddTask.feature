@@ -50,7 +50,7 @@ Feature: Add new task to an alert from Queued Alerts
     #And I assert field reason "<reason>" saved in Audit Log
     #And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | type  | keyAction   | reason         | action       | path                   | performedBy              |

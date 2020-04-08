@@ -18,7 +18,7 @@ Feature: Checking if it is possible to add the Description column to search scre
     And I open menu item: "Travail de groupe->Toutes les alertes"
     Then I double-check if Description column can be added to all alerts
     And I am on Main Menu
-    And I am logging out
+    And I log out
     
   @MyAlertScreen
   Scenario: Possibility of adding the Description column to the My Alert screen
@@ -27,4 +27,4 @@ Feature: Checking if it is possible to add the Description column to search scre
     And I open menu item: "Mon travail->Mes alertes->Mes alertes"
     Then I double-check if Description column can be added to my alerts
     And I am on Main Menu
-    And I am logging out
+    And I log out

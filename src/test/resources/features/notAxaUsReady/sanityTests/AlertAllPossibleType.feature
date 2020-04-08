@@ -21,7 +21,7 @@ Feature: NetReveal sanity tests - selected type of alerts visible for user
       | Alert Source  | <Alert Source>  |
     Then I see at least: "2" rows in All Alerts section
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | Type/Sub-Type             | Alert Source |

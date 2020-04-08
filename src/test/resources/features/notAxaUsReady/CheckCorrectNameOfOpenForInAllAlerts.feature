@@ -19,4 +19,4 @@ Feature: Checking if the Open for (in days) column has the correct French name: 
     And I open menu item: "Travail de groupe->Toutes les alertes"
     Then In the Matching Alerts section table there should be a column "Ouverte depuis (en jrs)"
     And I am on Main Menu
-    And I am logging out
+    And I log out

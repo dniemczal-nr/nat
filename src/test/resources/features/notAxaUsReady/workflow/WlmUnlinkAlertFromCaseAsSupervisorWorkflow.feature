@@ -27,7 +27,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @AXAGC-helper
   Scenario: As a CoE Alert Investigator I want to link an alert to new case so CoE Supervisor L2 can unlink it
@@ -50,7 +50,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
       | Due Date          | 01/08/2021                    |
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: As CoE Alert Supervisor L2 I want to unlink alert from the case
     When I log into NetReveal as "test_coe_supervisor_l2"
@@ -77,4 +77,4 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     And I unlink alerts if there are any by entering them and clicking on Unlink buttons on WLM Case Details page
     Then I assert that status of the case is "Inactive" on WLM Case Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

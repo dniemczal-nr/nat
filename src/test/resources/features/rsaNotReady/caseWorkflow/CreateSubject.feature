@@ -33,7 +33,7 @@ Feature: Create new subject
     And I assert field performed by "Motor Claim Investigator" saved in "Case" Audit Log
     And I assert field reason "<reason>" saved in "Case" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | keyAction       | reason                  |
@@ -62,7 +62,7 @@ Feature: Create new subject
     And I assert field performed by "Motor Claim Investigator" saved in "Case" Audit Log
     And I assert field reason "<reason>" saved in "Case" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | keyAction       | reason                  |

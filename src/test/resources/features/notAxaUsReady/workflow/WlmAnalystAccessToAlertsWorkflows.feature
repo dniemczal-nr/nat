@@ -26,4 +26,4 @@ Feature: As a CoE Alert Analyst I want to have access to alerts which should be 
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that saved alert identifier value is same as opened alert on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

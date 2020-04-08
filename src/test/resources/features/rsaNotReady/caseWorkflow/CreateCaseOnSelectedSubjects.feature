@@ -53,7 +53,7 @@ Feature: Create case - Creating case on selected subject
     And I assert field comment "<comment>" saved in "<type>" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     When I am on Main Menu
-    Then I am logging out
+    Then I log out
 
     Examples:
       | type | auditAction             | reason                 | path                              | comment         | performedBy              | action      |

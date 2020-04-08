@@ -39,7 +39,7 @@ Feature: Update Case
     And I assert field comment "<comment>" saved in "Case" Audit Log
     And I assert field date with dated added to comment at moment of action saved in "Case" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | fromStatus           | keyAction      | reason          | comment             |

@@ -58,7 +58,7 @@ Feature: Add Note - Adding note to case
     And I assert field date with dated added to comment at moment of action saved in "<type>" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     When I am on Main Menu
-    Then I am logging out
+    Then I log out
 
     Examples:
       | type | auditAction   | reason      | path                   | comment                        | performedBy              | action |

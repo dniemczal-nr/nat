@@ -4,7 +4,6 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -56,14 +55,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains("Login");
     }
 
-    @And("^I see page with title: \"(.*)\"$")
+    @Then("^I see page with title: \"(.*)\"$")
     public void iSeePageWithTitle(String title) {
         String xpath = ".//h1[contains(text(),'" + title + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(title);
     }
 
-    @And("^I enter value: \"(.*)\" to text filed: \"(.*)\"$")
+    @Then("^I enter value: \"(.*)\" to text filed: \"(.*)\"$")
     public void iEnterValueToTextFiled(String value, String fieldName) throws Throwable {
         String xpath = "//input[@type!='hidden'][@name='" + fieldName + "'] | .//textarea[@name='"
                 + fieldName + "']";
@@ -72,26 +71,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.xpath(xpath)).sendKeys(utils.getOrConvertValue(value));
     }
 
-    @And("^I click element by id: \"(.*)\"$")
+    @When("^I click element by id: \"(.*)\"$")
     public void iClickElementById(String elementId) {
         waits.waitForElementVisibility(By.id(elementId));
         driver.findElement(By.id(elementId)).click();
     }
 
-    @And("^I click on link with text: \"(.*)\"$")
+    @Then("^I click on link with text: \"(.*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
         waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
         driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
     }
 
-    @And("^I select value: \"(.*)\" from dropdown list with name: \"(.*)\"$")
+    @When("^I select value: \"(.*)\" from dropdown list with name: \"(.*)\"$")
     public void iSelectValueFromDropdownListWithName(String value, String listName) throws Throwable {
         waits.waitForElementVisibility(By.name(listName));
         Select ddList = new Select(driver.findElement(By.cssSelector("select[name='" + listName + "']")));
         ddList.selectByVisibleText(utils.getOrConvertValue(value));
     }
 
-    @And("^I select values: \"(.*)\" from multi-choice list with name: \"(.*)\"$")
+    @Then("^I select values: \"(.*)\" from multi-choice list with name: \"(.*)\"$")
     public void iSelectValuesFromListWithName(String values, String listName) throws Throwable {
         waits.waitForElementVisibility(By.name(listName));
         List<String> valueList = new ArrayList<String>(Arrays.asList(values.split("\\|")));
@@ -101,7 +100,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I hover over element with title: \"(.*)\"$")
+    @When("^I hover over element with title: \"(.*)\"$")
     public void iHoverOverElementById(String title) throws Throwable {
         String css = "a[title='" + title + "']>img[alt='" + utils.getOrConvertValue(title) + "']";
         waits.waitForElementVisibility(By.cssSelector(css));
@@ -110,14 +109,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         action.moveToElement(element).pause(3000).perform();
     }
 
-    @And("^I click button with label: \"(.*)\"$")
+    @When("^I click button with label: \"(.*)\"$")
     public void iClickButtonWithLabel(String label) {
         String xpath = ".//span[text()='" + label + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
 
-    @And("^I click section with label: \"(.*)\"$")
+    @When("^I click section with label: \"(.*)\"$")
     public void iClickSectionWithLabel(String label) {
         String xpath = ".//span[@class='SectionDivider '][text()='" + label + "']/../a";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -127,7 +126,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I click element with label: \"(.*)\"$")
+    @When("^I click element with label: \"(.*)\"$")
     public void iClickElementWithLabel(String label) {
         String xpath = ".//a/span[text()='" + label + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -135,7 +134,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         action.moveToElement(driver.findElement(By.xpath(xpath))).click().perform();
     }
 
-    @And("^I see at least: \"(.*)\" rows in section: \"(.*)\"$")
+    @Then("^I see at least: \"(.*)\" rows in section: \"(.*)\"$")
     public void iSeeAtLeastRowsInSection(String rowNumber, String sectionName) {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName
@@ -144,7 +143,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
-    @And("^I click on link in row: \"(.*)\" in field \"(.*)\" in section: \"(.*)\"$")
+    @When("^I click on link in row: \"(.*)\" in field \"(.*)\" in section: \"(.*)\"$")
     public void iClickOnLinkInRowInFieldInSection(String rowNumber, String field, String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         // there are (AT LEAST) two types of lists with different header so need to handle both with xpath
@@ -157,7 +156,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         row.findElement(By.cssSelector("td[class*='" + field + "']>a")).click();
     }
 
-    @And("^I click radio button with label: \"(.*)\"$")
+    @When("^I click radio button with label: \"(.*)\"$")
     public void iClickRadioButtonWithLabel(String label) {
         // sometimes it doesn't work due to the bad html format,if so use the step with field and value
         String xpath = ".//input[@type='radio']/following-sibling::label[text()='" + label + "']";
@@ -165,7 +164,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.xpath(xpath)).click();
     }
 
-    @And("^I click icon button with hint: \"(.*)\"$")
+    @When("^I click icon button with hint: \"(.*)\"$")
     public void iClickIconButtonWithHint(String hint) {
         try {
             //first search by title
@@ -177,7 +176,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I click on tab with label: \"(.*)\"$")
+    @When("^I click on tab with label: \"(.*)\"$")
     public void iClickOnTabWithLabel(String label) {
         String xpath = ".//ul[@class='tabs multipleTabs']/li//a[text()='" + label + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -185,14 +184,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     }
 
-    @And("^I click on select all rows check box in section: \"(.*)\"$")
+    @When("^I click on select all rows check box in section: \"(.*)\"$")
     public void iClickOnSelectAllRowsCheckBoxInSection(String sectionName) {
         String xpath = ".//table//div[@id='" + sectionName + "']//input[@class='checkAll']";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
 
-    @And("^I click on select check box in row: \"(.*)\" in section: \"(.*)\"$")
+    @When("^I click on select check box in row: \"(.*)\" in section: \"(.*)\"$")
     public void iClickOnSelectRowCheckBoXInRowInSection(String rowNumber, String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
@@ -204,14 +203,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         row.findElement(By.xpath(".//input[@type='checkbox']")).click();
     }
 
-    @And("^I see value: \"(.*)\" in field: \"(.*)\"$")
+    @Then("^I see value: \"(.*)\" in field: \"(.*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = ".//input[@name='" + fieldName + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getAttribute(value)).contains(utils.getOrConvertValue(value));
     }
 
-    @And("^I store value in field: \"(.*)\" in row: \"(.*)\" in section: \"(.*)\"$")
+    @Then("^I store value in field: \"(.*)\" in row: \"(.*)\" in section: \"(.*)\"$")
     public void iStoreValueInFieldInRowInSection(String variableName, String rowNumber,
                                                  String sectionName) throws Throwable {
         // there are two types of tables
@@ -229,13 +228,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.putVariable(variableName, value);
     }
 
-    @And("^I click button to move from left to right$")
+    @When("^I click button to move from left to right$")
     public void iClickButtonToMoveFromLeftToRigth() {
         waits.waitForElementVisibility(By.cssSelector("input[alt='Move option to the right select list']"));
         driver.findElement(By.cssSelector("input[alt='Move option to the right select list']")).click();
     }
 
-    @And("^I see value: \"(.*)\" in field: \"(.*)\" in row: \"(.*)\" in section: \"(.*)\"$")
+    @When("^I see value: \"(.*)\" in field: \"(.*)\" in row: \"(.*)\" in section: \"(.*)\"$")
     public void iSeeValueInFieldInRowInSection(String expectedValue, String fieldName,
                                                String rowNumber, String sectionName) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
@@ -249,13 +248,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
-    @And("^I wait here for: \"(.*)\" seconds$")
+    @Then("^I wait here for: \"(.*)\" seconds$")
     // Why would you ever do that?!
     public void iWaitHereForSeconds(String time) throws Throwable {
         Thread.sleep(1000 * Integer.parseInt(time));
     }
 
-    @And("^I see value: \"(.*)\" in cell: \"(.*)\" in row: \"(.*)\" in section: \"(.*)\"$")
+    @When("^I see value: \"(.*)\" in cell: \"(.*)\" in row: \"(.*)\" in section: \"(.*)\"$")
     public void iSeeValueInCellInRowInSection(String expectedValue, String cellNumber,
                                               String rowNumber, String sectionName) throws Throwable {
         // there are two types of tables, need to handle both in xpath
@@ -274,7 +273,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I click radio button with value : \"(.*)\" on field name: \"(.*)\"$")
+    @Then("^I click radio button with value : \"(.*)\" on field name: \"(.*)\"$")
     public void iClickRadioButtonWithValueOnFieldName(String value, String fieldName) {
         // it always works but need html inspection
         String xpath = ".//input[@type='radio'][@value='" + value + "'][@name='" + fieldName + "']";
@@ -283,7 +282,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     }
 
-    @And("^I search value: \"(.*)\" in field \"(.*)\" in in section \"(.*)\" "
+    @Then("^I search value: \"(.*)\" in field \"(.*)\" in in section \"(.*)\" "
             + "and store row number in ROW_NUMBER$")
     public void iSearchValueInFieldInInSectionAndStoreRowNumber(String value, String fieldName,
                                                                 String sectionName) throws Throwable {
@@ -307,13 +306,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I generate random value in variable: \"(.*)\" with prefix: \"(.*)\"$")
+    @Then("^I generate random value in variable: \"(.*)\" with prefix: \"(.*)\"$")
     public void iGenerateRandomValueInVariableWithPrefix(String variableName, String prefix) {
         int random = (int) (Math.random() * 100000 + 1);
         utils.putVariable(variableName, prefix + Integer.toString(random));
     }
 
-    @And("^I enter values to text fields via table$")
+    @Then("^I enter values to text fields via table$")
     public void iEnterValueToTextFiledViaTable(DataTable dataTable) throws Throwable {
         List<Map<String, String>> valueList = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> valueRow : valueList) {
@@ -328,7 +327,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I select file: \"(.*)\" clicking on button with name: \"(.*)\"$")
+    @Then("^I select file: \"(.*)\" clicking on button with name: \"(.*)\"$")
     public void iSelectFileClickingOnButtonWithName(String fileName, String buttonName) throws Throwable {
         waits.waitForElementVisibility(By.xpath(".//input[@type='file'][@name='" + buttonName + "']"));
         String atFilesDir = utils.getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
@@ -337,7 +336,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         fileElement.sendKeys(canonicalFileName);
     }
 
-    @And("^I sort by column: \"(.*)\" in \"(Asc|Desc|asc|desc|ASC|DESC)\" order$")
+    @Then("^I sort by column: \"(.*)\" in \"(Asc|Desc|asc|desc|ASC|DESC)\" order$")
     public void iSortByColumnInOrder(String columnLabel, String order) {
         String columnLabelXpath = ".//div[@class='DataTables_sort_wrapper'][text()='";
         waits.waitForElementVisibility(By.xpath(".//div[@class='DataTables_sort_wrapper'][text()='"
@@ -359,7 +358,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I select value: \"(.*)\" from multi-choice dropdown list with name: \"(.*)\"$")
+    @Then("^I select value: \"(.*)\" from multi-choice dropdown list with name: \"(.*)\"$")
     public void iSelectValueFromMultiChoiceDropdownListWithName(String value, String listName) throws Throwable {
         waits.waitForElementVisibility(By.xpath(".//select[@name='" + listName
                 + "']/following-sibling::div//input[@type='text']"));
@@ -370,22 +369,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + utils.getOrConvertValue(value) + "']")).click();
     }
 
-    @And("^I set variable: \"(.*)\" with value: \"(.*)\"$")
+    @Then("^I set variable: \"(.*)\" with value: \"(.*)\"$")
     public void iSetVariableWithValue(String variable, String value) {
         utils.putVariable(variable, value);
     }
 
-    @And("^I read message with Id: \"(.*)\" from file: \"(.*)\"$")
+    @Then("^I read message with Id: \"(.*)\" from file: \"(.*)\"$")
     public void iReadMessageWithIdFromFile(String messageId, String fileName) throws Throwable {
         utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageId, "id"));
     }
 
-    @And("^I read message with number: \"(.*)\" from file: \"(.*)\"$")
+    @Then("^I read message with number: \"(.*)\" from file: \"(.*)\"$")
     public void iReadMessageWithNumberFromFile(String messageNumber, String fileName) throws Throwable {
         utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageNumber, "number"));
     }
 
-    @And("^I read msg from queue: \"(.*)\" with Id: \"(.*)\" containing text: \"(.*)\"$")
+    @Then("^I read msg from queue: \"(.*)\" with Id: \"(.*)\" containing text: \"(.*)\"$")
     public void iReadMsgfromQueueWithIdContainingText(String queueName, String messageId,
                                                       String textToSearch) throws Throwable {
         String msgText = utils.getMsgFromQueue(queueName);
@@ -394,24 +393,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(msgText.toLowerCase()).containsMatch(utils.getOrConvertValue(textToSearch).toLowerCase());
     }
 
-    @When("^I clear all msgs from queue: \"(.*)\"$")
+    @Then("^I clear all msgs from queue: \"(.*)\"$")
     public void iClearAllMsgsFromQueue(String queueName) throws Throwable {
         utils.clearAllMsgFromQueue(queueName);
     }
 
-    @And("^I read message with number: \"(.*)\" from file: \"(.*)\" and send it to queue: \"(.*)\"$")
+    @Then("^I read message with number: \"(.*)\" from file: \"(.*)\" and send it to queue: \"(.*)\"$")
     public void iReadMessageWithNumberFromFileAndSendItToQueue(String messageNumber, String fileName,
                                                                String queueName) throws Throwable {
         utils.putMsgToQueue(queueName, utils.findMessage(fileName, messageNumber, "number"));
     }
 
-    @And("^I read message with Id: \"(.*)\" from file: \"(.*)\" and send it to queue: \"(.*)\"$")
+    @Then("^I read message with Id: \"(.*)\" from file: \"(.*)\" and send it to queue: \"(.*)\"$")
     public void iReadMessageWithIdFromFileAndSendItToQueue(String messageId, String fileName,
                                                            String queueName) throws Throwable {
         utils.putMsgToQueue(queueName, utils.findMessage(fileName, messageId, "id"));
     }
 
-    @And("^I store value in field: \"(.*)\"$")
+    @Then("^I store value in field: \"(.*)\"$")
     public void iStoreValueInField(String variableName) {
         String xpath = ".//input[@type='hidden'][@name='" + variableName + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -419,11 +418,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.putVariable(variableName, value);
     }
 
-    @And("^I click button with role button and title \"(.*)\"$")
+    @When("^I click button with role button and title \"(.*)\"$")
     public void iClickButtonWithRoleButtonAndTitle(String title) {
         String xpath = "//a[contains(@role,'button')][contains(.,\'"
                 + title + "\')]";
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(xpath)));
     }
 }
-

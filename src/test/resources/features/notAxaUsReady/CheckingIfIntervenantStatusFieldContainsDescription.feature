@@ -24,4 +24,4 @@ Feature: Checking if the "Intervenant Status" field contains description of a st
     When I select view full details on counterparts screen
     Then I assert that Customer status is: "THIS CUSTOMER IS AN ACTIVE CUSTOMER"
     And I am on Main Menu
-    And I am logging out
+    And I log out

@@ -60,7 +60,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Payment Method:    |
       | Source of Funds:   |
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @FromAXAWithLove
   @TESTAUTOAI-302
@@ -95,7 +95,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Customer:      |
       | Date of Birth: |
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @FromAXAWithLove
   @TESTAUTOAI-303
@@ -129,7 +129,7 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Customer:      |
       | Date of Birth: |
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @FistfulOfCommits
   @TESTAUTOAI-318
@@ -148,4 +148,4 @@ Feature: Tests changes on Alert Details screen - operation summary
       | Subject Details   |
       | Customer Policies |
     When I am on Main Menu
-    And I am logging out
+    And I log out

@@ -29,4 +29,4 @@ Feature: Tests on the customer details screen entered from Group Work->All Alert
     Then I assert that the screen ID of the page contains: "EIM__CorporateCustomerSummary"
     And I assert that "Matching Policies" tab is present on Corporate Customer Summary page
     When I am on Main Menu
-    And I am logging out
+    And I log out

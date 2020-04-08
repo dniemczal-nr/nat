@@ -28,7 +28,7 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @ignore
   Scenario: As a COE Supervisor L1 I want to reopen alert (Closed -> New) so it can go to queue of COE Alert Analyst
@@ -50,7 +50,7 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "New" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Alert Analyst I want to close alert so it can be reopened by Supervisor L2 in the next scenario
     When I log into NetReveal as "test_coe_analyst"
@@ -63,7 +63,7 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Closed" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: As a COE Supervisor L2 I want to reopen alert (Closed -> Escalated) so it can go to queue of COE Alert Investigator
     When I log into NetReveal as "test_coe_supervisor_l2"
@@ -84,4 +84,4 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

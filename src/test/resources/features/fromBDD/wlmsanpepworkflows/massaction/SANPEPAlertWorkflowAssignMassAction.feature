@@ -63,7 +63,7 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
       | To Status     | <INITIAL_STATUS>  |
       | Reason        | Other             |
     And I assert that status did not changed on Audit Log Page
-    And I am logging out
+    And I log out
     #second alert verification
     Given I open NetReveal Environment
     And I log into NetReveal as "<USER>"
@@ -90,7 +90,7 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
       | To Status     | <INITIAL_STATUS>  |
       | Reason        | Other             |
     And I assert that status did not changed on Audit Log Page
-    And I am logging out
+    And I log out
 
     Examples:
       | USER           | USER_VALUE     | INITIAL_STATUS | USER_ACTION | MASS_ACTIONS                                                                                    |

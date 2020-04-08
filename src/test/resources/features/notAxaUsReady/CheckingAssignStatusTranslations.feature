@@ -23,7 +23,7 @@ Feature: Checking correct translations
     Then The alert status should be "<Alert status>"
     And The alert is assigned to: "<User>"
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | Action type         | Alert status    | User           |

@@ -51,7 +51,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | field             | value             |
       | Due Date          | 10/10/2021        |
     Then Success prompt is visible on Any Page
-    And I am logging out
+    And I log out
     Given I log into NetReveal as "<USER>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -80,7 +80,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
 #      | From Status   | <INITIAL_STATUS>            |
       | To Status     | <NEW_STATUS>                |
       | Reason        | Doubt Present               |
-    And I am logging out
+    And I log out
 
     Examples:
       | USER              | USER_VALUE       | INITIAL_STATUS | NEW_STATUS | USER_ACTION      | ENABLED_KEY_ACTIONS                                                                              |

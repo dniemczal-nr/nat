@@ -27,7 +27,7 @@ Feature: Alert Workflow - Validate Audit Log Headers
     Then I assert that fields "<AuditLogHeadings>" are displayed in Audit Log
     And I check is export button is displayed on Alert Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
     | AuditLogHeadings                                                    |

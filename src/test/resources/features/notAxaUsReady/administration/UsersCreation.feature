@@ -25,7 +25,7 @@ Feature: Creates users and assign to them groups and queues
     Then I assert that "<Username>" user is subscribed to correct queues on Manage Subscribers page
     When I reload queuing and routing configuration from Main Menu
     And I am on Main Menu
-    And I am logging out
+    And I log out
     Examples:
       | Username                        | Password  | Confirm Password | First Name   | Last Name        | Home Page |
       | qatestuser_AT                   | Test1234% | Test1234%        | Qa           | Testuser_AT      | 02        |
