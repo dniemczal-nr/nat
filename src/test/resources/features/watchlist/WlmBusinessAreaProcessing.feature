@@ -21,7 +21,7 @@ Feature: To process WLM alerts by Business Area Processing
     When I click Process! button on Business Area Processing Confirmation page
     Then I assert that the screen ID of the page contains: "sys_wlm_screen_BusinessAreaProcessing_succeeded"
     And I assert that workflow action is completed successfully on Business Area Processing Succeeded page
-    When I wait until "<BATCH NAME>" is no longer processing on Business Area Processing Succeeded page and database
+    When I wait until "<BATCH NAME>" is no longer processing on Business Area Processing Succeeded page
     Then I assert that Number of Records for "<BATCH NAME>" is greater than "0" on Business Area Processing Succeeded page
     And I assert that Alerting Records for "<BATCH NAME>" is at least "0" on Business Area Processing Succeeded page
     And I log out

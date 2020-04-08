@@ -51,7 +51,6 @@ public class BusinessAreaProcessingPage extends CommonNetRevealPage<BusinessArea
     }
 
     public int getNumberOfRecordsValueForSelectedBatch(String batchName) {
-        clickRefreshButton();
         By xpath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::"
                 + "tr/td[contains(@class, 'fieldNumberOfRecords')]/span");
         waits.waitForElementVisibility(xpath);
@@ -59,29 +58,33 @@ public class BusinessAreaProcessingPage extends CommonNetRevealPage<BusinessArea
     }
 
     public int getAlertingRecordsValueForSelectedBatch(String batchName) {
-        clickRefreshButton();
         By fieldAlertingRecords = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::"
-                + "tr/td[contains(@class, 'fieldAlertingRecords')]/span");
+                + "tr/td[contains(@class, 'AlertingRecords')]/span");
         waits.waitForElementVisibility(fieldAlertingRecords);
         return Integer.parseInt(driver.findElement(fieldAlertingRecords).getText().replace(",", ""));
     }
 
-    public void waitUntilEndTimeIsVisible(String batchName) throws InterruptedException {
+    public void waitUntilEndTimeIsVisible(String batchName) {
         clickRefreshButton();
-        waits.waitForElementVisibility(sectionBusinessAreaProcessing);
-
         By endTimePath = By.xpath("//tr/td/span[contains(text(), '" + batchName + "')]/ancestor-or-self::"
-                + "tr/td[contains(@class, 'cell_fieldEndTime')]/span");
-        WebElement endTimeElement = driver.findElement(endTimePath);
-        waits.waitForElementVisibility(endTimeElement);
+                + "tr/td[contains(@class, 'EndTime')]/span");
+        String foundedEndTime = "";
+        int tries = 0;
 
-        int timeout = 60000;
-        int timestamp = 0;
-        while (endTimeElement.getText().equals("&nbsp;") && timestamp < 600000) {
-            waits.waitForElementVisibility(sectionBusinessAreaProcessing);
-            waits.waitForElementVisibility(endTimeElement, timeout);
-            timestamp += timeout;
+        while (tries < 30) {
+            WebElement endTimeElement = driver.findElement(endTimePath);
+            try {
+                waits.waitForTextToBePresentInElement(endTimeElement, ":");
+            } catch (Exception ignore) {
+                //ignore
+            }
+
+            foundedEndTime = endTimeElement.getText();
+            if (foundedEndTime.contains(":")) {
+                break;
+            }
             clickRefreshButton();
+            ++tries;
         }
     }
 }

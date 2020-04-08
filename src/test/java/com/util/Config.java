@@ -280,6 +280,14 @@ public class Config {
         return getProperty(sUserDataTestEntityAlertSupervisorPassword, false);
     }
 
+    public static String getUserDataTestEntityQaAnalystUserName() {
+        return getProperty(sUserDataTestEntityAlertSupervisorUsername, false);
+    }
+
+    public static String getUserDataTestEntityQaAnalystPassword() {
+        return getProperty(sUserDataTestEntityAlertSupervisorPassword, false);
+    }
+
     public static String getUserDataTestCoeQaAnalystUserName() {
         return getProperty(sUserDataTestCoeQaAnalystUsername, false);
     }

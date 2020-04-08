@@ -11,12 +11,12 @@
 @CoeAnalyst
 @AXAGC-991
 
-Feature: NetReveal User Roles Access test - Coe Analyst
+Feature: NetReveal User Roles Access test - WLM CoE Alert Analyst
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Test to check if all of the menu items are displayed correctly - Coe Analyst
+  Scenario: Test to check if all of the menu items are displayed correctly - WLM CoE Alert Analyst
     When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu
     And I assert that menu items are:
