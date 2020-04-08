@@ -21,7 +21,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
     And I am on Home Page
     Then I assert that the screen ID of the page contains: "EIM_InvestigatorHomePage"
     When I am on Main Menu
-    And I am logging out
+    And I log out
     Examples:
       | users             |
       | test_coe_analyst2 |
@@ -40,7 +40,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
       | black list |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "black list" in database
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @ignore
   @AXAGC-Pep
@@ -54,7 +54,7 @@ Feature: Set of queues for WLM Sanction and PEP alerts
      | PEP |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "PEP" in database
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @ignore
   @AXAGC-Others
@@ -68,4 +68,4 @@ Feature: Set of queues for WLM Sanction and PEP alerts
      | negative media |
     And I assert that REASON_GROUP column in ALERT_REASONS table contains "negative media" in database
     When I am on Main Menu
-    And I am logging out
+    And I log out

@@ -33,4 +33,4 @@ Feature: As a CoE Alert Analyst I want check if reason displayed
     When I enter a comment "AT" and submit on Action Comment section
     Then I assert that status of the alert is "Referred" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

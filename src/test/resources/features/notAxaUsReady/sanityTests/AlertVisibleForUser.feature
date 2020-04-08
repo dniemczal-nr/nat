@@ -18,4 +18,4 @@ Feature: NetReveal sanity tests - alert visible for user
     And I am searching default alerts
     Then I see at least: "1" rows in All Alerts section
     And I am on Main Menu
-    And I am logging out
+    And I log out

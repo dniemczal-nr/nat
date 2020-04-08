@@ -23,7 +23,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: To check if privilege to unlink alert for CoE Supervisor is visible
     When I log into NetReveal as "test_coe_supervisor_l2"
@@ -44,4 +44,4 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     And I assert that there is section Key Actions on WLM Alert Details page
     And I assert that Key Actions section has option Unlink on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

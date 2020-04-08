@@ -49,7 +49,7 @@ Feature: Suspicious Validated Action From Status
 #    Date difference need to add time fix or take date from somewhere ?! or just date
 #    And I assert field date with dated added to comment at moment of action performed saved in "Case" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | fromStatus           | toStatus     | keyAction   | reason  | comment             | action        |

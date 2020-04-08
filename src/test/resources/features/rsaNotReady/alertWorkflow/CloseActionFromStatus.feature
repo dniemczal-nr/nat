@@ -39,7 +39,7 @@ Feature: Alert Workflow - Close Action from status
     And I assert field status from "<fromStatus>" saved in "Alert" Audit Log
     And I assert field to status "<toStatus>"saved in "Alert" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | fromStatus | toStatus               | keyAction           | reason               | action            |
@@ -77,7 +77,7 @@ Feature: Alert Workflow - Close Action from status
     And I assert field status from "<fromStatus>" saved in "<type>" Audit Log
     And I assert field to status "<toStatus>"saved in "<type>" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | type  | fromStatus    | toStatus          | keyAction        |  reason           | path                   | action            |

@@ -28,7 +28,7 @@ Feature: Investigator assign queued alert to him
     And I assert field comment "<comment>" saved in "<type>" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | type  | fromStatus | toStatus | keyAction       | comment               | reason          |
@@ -51,7 +51,7 @@ Feature: Investigator assign queued alert to him
     And I assert field comment "<comment>" saved in "<type>" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | type  | fromStatus | toStatus | keyAction       | comment               | reason          |

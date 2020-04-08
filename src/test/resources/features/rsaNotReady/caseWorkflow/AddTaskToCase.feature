@@ -36,7 +36,7 @@ Feature: Add new task to a case
     And I assert that status did not changed
     #And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | keyAction   | reason         | performedBy              |
@@ -87,7 +87,7 @@ Feature: Add new task to a case
     And I assert field date with dated added to comment at moment of action saved in "Case" Audit Log
     #
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | keyAction   | reason         | action       | path                   | performedBy              |

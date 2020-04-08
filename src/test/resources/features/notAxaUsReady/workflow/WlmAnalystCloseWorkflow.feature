@@ -28,4 +28,4 @@ Feature: As a CoE Alert Analyst I want to close WLM alerts as part of my investi
     And I assert that status of the alert is "Closed" on WLM Alert Details page
     And I assert that Excluded statuses are unchanged on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

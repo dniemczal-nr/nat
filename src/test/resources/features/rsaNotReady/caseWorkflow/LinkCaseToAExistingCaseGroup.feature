@@ -35,7 +35,7 @@ Feature: Link Case to existing case group
     And I assert field comment "<comment>" saved in "<type>" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     When I am on Main Menu
-    Then I am logging out
+    Then I log out
 # status do not changes in App
     Examples:
       | type | fromStatus          | auditAction                    | reason                              | path                  | comment           | performedBy              | action                      |
@@ -86,7 +86,7 @@ Feature: Link Case to existing case group
     And I assert field comment "<comment>" saved in "<type>" Audit Log
     And I assert field date with dated added to comment at moment of action saved in "<type>" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 #status should be changed but is not in App
     Examples:
       | type | fromStatus          | toStatus            | auditAction                    | reason                              | path                  | comment           | performedBy              | action                      |

@@ -62,7 +62,7 @@ Feature: Link alerts to an existing case MA
     And I assert date from Audit Log with date saved to temporary container
     #logout after all
     When I am on Main Menu
-    Then I am logging out
+    Then I log out
 
     Examples:
       | keyAction             | reason        | comment        | performedBy              | type  |

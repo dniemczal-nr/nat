@@ -31,4 +31,4 @@ Feature: Filtering alerts by party type on All Alerts screen
       | Party Type | Personal   |
     Then I see at least: "1" rows in All Alerts section
     And I am on Main Menu
-    And I am logging out
+    And I log out

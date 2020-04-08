@@ -15,5 +15,4 @@ Feature: Unlock closed sessions
     And I unlock all closed session on Lock Manager Page
     And I click button with role button and title "Perform"
     Then Success prompt is visible on Any Page
-    And I am logging out
-
+    And I log out

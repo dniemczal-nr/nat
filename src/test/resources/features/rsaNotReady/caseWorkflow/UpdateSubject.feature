@@ -43,7 +43,7 @@ Feature: Update subject
     And I click on Audit Log on Subject Page
     Then I assert field action "<subjectAction>" saved in Subjects Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | keyAction          | reason                  | subjectAction    | subjectName       |

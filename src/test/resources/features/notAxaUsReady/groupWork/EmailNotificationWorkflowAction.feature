@@ -31,4 +31,4 @@ Feature: E-mail notification workflow action
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I assert that workflow action is completed successfully on All Alerts page
     Then I am on Main Menu
-    And I am logging out
+    And I log out

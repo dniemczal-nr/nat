@@ -48,7 +48,7 @@ Feature: Alert Workflow - Send Action for Investigation from status Triage
     And I assert default field comment saved in "<type>" Audit Log
     And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | type  | fromStatus| toStatus            | keyAction              | reason                 | path                   |

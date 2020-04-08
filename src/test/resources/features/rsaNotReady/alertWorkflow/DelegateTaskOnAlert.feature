@@ -44,7 +44,7 @@ Feature: Delegate task on an alert to selected user
     And Success prompt is displayed on Any Page
 #    And I click Return To Previous Page button ?
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
 
 

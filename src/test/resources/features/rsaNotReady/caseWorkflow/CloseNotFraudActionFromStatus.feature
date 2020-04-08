@@ -44,7 +44,7 @@ Feature: Close Case From Under Investigation Status
     And I assert field status from "<fromStatus>" saved in "Case" Audit Log
     And I assert field to status "<toStatus>"saved in "Case" Audit Log
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | fromStatus           | toStatus         | keyAction       | reason | comment             | action            |  

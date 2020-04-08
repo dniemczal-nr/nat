@@ -26,4 +26,4 @@ Feature: Validate Investigations section
     And I assert that field "fraud category" is displayed in Alert Details
     And I assert that field "investigators" is displayed in Alert Details
     And I am on Main Menu
-    And I am logging out
+    And I log out

@@ -88,7 +88,7 @@ public class StepDefs {
         commonNetRevealPage = HomePage.initHomePage();
     }
 
-    @When("^I am logging out$")
+    @When("^I log out$")
     public void iLogOut() {
         logoutPage = LogoutPage.initLogoutPage();
         logoutPage.logout();

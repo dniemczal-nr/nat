@@ -28,7 +28,7 @@ Feature: As a CoE Alert Investigator I want to mark false-positive WLM alerts as
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     And I assert that alert has no assignee on Database
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Alert Analyst I want to mark false-positive WLM alerts as part of my investigation
     When I log into NetReveal as "test_coe_investigator"
@@ -39,4 +39,4 @@ Feature: As a CoE Alert Investigator I want to mark false-positive WLM alerts as
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Whitelisted" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

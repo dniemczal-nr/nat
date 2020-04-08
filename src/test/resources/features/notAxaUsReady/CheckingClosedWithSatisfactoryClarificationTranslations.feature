@@ -21,7 +21,7 @@ Feature: Checking correct translations
     And I select action type: "Clôturer avec clarification satisfaisante"
     Then The alert status should be "Clôturée avec clarification satisfaisante"
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: Checking if Closed with Satisfactory Clarification alert is correctly translated
     And I log into NetReveal as "supervisor_ch"
@@ -31,4 +31,4 @@ Feature: Checking correct translations
     And I open alert in status "Clôturée avec clarification satisfaisante"
     Then I assert that there is "Rouvrir" button displayed
     And I am on Main Menu
-    And I am logging out
+    And I log out

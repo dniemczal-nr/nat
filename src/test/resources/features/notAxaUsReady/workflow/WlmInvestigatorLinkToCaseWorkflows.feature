@@ -30,7 +30,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
     When I log into NetReveal as "test_coe_investigator"
@@ -52,7 +52,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Due Date          | 01/08/2021                    |
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE investigator I create case to make sure that I am able to link alert to an existing case
     When I log into NetReveal as "test_coe_investigator"
@@ -72,7 +72,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Due Date          | 01/01/2025                              |
     Then I assert that workflow action is completed successfully on Case Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @AXAGC-Escalation
   Scenario: As a CoE Alert Analyst I provide Escalated alert to link an alert to the case
@@ -89,7 +89,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
     But I assert that alert has no assignee on Database
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: As a CoE Alert Investigator I want to link an alert to the case in case I confirm the match of an alert
     When I log into NetReveal as "test_coe_investigator"
@@ -106,4 +106,4 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
     And I select first case link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

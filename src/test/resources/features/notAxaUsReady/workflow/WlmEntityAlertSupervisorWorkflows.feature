@@ -29,7 +29,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @AXAGC-ElementsCheck
   Scenario: As a Entity Alert Supervisor I should be able to see key actions on case in the status Under Investigation
@@ -48,7 +48,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     And I assert that "Confirm" button is on WLM Alert Details page
     And I assert that "Create disclosure" button is on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @AXAGC-Deep
   Scenario: As a Entity Alert Supervisor I should be able to perform Rework needed on case in the status Under Investigation
@@ -67,7 +67,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     When I click Rework needed button on WLM Alert Details page
     Then I assert that status of the alert is "Case Rejected" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @AXAGC-Deep
   Scenario: As a Entity Alert Supervisor I should be able to perform Confirm on case in the status Under Investigation
@@ -86,7 +86,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     When I click Confirm button on WLM Alert Details page
     Then I assert that status of the alert is "Approved" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out
 
   @AXAGC-deep-Disclosure
   Scenario: As a Entity Alert Supervisor I should be able to perform Create disclosure on case in the status Under Investigation
@@ -104,4 +104,4 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     When I click Create Disclosure button on WLM Alert Details page
     Then I assert that status of the alert is "Disclosure Determined" on WLM Alert Details page
     When I am on Main Menu
-    And I am logging out
+    And I log out

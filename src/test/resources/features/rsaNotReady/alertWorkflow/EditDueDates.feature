@@ -33,7 +33,7 @@ Feature: Edit Due Date
     And I assert that status did not changed
     And I assert date from Audit Log with date saved to temporary container
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | type  | keyAction       | reason          | comment                |

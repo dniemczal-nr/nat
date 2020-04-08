@@ -47,7 +47,7 @@ Feature: Add and edit new task to an alert
     And I assert date from Audit Log with date saved to temporary container
     #
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
     Examples:
       | keyAction   | reason         | performedBy              |

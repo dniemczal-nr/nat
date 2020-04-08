@@ -12,7 +12,7 @@ Feature: Test of the navigation bar functionality
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    Then I am logging out
+    Then I log out
 
   Scenario: Verification of visible fields in navigation bar
     When I log into NetReveal as "admin"
@@ -22,4 +22,4 @@ Feature: Test of the navigation bar functionality
       | Group Work->All Alerts                 | visible |
       | Administration->Authentication->Users  | visible |
       | Administration->Authentication->Groups | visible |
-    And I am logging out
+    And I log out

@@ -37,7 +37,7 @@ Feature: Tests changes on All Alerts screen
       | Party Type |
       | Compare    |
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   @FromAXAWithLove
   @TESTAUTOAI-316

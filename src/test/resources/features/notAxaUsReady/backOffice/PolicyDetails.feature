@@ -49,7 +49,7 @@ Feature: Tests changes for Alert Details -> Policy Details
       | Last Advance Date:              |
       | Last Withdrawal Date:           |
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   @FromAXAWithLove
   @TESTAUTOAI-305
@@ -74,7 +74,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     And I assert that Policy Intermediary Details tab is a second tab in that section on Policy Details page
     And I assert that field "Intermediary Institution Name:" has a hyperlink as value on Policy Details page
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   @FromAXAWithLove
   @FistfulOfCommits
@@ -98,7 +98,7 @@ Feature: Tests changes for Alert Details -> Policy Details
       | To remove monitor, set the New Expiry Date to the current date/time.     |
       | To add or extend monitor, set the New Expiry Date to a future date/time. |
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   @FromAXAWithLove
   @TESTAUTOAI-307
@@ -116,4 +116,4 @@ Feature: Tests changes for Alert Details -> Policy Details
     Then I assert that Policy Operations section is present on Policy Details page
     And I assert that value in column Operation ID inside Policy Operations section has link on Policy Details Page
     And I am on Main Menu
-    And I am logging out
+    And I log out

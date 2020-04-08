@@ -52,7 +52,7 @@ Feature: Send Notification on Case
     And I assert field comment "Notification created and linked to case" saved in "Case" Audit Log
     And I assert field date with dated added to comment at moment of action saved in "Case" Audit Log
     When I am on Main Menu
-    Then I am logging out
+    Then I log out
 
     Examples:
       | keyAction         | reason                  | path                   |

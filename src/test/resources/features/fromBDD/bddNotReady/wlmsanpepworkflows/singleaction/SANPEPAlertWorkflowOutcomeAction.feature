@@ -64,7 +64,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     And I assert that status did not changed on Audit Log Page
     # todo:need to be created
     And I verify that the Excluded Match is added into List Data section of the Exclusion List
-    And I am logging out
+    And I log out
 
     Examples:
       | USER            | INITIAL_STATUS        | ENABLED_KEY_ACTIONS                                                                             |
@@ -116,7 +116,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | To Status     | Suspected                 |
       | Reason        | Suspected Match           |
     And I verify that the Excluded Match is added into List Data section of the Exclusion List
-    And I am logging out
+    And I log out
 
     Examples:
       | USER            | INITIAL_STATUS        | ENABLED_KEY_ACTIONS                                                                             |

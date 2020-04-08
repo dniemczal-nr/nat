@@ -48,7 +48,7 @@
 #      | From Status   | <INITIAL_STATUS>                   |
       | To Status     | <NEW_STATUS>                       |
       | Reason        | Additional Investigation Required  |
-    And I am logging out
+    And I log out
 
     Examples:
       | USER              | USER_VALUE   | INITIAL_STATUS        | USER_ACTION | ENABLED_KEY_ACTION  | NEW_STATUS |
