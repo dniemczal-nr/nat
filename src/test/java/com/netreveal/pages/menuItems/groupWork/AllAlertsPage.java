@@ -145,11 +145,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "and contains(normalize-space(text()), 'CFG-20009 - Workflow action completed.')]")
     private WebElement workflowActionSuccess;
 
-    @FindBy(id = "INS_AlertsSearchResultsAXA_GC_Alert_Compare9")
+    @FindBy(xpath = "//span[contains(@id, 'Alert_Compare')]")
     private WebElement compareButton;
-
-    @FindBy(xpath = "//div[contains(@class, 'warning')]")
-    private WebElement warningMessage;
 
     @FindBy(xpath = "//tr[1]/descendant::td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')]")
     private WebElement statusOfAlertFromFirstRow;
@@ -678,20 +675,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void clickOnCompareButton() {
-        try {
-            waits.waitForElementToBeClickableAndClick(compareButton);
-        } catch (Exception e) {
-            throw new NoSuchElementException(e.toString());
-        }
+        waits.waitForElementToBeClickableAndClick(compareButton);
     }
 
-    public boolean compareStringWithWarningMessage(String expectedMessage) {
-        if (utils.isElementPresent(warningMessage)) {
-            String appMessage = warningMessage.getText().trim();
-            return expectedMessage.equals(appMessage);
-        } else {
-            throw new NoSuchElementException();
-        }
+    public boolean isCompareButtonVisible() {
+        return utils.isElementPresent(compareButton);
+    }
+
+    public String getWarningMessage() {
+        waits.waitForElementVisibility(warning);
+        return warning.getText().trim();
     }
 
     private void processingWait() {

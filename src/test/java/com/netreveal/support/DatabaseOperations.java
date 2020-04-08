@@ -350,4 +350,34 @@ public class DatabaseOperations {
         closeConnection();
         return customerName;
     }
+
+    public String getBatchProcessingStatus() throws SQLException {
+        openConnection();
+        String selectQuery = "select bi.batch_name, bi.batch_state, ba.name "
+                + "from batch_info bi left outer join business_areas ba on ba.id=bi.business_area_id "
+                + "where batch_state not in (-5,-10)";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String status = "";
+        while (resultSet.next()) {
+            status = resultSet.getString(1);
+        }
+        closeConnection();
+        return status;
+    }
+
+    public String waitUntilProcessingIsOver(String batchName) throws SQLException {
+        openConnection();
+        String selectQuery = "select bi.batch_name "
+                + "from batch_info bi left outer join business_areas ba on ba.id=bi.business_area_id "
+                + "where batch_state not in (-5,-10) and batch_name = '%" + batchName + "%'";
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(selectQuery);
+        String status = "";
+        while (resultSet.next()) {
+            status = resultSet.getString(1);
+        }
+        closeConnection();
+        return status;
+    }
 }

@@ -4,10 +4,7 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.menuItems.groupWork.WlmCasesPage;
-import com.netreveal.pages.other.AlertDetailsPage;
-import com.netreveal.pages.other.AlertEntitiesPage;
-import com.netreveal.pages.other.AlertsComparisonPage;
-import com.netreveal.pages.other.OperationAlertDetailsPage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
@@ -229,11 +226,17 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickOnCompareButton();
     }
 
+    @Then("^I assert that Compare button is visible on All Alerts page$")
+    public void iAssertThatCompareButtonIsVisibleOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isCompareButtonVisible()).isTrue();
+    }
+
     @Then("^I assert I receive following warning message on All Alerts page:$")
     public void iAssertIReceiveFollowingWarningMessageOnAllAlertsPage(DataTable dataTable) {
         List<String> message = dataTable.asList(String.class);
         String expectedMessage = message.get(0);
-        assertThat(allAlertsPage.compareStringWithWarningMessage(expectedMessage)).isTrue();
+        assertThat(allAlertsPage.getWarningMessage()).contains(expectedMessage);
     }
 
     @When("^I select check box for first \"(.*)\" alerts in Matching Alerts section on All Alerts page$")
@@ -616,4 +619,26 @@ public class GroupWorkStepDefs {
         wlmCasesPage = WlmCasesPage.initWlmCasesPage();
         wlmCasesPage.sortMatchingCasesTableByCaseAge();
     }
+
+    @When("^I click button with label Create New Case on All Cases page$")
+    public void iClickButtonWithLabelOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickCreateNewButton();
+    }
+
+    @When("^I provide and submit a search criteria on All Cases page:$")
+    public void iProvideAndSubmitASearchCriteriaOnAllCasesPage(DataTable dataTable) throws Exception {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllCases(list);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
+        allCasesPage.clickSearch();
+    }
+
+    @When("^I select first case link on All Cases page$")
+    public void iClickOnFirstAlertLinkOnAllCasesPage() {
+        allCasesPage.selectFirstCase();
+    }
+
 }
