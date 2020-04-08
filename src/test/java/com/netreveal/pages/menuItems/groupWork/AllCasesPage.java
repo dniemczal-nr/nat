@@ -22,25 +22,28 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@name, \"ORGUNIT_ID\")]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//a[contains(@id, \"EIM_SearchCase_1__EIM_SearchOtherAttributes\")]")
+    @FindBy(xpath = "//a[contains(@id, \"SearchOtherAttributes\")]")
     private WebElement supplementaryAttributesLabel;
 
     @FindBy(id = "EIM_SearchCase_1__EIM_SearchCreatedDate__FROM")
     private WebElement createdBetweenFromTextbox;
 
-    @FindBy(xpath = "//textarea[contains(@id, \"EIM_SearchCase_1__EIM_SearchCaseIdentifier\")]")
+    @FindBy(xpath = "//input[@name = \"CASE_IDENTIFIER\"]")
     private WebElement caseIdentifierTextbox;
 
-    @FindBy(xpath = "//select[contains(@id,\"EIM_SearchCase_1__STATUS_ID\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"SELECT_CASE\")]/a")
+    private WebElement firstMatchingCaseIdentifierToLinkAlert;
+
+    @FindBy(xpath = "//select[contains(@name,\"STATUS_ID\")]")
     private WebElement statusDropDown;
 
     @FindBy(xpath = "//table[contains(@id,\"EIM_ListCaseSearchResults_1_interactiveListTable\")]/tbody")
     private WebElement casesTable;
 
-    @FindBy(xpath = "//a[contains(@id,\"EIM_ListCaseSearchResults_1_interactiveListTable_previous\")]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")]")
     private WebElement previousPage;
 
-    @FindBy(xpath = "//a[contains(@id,\"EIM_ListCaseSearchResults_1_interactiveListTable_next\")]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
     private WebElement nextPage;
 
     @FindBy(id = "EIM_ListCaseSearchResults_1_interactiveListTable_processing")
@@ -87,8 +90,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void fillAllCasesFields(AllCases allCases) {
-        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
-        waits.waitForElementVisibility(typeSubTypeDropDown);
+        waits.waitForElementVisibility(caseIdentifierTextbox);
+        if (utils.isElementPresent(supplementaryAttributesLabel)) {
+            supplementaryAttributesLabel.click();
+        }
+        utils.fillTextField(caseIdentifierTextbox, allCases.getCaseIdentifier());
         utils.selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
         utils.fillTextField(createdBetweenFromTextbox, allCases.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allCases.getStatus());
@@ -138,5 +144,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void goToCreateNewCase() {
         waits.waitForElementToBeClickableAndClick(createNewCaseButtonToolbar);
+    }
+
+    public void linkAlertToTheFirstMatchingCase() {
+        waits.waitForElementToBeClickableAndClick(firstMatchingCaseIdentifierToLinkAlert);
     }
 }

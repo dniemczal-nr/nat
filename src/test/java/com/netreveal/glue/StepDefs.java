@@ -547,6 +547,12 @@ public class StepDefs {
         customersPage.clickOnTheFirstAlert();
     }
 
+    @When("^I link an alert to the first matching case$")
+    public void iLinkAnAlertToTheFirstMatchingCase() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.linkAlertToTheFirstMatchingCase();
+    }
+
     @When("^I click on the Alert Identifier value with description \"(.*)\" to open alert displayed on the list$")
     public void iClickOnTheAlertIdentifierValueWithDescriptionToOpenAlertDisplayedOnTheList(String description) {
         customersPage = CustomersPage.initCustomersPage();
@@ -1121,5 +1127,15 @@ public class StepDefs {
     public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
+    }
+
+    @When("^I open case related to the alert$")
+    public void iOpenCaseRelatedToTheAlert() {
+        alertDetailsPage.openAlertsCase();
+    }
+
+    @When("^I go to the previous screen by clicking Back button$")
+    public void iGoToThePreviousScreenByClickingBackButton() {
+        commonNetRevealPage.goToThePreviousPage();
     }
 }

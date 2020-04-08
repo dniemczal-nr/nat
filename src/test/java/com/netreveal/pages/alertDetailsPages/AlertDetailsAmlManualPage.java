@@ -47,6 +47,9 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
 
+    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
+    private WebElement caseName;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public static AlertDetailsAmlManualPage initAlertDetailsManualPage() {
@@ -131,6 +134,15 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(keyActionSection);
         keyActionSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
+    }
+
+    @Override
+    public void openAlertsCase() {
+        openTab("Alert Details");
+        waits.waitForElementVisibility(alertsId);
+        if (utils.isElementPresent(caseName)) {
+            caseName.click();
+        }
     }
 
     @Override

@@ -6,6 +6,7 @@ public class AllCases {
     private String typeSubType;
     private String createdBetweenFrom;
     private String status;
+    private String caseIdentifier;
 
     void setValues(String field, String value) {
         switch (field) {
@@ -17,6 +18,9 @@ public class AllCases {
                 break;
             case "Status":
                 status = value;
+                break;
+            case "Case Identifier":
+                caseIdentifier = value;
                 break;
             default:
                 break;
@@ -33,5 +37,9 @@ public class AllCases {
 
     public String getStatus() {
         return Optional.ofNullable(status).orElse("");
+    }
+
+    public String getCaseIdentifier() {
+        return Optional.ofNullable(caseIdentifier).orElse("");
     }
 }

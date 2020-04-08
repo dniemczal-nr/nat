@@ -85,6 +85,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract void maximizeSection(String section);
 
+    public abstract void openAlertsCase();
+
     public void saveAlertsId() {
         scenarioDataContainer.putValue(alertId, getAlertsId());
     }
@@ -92,6 +94,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public void saveAlertsStatus() {
         scenarioDataContainer.putValue(alertStatus, getAlertsStatus());
     }
+
 
     public void waitForProcessingToFinish() {
         try {

@@ -69,6 +69,9 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
     @FindBy(xpath = "//table[contains(@id,\"AuditLog\")]//tbody")
     private WebElement auditLogTable;
 
+    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
+    private WebElement caseName;
+
     @FindBy(id = "WLM_AllMatchesOutcome_Popup")
     private WebElement outcomeSection;
 
@@ -96,14 +99,24 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
     @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1683_button_150")
     private WebElement toolbarMyCases;
 
+    @Override
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
         return alertsId.getText();
     }
 
+    @Override
     public String getAlertsStatus() {
         waits.waitForElementVisibility(alertsStatus);
         return alertsStatus.getText();
+    }
+
+    @Override
+    public void openAlertsCase() {
+        waits.waitForElementVisibility(alertsId);
+        if (utils.isElementPresent(caseName)) {
+            caseName.click();
+        }
     }
 
     @Override

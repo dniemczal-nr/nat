@@ -30,6 +30,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(@class,\"processing\")]")
     private WebElement processing;
 
+    @FindBy(xpath =  "//a[@id=\"back\"]")
+    private WebElement backButton;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     public Utils utils = new Utils();
@@ -74,5 +77,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         getFtsSearchTextBox().clear();
         getFtsSearchTextBox().sendKeys(name);
         getFtsSearchButton().click();
+    }
+
+    public void goToThePreviousPage() {
+        waits.waitForElementToBeClickableAndClick(backButton);
     }
 }

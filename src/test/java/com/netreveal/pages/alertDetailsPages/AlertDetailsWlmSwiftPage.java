@@ -87,6 +87,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Exclude\"]")
     private WebElement excludeButton;
 
+    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
+    private WebElement caseName;
+
     @FindBy(xpath = "//a[contains(@id,\"RelatedAlerts\")][contains(@id,\"tab\")]")
     private WebElement relatedAlertsTab;
 
@@ -96,14 +99,24 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(id = "WLM_AlertDetails_Toolbar_1EIM_Toolbar_Item_1683_button_150")
     private WebElement toolbarMyCases;
 
+    @Override
     public String getAlertsId() {
         waits.waitForElementVisibility(alertsId);
         return alertsId.getText();
     }
 
+    @Override
     public String getAlertsStatus() {
         waits.waitForElementVisibility(alertsStatus);
         return alertsStatus.getText();
+    }
+
+    @Override
+    public void openAlertsCase() {
+        waits.waitForElementVisibility(alertsId);
+        if (utils.isElementPresent(caseName)) {
+            caseName.click();
+        }
     }
 
     @Override

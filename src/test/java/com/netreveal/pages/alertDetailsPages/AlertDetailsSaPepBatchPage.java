@@ -105,6 +105,9 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
     @FindBy(xpath = "//span[contains(@id,\"AllMatches\")][text()=\"Exclude\"]")
     private WebElement excludeButton;
 
+    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
+    private WebElement caseName;
+
     @Override
     public String getAlertsId() {
         openTab("Alert Management");
@@ -117,6 +120,15 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
         openTab("Alert Management");
         waits.waitForElementVisibility(alertsStatus);
         return alertsStatus.getText();
+    }
+
+    @Override
+    public void openAlertsCase() {
+        openTab("Alert Management");
+        waits.waitForElementVisibility(alertsId);
+        if (utils.isElementPresent(caseName)) {
+            caseName.click();
+        }
     }
 
     @Override
