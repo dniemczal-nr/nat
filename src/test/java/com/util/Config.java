@@ -281,11 +281,11 @@ public class Config {
     }
 
     public static String getUserDataTestEntityQaAnalystUserName() {
-        return getProperty(sUserDataTestEntityAlertSupervisorUsername, false);
+        return getProperty(sUserDataTestEntityQaAnalystUsername, false);
     }
 
     public static String getUserDataTestEntityQaAnalystPassword() {
-        return getProperty(sUserDataTestEntityAlertSupervisorPassword, false);
+        return getProperty(sUserDataTestEntityQaAnalystPassword, false);
     }
 
     public static String getUserDataTestCoeQaAnalystUserName() {
