@@ -50,7 +50,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     And I am on Main Menu
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Close Disprove Whitelist Alert
-    And I open menu item: "Group Work->All Alerts"
+    When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
@@ -84,7 +84,7 @@ Feature: As admin I want to check if an action on Save section is not missing
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
-    And I open menu item: "Group Work->All Alerts"
+    When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
@@ -126,7 +126,7 @@ Feature: As admin I want to check if an action on Save section is not missing
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
-    And I open menu item: "Group Work->All Alerts"
+    When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
