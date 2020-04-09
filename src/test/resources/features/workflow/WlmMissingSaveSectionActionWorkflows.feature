@@ -53,8 +53,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I select "Insurance" view on All Alerts page
-    And I provide and submit a search criteria on All Alerts page:
+    When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
       | Active/Inactive | Active     |
@@ -89,8 +88,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I select "Insurance" view on All Alerts page
-    And I provide and submit a search criteria on All Alerts page:
+    When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
       | Active/Inactive | Active     |
@@ -133,8 +131,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I select "Insurance" view on All Alerts page
-    And I provide and submit a search criteria on All Alerts page:
+    When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
       | Active/Inactive | Active     |
@@ -176,8 +173,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I open menu item: "Group Work->All Alerts"
     And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
-    When I select "Insurance" view on All Alerts page
-    And I provide and submit a search criteria on All Alerts page:
+    When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
       | Active/Inactive | Active     |
