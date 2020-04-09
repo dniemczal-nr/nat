@@ -34,7 +34,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement ftsSearchTextBox;
 
     @FindBy(id = "back")
-    protected WebElement backButton;
+    private WebElement backButton;
+
+    @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
+    private WebElement refreshButton;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
@@ -102,5 +105,13 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void clickBackButton() {
         waits.waitForElementToBeClickableAndClick(backButton);
+    }
+
+    public WebElement getBackButton() {
+        return backButton;
+    }
+
+    public void clickRefreshButton() {
+        waits.waitForElementToBeClickableAndClick(refreshButton);
     }
 }

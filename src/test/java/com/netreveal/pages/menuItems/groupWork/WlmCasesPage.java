@@ -281,7 +281,7 @@ public class WlmCasesPage extends CommonNetRevealPage<WlmCasesPage> {
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000)
-                            .moveToElement(backButton)
+                            .moveToElement(getBackButton())
                             .click()
                             .build()
                             .perform();
