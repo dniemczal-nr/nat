@@ -1,0 +1,28 @@
+#mvn clean verify -Dtags="@Sanctions" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+#@ignore
+#@Sanctions
+#@NoWLM
+#@P1
+Feature: NetReveal sanity tests - Sanctions And PEP Alerts
+
+  Background:
+    Given There is a Case
+    And I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+
+  Scenario:
+    When I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value            |
+      | Type/Sub-Type | Sanctions & PEP  |
+    And In Matching Case Section in Status field type "New" and submit
+    And In "Key Actions" section click on a "Assign button"
+    And I type "admin lastname" in Name section and press Search button
+    And I click element by id: "admin lastname hyperlink ID"
+    And I click element by id: "Save button ID"
+    Then I assert that  Case is assigned to "admin lastname"
+    When I click element by id: "Close button ID"
+    And I click element by id: "Re-Open button ID"
+    Then I assert that case details screen appeared
