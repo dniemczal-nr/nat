@@ -51,6 +51,7 @@ Feature: As admin I want to check if an action on Save section is not missing
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Close Disprove Whitelist Alert
     When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
@@ -85,6 +86,7 @@ Feature: As admin I want to check if an action on Save section is not missing
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
@@ -127,6 +129,7 @@ Feature: As admin I want to check if an action on Save section is not missing
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
@@ -168,6 +171,7 @@ Feature: As admin I want to check if an action on Save section is not missing
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
     When I open menu item: "Group Work->All Alerts"
+    And I select "Insurance" view on All Alerts page
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
