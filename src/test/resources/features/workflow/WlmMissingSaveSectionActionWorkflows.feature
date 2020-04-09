@@ -28,7 +28,8 @@ Feature: As admin I want to check if an action on Save section is not missing
     And I click on first alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "<status>" on WLM Alert Details page
-    And I assert that "<keyActionAvailable>" button is on WLM Alert Details page
+    When I hover mouse over available Key Actions area on WLM Alert Details page
+    Then I assert that "<keyActionAvailable>" button is on WLM Alert Details page
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "WLM__SelectReasonAndComment_GetNext"
     When I select action "<actionOnSave>" on save on Select Reason and Comment page

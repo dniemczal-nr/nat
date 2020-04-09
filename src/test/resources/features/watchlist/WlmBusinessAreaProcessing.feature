@@ -3,6 +3,7 @@
 
 @NetRevealAxaBAP
 @BusinessAreaProcessing
+@AXAGC-443
 
 Feature: To process WLM alerts by Business Area Processing
 
