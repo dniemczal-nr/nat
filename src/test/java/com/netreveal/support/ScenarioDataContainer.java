@@ -43,7 +43,7 @@ public class ScenarioDataContainer {
         container.put(property, value);
     }
 
-    public String getValue(Property property) throws Exception {
+    public String -getValue(Property property) throws Exception {
         if (container.get(property) == null) {
             return null;
         }
