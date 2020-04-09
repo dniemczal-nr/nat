@@ -1,12 +1,9 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
-import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
-import com.netreveal.pages.other.AlertDetailsPage;
-import com.netreveal.pages.other.AlertEntitiesPage;
-import com.netreveal.pages.other.AlertsComparisonPage;
-import com.netreveal.pages.other.OperationAlertDetailsPage;
+import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
+import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
@@ -36,6 +33,7 @@ public class GroupWorkStepDefs {
     private DatabaseOperations databaseOperations;
     private Logger logger;
     private OperationAlertDetailsPage operationAlertDetailsPage;
+    private SearchCasePage searchCasePage;
     private SimpleSupport simpleSupport;
 
     @When("^I am searching default alerts$")
@@ -645,8 +643,8 @@ public class GroupWorkStepDefs {
     public void iVerifyTheFollowingFieldsAreVisibleInSanctionsPEPAlertManagementTab(List<String> list) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertWithMessage("The label in Alert Management Tab is incorrect")
-                .that(list)
-                .containsExactlyElementsIn(alertDetailsPage.getValuesOrLabelsFromAlertManagementTab("label"));
+                .that(alertDetailsPage.getListOfSancAndPepManTab(list,"label"))
+                .containsExactlyElementsIn(list);
     }
 
     @Then("^The Key Action Buttons not present on the Alert Details page: \"(.*)\"$")

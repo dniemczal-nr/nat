@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
-import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
-import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
-import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
+import com.netreveal.pages.menuItems.myWork.MyActiveCasesPage;
+import com.netreveal.pages.menuItems.myWork.myAlerts.MyAlertsPage;
+import com.netreveal.pages.menuItems.myWork.myCases.MyCasesPage;
+import com.netreveal.pages.menuItems.myWork.myMinorGroups.MyMinorGroupsPage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
@@ -124,5 +124,11 @@ public class MyWorkStepDefs {
     public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropdownListMyMinorGroupPage(String option) {
         myMinorGroupsPage = MyMinorGroupsPage.initMyMinorGroupsPage();
         assertThat(myMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
+    }
+
+    @Then("^I verify the Alert ID is present in the Current Alerts Tab with \"(.*)\" Status and click link$")
+    public void iVerifyTheAlertIDIsPresentInTheCurrentAlertsTabWithStatusAndClickLink(String status ) {
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        myCasesPage.findAndClickOnSavedAlertNumberWithStatus(status);
     }
 }

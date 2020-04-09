@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.MyWork;
+package com.netreveal.pages.menuItems.myWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;

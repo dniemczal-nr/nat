@@ -47,11 +47,12 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | From Status   | <INITIAL_STATUS>          |
       | To Status     | <NEW_STATUS>              |
       | Reason        | Investigation Needed      |
-    And I am logging out
+    And I log out
 
     Examples:
       | USER              | USER_VALUE       | USER_ACTION | INITIAL_STATUS | NEW_STATUS | ENABLED_KEY_ACTIONS                                                                            |
-      | wlminvestigator   | wlm investigator | Refer       | New            | Referred   | Disprove,Match,Refer                                                                           |
-      | wlminvestigator   | wlm investigator | Refer       | Reopened       | Referred   | Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case       |
-      | wlmsupervisor     | wlm supervisor   | Refer       | New            | Referred   | Assign,Disprove,Match,Refer                                                                    |
-      | wlmsupervisor     | wlm supervisor   | Refer       | Reopened       | Referred   | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case|
+#      | wlminvestigator   | wlm investigator | Refer       | New            | Referred   | Disprove,Match,Refer                                                                           |
+#      | wlminvestigator   | wlm investigator | Refer       | Reopened       | Referred   | Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case       |
+      | admin             | System User      | Refer       | New            | Referred   | Assign,Disprove,Match,Refer                                                                    |
+#      | wlmsupervisor     | wlm supervisor   | Refer       | New            | Referred   | Assign,Disprove,Match,Refer                                                                    |
+#      | wlmsupervisor     | wlm supervisor   | Refer       | Reopened       | Referred   | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case|

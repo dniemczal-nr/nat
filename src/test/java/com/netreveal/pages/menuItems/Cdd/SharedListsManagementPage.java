@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Cdd;
+package com.netreveal.pages.menuItems.cdd;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;

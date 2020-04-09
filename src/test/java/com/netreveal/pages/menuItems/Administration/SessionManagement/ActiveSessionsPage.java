@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Administration.SessionManagement;
+package com.netreveal.pages.menuItems.administration.sessionManagement;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

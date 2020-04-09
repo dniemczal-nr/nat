@@ -21,7 +21,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Alert Source    | Batch                  |
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
-    #      | Subject         | Customer               |
+      | Subject         | Customer               |
     And I open first available alert
     And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     #todo: validate in app
@@ -56,7 +56,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
 
 
 
-    And I am logging out
+    And I log out
 
     Examples:
       | USER            | USER_VALUE       | INITIAL_STATUS        | USER_ACTION | ENABLED_KEY_ACTIONS                                                                             |

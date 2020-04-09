@@ -51,7 +51,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | To Status     | <INITIAL_STATUS>          |
       | Reason        | Alert ready for treatment |
     And I assert that status did not changed on Audit Log Page
-    And I am logging out
+    And I log out
 
 
     Examples:

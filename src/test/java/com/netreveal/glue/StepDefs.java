@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
-import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
-import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
+import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
+import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
+import com.netreveal.pages.menuItems.myWork.myMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
@@ -88,7 +88,7 @@ public class StepDefs {
         commonNetRevealPage = HomePage.initHomePage();
     }
 
-    @When("^I am logging out$")
+    @When("^I log out$")
     public void iLogOut() {
         logoutPage = LogoutPage.initLogoutPage();
         logoutPage.logout();

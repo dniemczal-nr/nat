@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.MyWork.MyAlerts;
+package com.netreveal.pages.menuItems.myWork.myAlerts;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.MyCases;

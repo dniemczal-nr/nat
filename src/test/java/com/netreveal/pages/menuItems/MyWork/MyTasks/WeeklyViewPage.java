@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.MyWork.MyTasks;
+package com.netreveal.pages.menuItems.myWork.myTasks;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

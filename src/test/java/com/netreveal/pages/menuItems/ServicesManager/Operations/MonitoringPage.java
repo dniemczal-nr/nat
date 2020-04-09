@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.ServicesManager.Operations;
+package com.netreveal.pages.menuItems.servicesManager.operations;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

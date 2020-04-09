@@ -43,7 +43,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | From Status   | <INITIAL_STATUS>          |
       | To Status     | Suspected                 |
       | Reason        | Suspected Match           |
-    And I am logging out
+    And I log out
 
     Examples:
       | USER            | USER_VALUE            | INITIAL_STATUS        | USER_ACTION | ENABLED_KEY_ACTIONS                                                                             |

@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Administration.Connectivity;
+package com.netreveal.pages.menuItems.administration.connectivity;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

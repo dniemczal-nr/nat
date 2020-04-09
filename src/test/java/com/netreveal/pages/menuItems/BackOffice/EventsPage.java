@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.BackOffice;
+package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

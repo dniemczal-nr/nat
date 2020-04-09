@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.MyWork.MyMinorGroups;
+package com.netreveal.pages.menuItems.myWork.myMinorGroups;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;

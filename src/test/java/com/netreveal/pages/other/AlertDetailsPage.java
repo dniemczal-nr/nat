@@ -53,8 +53,8 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//td[span[contains(.,\'Assigned To\')]]//span[contains(@class,\'pairRight\')]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//td[span[contains(.,\'PEP Type\')]]//span[contains(@class,\'pairRight\')]")
-    private WebElement pepType;
+    @FindBy(xpath = "//td[span[contains(.,\'PEP\')]]//span[contains(@class,\'pairRight\')]")
+    private WebElement isPepList;
 
     @FindBy(xpath = "//td[@class=\'cell_EIM_AlertUserNameResults\']/a")
     private WebElement firstUserResult;
@@ -163,8 +163,15 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public List<Map<String,String>> getListOfCddKyc(List<String> labelList,
                                                             String required) {
-        waits.waitForElementVisibility(pepType);
+        waits.waitForElementVisibility(isPepList);
         return getListOfValuesByLabels(labelList, required);
+    }
+
+    public List<String> getListOfSancAndPepManTab(List<String> labelList,
+                                                              String required) {
+        waits.waitForElementVisibility(assignedTo);
+        return getListOfLabelOrValueByLabelList(labelList,required);
+
     }
 
     public List<Map<String,String>> getListOfValuesByLabels(List<String> labelList,
@@ -201,6 +208,14 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
             mapList.add(tempMap);
         }
         return mapList;
+    }
+
+    private List<String> getListOfLabelOrValueByLabelList(List<String> labelList,String required) {
+        List<String> listFromApp = new ArrayList<>();
+        for (String labelName : labelList) {
+            listFromApp.add(getLabelOrValueByLabelName(labelName,required));
+        }
+        return listFromApp;
     }
 
     public void selectAlertAction(String action) {
@@ -537,7 +552,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         if (listOfActions.contains(keyActionName)) {
             clickOnKeyAction(keyActionName);
         } else {
-            ExceptionHelper.wrongTestValueExc(keyActionName);
+            ExceptionHelper.wrongTestValueExc(getListOfActions().toString());
         }
     }
 }

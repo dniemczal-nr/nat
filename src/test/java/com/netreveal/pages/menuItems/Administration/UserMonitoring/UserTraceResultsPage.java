@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.Administration.UserMonitoring;
+package com.netreveal.pages.menuItems.administration.userMonitoring;
 
 import com.netreveal.pages.CommonNetRevealPage;
 

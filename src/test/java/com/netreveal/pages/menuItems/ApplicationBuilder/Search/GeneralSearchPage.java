@@ -1,4 +1,4 @@
-package com.netreveal.pages.menuItems.ApplicationBuilder.Search;
+package com.netreveal.pages.menuItems.applicationBuilder.search;
 
 import com.netreveal.pages.CommonNetRevealPage;
 
