@@ -5,9 +5,13 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
     /**
+     *
      */
     public static CaseDetailsPage initCaseDetailsPage() {
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
@@ -64,6 +68,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(id = "Save_spanicon")
     private WebElement addCommentSaveButton;
 
+    @FindBy(xpath = "//div[contains(@id,\"KeyAction\")]")
+    private WebElement keyActionSection;
+
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(keyActionsSection);
         keyActionsSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
@@ -105,5 +112,11 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         waits.waitForElementVisibility(addCommentField);
         addCommentField.sendKeys("test01");
         addCommentSaveButton.click();
+    }
+
+    public List<String> getListOfVisibleKeyActions() {
+        utils.maximiseSection(keyActionSection);
+        return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
     }
 }

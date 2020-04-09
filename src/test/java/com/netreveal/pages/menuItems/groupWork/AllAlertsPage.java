@@ -5,6 +5,7 @@ import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
 import com.netreveal.support.AllAlerts;
 import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -154,8 +155,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillAllAlertsFieldsGeneric(AllAlerts allAlerts) {
-        showPossibleViewsButton.click();
-        genericViewButton.click();
         supplementaryAttributesLabel.click();
         waits.waitForElementVisibility(typeSubTypeDropDown);
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
@@ -180,8 +179,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public String getActualViewName() {
-        waits.waitForElementVisibility(viewButton);
-        return viewButton.getText();
+        try {
+            waits.waitForElementVisibility(viewButton, 30);
+        } catch (TimeoutException e) {
+            System.out.println("View Button not found");
+        }
+        String view = "";
+        if (utils.isElementPresent(viewButton)) {
+            view = viewButton.getText();
+        }
+        return view;
     }
 
     public void changeView(String viewName) {
@@ -374,6 +381,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return row.findElement(By.xpath(".//td[7]")).getText().contains(assigneeName);
     }
 
+    private boolean isAlertAssigned(WebElement row) {
+        return row.findElement(By.xpath(".//td[7]")).getText().isEmpty();
+    }
+
     public void checkAlertsUnlockedNotAssignedToGivenAssignee(String assigneeName, int numberOfAlerts) {
         waitForProcessingToFinish();
         scenarioDataContainer.putValue(numberOfAlertsUsed, Integer.toString(numberOfAlerts));
@@ -483,10 +494,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 i = 0;
             }
         }
-    }
-
-    private boolean isAlertAssigned(WebElement row) {
-        return row.findElements(By.xpath(".//td[7]/a")).isEmpty();
     }
 
     public boolean isAnyAlertWithGivenStatusPresent(String status) {

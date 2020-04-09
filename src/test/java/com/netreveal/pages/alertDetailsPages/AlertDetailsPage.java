@@ -87,6 +87,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract void openAlertsCase();
 
+    public abstract List<String> getListOfVisibleKeyActions();
+
     public void saveAlertsId() {
         scenarioDataContainer.putValue(alertId, getAlertsId());
     }

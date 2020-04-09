@@ -356,4 +356,11 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
         waits.waitForElementVisibility(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")]"));
         return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
     }
+
+    @Override
+    public List<String> getListOfVisibleKeyActions() {
+        utils.maximiseSection(topKeyActionSection);
+        return topKeyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
+    }
 }

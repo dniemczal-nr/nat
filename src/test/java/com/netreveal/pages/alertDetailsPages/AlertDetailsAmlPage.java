@@ -7,6 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
@@ -317,5 +318,12 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @Override
     public List<WebElement> getRelatedAlerts() {
         throw new NotImplementedException("Related alerts for AML are not used for now");
+    }
+
+    @Override
+    public List<String> getListOfVisibleKeyActions() {
+        utils.maximiseSection(keyActionSection);
+        return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
     }
 }

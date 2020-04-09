@@ -680,6 +680,7 @@ public class StepDefs {
 
     @When("^I go to EIM: screen by clicking on \"(.*)\" button$")
     public void iGoToEIMScreenByClickingOnButton(String button) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.clickKeyActionButton(button);
     }
 
@@ -1137,5 +1138,13 @@ public class StepDefs {
     @When("^I go to the previous screen by clicking Back button$")
     public void iGoToThePreviousScreenByClickingBackButton() {
         commonNetRevealPage.goToThePreviousPage();
+    }
+
+    @Then("^Key Actions section is empty on Alert Details screen$")
+    public void keyActionsSectionIsEmptyOnAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+
+        System.out.println(alertDetailsPage.getListOfVisibleKeyActions());
+        assertThat(alertDetailsPage.getListOfVisibleKeyActions()).isNotEmpty();
     }
 }

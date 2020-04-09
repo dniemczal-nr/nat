@@ -5,6 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlManualPage> {
 
@@ -151,5 +152,12 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
 
     @Override
     public void maximizeSection(String section) {
+    }
+
+    @Override
+    public List<String> getListOfVisibleKeyActions() {
+        utils.maximiseSection(keyActionSection);
+        return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
     }
 }
