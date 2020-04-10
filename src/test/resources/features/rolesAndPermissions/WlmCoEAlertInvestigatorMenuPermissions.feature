@@ -45,6 +45,4 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Investigator
       | Back Office->Policies                                                     | visible     |
       | Watchlist Manager->Ad hoc Lookup                                          | visible     |
       | Performance procedures->Session info (XML)                                | visible     |
-      | Performance procedures->Test EIM__uCreateCase WA results (XML)            | visible     |
-      | Performance procedures->Test EIM__uCreateCase WA results (JSON)           | visible     |
     And I log out
