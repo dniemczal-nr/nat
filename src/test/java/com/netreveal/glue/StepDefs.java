@@ -938,6 +938,7 @@ public class StepDefs {
 
     @Then("^I assert that status of the case is \"(.*)\" on WLM Case Details page$")
     public void iAssertThatStatusOfTheCaseIsOnWlmCaseDetailsPage(String expectedCaseStatus) {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
         assertThat(wlmCaseDetailsPage.getCaseStatus()).isEqualTo(expectedCaseStatus);
     }
 
