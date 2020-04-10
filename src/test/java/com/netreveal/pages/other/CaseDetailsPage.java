@@ -90,10 +90,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void hoverMouseOverAvailableKeyActionsArea() {
-            By xpath = By.xpath("//div[contains(@id, 'CaseKeyAction')]//div[@class = 'collapsibleButtonsOuter']");
+        By xpath = By.xpath("//div[contains(@id, 'CaseKeyAction')]//div[@class = 'collapsibleButtonsOuter']");
 
-            WebElement element = driver.findElement(xpath);
-            Actions action = new Actions(driver);
-            action.moveToElement(element).perform();
+        WebElement element = driver.findElement(xpath);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
     }
 }
