@@ -295,8 +295,15 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstNotLockedCase() {
-        By xpath = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
+        By firstNotLockedCase = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
                 + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
-        waits.waitForElementToBeClickableAndClick(xpath);
+        By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'CASE_NAME')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstCase);
+        while (!utils.isElementPresent(firstNotLockedCase)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
     }
 }
