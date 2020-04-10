@@ -372,6 +372,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void openNotLockedAlertInStatus(String status) {
+        By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'ALERT_IDENTIFIER')]/a)[1]");
+        By firstNotLockedAlertWithStatus = By.xpath(
+                "//tr[not(child::td/child::img)]/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains("
+                + "concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstAlert);
+        while (!utils.isElementPresent(firstNotLockedAlertWithStatus)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlertWithStatus);
+    }
+
     /**
      *
      */
@@ -395,6 +409,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 row = 1;
             }
         }
+    }
+
+    public void openFirstNotLockedAlert() {
+        By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'ALERT_IDENTIFIER')]/a)[1]");
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody//tr[not(child::td"
+                + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstAlert);
+        while (!utils.isElementPresent(firstNotLockedAlert)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
     }
 
     public void openAlertFromListWithRow(String row) {

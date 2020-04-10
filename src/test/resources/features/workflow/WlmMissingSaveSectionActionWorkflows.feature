@@ -58,7 +58,7 @@ Feature: As admin I want to check if an action on Save section is not missing
       | Date From       | 01/10/2009 |
       | Active/Inactive | Active     |
       | Status          | <status>   |
-    And I click on first alert id link on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "<status>" on WLM Alert Details page
     When I hover mouse over available Key Actions area on WLM Alert Details page
@@ -92,7 +92,7 @@ Feature: As admin I want to check if an action on Save section is not missing
       | Date From       | 01/10/2009 |
       | Active/Inactive | Active     |
       | Status          | <status>   |
-    And I click on first alert id link on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "<status>" on WLM Alert Details page
     When I hover mouse over available Key Actions area on WLM Alert Details page
@@ -134,7 +134,7 @@ Feature: As admin I want to check if an action on Save section is not missing
       | Date From       | 01/10/2009 |
       | Active/Inactive | Active     |
       | Status          | <status>   |
-    And I click on first alert id link on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "<status>" on WLM Alert Details page
     When I hover mouse over available Key Actions area on WLM Alert Details page
@@ -175,7 +175,7 @@ Feature: As admin I want to check if an action on Save section is not missing
       | Date From       | 01/10/2009 |
       | Active/Inactive | Active     |
       | Status          | <status>   |
-    And I click on first alert id link on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "<status>" on WLM Alert Details page
     When I hover mouse over available Key Actions area on WLM Alert Details page
