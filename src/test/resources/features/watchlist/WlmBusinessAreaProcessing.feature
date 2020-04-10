@@ -28,7 +28,7 @@ Feature: To process WLM alerts by Business Area Processing
     And I log out
     Examples:
      | BATCH NAME   | BUSINESS AREA DROPDOWN      |
-     | AT_testingFR | Subjects Delta Screening FR |
-     | AT_testingIT | Subjects Delta Screening IT |
-     | AT_testingID | Subjects Delta Screening ID |
-     | AT_testingES | Subjects Delta Screening ES |
+     | AT_testingFR1 | Subjects Delta Screening FR |
+#     | AT_testingIT | Subjects Delta Screening IT |
+#     | AT_testingID | Subjects Delta Screening ID |
+     | AT_testingES1 | Subjects Delta Screening ES |
