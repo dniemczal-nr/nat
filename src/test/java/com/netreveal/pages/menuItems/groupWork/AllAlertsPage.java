@@ -7,7 +7,6 @@ import com.netreveal.support.SimpleSupport;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -360,10 +359,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver)
-                            .sendKeys(Keys.chord(Keys.ALT + "B"))
-                            .build()
-                            .perform();
+                    backButton.click();
                     row++;
                 } else {
                     found = true;
@@ -388,10 +384,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver)
-                            .sendKeys(Keys.chord(Keys.ALT + "B"))
-                            .build()
-                            .perform();
+                    backButton.click();
                     row++;
                 } else {
                     found = true;
