@@ -1151,6 +1151,7 @@ public class StepDefs {
 
     @When("^I hover mouse over available Key Actions area on Case Details page$")
     public void iHoverMouseOverAvailableKeyActionsAreaOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
     }
 }
