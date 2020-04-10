@@ -183,8 +183,216 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Watch List Manager |
 
-  @ignore
+  @22-9
+  @NetReveal
+  @P1
+  @MassActions
+  @Screens
+  @Positive
+  Scenario Outline: 22-12 Verify that logged user with <User> role can use mass action Assign on All Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2000     |
+      | Active/Inactive        | Inactive       |
+      | Status                 | <StatusBefore> |
+      | Type/Sub-Type          | AML            |
+    And I select "1" unlocked alerts without "admin" value in Assigned to column
+    And I note down selected Alerts IDs
+    And I click on "Assign" mass action link
+    And I search for "<User>" Name in Find User section
+    And I click on link with text: "<User>"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then Previously assigned alerts are assigned to "<User>" in Assigned to column and they are in status "<StatusAfter>"
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User           | StatusBefore | StatusAfter |
+      | admin lastname | New          | Triage      |
+
+  @22-10
+  @NetReveal
+  @P1
+  @MassActions
+  @Screens
+  @Positive
+  Scenario Outline: 22-10 Verify that logged user with <User> role can use mass action Link to a new Case on All Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2000     |
+      | Active/Inactive        | Inactive       |
+      | Status                 | <StatusBefore> |
+      | Type/Sub-Type          | AML            |
+    And I select "1" unlocked alerts without "admin" value in Assigned to column
+    And I note down selected Alerts IDs
+    And I click on "Link to a new Case" mass action button
+    And I add comment in Action Comment Section and click Save button
+    And I create a new case with the following data:
+      | field             | value                     |
+      | Name              | testCaseAmlSa             |
+      | Description       | testCaseAmlSa             |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    Then Previously assigned alerts are assigned to "<User>" in Assigned to column and they are in status "<StatusAfter>"
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User           | StatusBefore | StatusAfter |
+      | admin lastname | New          | Linked      |
+      | admin lastname | Triage       | Linked      |
+
+  @22-11
+  @NetReveal
+  @P1
+  @MassActions
+  @Screens
+  @Negative
+  Scenario Outline: 22-11 Verify that logged user with <User> role can use mass action Link to an existing Case on All Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2000     |
+      | Active/Inactive        | Inactive       |
+      | Status                 | <StatusBefore> |
+      | Type/Sub-Type          | AML            |
+    And I select "1" unlocked alerts without "admin" value in Assigned to column
+    And I note down selected Alerts IDs
+    And I click on "Link to a new Case" mass action button
+    And I provide and submit a search criteria on All Cases screen:
+      | field           | value |
+      | Case Identifier | c%    |
+    And I link an alert to the first matching case
+    And I add comment in Action Comment Section and click Save button
+    Then Previously assigned alerts are assigned to "<User>" in Assigned to column and they are in status "<StatusAfter>"
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User           | StatusBefore | StatusAfter |
+      | admin lastname | New          | Linked      |
+      | admin lastname | Triage       | Linked      |
+
   @22-12
+  @NetReveal
+  @P1
+  @MassActions
+  @Screens
+  @Negative
+  Scenario Outline: 22-12 Verify that logged user with <User> role can use mass action Link to the current Case on All Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value                     |
+      | Name              | testCase                  |
+      | Description       | testCase                  |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "<User>" Name in Find User section
+    And I click on link with text: "<User>"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "<User>"
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2000     |
+      | Active/Inactive        | Inactive       |
+      | Status                 | <StatusBefore> |
+      | Type/Sub-Type          | AML            |
+    And I select "1" unlocked alerts without "admin" value in Assigned to column
+    And I note down selected Alerts IDs
+    And I click on "Link to the current Case" mass action button
+    And I add comment in Action Comment Section and click Save button
+    Then Previously assigned alerts are assigned to "<User>" in Assigned to column and they are in status "<StatusAfter>"
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User           | StatusBefore | StatusAfter |
+      | admin lastname | New          | Linked      |
+      | admin lastname | Triage       | Linked      |
+
+  @22-13
+  @NetReveal
+  @P1
+  @Screens
+  @Negative
+  Scenario Outline: 22-12 Verify that logged user with <User> role can't see <Button> button on All Alerts screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
+      | Type/Sub-Type          | AML        |
+    Then I don't see "<Button>" button in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User  | Status | Button                   |
+      | admin | New    | Assign                   |
+      | admin | New    | Link to a new Case       |
+      | admin | New    | Link to an existing Case |
+      | admin | New    | Link to the current Case |
+
+      | admin | Triage | Assign                   |
+      | admin | Triage | Link to a new Case       |
+      | admin | Triage | Link to an existing Case |
+      | admin | Triage | Link to the current Case |
+
+  @22-14
+  @NetReveal
+  @P1
+  @ActionAssignToMe
+  @Screens
+  @Negative
+  Scenario Outline: 22-12 Verify that logged user with <User> role can't see 'Assign to me' on All Alerts screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Active/Inactive        | Inactive   |
+      | Status                 | <Status>   |
+      | Type/Sub-Type          | AML        |
+    Then I cannot use 'assign to me' on any alert on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User  | Status |
+      | admin | New    |
+      | admin | Triage |
+
+      | 1     | New    |
+      | 1     | Triage |
+
+      | 2     | New    |
+      | 2     | Triage |
+
+  @ignore
+  @22-16
   @NetReveal
   @P2
   @Screens

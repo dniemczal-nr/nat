@@ -218,6 +218,7 @@ public class StepDefs {
                 break;
         }
         allAlertsPage.clickSearch();
+        allAlertsPage.waitForProcessingToFinish();
     }
 
     @When("^I open menu item: \"(.*)\"$")
@@ -1143,8 +1144,17 @@ public class StepDefs {
     @Then("^Key Actions section is empty on Alert Details screen$")
     public void keyActionsSectionIsEmptyOnAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-
         System.out.println(alertDetailsPage.getListOfVisibleKeyActions());
-        assertThat(alertDetailsPage.getListOfVisibleKeyActions()).isNotEmpty();
+        assertThat(alertDetailsPage.getListOfVisibleKeyActions()).isEmpty();
+    }
+
+    @Then("^I cannot use 'assign to me' on any alert on All Alerts screen$")
+    public void iCannotUseAssignToMeOnAnyAlertOnAllAlertsScreen() {
+        assertThat(allAlertsPage.canUserSeeAssignToMeActionLink()).isFalse();
+    }
+
+    @When("^I click on \"(.*)\" mass action button$")
+    public void iClickOnMassActionButton(String buttonName) {
+        allAlertsPage.performMassActionInMatchingAlertsSection(buttonName);
     }
 }

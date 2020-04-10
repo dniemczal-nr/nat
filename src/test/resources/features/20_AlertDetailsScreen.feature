@@ -707,9 +707,6 @@ Feature: 20 Alert Details Screen
   @20-26
   @AML
   @P1
-  @ActionCloseAsSuspicious
-  @ActionCloseAsNonSuspicious
-  @NotChangingStatus
   @Negative
   @Functional
   Scenario Outline: <User> can perform workflow action <Action> that changes <StatusBefore> AML Alert status to <Status>
@@ -730,16 +727,25 @@ Feature: 20 Alert Details Screen
     Examples:
       | User  | Active/Inactive | Status                |
       | admin | Active          | New                   |
-#      | admin | Active          | Triage                |
-#      | admin | Active          | Escalated             |
-#      | admin | Active          | Linked                |
-#      | admin | Active          | Escalated             |
-#      | admin | Inactive        | Closed Suspicious     |
-#      | admin | Inactive        | Closed Non Suspicious |
-#      | admin | Inactive        | Linked Closed         |
+      | admin | Active          | Triage                |
+      | admin | Active          | Escalated             |
+      | admin | Active          | Linked                |
+      | admin | Inactive        | Closed Suspicious     |
+      | admin | Inactive        | Closed Non Suspicious |
+      | admin | Inactive        | Linked Closed         |
 
+      | 1     | Active          | New                   |
+      | 1     | Active          | Triage                |
+      | 1     | Active          | Escalated             |
+      | 1     | Active          | Linked                |
+      | 1     | Inactive        | Closed Suspicious     |
+      | 1     | Inactive        | Closed Non Suspicious |
+      | 1     | Inactive        | Linked Closed         |
 
-
-
-
-
+      | 2     | Active          | New                   |
+      | 2     | Active          | Triage                |
+      | 2     | Active          | Escalated             |
+      | 2     | Active          | Linked                |
+      | 2     | Inactive        | Closed Suspicious     |
+      | 2     | Inactive        | Closed Non Suspicious |
+      | 2     | Inactive        | Linked Closed         |

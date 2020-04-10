@@ -88,13 +88,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
     private WebElement processingField;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_Nutto_MyAlertCreateNewCaseLinkAlert\")]")
+    @FindBy(xpath = "//span[contains(@id,\"CreateNewCaseLinkAlert\")]")
     private WebElement linkToANewCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_MyAlert_LinkToExistingCase\")]")
+    @FindBy(xpath = "//span[contains(@id,\"LinkToExistingCase\")]")
     private WebElement linkToAnExistingCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id,\"EIM_LinkAlertToCurrentCase\")]")
+    @FindBy(xpath = "//span[contains(@id,\"LinkAlertToCurrentCase\")]")
     private WebElement linkToTheCurrentCaseButton;
 
     @FindBy(xpath = "//span[contains(@id,\"EIM__AlertsList_AddNote_Popup\")]")
@@ -126,6 +126,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//span[contains(@id,\"EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690\")]")
     private WebElement myNotificationsButtonToolbar;
+
+    @FindBy(xpath = "//span[contains(@id,\"AssignAlert\")]")
+    private WebElement assignButton;
 
     @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next ui-state-disabled']")
     private WebElement nextPageDisabled;
@@ -240,11 +243,51 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Create new Task":
                 isPresent = utils.isElementPresent(createNewTaskButton);
                 break;
+            case "Assign":
+                isPresent = utils.isElementPresent(assignButton);
+                break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
                         + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
         }
         return isPresent;
+    }
+
+    /**
+     * Available actions:
+     * Link to a new Case, Link to an existing Case, Link to the current Case,
+     * Add Note, Send Email, Send Notification, Create new Task
+     */
+    public void performMassActionInMatchingAlertsSection(String element) {
+        switch (element) {
+            case "Link to a new Case":
+                waits.waitForElementToBeClickableAndClick(linkToANewCaseButton);
+                break;
+            case "Link to an existing Case":
+                waits.waitForElementToBeClickableAndClick(linkToAnExistingCaseButton);
+                break;
+            case "Link to the current Case":
+                waits.waitForElementToBeClickableAndClick(linkToTheCurrentCaseButton);
+                break;
+            case "Add Note":
+                waits.waitForElementToBeClickableAndClick(addNoteButton);
+                break;
+            case "Send Email":
+                waits.waitForElementToBeClickableAndClick(sendEmailButton);
+                break;
+            case "Send Notification":
+                waits.waitForElementToBeClickableAndClick(sendNotificationButton);
+                break;
+            case "Create new Task":
+                waits.waitForElementToBeClickableAndClick(createNewTaskButton);
+                break;
+            case "Assign":
+                waits.waitForElementToBeClickableAndClick(assignButton);
+                break;
+            default:
+                System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
+                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
+        }
     }
 
     /**
@@ -367,6 +410,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 i = 0;
             }
         }
+    }
+
+    public boolean canUserSeeAssignToMeActionLink() {
+        boolean can = true;
+        while (driver.findElements(By.linkText("Assign to me")).isEmpty()) {
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+                waitForProcessingToFinish();
+            } else {
+                can = false;
+                break;
+            }
+        }
+        return can;
     }
 
     private boolean isAlertUnlocked(WebElement row) {
