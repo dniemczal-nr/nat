@@ -42,6 +42,4 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Supervisor
       | Administration->Queuing and Routing->Manage Queues                        | visible     |
       | Administration->Queuing and Routing->Manage Subscribers                   | visible     |
       | Performance procedures->Session info (XML)                                | visible     |
-      | Performance procedures->Test EIM__uCreateCase WA results (XML)            | visible     |
-      | Performance procedures->Test EIM__uCreateCase WA results (JSON)           | visible     |
     And I log out

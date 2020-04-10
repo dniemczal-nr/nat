@@ -36,6 +36,4 @@ Feature: NetReveal User Roles Access test - WLM CoE QA Analyst
       | Group Work->All Cases                                                     | visible     |
       | Group Work->All Minor Groups                                              | visible     |
       | Performance procedures->Session info (XML)                                | visible     |
-      | Performance procedures->Test EIM__uCreateCase WA results (XML)            | visible     |
-      | Performance procedures->Test EIM__uCreateCase WA results (JSON)           | visible     |
     And I log out

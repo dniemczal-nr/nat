@@ -79,7 +79,7 @@ Feature: As a Supervisor L2 user I want to reopen to L1/L2 Alerts which were clo
       | Status          | Closed     |
     And I go to details of alert from first row on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    When I click ReopenL1 button on WLM Alert Details page
+    When I click ReopenL2 button on WLM Alert Details page
     And I click Save button on Action Comment Section in reopen workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that status of the alert is "Escalated" on WLM Alert Details page
