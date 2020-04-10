@@ -256,6 +256,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     /**
+     *
      */
     public void openFirstAvailableCase() {
         boolean found = false;
@@ -291,5 +292,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
                 + "'CASE_NAME')]/a)[1]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void selectFirstNotLockedCase() {
+        By xpath = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
+                + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
+        waits.waitForElementToBeClickableAndClick(xpath);
     }
 }
