@@ -388,10 +388,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver)
-                            .sendKeys(Keys.chord(Keys.ALT + "B"))
-                            .build()
-                            .perform();
+                    backButton.click();
                     row++;
                 } else {
                     found = true;
