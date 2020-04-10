@@ -25,7 +25,7 @@ Feature: As a CoE Alert Supervisor L2 I want to check if Status is correct in Al
       | Date From       | 01/10/2009       |
       | Active/Inactive | Active           |
       | Status          | Linked/Confirmed |
-    And I click on first alert id link on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     When I go to tab with label "Alert Management" on WLM Alert Details page
     Then I assert that status of the alert is "Linked Confirmed" in Alert Management Tab on WLM Alert Details page

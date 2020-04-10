@@ -152,7 +152,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.clickSearch();
-        allAlertsPage.openFirstAvailableAlert();
+        allAlertsPage.openFirstNotLockedAlert();
     }
 
     @When("^I select \"(.*)\" view on All Alerts page$")
@@ -641,4 +641,20 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstCase();
     }
 
+    @When("^I select first not locked case link on All Cases page$")
+    public void iSelectFirstNotLockedCaseLinkOnAllCasesPage() {
+        allCasesPage.selectFirstNotLockedCase();
+    }
+
+    @When("^I click on first not locked alert in status \"(.*)\"$")
+    public void iClickOnFirstNotLockedAlertInStatus(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openNotLockedAlertInStatus(status);
+    }
+
+    @When("^I click on first not locked alert id link on All Alerts page$")
+    public void iClickOnFirstNotLockedAlertIdLinkOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlert();
+    }
 }

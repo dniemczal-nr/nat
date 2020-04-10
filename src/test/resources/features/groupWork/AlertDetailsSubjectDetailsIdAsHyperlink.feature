@@ -22,7 +22,7 @@ Feature: Checks if value for field Subject ID in alert details has hyperlink to 
         | field         | value           |
         | Date From     | 01/10/2009      |
         | Type/Sub-Type | AML - Insurance |
-      And I click on first alert id link on All Alerts page
+      And I click on first not locked alert id link on All Alerts page
       Then I assert that field Subject ID has hyperlink as value on Alert Details page
       When I click on Subject ID hyperlink on Alert Details page
       Then I assert that the screen ID of the page contains: "CustomerSummary"

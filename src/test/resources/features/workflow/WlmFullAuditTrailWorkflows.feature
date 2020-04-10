@@ -72,7 +72,7 @@ Feature: The case management solution must keep a full audit trail of all invest
       | Type/Sub-Type   | WLM        |
       | Active/Inactive | Inactive   |
       | Status          | Closed     |
-    And I click on first alert id link on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click ReopenL1 button on WLM Alert Details page
     And I click Save button on Select Reason and Comment page
