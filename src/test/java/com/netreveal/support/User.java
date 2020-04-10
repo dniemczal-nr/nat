@@ -178,13 +178,10 @@ public class User {
                 userGroups.add("Wire Supervisors");
                 userGroups.add("WLM Investigator Reports Group");
                 userGroups.add("WLM Supervisor Reports Group");
-                userGroups.add("CoE Alert Analysts");
                 userGroups.add("CoE Alert Investigators");
-                userGroups.add("CoE Supervisors L2");
                 userGroups.add("Entity Alert Supervisor Group");
                 userGroups.add("CDD Investigation Group");
                 userGroups.add("CDD Supervision Group");
-                userGroups.add("CoE QA Analysts");
                 break;
             case "qatestuser_AT":
                 userGroups.add("AML Investigator Report Group");
