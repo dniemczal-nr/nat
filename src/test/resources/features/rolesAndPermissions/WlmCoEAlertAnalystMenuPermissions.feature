@@ -33,9 +33,6 @@ Feature: NetReveal User Roles Access test - WLM CoE Alert Analyst
       | My Work->My Notifications->Inbox                                          | visible     |
       | My Work->My Notifications->Sent Items                                     | visible     |
       | My Work->My Notifications->Deleted Items                                  | visible     |
-      | Group Work->All Alerts                                                    | visible     |
-      | Group Work->All Cases                                                     | visible     |
-      | Group Work->All Minor Groups                                              | visible     |
       | Back Office->Subjects->Customers                                          | visible     |
       | Back Office->Subjects->Associated Parties                                 | visible     |
       | Watchlist Manager->Ad hoc Lookup                                          | visible     |
