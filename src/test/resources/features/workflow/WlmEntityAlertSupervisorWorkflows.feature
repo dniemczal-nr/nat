@@ -83,7 +83,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Rework needed" button is on WLM Alert Details page
-    When I hover mouse over available Key Actions area on WLM Alert Details page
+    When I hover mouse over available Key Actions area on Case Details page
     And I click Rework needed button on WLM Alert Details page
     Then I assert that status of the alert is "Case Rejected" on WLM Alert Details page
     And I log out
@@ -122,7 +122,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Confirm" button is on WLM Alert Details page
-    When I hover mouse over available Key Actions area on WLM Alert Details page
+    When I hover mouse over available Key Actions area on Case Details page
     And I click Confirm button on WLM Alert Details page
     And I fill fields To, CC, Body with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
@@ -163,7 +163,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
     And I select first not locked case link on All Cases page
     Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Create disclosure" button is on WLM Alert Details page
-    When I hover mouse over available Key Actions area on WLM Alert Details page
+    When I hover mouse over available Key Actions area on Case Details page
     And I click Create Disclosure button on WLM Alert Details page
     And I fill fields To, CC, Body with example data to complete Create Email workflow
     And I click Send button on Create Email workflow

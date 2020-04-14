@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -86,5 +87,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         By xpath = By.xpath("//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]"
                 + "/a[contains(text(), '" + scenarioDataContainer.getValue(alertId) + "')]");
         waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void hoverMouseOverAvailableKeyActionsArea() {
+        By xpath = By.xpath("//div[contains(@id, 'CaseKeyAction')]//div[@class = 'collapsibleButtonsOuter']");
+
+        WebElement element = driver.findElement(xpath);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
     }
 }
