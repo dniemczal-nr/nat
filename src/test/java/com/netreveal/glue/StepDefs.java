@@ -1148,4 +1148,10 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isCompareButtonVisible()).isTrue();
     }
+
+    @When("^I hover mouse over available Key Actions area on Case Details page$")
+    public void iHoverMouseOverAvailableKeyActionsAreaOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+    }
 }
