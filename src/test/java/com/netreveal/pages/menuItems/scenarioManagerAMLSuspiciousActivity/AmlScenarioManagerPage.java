@@ -21,10 +21,10 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     @FindBy(xpath = "//table[contains(@class, 'sm-configurations-table')]//tbody")
     private WebElement configurationTableBody;
 
-    @FindBy(className = "sm-status-message")
+    @FindBy(xpath = "//div[contains(@class, 'sm-status-message-content')]")
     private WebElement smStatusMessage;
 
-    @FindBy(xpath = "//div[@class='circle-loader-container']")
+    @FindBy(xpath = "//div[contains(@class, 'circle-loader-container')]")
     private WebElement processingContainer;
 
     @FindBy(xpath = "//div[@id=\"collapse-Transaction-accordion-Profiling\"]//div//ul")
@@ -100,10 +100,11 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public void selectFieldFromPanel(String fieldText, String panel, String tab) {
         panel = WordUtils.capitalizeFully(panel.toUpperCase().replaceAll("FOR EACH", "").replace("RECORD", "")).trim();
-        String xPath = String.format("//div[@id=\"collapse-%s-accordion-%s\"]//div//ul", panel, tab);
-        WebElement fields = driver.findElement(By.xpath(xPath));
-        waits.waitForElementVisibility(fields);
-        fields.findElement(By.xpath("./li//a[text()='" + fieldText + "']")).click();
+        String fieldsXPath = String.format("//div[@id=\"collapse-%s-accordion-%s\"]//div//ul", panel, tab);
+        waits.waitForElementVisibility(By.xpath(fieldsXPath));
+        WebElement field = driver.findElement(By.xpath(fieldsXPath + "//li//a[text()='" + fieldText + "']"));
+        utils.moveToElement(field);
+        field.click();
     }
 
     public void hoverOverForTheDataLabels() {
