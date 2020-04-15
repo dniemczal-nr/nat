@@ -13,9 +13,6 @@ Feature: 30 Scenario Manager AML SA Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I open production configuration on Aml Scenario Manager page
-    Then I see "In Production" status message on Aml Scenario Manager page
-
 
   @30-1
   @ForTheDataLabels
@@ -23,9 +20,12 @@ Feature: 30 Scenario Manager AML SA Screen
   @SMAMLProfilingScreen
   @GUI
   @Functional
+  @ViewMode
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated.
+    When I open production configuration on Aml Scenario Manager page
+    Then I see "In Production" status message on Aml Scenario Manager page
     When I open "Profiling" tab on Aml Scenario Manager page
     And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenraio Manager page
     And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
@@ -121,6 +121,8 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Scenario Field> scenario, data label condition value field is not truncated.
+    When I open production configuration on Aml Scenario Manager page
+    Then I see "In Production" status message on Aml Scenario Manager page
     When I open "Detection" tab on Aml Scenario Manager page
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenraio Manager page
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
@@ -139,3 +141,129 @@ Feature: 30 Scenario Manager AML SA Screen
       | DA03 Large cross-border wire transfer on account dormant within previous month                       | Corporate AND Wire AND CrossBorder AND  NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Loro OR Nostro OR  LoroGlobalCashPool OR NostroGlobalCashPool OR AccountInternal)                                   |
 
 
+  @30-3
+  @ForTheDataLabels
+  @Positive
+  @SMAMLProfilingScreen
+  @GUI
+  @Functional
+  @EditMode
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
+    When I open "Development" tab on Aml Scenario Manager page
+    And I open latest configuration on Aml Scenario Manager page
+    And I start editing configuration on Aml Scenario Manager page
+    When I open "Profiling" tab on Aml Scenario Manager page
+    And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenraio Manager page
+    And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
+    Then I can see "<Data Label Condition>" in for the data labels on Aml Sa Scenario Manager screen
+
+    Examples:
+      | Profile Field                                          | Data Label Condition                                                                                                                                                                                              |
+      | TellerCreditAmount                                     | TellerCredit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                      |
+      | TellerCreditMaximum                                    | TellerCredit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                      |
+      | AllCount                                               | NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Internal OR Loro OR Nostro)                                                                                                                                  |
+      | AllCountDisplay                                        | NOT(OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR CreditCard OR Internal OR Loro OR Nostro)                                                                                                           |
+      | AllAmount                                              | NOT(OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR CreditCard OR Internal OR Loro OR Nostro)                                                                                                           |
+      | ThirdCountryAmount                                     | NOT(Domicile OR CounterPartySweden OR CounterPartyDenmark OR CounterPartyNorway OR CounterPartyFinland)                                                                                                           |
+      | ThirdCountryCount                                      | NOT(Domicile OR CounterPartySweden OR CounterPartyDenmark OR CounterPartyNorway OR CounterPartyFinland)                                                                                                           |
+      | PepStructuredDomesticCreditAmount                      | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND NOT(CrossBorder) AND Credit AND PepStructuredAmount AND NOT (Loan) AND NOT(OwnAccountsTransfer)                                                             |
+      | PepStructuredDomesticCreditCount                       | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND NOT(CrossBorder) AND Credit AND PepStructuredAmount AND NOT (Loan) AND NOT(OwnAccountsTransfer)                                                             |
+      | PepDomesticCreditAmount                                | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND NOT(CrossBorder) AND Credit AND NOT(PepSmallAmount) AND NOT (Loan) AND NOT(OwnAccountsTransfer)                                                             |
+      | PepDomesticCreditMaximum                               | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND NOT(CrossBorder) AND Credit AND NOT(PepSmallAmount) AND NOT (Loan) AND NOT(OwnAccountsTransfer)                                                             |
+      | PepDomesticCreditCount                                 | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND NOT(CrossBorder) AND Credit AND NOT(PepSmallAmount) AND NOT (Loan) AND NOT(OwnAccountsTransfer)                                                             |
+      | PepStructuredCrossBorderCreditAmount                   | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND CrossBorder AND Credit AND PepStructuredAmount AND NOT (Loan)                                                                                               |
+      | PepCrossBorderCreditAmount                             | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND CrossBorder AND Credit AND NOT(PepSmallAmount) AND NOT (Loan)                                                                                               |
+      | PepCrossBorderCreditCount                              | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND CrossBorder AND Credit AND NOT(PepSmallAmount) AND NOT (Loan)                                                                                               |
+      | PepCrossBorderCreditMaximum                            | NOT(CreditCard OR Loro OR Nostro) AND PepCustomer AND CrossBorder AND Credit AND NOT(PepSmallAmount) AND NOT (Loan)                                                                                               |
+      | ADMCreditAmountBase                                    | NOT(CreditCard OR Loro OR Nostro) AND ADM AND ( CurrencyDKK OR CurrencyEUR OR CurrencyGBP OR CurrencyNOK OR CurrencySEK OR CurrencyUSD )                                                                          |
+      | StructuredWithdrawalAmount                             | NOT(CreditCard OR Loro OR Nostro) AND (AtmDebit OR TellerDebit) AND Debit AND StructuredLimit                                                                                                                     |
+      | StructuredWithdrawalCount                              | NOT(CreditCard OR Loro OR Nostro) AND (AtmDebit OR TellerDebit) AND Debit AND StructuredLimit                                                                                                                     |
+      | MobilePaymentCreditMonthlyAmount                       | MobilePayment AND Credit AND NOT (Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool)                                                                                                                   |
+      | MobilePaymentCreditMonthlyCount                        | MobilePayment AND Credit AND NOT (Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool)                                                                                                                   |
+      | DirectlySanctionedLoroSanctionedProximityCountryCount  | Loro AND SanctionedProximityCountry AND NOT(Domicile) AND CustomerLinkedToSanctionedCountry                                                                                                                       |
+      | DirectlySanctionedLoroSanctionedProximityCountryAmount | Loro AND SanctionedProximityCountry AND NOT(Domicile) AND CustomerLinkedToSanctionedCountry                                                                                                                       |
+      | DirectlySanctionedLoroSanctionedCountryCount           | Loro AND SanctionedCountry AND NOT(Domicile) AND CustomerLinkedToSanctionedCountry                                                                                                                                |
+      | LoroDebitMaximum                                       | Loro AND Debit AND NOT(CustomerLinkedToSanctionedCountry OR GlobalCashPool)                                                                                                                                       |
+      | LoroDebitAmount                                        | Loro AND Debit AND NOT(CustomerLinkedToSanctionedCountry OR GlobalCashPool)                                                                                                                                       |
+      | DirectlySanctionedLoroDebitAmount                      | Loro AND Debit AND CustomerLinkedToSanctionedCountry AND NOT(GlobalCashPool)                                                                                                                                      |
+      | DirectlySanctionedLoroDebitMaximum                     | Loro AND Debit AND CustomerLinkedToSanctionedCountry AND NOT(GlobalCashPool)                                                                                                                                      |
+      | DirectlySanctionedLoroDebitCount                       | Loro AND Debit AND CustomerLinkedToSanctionedCountry AND NOT(GlobalCashPool)                                                                                                                                      |
+      | LoroCreditAmount                                       | Loro AND Credit AND NOT(CustomerLinkedToSanctionedCountry OR GlobalCashPool)                                                                                                                                      |
+      | LoroCreditMaximum                                      | Loro AND Credit AND NOT(CustomerLinkedToSanctionedCountry OR GlobalCashPool)                                                                                                                                      |
+      | DirectlySanctionedLoroCreditAmount                     | Loro AND Credit AND CustomerLinkedToSanctionedCountry AND NOT(GlobalCashPool)                                                                                                                                     |
+      | DirectlySanctionedLoroCreditMaximum                    | Loro AND Credit AND CustomerLinkedToSanctionedCountry AND NOT(GlobalCashPool)                                                                                                                                     |
+      | DirectlySanctionedLoroCreditCount                      | Loro AND Credit AND CustomerLinkedToSanctionedCountry AND NOT(GlobalCashPool)                                                                                                                                     |
+      | HighRiskMerchantAndHighRiskCountryDebitAmount          | HighRiskCountry AND CreditCard AND Debit AND HighRiskMerchant AND NOT(Loro OR Nostro)                                                                                                                             |
+      | HighRiskMerchantAndHighRiskCountryDebitCount           | HighRiskCountry AND CreditCard AND Debit AND HighRiskMerchant AND NOT(Loro OR Nostro)                                                                                                                             |
+      | ExternalDebitAmount                                    | External AND Debit AND NOT(CreditCard OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR Loro OR Nostro)                                                                                                |
+      | ExternalDebitCount                                     | External AND Debit AND NOT(CreditCard OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR Loro OR Nostro)                                                                                                |
+      | ExternalCreditAmount                                   | External AND Credit AND NOT(CreditCard OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR Loro OR Nostro)                                                                                               |
+      | ExternalCreditCount                                    | External AND Credit AND NOT(CreditCard OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR Loro OR Nostro)                                                                                               |
+      | DomesticExternalWireDebitCount                         | Debit AND Wire AND External AND NOT(CreditCard OR CrossBorder OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                        |
+      | TellerDebitAmount                                      | Debit AND TellerDebit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                             |
+      | TellerDebitCount                                       | Debit AND TellerDebit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                             |
+      | ExternalWireDebitAmount                                | Debit AND External AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                     |
+      | ExternalWireDebitCount                                 | Debit AND External AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                     |
+      | HighRiskCountryWithThirdCountryDebitAmount             | Debit AND CustomerPrimaryCountryOfResidenceIsHighRiskCountry AND CrossBorder AND NOT(CreditCard OR Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool OR Domicile OR TransactionWithExpectedCountries)  |
+      | HighRiskCountryWithThridCountryDebitCount              | Debit AND CustomerPrimaryCountryOfResidenceIsHighRiskCountry AND CrossBorder AND NOT(CreditCard OR Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool OR Domicile OR TransactionWithExpectedCountries)  |
+      | CrossBorderWireDebitCount                              | Debit AND CrossBorder AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                  |
+      | CrossBorderWireDebitAmount                             | Debit AND CrossBorder AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                  |
+      | AtmDebitAmount                                         | Debit AND AtmDebit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                |
+      | AtmDebitCount                                          | Debit AND AtmDebit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                |
+      | LoroCrossBorderCountryISOCodeMemory                    | CrossBorder AND NOT(Domicile) AND Loro AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)               |
+      | NostroDebitCrossBorderCountryISOCodeMemory             | CrossBorder AND Debit AND NOT(Domicile) AND Nostro AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)   |
+      | LoroDebitCrossBorderCountryISOCodeMemory               | CrossBorder AND Debit AND NOT(Domicile) AND Loro AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)     |
+      | NostroCreditCrossBorderCountryISOCodeMemory            | CrossBorder AND Credit AND NOT(Domicile) AND Nostro AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)  |
+      | LoroCreditCrossBorderCountryISOCodeMemory              | CrossBorder AND Credit AND NOT(Domicile) AND Loro AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)    |
+      | CreditCardMoneyTransfer                                | CreditCard AND Debit AND NOT(CrossBorder) AND MoneyTransfer AND NOT(Loro OR Nostro)                                                                                                                               |
+      | CreditCardRefundsAmount                                | CreditCard AND CreditCardRefund AND RefundLowerLimit AND NOT(Loro OR Nostro)                                                                                                                                      |
+      | CreditCardRefundsCount                                 | CreditCard AND CreditCardRefund AND RefundLowerLimit AND NOT(Loro OR Nostro)                                                                                                                                      |
+      | CreditCardCashAdvance                                  | CreditCard AND Cash AND Debit AND NOT(CrossBorder) AND CashAdvance AND NOT(Loro OR Nostro)                                                                                                                        |
+      | CreditCardAtmDebit                                     | CreditCard AND Cash AND Debit AND NOT(CrossBorder) AND AtmDebit AND NOT(Loro OR Nostro)                                                                                                                           |
+      | CreditCardManualPayout                                 | CreditCard AND Debit AND NOT(CrossBorder) AND ManualPayout AND NOT(Loro OR Nostro)                                                                                                                                |
+      | ExternalWireCreditAmount                               | Credit AND External AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                    |
+      | ExternalWireCreditCount                                | Credit AND External AND Wire AND NOT(Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR CreditCard OR GlobalCashPool OR Loro OR Nostro)                                                                    |
+      | HighRiskCountryWithThirdCountryCreditAmount            | Credit AND CustomerPrimaryCountryOfResidenceIsHighRiskCountry AND CrossBorder AND NOT(CreditCard OR Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool OR Domicile OR TransactionWithExpectedCountries) |
+      | HighRiskCountryWithThridCountryCreditCount             | Credit AND CustomerPrimaryCountryOfResidenceIsHighRiskCountry AND CrossBorder AND NOT(CreditCard OR Loro OR Nostro OR LoroGlobalCashPool OR NostroGlobalCashPool OR Domicile OR TransactionWithExpectedCountries) |
+      | CrossBorderWireCreditAmount                            | Credit AND CrossBorder AND Wire AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                   |
+      | CrossBorderWireCreditCount                             | Credit AND CrossBorder AND Wire AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                   |
+      | AdmCreditCount                                         | Credit AND ADM AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                    |
+      | AdmCreditMaximum                                       | Credit AND ADM AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                    |
+      | AdmCreditAmount                                        | Credit AND ADM AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                    |
+      | CashDebitMaximum                                       | Cash AND Debit AND NOT(CreditCard OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loan OR Loro OR Nostro)                                                                                                    |
+      | DomesticCashLocalCurrencyCreditAmount                  | (ADM OR TellerCredit) AND LocalCurrency AND NOT(CreditCard OR CrossBorder OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                            |
+      | TellerCreditCount                                      | TellerCredit AND NOT(CreditCard OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                                                      |
+      | DomesticExternalWireDebitAmount                        | Debit AND Wire AND External AND NOT(CreditCard OR CrossBorder OR Loan OR OwnAccountsTransfer OR TemporarySavingsAccount OR Loro OR Nostro)                                                                        |
+      | DirectlySanctionedLoroSanctionedCountryAmount          | Loro AND SanctionedCountry AND NOT(Domicile) AND CustomerLinkedToSanctionedCountry                                                                                                                                |
+
+  @30-4
+  @ForTheDataLabels
+  @Positive
+  @SMAMLDetectionScreen
+  @GUI
+  @EditMode
+  @Functional
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
+    When I open "Development" tab on Aml Scenario Manager page
+    And I open latest configuration on Aml Scenario Manager page
+    And I start editing configuration on Aml Scenario Manager page
+    When I open "Detection" tab on Aml Scenario Manager page
+    And I open "For each Transaction record" panel on "Detection" tab on Aml Scenraio Manager page
+    And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
+    Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
+    Examples:
+      | Scenario Field                                               | Data Label Condition                                                                                   |
+      | NS21c Dormant account becomes active with a large withdrawal | DormantAccount AND CreditCard AND Debit AND (AtmDebit OR MoneyTransfer OR CashAdvance OR ManualPayout) |
+      | CB04 Large cross border transaction to or from a new country compared to history                     | Loro AND CrossBorder AND NOT(Domicile) AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)              |
+      | CB07a Bank Located in a High Risk Country with Third Country Transactions outside the Nordics        | Loro AND CustomerDomiciledInHighRiskCountry AND NOT(Domicile OR CounterPartySweden OR CounterPartyDenmark OR CounterPartyNorway OR CounterPartyFinland OR CounterPartyGreenLand OR CounterPartyFaroeIslands )    |
+      | CB07b Bank Located in a High Risk Country with Third Country Transactions in the Nordics             | Loro AND CustomerDomiciledInHighRiskCountry AND CBNordicCountryMisalignedCurrency AND NOT(Domicile) AND CrossBorder                                                                                              |
+      | CB13a Large outgoing cross border Loro transaction with a new country compared to outgoing history   | Loro AND CrossBorder AND NOT(Domicile) AND Debit AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)    |
+      | CB13b Large incoming cross border Loro transaction with a new country compared to incoming history   | Loro AND CrossBorder AND NOT(Domicile) AND Credit AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)   |
+      | CB14a Large outgoing cross border Nostro transaction with a new country compared to outgoing history | Nostro AND CrossBorder AND NOT(Domicile) AND Credit AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry) |
+      | DA02 Large cash deposit or withdrawal from a dormant wholesale banking customer                      | Cash AND Corporate AND  NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Loro OR Nostro OR GlobalCashPool OR LoroGlobalCashPool OR NostroGlobalCashPool)                                                     |
+      | DA03 Large cross-border wire transfer on account dormant within previous month                       | Corporate AND Wire AND CrossBorder AND  NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Loro OR Nostro OR  LoroGlobalCashPool OR NostroGlobalCashPool OR AccountInternal)                                   |
+#

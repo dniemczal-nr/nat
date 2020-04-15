@@ -24,14 +24,14 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     @FindBy(xpath = "//div[contains(@class, 'sm-status-message-content')]")
     private WebElement smStatusMessage;
 
-    @FindBy(xpath = "//div[contains(@class, 'circle-loader-container')]")
-    private WebElement processingContainer;
-
     @FindBy(xpath = "//div[@id=\"collapse-Transaction-accordion-Profiling\"]//div//ul")
     private WebElement fetrFields;
 
     @FindBy(xpath = "//div[contains(@class, 'alert')]")
     private WebElement alertMessage;
+
+    @FindBy(xpath = "//button[contains(@class, 'edit')]")
+    private WebElement editConfigurationButton;
 
     public static AmlScenarioManagerPage initScenarioManagerPage() {
         return new AmlScenarioManagerPage().get();
@@ -58,22 +58,21 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public String getAlertMessage() {
-        waits.waitForElementVisibility(alertMessage);
-        return alertMessage.getText();
+        String xPath = "//div[contains(@class, 'alert')]";
+        waits.waitForElementVisibility(By.xpath(xPath));
+        return driver.findElement(By.xpath(xPath)).getText();
     }
 
     public void openTab(String tab) {
-        String xpath = "//a[@title='" + tab + "']";
-        waits.waitForElementVisibility(By.xpath(xpath));
-        System.out.println(xpath);
-        driver.findElement(By.xpath(xpath)).click();
+        String xPath = "//a[@title='" + tab + "']";
+        waits.waitForElementVisibility(By.xpath(xPath));
+        driver.findElement(By.xpath(xPath)).click();
     }
 
     public void openPanelOnTab(String panel, String tab) {
         panel = WordUtils.capitalizeFully(panel.toUpperCase().replaceAll("FOR EACH", "").replace("RECORD", "")).trim();
         String xPath = String.format("//a[@aria-controls='collapse-%s-accordion-%s']", panel, tab);
         waits.waitForElementVisibility(By.xpath(xPath));
-        System.out.println(xPath);
         driver.findElement(By.xpath(xPath)).click();
     }
 
@@ -90,6 +89,33 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
             } else {
                 break;
             }
+        }
+    }
+
+    public void openLatestConfiguration() {
+        sortConfigurationTable("Modification Date", "desc");
+        waitForProcessingToFinish();
+        for (int i = 0; i < 5; i++) {
+            waits.waitForElementToBeClickable(By.xpath("//td[4]"));
+            configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
+                    .stream()
+                    .findFirst().orElseThrow(() -> new IllegalStateException("Configuration not found"))
+                    .findElement(By.xpath("./td[3]//a")).click();
+            if (getAlertMessage().contains("Couldn't fetch")) {
+                waits.waitForElementInvisibility(By.xpath("//div[contains(@class, 'alert')]"));
+            } else {
+                break;
+            }
+        }
+    }
+
+    private void sortConfigurationTable(String columnText, String order) {
+        WebElement columnHeader = driver.findElements(By.xpath("//th[contains(@class, 'sm-configurations-table')]"))
+                .stream()
+                .filter(column -> column.getText().trim().equals(columnText))
+                .findFirst().orElseThrow(() -> new IllegalArgumentException("Column not found"));
+        while (!columnHeader.findElement(By.xpath("./span[2]")).getAttribute("class").contains(order)) {
+            waits.waitForElementToBeClickableAndClick(columnHeader.findElement(By.xpath("./span[2]")));
         }
     }
 
@@ -111,5 +137,20 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         waits.waitForElementToBeClickable(forTheDataLabel);
         utils.moveToElement(forTheDataLabel);
         waits.waitForElementVisibility(hoveredForTheDataLabel, 20);
+    }
+
+    public void startEditing() {
+        if (!getAlertMessage().contains("now editing")) {
+            waits.waitForElementToBeClickableAndClick(editConfigurationButton);
+            waitForProcessingToFinish();
+        }
+    }
+
+    private void waitForProcessingToFinish() {
+        try {
+            waits.waitForElementVisibility(By.xpath("//div[contains(@class, 'circle-loader-container')]"), 15);
+            waits.waitForElementInvisibility(By.xpath("//div[contains(@class, 'circle-loader-container')]"));
+        } catch (Exception ignored) {
+        }
     }
 }
