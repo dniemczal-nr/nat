@@ -56,6 +56,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | WLM        |
       | Active/Inactive | Active     |
       | Status          | <status>   |
     And I click on first not locked alert id link on All Alerts page
@@ -90,6 +91,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | WLM        |
       | Active/Inactive | Active     |
       | Status          | <status>   |
     And I click on first not locked alert id link on All Alerts page
@@ -132,6 +134,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | WLM        |
       | Active/Inactive | Active     |
       | Status          | <status>   |
     And I click on first not locked alert id link on All Alerts page
@@ -173,6 +176,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I provide and submit a search criteria on All Alerts page:
       | field           | value      |
       | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | WLM        |
       | Active/Inactive | Active     |
       | Status          | <status>   |
     And I click on first not locked alert id link on All Alerts page
