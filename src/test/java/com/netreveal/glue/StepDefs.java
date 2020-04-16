@@ -16,7 +16,6 @@ import com.netreveal.support.User;
 import com.netreveal.support.Utils;
 import com.netreveal.support.stepDefsHelpers.LoginHelper;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -947,7 +946,7 @@ public class StepDefs {
         selectReasonAndCommentPage.saveExclusionListName();
     }
 
-    @And("^I verify that the Excluded Match is added into List Data section of the Exclusion List$")
+    @Then("^I verify that the Excluded Match is added into List Data section of the Exclusion List$")
     public void iVerifyThatTheExcludedMatchIsAddedIntoListDataSectionOfTheExclusionList() throws Exception {
         standardLists = StandardLists.initStandardLists();
         assertWithMessage("Element was not found in exclusion list")

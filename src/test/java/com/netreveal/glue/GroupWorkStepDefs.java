@@ -8,7 +8,6 @@ import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -668,13 +667,13 @@ public class GroupWorkStepDefs {
                 .containsExactlyElementsIn(alertManagementTabList);
     }
 
-    @And("^I take note of the Reason of Match & Watchlist Entry ID in All Matches section for verification$")
+    @Then("^I take note of the Reason of Match & Watchlist Entry ID in All Matches section for verification$")
     public void iTakeNoteOfTheReasonOfMatchWatchlistEntryIDInAllMatchesSectionForVerification() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.takeNoteOfAllMatchesSection();
     }
 
-    @And("^I verify in All Matches section that All Matches has Excluded value \"(.*)\"$")
+    @Then("^I verify in All Matches section that All Matches has Excluded value \"(.*)\"$")
     public void iVerifyInAllMatchesSectionThatMatchesHasExcludedValue(String isExcludes) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         switch (isExcludes) {

@@ -1,7 +1,6 @@
 @NetRevealAxaUs
 @WLMSANPEPAlertWorkflowSingleAction
 @WLMSANPEPAlertWorkflowDisprove
-@NowTesting
 
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
@@ -25,10 +24,8 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Subject         | Customer               |
     And I open first available alert with number of matches "1"
     And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
-    #todo: validate in app
     And I take note of the Reason of Match & Watchlist Entry ID in All Matches section for verification
     When I select key action "<USER_ACTION>" on Alert Details Page
-    #todo: validate in app
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Match Disproved and Excluded  |
     And I take note of the Exclusion List for verification
@@ -41,7 +38,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Assigned By           |
       | Last Updated By       |
       | Closed on             |
-    #todo: validate in app
     And I verify in All Matches section that All Matches has Excluded value "Yes"
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
@@ -51,16 +47,11 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | field         | value                        |
       | Action        | <USER_ACTION>                |
       | Performed By  | <USER_VALUE>                 |
-#      | From Status   | <INITIAL_STATUS>             |
       | To Status     | <NEW_STATUS>                 |
       | Reason        | Match Disproved and Excluded |
-    #todo: validate in app
     And I am on Main Menu
     When I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I verify that the Excluded Match is added into List Data section of the Exclusion List
-
-
-
     And I log out
 
     Examples:
