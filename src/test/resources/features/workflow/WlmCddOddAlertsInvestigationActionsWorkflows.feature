@@ -19,7 +19,7 @@ Feature: As a CoE Alert Investigator I want to close WLM alerts as part of my in
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
-    Then I assert that status of the alert is "New" on CDD Alert Details page
+    And I assert that status of the alert is "New" on CDD Alert Details page
     When I click Assign to me button on CDD Alert Details page
     Then I assert that status of the alert is "Under Investigation" on CDD Alert Details page
     When I click Send for Review button on CDD Alert Details page
