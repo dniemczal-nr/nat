@@ -204,18 +204,21 @@ public class User {
             case "test_coe_supervisor_l2_AT":
                 userGroups.add("CoE Supervisors L2");
                 break;
-            case "test_entity_alert_supervisor_AT":
-                userGroups.add("Entity Alert Supervisor Group");
-                break;
-            case "test_cdd_supervisor_AT":
-                userGroups.add("CDD Investigation Group");
-                userGroups.add("CDD Supervision Group");
-                break;
             case "test_coe_qa_analyst_AT":
                 userGroups.add("CoE QA Analysts");
                 break;
+            case "test_cdd_supervisor_wp_AT":
+                userGroups.add("CDD Investigation Group");
+                userGroups.add("CDD Supervision Group");
+                break;
+            case "test_cdd_supervisor_AT":
+                userGroups.add("Entity Alert Supervisor Group");
+                break;
             case "test_cdd_investigator_AT":
                 userGroups.add("CRR Entity Alert Investigator");
+                break;
+            case "test_cdd_amlo_AT":
+                userGroups.add("CCO/AMLO");
                 break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
