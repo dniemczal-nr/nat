@@ -39,6 +39,7 @@ public class StepDefs {
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private CaseDetailsPage caseDetailsPage;
+    private CddAlertDetailsPage cddAlertDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CustomerFullDetailsPage customerFullDetailsPage;
     private CustomerSummaryPage customerSummaryPage;
@@ -190,6 +191,10 @@ public class StepDefs {
             case "test_entity_qa_analyst":
                 loginPage.loginToNetReveal(Config.getUserDataTestEntityQaAnalystUserName(),
                         Config.getUserDataTestEntityQaAnalystPassword(), 3);
+                break;
+            case "test_cdd_investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorUserName(),
+                        Config.getUserDataTestCddInvestigatorUserPassword(), 3);
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
@@ -1150,5 +1155,29 @@ public class StepDefs {
     public void iHoverMouseOverAvailableKeyActionsAreaOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+    }
+
+    @When("^I click Assign to me button on CDD Alert Details page$")
+    public void iClickAssignToMeButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        cddAlertDetailsPage.clickCloseButton();
+    }
+
+    @Then("^I assert that status of the alert is \"(.*)\" on CDD Alert Details page$")
+    public void iAssertThatStatusOfTheAlertIsOnCddAlertDetailsPage(String statusOfAlert) {
+        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(cddAlertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
+    }
+
+    @When("^I click Send for Review button on CDD Alert Details page$")
+    public void iClickSendForReviewButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        cddAlertDetailsPage.clickCloseButton();
+    }
+
+    @Then("^I assert that Key Actions section has no buttons on CDD Alert Details page$")
+    public void iAssertThatKeyActionsSectionHasNoButtonsOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(cddAlertDetailsPage.isKeyActionsEmpty()).isTrue();
     }
 }

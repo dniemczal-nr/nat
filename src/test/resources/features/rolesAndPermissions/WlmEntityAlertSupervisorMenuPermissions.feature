@@ -20,28 +20,34 @@ Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
     When I log into NetReveal as "test_entity_alert_supervisor"
     And I am on Main Menu
     And I assert that menu items are:
-      | menuItem                                                                  | status      |
-      | My Work->Home                                                             | visible     |
-      | My Work->My Alerts->My Active Alerts                                      | visible     |
-      | My Work->My Cases->My Active Cases                                        | visible     |
-      | My Work->My Cases->Create Case                                            | visible     |
-      | My Work->My Minor Groups->My Minor Groups                                 | visible     |
-      | My Work->My Minor Groups->Create Minor Group                              | visible     |
-      | My Work->My Tasks->Daily View                                             | visible     |
-      | My Work->My Tasks->Weekly View                                            | visible     |
-      | My Work->My Tasks->Overdue                                                | visible     |
-      | My Work->My Delegated Tasks->Daily View                                   | visible     |
-      | My Work->My Delegated Tasks->Weekly View                                  | visible     |
-      | My Work->My Delegated Tasks->Overdue                                      | visible     |
-      | My Work->My Notifications->Inbox                                          | visible     |
-      | My Work->My Notifications->Sent Items                                     | visible     |
-      | My Work->My Notifications->Deleted Items                                  | visible     |
-      | Group Work->All Alerts                                                    | visible     |
-      | Group Work->All Cases                                                     | visible     |
-      | Group Work->All Minor Groups                                              | visible     |
-      | Group Work->WLM Cases                                                     | visible     |
-      | Dashboards->Cases Dashboard                                               | visible     |
-      | Administration->Queuing and Routing->Manage Queues                        | visible     |
-      | Administration->Queuing and Routing->Manage Subscribers                   | visible     |
-      | Performance procedures->Session info (XML)                                | visible     |
+      | menuItem                                                | status  |
+      | My Work->Home                                           | visible |
+      | My Work->My Alerts->My Active Alerts                    | visible |
+      | My Work->My Cases->My Active Cases                      | visible |
+      | My Work->My Cases->Create Case                          | visible |
+      | My Work->My Minor Groups->My Minor Groups               | visible |
+      | My Work->My Minor Groups->Create Minor Group            | visible |
+      | My Work->My Tasks->Daily View                           | visible |
+      | My Work->My Tasks->Weekly View                          | visible |
+      | My Work->My Tasks->Overdue                              | visible |
+      | My Work->My Delegated Tasks->Daily View                 | visible |
+      | My Work->My Delegated Tasks->Weekly View                | visible |
+      | My Work->My Delegated Tasks->Overdue                    | visible |
+      | My Work->My Notifications->Inbox                        | visible |
+      | My Work->My Notifications->Sent Items                   | visible |
+      | Group Work->All Alerts                                  | visible |
+      | Group Work->Alerting Subjects                           | visible |
+      | Group Work->All Cases                                   | visible |
+      | Group Work->All Minor Groups                            | visible |
+      | Back Office->Subjects->Customers                        | visible |
+      | Back Office->Subjects->Associated Parties               | visible |
+      | Back Office->Operations                                 | visible |
+      | Back Office->Policies                                   | visible |
+      | Dashboards->Customer Risk Dashboard                     | visible |
+      | Dashboards->Alerts Dashboard                            | visible |
+      | Dashboards->Cases Dashboard                             | visible |
+      | Dashboards->Sanction & PEP MIS Alerts                   | visible |
+      | Administration->Queuing and Routing->Manage Queues      | visible |
+      | Administration->Queuing and Routing->Manage Subscribers | visible |
+      | Performance procedures->Session info (XML)              | visible |
     And I log out
