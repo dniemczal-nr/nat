@@ -1165,7 +1165,7 @@ public class StepDefs {
     @When("^I click Send for Review button on CDD Alert Details page$")
     public void iClickSendForReviewButtonOnCddAlertDetailsPage() {
         cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
-        cddAlertDetailsPage.clickCloseButton();
+        cddAlertDetailsPage.clickSendForReviewButton();
     }
 
     @Then("^I assert that Key Actions section has no buttons on CDD Alert Details page$")
