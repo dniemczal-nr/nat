@@ -46,7 +46,7 @@ Feature: Creates users and assign to them groups and queues
     And I subscribe queues for "<Username>" user on Manage Subscribers page
     Then I assert that "<Username>" user is subscribed to correct queues on Manage Subscribers page
     When I set priorities for queues on Manage Subscribers page
-    And I assert that priorities are set correctly on Manage Subscribers page
+    Then I assert that priorities are set correctly on Manage Subscribers page
     When I reload queuing and routing configuration from Main Menu
     And I log out
     Examples:

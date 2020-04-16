@@ -985,13 +985,6 @@ public class StepDefs {
         assertThat(alertAuditLogPage.hasAuditLogEntrySpecifiedData(simpleSupport.getAlertAuditLog(), list)).isTrue();
     }
 
-    @When("^I am on Main Menu and I open menu item \"(.*)\" if \"(.*)\" subscribe to queues$")
-    public void iAmOnMainMenuAndIOpenMenuItem(String pageName, String username) {
-        mainMenuPage = MainMenuPage.initMainMenuPage();
-        mainMenuPage.goToMainMenuSection();
-        commonNetRevealPage = mainMenuPage.goToPage(pageName);
-    }
-
     @When("^I select Stay on this alert on Select Reason and Comment page$")
     public void iSelectStayOnThisAlertOnSelectReasonAndCommentPage() {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
