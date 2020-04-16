@@ -8,6 +8,7 @@ import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -665,5 +666,36 @@ public class GroupWorkStepDefs {
         assertWithMessage("Value in one or more of the fields is different")
                 .that(alertDetailsPage.getListOfCddKyc(valueList,"value"))
                 .containsExactlyElementsIn(alertManagementTabList);
+    }
+
+    @And("^I take note of the Reason of Match & Watchlist Entry ID in All Matches section for verification$")
+    public void iTakeNoteOfTheReasonOfMatchWatchlistEntryIDInAllMatchesSectionForVerification() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.takeNoteOfAllMatchesSection();
+    }
+
+    @And("^I verify in All Matches section that All Matches has Excluded value \"(.*)\"$")
+    public void iVerifyInAllMatchesSectionThatMatchesHasExcludedValue(String isExcludes) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        switch (isExcludes) {
+            case "Yes":
+                assertWithMessage("One of the values in All Matches section in not excluded")
+                        .that(alertDetailsPage.getListOfIsExcludedFromAllMatches()).doesNotContain("No");
+                break;
+            case "No":
+                assertWithMessage("One of the values in All Matches section in excluded")
+                        .that(alertDetailsPage.getListOfIsExcludedFromAllMatches()).doesNotContain("Yes");
+                break;
+            default:
+                logger.warning("Bad value for step please use Yes or No");
+                break;
+        }
+    }
+
+    @Then("^I open first available alert with number of matches \"(.*)\"$")
+    public void iOpenFirstAvailableAlertWithNumberOfMatches(String matchNumber) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickSearch();
+        allAlertsPage.openFirstAvailableAlertWithNumberOfMatches(matchNumber);
     }
 }

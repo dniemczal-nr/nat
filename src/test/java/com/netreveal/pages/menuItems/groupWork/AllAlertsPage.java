@@ -405,6 +405,45 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void openFirstAvailableAlertWithNumberOfMatches(String number) {
+        boolean found = false;
+        int row = 1;
+        while (!found) {
+            while (row <= 20 && !found) {
+                String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
+                        + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
+                waits.waitForElementVisibility(By.xpath(path));
+                if (isNumberOfMatchesEqual(number,row)) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                    if (utils.isElementPresent(warning) && warning.isDisplayed()) {
+                        new Actions(driver).pause(2000)
+                                .moveToElement(driver.findElement(By.id(sBackButtonString)))
+                                .click()
+                                .build()
+                                .perform();
+                        row++;
+                    } else {
+                        found = true;
+                    }
+                } else {
+                    row++;
+                }
+            }
+            if (!found) {
+                nextResultPage.click();
+                row = 1;
+            }
+        }
+    }
+
+    private boolean isNumberOfMatchesEqual(String required, int rowNumber) {
+        String numberOfMatches = driver.findElement(
+                By.xpath("(//tr[contains(@role,\'row\')][td[a]])["
+                        + rowNumber + "]//td[contains(@class,\'REASON_COUNT\')]"))
+                .getText();
+        return new Integer(required).equals(new Integer(numberOfMatches));
+    }
+
     public void openAlertFromListWithRow(String row) {
         String path = "(//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[" + row + "])";
         waits.waitForElementVisibility(By.xpath(path));
