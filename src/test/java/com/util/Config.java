@@ -296,6 +296,15 @@ public class Config {
         return getProperty(sUserDataTestCoeQaAnalystPassword, false);
     }
 
+    public static String getUserDataTestCddInvestigatorUserName() {
+        return getProperty(sUserDataTestCddInvestigatorUsername, false);
+    }
+
+    public static String getUserDataTestCddInvestigatorUserPassword() {
+        return getProperty(sUserDataTestCddInvestigatorPassword, false);
+    }
+
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }
