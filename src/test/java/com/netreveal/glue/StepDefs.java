@@ -12,7 +12,6 @@ import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.User;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -983,11 +982,9 @@ public class StepDefs {
 
     @When("^I am on Main Menu and I open menu item \"(.*)\" if \"(.*)\" subscribe to queues$")
     public void iAmOnMainMenuAndIOpenMenuItem(String pageName, String username) {
-        if (!User.getUsersWithoutQueues().contains(username)) {
-            mainMenuPage = MainMenuPage.initMainMenuPage();
-            mainMenuPage.goToMainMenuSection();
-            commonNetRevealPage = mainMenuPage.goToPage(pageName);
-        }
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
+        commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
     @When("^I select Stay on this alert on Select Reason and Comment page$")

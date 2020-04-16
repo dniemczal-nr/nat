@@ -7,7 +7,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class UsersPage extends CommonNetRevealPage<UsersPage> {
-
     public static UsersPage initUserPage() {
         return new UsersPage().get();
     }
