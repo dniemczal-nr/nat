@@ -1,6 +1,5 @@
 package com.netreveal.pages.menuItems.administration.queuingAndRouting;
 
-import com.netreveal.glue.AdministrationStepDefs;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.User;
 import org.openqa.selenium.By;
@@ -8,9 +7,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -49,21 +48,16 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     }
 
     public void subscribeUserToQueues(String username) {
-        if (!User.getUsersWithoutQueues().contains(username)) {
-            List<String> queuesList = User.getQueuesList(username);
+        List<String> queuesList = User.getQueuesList(username);
 
-            for (String element : queuesList) {
-                By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']//span[text() = '"
-                        + element + "']/ancestor::td/preceding-sibling::td/label");
+        for (String element : queuesList) {
+            By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']//span[text() = '"
+                    + element + "']/ancestor::td/preceding-sibling::td/label");
+            if (utils.isElementPresent(xpath)) {
                 waits.waitForElementToBeClickableAndClick(xpath);
             }
-            waits.waitForElementToBeClickableAndClick(subscribeButton);
-
-        } else {
-            Logger logger;
-            logger = Logger.getLogger(AdministrationStepDefs.class.getName());
-            logger.info("Skipped. User " + username + " is not supposed to be subscribed to any queues.");
         }
+        waits.waitForElementToBeClickableAndClick(subscribeButton);
     }
 
     public List<String> getSubscriptions() {
@@ -83,34 +77,112 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
     }
 
     private void setPriority(String queueName, int number) {
-        By xpath = By.xpath("//a[text() = '" + queueName + "']/parent::td/following-sibling::td/a");
+        By xpath = By.xpath("//span[text() = '" + queueName + "']/ancestor::td/following-sibling::td/a");
+        By priorityXpath = By.xpath("//span[text() = '" + queueName + "']"
+                + "/ancestor::td/following-sibling::td[contains(@class, 'priority')]/span");
+        WebElement priority = driver.findElement(priorityXpath);
 
-        waits.waitForElementToBeClickableAndClick(xpath);
-        waits.waitForElementToBeClickable(editPriorityInputField);
+        if (Integer.parseInt(priority.getText()) != number) {
+            waits.waitForElementToBeClickableAndClick(xpath);
+            waits.waitForElementToBeClickable(editPriorityInputField);
 
-        editPriorityInputField.clear();
-        editPriorityInputField.sendKeys(Integer.toString(number));
+            editPriorityInputField.clear();
+            editPriorityInputField.sendKeys(Integer.toString(number));
 
-        waits.waitForElementToBeClickableAndClick(saveButton);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
     }
 
-    public List<String> getPriorities() {
+    private List<Integer> getPriorities() {
         By xpath = By.xpath("//td[@class = 'cell_wqr_list_queue_subscriber_priority_field']");
-        List<String> priorities = new ArrayList<>();
+        List<Integer> priorities = new ArrayList<>();
         List<WebElement> prioritiesList = driver.findElements(xpath);
         for (WebElement element : prioritiesList) {
-            priorities.add(element.getText().trim());
+            priorities.add(Integer.parseInt(element.getText().trim()));
         }
         return priorities;
     }
 
-    public <K, V> Map<K, V> getQueuesAndPrioritiesMap(List<K> queues, List<V> priorities) {
+    public Map<String, Integer> getQueuesAndPrioritiesMap() {
+        List<String> queues = getSubscriptions();
+        List<Integer> priorities = getPriorities();
         return IntStream.range(0, queues.size()).boxed()
                 .collect(Collectors.toMap(queues::get, priorities::get));
     }
 
-    public <K, V> Map<K, V> getExpectedQueuesAndPrioritiesMap(List<K> expectedQueues, List<V> expectedPriorities) {
-        return IntStream.range(0, expectedQueues.size()).boxed()
-                .collect(Collectors.toMap(expectedQueues::get, expectedPriorities::get));
+    public Map<String, Integer> getExpectedQueuesAndPrioritiesMap(String username) {
+        List<String> subscriptions = getExpectedSubscriptions(username);
+        Map<String, Integer> queuesAndPriorities = new HashMap<>();
+        switch (username) {
+            case "test_cdd_investigator_AT":
+                for (String subscription : subscriptions) {
+                    switch (subscription) {
+                        case "AXA GC CDD Investigators France":
+                            queuesAndPriorities.put(subscription, 1);
+                            break;
+                        case "AXA GC CDD Investigators Indonesia":
+                            queuesAndPriorities.put(subscription, 2);
+                            break;
+                        case "AXA GC CDD Investigators Italy":
+                            queuesAndPriorities.put(subscription, 3);
+                            break;
+                        case "AXA GC CDD Investigators Spain":
+                            queuesAndPriorities.put(subscription, 4);
+                            break;
+                        case "AXA GC ODD Investigators France":
+                            queuesAndPriorities.put(subscription, 5);
+                            break;
+                        case "AXA GC ODD Investigators Indonesia":
+                            queuesAndPriorities.put(subscription, 6);
+                            break;
+                        case "AXA GC ODD Investigators Italy":
+                            queuesAndPriorities.put(subscription, 7);
+                            break;
+                        case "AXA GC ODD Investigators Spain":
+                            queuesAndPriorities.put(subscription, 8);
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                break;
+            default:
+                break;
+        }
+        return queuesAndPriorities;
+    }
+
+    public void setPriorities() {
+        List<String> subscriptionsList = getSubscriptions();
+        for (String subscription : subscriptionsList) {
+            switch (subscription) {
+                case "AXA GC CDD Investigators France":
+                    setPriority(subscription, 1);
+                    break;
+                case "AXA GC CDD Investigators Indonesia":
+                    setPriority(subscription, 2);
+                    break;
+                case "AXA GC CDD Investigators Italy":
+                    setPriority(subscription, 3);
+                    break;
+                case "AXA GC CDD Investigators Spain":
+                    setPriority(subscription, 4);
+                    break;
+                case "AXA GC ODD Investigators France":
+                    setPriority(subscription, 5);
+                    break;
+                case "AXA GC ODD Investigators Indonesia":
+                    setPriority(subscription, 6);
+                    break;
+                case "AXA GC ODD Investigators Italy":
+                    setPriority(subscription, 7);
+                    break;
+                case "AXA GC ODD Investigators Spain":
+                    setPriority(subscription, 8);
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 }

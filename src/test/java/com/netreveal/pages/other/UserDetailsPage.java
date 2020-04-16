@@ -8,6 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
@@ -27,7 +28,10 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),'ab-icon ab-icon-next')]")
     private WebElement moveToRightButton;
 
-    public String isActionSuccessPresent() {
+    @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),'ab-icon ab-icon-previous')]")
+    private WebElement moveToLeftButton;
+
+    public String getStatusOfAction() {
         utils.isElementPresent(statusOfAction);
         return statusOfAction.getAttribute("class");
     }
@@ -40,7 +44,30 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
     public void assignGroupsToUser(String username) {
         List<String> userGroups = User.getGroupsList(username);
+        unassignAllGroups();
         moveGroupsToMemberOfColumnAndSave(userGroups);
+    }
+
+    private void unassignAllGroups() {
+        waits.waitForElementVisibility(By.xpath("(//select[@name = 'LIST_FROM']/option)[1] |"
+                + "(//select[@name = 'LIST_TO']/option)[1]"));
+
+        By xpath = By.xpath("//select[@name = 'LIST_TO']/option");
+        List<WebElement> assignedGroups = driver.findElements(xpath);
+
+        List<String> listOfGroups = new ArrayList<>();
+        assignedGroups.forEach(webElement -> listOfGroups.add(webElement.getText()));
+
+        Actions action = new Actions(driver);
+        action.keyDown(Keys.LEFT_CONTROL);
+        for (String element : listOfGroups) {
+            By groupXpath = By.xpath(
+                    "//select[@name = 'LIST_TO']/option[text() = '" + element + "']");
+            waits.waitForElementToBeClickableAndClick(groupXpath);
+        }
+        action.keyUp(Keys.LEFT_CONTROL);
+
+        waits.waitForElementToBeClickableAndClick(moveToLeftButton);
     }
 
     private void moveGroupsToMemberOfColumnAndSave(List<String> listOfStrings) {
@@ -56,5 +83,11 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
         waits.waitForElementToBeClickableAndClick(moveToRightButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public String getLoginErrorMessage() {
+        By xpath = By.xpath("//span[contains(@class, 'validationError')]");
+        WebElement loginError = driver.findElement(xpath);
+        return loginError.getText();
     }
 }
