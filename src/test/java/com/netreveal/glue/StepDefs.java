@@ -17,6 +17,7 @@ import com.netreveal.pages.menuItems.myWork.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.CreateMyMinorGroupsPage;
 import com.netreveal.pages.menuItems.myWork.MyActiveAlertsPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
+import com.netreveal.pages.menuItems.watchlistManager.BatchProcessingPage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
 import com.netreveal.support.*;
 import com.util.Config;
@@ -47,6 +48,7 @@ public class StepDefs {
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AllAlertsPage allAlertsPage;
+    private BatchProcessingPage batchProcessingPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateAlertPage createAlertPage;
     private CreateUserPage createUserPage;
@@ -1121,5 +1123,24 @@ public class StepDefs {
     public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
+    }
+
+    @When("^I download \"(.*)\" file from SVN into \"(.*)\" directory$")
+    public void iDownloadFileFromSVNIntoDirectory(String filename, String localDir) throws IOException {
+        SvnClient svnClient = new SvnClient();
+        svnClient.createTxtFileAndFillItFromSvn(filename, Paths.get(localDir), getSvnMessageDirectory());
+    }
+
+    @When("^I provide and submit a batch processing criteria on Batch Processing screen:$")
+    public void iProvideAndSubmitABatchProcessingCriteriaOnBatchProcessingScreen(DataTable data) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setBatchProcessing(data.asMaps(String.class, String.class));
+        batchProcessingPage = BatchProcessingPage.initBatchProcessingPage();
+        batchProcessingPage.processFile(simpleSupport.getBatchProcessing());
+    }
+
+    @Then("^I see \"(.*)\" success message$")
+    public void iSeeSuccessMessage(String message) {
+        assertThat(commonNetRevealPage.getSuccessText()).contains(message);
     }
 }
