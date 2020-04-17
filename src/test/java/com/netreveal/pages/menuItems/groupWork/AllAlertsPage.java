@@ -34,10 +34,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search")
     private WebElement searchButton;
 
-    private static final String sBackButtonString = "back";
-    @FindBy(id = sBackButtonString)
-    private WebElement backButton;
-
     @FindBy(xpath = "//table[contains(@id, \'AlertsSearchResults_interactiveListTable\')]")
     private WebElement alertsSearchResultsTable;
 
@@ -334,11 +330,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver).pause(2000)
-                            .moveToElement(driver.findElement(By.id(sBackButtonString)))
-                            .click()
-                            .build()
-                            .perform();
+                    clickBackButton();
                     row++;
                 } else {
                     found = true;
@@ -388,11 +380,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver).pause(2000)
-                            .moveToElement(driver.findElement(By.id(sBackButtonString)))
-                            .click()
-                            .build()
-                            .perform();
+                    clickBackButton();
                     row++;
                 } else {
                     found = true;
@@ -416,11 +404,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 if (isNumberOfMatchesEqual(number,row)) {
                     waits.waitForElementToBeClickableAndClick(By.xpath(path));
                     if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                        new Actions(driver).pause(2000)
-                                .moveToElement(driver.findElement(By.id(sBackButtonString)))
-                                .click()
-                                .build()
-                                .perform();
+                        clickBackButton();
                         row++;
                     } else {
                         found = true;

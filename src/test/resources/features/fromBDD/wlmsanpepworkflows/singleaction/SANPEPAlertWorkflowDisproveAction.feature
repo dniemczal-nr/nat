@@ -28,17 +28,17 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Status          | <INITIAL_STATUS>       |
       | Subject         | Customer               |
     And I open first available alert with number of matches "1"
-    And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
+    Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     And I take note of the Reason of Match & Watchlist Entry ID in All Matches section for verification
     When I select key action "<USER_ACTION>" on Alert Details Page
-    And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
+    Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Match Disproved and Excluded  |
     And I take note of the Exclusion List for verification
-    And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
+    When I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     Then Success prompt is visible on Any Page
     And I assert that status of the alert is "<NEW_STATUS>" on WLM Alert Details page
-    And I open Alert Management tab on the Alert details screen
-    And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
+    When I open Alert Management tab on the Alert details screen
+    Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To           |
       | Assigned By           |
       | Last Updated By       |
@@ -54,9 +54,9 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Performed By  | <USER_VALUE>                 |
       | To Status     | <NEW_STATUS>                 |
       | Reason        | Match Disproved and Excluded |
-    And I am on Main Menu
-    When I open menu item: "Watchlist Manager->Lists->Standard Lists"
-    And I verify that the Excluded Match is added into List Data section of the Exclusion List
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    Then I verify that the Excluded Match is added into List Data section of the Exclusion List
     And I log out
 
     Examples:

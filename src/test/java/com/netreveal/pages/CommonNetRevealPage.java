@@ -40,6 +40,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(@class,\'success\')]")
     private WebElement successPrompt;
 
+    @FindBy(id = "back")
+    private WebElement backButton;
+
+    @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
+    private WebElement refreshButton;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
@@ -117,5 +123,17 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             ExceptionHelper.noSuccessPromptExc(getHeader().getText());
             return false;
         }
+    }
+
+    public void clickBackButton() {
+        waits.waitForElementToBeClickableAndClick(backButton);
+    }
+
+    public WebElement getBackButton() {
+        return backButton;
+    }
+
+    public void clickRefreshButton() {
+        waits.waitForElementToBeClickableAndClick(refreshButton);
     }
 }
