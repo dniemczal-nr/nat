@@ -181,8 +181,8 @@ public class StepDefs {
                         Config.getUserDataTestCoeSupervisorL2UserPassword(), 3);
                 break;
             case "test_cdd_supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
-                        Config.getUserDataTestEntityAlertSupervisorPassword(), 3);
+                loginPage.loginToNetReveal(Config.getUserDataTestCddAlertSupervisorUserName(),
+                        Config.getUserDataTestCddAlertSupervisorPassword(), 3);
                 break;
             case "test_coe_qa_analyst":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeQaAnalystUserName(),
