@@ -243,9 +243,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             case "Create new Task":
                 isPresent = utils.isElementPresent(createNewTaskButton);
                 break;
-            case "Assign":
-                isPresent = utils.isElementPresent(assignButton);
-                break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
                         + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");

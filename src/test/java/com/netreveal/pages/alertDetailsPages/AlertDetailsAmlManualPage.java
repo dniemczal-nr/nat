@@ -3,6 +3,7 @@ package com.netreveal.pages.alertDetailsPages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -50,6 +51,18 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
 
     @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
     private WebElement caseName;
+
+    @FindBy(xpath = "//textarea[@name=\"ALERT_TEXT\")]")
+    private WebElement description;
+
+    @FindBy(xpath = "//input[@name=\"DUE_DATE\")]")
+    private WebElement dueDate;
+
+    @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\")]")
+    private WebElement organizationUnit;
+
+    @FindBy(xpath = "//span[contains(@id,\"Save\")]")
+    private WebElement saveButton;
 
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -159,5 +172,50 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
         utils.maximiseSection(keyActionSection);
         return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
+    }
+
+    @Override
+    public void editAlert(String field, String newFieldValue) {
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(alertsId);
+        switch (field) {
+            case "Description":
+                description.clear();
+                description.sendKeys(newFieldValue);
+                break;
+            case "Due Date":
+                dueDate.clear();
+                dueDate.sendKeys(newFieldValue);
+                break;
+            case "Organization Unit":
+                Select orgUnit = new Select(organizationUnit);
+                orgUnit.selectByVisibleText(newFieldValue);
+                break;
+            default:
+                System.out.println("Choose field to edit");
+        }
+        saveButton.click();
+        waitForProcessingToFinish();
+    }
+
+    @Override
+    public String getAlertsDescription() {
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(description);
+        return description.getText();
+    }
+
+    @Override
+    public String getAlertsOrgUnit() {
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(organizationUnit);
+        return organizationUnit.getText();
+    }
+
+    @Override
+    public String getDueDate() {
+        openManualAlertDetailsSection();
+        waits.waitForElementVisibility(dueDate);
+        return dueDate.getText();
     }
 }

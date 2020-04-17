@@ -92,6 +92,13 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
+            case "pioz":
+                loginPage.loginToNetReveal("pioz", "password", 3);
+                break;
+            case "admin lastname":
+                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
+                        Config.getUserDataAdminPassword(), 3);
+                break;
             case "amlinvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword(), 3);
@@ -1148,7 +1155,7 @@ public class StepDefs {
         assertThat(alertDetailsPage.getListOfVisibleKeyActions()).isEmpty();
     }
 
-    @Then("^I cannot use 'assign to me' on any alert on All Alerts screen$")
+    @Then("^I cannot use 'Assign to me' on any alert on All Alerts screen$")
     public void iCannotUseAssignToMeOnAnyAlertOnAllAlertsScreen() {
         assertThat(allAlertsPage.canUserSeeAssignToMeActionLink()).isFalse();
     }
@@ -1156,5 +1163,34 @@ public class StepDefs {
     @When("^I click on \"(.*)\" mass action button$")
     public void iClickOnMassActionButton(String buttonName) {
         allAlertsPage.performMassActionInMatchingAlertsSection(buttonName);
+    }
+
+    @When("^I edit alert by replacing \"(.*)\" field value with \"(.*)\" on Alert Details screen$")
+    public void iEditAlertByReplacingFieldValueWithOnAlertDetailsScreen(String field, String newFieldValue) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.editAlert(field, newFieldValue);
+    }
+
+    @Then("^I see alert's \"(.*)\" field value equals \"(.*)\"$")
+    public void iSeeAlertsFieldValueEquals(String field, String fieldValue) {
+        String getField = "";
+        switch (field) {
+            case "Description":
+                getField = alertDetailsPage.getAlertsDescription();
+                break;
+            case "Organization Unit":
+                getField = alertDetailsPage.getAlertsOrgUnit();
+                break;
+            case "Due Date":
+                getField = alertDetailsPage.getDueDate();
+                break;
+            default:
+                System.out.println("Choose field to get text from");
+        }
+        assertThat(getField).matches(fieldValue);
+    }
+
+    @Then("^I play COD$")
+    public void iPlayCOD() {
     }
 }

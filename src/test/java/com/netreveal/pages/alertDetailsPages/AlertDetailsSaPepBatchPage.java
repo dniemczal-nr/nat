@@ -299,7 +299,7 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
             case "all matches section":
                 utils.maximiseSection(allMatchesSection);
                 break;
-            case "top key section":
+            case "top key action section":
                 utils.maximiseSection(topKeyActionSection);
                 break;
             case "alert details section":

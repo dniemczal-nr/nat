@@ -103,3 +103,34 @@ Feature: 26 Case Details Screen
     Then I see "testMinorGroupAmlSa" link in Matching Matching Minor Groups section
     When I am on Main Menu
     Then I log out
+
+  @26-4
+  @Aml
+  @ActionLinkToANewMinorGroup
+  @Positive
+  Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
+    When I create a new case with the following data:
+      | field             | value                     |
+      | Name              | testCaseAmlSa             |
+      | Description       | testCaseAmlSa             |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "admin lastname" Name in Find User section
+    And I click on link with text: "admin lastname"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "admin lastname"
+    When In Key Actions section I click on "QA REVIEW" button on Case Details screen
+    And I store case identifier on Case Details screen
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "AML Quality Assurance"
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field           | value  |
+      | Case Identifier | stored |
+    Then I see at least one case in Matching Cases section
+    And I am on Main Menu
+    And I log out
+
+

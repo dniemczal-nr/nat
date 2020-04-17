@@ -87,6 +87,14 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract void openAlertsCase();
 
+    public abstract void editAlert(String field, String newFieldValue);
+
+    public abstract String getAlertsDescription();
+
+    public abstract String getAlertsOrgUnit();
+
+    public abstract String getDueDate();
+
     public abstract List<String> getListOfVisibleKeyActions();
 
     public void saveAlertsId() {
@@ -96,7 +104,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public void saveAlertsStatus() {
         scenarioDataContainer.putValue(alertStatus, getAlertsStatus());
     }
-
 
     public void waitForProcessingToFinish() {
         try {
@@ -115,4 +122,10 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         }
         addCommentSaveButton.click();
     }
+
+    //input[@id='EIM_AlertsSearch__EIM_SearchAlertId']/ancestor::div[contains(@id,'outerSection')]
+    //input[@id='EIM_AlertsSearch__EIM_SearchAlertId']//ancestor::div[contains(@id,'outerSection')][1]
+
+    //input[@id='EIM_AlertsSearch__EIM_SearchAlertId']/ancestor::div[contains(@id,'tab')]
+    //input[@id='EIM_AlertsSearch__EIM_SearchAlertId']//ancestor::div[contains(@id,'tab')][1]
 }

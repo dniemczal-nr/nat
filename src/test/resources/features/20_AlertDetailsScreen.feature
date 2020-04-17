@@ -3,7 +3,6 @@
 @20
 @NetReveal
 @AlertDetailsScreen
-
 Feature: 20 Alert Details Screen
 
   Background:
@@ -11,11 +10,11 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-1
+  @P2
   @WLM
   @Permissions
-  @P2
-  @Visibility
   @Screens
+  @Visibility
   @Negative
   @AlertDetailsScreenToolbar
   @MyCasesButton
@@ -50,11 +49,11 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-2
+  @P2
   @WLM
   @Permissions
-  @P2
-  @Screens
   @Functional
+  @Screens
   @Visibility
   @Positive
   @TssLevel1
@@ -82,12 +81,250 @@ Feature: 20 Alert Details Screen
       | User                        |
       | WLM Real-Time L1 Supervisor |
 
+  @20-3
+  @P2
+  @AML
+  @Workflows
+  @Permissions
+  @ActionLinkToExistingCase
+  @ChangingStatus
+  @Positive
+  @Functional
+  @EBE000320-1586
+  Scenario Outline: 20-3 Verify that logged user with <User> role can Link <Status1> AML alert to Existing Case and that changes its status to <Status2>
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status1>  |
+      | Type/Sub-Type          | AML        |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "Link to Existing Case" button
+    And I provide and submit a search criteria on All Cases screen:
+      | field           | value |
+      | Case Identifier | c%    |
+    And I link an alert to the first matching case
+    And I add comment in Action Comment Section and click Save button
+    Then I see alert in status "<Status2>" on Alert Details screen
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User             | Status1 | Status2 |
+      | Aml Investigator | New     | Linked  |
+      | Aml Investigator | Triage  | Linked  |
+
+  @20-4
+  @P2
+  @AML
+  @Workflows
+  @Permissions
+  @ActionLinkToANewCase
+  @ChangingStatus
+  @Positive
+  @Functional
+  @EBE000320-1586
+  Scenario Outline: 20-4 Verify that logged user with <User> role can Link <Status1> AML alert to New Case and that changes its status to <Status2>
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status1>  |
+      | Type/Sub-Type          | AML        |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "Link to New Case" button
+    And I add comment in Action Comment Section and click Save button
+    And I create a new case with the following data:
+      | field             | value                     |
+      | Name              | testCaseAmlSa             |
+      | Description       | testCaseAmlSa             |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    Then I see alert in status "<Status2>" on Alert Details screen
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User             | Status1 | Status2 |
+      | Aml Investigator | New     | Linked  |
+      | Aml Investigator | Triage  | Linked  |
+
+  @20-5
+  @P2
+  @AML
+  @Workflows
+  @Permissions
+  @ActionLinkToTheCurrentCase
+  @ChangingStatus
+  @Positive
+  @Functional
+  @EBE000320-1586
+  Scenario Outline: 20-5 Verify that logged user with <User> role can Link <Status1e> AML alert to Current Case and that changes its status to <Status2>
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value               |
+      | Name              | testCase            |
+      | Description       | testCase            |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "<User>" Name in Find User section
+    And I click on link with text: "<User>"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "<User>"
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status1>  |
+      | Type/Sub-Type          | AML        |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "Link to Current Case" button
+    And I add comment in Action Comment Section and click Save button
+    Then I see alert in status "<Status2>" on Alert Details screen
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User             | Status1 | Status2 |
+      | Aml Investigator | New     | Linked  |
+      | Aml Investigator | Triage  | Linked  |
+
+  @20-6
+  @P2
+  @AML
+  @Workflows
+  @Permissions
+  @ActionCloseAsSuspicious
+  @ActionCloseAsNonSuspicious
+  @ActionReOpen
+  @ActionUnlink
+  @ActionEscalate
+  @ActionRevertToTriage
+  @ChangingStatus
+  @Positive
+  @Functional
+  @EBE000320-1586
+  Scenario Outline: 20-6 Verify that logged user with <User> role can <Action> <StatusBefore> AML Alert that changes its status to <Status2>
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2000        |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status1>         |
+      | Type/Sub-Type          | AML               |
+    And I open the first not locked alert from the search results list
+    And I go to EIM: screen by clicking on "<Action>" button
+    And I add comment in Action Comment Section and click Save button
+    Then I see alert in status "<Status2>" on Alert Details screen
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User             | Active/Inactive | Status1               | Action                  | Status2               |
+      | AML Investigator | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
+      | AML Investigator | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
+      | AML Investigator | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
+      | AML Investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
+      | AML Investigator | Active          | Linked                | Unlink                  | Triage                |
+      | AML Investigator | Active          | Triage                | Escalate                | Escalated             |
+      | AML Investigator | Active          | Escalate              | Revert to Triage        | Triage                |
+      | AML Investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
+      | AML Investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
+
+      | AML Supervisor   | Active          | Triage                | Escalate                | Escalated             |
+      | AML Supervisor   | Active          | Escalate              | Revert to Triage        | Triage                |
+
+
+  @20-7
+  @P2
+  @AML
+  @Workflows
+  @Permissions
+  @ActionClose
+  @ActionReopen
+  @ChangingStatus
+  @Positive
+  @Functional
+  @EBE000320-1586
+  Scenario: 20-7 Verify that logged user with AML Investigator role can close and reopen AML Alert linked to a case
+    When I log into NetReveal as "AML Investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    And I go to EIM: screen by clicking on "Link to New Case" button
+    And I add comment in Action Comment Section and click Save button
+    And I create a new case with the following data:
+      | field             | value                     |
+      | Name              | testCase                  |
+      | Description       | testCase                  |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    And I open case related to the alert
+    And In Key Actions section I click on "Close" button on Case Details screen
+    And I add comment in Action Comment Section and click Save button
+    And I go to the previous screen by clicking Back button
+    Then I see alert in status "Linked Closed" on Alert Details screen
+    When I open case related to the alert
+    And In Key Actions section I click on "Re-Open" button on Case Details screen
+    And I add comment in Action Comment Section and click Save button
+    And I go to the previous screen by clicking Back button
+    Then I see alert in status "Linked" on Alert Details screen
+    When I am on Main Menu
+    Then I log out
+
+  @20-8
+  @P2
+  @AML
+  @ActionEdit
+  @Screens
+  @Workflows
+  @Permissions
+  @NotChangingStatus
+  @Positive
+  @Functional
+  @EBE000320-1586
+  Scenario Outline: 20-8 Verify that logged user with <User> role can edit <Status> AML Alert and it does not change alert's status
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                     |
+      | Created Between (From) | 01/01/2000                |
+      | Active/Inactive        | Active                    |
+      | Status                 | <Status>                  |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+    And I open the first not locked alert from the search results list
+    And I edit alert by replacing "<Field>" field value with "<NewValue>" on Alert Details screen
+    Then I see alert in status "<Status>" on Alert Details screen
+    And I see alert's "Description" field value equals "Test01"
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User             | Status | Field       | NewValue |
+      | AML Investigator | New    | Description | Test01   |
+      | AML Investigator | Triage | Description | Test01   |
+      | AML Investigator | Linked | Description | Test01   |
+
   @ignore
+  @P2
   @20-9
   @WLM
   @Permissions
-  @Visibility
   @Screens
+  @Visibility
   @TssLevel1
   @Negative
   @ActionOutcome
@@ -120,11 +357,86 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Real Time    | Filtering Transactions | SWIFT       | Exclude |
       | WLM Real-Time L1 Supervisor                   | Real Time    | Filtering Transactions | SWIFT       | Exclude |
 
+  @20-10
+  @P2
+  @AML
+  @Workflows
+  @Visibility
+  @Screens
+  @Permissions
+  @Negative
+  @Functional
+  @EBE000320-1586
+  Scenario Outline: 20-10 Verify that logged user with <User> role cannot perform any workflow action on <Status> AML Alert
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2000        |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+      | Type/Sub-Type          | AML               |
+    And I open the first not locked alert from the search results list
+    Then Key Actions section is empty on Alert Details screen
+    When I am on Main Menu
+    Then I log out
+
+    Examples:
+      | User                                   | Active/Inactive | Status                |
+      | AML Quality Assurance                  | Active          | New                   |
+      | AML Quality Assurance                  | Active          | Triage                |
+      | AML Quality Assurance                  | Active          | Escalated             |
+      | AML Quality Assurance                  | Active          | Linked                |
+      | AML Quality Assurance                  | Inactive        | Closed Suspicious     |
+      | AML Quality Assurance                  | Inactive        | Closed Non Suspicious |
+      | AML Quality Assurance                  | Inactive        | Linked Closed         |
+
+      | System Administration                  | Active          | New                   |
+      | System Administration                  | Active          | Triage                |
+      | System Administration                  | Active          | Escalated             |
+      | System Administration                  | Active          | Linked                |
+      | System Administration                  | Inactive        | Closed Suspicious     |
+      | System Administration                  | Inactive        | Closed Non Suspicious |
+      | System Administration                  | Inactive        | Linked Closed         |
+
+      | User Administration                    | Active          | New                   |
+      | User Administration                    | Active          | Triage                |
+      | User Administration                    | Active          | Escalated             |
+      | User Administration                    | Active          | Linked                |
+      | User Administration                    | Inactive        | Closed Suspicious     |
+      | User Administration                    | Inactive        | Closed Non Suspicious |
+      | User Administration                    | Inactive        | Linked Closed         |
+
+      | Administration Role                    | Active          | New                   |
+      | Administration Role                    | Active          | Triage                |
+      | Administration Role                    | Active          | Escalated             |
+      | Administration Role                    | Active          | Linked                |
+      | Administration Role                    | Inactive        | Closed Suspicious     |
+      | Administration Role                    | Inactive        | Closed Non Suspicious |
+      | Administration Role                    | Inactive        | Linked Closed         |
+
+      | Enterprise Investigation Administrator | Active          | New                   |
+      | Enterprise Investigation Administrator | Active          | Triage                |
+      | Enterprise Investigation Administrator | Active          | Escalated             |
+      | Enterprise Investigation Administrator | Active          | Linked                |
+      | Enterprise Investigation Administrator | Inactive        | Closed Suspicious     |
+      | Enterprise Investigation Administrator | Inactive        | Closed Non Suspicious |
+      | Enterprise Investigation Administrator | Inactive        | Linked Closed         |
+
+      | AML Read-Only                          | Active          | New                   |
+      | AML Read-Only                          | Active          | Triage                |
+      | AML Read-Only                          | Active          | Escalated             |
+      | AML Read-Only                          | Active          | Linked                |
+      | AML Read-Only                          | Inactive        | Closed Suspicious     |
+      | AML Read-Only                          | Inactive        | Closed Non Suspicious |
+      | AML Read-Only                          | Inactive        | Linked Closed         |
+
   @ignore
+  @P2
   @20-11
   @WLM
   @Permissions
-  @P2
   @TssLevel1
   @Workflows
   @WorkflowLevel1
@@ -164,50 +476,60 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-12
-  @WLM
-  @Permissions
   @P2
+  @WLM
+  @AML
+  @Permissions
   @TssLevel1
   @Workflows
   @WorkflowLevel1
   @Positive
   @ActionAssign
   @NonChangingStatus
+  @ChangingStatus
   @EBE000320-623
-  Scenario Outline: 20-12 Verify that logged user with <User> role can Assign an alert to another user (<Status> -> <Status>, Assigned)
-    When I log into NetReveal as "<User>"
+  @EBE000320-1586
+  Scenario Outline: 20-12 Verify that logged user with <User1> role can Assign an alert to another user (<Status1> -> <Status2>, Assigned)
+    When I log into NetReveal as "<User1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Alert Source           | Real Time              |
-      | Created Between (From) | 01/01/2018             |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
+      | field                  | value          |
+      | Type/Sub-Type          | <Type>         |
+      | Alert Source           | <Alert Source> |
+      | Created Between (From) | 01/01/2018     |
+      | Active/Inactive        | Active         |
+      | Status                 | <Status1>      |
     And I open the first not locked alert from the search results list
-    And I go to Alert Details tab
-    And I note down opened alert status
     Then I see "Assign" button in Key Actions section on Alert Details screen
     When I go to Search EIM User screen by clicking on Assign button
-    And I search for "%admin%" Name in Find User section
-    And I select "admin lastname" from search results list in Matching Users section
-    And I go to Alert Details tab
-    Then I see that "admin lastname" is displayed in Assigned To field
-    And The alert is still in status "<string>" on Alert Details screen
+    And I add comment in Action Comment Section and click Save button
+    And I search for "<User2>" Name in Find User section
+    And I select "<User2>" from search results list in Matching Users section
+    Then I see that "<User2>" is displayed in Assigned To field
+    And I see alert in status "<Status2>" on Alert Details screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User                        | Status           |
-      | WLM Real-Time L1 Supervisor | New              |
-      | WLM Real-Time L1 Supervisor | Review Requested |
+      | User1            | User2          | Status1   | Type | Alert Source | Status2   |
+#      | WLM Real-Time L1 Supervisor | admin lastname | New              | Filtering Transactions | Real Time    | New       |
+#      | WLM Real-Time L1 Supervisor | admin lastname | Review Requested | Filtering Transactions | Real Time    | New       |
+
+      | Aml Investigator | admin lastname | New       | AML  |              | Triage    |
+      | Aml Investigator | admin lastname | Triage    | AML  |              | Triage    |
+      | Aml Investigator | admin lastname | Escalated | AML  |              | Escalated |
+
+      | Aml Supervisor   | admin lastname | New       | AML  |              | Triage    |
+      | Aml Supervisor   | admin lastname | Triage    | AML  |              | Triage    |
+      | Aml Supervisor   | admin lastname | Escalated | AML  |              | Escalated |
+
 
   @ignore
+  @P2
   @20-13
   @WLM
   @Permissions
-  @P2
   @Workflows
   @TssLevel1
   @WorkflowLevel1
@@ -246,11 +568,13 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
 
   @ignore
+  @P2
   @20-14
   @WLM
   @Permissions
-  @P2
   @TssLevel1
+  @Screens
+  @Visibility
   @Workflows
   @WorkflowLevel1
   @Negative
@@ -263,47 +587,63 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @NonChangingStatus
   @EBE000320-622
+  @EBE000320-1586
   Scenario Outline: 20-14 Verify that logged user with <User> role cannot <Button> an alert in status <Status>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                  |
-      | Type/Sub-Type          | Filtering Transactions |
-      | Alert Source           | Real Time              |
-      | Created Between (From) | 01/01/2018             |
-      | Active/Inactive        | Active                 |
-      | Status                 | <Status>               |
+      | field                  | value             |
+      | Type/Sub-Type          | <Type>            |
+      | Alert Source           | <Source>          |
+      | Created Between (From) | 01/01/2018        |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
     And I open the first not locked alert from the search results list
     Then I cannot see "<Button>" button in Key Actions sections on SWIFT Alert Details screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User                                          | Status           | Button                          |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Request Block                   |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Request Transaction Information |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Block                           |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Assign                          |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Assign                          |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Request Block                   |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Request Transaction Information |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Block                           |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Assign                          |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Assign                          |
-      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Request Block                   |
-      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Request Transaction Information |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Block                           |
-      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Assign                          |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Assign                          |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Escalate                        |
-      | WLM Real-Time L1 Investigator 4-eyes Required | Review Requested | Release                         |
+      | User           | Active/Inactive | Type | Source | Status                | Button                  |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New                   | Request Block                   |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New                   | Request Transaction Information |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | Review Requested      | Block                           |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | New                   | Assign                          |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Active          | Filtering Transactions | Real Time | Review Requested      | Assign                          |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | New                   | Request Block                   |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | New                   | Request Transaction Information |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | Review Requested      | Block                           |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | New                   | Assign                          |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Active          | Filtering Transactions | Real Time | Review Requested      | Assign                          |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | New                   | Request Block                   |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | New                   | Request Transaction Information |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested      | Block                           |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | New                   | Assign                          |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested      | Assign                          |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested      | Escalate                        |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | Active          | Filtering Transactions | Real Time | Review Requested      | Release                         |
+
+      | AML Supervisor | Active          | AML  |        | New                   | Close as Suspicious     |
+      | AML Supervisor | Active          | AML  |        | New                   | Close as Non Suspicious |
+      | AML Supervisor | Active          | AML  |        | New                   | Link to Existing Case   |
+      | AML Supervisor | Active          | AML  |        | New                   | Link to Current Case    |
+      | AML Supervisor | Active          | AML  |        | New                   | Link to New Case        |
+      | AML Supervisor | Active          | AML  |        | Triage                | Close as Suspicious     |
+      | AML Supervisor | Active          | AML  |        | Triage                | Close as Non Suspicious |
+      | AML Supervisor | Active          | AML  |        | Triage                | Link to Existing Case   |
+      | AML Supervisor | Active          | AML  |        | Triage                | Link to Current Case    |
+      | AML Supervisor | Active          | AML  |        | Triage                | Link to New Case        |
+      | AML Supervisor | Active          | AML  |        | Linked                | Unlink                  |
+      | AML Supervisor | Inactive        | AML  |        | Closed Suspicious     | Re-open                 |
+      | AML Supervisor | Inactive        | AML  |        | Closed Non Suspicious | Re-open                 |
+
 
   @ignore
   @20-15
+  @P2
   @WLM
   @Permissions
-  @P2
   @TssLevel1
   @Workflows
   @WorkflowLevel1
@@ -338,11 +678,12 @@ Feature: 20 Alert Details Screen
 
   @ignore
   @20-16
+  @P2
   @WLM
   @Permissions
-  @P2
   @Permissions
   @Visibility
+  @Screens
   @Negative
   @RelatedAlertsTab
   @TssLevel1
@@ -372,17 +713,17 @@ Feature: 20 Alert Details Screen
       | WLM Real-Time L1 Investigator 4-eyes Required |
 
   @20-17
+  @P2
   @NetRevealSanity
   @WLM
   @FilteringTransactions
   @Batch
-  @P1
   @ChangingStatus
   @ActionMatch
   @ActionConfirm
   @Positive
   @Functional
-  Scenario: Match and Confirm Filtering Transactions Batch Alert
+  Scenario: 20-17 Verify that logged user can perform Match and Confirm actions on Filtering Transactions batch alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -410,15 +751,15 @@ Feature: 20 Alert Details Screen
 
   @20-18
   @NetRevealSanity
+  @P2
   @WLM
   @Sanctions&Pep
   @RealTime
-  @P1
   @ChangingStatus
   @ActionMatch
   @Positive
   @Functional
-  Scenario: Match Sanctions & Pep alert
+  Scenario: 20-18 Verify that logged user can perform Match action on Sanctions & Pep alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -439,313 +780,3 @@ Feature: 20 Alert Details Screen
     Then I see alert in status "Suspected" on Alert Details screen
     When I am on Main Menu
     Then I log out
-
-  @20-19
-  @NetRevealSanity
-  @AML
-  @P1
-  @ActionLinkToExistingCase
-  @ChangingStatus
-  @Positive
-  @Functional
-  Scenario Outline: <User> can perform workflow action <Action> that changes <StatusBefore> AML Alert status to <Status>
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value          |
-      | Created Between (From) | 01/01/2000     |
-      | Active/Inactive        | Active         |
-      | Status                 | <StatusBefore> |
-      | Type/Sub-Type          | AML            |
-    And I open the first not locked alert from the search results list
-    And I go to EIM: screen by clicking on "<Action>" button
-    And I provide and submit a search criteria on All Cases screen:
-      | field           | value |
-      | Case Identifier | c%    |
-    And I link an alert to the first matching case
-    And I add comment in Action Comment Section and click Save button
-    Then I see alert in status "<StatusAfter>" on Alert Details screen
-    When I am on Main Menu
-    Then I log out
-
-    Examples:
-      | User  | StatusBefore | Action                | StatusAfter |
-      | admin | New          | Link to Existing Case | Linked      |
-      | admin | Triage       | Link to Existing Case | Linked      |
-
-  @20-20
-  @NetRevealSanity
-  @AML
-  @P1
-  @ActionCloseAsSuspicious
-  @ActionCloseAsNonSuspicious
-  @ChangingStatus
-  @Positive
-  @Functional
-  Scenario Outline: <User> can perform workflow action <Action> that changes <StatusBefore> AML Alert status to <Status>
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value          |
-      | Created Between (From) | 01/01/2000     |
-      | Active/Inactive        | Active         |
-      | Status                 | <StatusBefore> |
-      | Type/Sub-Type          | AML            |
-    And I open the first not locked alert from the search results list
-    And I go to EIM: screen by clicking on "<Action>" button
-    And I add comment in Action Comment Section and click Save button
-    And I create a new case with the following data:
-      | field             | value                     |
-      | Name              | testCaseAmlSa             |
-      | Description       | testCaseAmlSa             |
-      | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Nordea Bank Finland       |
-    Then I see alert in status "<StatusAfter>" on Alert Details screen
-    When I am on Main Menu
-    Then I log out
-
-    Examples:
-      | User  | StatusBefore | Action           | StatusAfter |
-      | admin | Triage       | Link to New Case | Linked      |
-      | admin | New          | Link to New Case | Linked      |
-
-  @20-21
-  @NetRevealSanity
-  @AML
-  @P1
-  @ActionLinkToCurrentCase
-  @ChangingStatus
-  @Positive
-  @Functional
-  Scenario Outline: <User> can perform workflow action <Action> that changes <StatusBefore> AML Alert status to <Status>
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Cases->Create Case"
-    And I create a new case with the following data:
-      | field             | value                     |
-      | Name              | testCase                  |
-      | Description       | testCase                  |
-      | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Nordea Bank Finland       |
-    And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
-    And I click on link with text: "admin lastname"
-    And I populate mandatory fields on Action Comment Section and click Save button
-    Then I assert that Case is assigned to "admin lastname"
-    When I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value          |
-      | Created Between (From) | 01/01/2000     |
-      | Active/Inactive        | Active         |
-      | Status                 | <StatusBefore> |
-      | Type/Sub-Type          | AML            |
-    And I open the first not locked alert from the search results list
-    And I go to EIM: screen by clicking on "<Action>" button
-    And I add comment in Action Comment Section and click Save button
-    Then I see alert in status "<StatusAfter>" on Alert Details screen
-    When I am on Main Menu
-    Then I log out
-
-    Examples:
-      | User  | StatusBefore | Action               | StatusAfter |
-      | admin | New          | Link to Current Case | Linked      |
-      | admin | Triage       | Link to Current Case | Linked      |
-
-  @20-22
-  @NetRevealSanity
-  @AML
-  @P1
-  @ActionCloseAsSuspicious
-  @ActionCloseAsNonSuspicious
-  @ActionReOpen
-  @ActionUnlink
-  @ChangingStatus
-  @Positive
-  @Functional
-  Scenario Outline: <User> can perform workflow action <Action> that changes <StatusBefore> AML Alert status to <Status>
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value             |
-      | Created Between (From) | 01/01/2000        |
-      | Active/Inactive        | <Active/Inactive> |
-      | Status                 | <StatusBefore>    |
-      | Type/Sub-Type          | AML               |
-    And I open the first not locked alert from the search results list
-    And I go to EIM: screen by clicking on "<Action>" button
-    And I add comment in Action Comment Section and click Save button
-    Then I see alert in status "<StatusAfter>" on Alert Details screen
-    When I am on Main Menu
-    Then I log out
-
-    Examples:
-      | User  | Active/Inactive | StatusBefore          | Action                  | StatusAfter           |
-      | admin | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
-      | admin | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
-      | admin | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
-      | admin | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
-      | admin | Active          | Linked                | Unlink                  | Triage                |
-
-      | admin | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
-      | admin | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
-
-      | admin | Active          | Triage                | Escalate                | Escalated             |
-      | admin | Active          | Escalate              | Escalate to Triage      | Triage                |
-
-  @20-23
-  @NetRevealSanity
-  @AML
-  @P1
-  @ActionClose
-  @ActionReopen
-  @ChangingStatus
-  @Positive
-  @Functional
-  Scenario: AML Investigator can perform workflow action can close and reopen AML Alert linked to a case
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
-    And I go to EIM: screen by clicking on "Link to New Case" button
-    And I add comment in Action Comment Section and click Save button
-    And I create a new case with the following data:
-      | field             | value                     |
-      | Name              | testCase                  |
-      | Description       | testCase                  |
-      | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Nordea Bank Finland       |
-    And I open case related to the alert
-    And In Key Actions section I click on "Close" button on Case Details screen
-    And I add comment in Action Comment Section and click Save button
-    And I go to the previous screen by clicking Back button
-    Then I see alert in status "Linked Closed" on Alert Details screen
-    When I open case related to the alert
-    And In Key Actions section I click on "Re-Open" button on Case Details screen
-    And I add comment in Action Comment Section and click Save button
-    And I go to the previous screen by clicking Back button
-    Then I see alert in status "Linked" on Alert Details screen
-    When I am on Main Menu
-    Then I log out
-
-  @20-24
-  @NetRevealSanity
-  @AML
-  @P1
-  @ActionCloseAsSuspicious
-  @ActionCloseAsNonSuspicious
-  @ChangingStatus
-  @Positive
-  @Functional
-  Scenario Outline: <User> can perform workflow action <Action> that changes <StatusBefore> AML Alert status to <Status>
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value          |
-      | Created Between (From) | 01/01/2000     |
-      | Active/Inactive        | Active         |
-      | Status                 | <StatusBefore> |
-      | Type/Sub-Type          | AML            |
-    And I open the first not locked alert from the search results list
-    And I go to EIM: screen by clicking on "<Action>" button
-    And I add comment in Action Comment Section and click Save button
-    And I search for "<User>" Name in Find User section
-    And I select "<User>" from search results list in Matching Users section
-    Then I see that "<User>" is displayed in Assigned To field
-    And I see alert in status "<StatusAfter>" on Alert Details screen
-    When I am on Main Menu
-    Then I log out
-
-    Examples:
-      | User           | StatusBefore | Action | StatusAfter |
-      | admin lastname | New          | Assign | Triage      |
-      | admin lastname | Triage       | Assign | Triage      |
-#      | amlinvestigator | Escalated    | Assign | Escalated   |
-#
-#      | amlsupervisor   | New          | Assign | Triage      |
-#      | amlsupervisor   | Triage       | Assign | Triage      |
-#      | amlsupervisor   | Escalated    | Assign | Escalated   |
-
-  @20-25
-  @NetRevealSanity
-  @AML
-  @P1
-  @ActionCloseAsSuspicious
-  @ActionCloseAsNonSuspicious
-  @NotChangingStatus
-  @Positive
-  @Functional
-  Scenario Outline: <User> can perform workflow action <Action> that changes <StatusBefore> AML Alert status to <Status>
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value                     |
-      | Created Between (From) | 01/01/2000                |
-      | Active/Inactive        | Active                    |
-      | Status                 | <StatusBefore>            |
-      | Type/Sub-Type          | AML - Suspicious Activity |
-    And I open the first not locked alert from the search results list
-    And I go to EIM: screen by clicking on "<Action>" button
-    And I add comment in Action Comment Section and click Save button
-    And I search for "<User>" Name in Find User section
-    And I select "<User>" from search results list in Matching Users section
-    Then I see that "<User>" is displayed in Assigned To field
-    And I see alert in status "<StatusAfter>" on Alert Details screen
-    When I am on Main Menu
-    Then I log out
-
-    Examples:
-      | User  | StatusBefore | Action | StatusAfter |
-      | admin | New          | Edit   | New         |
-      | admin | Triage       | Edit   | Triage      |
-      | admin | Linked       | Edit   | Linked      |
-
-  @20-26
-  @AML
-  @P1
-  @Negative
-  @Functional
-  Scenario Outline: <User> can perform workflow action <Action> that changes <StatusBefore> AML Alert status to <Status>
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value             |
-      | Created Between (From) | 01/01/2000        |
-      | Active/Inactive        | <Active/Inactive> |
-      | Status                 | <Status>          |
-      | Type/Sub-Type          | AML               |
-    And I open the first not locked alert from the search results list
-    Then Key Actions section is empty on Alert Details screen
-    When I am on Main Menu
-    Then I log out
-
-    Examples:
-      | User  | Active/Inactive | Status                |
-      | admin | Active          | New                   |
-      | admin | Active          | Triage                |
-      | admin | Active          | Escalated             |
-      | admin | Active          | Linked                |
-      | admin | Inactive        | Closed Suspicious     |
-      | admin | Inactive        | Closed Non Suspicious |
-      | admin | Inactive        | Linked Closed         |
-
-      | 1     | Active          | New                   |
-      | 1     | Active          | Triage                |
-      | 1     | Active          | Escalated             |
-      | 1     | Active          | Linked                |
-      | 1     | Inactive        | Closed Suspicious     |
-      | 1     | Inactive        | Closed Non Suspicious |
-      | 1     | Inactive        | Linked Closed         |
-
-      | 2     | Active          | New                   |
-      | 2     | Active          | Triage                |
-      | 2     | Active          | Escalated             |
-      | 2     | Active          | Linked                |
-      | 2     | Inactive        | Closed Suspicious     |
-      | 2     | Inactive        | Closed Non Suspicious |
-      | 2     | Inactive        | Linked Closed         |
