@@ -10,7 +10,8 @@
     Background:
       Given I open NetReveal Environment
 
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REOPEN; TC-438319
+  @TC467170
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REOPEN; TC-467170,x
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
@@ -53,6 +54,7 @@
     Examples:
       | USER              | USER_VALUE   | INITIAL_STATUS        | USER_ACTION | ENABLED_KEY_ACTION  | NEW_STATUS |
       | admin             | System User  | Confirmed             | Reopen      | Reopen              | Reopened   |
+      | admin             | System User  | Disproved             | Reopen      | Reopen              | Reopened   |
 
   Scenario Outline: Negative Testing - WLM SAN & PEP Alert Workflow Action=REOPEN by other than supervisor users
     Given I log into NetReveal as "<USER>"

@@ -10,7 +10,12 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=DISPROVE; TC-435520,438287,438290,438291,438292
+  @TC467162
+  @TC467165
+  @TC467166
+  @TC467183
+  @TC467184
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=DISPROVE; TC-467162,467165,467166,467183,467184
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
@@ -55,5 +60,9 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     And I log out
 
     Examples:
-      | USER     | USER_VALUE       | INITIAL_STATUS | NEW_STATUS  | USER_ACTION | ENABLED_KEY_ACTIONS                                                                             |
-      | admin    | System User      | New            | Disproved   | Disprove    | Assign,Disprove,Match,Refer                                                                     |
+      | USER     | USER_VALUE       | INITIAL_STATUS        | NEW_STATUS  | USER_ACTION | ENABLED_KEY_ACTIONS                                                                             |
+      | admin    | System User      | New                   | Disproved   | Disprove    | Assign,Disprove,Match,Refer                                                                     |
+#      | admin    | System User      | Suspected             | Disproved   | Disprove    | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case             |
+#      | admin    | System User      | Awaiting Information  | Disproved   | Disprove    | Assign,Confirm,Disprove,Match,Info Received                                                     |
+#      | admin    | System User      | Referred              | Disproved   | Disprove    | Assign,Confirm,Disprove,Match,Request Info                                                      |
+#      | admin    | System User      | Reopened              | Disproved   | Disprove    | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case |

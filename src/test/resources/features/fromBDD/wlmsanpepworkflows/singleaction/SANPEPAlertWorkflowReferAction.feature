@@ -10,7 +10,8 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REFER; TC-438293,438296
+  @TC467181
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REFER; TC-467181,x
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"

@@ -10,7 +10,8 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=LINK TO EXISTING CASE; TC-438603,438629
+  @TC467180
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=LINK TO EXISTING CASE; TC-467180,x
     Given I log into NetReveal as "<USER>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -73,3 +74,4 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     Examples:
       | USER              | USER_VALUE  | INITIAL_STATUS  | NEW_STATUS | USER_ACTION           | ENABLED_KEY_ACTIONS                                                                              |
       | admin             | System User | Suspected       | Linked     | Link to Existing Case | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case              |
+      | admin             | System User | Reopened        | Linked     | Link to Existing Case | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case  |
