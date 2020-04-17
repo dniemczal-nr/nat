@@ -108,6 +108,14 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
+    public static String getUserDataAdminCoreUsername() {
+        return getProperty(sUserDataAdminCoreUsername, false);
+    }
+
+    public static String getUserDataAdminCorePassword() {
+        return getProperty(sUserDataAdminCorePassword, false);
+    }
+
     public static String getUserDataSmAdminUsername() {
         return getProperty(sUserDataSmAdminUsername, false);
     }

@@ -41,4 +41,4 @@ Feature: Checking if bank country code was added to columns and fields in the se
     When I proceed to the first list view page on Transactions page
     Then I assert that on first "6" record pages column "Pays de la banque du bénéficiaire" contains only values from list ",FR,GP,HK,NL,NO,NP,NR,NU"
     And I am on Main Menu
-    And I am logging out
+    And I log out
