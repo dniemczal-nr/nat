@@ -16,6 +16,9 @@ public class BatchProcessingPage extends CommonNetRevealPage<BatchProcessingPage
     @FindBy(xpath = "//input[contains(@id, 'entirefilepath')]")
     private WebElement entireFilePath;
 
+    @FindBy(xpath = "//span[contains(@id, 'Process')]")
+    private WebElement processButton;
+
     public static BatchProcessingPage initBatchProcessingPage() {
         return new BatchProcessingPage().get();
     }
@@ -25,5 +28,6 @@ public class BatchProcessingPage extends CommonNetRevealPage<BatchProcessingPage
         utils.selectElementByVisibleText(dataSource, batchProcessing.getDataSources());
         utils.selectElementByVisibleText(dataSourceTransformer, batchProcessing.getDataSourceTransfromer());
         entireFilePath.sendKeys(batchProcessing.getEntireFilePath());
+        processButton.click();
     }
 }

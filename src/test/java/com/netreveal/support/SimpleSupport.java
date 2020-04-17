@@ -79,6 +79,7 @@ public class SimpleSupport {
     }
 
     public void setBatchProcessing(List<Map<String, String>> list) {
+        batchProcessing = new BatchProcessing();
         for (Map<String, String> aList : list) {
             String field = aList.get("field");
             String value = aList.get("value");
