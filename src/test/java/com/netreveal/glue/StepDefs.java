@@ -180,7 +180,7 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL2UserName(),
                         Config.getUserDataTestCoeSupervisorL2UserPassword(), 3);
                 break;
-            case "test_entity_alert_supervisor":
+            case "test_cdd_supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
                         Config.getUserDataTestEntityAlertSupervisorPassword(), 3);
                 break;
@@ -1172,5 +1172,17 @@ public class StepDefs {
     public void iAssertThatKeyActionsSectionHasNoButtonsOnCddAlertDetailsPage() {
         cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(cddAlertDetailsPage.isKeyActionsEmpty()).isTrue();
+    }
+
+    @Then("^I assert there is \"(.*)\" in Key Actions on CDD Alert Details page$")
+    public void iAssertThereIsInKeyActionsOnCddAlertDetailsPage(String action) {
+        cddAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+        assertThat(cddAlertDetailsPage.getKeyActions()).contains(action);
+    }
+
+    @When("^I click \"(.*)\" key action button on CDD Alert Details page$")
+    public void iClickKeyActionButtonOnCddAlertDetailsPage(String button) {
+        cddAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+        cddAlertDetailsPage.clickKeyActionButton(button);
     }
 }
