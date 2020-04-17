@@ -7,7 +7,7 @@ Feature: Creates users and assign to them groups and queues
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_core"
     And I am on Main Menu
 
   @UsersCreation

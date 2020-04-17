@@ -17,7 +17,7 @@ Feature: Tests if sections are displayed correctly when clicked on WLM Alerts Co
     Given I open NetReveal Environment
 
   Scenario: Checking if there are no errors after clicking section's names on WLM Alerts Comparison page
-    When I log into NetReveal as "admin_at"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

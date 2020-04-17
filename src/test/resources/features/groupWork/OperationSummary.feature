@@ -11,7 +11,7 @@ Feature: Tests changes on Alert Details screen - operation summary
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin_at"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
 
   @FromAXAWithLove

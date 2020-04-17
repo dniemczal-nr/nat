@@ -8,7 +8,7 @@ Feature: NetReveal sanity tests - Transactions loaded via Batch (Swift)
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin_at"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario:

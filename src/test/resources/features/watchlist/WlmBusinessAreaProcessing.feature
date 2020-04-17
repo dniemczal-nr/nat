@@ -9,7 +9,7 @@ Feature: To process WLM alerts by Business Area Processing
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin_at"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario Outline: To process WLM alerts by Business Area Processing

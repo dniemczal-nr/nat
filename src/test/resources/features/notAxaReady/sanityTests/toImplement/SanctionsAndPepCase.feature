@@ -9,7 +9,7 @@ Feature: NetReveal sanity tests - Sanctions And PEP Alerts
   Background:
     Given There is a Case
     And I open NetReveal Environment
-    And I log into NetReveal as "admin_at"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario:

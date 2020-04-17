@@ -12,7 +12,7 @@ Feature: Changes on the screen My Active Alerts
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin_at"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
 
   @FromAXAWithLove

@@ -13,6 +13,6 @@ Feature: NetReveal sanity tests
     Given I open NetReveal Environment
 
   Scenario: A test for NetReveal Login and Logout
-    When I log into NetReveal as "admin_at"
+    When I log into NetReveal as "admin"
     And I log out
     Then I am on the NetReveal LoginPage

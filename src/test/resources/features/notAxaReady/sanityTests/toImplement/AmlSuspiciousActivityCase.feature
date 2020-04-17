@@ -10,7 +10,7 @@ Feature: NetReveal sanity tests - Aml Suspicious Activity Case
   Background:
     Given There is a Case
     And I open NetReveal Environment
-    And I log into NetReveal as "admin_at"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
 
   Scenario:

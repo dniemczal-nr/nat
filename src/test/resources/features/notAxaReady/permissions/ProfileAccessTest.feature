@@ -138,7 +138,7 @@ Feature: Profile access
 
   @TC_PERMISSION_01
   Scenario: TC_PERMISSION_01
-    When I log into NetReveal as "admin_at"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     Then I assert that menu items are:
       | menuItem                                  | status  |

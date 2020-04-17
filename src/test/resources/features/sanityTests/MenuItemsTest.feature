@@ -12,7 +12,7 @@ Feature: NetReveal Menu Items test
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin_at"
+    When I log into NetReveal as "admin"
 
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu

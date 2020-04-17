@@ -10,7 +10,7 @@ Feature: NetReveal Free Text Search Verification
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin_at"
+    When I log into NetReveal as "admin"
 #    And I am on Main Menu
 #    And I open menu item: "Back Office->Subjects->Counterparts / FSGs"
 #    Then I verify that the customer: "Customer MTE 4 CAI001" exists
