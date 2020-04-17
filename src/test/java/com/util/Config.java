@@ -288,6 +288,14 @@ public class Config {
         return getProperty(sUserDataTestEntityAlertSupervisorPassword, false);
     }
 
+    public static String getUserDataTestEntityQaAnalystUserName() {
+        return getProperty(sUserDataTestEntityQaAnalystUsername, false);
+    }
+
+    public static String getUserDataTestEntityQaAnalystPassword() {
+        return getProperty(sUserDataTestEntityQaAnalystPassword, false);
+    }
+
     public static String getUserDataTestCoeQaAnalystUserName() {
         return getProperty(sUserDataTestCoeQaAnalystUsername, false);
     }
@@ -296,6 +304,14 @@ public class Config {
         return getProperty(sUserDataTestCoeQaAnalystPassword, false);
     }
 
+    public static String getUserDataTestCddInvestigatorUserName() {
+        return getProperty(sUserDataTestCddInvestigatorUsername, false);
+    }
+
+    public static String getUserDataTestCddInvestigatorUserPassword() {
+        return getProperty(sUserDataTestCddInvestigatorPassword, false);
+    }
+    
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }

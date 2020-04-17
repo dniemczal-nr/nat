@@ -100,11 +100,12 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
-    public boolean isMenuItemPresent(String menuItem) {
-        List<String> menuPath = Arrays.asList(menuItem.split("->"));
+    public boolean isMenuItemPresent(String menuOption) {
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         Deque<String> stack = new ArrayDeque<>(menuPath);
         String parentText = stack.pop();
-        By parentPath = By.xpath("//nav//li[contains(.,\"" + parentText + "\")]");
+        String lastElementXpath = "//nav//li[contains(.,\'" + parentText + "\')]";
+        By parentPath = By.xpath(lastElementXpath);
         if (!utils.isElementPresent(parentPath)) {
             return false;
         }

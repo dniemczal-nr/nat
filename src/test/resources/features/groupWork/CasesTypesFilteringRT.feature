@@ -13,7 +13,7 @@ Feature: Check if Case Type filtering have defined variables
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_coe_investigator"
+    When I log into NetReveal as "test_entity_alert_supervisor"
     And I am on Main Menu
 
   Scenario: Case Types filtering RT

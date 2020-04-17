@@ -25,7 +25,7 @@ Feature: As a CoE Investigator L2 I want check if reason displayed
       | Date From       | 01/10/2009           |
       | Active/Inactive | Active               |
       | Status          | Awaiting Information |
-    And I click on first alert id link on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     And I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
     When I click Info Received button on WLM Alert Details page

@@ -178,13 +178,10 @@ public class User {
                 userGroups.add("Wire Supervisors");
                 userGroups.add("WLM Investigator Reports Group");
                 userGroups.add("WLM Supervisor Reports Group");
-                userGroups.add("CoE Alert Analysts");
                 userGroups.add("CoE Alert Investigators");
-                userGroups.add("CoE Supervisors L2");
                 userGroups.add("Entity Alert Supervisor Group");
                 userGroups.add("CDD Investigation Group");
                 userGroups.add("CDD Supervision Group");
-                userGroups.add("CoE QA Analysts");
                 break;
             case "qatestuser_AT":
                 userGroups.add("AML Investigator Report Group");
@@ -207,33 +204,26 @@ public class User {
             case "test_coe_supervisor_l2_AT":
                 userGroups.add("CoE Supervisors L2");
                 break;
-            case "test_entity_alert_supervisor_AT":
-                userGroups.add("Entity Alert Supervisor Group");
+            case "test_coe_qa_analyst_AT":
+                userGroups.add("CoE QA Analysts");
                 break;
-            case "test_cdd_supervisor_AT":
+            case "test_cdd_supervisor_wp_AT":
                 userGroups.add("CDD Investigation Group");
                 userGroups.add("CDD Supervision Group");
                 break;
-            case "test_coe_qa_analyst_AT":
-                userGroups.add("CoE QA Analysts");
+            case "test_cdd_supervisor_AT":
+                userGroups.add("Entity Alert Supervisor Group");
+                break;
+            case "test_cdd_investigator_AT":
+                userGroups.add("CRR Entity Alert Investigator");
+                break;
+            case "test_cdd_amlo_AT":
+                userGroups.add("CCO/AMLO");
                 break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
         }
         return userGroups;
-    }
-
-    /**
-     * If user to be created is not supposed to have assigned queues, please add him to the list below.
-     */
-    public static List<String> getUsersWithoutQueues() {
-        List<String> usersWithoutQueuesList = new ArrayList<>();
-        usersWithoutQueuesList.add("qatestuser_AT");
-        usersWithoutQueuesList.add("test_coe_supervisor_l2_AT");
-        usersWithoutQueuesList.add("test_entity_alert_supervisor_AT");
-        usersWithoutQueuesList.add("test_cdd_supervisor_AT");
-        usersWithoutQueuesList.add("test_coe_qa_analyst_AT");
-        return usersWithoutQueuesList;
     }
 
     public static List<String> getQueuesList(String username) {
@@ -257,6 +247,16 @@ public class User {
                 break;
             case "test_coe_investigator2_AT":
                 queues.add("AXA GC WLM Investigator L2 Indonesia");
+                break;
+            case "test_cdd_investigator_AT":
+                queues.add("AXA GC CDD Investigators France");
+                queues.add("AXA GC CDD Investigators Indonesia");
+                queues.add("AXA GC CDD Investigators Italy");
+                queues.add("AXA GC CDD Investigators Spain");
+                queues.add("AXA GC ODD Investigators France");
+                queues.add("AXA GC ODD Investigators Indonesia");
+                queues.add("AXA GC ODD Investigators Italy");
+                queues.add("AXA GC ODD Investigators Spain");
                 break;
             default:
                 System.out.println("Invalid username or user is not supposed to have assigned queues.");

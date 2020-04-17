@@ -7,7 +7,6 @@ import com.netreveal.support.SimpleSupport;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -145,11 +144,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "and contains(normalize-space(text()), 'CFG-20009 - Workflow action completed.')]")
     private WebElement workflowActionSuccess;
 
-    @FindBy(id = "INS_AlertsSearchResultsAXA_GC_Alert_Compare9")
+    @FindBy(xpath = "//span[contains(@id, 'Alert_Compare')]")
     private WebElement compareButton;
-
-    @FindBy(xpath = "//div[contains(@class, 'warning')]")
-    private WebElement warningMessage;
 
     @FindBy(xpath = "//tr[1]/descendant::td[contains(concat(' ',normalize-space(@class),' '),'STATUS_RESOURCE_KEY')]")
     private WebElement statusOfAlertFromFirstRow;
@@ -363,10 +359,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver)
-                            .sendKeys(Keys.chord(Keys.ALT + "B"))
-                            .build()
-                            .perform();
+                    backButton.click();
                     row++;
                 } else {
                     found = true;
@@ -377,6 +370,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 row = 1;
             }
         }
+    }
+
+    public void openNotLockedAlertInStatus(String status) {
+        By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'ALERT_IDENTIFIER')]/a)[1]");
+        By firstNotLockedAlertWithStatus = By.xpath(
+                "//tr[not(child::td/child::img)]/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains("
+                + "concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstAlert);
+        while (!utils.isElementPresent(firstNotLockedAlertWithStatus)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlertWithStatus);
     }
 
     /**
@@ -391,10 +398,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver)
-                            .sendKeys(Keys.chord(Keys.ALT + "B"))
-                            .build()
-                            .perform();
+                    backButton.click();
                     row++;
                 } else {
                     found = true;
@@ -405,6 +409,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 row = 1;
             }
         }
+    }
+
+    public void openFirstNotLockedAlert() {
+        By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'ALERT_IDENTIFIER')]/a)[1]");
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody//tr[not(child::td"
+                + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstAlert);
+        while (!utils.isElementPresent(firstNotLockedAlert)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
     }
 
     public void openAlertFromListWithRow(String row) {
@@ -678,20 +695,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void clickOnCompareButton() {
-        try {
-            waits.waitForElementToBeClickableAndClick(compareButton);
-        } catch (Exception e) {
-            throw new NoSuchElementException(e.toString());
-        }
+        waits.waitForElementToBeClickableAndClick(compareButton);
     }
 
-    public boolean compareStringWithWarningMessage(String expectedMessage) {
-        if (utils.isElementPresent(warningMessage)) {
-            String appMessage = warningMessage.getText().trim();
-            return expectedMessage.equals(appMessage);
-        } else {
-            throw new NoSuchElementException();
-        }
+    public boolean isCompareButtonVisible() {
+        return utils.isElementPresent(compareButton);
+    }
+
+    public String getWarningMessage() {
+        waits.waitForElementVisibility(warning);
+        return warning.getText().trim();
     }
 
     private void processingWait() {

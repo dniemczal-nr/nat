@@ -36,7 +36,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Status          | Linked/Confirmed |
     And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
     And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
-    And I click on first alert id link on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I assert that there is section Key Actions on WLM Alert Details page
     And I assert that Key Actions section has option Unlink on WLM Alert Details page

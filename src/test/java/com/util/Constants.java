@@ -102,6 +102,12 @@ public class Constants {
     public static final String sUserDataTestEntityAlertSupervisorUsername = "userDataTestEntityAlertSupervisor";
     public static final String sUserDataTestEntityAlertSupervisorPassword = "userDataTestPassword";
 
+    public static final String sUserDataTestEntityQaAnalystUsername = "userDataTestEntityQaAnalyst";
+    public static final String sUserDataTestEntityQaAnalystPassword = "userDataTestPassword";
+
     public static final String sUserDataTestCoeQaAnalystUsername = "userDataTestCoeQaAnalyst";
     public static final String sUserDataTestCoeQaAnalystPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestCddInvestigatorUsername = "userDataTestCddInvestigator";
+    public static final String sUserDataTestCddInvestigatorPassword = "userDataTestPassword";
 }

@@ -12,7 +12,6 @@ import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.User;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -40,6 +39,7 @@ public class StepDefs {
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private CaseDetailsPage caseDetailsPage;
+    private CddAlertDetailsPage cddAlertDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CustomerFullDetailsPage customerFullDetailsPage;
     private CustomerSummaryPage customerSummaryPage;
@@ -191,6 +191,14 @@ public class StepDefs {
             case "test_coe_qa_analyst":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeQaAnalystUserName(),
                         Config.getUserDataTestCoeQaAnalystPassword(), 3);
+                break;
+            case "test_entity_qa_analyst":
+                loginPage.loginToNetReveal(Config.getUserDataTestEntityQaAnalystUserName(),
+                        Config.getUserDataTestEntityQaAnalystPassword(), 3);
+                break;
+            case "test_cdd_investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorUserName(),
+                        Config.getUserDataTestCddInvestigatorUserPassword(), 3);
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
@@ -746,12 +754,6 @@ public class StepDefs {
         wlmAlertDetailsPage.clickReopenButton();
     }
 
-    @When("^I click button with label Create New Case on All Cases page$")
-    public void iClickButtonWithLabelOnAllCasesPage() {
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.clickCreateNewButton();
-    }
-
     @Then("^I assert that workflow action is completed successfully on Case Details page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCaseDetailsPage() {
         wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
@@ -824,21 +826,6 @@ public class StepDefs {
     @Then("^I assert that Key Actions section has option Unlink on WLM Alert Details page$")
     public void iAssertThatKeyActionsSectionHasOptionUnlinkOnWlmAlertDetailsPage() {
         assertThat(wlmAlertDetailsPage.isUnlinkCaseButtonPresent()).isTrue();
-    }
-
-    @When("^I provide and submit a search criteria on All Cases page:$")
-    public void iProvideAndSubmitASearchCriteriaOnAllCasesPage(DataTable dataTable) throws Exception {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setAllCases(list);
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
-        allCasesPage.clickSearch();
-    }
-
-    @When("^I select first case link on All Cases page$")
-    public void iClickOnFirstAlertLinkOnAllCasesPage() {
-        allCasesPage.selectFirstCase();
     }
 
     @Then("^I assert that status of the case is \"(.*)\" on Case Details page$")
@@ -959,6 +946,7 @@ public class StepDefs {
 
     @Then("^I assert that status of the case is \"(.*)\" on WLM Case Details page$")
     public void iAssertThatStatusOfTheCaseIsOnWlmCaseDetailsPage(String expectedCaseStatus) {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
         assertThat(wlmCaseDetailsPage.getCaseStatus()).isEqualTo(expectedCaseStatus);
     }
 
@@ -999,15 +987,6 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAlertAuditLog(list);
         assertThat(alertAuditLogPage.hasAuditLogEntrySpecifiedData(simpleSupport.getAlertAuditLog(), list)).isTrue();
-    }
-
-    @When("^I am on Main Menu and I open menu item \"(.*)\" if \"(.*)\" subscribe to queues$")
-    public void iAmOnMainMenuAndIOpenMenuItem(String pageName, String username) {
-        if (!User.getUsersWithoutQueues().contains(username)) {
-            mainMenuPage = MainMenuPage.initMainMenuPage();
-            mainMenuPage.goToMainMenuSection();
-            commonNetRevealPage = mainMenuPage.goToPage(pageName);
-        }
     }
 
     @When("^I select Stay on this alert on Select Reason and Comment page$")
@@ -1161,5 +1140,41 @@ public class StepDefs {
     @Then("^I assert that notification with text \"(.*)\" is displayed on WLM Alert Details page$")
     public void iAssertThatNotificationWithTextIsDisplayedOnWlmAlertDetailsPage(String text) {
         assertThat(wlmAlertDetailsPage.getNotificationMessage()).contains(text);
+    }
+
+    @Then("^I assert that Compare button is visible on Home page$")
+    public void iAssertThatCompareButtonIsVisibleOnHomePage() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isCompareButtonVisible()).isTrue();
+    }
+
+    @When("^I hover mouse over available Key Actions area on Case Details page$")
+    public void iHoverMouseOverAvailableKeyActionsAreaOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+    }
+
+    @When("^I click Assign to me button on CDD Alert Details page$")
+    public void iClickAssignToMeButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        cddAlertDetailsPage.clickCloseButton();
+    }
+
+    @Then("^I assert that status of the alert is \"(.*)\" on CDD Alert Details page$")
+    public void iAssertThatStatusOfTheAlertIsOnCddAlertDetailsPage(String statusOfAlert) {
+        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(cddAlertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
+    }
+
+    @When("^I click Send for Review button on CDD Alert Details page$")
+    public void iClickSendForReviewButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        cddAlertDetailsPage.clickCloseButton();
+    }
+
+    @Then("^I assert that Key Actions section has no buttons on CDD Alert Details page$")
+    public void iAssertThatKeyActionsSectionHasNoButtonsOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(cddAlertDetailsPage.isKeyActionsEmpty()).isTrue();
     }
 }
