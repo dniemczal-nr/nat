@@ -16,6 +16,7 @@ import com.netreveal.pages.menuItems.myWork.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.CreateMyMinorGroupsPage;
 import com.netreveal.pages.menuItems.myWork.MyActiveAlertsPage;
+import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.AmlScenarioManagerPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
 import com.netreveal.support.*;
@@ -46,6 +47,7 @@ public class StepDefs {
     private AccountsPage accountsPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
+    private AmlScenarioManagerPage amlScenarioManagerPage;
     private AllAlertsPage allAlertsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateAlertPage createAlertPage;
@@ -1121,5 +1123,77 @@ public class StepDefs {
     public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
+    }
+
+    @Then("^I can see \"(.*)\" in hovered for the data labels on Aml Sa Scenario Manager screen$")
+    public void iCanSeeInHoveredForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getHoveredForTheDataLabel()).isEqualTo(dataLabelCondition);
+    }
+
+    @When("^I open production configuration on Aml Scenario Manager page$")
+    public void iOpenProductionConfigurationOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.openConfigurationInProduction();
+    }
+
+    @Then("^I see \"(.*)\" status message on Aml Scenario Manager page$")
+    public void iSeeStatusMessageOnAmlScenarioManagerPage(String statusMessage) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getSmStatusMessage()).isEqualTo(statusMessage);
+    }
+
+    @When("^I open \"(.*)\" tab on Aml Scenario Manager page$")
+    public void iOpenTabOnAmlScenarioManagerPage(String tab) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.openTab(tab);
+    }
+
+    @When("^I select \"(.*)\" from Fetr tab on Aml Scenario Manager page$")
+    public void iSelectFromFetrTabOnAmlScenarioManagerPage(String field) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectFetrField(field);
+    }
+
+    @When("^I hover over For the data labels on Aml Scenario Manager page$")
+    public void iHoverOverForTheDataLabelsOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.hoverOverForTheDataLabels();
+    }
+
+    @When("^I select \"(.*)\" from \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager page$")
+    public void iSelectFromPanelOnTabOnAmlScenarioManagerPage(String field, String panel, String tab) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectFieldFromPanel(field, panel, tab);
+    }
+
+    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenraio Manager page$")
+    public void iOpenPanelOnTabOnAmlScenraioManagerPage(String panel, String tab) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.openPanelOnTab(panel, tab);
+    }
+
+    @Then("^I can see \"(.*)\" in scenario applies to data labels on Aml Sa Scenario Manager screen$")
+    public void iCanSeeInScenarioAppliesToDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getScenarioAppliesToDataLabels()).isEqualTo(dataLabelCondition);
+    }
+
+    @When("^I open latest configuration on Aml Scenario Manager page$")
+    public void iOpenLatestConfigurationOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.openLatestConfiguration();
+    }
+
+    @When("^I start editing configuration on Aml Scenario Manager page$")
+    public void iStartEditingConfigurationOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.startEditing();
+    }
+
+    @Then("^I can see \"(.*)\" in for the data labels on Aml Sa Scenario Manager screen$")
+    public void iCanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
     }
 }
