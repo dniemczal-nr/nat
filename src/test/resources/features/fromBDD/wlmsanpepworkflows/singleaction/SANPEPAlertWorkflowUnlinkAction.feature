@@ -10,7 +10,8 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=UNLINK; TC-438639
+  @TC467171
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=UNLINK; TC-467171
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"

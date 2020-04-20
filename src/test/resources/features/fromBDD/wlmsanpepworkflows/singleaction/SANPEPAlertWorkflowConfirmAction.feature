@@ -10,7 +10,11 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=CONFIRM; TC-438304,438316,438317,438318
+  @TC467189
+  @TC467182
+  @TC467190
+  @TC467191
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=CONFIRM; TC-467189,467182,467190,467191
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
@@ -63,3 +67,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     Examples:
       | USER            | USER_VALUE       | INITIAL_STATUS        | USER_ACTION | NEW_STATUS         | ENABLED_KEY_ACTIONS                                                                             |
       | admin           | System User      | Awaiting Information  | Confirm     | Confirmed          | Assign,Confirm,Disprove,Match,Info Received                                                     |
+      | admin           | System User      | Referred              | Confirm     | Confirmed          | Assign,Confirm,Disprove,Match,Request Info                                                      |
+      | admin           | System User      | Suspected             | Confirm     | Confirmed          | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case             |
+      | admin           | System User      | Reopened              | Confirm     | Confirmed          | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case |

@@ -10,7 +10,11 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=MATCH; TC-438297,438298,438299,438300
+  @TC467163
+  @TC467167
+  @TC467187
+  @TC467185
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=MATCH; TC-467163,467167,467187,467185
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
@@ -21,7 +25,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Alert Source    | Batch                  |
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
-    #      | Subject         | Customer               |
+      | Subject         | Customer               |
     And I open first available alert
     Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
@@ -47,11 +51,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
 
     Examples:
       | USER            | USER_VALUE            | INITIAL_STATUS        | USER_ACTION | ENABLED_KEY_ACTIONS                                                                             |
-#      | wlminvestigator | wlm investigator      | New                   | Match       | Disprove,Match,Refer                                                                            |
-#      | wlminvestigator | wlm investigator      | Awaiting Information  | Match       | Confirm,Disprove,Match,Info Received                                                            |
-#      | wlminvestigator | wlm investigator      | Referred              | Match       | Confirm,Disprove,Match,Request Info                                                             |
-#      | wlminvestigator | wlm investigator      | Reopened              | Match       | Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case        |
       | wlmsupervisor   | wlm supervisor        | New                   | Match       | Assign,Disprove,Match,Refer                                                                     |
-#      | wlmsupervisor   | wlm supervisor        | Awaiting Information  | Match       | Assign,Confirm,Disprove,Match,Info Received                                                     |
-#      | wlmsupervisor   | wlm supervisor        | Referred              | Match       | Assign,Confirm,Disprove,Match,Request Info                                                      |
-#      | wlmsupervisor   | wlm supervisor        | Reopened              | Match       | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case |
+      | wlmsupervisor   | wlm supervisor        | Awaiting Information  | Match       | Assign,Confirm,Disprove,Match,Info Received                                                     |
+      | wlmsupervisor   | wlm supervisor        | Referred              | Match       | Assign,Confirm,Disprove,Match,Request Info                                                      |
+      | wlmsupervisor   | wlm supervisor        | Reopened              | Match       | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case |

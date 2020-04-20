@@ -3,6 +3,8 @@ package com.netreveal.support;
 import java.util.HashMap;
 import java.util.List;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.wlmRecordsList;
+
 public class ScenarioDataContainer {
     private static ScenarioDataContainer instance;
 
@@ -32,7 +34,8 @@ public class ScenarioDataContainer {
         surveillanceStatus,
         tracfinStatus,
         excludedStatusesList,
-        secondExcludedStatusesList
+        secondExcludedStatusesList,
+        wlmRecordsList
     }
 
     public void putValue(Property property, String value) {
@@ -41,6 +44,10 @@ public class ScenarioDataContainer {
 
     public void putValue(Property property, List<String> value) {
         container.put(property, value);
+    }
+
+    public void putWlmValue(List<WlmListRecord> value) {
+        container.put(wlmRecordsList, value);
     }
 
     public String getValue(Property property) throws Exception {

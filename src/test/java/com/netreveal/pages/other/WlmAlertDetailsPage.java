@@ -112,9 +112,6 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     @FindBy(xpath = "//div[contains(@id, 'interactiveListTable_processing')]")
     private WebElement processingField;
 
-    @FindBy(id = "back")
-    private WebElement backButton;
-
     @FindBy(xpath = "//div[@class = 'toolBarLink']//a[@id = 'history']")
     private WebElement historyListDropdown;
 
@@ -385,10 +382,6 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public void clickRefreshButton() {
         waits.waitForElementToBeClickableAndClick(refreshButton);
-    }
-
-    public void clickBackButton() {
-        waits.waitForElementToBeClickableAndClick(backButton);
     }
 
     public void goToPageUsingHistoryList(String screenName) {

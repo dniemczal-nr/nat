@@ -34,10 +34,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Search")
     private WebElement searchButton;
 
-    private static final String sBackButtonString = "back";
-    @FindBy(id = sBackButtonString)
-    private WebElement backButton;
-
     @FindBy(xpath = "//table[contains(@id, \'AlertsSearchResults_interactiveListTable\')]")
     private WebElement alertsSearchResultsTable;
 
@@ -334,11 +330,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver).pause(2000)
-                            .moveToElement(driver.findElement(By.id(sBackButtonString)))
-                            .click()
-                            .build()
-                            .perform();
+                    clickBackButton();
                     row++;
                 } else {
                     found = true;
@@ -388,11 +380,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver).pause(2000)
-                            .moveToElement(driver.findElement(By.id(sBackButtonString)))
-                            .click()
-                            .build()
-                            .perform();
+                    clickBackButton();
                     row++;
                 } else {
                     found = true;
@@ -403,6 +391,41 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 row = 1;
             }
         }
+    }
+
+    public void openFirstAvailableAlertWithNumberOfMatches(String number) {
+        boolean found = false;
+        int row = 1;
+        while (!found) {
+            while (row <= 20 && !found) {
+                String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
+                        + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
+                waits.waitForElementVisibility(By.xpath(path));
+                if (isNumberOfMatchesEqual(number,row)) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                    if (utils.isElementPresent(warning) && warning.isDisplayed()) {
+                        clickBackButton();
+                        row++;
+                    } else {
+                        found = true;
+                    }
+                } else {
+                    row++;
+                }
+            }
+            if (!found) {
+                nextResultPage.click();
+                row = 1;
+            }
+        }
+    }
+
+    private boolean isNumberOfMatchesEqual(String required, int rowNumber) {
+        String numberOfMatches = driver.findElement(
+                By.xpath("(//tr[contains(@role,\'row\')][td[a]])["
+                        + rowNumber + "]//td[contains(@class,\'REASON_COUNT\')]"))
+                .getText();
+        return new Integer(required).equals(new Integer(numberOfMatches));
     }
 
     public void openAlertFromListWithRow(String row) {

@@ -10,7 +10,8 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=ASSIGN; TC-441168
+  @TC467161
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=ASSIGN; TC-467161
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
@@ -57,3 +58,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     Examples:
       | USER              | USER_VALUE           | INITIAL_STATUS         | ENABLED_KEY_ACTIONS             | USER_ACTION                                                               |
       | wlmsupervisor     | wlm supervisor       | New                    | Disprove,Assign,Match,Refer     | Assign                                                                  |
+#      | wlminvestigator   | wlm investigator     | New                    | Disprove,Assign,Match,Refer     | Assign                                                                  |
+#      | wlmservicecenter  | wlm service center   | New                    | Disprove,Assign,Match,Refer     | Assign                                                                  |
+#      | wlmcaseqa         | wlm case qa          | New                    | Disprove,Assign,Match,Refer     | Assign                                                                  |

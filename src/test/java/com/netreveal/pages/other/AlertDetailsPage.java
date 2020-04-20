@@ -3,6 +3,8 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AlertDetails;
 import com.netreveal.support.ExceptionHelper;
+import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.WlmListRecord;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -139,6 +141,9 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     @FindBy(xpath = "//form[contains(@name,\'KeyActions\')]//a")
     private List<WebElement> listOfAllActionsLists;
+
+    @FindBy(xpath = "//tr[contains(@id,\'BatchMatchResult\')]")
+    private List<WebElement> listOfWlmMatchRecords;
 
     public String getUpdatedByValue() {
         return getLabelOrValueByLabelName("Updated By","value");
@@ -554,5 +559,36 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         } else {
             ExceptionHelper.wrongTestValueExc(getListOfActions().toString());
         }
+    }
+
+    public void takeNoteOfAllMatchesSection() {
+        List<WlmListRecord> allMatches = getAllMatches(listOfWlmMatchRecords);
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putWlmValue(allMatches);
+    }
+
+    private List<WlmListRecord> getAllMatches(List<WebElement> recordsList) {
+        List<WlmListRecord> resultRecordsList = new ArrayList<>();
+        for (WebElement element : recordsList) {
+            String reasonValue = getValueFromWlmMatchesByClassName(element, "ReasonValue");
+            String watchListName = getValueFromWlmMatchesByClassName(element, "WatchListName");
+            String matchSummary = getValueFromWlmMatchesByClassName(element, "MatchSummary");
+            WlmListRecord wLR = new WlmListRecord(watchListName,matchSummary,reasonValue);
+            resultRecordsList.add(wLR);
+        }
+        return resultRecordsList;
+    }
+
+    public List<String> getListOfIsExcludedFromAllMatches() {
+        List<String> isExcludedList = new ArrayList<>();
+        for (WebElement element : listOfWlmMatchRecords) {
+            isExcludedList.add(getValueFromWlmMatchesByClassName(element,"Excluded"));
+        }
+        return isExcludedList;
+    }
+
+    private String getValueFromWlmMatchesByClassName(WebElement element, String className) {
+        return element.findElement(By.xpath("//td[contains(@class,\'"
+                + className + "\')]")).getText();
     }
 }

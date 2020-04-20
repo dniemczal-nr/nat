@@ -4,6 +4,7 @@ import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myMinorGroups.CreateMinorGroupPage;
+import com.netreveal.pages.menuItems.watchListManger.lists.StandardLists;
 import com.netreveal.pages.other.*;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
@@ -56,6 +57,7 @@ public class StepDefs {
     private SearchCasePage searchCasePage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SimpleSupport simpleSupport;
+    private StandardLists standardLists;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
     private WlmAlertDetailsPage wlmAlertDetailsPage;
@@ -936,5 +938,19 @@ public class StepDefs {
         createCasePage = CreateCasePage.initCreateCasePage();
         createCasePage.fillCreateCaseFieldsNextPage(simpleSupport.getCreateCase(), list);
         createCasePage.clickSaveButton();
+    }
+
+    @Then("^I take note of the Exclusion List for verification$")
+    public void iTakeNoteOfTheExclusionListForVerification() {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.saveExclusionListName();
+    }
+
+    @Then("^I verify that the Excluded Match is added into List Data section of the Exclusion List$")
+    public void iVerifyThatTheExcludedMatchIsAddedIntoListDataSectionOfTheExclusionList() throws Exception {
+        standardLists = StandardLists.initStandardLists();
+        assertWithMessage("Element was not found in exclusion list")
+                .that(standardLists.validateListWithStoredInformationDisprove())
+                .doesNotContain("false");
     }
 }

@@ -1,6 +1,7 @@
 package com.netreveal.pages.workflows.alertsWorkflows;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
@@ -37,6 +38,9 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
 
     @FindBy(xpath = "//label[text() = \'Stay on this alert\']")
     private WebElement stayOnThisAlertRadioButton;
+
+    @FindBy(xpath = "//select[contains(@name,\'EXCLUSION_LIST_ID\')]")
+    private WebElement exclusionListSelect;
 
     public void enterCommentAndClickSaveButton(String text) {
         waits.waitForElementVisibility(commentField);
@@ -108,5 +112,11 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
 
     public void selectStayOnThisAlertOption() {
         waits.waitForElementToBeClickableAndClick(stayOnThisAlertRadioButton);
+    }
+
+    public void saveExclusionListName() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        String selectedOption = exclusionListSelect.findElement(By.xpath("//option")).getText();
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.excludedStatusesList,selectedOption);
     }
 }
