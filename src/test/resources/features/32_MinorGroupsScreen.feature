@@ -1,13 +1,11 @@
-#mvn clean verify -Dtags="@31" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@32" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @32
-@Cases
-@ManualCase
+@MinorGroups
 @Screens
 @EIM
 
-
-Feature: 31 Minor Grousp Screen
+Feature: 31 Minor Groups Screen
 
   Background:
     Given I open NetReveal Environment
@@ -17,9 +15,9 @@ Feature: 31 Minor Grousp Screen
   @NetRevealSanity
   @Positive
   @OpenJDK
-  @CreateCase
-  @ActionLinkAnAlertToTheCase
-  @MyCases
+  @MyMinorGroups
+  @ActionLinkAnotherCaseToThisMinorGroup
+  @CreateMinorGroup
   @Functional
   @NetReveal
   @P2
