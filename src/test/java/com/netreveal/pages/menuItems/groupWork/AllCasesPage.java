@@ -4,13 +4,9 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -115,6 +111,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             supplementaryAttributesLabel.click();
         }
     }
+
     public void fillAllCasesFields(AllCases allCases, List<Map<String, String>> mapList) throws Exception {
         expandLabels();
         for (Map<String, String> aList : mapList) {
