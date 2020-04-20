@@ -1,8 +1,11 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.sql.Timestamp;
 
 public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage> {
 
@@ -13,7 +16,374 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@id,'AssocInfo')][contains(text(),'Associated Information')]")
     private WebElement associatedInformationTab;
 
+    @FindBy(xpath = "//a[contains(@title,'Add New Associated Information Item')]/img")
+    private WebElement addItemButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AddArrestDetailItem')]")
+    private WebElement arrestDetailsOption;
+
+    @FindBy(xpath = "//span[contains(text(),'Add Arrest Details')]")
+    private WebElement addArrestDetailsHeader;
+
+    @FindBy(xpath = "//input[contains(@id,'ArrestDetails_DateCharged')]")
+    private WebElement dateChargedField;
+
+    @FindBy(xpath = "//span[contains(text(),'Edit Arrest Details')]")
+    private WebElement editArrestDetailsHeader;
+
+    @FindBy(xpath = "//input[contains(@id,'ArrestDetails_ChargeOffence')]")
+    private WebElement chargedOffenceField;
+
+    @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
+    private WebElement saveAssociatedInformationButton;
+
+    @FindBy(xpath = "//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img")
+    private WebElement arrestDetailsEditingSectionButton;
+
+    @FindBy(xpath = "//span[contains(@id,'DeleteAssociatedInformation')]")
+    private WebElement deleteButton;
+
+    @FindBy(xpath = "(//a[contains(@class,'node')]/br)[1]")
+    private WebElement firstAvailableInformationInAssociatedInformationTab;
+
+    @FindBy(xpath = "(//img[contains(@alt,'NODE_TITLE')])[1]")
+    private WebElement firstAvailableEditingSection;
+
+    @FindBy(xpath = "//span[contains(@id,'ArrestDetailsCopy')]")
+    private WebElement copyButton;
+
+    @FindBy(xpath = "//a[contains(@id,'AddNew')]/img")
+    private WebElement createNewAssociatedPartyArrow;
+
+    @FindBy(xpath = "//span[contains(@id,'AddNew')][contains(text(),'Personal')]")
+    private WebElement personalOptionOfNewAssociatedParty;
+
+    @FindBy(xpath = "//span[contains(text(),'New Associated Party')]")
+    private WebElement newAssociatedPartyHeader;
+
+    @FindBy(xpath = "//input[contains(@id,'CustomerAssociatedParty_LastName')]")
+    private WebElement associatedPartyLastNameField;
+
+    @FindBy(xpath = "//div[@class='success'][contains(text(),'Workflow action completed')]")
+    private WebElement workflowActionCompletedLabel;
+
+    @FindBy(xpath = "(//a[contains(@id,'Association')]/img)[1]")
+    private WebElement firstRelatedAsButton;
+
+    @FindBy(xpath = "//th[contains(@class,'ASSOCIATED_PARTY_TYPE')]")
+    private WebElement associatedPartyTypeColumn;
+
+    @FindBy(xpath = "//span[contains(text(),'is Related to Customer')]")
+    private WebElement typeOfRelationshipHeader;
+
+    @FindBy(xpath = "//select[contains(@id,'LINKED')]")
+    private WebElement relationshipTypeDropdown;
+
+    @FindBy(xpath = "//select[contains(@id,'LINKED')]/option[contains(text(),'Business')]")
+    private WebElement businessRelationshipType;
+
+    @FindBy(xpath = "//td[contains(@class,'LINKED_AS')][contains(text(),'Business')]")
+    private WebElement businessRelationshipTypeOfCustomerToCustomer;
+
+    @FindBy(xpath = "//td[contains(@class,'RELATED_AS')][contains(text(),'Business')]")
+    private WebElement businessRelationshipTypeOfCustomerToAssociatedParty;
+
+    @FindBy(xpath = "//span[contains(@id,'addNote')]/img")
+    private WebElement addNoteIcon;
+
+    @FindBy(xpath = "//textarea[contains(@id,'AddNoteText')]")
+    private WebElement noteTextField;
+
+    @FindBy(xpath = "//span[contains(@id,'Customer')][contains(text(),'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//img[contains(@alt,'Link another Customer')]")
+    private WebElement linkAnotherCustomerButton;
+
+    @FindBy(xpath = "//select[contains(@id,'CUSTOMER_TYPE')]")
+    private WebElement customerTypeDropdown;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "(//td[contains(@class,\"SELECT_CUSTOMER\")])[1]/a")
+    private WebElement firstAvailableCustomer;
+
+    @FindBy(xpath = "(//td[contains(@class,\"ID\")])[1]")
+    private WebElement firstCustomerId;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkAnExistingParty')]/img")
+    private WebElement linkAnotherAssociatedPartyButton;
+
+    @FindBy(xpath = "//input[contains(@name,'ASSOCIATED_PARTY_NAME')]")
+    private WebElement associatedPartyNameField;
+
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
+    private WebElement firstAssociatedPartyName;
+
+    @FindBy(xpath = "//td[contains(@class,'UNLINK')]/a")
+    private WebElement unlinkButton;
+
+    @FindBy(xpath = "//input[contains(@name,'NEW_EXPIRY_DATE')]")
+    private WebElement newExpiryDateField;
+
+    @FindBy(xpath = "//textarea[contains(@id,'CustomerComments')]")
+    private WebElement commentField;
+
+    @FindBy(xpath = "//span[contains(@id,'AddOrUpdate')]")
+    private WebElement addOrUpdateButton;
+
+    private String sampleDate = "30/04/2025";
+
+    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+
+    private String sampleText = "BEAST text " + timestamp;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
+    }
+
+    public void clickAddItemButtonInAssociatedInformationTab() {
+        waits.waitForElementToBeClickableAndClick(addItemButton);
+    }
+
+    public void selectArrestDetailsOption() {
+        waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
+    }
+
+    public void fillRequiredFields() {
+        waits.waitForElementVisibility(addArrestDetailsHeader);
+        waits.waitForElementVisibility(dateChargedField);
+        dateChargedField.sendKeys(sampleDate);
+        waits.waitForElementVisibility(chargedOffenceField);
+        chargedOffenceField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+    }
+
+    public void clickSaveInformationButton() {
+        waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
+    }
+
+    public boolean isCorrectAssociatedInformationAboutArrestDetailsPresent() {
+        String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(getHeader());
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void navigateToArrestDetailsEditingSection() {
+        waits.waitForElementToBeClickableAndClick(arrestDetailsEditingSectionButton);
+    }
+
+    public void navigateToArrestDetailsEditingSection(Integer number) {
+        String path = "(//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img)[" + number + "]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void updateRequiredFields() {
+        waits.waitForElementVisibility(editArrestDetailsHeader);
+        waits.waitForElementVisibility(chargedOffenceField);
+        chargedOffenceField.clear();
+        chargedOffenceField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+    }
+
+    public boolean isUpdatedAssociatedInformationAboutArrestDetailsPresent() {
+        String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(getHeader());
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickDeleteButton() {
+        waits.waitForElementToBeClickableAndClick(deleteButton);
+    }
+
+    public void navigateToFirstAvailableEditingSection() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableEditingSection);
+    }
+
+    public void getDataFromChargedOffenceField() {
+        waits.waitForElementVisibility(editArrestDetailsHeader);
+        String valueOfChargedOffenceField = chargedOffenceField.getAttribute("value");
+        scenarioDataContainer.putValue("valueOfChargedOffenceField", valueOfChargedOffenceField);
+    }
+
+    public boolean isRememberedAssociatedInformationAboutArrestDetailsPresent() {
+        String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
+                + scenarioDataContainer.getValue("valueOfChargedOffenceField") + "')]";
+        waits.waitForElementVisibility(getHeader());
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void copyArrestDetailsAssociatedInformation() {
+        waits.waitForElementToBeClickableAndClick(copyButton);
+    }
+
+    public void navigateToTab(String tabName) {
+        String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementVisibility(getHeader());
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickCreateNewAssociatedPartyArrow() {
+        waits.waitForElementToBeClickableAndClick(createNewAssociatedPartyArrow);
+    }
+
+    public void choosePersonalOptionOfNewAssociatedParty() {
+        waits.waitForElementToBeClickableAndClick(personalOptionOfNewAssociatedParty);
+    }
+
+    public void fillRequiredField() {
+        waits.waitForElementVisibility(newAssociatedPartyHeader);
+        associatedPartyLastNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+    }
+
+    public boolean isWorkflowActionCompletedLabelPresent() {
+        return utils.isElementPresent(workflowActionCompletedLabel);
+    }
+
+    public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]"
+                + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementToBeClickableAndClick(associatedPartyTypeColumn);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickOnFirstRelatedAsIcon() {
+        waits.waitForElementToBeClickableAndClick(firstRelatedAsButton);
+    }
+
+    public void clickOnFirstRelatedAsIconInAssociatedPartyTab() {
+        waits.waitForElementVisibility(associatedPartyTypeColumn);
+        waits.waitForElementToBeClickableAndClick(firstRelatedAsButton);
+    }
+
+    public void changeRelationshipType() {
+        waits.waitForElementVisibility(typeOfRelationshipHeader);
+        waits.waitForElementToBeClickableAndClick(relationshipTypeDropdown);
+        waits.waitForElementToBeClickableAndClick(businessRelationshipType);
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public boolean isFirstRelationshipTypeOfCustomerToCustomerChanged() {
+        return utils.isElementPresent(businessRelationshipTypeOfCustomerToCustomer);
+    }
+
+    public boolean isFirstRelationshipTypeOfCustomerToAssociatedPartyChanged() {
+        return utils.isElementPresent(businessRelationshipTypeOfCustomerToAssociatedParty);
+    }
+
+    public void addNote() {
+        waits.waitForElementToBeClickableAndClick(addNoteIcon);
+        noteTextField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public boolean isNoteContainsAppropriateInformation() {
+        String path = "//textarea[@name='NOTE_CONTENT'][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(getHeader());
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkAnotherCustomerButton() {
+        waits.waitForElementVisibility(getHeader());
+        waits.waitForElementToBeClickableAndClick(linkAnotherCustomerButton);
+    }
+
+    public void searchCustomerUsingCustomerType(String customerType) {
+        waits.waitForElementToBeClickableAndClick(customerTypeDropdown);
+        String path = "//select[contains(@id,'CUSTOMER_TYPE')]/option[contains(text(),'" + customerType + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void selectFirstAvailableCustomer() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCustomer);
+    }
+
+    public void getCustomerIdFromFirstAvailableCustomer() {
+        String customerId = firstCustomerId.getText();
+        scenarioDataContainer.putValue("customerId", customerId);
+    }
+
+    public boolean isSelectedCustomerLinked() {
+        String path = "//td[contains(@class,'ID')][contains(text(),'"
+                + scenarioDataContainer.getValue("customerId") + "')]";
+        waits.waitForElementVisibility(getHeader());
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkAnotherAssociatedPartyButton() {
+        waits.waitForElementVisibility(getHeader());
+        waits.waitForElementToBeClickableAndClick(linkAnotherAssociatedPartyButton);
+    }
+
+    public void searchAssociatedPartyByName(String name) {
+        waits.waitForElementVisibility(associatedPartyNameField);
+        associatedPartyNameField.sendKeys(name);
+        searchButton.click();
+    }
+
+    public void getAssociatedPartyNameFromFirstAvailableRecordWhileSearching() {
+        String associatedPartyName = firstAssociatedPartyName.getText();
+        String assoPartyName = associatedPartyName.substring(7);
+        scenarioDataContainer.putValue("assoPartyName", assoPartyName);
+    }
+
+    public void selectFirstAvailableAssociatedParty() {
+        waits.waitForElementToBeClickableAndClick(firstAssociatedPartyName);
+    }
+
+    public boolean isSelectedAssociatedPartyLinked() {
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("assoPartyName") + "')]";
+        waits.waitForElementVisibility(associatedPartyTypeColumn);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickUnlinkButton() {
+        waits.waitForElementToBeClickableAndClick(unlinkButton);
+    }
+
+    public void getAssociatedPartyNameFromFirstAvailableRecord() {
+        String assoPartyName = firstAssociatedPartyName.getText();
+        scenarioDataContainer.putValue("assoPartyName", assoPartyName);
+    }
+
+    public void fillRequiredFieldsToUpdateCustomerExemptionStatus() {
+        waits.waitForElementVisibility(getHeader());
+        newExpiryDateField.sendKeys(sampleDate);
+        commentField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+    }
+
+    public void clickAddOrUpdateButton() {
+        waits.waitForElementToBeClickableAndClick(addOrUpdateButton);
+    }
+
+    public boolean isCustomerExemptionStatusContainsTextEnteredDuringAddingOrUpdating() {
+        String path = "//textarea[contains(@name,'ACTION_COMMENTS')][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void fillRequiredFieldsToUpdateCustomerMonitoringStatus() {
+        waits.waitForElementVisibility(getHeader());
+        newExpiryDateField.sendKeys(sampleDate);
+        commentField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+    }
+
+    public boolean isCustomerMonitoringStatusContainsTextEnteredDuringAddingOrUpdating() {
+        String path = "//textarea[contains(@name,'ACTION_COMMENTS')][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }

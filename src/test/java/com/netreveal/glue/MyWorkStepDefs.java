@@ -5,8 +5,11 @@ import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
 import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
+import com.netreveal.pages.menuItems.MyWork.MyDelegatedTasks.DelegatedDailyViewPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
+import com.netreveal.pages.menuItems.MyWork.MyNotifications.InboxPage;
+import com.netreveal.pages.menuItems.MyWork.MyNotifications.SentItemsPage;
 import com.netreveal.pages.menuItems.MyWork.MyTasks.DailyViewPage;
 import com.netreveal.pages.menuItems.MyWork.MyTasks.OverduePage;
 import com.netreveal.pages.menuItems.MyWork.MyTasks.WeeklyViewPage;
@@ -25,11 +28,14 @@ public class MyWorkStepDefs {
     private CreateCasePage createCasePage;
     private CreateMinorGroupPage createMinorGroupPage;
     private DailyViewPage dailyViewPage;
+    private DelegatedDailyViewPage delegatedDailyViewPage;
+    private InboxPage inboxPage;
     private MyActiveCasesPage myActiveCasesPage;
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
     private MyMinorGroupsPage myMinorGroupsPage;
     private OverduePage overduePage;
+    private SentItemsPage sentItemsPage;
     private SimpleSupport simpleSupport;
     private WeeklyViewPage weeklyViewPage;
 
@@ -378,7 +384,7 @@ public class MyWorkStepDefs {
     public void iAssertThatTaskIsMarkedAs(String status) {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
         dailyViewPage.accessFirstTaskDetails();
-        assertThat(dailyViewPage.isCorrectStatusPresent(status)).isTrue();
+        assertThat(dailyViewPage.isCorrectTaskStatusPresent(status)).isTrue();
     }
 
     @When("^I mark first overdue to do task as done$")
@@ -488,16 +494,16 @@ public class MyWorkStepDefs {
         assertThat(overduePage.isTaskDescriptionContainsTextEnteredDuringUpdating()).isTrue();
     }
 
-    @When("^I delegate Task to \"(.*)\" for \"(.*)\"$")
-    public void iDelegateTaskToFor(String user, String baseUser) {
+    @When("^I delegate Task to \"(.*)\"$")
+    public void iDelegateTaskTo(String user) {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
-        dailyViewPage.delegateTaskToUser(user, baseUser);
+        dailyViewPage.delegateTaskToUser(user);
     }
 
-    @Then("^I assert that task is delegate to \"(.*)\" for \"(.*)\"$")
-    public void iAssertThatTaskIsDelegateToFor(String user, String baseUser) {
+    @Then("^I assert that task is delegate to \"(.*)\"$")
+    public void iAssertThatTaskIsDelegateToFor(String user) {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
-        assertThat(dailyViewPage.isCorrectDelegationPresent(user, baseUser)).isTrue();
+        assertThat(dailyViewPage.isCorrectDelegationPresent(user)).isTrue();
     }
 
     @When("^I delegate Weekly Task to \"(.*)\" for \"(.*)\"$")
@@ -522,5 +528,81 @@ public class MyWorkStepDefs {
     public void iAssertThatOverdueTaskIsDelegateToFor(String user, String baseUser) {
         overduePage = OverduePage.initMyTasksOverduePage();
         assertThat(overduePage.isCorrectDelegationPresent(user, baseUser)).isTrue();
+    }
+
+    @When("^I create and delegate to \"(.*)\" new Daily Task on Delegated Task Page$")
+    public void iCreateAndDelegateToNewDailyTaskOnDelegatedTaskPage(String delegation) {
+        delegatedDailyViewPage = DelegatedDailyViewPage.initMyDelegatedTasksDelegatedDailyViewPage();
+        delegatedDailyViewPage.createNewTask();
+        delegatedDailyViewPage.delegateNewTask(delegation);
+    }
+
+    @Then("^I assert that new Daily Task is created on Delegated Task Page$")
+    public void iAssertThatNewDailyTaskIsCreatedOnDelegatedTaskPage() {
+        delegatedDailyViewPage = DelegatedDailyViewPage.initMyDelegatedTasksDelegatedDailyViewPage();
+        assertThat(delegatedDailyViewPage.isNewTaskPresent()).isTrue();
+    }
+
+    @When("^I access specified Task by clicking Task description on Delegated Task Page$")
+    public void iAccessSpecifiedTaskByClickingTaskDescriptionOnDelegatedTaskPage() {
+        delegatedDailyViewPage = DelegatedDailyViewPage.initMyDelegatedTasksDelegatedDailyViewPage();
+        delegatedDailyViewPage.accessSpecifiedTask();
+    }
+
+    @Then("^I assert that Task is delegated to \"(.*)\" on Delegated Task Page$")
+    public void iAssertThatTaskIsDelegatedToOnDelegatedTaskPage(String delegation) {
+        delegatedDailyViewPage = DelegatedDailyViewPage.initMyDelegatedTasksDelegatedDailyViewPage();
+        assertThat(delegatedDailyViewPage.isCorrectDelegationPresent(delegation)).isTrue();
+    }
+
+    @When("^I send Notification to \"(.*)\" on Sent Items Notification Page$")
+    public void iSendNotificationToOnSentItemsNotificationPage(String user) {
+        sentItemsPage = SentItemsPage.initSentItemsPage();
+        sentItemsPage.sendNotificationButton();
+        sentItemsPage.selectUserToWhomNotificationWillBeSent(user);
+        sentItemsPage.fillNotificationMessage();
+        sentItemsPage.clickSend();
+    }
+
+    @Then("^I assert that Notification is sent on Sent Items Notification Page$")
+    public void iAssertThatNotificationIsSentOnSentItemsNotificationPage() {
+        sentItemsPage = SentItemsPage.initSentItemsPage();
+        assertThat(sentItemsPage.isNotificationPresent()).isTrue();
+    }
+
+    @Then("^I assert that Notification is sent on Inbox Notification Page$")
+    public void iAssertThatNotificationIsSentOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        assertThat(inboxPage.isNotificationPresent()).isTrue();
+    }
+
+    @When("^I access first available Notification on Inbox Notification Page$")
+    public void iAccessFirstAvailableNotificationOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        inboxPage.accessFirstAvailableNotification();
+    }
+
+    @When("^I get first available Notification text on Inbox Notification Page$")
+    public void iGetFirstAvailableNotificationTextOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        inboxPage.getFirstAvailableNotificationText();
+    }
+
+    @Then("^I assert that Notification can be read on Inbox Notification Page$")
+    public void iAssertThatNotificationCanBeReadOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        assertThat(inboxPage.isNotificationReadable()).isTrue();
+    }
+
+    @When("^I mark Notification as unread on Inbox Notification Page$")
+    public void iMarkNotificationAsUnreadOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        inboxPage.clickMarkNotificationAsUnreadButton();
+    }
+
+    @Then("^I assert that first Notification is in \"(.*)\" status on Inbox Notification Page$")
+    public void iAssertThatFirstNotificationIsInStatusOnInboxNotificationPage(String status) {
+        inboxPage = InboxPage.initInboxPage();
+        assertThat(inboxPage.isFirstNotificationCorrectStatusPresent(status)).isTrue();
     }
 }

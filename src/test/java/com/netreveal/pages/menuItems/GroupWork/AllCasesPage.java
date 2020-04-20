@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.sql.Timestamp;
+
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public static AllCasesPage initAllCasesPage() {
         return new AllCasesPage().get();
@@ -55,6 +57,31 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//input[@id='EIM_SearchCase_ISP__EIM_SearchAssignedTo_3']")
     private WebElement assignToTextArea;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[@type='checkbox'])[1]")
+    private WebElement firstAvailableCaseCheckbox;
+
+    @FindBy(xpath = "//span[contains(@id,'AddToMinorGroup')]/img")
+    private WebElement linkCaseToNewMinorGroupButton;
+
+    @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
+    private WebElement minorGroupNameField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//th[contains(@class,'CaseEntitiesMG_Name')]")
+    private WebElement minorGroupNameColumn;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToMinorGroup')]/img[contains(@alt,'Link to existing Minor Group')]")
+    private WebElement linkCaseToExistingMinorGroupButton;
+
+    @FindBy(xpath = "(//td[contains(@class,'EIM_Name')]/a)[1]")
+    private WebElement firstAvailableMinorGroupName;
+
+    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+
+    private String sampleText = "BEAST text " + timestamp;
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
@@ -130,5 +157,65 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void selectAssignment(String assignment) {
         waits.waitForElementVisibility(assignToTextArea);
         assignToTextArea.sendKeys(assignment);
+    }
+
+    public void selectFirstAvailableCaseCheckbox() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCaseCheckbox);
+    }
+
+    public void clickLinkCaseToNewMinorGroupButton() {
+        waits.waitForElementToBeClickableAndClick(linkCaseToNewMinorGroupButton);
+    }
+
+    public void fillRequiredToLinkCaseToNewMinorGroupField() {
+        waits.waitForElementVisibility(minorGroupNameField);
+        minorGroupNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void navigateToTab(String tabName) {
+        if ( tabName.equals("Task") || tabName.equals("Tasks") ) {
+            tabName = "Work1";
+        } else if ( tabName.equals("Alert Details") ) {
+            tabName = "Summary";
+        }
+        String path = "//a[contains(@id,'AssembleCaseInformation')]/span[contains(@id,'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void navigateToSpecifiedTabInEntitiesTab(String tabName) {
+        String path = "//a[contains(@id,'Case')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public boolean isNewMinorGroupLinked() {
+        String path = "//td[contains(@class,'CaseEntities')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(minorGroupNameColumn);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkCaseToExistingMinorGroupButton() {
+        waits.waitForElementToBeClickableAndClick(linkCaseToExistingMinorGroupButton);
+    }
+
+    public void iGetFirstSearchedMinorGroupName() {
+        String minorGroupName = firstAvailableMinorGroupName.getText().substring(8);
+        scenarioDataContainer.putValue("firstAvailableMinorGroupName",minorGroupName);
+    }
+
+    public void selectFirstAvailableMinorGroup() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupName);
+    }
+
+    public boolean isExistingMinorGroupLinked() {
+        String path = "//td[contains(@class,'CaseEntities')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("firstAvailableMinorGroupName") + "')]";
+        waits.waitForElementVisibility(minorGroupNameColumn);
+        return utils.isElementPresent(By.xpath(path));
     }
 }

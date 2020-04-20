@@ -9,57 +9,54 @@ import java.sql.Timestamp;
 
 public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
-    @FindBy(id = "EIM_ListTaskEIM_CaseTaskNewTask1_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'CaseTaskNewTask')]")
     private WebElement newTaskButton;
 
-    @FindBy(xpath = "//textarea[@id='EIM_CreateNewTask__EIM_TaskDescription']")
+    @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
     private WebElement descriptionField;
 
     @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
-    @FindBy(xpath = "(//input[@name='checkedRow3116'])[1]")
+    @FindBy(xpath = "(//input[contains(@name,'checkedRow')])[1]")
     private WebElement firstTaskCheckbox;
 
-    @FindBy(id = "EIM_ListTaskEIM_DeleteTask0_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'DeleteTask')]")
     private WebElement trashIcon;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_TaskDaily_urlLink']/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'TaskDaily')]/a)[1]")
     private WebElement firstTaskDescription;
 
-    @FindBy(id = "EIM_ListTaskEIM_CaseTaskDone2_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'CaseTaskDone')]")
     private WebElement markAsDoneHyperlink;
 
-    @FindBy(id = "EIM_ListTaskEIM_CaseTaskToDo3_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'CaseTaskToDo')]")
     private WebElement markAsToDoHyperlink;
 
-    @FindBy(xpath = "//textarea[@id='EIM_EditWeeklyTask__EIM_EditDescription_1']")
+    @FindBy(xpath = "//textarea[contains(@id,'EditDescription')]")
     private WebElement editableDescriptionField;
 
-    @FindBy(id = "EIM_EditWeeklyTaskEIM_UpdateWeeklyTask1_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'UpdateWeeklyTask')]")
     private WebElement saveWhileEditingButton;
 
     @FindBy(xpath = "//div[@class='success'][contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
-    @FindBy(id = "EIM_EditWeeklyTaskEIM_DelegateWeeklyTaskTo2_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'DelegateWeeklyTaskTo')]")
     private WebElement delegateToButton;
 
-    @FindBy(id = "EIM_EditDelegatedTaskEIM_DelegateWeeklyTaskTo_12_spanicon")
-    private WebElement analystDelegateToButton;
-
-    @FindBy(xpath = "//input[@id='EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1']")
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement userNameTextArea;
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_UserNameResults_1']/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement userGroupResult;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
-    private String sampleDescription = "BEAST description " + timestamp;
+    private String sampleText = "BEAST text " + timestamp;
 
     public static DailyViewPage initMyTasksDailyViewPage() {
         return new DailyViewPage().get();
@@ -67,12 +64,14 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void createNewTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        descriptionField.sendKeys(sampleDescription);
+        descriptionField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public boolean isNewTaskPresent() {
-        String path = "//td[@class='cell_EIM_TaskDaily_urlLink']/a[contains(text(),'" + sampleDescription + "')]";
+        String path = "//td[contains(@class,'TaskDaily')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -92,7 +91,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public boolean isCorrectTaskPresent() {
         waits.waitForElementVisibility(getHeader());
-        String path = "//td[@class='cell_EIM_TaskDaily_urlLink']/a[contains(text(),'"
+        String path = "//td[contains(@class,'TaskDaily')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("taskDescription") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -105,12 +104,10 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         waits.waitForElementToBeClickableAndClick(firstTaskDescription);
     }
 
-    public boolean isCorrectStatusPresent(String status) {
-        String path = "//select[@id='EIM_EditWeeklyTask__STATUS_ID']/option[@selected='selected']"
+    public boolean isCorrectTaskStatusPresent(String status) {
+        String path = "//select[contains(@id,'STATUS_ID')]/option[@selected='selected']"
                 + "[contains(text(),'" + status + "')]";
-        String analystPath = "//select[@id='EIM_EditDelegatedTask__STATUS_ID']/option[@selected='selected']"
-                + "[contains(text(),'Done')]";
-        return (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(analystPath)));
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickMarkAsToDoHyperlink() {
@@ -119,14 +116,15 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
-        editableDescriptionField.sendKeys(sampleDescription);
-        scenarioDataContainer.putValue("sampleDescription", sampleDescription);
+        editableDescriptionField.clear();
+        editableDescriptionField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
         waits.waitForElementToBeClickableAndClick(saveWhileEditingButton);
     }
 
     public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
-        String path = "//textarea[@id='EIM_EditWeeklyTask__EIM_EditDescription_1'][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleDescription") + "')]";
+        String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -134,24 +132,15 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         return utils.isElementPresent(workflowActionCompletedLabel);
     }
 
-    public void delegateTaskToUser(String user, String baseUser) {
-        if (baseUser.toLowerCase().equals("aml_analyst")) {
-            waits.waitForElementToBeClickableAndClick(analystDelegateToButton);
-        } else {
-            waits.waitForElementToBeClickableAndClick(delegateToButton);
-        }
+    public void delegateTaskToUser(String user) {
+        waits.waitForElementToBeClickableAndClick(delegateToButton);
         userNameTextArea.sendKeys(user);
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(userGroupResult);
     }
 
-    public boolean isCorrectDelegationPresent(String user, String baseUser) {
-        String path;
-        if (baseUser.toLowerCase().equals("aml_analyst")) {
-            path = "//span[@class='pairRight fieldspan_EIM_DelegatedTo_2 '][contains(text(),'" + user + "')]";
-        } else {
-            path = "//span[@class='pairRight fieldspan_EIM_DelegatedTo_1 '][contains(text(),'" + user + "')]";
-        }
+    public boolean isCorrectDelegationPresent(String user) {
+        String path = "//span[contains(@class,'DelegatedTo')][contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 }

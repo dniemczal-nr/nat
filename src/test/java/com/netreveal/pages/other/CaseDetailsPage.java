@@ -7,6 +7,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.sql.Timestamp;
+
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
@@ -184,9 +186,17 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(id = "EIM_CaseEntitiesRelatedAlerts_interactiveListTable_paginate")
     private WebElement previousNextButtonRelatedAlertsTab;
 
+    @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
+    private WebElement minorGroupNameField;
+
+    @FindBy(xpath = "//div[contains(@id,'CaseEntitiesCards_interactiveListTable')][contains(text(),'Showing')]")
+    private WebElement endOfCardsTable;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
-    private String sampleText = "BEAST edit";
+    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+
+    private String sampleText = "BEAST text " + timestamp;
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
@@ -346,11 +356,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillDescriptionField() {
         descriptionField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
         waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
     }
 
     public boolean isTextEnteredDuringEditionPresent() {
-        String updatedDescriptionFieldPath = "//textarea[contains(text(),'" + sampleText + "')]";
+        String updatedDescriptionFieldPath = "//textarea[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
     }
 
@@ -491,7 +503,20 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void selectCaseAction(String action) {
-        String path = "//a[@class='textbutton left']/span[contains(text(),'" + action + "')]";
+        String path = "//a[contains(@class,'textbutton')]/span[contains(text(),'" + action + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void fillRequiredToLinkCaseToNewMinorGroupField() {
+        waits.waitForElementVisibility(minorGroupNameField);
+        minorGroupNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+    }
+
+    public boolean isCardLinkedCase() {
+        String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("cardNumber") + "')]";
+        waits.waitForElementVisibility(endOfCardsTable);
+        return utils.isElementPresent(By.xpath(path));
     }
 }

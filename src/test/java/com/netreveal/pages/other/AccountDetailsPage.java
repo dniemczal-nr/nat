@@ -6,7 +6,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.sql.Timestamp;
-import java.util.Calendar;
 
 public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> {
     public static AccountDetailsPage initAccountDetailsPage() {
@@ -28,13 +27,11 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//textarea[contains(@id,'MonAccountComments')]")
     private WebElement commentsTextFieldMonitors;
 
-    protected Timestamp timestamp = new Timestamp(Calendar.getInstance().getTimeInMillis());
-
-    protected String todayDate = timestamp.toString().split(" ")[0];
+    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
     
-    String beastUpdateComment = "Beast Comment " + todayDate;
+    String sampleText = "BEAST text " + timestamp;
 
-    String beastUpdateExpiryDate = "31/12/2022";
+    String sampleDate = "31/12/2022";
 
     public void navigateToTab(String tab) {
         String path = "//li/a[contains(text(),'" + tab + "')]";
@@ -43,9 +40,10 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void overwriteTheExemptionsData() {
         newExpiryDateTextFieldExemptions.clear();
-        newExpiryDateTextFieldExemptions.sendKeys(beastUpdateExpiryDate);
+        newExpiryDateTextFieldExemptions.sendKeys(sampleDate);
         commentsTextFieldExemptions.clear();
-        commentsTextFieldExemptions.sendKeys(beastUpdateComment);
+        commentsTextFieldExemptions.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
     }
 
     public void addOrUpdateChanges() {
@@ -53,29 +51,22 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public boolean isUpdatedExemptionsDataPresent() {
-        String updatedExpiryDatePath = "//td[@class='cell_EIM_ExpiresOn'][contains(text(),'" + beastUpdateExpiryDate
-                + "')]";
-        String updatedCommentPath = "//td[@class='cell_EIM_ActionComments']/textarea[contains(text(),'"
-                + beastUpdateComment + "')]";
-        boolean result = utils.isElementPresent(By.xpath(updatedExpiryDatePath))
-                && utils.isElementPresent(By.xpath(updatedCommentPath));
-        return result;
+        String updatedCommentPath = "//td[contains(@class,'ActionComments')]/textarea[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(updatedCommentPath));
     }
 
     public void overwriteTheMonitorsData() {
         newExpiryDateTextFieldMonitors.clear();
-        newExpiryDateTextFieldMonitors.sendKeys(beastUpdateExpiryDate);
+        newExpiryDateTextFieldMonitors.sendKeys(sampleDate);
         commentsTextFieldMonitors.clear();
-        commentsTextFieldMonitors.sendKeys(beastUpdateComment);
+        commentsTextFieldMonitors.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
     }
 
     public boolean isUpdatedMonitorsDataPresent() {
-        String updatedExpiryDatePath = "//td[@class='cell_EIM_AccCurrentMonitorsExpiresOn'][contains(text(),'"
-                + beastUpdateExpiryDate + "')]";
-        String updatedCommentPath = "//td[@class='cell_EIM_AccCurrentMonitorsComment']/textarea[contains(text(),'"
-                + beastUpdateComment + "')]";
-        boolean result = utils.isElementPresent(By.xpath(updatedExpiryDatePath))
-                && utils.isElementPresent(By.xpath(updatedCommentPath));
-        return result;
+        String updatedCommentPath = "//td[contains(@class,'CurrentMonitorsComment')]/textarea[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(updatedCommentPath));
     }
 }

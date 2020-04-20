@@ -4,6 +4,8 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.GroupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.GroupWork.AllMinorGroupsPage;
+import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
@@ -19,6 +21,8 @@ public class GroupWorkStepDefs {
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
+    private CaseDetailsPage caseDetailsPage;
+    private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
 
     @When("^I \"(.*)\" able to edit an alert on All Alerts screen")
@@ -203,8 +207,8 @@ public class GroupWorkStepDefs {
         assertThat(allCasesPage.isAssignToMeButtonPresent()).isFalse();
     }
 
-    @When("^I click on Case Name to see Case Details$")
-    public void iClickOnCaseNameToSeeCaseDetails() {
+    @When("^I click on first Case Name to see Case Details on all Cases Page$")
+    public void iClickOnFirstCaseNameToSeeCaseDetailsOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickOnFirstCaseName();
     }
@@ -388,13 +392,13 @@ public class GroupWorkStepDefs {
 
     @Then("^I assert that Minor Group is created successfully and is in status: \"(.*)\"$")
     public void iAssertThatMinorGroupIsCreatedSuccessfullyAndIsInStatus(String status) {
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        assertThat(allMinorGroupsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
-        assertThat(allMinorGroupsPage.isCorrectStatusPresent(status)).isTrue();
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
+        assertThat(minorGroupDetailsPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    @When("^I am searching for all Minor Groups in status \"(.*)\" on All Minor Groups Page$")
-    public void iAmSearchingForAllMinorGroupsInStatusOnAllMinorGroupsPage(String status) {
+    @When("^I search all Minor Groups in status \"(.*)\" on All Minor Groups Page$")
+    public void iSearchAllMinorGroupsInStatusOnAllMinorGroupsPage(String status) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         allMinorGroupsPage.selectStatus(status);
         allMinorGroupsPage.clickSearch();
@@ -408,14 +412,14 @@ public class GroupWorkStepDefs {
 
     @When("^I select key action type: \"(.*)\" on Minor Groups Details Page$")
     public void iSelectKeyActionTypeOnMinorGroupsDetailsPage(String action) {
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.selectAlertAction(action);
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.selectKeyAction(action);
     }
 
     @Then("^I assert that Minor Group status is \"(.*)\"$")
     public void iAssertThatMinorGroupStatusIs(String status) {
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        assertThat(allMinorGroupsPage.isCorrectStatusPresent(status)).isTrue();
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isCorrectStatusPresent(status)).isTrue();
     }
 
     @When("^I select group \"(.*)\" to whom the Minor Group will be assigned$")
@@ -424,36 +428,30 @@ public class GroupWorkStepDefs {
         allMinorGroupsPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
     }
 
-    @Then("^I assert that Minor Group is assigned to \"(.*)\"$")
-    public void iAssertThatMinorGroupIsAssignedTo(String assignment) {
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        assertThat(allMinorGroupsPage.isCorrectAssignmentPresent(assignment)).isTrue();
-    }
-
     @When("^I am updating description area with text on Minor Group Details Page$")
     public void iAmUpdatingDescriptionAreaWithTextOnMinorGroupDetailsPage() {
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.fillDescriptionField();
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.fillDescriptionField();
     }
 
     @Then("^I assert that description area contains text entered during the edition on Minor Group Details Page$")
     public void iAssertThatDescriptionAreaContainsTextEnteredDuringTheEditionOnMinorGroupDetailsPage() {
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        assertThat(allMinorGroupsPage.isTextEnteredDuringEditionPresent()).isTrue();
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isTextEnteredDuringEditionPresent()).isTrue();
     }
 
     @When("^I select Notes button from Assemble and View Information section on Minor Groups Details Page$")
     public void iSelectNotesButtonFromAssembleAndViewInformationSectionOnMinorGroupsDetailsPage() {
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.selectNoteButton();
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.selectNoteButton();
     }
 
-    @When("^I am adding a note to Minor Group$")
-    public void iAmAddingANoteToMinorGroup() {
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.selectAddNoteButton();
-        allMinorGroupsPage.writeNote();
-        allMinorGroupsPage.saveNote();
+    @When("^I am adding a note to Minor Group on Minor Groups Details Page$")
+    public void iAmAddingANoteToMinorGroupOnMinorGroupsDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.selectAddNoteButton();
+        minorGroupDetailsPage.writeNote();
+        minorGroupDetailsPage.saveNote();
     }
 
     @Then("^I assert that Minor Group has added note with the specific text$")
@@ -480,5 +478,249 @@ public class GroupWorkStepDefs {
         allAlertsPage.openAdditionalAttributesSection();
         allAlertsPage.selectStatus(status);
         allAlertsPage.clickSearch();
+    }
+
+    @When("^I am getting Minor Group Name on Minor Group Details Page$")
+    public void iAmGettingMinorGroupNameFromMainContentOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.getMinorGroupName();
+    }
+
+    @When("^I select first Minor Group checkbox and choose Assign icon \\(Mass Action\\)$")
+    public void iSelectFirstMinorGroupCheckboxAndChooseAssignIconMassAction() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstCheckbox();
+        allMinorGroupsPage.chooseAssignIcon();
+    }
+
+    @Then("^I assert that Minor Group is assigned to \"(.*)\" on Minor Group Details Page$")
+    public void iAssertThatMinorGroupIsAssignedToOnMinorGroupDetailsPage(String assignment) {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isCorrectAssignmentPresent(assignment)).isTrue();
+    }
+
+    @When("^I am searching for all alerts on All Alerts Page$")
+    public void iAmSearchingForAllAlertsOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField("A000001143%");
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I navigate to \"(.*)\" tab on Alert Details Page$")
+    public void iNavigateToTabOnAlertDetailsPage(String tabName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToTab(tabName);
+    }
+
+    @When("^I create a new Task on Alert Details Page$")
+    public void iCreateANewTaskOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickNewTaskButton();
+        alertDetailsManualPage.fillRequiredToCreateNewTaskFields();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @Then("^I assert that new Task is created on Alert Details Page$")
+    public void iAssertThatNewTaskIsCreatedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isTrue();
+    }
+
+    @When("^I access first Task by clicking Task description on Alert Details Page$")
+    public void iAccessFirstTaskByClickingTaskDescriptionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickFirstTaskDescription();
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Task Tab on Alert Details Page$")
+    public void iNavigateToTabInTaskTabOnAlertDetailsPage(String tabName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToSpecifiedTabInTaskTab(tabName);
+    }
+
+    @When("^I link another Alert to Task on Alert Details Page$")
+    public void iLinkAnotherAlertToTaskOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkAnotherAlertToTaskButton();
+        alertDetailsManualPage.fillSearchAlertIdField("A%");
+        alertDetailsManualPage.clickSearch();
+    }
+
+    @When("^I get task description from first available task on Alert Details Page$")
+    public void iGetTaskDescriptionFromFirstAvailableTaskOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getTaskDescriptionFromFirstAvailableTask();
+    }
+
+    @When("^I delete first task using trash icon on Alert Details Page$")
+    public void iDeleteFirstTaskUsingTrashIconOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstAvailableTask();
+        alertDetailsManualPage.clickTrashIcon();
+    }
+
+    @Then("^I assert that task is deleted on Alert Details Page$")
+    public void iAssertThatTaskIsDeletedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Content Tab on Alert Details Page$")
+    public void iNavigateToTabInContentTabOnAlertDetailsPage(String tabName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToSpecifiedTabInContentTab(tabName);
+    }
+
+    @When("^I add a note on Alert Details Page$")
+    public void iAddANoteOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAddNoteToAlertButton();
+        alertDetailsManualPage.fillRequiredToAddNoteFields();
+        alertDetailsManualPage.clickUniversalSaveButton();
+    }
+
+    @Then("^I assert that new Note is created on Alert Details Page$")
+    public void iAssertThatNewNoteIsCreatedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectNotePresent()).isTrue();
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Subjects Tab on Alert Details Page$")
+    public void iNavigateToTabInSubjectsTabOnAlertDetailsPage(String tabName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToSpecifiedTabInSubjectsTab(tabName);
+    }
+
+    @When("^I create new Personal Associated Party in Subject tab on Alert Details Page$")
+    public void iCreateNewPersonalAssociatedPartyInSubjectTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickCreateNewAssociatedPartyArrow();
+        alertDetailsManualPage.choosePersonalOptionOfNewAssociatedParty();
+    }
+
+    @When("^I fill required fields and save to create a new Personal Associated Party on Alert Details Page$")
+    public void iFillRequiredFieldsAndSaveToCreateANewPersonalAssociatedPartyOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillRequiredToCreateAssociatedPartyField();
+        alertDetailsManualPage.clickSubmit();
+    }
+
+    @Then("^I assert that Associated Party is created and contains data entered during creation on Alert Details Page$")
+    public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
+    }
+
+    @When("^I select first available Case checkbox on all Cases Page$")
+    public void iSelectFirstAvailableCaseCheckboxOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectFirstAvailableCaseCheckbox();
+    }
+
+    @When("^I link Case to new Minor Group \\(mass action\\) on all Cases Page$")
+    public void iLinkCaseToNewMinorGroupMassActionOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickLinkCaseToNewMinorGroupButton();
+        allCasesPage.fillRequiredToLinkCaseToNewMinorGroupField();
+        allCasesPage.clickSave();
+    }
+
+    @When("^I navigate to \"(.*)\" tab on Case Details Page$")
+    public void iNavigateToTabOnCaseDetailsPage(String tabName) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.navigateToTab(tabName);
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Entities Tab on Case Details Page$")
+    public void iNavigateToTabInEntitiesTabOnCaseDetailsPage(String tabName) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.navigateToSpecifiedTabInEntitiesTab(tabName);
+    }
+
+    @Then("^I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page$")
+    public void iAssertThatNewMinorGroupIsLinkedToCaseInEntitiesTabOnCaseDetailsPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isNewMinorGroupLinked()).isTrue();
+    }
+
+    @When("^I link Case to new Minor Group \\(single action\\) on Case Details Page$")
+    public void iLinkCaseToNewMinorGroupSingleActionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillRequiredToLinkCaseToNewMinorGroupField();
+        caseDetailsPage.clickSave();
+    }
+
+    @When("^I link Case to existing Minor Group \\(mass action\\) on all Cases Page$")
+    public void iLinkCaseToExistingMinorGroupMassActionOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickLinkCaseToExistingMinorGroupButton();
+        allCasesPage.clickSearch();
+        allCasesPage.iGetFirstSearchedMinorGroupName();
+        allCasesPage.selectFirstAvailableMinorGroup();
+    }
+
+    @Then("^I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page$")
+    public void iAssertThatExistingMinorGroupIsLinkedToCaseInEntitiesTabOnCaseDetailsPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isExistingMinorGroupLinked()).isTrue();
+    }
+
+    @When("^I link Case to Existing Minor Group \\(single action\\) on Case Details Page$")
+    public void iLinkCaseToExistingMinorGroupSingleActionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        allCasesPage.clickSearch();
+        allCasesPage.iGetFirstSearchedMinorGroupName();
+        allCasesPage.selectFirstAvailableMinorGroup();
+    }
+
+    @When("^I navigate to \"(.*)\" tab on Minor Group Details Page$")
+    public void iNavigateToTabOnMinorGroupDetailsPage(String tabName) {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.navigateToTab(tabName);
+    }
+
+    @When("^I link Case to Existing Minor Group \\(single action\\) on Minor Group Details Page$")
+    public void iLinkCaseToExistingMinorGroupSingleActionOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.clickLinkAnotherCaseToThisMinorGroupButton();
+        minorGroupDetailsPage.fillSearchCaseIdField("%C%");
+        minorGroupDetailsPage.clickSearch();
+        minorGroupDetailsPage.getFirstCaseId();
+        minorGroupDetailsPage.selectFirstAvailableCase();
+    }
+
+    @Then("^I assert that Existing Minor Group is linked to Case in Cases Tab on Minor Group Details Page$")
+    public void iAssertThatExistingMinorGroupIsLinkedToCaseInCasesTabOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isCaseLinkedToMinorGroup()).isTrue();
+    }
+
+    @When("^I get first available Case Id on Minor Group Details Page$")
+    public void iGetFirstAvailableCaseIdOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.getFirstCaseId();
+    }
+
+    @When("^I unlink first available Case from Minor Group on Minor Group Details Page$")
+    public void iUnlinkFirstAvailableCaseFromMinorGroupOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.clickFirstUnlinkIcon();
+    }
+
+    @Then("^I assert that Case is unliked from Minor Group in Cases Tab on Minor Group Details Page$")
+    public void iAssertThatCaseIsUnlikedFromMinorGroupInCasesTabOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isCaseLinkedToMinorGroup()).isFalse();
+    }
+
+    @Then("^I assert that Card is linked to Case in Cards Tab on Case Details Page$")
+    public void iAssertThatCardIsLinkedToCaseInCardsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCardLinkedCase()).isTrue();
     }
 }

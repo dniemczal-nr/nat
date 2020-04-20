@@ -270,6 +270,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
 
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
+        editableDescriptionField.clear();
         editableDescriptionField.sendKeys(sampleDescription);
         scenarioDataContainer.putValue("sampleDescription", sampleDescription);
         waits.waitForElementToBeClickableAndClick(saveWhileEditingButton);

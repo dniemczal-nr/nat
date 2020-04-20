@@ -136,6 +136,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
 
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
+        editableDescriptionField.clear();
         editableDescriptionField.sendKeys(sampleDescription);
         scenarioDataContainer.putValue("sampleDescription", sampleDescription);
         waits.waitForElementToBeClickableAndClick(saveWhileEditingButton);
