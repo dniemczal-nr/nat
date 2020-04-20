@@ -15,7 +15,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1178,5 +1177,30 @@ public class StepDefs {
     @When("^I click on \"(.*)\" action button on CDD Alert Details page$")
     public void iClickOnActionButtonOnCddAlertDetailsPage(String keyAction) {
         cddAlertDetailsPage.clickKeyActionButton(keyAction);
+    }
+
+    @Then("^I assert that workflow action is completed successfully on CDD Alert Details page$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCddAlertDetailsPage() {
+        assertThat(cddAlertDetailsPage.isWorkflowActionSuccessPresent()).contains("success");
+    }
+
+    @When("^I click on Audit button on CDD Alert Details page$")
+    public void iClickOnAuditButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage.clickAuditButton();
+    }
+
+    @When("^I click Alert Details button on Alert Audit Log page$")
+    public void iClickAlertDetailsButtonOnAlertAuditLogPage() {
+        alertAuditLogPage.clickAlertDetailsButton();
+    }
+
+    @When("^I go to tab with label \"(.*)\" on CDD Alert Details page$")
+    public void iGoToTabWithLabelOnCddAlertDetailsPage(String tabName) {
+        cddAlertDetailsPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that alert is assigned to \"(.*)\" on Alert Management tab on CDD Alert Details page$")
+    public void iAssertThatAlertIsAssignedToOnAlertManagementTabOnCDDAlertDetailsPage(String username) {
+        assertThat(cddAlertDetailsPage.getAssignedUsernameOnAlertManagementTab()).isEqualTo(username);
     }
 }
