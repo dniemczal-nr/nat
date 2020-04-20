@@ -143,7 +143,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
 
-    public void clickAddItemButtonInAssociatedInformationTab() {
+    public void clickAddItemButton() {
         waits.waitForElementToBeClickableAndClick(addItemButton);
     }
 
@@ -186,13 +186,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         chargedOffenceField.clear();
         chargedOffenceField.sendKeys(sampleText);
         scenarioDataContainer.putValue("sampleText", sampleText);
-    }
-
-    public boolean isUpdatedAssociatedInformationAboutArrestDetailsPresent() {
-        String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
-        waits.waitForElementVisibility(getHeader());
-        return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickDeleteButton() {

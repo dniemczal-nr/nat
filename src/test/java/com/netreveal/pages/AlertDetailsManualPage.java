@@ -248,6 +248,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//th[contains(@class,'ASSOCIATED_PARTY_TYPE')]")
     private WebElement associatedPartyTypeColumn;
 
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_ALERT')]/a)[1]")
+    private WebElement firstAlertToSelect;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
@@ -289,46 +292,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(backButton);
     }
 
-    /**
-     *
-     */
     public void selectAlertAction(String action) {
-        switch (action.toLowerCase()) {
-            case "to be escalated to case":
-                waits.waitForElementToBeClickableAndClick(toBeEscalatedToCase);
-                break;
-            case "link to new case":
-                waits.waitForElementToBeClickableAndClick(linkToNewCase);
-                break;
-            case "link to existing case":
-                waits.waitForElementToBeClickableAndClick(linkToExistingCase);
-                break;
-            case "link to current case":
-                waits.waitForElementToBeClickableAndClick(linkToCurrentCase);
-                break;
-            case "close as non suspicious":
-                waits.waitForElementToBeClickableAndClick(closeAsNonSuspicious);
-                break;
-            case "reopen":
-                waits.waitForElementToBeClickableAndClick(reopen);
-                break;
-            case "unlink":
-                waits.waitForElementToBeClickableAndClick(unlink);
-                break;
-            case "assign":
-                waits.waitForElementToBeClickableAndClick(assign);
-                break;
-            case "close":
-                if (utils.isElementPresent(firstAction)) {
-                    keyAction(close);
-                } else {
-                    waits.waitForElementToBeClickableAndClick(close);
-                }
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
-        }
+        String path = "//span[contains(text(),'" + action + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     private void keyAction(WebElement action) {
@@ -501,7 +467,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(saveForCloseAsNonSuspicious);
     }
 
-    public void getAlertIdAlertIdentifier() {
+    public void getAlertIdentifier() {
         String alertId = firstAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
     }
@@ -713,6 +679,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectFirstAlertToSelect() {
+        waits.waitForElementToBeClickableAndClick(firstAlertToSelect);
+    }
+
+    public void getFirstSelectAlertId() {
+        String firstAlertId = firstAlertToSelect.getText().substring(7);
+        scenarioDataContainer.putValue("firstAlertId", firstAlertId);
+    }
+
+    public boolean isCorrectTaskLinked() {
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("firstAlertId") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 }

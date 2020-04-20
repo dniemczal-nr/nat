@@ -23,7 +23,7 @@ Feature: Permissions - 003 - Alert - Link Task
     And I access first Task by clicking Task description on Alert Details Page
     And I navigate to "Linked To Alert" Tab in Task Tab on Alert Details Page
     And I link another Alert to Task on Alert Details Page
-    #BUG task 820 -> nie moge dokonczyc
+    Then I assert that selected Task is linked on Alert Details Page
 
     Examples:
       | user  |

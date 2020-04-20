@@ -546,6 +546,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickLinkAnotherAlertToTaskButton();
         alertDetailsManualPage.fillSearchAlertIdField("A%");
         alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.getFirstSelectAlertId();
+        alertDetailsManualPage.selectFirstAlertToSelect();
     }
 
     @When("^I get task description from first available task on Alert Details Page$")
@@ -722,5 +724,12 @@ public class GroupWorkStepDefs {
     public void iAssertThatCardIsLinkedToCaseInCardsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCardLinkedCase()).isTrue();
+    }
+
+    @Then("^I assert that selected Task is linked on Alert Details Page$")
+    public void iAssertThatSelectedTaskIsLinkedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectTaskLinked()).isTrue();
     }
 }

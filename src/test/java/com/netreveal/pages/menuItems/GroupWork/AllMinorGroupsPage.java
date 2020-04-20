@@ -7,8 +7,6 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.sql.Timestamp;
-
 public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
