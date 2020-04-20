@@ -8,6 +8,9 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -112,7 +115,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             supplementaryAttributesLabel.click();
         }
     }
-
     public void fillAllCasesFields(AllCases allCases, List<Map<String, String>> mapList) throws Exception {
         expandLabels();
         for (Map<String, String> aList : mapList) {
@@ -267,11 +269,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                         + "'CASE_NAME')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver).pause(2000)
-                            .moveToElement(driver.findElement(By.id(sBack)))
-                            .click()
-                            .build()
-                            .perform();
+                    clickBackButton();
                     row++;
                 } else {
                     found = true;
