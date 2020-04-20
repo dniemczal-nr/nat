@@ -16,7 +16,7 @@ Feature: Creates users and assign to them groups and queues
   Scenario Outline: Create "<Username>" user and assign appropriate groups for that user
     When I open menu item: "Administration->Authentication->Create User"
     And I fill and submit fields "<Username>", "<Password>", "<Confirm Password>", "<First Name>", "<Last Name>", "<Home Page>" on Create User page
-    Then I assert that action is completed successfully or that user has been already created on User Details page
+#    Then I assert that action is completed successfully or that user has been already created on User Details page
     When I am on Main Menu
     And I open menu item: "Administration->Authentication->User"
     And I search and open user details for "<Username>" on User List page

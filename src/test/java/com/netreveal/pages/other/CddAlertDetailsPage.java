@@ -492,6 +492,10 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     }
 
     public String getAssignedUsernameOnAlertManagementTab() {
+        By assignedTo = By.xpath("//span[contains(concat(' ',normalize-space(@class),' '),"
+                + "'pairRight fieldspan_EIM_SMPrintSummaryAssignedTo')]");
+        waits.waitForElementVisibility(assignedTo);
+
         By xpath = By.xpath("//span[contains(concat(' ',normalize-space(@class),' '),"
                 + "'pairRight fieldspan_EIM_SMPrintSummaryAssignedTo')]/span");
         return driver.findElement(xpath).getText();
