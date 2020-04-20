@@ -26,7 +26,7 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
     And I am searching for Transaction "TXN-CAI001-CIB-REF-0044" on Personal Customer Summary
     Then I assert that saved values of Amount, Currency and Amount in operation Currency on Counterpart / FSG screen are correct
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario:Checking correct values for "Amount", "Currency" and "Amount in Operation Currency" for supervisor_ch
     When I log into NetReveal as "supervisor_ch"
@@ -42,4 +42,4 @@ Feature: Checking if a transaction in Counterpart / FSG has correct values for "
     And I am searching for Transaction "TXN-CAI001-CIB-REF-0044" on Personal Customer Summary
     Then I assert that saved values of Amount, Currency and Amount in operation Currency on Counterpart / FSG screen are correct
     And I am on Main Menu
-    And I am logging out
+    And I log out

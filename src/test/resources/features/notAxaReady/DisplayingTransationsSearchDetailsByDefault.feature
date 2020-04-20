@@ -20,4 +20,4 @@ Feature: Displaying the transactions search window
     And I select "Transactions" tab on Counterparts screen
     Then I assert that Search for Transactions section on counterparts screen is maximized
     And I am on Main Menu
-    And I am logging out
+    And I log out
