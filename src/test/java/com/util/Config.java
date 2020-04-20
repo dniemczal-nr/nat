@@ -303,7 +303,7 @@ public class Config {
     public static String getUserDataTestCddInvestigatorUserPassword() {
         return getProperty(sUserDataTestCddInvestigatorPassword, false);
     }
-    
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }
