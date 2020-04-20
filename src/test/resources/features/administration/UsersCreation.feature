@@ -7,7 +7,7 @@ Feature: Creates users and assign to them groups and queues
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "admin_core"
     And I am on Main Menu
 
   @UsersCreation
@@ -36,7 +36,7 @@ Feature: Creates users and assign to them groups and queues
       | test_cdd_supervisor_WP_AT       | Test1234% | Test1234%        | Cdd          | Supervisor_WP_AT | 02        |
       | test_cdd_supervisor_AT          | Test1234% | Test1234%        | Cdd          | Supervisor_AT    | 02        |
       | test_cdd_investigator_AT        | Test1234% | Test1234%        | Cdd          | Investigator_AT  | 02        |
-#      | test_cdd_amlo_AT                | Test1234% | Test1234%        | Cdd          | Amlo_AT          | 02        |
+      | test_cdd_amlo_AT                | Test1234% | Test1234%        | Cdd          | Amlo_AT          | 02        |
 
   @UsersCreation
   Scenario Outline: Assign appropriate queues for "<Username>" user

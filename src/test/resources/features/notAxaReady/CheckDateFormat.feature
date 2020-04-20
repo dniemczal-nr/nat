@@ -25,7 +25,7 @@ Feature: Checking correct format date
     When I click on "1" transaction link on Transactions
     Then I assert that Accounting Date from Transaction Summary section is in correct format
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   Scenario: Checking if the date format is correct for Search for Alerts
     When I open menu item: "Travail de groupe->Toutes les alertes"
@@ -38,4 +38,4 @@ Feature: Checking correct format date
     And I select value: "Transactions" from "Entités" dropdown list on Alert Details Page
     Then I assert that Accounting Date from Alert Entities for first transaction is in correct format
     And I am on Main Menu
-    And I am logging out
+    And I log out

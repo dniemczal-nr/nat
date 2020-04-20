@@ -19,4 +19,4 @@ Feature: Checking if Top Level Scenario Manager menu items + Refresh options are
     And I assert that menu item: "Scenario Manager" is "not visible"
     And I assert that menu item: "Refresh - AML Suspicious Activity" is "not visible"
     And I am on Main Menu
-    And I am logging out
+    And I log out

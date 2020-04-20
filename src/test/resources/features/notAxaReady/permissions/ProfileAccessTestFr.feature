@@ -26,7 +26,7 @@ Feature: Profile access
       | Configurateur de Workflow                                           | visible |
       | Services Manager                                                    | visible |
       | Command And Control                                                 | visible |
-    And I am logging out
+    And I log out
 
   @TC_ADMIN_IT_02
   Scenario: TC_ADMIN_IT_02
@@ -36,7 +36,7 @@ Feature: Profile access
       | menuItem                               | status      |
       | Administration->Authentication->Users  | not visible |
       | Administration->Authentication->Groups | not visible |
-    And I am logging out
+    And I log out
 
   @TC_AUDIT_01
   Scenario: TC_AUDIT_01
@@ -59,7 +59,7 @@ Feature: Profile access
       | Back Office->Evènements                         | visible |
       | Command And Control                             | visible |
       | Command And Control->Configurateur de rapport   | visible |
-    And I am logging out
+    And I log out
 
   @TC_ADMIN_SF_01
   Scenario: TC_ADMIN_SF_01
@@ -95,7 +95,7 @@ Feature: Profile access
       | Administration->Queuing and Routing->Gestion des règles de workflow      | visible |
       | Administration->Queuing and Routing->Gestion des expressions             | visible |
       | Administration->Queuing and Routing->Recharger Configuration             | visible |
-    And I am logging out
+    And I log out
 
   @TC_ADMIN_SF_02
   Scenario: TC_ADMIN_SF_02
@@ -107,7 +107,7 @@ Feature: Profile access
       | Account data  | not visible |
       | Alerts data   | not visible |
       | Cases data    | not visible |
-    And I am logging out
+    And I log out
 
   @TC_ADMIN_US_01
   Scenario: TC_ADMIN_US_01
@@ -117,7 +117,7 @@ Feature: Profile access
       | menuItem                               | status  |
       | Administration->Authentication->Users  | visible |
       | Administration->Authentication->Groups | visible |
-    And I am logging out
+    And I log out
 
 
   @TC_ADMIN_US_02
@@ -133,7 +133,7 @@ Feature: Profile access
       | Administration->Queuing and Routing->Recharger Configuration        | not visible |
       | Application Builder                                                 | not visible |
       | Configurateur de Workflow                                           | not visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_01
   Scenario: TC_PERMISSION_01
@@ -149,7 +149,7 @@ Feature: Profile access
       | Command And Control->Exporter la Configuration  | visible |
       | Command And Control->Importer la Configuration  | visible |
       | Command And Control->Recharger la Configuration | visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_02
   Scenario: TC_PERMISSION_02
@@ -186,7 +186,7 @@ Feature: Profile access
       | Administration->Queuing and Routing->Gestion des règles de workflow      | visible |
       | Administration->Queuing and Routing->Manage Expression                   | visible |
       | Administration->Queuing and Routing->Recharger Configuration             | visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_03
   Scenario: TC_PERMISSION_03
@@ -210,7 +210,7 @@ Feature: Profile access
       | Back Office->Evènements                         | visible |
       | Command And Control                             | visible |
       | Command And Control->Configurateur de rapport   | visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_04
   Scenario: TC_PERMISSION_04
@@ -259,7 +259,7 @@ Feature: Profile access
       | Back Office->Evènements                                                | visible |
       | Command And Control                                                    | visible |
       | Command And Control->Configurateur de rapport                          | visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_05
   Scenario: TC_PERMISSION_05
@@ -291,7 +291,7 @@ Feature: Profile access
       | Mon travail->Mes tâches affectées->Tâches Expirées                     | visible |
       | Mon travail->Mes notifications                                         | visible |
       | Mon travail->Mes notifications->Boîte de Réception                     | visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_06
   Scenario: TC_PERMISSION_06
@@ -354,7 +354,7 @@ Feature: Profile access
       | Administration->Queuing and Routing->Gestion des règles de workflow      | not visible |
       | Administration->Queuing and Routing->Manage Expression                   | not visible |
       | Administration->Queuing and Routing->Recharger Configuration             | not visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_07
   Scenario: TC_PERMISSION_07
@@ -388,7 +388,7 @@ Feature: Profile access
       | Travail de groupe->All WLM Alerts by Identifier                        | not visible |
       | Travail de groupe->Tous les dossiers                                   | not visible |
       | Travail de groupe->Tous les groupes de dossiers                        | not visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_08
   Scenario: TC_PERMISSION_08
@@ -446,7 +446,7 @@ Feature: Profile access
       | Administration->Queuing and Routing->Gestion des règles de workflow      | not visible |
       | Administration->Queuing and Routing->Manage Expression                   | not visible |
       | Administration->Queuing and Routing->Recharger Configuration             | not visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_09
   Scenario: TC_PERMISSION_09
@@ -482,7 +482,7 @@ Feature: Profile access
       | Administration->Queuing and Routing->Gestion des règles de workflow | not visible |
       | Administration->Queuing and Routing->Manage Expression              | not visible |
       | Administration->Queuing and Routing->Recharger Configuration        | not visible |
-    And I am logging out
+    And I log out
 
   @TC_PERMISSION_10
   Scenario: TC_PERMISSION_10
@@ -515,7 +515,7 @@ Feature: Profile access
       | Administration->Queuing and Routing->Gestion des règles de workflow      | not visible |
       | Administration->Queuing and Routing->Manage Expression                   | not visible |
       | Administration->Queuing and Routing->Recharger Configuration             | not visible |
-    And I am logging out
+    And I log out
 
   @TC_AUDIT_02
   Scenario: TC_AUDIT_02
@@ -526,7 +526,7 @@ Feature: Profile access
     Then I assert that access to Alert actions is forbidden
     And I assert that modification of alert fields is forbidden
     And I am on Main Menu
-    And I am logging out
+    And I log out
 
   @TC_AUDIT_03
   Scenario: TC_AUDIT_03
@@ -537,4 +537,4 @@ Feature: Profile access
     Then I assert that access to Case data is forbidden
     And I assert that modification of Case fields is forbidden
     And I am on Main Menu
-    And I am logging out
+    And I log out

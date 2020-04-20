@@ -471,8 +471,7 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     }
 
     public void hoverMouseOverAvailableKeyActionsArea() {
-        By xpath = By.xpath("//div[@id = 'WLM_BatchAlert_Actions_EimInt_v47']"
-                + "//div[@class = 'collapsibleButtonsOuter']");
+        By xpath = By.xpath("//div[contains(@id, 'AlertKeyAction')]//div[@class = 'collapsibleButtonsOuter']");
 
         WebElement element = driver.findElement(xpath);
         Actions action = new Actions(driver);
@@ -490,5 +489,13 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
 
     public boolean isKeyActionsEmpty() {
         return keyActionsButtonsSections.getText().isEmpty();
+    }
+
+    public List<String> getKeyActions() {
+        By xpath = By.xpath("//div[contains(@id, 'AlertKeyAction')]//a/span");
+        List<WebElement> keyActions = driver.findElements(xpath);
+        List<String> keyActionsList = new ArrayList<>();
+        keyActions.forEach(element -> keyActionsList.add(element.getText()));
+        return keyActionsList;
     }
 }

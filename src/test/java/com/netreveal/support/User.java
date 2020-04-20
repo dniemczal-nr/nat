@@ -207,7 +207,7 @@ public class User {
             case "test_coe_qa_analyst_AT":
                 userGroups.add("CoE QA Analysts");
                 break;
-            case "test_cdd_supervisor_wp_AT":
+            case "test_cdd_supervisor_WP_AT":
                 userGroups.add("CDD Investigation Group");
                 userGroups.add("CDD Supervision Group");
                 break;

@@ -80,6 +80,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
+            case "admin_core":
+                loginPage.loginToNetReveal(Config.getUserDataAdminCoreUsername(),
+                        Config.getUserDataAdminCorePassword(), 3);
+                break;
             case "sm_admin":
                 loginPage.loginToNetReveal(Config.getUserDataSmAdminUsername(),
                         Config.getUserDataSmAdminPassword(), 3);
@@ -180,9 +184,9 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeSupervisorL2UserName(),
                         Config.getUserDataTestCoeSupervisorL2UserPassword(), 3);
                 break;
-            case "test_entity_alert_supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataTestEntityAlertSupervisorUserName(),
-                        Config.getUserDataTestEntityAlertSupervisorPassword(), 3);
+            case "test_cdd_supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataTestCddAlertSupervisorUserName(),
+                        Config.getUserDataTestCddAlertSupervisorPassword(), 3);
                 break;
             case "test_coe_qa_analyst":
                 loginPage.loginToNetReveal(Config.getUserDataTestCoeQaAnalystUserName(),
@@ -1165,12 +1169,24 @@ public class StepDefs {
     @When("^I click Send for Review button on CDD Alert Details page$")
     public void iClickSendForReviewButtonOnCddAlertDetailsPage() {
         cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
-        cddAlertDetailsPage.clickCloseButton();
+        cddAlertDetailsPage.clickSendForReviewButton();
     }
 
     @Then("^I assert that Key Actions section has no buttons on CDD Alert Details page$")
     public void iAssertThatKeyActionsSectionHasNoButtonsOnCddAlertDetailsPage() {
         cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
         assertThat(cddAlertDetailsPage.isKeyActionsEmpty()).isTrue();
+    }
+
+    @Then("^I assert there is \"(.*)\" in Key Actions on CDD Alert Details page$")
+    public void iAssertThereIsInKeyActionsOnCddAlertDetailsPage(String action) {
+        cddAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+        assertThat(cddAlertDetailsPage.getKeyActions()).contains(action);
+    }
+
+    @When("^I click \"(.*)\" key action button on CDD Alert Details page$")
+    public void iClickKeyActionButtonOnCddAlertDetailsPage(String button) {
+        cddAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+        cddAlertDetailsPage.clickKeyActionButton(button);
     }
 }
