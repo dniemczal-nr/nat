@@ -1,0 +1,66 @@
+#mvn clean verify -Dtags="@35" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@Lists
+@WLM
+Feature: Standard lists screen
+
+  Background:
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+
+  @35-1
+  @NetRevealSanity
+  @WatchlistManager
+  @Lists
+  @StandardLists
+  @Modify
+  @Functional
+  @P2
+  Scenario: Verify edit row action on a list
+    When I click on link with text: "Eu Country list"
+    And I add remarks "edit test" to first entry on Standard lists screen
+    Then I can see "edit test" remarks on the first entry on Standard Lists screen
+
+  @35-2
+  @NetRevealSanity
+  @WatchlistManager
+  @Lists
+  @StandardLists
+  @Modify
+  @Functional
+  @P2
+  Scenario: Verify possibility of add and delete list row
+    When I click on link with text: "Eu Country list"
+    And I click add row icon on Standard Lists screen
+    And I add row with following data on Standard Lists screen:
+      | field        | value           |
+      | Country Name | AutoTestCountry |
+    Then I can see row with Country Name "AutoTestCountry" on Standard Lists screen
+    When I am on Main Menu
+    And I open menu item: "Services Manager->Send Test Message"
+    And I send this "StandardListsTestMessage[1].txt" through NetReveal SVN
+    Then The message gets successfully processed
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field | value |
+    Then I see at least one alert in Matching Alerts section
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I delete row with Country Name "AutoTestsCountry" on Standard Lists screen
+    Then I can't see row with Country Name "AutoTestsCountry" on Standard Lists screen
+    When I rebuild "" index on Standard Lists screen
+    Then I see that last build time for "country" index correspond with today's date on Standard Lists screen
+    And I am on Main Menu
+    And I open menu item: "Services Manager->Send Test Message"
+    And I send this "StandardListsTestMessage[2].txt" through NetReveal SVN
+    Then The message gets successfully processed
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field | value |
+    Then I can't see any alerts in Matching Alerts section on All Alerts screen
+
+
