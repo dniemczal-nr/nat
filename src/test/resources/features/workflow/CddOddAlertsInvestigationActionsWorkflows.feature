@@ -7,7 +7,7 @@
 @NetRevealNonSanity
 @P2
 @TestCaseId:TESTAUTOAI-455
-@AXAGC-1059
+@AXAGC-1104
 
 Feature: As a CoE Alert Investigator I want to close WLM alerts as part of my investigation without excluding any alert matches
 

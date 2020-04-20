@@ -99,8 +99,8 @@ public class Constants {
     public static final String sUserDataTestCoeSupervisorL2Username = "userDataTestCoeSupervisorL2";
     public static final String sUserDataTestCoeSupervisorL2Password = "userDataTestPassword";
 
-    public static final String sUserDataTestEntityAlertSupervisorUsername = "userDataTestEntityAlertSupervisor";
-    public static final String sUserDataTestEntityAlertSupervisorPassword = "userDataTestPassword";
+    public static final String sUserDataTestCddAlertSupervisorUsername = "userDataTestCddAlertSupervisor";
+    public static final String sUserDataTestCddAlertSupervisorPassword = "userDataTestPassword";
 
     public static final String sUserDataTestEntityQaAnalystUsername = "userDataTestEntityQaAnalyst";
     public static final String sUserDataTestEntityQaAnalystPassword = "userDataTestPassword";
