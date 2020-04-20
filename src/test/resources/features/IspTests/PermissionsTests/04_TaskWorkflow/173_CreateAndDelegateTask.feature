@@ -6,7 +6,6 @@
 @NetRevealIspPermissions
 @P3
 @CreateAndDelegateTask
-@Ignore
 
 Feature:  Permissions - 173 - Tasks - Create and Delegate Task
 
