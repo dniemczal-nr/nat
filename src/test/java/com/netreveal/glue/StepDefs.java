@@ -200,6 +200,10 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorUserName(),
                         Config.getUserDataTestCddInvestigatorUserPassword(), 3);
                 break;
+            case "test_cdd_amlo":
+                loginPage.loginToNetReveal(Config.getUserDataTestCddAmloUserName(),
+                        Config.getUserDataTestCddAmloUserPassword(), 3);
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
@@ -1188,5 +1192,35 @@ public class StepDefs {
     public void iClickKeyActionButtonOnCddAlertDetailsPage(String button) {
         cddAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
         cddAlertDetailsPage.clickKeyActionButton(button);
+    }
+
+    @When("^I click on \"(.*)\" action button on CDD Alert Details page$")
+    public void iClickOnActionButtonOnCddAlertDetailsPage(String keyAction) {
+        cddAlertDetailsPage.clickKeyActionButton(keyAction);
+    }
+
+    @Then("^I assert that workflow action is completed successfully on CDD Alert Details page$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCddAlertDetailsPage() {
+        assertThat(cddAlertDetailsPage.isWorkflowActionSuccessPresent()).contains("success");
+    }
+
+    @When("^I click on Audit button on CDD Alert Details page$")
+    public void iClickOnAuditButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage.clickAuditButton();
+    }
+
+    @When("^I click Alert Details button on Alert Audit Log page$")
+    public void iClickAlertDetailsButtonOnAlertAuditLogPage() {
+        alertAuditLogPage.clickAlertDetailsButton();
+    }
+
+    @When("^I go to tab with label \"(.*)\" on CDD Alert Details page$")
+    public void iGoToTabWithLabelOnCddAlertDetailsPage(String tabName) {
+        cddAlertDetailsPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that alert is assigned to \"(.*)\" on Alert Management tab on CDD Alert Details page$")
+    public void iAssertThatAlertIsAssignedToOnAlertManagementTabOnCDDAlertDetailsPage(String username) {
+        assertThat(cddAlertDetailsPage.getAssignedUsernameOnAlertManagementTab()).isEqualTo(username);
     }
 }

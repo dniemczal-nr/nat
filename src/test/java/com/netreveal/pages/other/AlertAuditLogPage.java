@@ -46,6 +46,9 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     @FindBy(xpath = "//td[@class = 'cell_EIM_AuditReason']")
     private List<WebElement> reasonAuditLogValues;
 
+    @FindBy(xpath = "//span[contains(text(), 'Alert Details')]")
+    private WebElement alertDetails;
+
     public void fillAlertAuditLogFields(AlertAuditLog alertAuditLog, List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -114,5 +117,9 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
             }
         }
         return flag;
+    }
+
+    public void clickAlertDetailsButton() {
+        waits.waitForElementToBeClickableAndClick(alertDetails);
     }
 }
