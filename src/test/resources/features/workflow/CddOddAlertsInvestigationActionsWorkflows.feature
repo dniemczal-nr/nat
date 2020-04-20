@@ -9,14 +9,14 @@
 @TestCaseId:TESTAUTOAI-455
 @AXAGC-1059
 
-Feature: As a CoE Alert Investigator I want to close WLM alerts as part of my investigation without excluding any alert matches
+Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Cases as part of investigation
 
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "test_cdd_investigator"
     And I am on Main Menu
 
-  Scenario: As a CoE Alert Investigator I want to close WLM alerts as part of my investigation without excluding any alert matches
+  Scenario: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Cases as part of investigation
     When I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
     And I assert that status of the alert is "New" on CDD Alert Details page
