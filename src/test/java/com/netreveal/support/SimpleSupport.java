@@ -56,6 +56,11 @@ public class SimpleSupport {
         return dateFormat.format(date);
     }
 
+    public String getDateStringInMmDdYyyyFormat(Date date) {
+        DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
+        return dateFormat.format(date);
+    }
+
     private Transactions transactions;
 
     public Transactions getTransactions() {
@@ -227,7 +232,7 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             if (value.equals("/Today/")) {
-                value = getDateString(new Date());
+                value = getDateStringInMmDdYyyyFormat(new Date());
             }
             alertAuditLog.setValues(field, value);
         }

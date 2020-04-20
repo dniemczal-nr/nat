@@ -312,6 +312,14 @@ public class Config {
         return getProperty(sUserDataTestCddInvestigatorPassword, false);
     }
 
+    public static String getUserDataTestCddAmloUserName() {
+        return getProperty(sUserDataTestCddAmloUsername, false);
+    }
+
+    public static String getUserDataTestCddAmloUserPassword() {
+        return getProperty(sUserDataTestCddAmloPassword, false);
+    }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }

@@ -491,6 +491,16 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
         return keyActionsButtonsSections.getText().isEmpty();
     }
 
+    public String getAssignedUsernameOnAlertManagementTab() {
+        By assignedTo = By.xpath("//span[contains(concat(' ',normalize-space(@class),' '),"
+                + "'pairRight fieldspan_EIM_SMPrintSummaryAssignedTo')]");
+        waits.waitForElementVisibility(assignedTo);
+
+        By xpath = By.xpath("//span[contains(concat(' ',normalize-space(@class),' '),"
+                + "'pairRight fieldspan_EIM_SMPrintSummaryAssignedTo')]/span");
+        return driver.findElement(xpath).getText();
+    }
+
     public List<String> getKeyActions() {
         By xpath = By.xpath("//div[contains(@id, 'AlertKeyAction')]//a/span");
         List<WebElement> keyActions = driver.findElements(xpath);
