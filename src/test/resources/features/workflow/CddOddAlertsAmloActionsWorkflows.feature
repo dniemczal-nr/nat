@@ -21,14 +21,16 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
 
   Scenario: As a AMLO/Delegate(L3) I want to approve and reassign CDD - Customer Acceptance alerts
     When I provide and submit a search criteria on All Alerts page:
-      | field           | value            |
-      | Date From       | 01/01/2000       |
-      | Active/Inactive | Active           |
-      | Status          | Ready for review |
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Type/Sub-Type   | CDD - Customer Acceptance |
+      | Active/Inactive | Active                    |
+      | Status          | Ready for review          |
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     When I click on "Approve to L2" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_Assign"
+
 
 
