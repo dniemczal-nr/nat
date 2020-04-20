@@ -6,6 +6,7 @@
 @NetRevealAxa
 @NetRevealNonSanity
 @P2
+@GoldenGoal
 @TestCaseId:TESTAUTOAI-455
 @AXAGC-1059
 

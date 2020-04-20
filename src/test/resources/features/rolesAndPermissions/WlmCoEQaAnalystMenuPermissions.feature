@@ -8,7 +8,7 @@
 @P1
 @MenuItemsAccess
 @UserRolesAccess
-@CoeSupervisor
+@CoeQaAnalyst
 @AXAGC-991
 
 Feature: NetReveal User Roles Access test - WLM CoE QA Analyst
