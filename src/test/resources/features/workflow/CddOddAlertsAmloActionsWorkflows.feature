@@ -34,7 +34,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     When I search for "test_cdd_supervisor" on Alert Assign page
     And I click on matching user credentials from first row on Alert Assign page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
-    And I enter a comment "test" and submit on Action Comment section
+    When I enter a comment "test" and submit on Action Comment section
     Then I assert that workflow action is completed successfully on CDD Alert Details page
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
     When I click on Audit button on CDD Alert Details page
