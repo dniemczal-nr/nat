@@ -37,5 +37,6 @@ public class EimSearchCasesPage extends CommonNetRevealPage<EimSearchCasesPage> 
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(typeSubTypeDropDown, eimSearchCases.getTypeSubType());
         searchButton.click();
+        System.out.println("Searched for case");
     }
 }

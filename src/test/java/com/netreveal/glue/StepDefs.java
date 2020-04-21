@@ -72,6 +72,7 @@ public class StepDefs {
     private MyActiveCasesPage myActiveCasesPage;
     private EimSearchAlertsPage eimSearchAlertsPage;
     private EimSearchCasesPage eimSearchCasesPage;
+    private MinorGroupDetailsPage minorGroupDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1197,5 +1198,24 @@ public class StepDefs {
         Queries queries = new Queries();
         String caseNameStr = queries.getCaseNameById(scenarioDataContainer.getValue(caseId));
         ScenarioDataContainer.getInstance().putValue(caseName, caseNameStr);
+    }
+
+    @When("^I click on Link another Case to this Minor Group icon on Minor Group Details screen$")
+    public void iClickOnLinkAnotherCaseToThisMinorGroupIconOnMinorGroupDetailsScreen() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.linkCaseToMinorGroup();
+    }
+
+    @When("^I open cases tab on Minor Group Details screen$")
+    public void iOpenCasesTabOnMinorGroupDetailsScreen() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.openCasesTab();
+    }
+
+    @Then("^I see case with saved identifier in Matching cases on Minor Group Details screen$")
+    public void iSeeCaseWithSavedIdentifierInMatchingCasesOnMinorGroupDetailsScreen() throws Exception {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.getLinkedCasesIdentifiers()).contains(
+                minorGroupDetailsPage.scenarioDataContainer.getValue(caseId));
     }
 }
