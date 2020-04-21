@@ -11,10 +11,10 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     Given I open NetReveal Environment
 
   @TC467189
-  @TC467182
   @TC467190
   @TC467191
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=CONFIRM; TC-467189,467182,467190,467191
+  @TC467192
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=CONFIRM; TC-467189,467190,467191,467192
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"

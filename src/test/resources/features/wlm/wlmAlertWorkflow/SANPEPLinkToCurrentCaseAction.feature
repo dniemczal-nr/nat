@@ -1,8 +1,10 @@
 @NetRevealAxaUs
-@WLMSANPEPAlertWorkflowSingleAction
-@WLMSANPEPAlertWorkflowLinkToExistingCase
+@Wlm
+@WlmSingleAction
+@WlmAlertWorkflow
+@WlmAlertWorkflowLinkToCurrentCase
 
-Feature: WLM SAN & PEP Alert Workflow Single Action
+Feature: WLM SAN & PEP Alert Workflow Link to New Case Action
   As a WLM User
   I want to be able to perform the Single workflow action on Sanctions & PEP Alerts
   So that this will allows me to move the alert to the expected status
@@ -10,9 +12,20 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  @TC467180
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=LINK TO EXISTING CASE; TC-467180,x
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=LINK TO CURRENT CASE; TC-438636,438637
     Given I log into NetReveal as "<USER>"
+    And I am on Main Menu
+    When I open menu item: "My Work->My Cases->Create Case"
+    Then I provide data and execute Create New Case workflow:
+      | field             | value             |
+      | Name              | AutoTest          |
+      | Description       | AutoTest          |
+      | Type/Sub-Type     | Sanctions & PEP   |
+      | Organization Unit | Europe            |
+    And I provide data and execute Create New Case workflow next Page:
+      | field             | value             |
+      | Due Date          | 10/10/2021        |
+    Then Success prompt is visible on Any Page
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts page:
@@ -23,13 +36,10 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
       | Subject         | Customer               |
-    Then I open first available alert
-    And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
+    And I open first available alert
+    Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     And I save alert identifier value for opened alert on WLM Alert Details page
     When I select key action "<USER_ACTION>" on Alert Details Page
-    And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
-      | Doubt Present           |
-      | Regrouping of Alerts    |
     And I verify that the PEP Type dropdown has the following values on Select Reason and Comment page:
       | Domestic                |
       | Foreign                 |
@@ -40,21 +50,21 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | On PEP List             |
       | On RCA List             |
       | On Other Watch List     |
+    And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
+      | Doubt Present           |
+      | Regrouping of Alerts    |
     Then I enter a comment "Custom comment for automated tests" and submit on Action Comment section
-    When I provide and submit a search criteria on Search Case page:
-      | field           | value                  |
-      | Case Name       | A%                     |
-    And I select first case link on All Alerts page
     Then Success prompt is visible on Any Page
-    When I assert that status of the alert is "<NEW_STATUS>" on WLM Alert Details page
-    Then I verify the following fields in Main KYC/CDD Risk Factors Section:
+    And I verify the Alert ID is present in the Current Alerts Tab with "Linked" Status and click link
+    And I verify the following fields in Main KYC/CDD Risk Factors Section:
       | field                 | value |
       | PEP                   | Yes   |
       | RCA                   | Yes   |
       | On Other Watch List   | Yes   |
       | Sanctioned            | Yes   |
-    When I open Alert Management tab on the Alert details screen
-    Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
+    And I assert that status of the alert is "<NEW_STATUS>" on WLM Alert Details page
+    And I open Alert Management tab on the Alert details screen
+    And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To           |
       | Assigned By           |
       | Last Updated By       |
@@ -72,6 +82,5 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     And I log out
 
     Examples:
-      | USER              | USER_VALUE  | INITIAL_STATUS  | NEW_STATUS | USER_ACTION           | ENABLED_KEY_ACTIONS                                                                              |
-      | admin             | System User | Suspected       | Linked     | Link to Existing Case | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case              |
-      | admin             | System User | Reopened        | Linked     | Link to Existing Case | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case  |
+      | USER              | USER_VALUE  | INITIAL_STATUS         | NEW_STATUS | USER_ACTION          | ENABLED_KEY_ACTIONS                                                                           |
+      | admin             | System User | Suspected              | Linked     | Link to Current Case | Assign,Confirm,Disprove,Link to Existing Case,Link to New Case,Link to Current Case           |

@@ -1,8 +1,10 @@
 @NetRevealAxaUs
-@WLMSANPEPAlertWorkflowSingleAction
-@WLMSANPEPAlertWorkflowInfoReceived
+@Wlm
+@WlmSingleAction
+@WlmAlertWorkflow
+@WlmAlertWorkflowMatch
 
-Feature: WLM SAN & PEP Alert Workflow Single Action
+Feature: WLM SAN & PEP Alert Workflow Match Action from New
   As a WLM User
   I want to be able to perform the Single workflow action on Sanctions & PEP Alerts
   So that this will allows me to move the alert to the expected status
@@ -10,8 +12,8 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  @TC467188
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=INFO RECEIVED; TC-467188
+  @TC467163
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=MATCH; TC-467163 from <INITIAL_STATUS>
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
@@ -26,12 +28,9 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
     And I open first available alert
     Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
-    And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
-      | Information Required  |
-    And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     Then Success prompt is visible on Any Page
-    And I assert that status of the alert is "<NEW_STATUS>" on WLM Alert Details page
-    When I open Alert Management tab on the Alert details screen
+    And I assert that status of the alert is "Suspected" on WLM Alert Details page
+    And I open Alert Management tab on the Alert details screen
     And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To           |
       | Assigned By           |
@@ -45,10 +44,10 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Action        | <USER_ACTION>             |
       | Performed By  | <USER_VALUE>              |
       | From Status   | <INITIAL_STATUS>          |
-      | To Status     | <NEW_STATUS>              |
-      | Reason        | Information Required      |
+      | To Status     | Suspected                 |
+      | Reason        | Suspected Match           |
     And I log out
 
     Examples:
-      | USER              | USER_VALUE       | INITIAL_STATUS         | NEW_STATUS | USER_ACTION   | ENABLED_KEY_ACTIONS                                                                  |
-      | admin             | System User      | Awaiting Information   | Referred   | Info Received | Assign,Confirm,Disprove,Match,Info Received                                          |
+      | USER            | USER_VALUE            | INITIAL_STATUS        | USER_ACTION | ENABLED_KEY_ACTIONS                                                                             |
+      | wlmsupervisor   | wlm supervisor        | New                   | Match       | Assign,Disprove,Match,Refer                                                                     |

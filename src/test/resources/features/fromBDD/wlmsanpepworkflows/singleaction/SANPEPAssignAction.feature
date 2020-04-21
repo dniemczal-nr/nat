@@ -22,7 +22,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Alert Source    | Batch                  |
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
-#      | Subject         | Customer               |
+      | Subject         | Customer               |
     And I open first available alert
     And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
@@ -48,8 +48,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | field         | value                     |
       | Action        | <USER_ACTION>             |
       | Performed By  | <USER_VALUE>              |
-      | From Status   | <INITIAL_STATUS>          |
-      | To Status     | <INITIAL_STATUS>          |
       | Reason        | Alert ready for treatment |
     And I assert that status did not changed on Audit Log Page
     And I log out
