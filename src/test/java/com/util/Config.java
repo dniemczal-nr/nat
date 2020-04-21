@@ -319,7 +319,7 @@ public class Config {
     public static String getUserDataTestCddAmloUserPassword() {
         return getProperty(sUserDataTestCddAmloPassword, false);
     }
-    
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-617v2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@AXAGC-617v1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -50,6 +50,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @AXAGC-617v1
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Close Disprove Whitelist Alert
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -102,6 +103,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I enter a comment "Auto Test" and submit on Action Comment section
+    And I enter a comment "Auto Test" and submit on Action Comment section
     Then I select action "<actionOnSave>" on save on Select Reason and Comment page
     When I click Save button on Select Reason and Comment page
     Then I assert that the screen ID of the page contains: "WLM__SelectReasonCommentFlags"
@@ -145,6 +147,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I enter a comment "Auto Test" and submit on Action Comment section
+    And I enter a comment "Auto Test" and submit on Action Comment section
     Then I select action "<actionOnSave>" on save on Select Reason and Comment page
     When I click Save button on Select Reason and Comment page
     Then I assert that the screen ID of the page contains: "WLM__SelectReasonCommentFlags"
@@ -187,6 +190,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I enter a comment "Auto Test" and submit on Action Comment section
+    And I enter a comment "Auto Test" and submit on Action Comment section
     Then I select action "<actionOnSave>" on save on Select Reason and Comment page
     When I click Save button on Select Reason and Comment page
     Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
