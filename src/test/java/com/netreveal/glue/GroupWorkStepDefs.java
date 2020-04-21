@@ -25,20 +25,6 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
 
-    @When("^I \"(.*)\" able to edit an alert on All Alerts screen")
-    public void iAbleToEditAlertOnAllAlertsScreen(String ableToDoSo) {
-        try {
-            allAlertsPage = AllAlertsPage.initAllAlertsPage();
-            if (ableToDoSo.equals("am")) {
-                assertThat(allAlertsPage.isEditAlertOptionPresent()).isTrue();
-            } else {
-                assertThat(allAlertsPage.isEditAlertOptionPresent()).isFalse();
-            }
-        } catch (Exception e) {
-            assertThat(true).isFalse();
-        }
-    }
-
     @When("^I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -70,21 +56,6 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
-    }
-
-    @Then("^In the Matching Alerts section table there should be a column \"(.*)\"$")
-    public void inTheMatchingAlertsSectionTableThereShouldBeAColumn(String name) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.checkOpenForColumn(name)).isTrue();
-    }
-
-    @Then("^I double-check if Description column can be added to all alerts$")
-    public void iDoubleCheckIfDescriptionColumnCanBeAddedToAllAlerts() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectDescriptionToBeVisible();
-        assertThat(allAlertsPage.isDescriptionVisible()).isTrue();
-        allAlertsPage.selectDescriptionToBeInvisible();
-        assertThat(allAlertsPage.isDescriptionVisible()).isFalse();
     }
 
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
@@ -127,65 +98,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.openAlertInStatus(status);
     }
 
-    @When("^I click on \"(.*)\" alert link on All Alerts$")
-    public void iClickOnFirstAlertLinkOnAllAlerts(String row) {
-        allAlertsPage.openAlertFromListWithRow(row);
-    }
-
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Alerts Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllAlertsPage(String option) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list All Cases Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllCasesPage(String option) {
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        assertThat(allCasesPage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
-    @Then("^I assert that the value \"(.*)\" is present in the list$")
-    public void iAssertThatTheValueIsPresentInTheList(String value) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
-    }
-
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
-            + "All Minor Group Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAllMinorGroupPage(String option) {
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        assertThat(allMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
     public void iAmSearchingForAlertWithIdOnAllAlertsPage(String id) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField(id);
         allAlertsPage.clickSearch();
-    }
-
-    @Then("^I assert that Scenario Name popup on all alerts page contains more than \"(.*)\" characters$")
-    public void iAssertThatScenarioNamePopupOnAllAlertsPageContainsMoreThanCharacters(String numberOfChars) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.getNumberOfCharsScenarioNamePopup() > Integer.parseInt(numberOfChars)).isTrue();
-    }
-
-    @When("^I filter Scenario name on all alerts page using: \"(.*)\"$")
-    public void iFilterScenarioNameOnAllAlertsPageUsing(String value) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.filterResultsTableByScenarioName(value);
-    }
-
-    @Then("^I see exactly: \"(.*)\" rows in All Alerts section$")
-    public void iSeeExactlyRowsInAllAlertsSection(String rowNumber) {
-        assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
-    }
-
-    @Then("^I assert that Creation Date from All Alerts screen is in correct format$")
-    public void iAssertThatCreationDateFromAllAlertsScreenIsInCorrectFormat() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.utils.checkDateFormat(allAlertsPage.getFirstCreationDate())).isTrue();
     }
 
     @Then("^I am searching for all Cases in status \"(.*)\" on All Cases Page$")
@@ -300,13 +218,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereStatus(status)).isTrue();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
-    }
-
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
-            + "Alert Details Manual Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListAlertDetailsManualPage(String option) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
     @When("^I am getting Alert ID from main content on Alert Details Page$")
