@@ -23,10 +23,10 @@ Feature: Users Roles
       | field       | value               |
       | Name        | Test User Role 34-1 |
       | Description | test                |
-    Then I see success message "CFG-10058 - Action completed successfully."
+    Then I see "CFG-10058 - Action completed successfully." success message
     When I open role with name "Test User Role 34-1"
-    And I click Disable button on Role Details screen
+    And I click on link with text: "Disable"
     And I populate mandatory fields on Action Comment Section and click Save button
-    Then I see success message "CFG-10058 - Action completed successfully"
+    Then I see "CFG-10058 - Action completed successfully" success message
     When I click on Roles icon on Roles Details screen
-    Then I see that role with name "Test User Role 34-1" is diabled
+    Then I see that role with name "Test User Role 34-1" is disabled

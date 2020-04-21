@@ -20,6 +20,7 @@ public class SimpleSupport {
     private CreateCase createCase;
     private EimSearchAlerts eimSearchAlerts;
     private EimSearchCases eimSearchCases;
+    private UserRole userRole;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -150,6 +151,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             eimSearchCases.setValues(field, value);
+        }
+    }
+
+    public UserRole getUserRole() {
+        return userRole;
+    }
+
+    public void setUserRole(List<Map<String, String>> list) {
+        userRole = new UserRole();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            userRole.setValues(field, value);
         }
     }
 

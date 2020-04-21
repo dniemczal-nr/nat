@@ -8,6 +8,7 @@ import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.CreateUserPage;
 import com.netreveal.pages.menuItems.administration.ManageSubscribersPage;
+import com.netreveal.pages.menuItems.administration.RolesPage;
 import com.netreveal.pages.menuItems.administration.UserPage;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
@@ -73,6 +74,8 @@ public class StepDefs {
     private EimSearchAlertsPage eimSearchAlertsPage;
     private EimSearchCasesPage eimSearchCasesPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
+    private RolesPage rolesPage;
+    private UserRoleDetails userRoleDetails;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1218,4 +1221,37 @@ public class StepDefs {
         assertThat(minorGroupDetailsPage.getLinkedCasesIdentifiers()).contains(
                 minorGroupDetailsPage.scenarioDataContainer.getValue(caseId));
     }
+
+    @When("^I click Create Role icon on Roles screen$")
+    public void iClickCreateRoleIconOnRolesScreen() {
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.clickCreateRoleButton();
+    }
+
+    @When("^I create a new user role with following data:$")
+    public void iCreateANewUserRoleWithFollowingData(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUserRole(dataTable.asMaps(String.class, String.class));
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.fillCreateNewRolePopUp(simpleSupport.getUserRole());
+    }
+
+    @When("^I open role with name \"(.*)\"$")
+    public void iOpenRoleWithName(String name) {
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.openRoleByName(name);
+    }
+
+    @When("^I click on Roles icon on Roles Details screen$")
+    public void iClickOnRolesIconOnRolesDetailsScreen() {
+        userRoleDetails = UserRoleDetails.initUserRoleDetails();
+        userRoleDetails.backToRolesPage();
+    }
+
+    @Then("^I see that role with name \"(.*)\" is disabled$")
+    public void iSeeThatRoleWithNameIsDisabled(String roleName) {
+        rolesPage = RolesPage.initRolesPage();
+        assertThat(rolesPage.isRoleDisabled(roleName)).isTrue();
+    }
+
 }
