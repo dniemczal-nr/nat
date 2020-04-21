@@ -4,50 +4,26 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CreateCase;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     public static CreateCasePage initCreateCasePage() {
         return new CreateCasePage().get();
     }
 
-    @FindBy(id = "EIM_CreateCase_1__EIM_NameCreateCase")
+    @FindBy(id = "//input[contains(@id,'NameCreateCase')]")
     private WebElement name;
 
-    @FindBy(id = "EIM_CreateCase_1__EIM_DescriptionCreateCase")
+    @FindBy(id = "//textarea[contains(@id,'DescriptionCreateCase')]")
     private WebElement description;
 
-    @FindBy(id = "EIM_CreateCase_1__DOMAIN_ID")
+    @FindBy(id = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement domainType;
 
-    @FindBy(id = "EIM_CreateCase_1__ORGANIZATION_UNIT")
-    private WebElement organizationUnitDropDown;
-
-    @FindBy(id = "AML__CreateCaseStep2_v32__ORGANIZATION_UNIT")
-    private WebElement organizationUnitDropDown2;
-
-    @FindBy(id = "Suite_spanicon")
-    private WebElement suiteButton;
-
-    @FindBy(id = "Continue_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
-
-    @FindBy(id = "AML_CaseDetails_v32__AML__CaseDescription_SpellCheck_Edit_v32")
-    private WebElement caseDetailsDescription;
-
-    public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
-        Select orgUnitDropDown = new Select(
-                (screenNumber.equals("1")) ? organizationUnitDropDown : organizationUnitDropDown2);
-        try {
-            orgUnitDropDown.selectByVisibleText(option);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-    }
 
     public void fillCreateCaseFields(CreateCase createCase) {
         waits.waitForElementVisibility(name);
