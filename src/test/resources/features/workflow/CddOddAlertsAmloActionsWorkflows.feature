@@ -40,8 +40,8 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     When I click on Audit button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
-      | field                | value   |
-      | Performed Between To | /Today/ |
+      | field                  | value      |
+      | Performed Between From | 01/01/2000 |
     Then I assert that elements are displayed on list table on Alert Audit Log page:
       | field        | value            |
       | Comment      | test             |
