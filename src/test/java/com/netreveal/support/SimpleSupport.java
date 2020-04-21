@@ -2,13 +2,38 @@ package com.netreveal.support;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 import static com.util.Config.*;
 
 public class SimpleSupport {
 
     private User user;
+    private AllAlerts allAlerts;
+    private AllCases allCases;
+    private CreateMinorGroup createMinorGroup;
+    private AllMinorGroups allMinorGroups;
+    private CreateAlert createAlert;
+    private CreateCase createCase;
+    private EimSearchAlerts eimSearchAlerts;
+
+    public static String setUploadDir(String dir) {
+        switch (dir) {
+            case "SMBD acquisition folder":
+                return getNordeaSmbdAcquisitionFolder();
+            case "SMBD bin directory":
+                return getNordeaSmbdBinDirectory();
+            case "SWIFT":
+                return getNordeaQaBatchSwiftMessagesDirectory();
+            case "SEPA":
+                return getNordeaQaBatchSepaMessagesDirectory();
+            default:
+                throw new IllegalArgumentException();
+        }
+    }
 
     public User getUser() {
         return user;
@@ -23,8 +48,6 @@ public class SimpleSupport {
         }
     }
 
-    private AllAlerts allAlerts;
-
     public AllAlerts getAllAlerts() {
         return allAlerts;
     }
@@ -37,8 +60,6 @@ public class SimpleSupport {
             allAlerts.setValues(field, value);
         }
     }
-
-    private AllCases allCases;
 
     public AllCases getAllCases() {
         return allCases;
@@ -53,8 +74,6 @@ public class SimpleSupport {
         }
     }
 
-    private CreateMinorGroup createMinorGroup;
-
     public CreateMinorGroup getCreateMinorGroup() {
         return createMinorGroup;
     }
@@ -67,8 +86,6 @@ public class SimpleSupport {
             createMinorGroup.setValues(field, value);
         }
     }
-
-    private AllMinorGroups allMinorGroups;
 
     public AllMinorGroups getAllMinorGroups() {
         return allMinorGroups;
@@ -83,8 +100,6 @@ public class SimpleSupport {
         }
     }
 
-    private CreateAlert createAlert;
-
     public CreateAlert getCreateAlert() {
         return createAlert;
     }
@@ -98,8 +113,6 @@ public class SimpleSupport {
         }
     }
 
-    private CreateCase createCase;
-
     public CreateCase getCreateCase() {
         return createCase;
     }
@@ -110,6 +123,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             createCase.setValues(field, value);
+        }
+    }
+
+    public EimSearchAlerts getEimSearchAlerts() {
+        return eimSearchAlerts;
+    }
+
+    public void setEimSearchAlerts(List<Map<String, String>> list) {
+        eimSearchAlerts = new EimSearchAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchAlerts.setValues(field, value);
         }
     }
 
@@ -140,21 +166,6 @@ public class SimpleSupport {
             if (System.currentTimeMillis() >= timeout) {
                 break;
             }
-        }
-    }
-
-    public static String setUploadDir(String dir) {
-        switch (dir) {
-            case "SMBD acquisition folder":
-                return getNordeaSmbdAcquisitionFolder();
-            case "SMBD bin directory":
-                return getNordeaSmbdBinDirectory();
-            case "SWIFT":
-                return getNordeaQaBatchSwiftMessagesDirectory();
-            case "SEPA":
-                return getNordeaQaBatchSepaMessagesDirectory();
-            default:
-                throw new IllegalArgumentException();
         }
     }
 

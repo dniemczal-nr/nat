@@ -12,10 +12,7 @@ import com.netreveal.pages.menuItems.administration.UserPage;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.groupWork.*;
-import com.netreveal.pages.menuItems.myWork.CreateAlertPage;
-import com.netreveal.pages.menuItems.myWork.CreateCasePage;
-import com.netreveal.pages.menuItems.myWork.CreateMyMinorGroupsPage;
-import com.netreveal.pages.menuItems.myWork.MyActiveAlertsPage;
+import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
 import com.netreveal.support.*;
@@ -72,6 +69,8 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private CaseDetailsPage caseDetailsPage;
     private CreateCasePage createCasePage;
+    private MyActiveCasesPage myActiveCasesPage;
+    private EimSearchAlertsPage eimSearchAlertsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1121,5 +1120,49 @@ public class StepDefs {
     public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
+    }
+
+    @Then("^I see \"(.*)\" success message$")
+    public void iSeeSuccessMessage(String message) {
+        assertThat(commonNetRevealPage.getSuccessText()).contains(message);
+    }
+
+    @When("^I note case name on Case Details screen$")
+    public void iNoteCaseNameOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.saveCaseName();
+    }
+
+    @When("^I open case with saved case name on My Active Cases screen$")
+    public void iOpenCaseWithSavedCaseNameOnMyActiveCasesScreen() throws Exception {
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        myActiveCasesPage.openCaseByName(ScenarioDataContainer.getInstance().getValue(caseName));
+    }
+
+    @When("^I click link alert to case icon on Case Details screen$")
+    public void iClickLinkAlertToCaseIconOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAlertToCaseIcon();
+    }
+
+    @When("^I search for alerts with following data on Eim Search Alerts screen:$")
+    public void iSearchForAlertsWithFollowingDataOnEimSearchAlertsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchAlerts(dataTable.asMaps(String.class, String.class));
+        eimSearchAlertsPage = EimSearchAlertsPage.initEimSearchAlertsPage();
+        eimSearchAlertsPage.fillSearchForAlert(simpleSupport.getEimSearchAlerts());
+    }
+
+    @When("^I select first alert and save it's identifier on Eim Search Alerts screen$")
+    public void iSelectFirstAlertAndSaveItSIdentifierOnEimSearchAlertsScreen() {
+        eimSearchAlertsPage = EimSearchAlertsPage.initEimSearchAlertsPage();
+        eimSearchAlertsPage.selectFirstAlertAndSaveItsName();
+    }
+
+    @Then("^I can see selected alert in Current Alerts tab on Case Details screen$")
+    public void iCanSeeSelectedAlertInCurrentAlertsTabOnCaseDetailsScreen() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        assertThat(caseDetailsPage.isAlertInCurrentAlerts(scenarioDataContainer.getValue(alertId))).isTrue();
     }
 }

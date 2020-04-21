@@ -22,7 +22,8 @@ public class ScenarioDataContainer {
         numberOfAlertsUsed,
         alertId,
         alertsIds,
-        alertStatus
+        alertStatus,
+        caseName
     }
 
     public void putValue(Property property, String value) {

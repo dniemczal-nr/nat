@@ -1,6 +1,5 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.EimSearchAlerts;
 import com.netreveal.support.EimSearchCases;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -17,14 +16,11 @@ public class EimSearchCasesPage extends CommonNetRevealPage<EimSearchCasesPage> 
     private WebElement searchButton;
 
     @FindBy(xpath = "//input[contains(@id,'LinkAlertToCase__2')]")
-    private WebElement StayOnThisAlert;
+    private WebElement stayOnThisAlert;
 
     public void fillSearchForCase(EimSearchCases eimSearchCases) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(typeSubTypeDropDown, eimSearchCases.getTypeSubType());
         searchButton.click();
     }
-
-
-
 }
