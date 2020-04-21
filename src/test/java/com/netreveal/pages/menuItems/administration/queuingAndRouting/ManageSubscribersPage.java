@@ -38,6 +38,7 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         String userCredentials = firstName + " " + lastName;
         userNameField.sendKeys(userCredentials);
         clickSearchButton();
+
         By xpath = By.xpath("//table[@id = 'wqr_matching_users_section_listTable']"
                 + "//span[text() = '" + userCredentials + "']");
         waits.waitForElementToBeClickableAndClick(xpath);
@@ -53,6 +54,7 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         for (String element : queuesList) {
             By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']//span[text() = '"
                     + element + "']/ancestor::td/preceding-sibling::td/label");
+            waits.waitForElementVisibility(By.xpath("//a[@title = 'Subscribe']"));
             if (utils.isElementPresent(xpath)) {
                 waits.waitForElementToBeClickableAndClick(xpath);
             }
