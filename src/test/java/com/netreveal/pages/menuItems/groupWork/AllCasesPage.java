@@ -4,7 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.AllCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -267,11 +266,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                         + "'CASE_NAME')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                    new Actions(driver).pause(2000)
-                            .moveToElement(driver.findElement(By.id(sBack)))
-                            .click()
-                            .build()
-                            .perform();
+                    clickBackButton();
                     row++;
                 } else {
                     found = true;

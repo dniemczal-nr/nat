@@ -198,6 +198,9 @@ public class SimpleSupport {
         for (Map<String, String> aList : list) {
             String field = aList.get("field");
             String value = aList.get("value");
+            if (value.equals("/Today/")) {
+                value = getDateString(new Date());
+            }
             allCases.setValues(field, value);
         }
     }

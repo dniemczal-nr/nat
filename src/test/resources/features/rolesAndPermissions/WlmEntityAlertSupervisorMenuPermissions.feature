@@ -8,7 +8,7 @@
 @P1
 @MenuItemsAccess
 @UserRolesAccess
-@CoeAnalyst
+@CddSupervisor
 @AXAGC-991
 
 Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
@@ -17,7 +17,7 @@ Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
     Given I open NetReveal Environment
 
   Scenario: Test to check if all of the menu items are displayed correctly - WLM Entity Alert Supervisor
-    When I log into NetReveal as "test_entity_alert_supervisor"
+    When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I assert that menu items are:
       | menuItem                                                | status  |

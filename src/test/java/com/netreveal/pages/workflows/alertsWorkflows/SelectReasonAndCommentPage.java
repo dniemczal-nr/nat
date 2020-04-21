@@ -19,7 +19,7 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
     @FindBy(xpath = "//textarea['EIM_ReasonAndCommentEdit']")
     private WebElement commentField;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id, 'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//span[@id = 'screenId']/a | //span[@id = 'screenId']")
