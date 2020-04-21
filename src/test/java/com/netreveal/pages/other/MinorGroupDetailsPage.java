@@ -24,7 +24,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     @FindBy(xpath = "//span[contains(@id,'ReopenMinorgroup')]")
     private WebElement reopenKeyAction;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//div[contains(text(),'Workflow action completed')]")

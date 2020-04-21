@@ -153,7 +153,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//textarea[contains(@id,'ReasonAndComment')]")
     private WebElement commentField;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]"

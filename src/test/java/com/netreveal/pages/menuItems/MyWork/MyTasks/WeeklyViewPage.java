@@ -15,7 +15,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(id = "EIM_ListTaskMondaysEIM_TaskCreateNewMonday3_spanicon")
     private WebElement newTaskButton;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//textarea[@id='EIM_CreateNewTask__EIM_TaskDescription']")

@@ -71,7 +71,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[@id=\"EIM__uAssignCase_spanicon\"]")
     private WebElement firstAction;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//a[contains(text(),'Proposed as Not Suspicious')]")

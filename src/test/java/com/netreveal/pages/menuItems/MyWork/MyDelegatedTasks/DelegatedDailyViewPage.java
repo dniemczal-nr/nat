@@ -15,7 +15,7 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
     @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
     private WebElement descriptionField;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//input[contains(@name,'USER_NAME')]")

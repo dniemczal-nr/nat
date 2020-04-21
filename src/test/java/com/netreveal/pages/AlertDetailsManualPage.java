@@ -75,7 +75,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//textarea[contains(@id,'EIM_ReasonAndCommentEdit')]")
     private WebElement commentFields;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert_1__EIM__GetNextAlert_1__1")

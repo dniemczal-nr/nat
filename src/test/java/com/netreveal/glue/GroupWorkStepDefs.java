@@ -387,7 +387,7 @@ public class GroupWorkStepDefs {
     public void iFillRequiredFieldsAndSaveToCreateAMinorGroup() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         allMinorGroupsPage.fillRequiredFields();
-        allMinorGroupsPage.clickSaveMinorGroupButton();
+        allMinorGroupsPage.clickSave();
     }
 
     @Then("^I assert that Minor Group is created successfully and is in status: \"(.*)\"$")

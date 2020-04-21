@@ -47,7 +47,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "Continue_spanicon")
     private WebElement continueButton;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(id = "AML__CreateAlertStep2_v32_2__AML__AlertScore_Edit_v32_2")

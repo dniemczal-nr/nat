@@ -44,7 +44,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(id = "AML__CreateAlertStep2_v32__AML__DueDate_Edit_v32")
     private WebElement dueDate;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(id = "Sauvegarder_spanicon")

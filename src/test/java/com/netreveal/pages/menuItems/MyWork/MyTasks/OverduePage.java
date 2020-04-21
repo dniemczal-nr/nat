@@ -16,7 +16,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(id = "EIM_OverdueTasksEIM_CaseTaskNewTaskFromOverdueList3_spanicon")
     private WebElement newTaskButton;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//textarea[@id='EIM_CreateNewTask__EIM_TaskDescription']")

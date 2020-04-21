@@ -67,7 +67,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
     private WebElement minorGroupNameField;
 
-    @FindBy(id = "Save_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//th[contains(@class,'CaseEntitiesMG_Name')]")

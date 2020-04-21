@@ -15,9 +15,6 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     private WebElement nameField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
-    private WebElement saveButtonMinorGroupButton;
-
-    @FindBy(id = "Save_spanicon")
     private WebElement saveButton;
 
     @FindBy(xpath = "//div[contains(text(),'Workflow action completed.')]")
@@ -71,8 +68,8 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
         nameField.sendKeys("BEAST-TEST");
     }
 
-    public void clickSaveMinorGroupButton() {
-        waits.waitForElementToBeClickableAndClick(saveButtonMinorGroupButton);
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
