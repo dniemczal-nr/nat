@@ -1,0 +1,87 @@
+package com.netreveal.pages.menuItems.myWork.myNotifications;
+
+import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+import java.sql.Timestamp;
+
+public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
+
+    @FindBy(xpath = "//span[contains(@id,'SendNewNotification')]/img")
+    private WebElement sendNotificationButton;
+
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
+    private WebElement nameField;
+
+    @FindBy(id = "Search_spanicon")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "(//td[contains(@class,'UserResults_userName')]/a)[1]")
+    private WebElement firstMatchingUser;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
+    private WebElement notificationMessageField;
+
+    @FindBy(id = "Send_spanicon")
+    private WebElement sendButton;
+
+    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+
+    private String sampleText = "BEAST text " + timestamp;
+
+    public static SentItemsPage initSentItemsPage() {
+        return new SentItemsPage().get();
+    }
+
+    public void sendNotificationButton() {
+        waits.waitForElementToBeClickableAndClick(sendNotificationButton);
+    }
+
+    public void selectUserToWhomNotificationWillBeSent(String user) {
+        switch (user) {
+            case "admin":
+                user = "admin lastname";
+                break;
+            case "relationship_manager":
+                user = "ISP Relationship Manager";
+                break;
+            case "aml_governance":
+                user = "Governance Audit";
+                break;
+            case "aml_governance2":
+                user = "Governance2";
+                break;
+            case "group_delegate":
+                user = "delegate2";
+                break;
+            default:
+                break;
+        }
+        waits.waitForElementVisibility(nameField);
+        nameField.sendKeys("%" + user + "%");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstMatchingUser);
+    }
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void fillNotificationMessage() {
+        waits.waitForElementVisibility(notificationMessageField);
+        notificationMessageField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+    }
+
+    public void clickSend() {
+        waits.waitForElementToBeClickableAndClick(sendButton);
+    }
+
+    public boolean isNotificationPresent() {
+        String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+}

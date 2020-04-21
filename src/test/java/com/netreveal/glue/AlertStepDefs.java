@@ -1,10 +1,10 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.Alert.CreateAlertStepOnePage;
-import com.netreveal.pages.Alert.CreateAlertStepTwoPage;
-import com.netreveal.pages.Alert.SearchEimUserToAssignAlertPage;
+import com.netreveal.pages.alert.CreateAlertStepOnePage;
+import com.netreveal.pages.alert.CreateAlertStepTwoPage;
+import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.AlertDetailsManualPage;
-import com.netreveal.pages.menuItems.GroupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertEntitiesPage;
 import com.netreveal.pages.other.AmlAlertDetailsPage;
 import com.netreveal.support.SimpleSupport;

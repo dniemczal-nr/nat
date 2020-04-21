@@ -1,8 +1,8 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.UserDetailPage;
-import com.netreveal.pages.menuItems.Administration.Authentication.CreateUserPage;
-import com.netreveal.pages.menuItems.Administration.Authentication.UsersPage;
+import com.netreveal.pages.menuItems.administration.authentication.CreateUserPage;
+import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;

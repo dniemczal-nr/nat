@@ -1,6 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.menuItems.ServicesManager.SendTestMessagePage;
+import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
