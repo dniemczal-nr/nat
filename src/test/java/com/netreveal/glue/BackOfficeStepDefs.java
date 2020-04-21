@@ -33,18 +33,6 @@ public class BackOfficeStepDefs {
         customersPage.accessFirstAvailableCustomer();
     }
 
-    @When("^I access Alerts Tab on Customers Page$")
-    public void iAccessAlertsTabOnCustomersPage() {
-        customersPage = CustomersPage.initCustomersPage();
-        customersPage.openAlertsTab();
-    }
-
-    @When("^I access Open AML Alerts Tab in Alerts Tab on Customers Page$")
-    public void iAccessOpenAmlAlertsTabInAlertsTabOnCustomersPage() {
-        customersPage = CustomersPage.initCustomersPage();
-        customersPage.accessOpenAmlAlertsTab();
-    }
-
     @When("^I assure that in Open AML Alerts Tab has at least one record on Customer Page$")
     public void iAssureThatInOpenAMLAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();
@@ -73,7 +61,7 @@ public class BackOfficeStepDefs {
     @Then("^I assert that I can not go to Alert Details Page by clicking Alert Identifier on Customers Page$")
     public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifierOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
-        assertThat(customersPage.isAlesrtIdentifierHyperlinkPresent()).isFalse();
+        assertThat(customersPage.isAlertIdentifierHyperlinkPresent()).isFalse();
     }
 
     @Then("^I assert that Alert status equals \"(.*)\" and Alert is assigned to \"(.*)\" in Open AML Alerts Tab "

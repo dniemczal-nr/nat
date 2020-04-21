@@ -2,7 +2,6 @@ package com.netreveal.pages.menuItems.myWork.myAlerts;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.MyAlerts;
-import com.netreveal.support.MyCases;
 import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -18,162 +17,68 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         return new MyAlertsPage().get();
     }
 
-    @FindBy(xpath = "//th[@class=\"AGE_IN_DAYS sorting ui-state-default\"]/div[@class=\"DataTables_sort_wrapper\"]")
-    private WebElement ageInDaysColumn;
-
-    @FindBy(xpath = "//span[text()=\"+/- Columns\"]")
+    @FindBy(xpath = "//span[contains(text(),'+/- Columns']")
     private WebElement plusMinusColumns;
 
-    @FindBy(xpath = "//span[text()=\"Description\"]/preceding-sibling::input")
-    private WebElement descriptionCheckbox;
-
-    @FindBy(xpath = "//div[@class=\"DTTT_collection_background\"]")
-    private WebElement background;
-
-    @FindBy(xpath = "//div[text()=\"Description\"]")
-    private WebElement descriptionLabel;
-
-    @FindBy(id = "EIM_MyAlertsSearch__ORGUNIT_ID")
+    @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(id = "Search_spanicon")
-    private WebElement searcherButton;
-
-    @FindBy(id = "clear_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'clear')]")
     private WebElement clearButton;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_processing")
+    @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement processingField;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_wrapper")
+    @FindBy(xpath = "//div[contains(@id,'interactiveListTable_wrapper')]")
     private WebElement alertsSearchResultsTable;
 
-    @FindBy(id = "Search")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//a[@class=\"minMaxButton\"]")
+    @FindBy(xpath = "//a[contains(@class,'minMaxButton')]")
     private WebElement minMaxButton;
 
-    @FindBy(id = "EIM_MyAlertsSearch_6__EIM_FilterMyAlertsIDentifier_6")
+    @FindBy(xpath = "//input[contains(@id,'MyAlertsIDentifier')]")
     private WebElement searchAlertId;
 
-    @FindBy(id = "EIM_MyAlertsSearch_6__EIM_SearchMyAlertCreatedBetween_6__FROM")
+    @FindBy(xpath = "//input[contains(@name,'CREATION_TIMESTAMP_FROM')]")
     private WebElement createdBetweenFrom;
-
-    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_interactiveListTable_EIM_ScenarioNameExtended_filterCell\"]"
-            + "/input")
-    private WebElement scenarioNameFilterField;
-
-    @FindBy(id = "popup_EIM_MyAlertsSearchResultsrow0__EIM_ScenarioNameExtended__EIM_Description_PopupScenarioName")
-    private WebElement scenarioNameShowMore;
-
-    @FindBy(xpath = "//div[@id=\"EIM_Description_PopupScenarioName\"]"
-            + "//span[@class=\"pairRight fieldspan_EIM_ScenarioName_PopupScenarioName noLabel \"]")
-    private WebElement scenarioNamePopupMessage;
-
-    @FindBy(id = "EIM__AllAlerts_SupplementaryAttributes")
-    private WebElement supplementaryAttributesLabel;
-
-    @FindBy(id = "EIM_MyAlertsSearch_6__STATUS_ID")
-    private WebElement alertStatus;
-
-    @FindBy(xpath = "//li[@class=\"live_button\"]")
-    private WebElement myAlertsSerachMaximiseWindow;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
 
-    @FindBy(id = "EIM_MyAlertsSearch_6__DOMAIN_ID")
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
-    @FindBy(id = "EIM_FilterMyAlertsLinkedTo_6")
+    @FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
     private WebElement linkedToSection;
 
-    @FindBy(id = "EIM_MyAlertsSearch_6__REASON_RESOURCE_KEY")
-    private WebElement alertReasonDropDown;
-
-    @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CustomerRiskRate_2_filterCell_0")
+    @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_BranchName_2_filterCell_0")
+    @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_MyAlertList_EmployeeName_1_filterCell_0")
+    @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_MyAlertList_EmployeeName')]")
     private WebElement relationshipManagerFilterCell;
 
-    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]"
-            + "/span[@class=\"ui-combobox\"]"
-            + "/input[@class=\"ui-widget ui-widget-content ui-corner-left ui-combobox-input ui-autocomplete-input\"]")
+    @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_CaseStatus')]/span/input")
     private WebElement caseStatusFilterCell;
 
-    @FindBy(xpath = "//td[@id=\"EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseStatus_1_filterCell\"]"
-            + "/span[@class=\"ui-combobox\"]/button[@class=\"ui-button ui-widget ui-button-icon-only "
-            + "ui-corner-right ui-button-icon ui-combobox-button\"]"
-            + "/span[@class=\"ui-button-icon ui-icon ui-icon-triangle-1-s\"]")
+    @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_CaseStatus')]/span/button")
     private WebElement caseStatusFilterArrowToDropdown;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_CaseReason_1_filterCell_0")
+    @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CaseReason')]")
     private WebElement caseReasonFilterCell;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_PepFlag_2_filterCell_0")
+    @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_PepFlag')]")
     private WebElement pepFilterCell;
 
-    @FindBy(id = "EIM_MyAlertsSearchResults_1_interactiveListTable_EIM_RcaFlag_2_filterCell_0")
+    @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_RcaFlag')]")
     private WebElement rcaFilterCell;
 
-    public Boolean checkOpenForColumn(String name) {
-        return ageInDaysColumn.getText().equals(name);
-    }
-
     public void clickSearch() {
-        if (utils.isElementPresent(searchButton)) {
-            searchButton.click();
-        } else {
-            searcherButton.click();
-        }
-    }
-
-    public void selectDescriptionToBeVisible() {
-        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
-        try {
-            waits.waitForElementToBeClickable(descriptionCheckbox);
-            if (!(descriptionCheckbox.isSelected())) {
-                descriptionCheckbox.click();
-            }
-        } catch (Exception e) {
-            System.out.println("Could not find Description Checkbox");
-        }
-        waits.waitForElementToBeClickable(descriptionCheckbox);
-        new Actions(driver).moveToElement(descriptionCheckbox)
-                .moveByOffset(-300, 0)
-                .pause(1000)
-                .click()
-                .pause(2000)
-                .build()
-                .perform();
-        waits.waitForElementInvisibility(descriptionCheckbox);
-        waits.waitForElementVisibility(descriptionLabel);
-    }
-
-    public void selectDescriptionToBeInvisible() {
-        waits.waitForElementToBeClickableAndClick(plusMinusColumns);
-        try {
-            waits.waitForElementToBeClickable(descriptionCheckbox);
-            if (descriptionCheckbox.isSelected()) {
-                descriptionCheckbox.click();
-            }
-        } catch (Exception e) {
-            System.out.println("Could not find Description Checkbox");
-        }
-        waits.waitForElementToBeClickable(descriptionCheckbox);
-        new Actions(driver).moveToElement(descriptionCheckbox)
-                .moveByOffset(-300, 0)
-                .pause(1000)
-                .click()
-                .pause(2000)
-                .build()
-                .perform();
-        waits.waitForElementInvisibility(descriptionCheckbox);
+        waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
     public void selectColumnToBeVisible(String column) {
@@ -249,17 +154,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
     }
 
-    public void openAlertFromListWithRow(String row) {
-        String path = "(//td[@class=\" ALERT_IDENTIFIER\"]/a)[" + row + "]";
-        waits.waitForElementVisibility(By.xpath(path));
-        driver.findElement(By.xpath(path)).click();
-    }
-
-    public void fillMyAlertsFields(MyCases myAlerts) {
-        waits.waitForElementVisibility(createdBetweenFrom);
-        createdBetweenFrom.sendKeys(myAlerts.getCreateBetweenFrom());
-    }
-
     public void fillDateFromField(String date) {
         if (utils.isElementPresent(createdBetweenFrom)) {
             waits.waitForElementToBeClickableAndClick(minMaxButton);
@@ -273,29 +167,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         searchAlertId.sendKeys(id);
     }
 
-    public boolean isDescriptionVisible() {
-        return utils.isElementPresent(descriptionLabel);
-    }
-
     private void waitForProcessingToFinish() {
         waits.waitForElementVisibility(processingField);
         waits.waitForElementInvisibility(processingField);
-    }
-
-    public int getNumberOfCharsScenarioNamePopup() {
-        waits.waitForElementVisibility(scenarioNameShowMore);
-        Actions action = new Actions(driver);
-        action.moveToElement(scenarioNameShowMore).perform();
-        waits.waitForElementVisibility(scenarioNamePopupMessage);
-        action.moveToElement(searchAlertId).perform();
-        return scenarioNamePopupMessage.getText().length();
-    }
-
-    public void filterResultsTableByScenarioName(String value) {
-        waits.waitForElementToBeClickable(scenarioNameFilterField);
-        scenarioNameFilterField.clear();
-        scenarioNameFilterField.sendKeys(value);
-        waitForProcessingToFinish();
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
@@ -316,10 +190,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public void openSearchMyAlertsWindow() {
-        waits.waitForElementToBeClickableAndClick(myAlertsSerachMaximiseWindow);
-    }
-
     public void selectFirstAvailableAlert() {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
@@ -336,7 +206,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForElementToBeClickable(linkedToSection);
         return (searchAlertId.isDisplayed()
                 && clearButton.isDisplayed()
-                && searcherButton.isDisplayed()
+                && searchButton.isDisplayed()
                 && createdBetweenFrom.isDisplayed());
     }
 

@@ -11,54 +11,20 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         return new CreateAlertPage().get();
     }
 
-    @FindBy(id = "EIM_ChangeAlertType__EIM_DescriptionCreateAlert")
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
     private WebElement description;
 
-    @FindBy(id = "EIM_ChangeAlertType__DOMAIN_ID")
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement domainType;
 
-    @FindBy(id = "EIM_ChangeAlertType__ORGUNIT_ID")
+    @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(id = "Continue_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
-
-    @FindBy(id = "Suite_spanicon")
-    private WebElement suiteButton;
-
-    @FindBy(id = "AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE_PARENT")
-    private WebElement alertCategory;
-
-    @FindBy(id = "AML__CreateAlertStep2_v32__AML__AlertScore_Edit_v32")
-    private WebElement score;
-
-    @FindBy(id = "AML__CreateAlertStep2_v32__REASON_CODE")
-    private WebElement alertReason;
-
-    @FindBy(id = "AML__CreateAlertStep2_v32__AML__AlertReportedBy_Edit_v32")
-    private WebElement reportedBy;
-
-    @FindBy(id = "AML__CreateAlertStep2_v32__AL_DOM_REP_REASON_CODE")
-    private WebElement subAlertCategory;
-
-    @FindBy(id = "AML__CreateAlertStep2_v32__AML__DueDate_Edit_v32")
-    private WebElement dueDate;
-
-    @FindBy(xpath = "//span[contains(@id,'Save')]")
-    private WebElement saveButton;
-
-    @FindBy(id = "Sauvegarder_spanicon")
-    private WebElement sauvegarderButton;
-
-    @FindBy(id = "AML__CreateAlertStep2_v32__ORGUNIT_ID")
-    private WebElement organizationUnitDropDown2;
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         new Select(elementDropdown).selectByVisibleText(value);
-    }
-
-    public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(organizationUnitDropDown, value);
     }
 
     public void fillCreateAlertFirstFields(CreateAlert createAlert) {
@@ -66,43 +32,6 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         description.sendKeys(createAlert.getDescription());
         selectElementByVisibleText(domainType, createAlert.getDomainType());
         selectElementByVisibleText(organizationUnitDropDown, createAlert.getOrgUnit());
-        waits.waitForElementToBeClickableAndClick(suiteButton);
-    }
-
-    public void fillCreateAlertWorkflowFields(CreateAlert createAlert) {
-        waits.waitForElementVisibility(alertCategory);
-        selectElementByVisibleText(alertCategory, createAlert.getAlertCategory());
-        score.sendKeys(createAlert.getScore());
-        selectElementByVisibleText(alertReason, createAlert.getAlertReason());
-        reportedBy.sendKeys(createAlert.getReportedBy());
-        selectElementByVisibleText(subAlertCategory, createAlert.getSubAlertCategory());
-        dueDate.sendKeys(createAlert.getDueDate());
-        waits.waitForElementToBeClickableAndClick(sauvegarderButton);
-    }
-
-    public boolean isOrgUnitOptionPresent(String option, String screenNumber) {
-        Select orgUnitDropDown = new Select(
-                (screenNumber.equals("1")) ? organizationUnitDropDown : organizationUnitDropDown2);
-        try {
-            orgUnitDropDown.selectByVisibleText(option);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    public int getOrgUnitCount(String screenNumber) {
-        Select orgUnitDropDown = new Select(
-                (screenNumber.equals("1")) ? organizationUnitDropDown : organizationUnitDropDown2);
-        return orgUnitDropDown.getOptions().size();
-    }
-
-    public void fillTestDescription() {
-        description.sendKeys("at test message");
-    }
-
-    public void goToNextStep() {
-        waits.waitForElementToBeClickableAndClick(suiteButton);
-        waits.waitForElementVisibility(sauvegarderButton);
+        waits.waitForElementToBeClickableAndClick(continueButton);
     }
 }

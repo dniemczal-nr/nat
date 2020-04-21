@@ -3,7 +3,6 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -16,22 +15,13 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     private WebElement saveButton;
 
     @FindBy(xpath = "//div[contains(text(),'Workflow action completed.')]")
-    private WebElement succesfullLabel;
+    private WebElement successfulLabel;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
     @FindBy(xpath = "(//td[contains(@class,'EIM_Name')]/a)[1]")
     private WebElement firstAvailableMinorGroupName;
-
-    @FindBy(id = "EIM__uAssignMinorGroupSingle_spanicon")
-    private WebElement firstAction;
-
-    @FindBy(xpath = "//span[contains(@id,'CloseMinorgroup')]")
-    private WebElement closeKeyAction;
-
-    @FindBy(id = "EIM__uReopenMinorgroup_spanicon")
-    private WebElement reopenKeyAction;
 
     @FindBy(id = "EIM_SearchMinorGroup__ORG_UNIT_ID")
     private WebElement organizationUnitDropDown;
@@ -71,7 +61,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
-        return utils.isElementPresent(succesfullLabel);
+        return utils.isElementPresent(successfulLabel);
     }
 
     public boolean isCorrectStatusPresent(String status) {
@@ -90,17 +80,6 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
 
     public void selectFirstAvailableMinorGroup() {
         waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupName);
-    }
-
-    private void keyAction(WebElement action) {
-        waits.waitForElementToBeClickable(firstAction);
-        new Actions(driver)
-                .moveToElement(firstAction)
-                .pause(3000)
-                .moveToElement(action)
-                .click(action)
-                .build()
-                .perform();
     }
 
     public void selectGroupToWhomTheAlertWillBeAssigned(String groupName) {

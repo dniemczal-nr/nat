@@ -19,8 +19,8 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
     And I select the first available Customer on Customers Page
-    And I access Alerts Tab on Customers Page
-    And I access Open AML Alerts Tab in Alerts Tab on Customers Page
+    And I navigate to "Alerts" tab on Customer Details Page
+    And I navigate to "Open AML Alerts" tab on Customer Details Page
     And I assure that in Open AML Alerts Tab has at least one record on Customer Page
     And I select alert and choose icon Assign To Me (Mass Action) on Customers Page
     Then I assert that Alert status equals "Assigned" and Alert is assigned to "<user>" in Open AML Alerts Tab on Customer Page
@@ -39,8 +39,8 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
     And I select the first available Customer on Customers Page
-    And I access Alerts Tab on Customers Page
-    And I access Open AML Alerts Tab in Alerts Tab on Customers Page
+    And I navigate to "Alerts" tab on Customer Details Page
+    And I navigate to "Open AML Alerts" tab on Customer Details Page
     Then I assert that I can not go to Alert Details Page by clicking Alert Identifier on Customers Page
 
     Examples:
@@ -58,7 +58,7 @@ Feature: Change Alert Status - Assign  from Customer page MA - Workflow 05
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers
     And I select the first available Customer on Customers Page
-    And I access Alerts Tab on Customers Page
+    And I navigate to "Alerts" tab on Customer Details Page
     Then I assert that I can not select icon Assign To Me (Mass Action) on Customers Page
 
     Examples:

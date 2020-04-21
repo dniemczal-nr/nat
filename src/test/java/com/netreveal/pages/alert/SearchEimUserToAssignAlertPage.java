@@ -9,16 +9,13 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
         return new SearchEimUserToAssignAlertPage().get();
     }
 
-    @FindBy(id = "EIM_searchEIMUser__GROUP_ID")
-    private WebElement inGroup;
-
-    @FindBy(id = "Search")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement search;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_AlertUserNameResults_1']//a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'AlertUserNameResults')]/a)[1]")
     private WebElement firstUserOnList;
 
-    @FindBy(xpath = "//input[@id='EIM_searchEIMUser_8__EIM_searchEIMUser_userName_8']")
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement groupNameTextField;
 
     public void chooseUserGroup(String userGroup) {

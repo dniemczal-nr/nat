@@ -9,7 +9,7 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
         return new CreateAlertStepOnePage().get();
     }
 
-    @FindBy(xpath = "(//div[contains(@id,'EIM_AlertDetails')]//textarea)[1]")
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
     private WebElement alertDescription;
 
     @FindBy(xpath = "//span[contains(@id,'Continue')]")

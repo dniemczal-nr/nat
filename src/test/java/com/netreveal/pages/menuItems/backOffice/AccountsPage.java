@@ -6,13 +6,7 @@ import org.openqa.selenium.support.FindBy;
 
 public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
 
-    @FindBy(id = "EIM_SearchAccount__EIM_SearchAccountName")
-    private WebElement accountNameField;
-
-    @FindBy(xpath = "//td[@class=\" ACCOUNT_NAME\"][1]")
-    private WebElement firstMatchingAccountName;
-
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
     @FindBy(xpath = "//input[contains(@id, 'SearchAccountName')]")
@@ -23,15 +17,6 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
 
     public static AccountsPage initAccountsPage() {
         return new AccountsPage().get();
-    }
-
-    public boolean verifyCustomerExists(String accountName) {
-        waits.waitForElementToBeClickable(accountNameField);
-        accountNameField.clear();
-        accountNameField.sendKeys(accountName.toUpperCase());
-        searchButton.click();
-        waits.waitForElementVisibility(firstMatchingAccountName);
-        return firstMatchingAccountName.getText().equals(accountName.toUpperCase());
     }
 
     public void fillSearchAccountNameField(String accountName) {

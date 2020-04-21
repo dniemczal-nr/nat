@@ -2,7 +2,6 @@ package com.netreveal.pages.menuItems.backOffice.subjects;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -11,77 +10,50 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         return new CustomersPage().get();
     }
 
-    @FindBy(id = "EIM_SearchCustomer_1__EIM_SearchCustomerName_7_1")
-    private WebElement customerNameField;
-
     @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
     private WebElement firstMatchingCustomerName;
 
     @FindBy(xpath = "//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a")
     private WebElement firstMatchingAlertIdentifier;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(id = "EIM_SearchCustomer_1__EIM_SearchCustomerSourceRefId_1")
+    @FindBy(xpath = "//input[contains(@id,'SearchCustomerSourceRefId')]")
     private WebElement customerIdField;
 
-    @FindBy(id = "EIM_SubjectDetAlertsHeadAlertstab")
-    private WebElement alertsTab;
-
-    @FindBy(id = "EIM_CustomerAlerts_AllAlerts_ISP_interactiveListTable_EIM_AlertShortDescription_filterCell_0")
-    private WebElement descriptionFilter;
-
-    @FindBy(id = "EIM_CustomerAlerts_AllAlerts_interactiveListTable_processing")
-    private WebElement allAlertsTableProcessing;
-
-    @FindBy(xpath = "//a[contains(text(),'Open AML Alerts')]")
-    private WebElement openAmlAlertsTab;
-
-    @FindBy(id = "AML_CustomerAlerts_AMLOpen_ISPEIM_CreateNewAlertLinkCustomer25_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'CreateNewAlertLinkCustomer')]/img")
     private WebElement addAlertIconInOpenAmlAlertsTab;
 
-    @FindBy(id = "EIM_ChangeAlertType_1__EIM_DescriptionCreateAlert_1")
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
     private WebElement descriptionField;
 
-    @FindBy(id = "Continue_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(id = "AML__CreateAlertStep2_v32_2__AML__AlertScore_Edit_v32_2")
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
     private WebElement scoreField;
 
-    @FindBy(xpath = "//img[@src=\"/netreveal/imgs/toolbar-back.png\"]")
+    @FindBy(xpath = "//a[contains(@id,'back')]/img")
     private WebElement goBackButton;
 
-    @FindBy(xpath = "(//input[@name=\"checkedRow3730\"])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
     private WebElement firstIndividualCheckbox;
 
-    @FindBy(id = "AML_CustomerAlerts_AMLOpen_ISPEIM_AssignAlert_AssignToMeAlert80_dd_icon")
-    private WebElement assigneArrow;
+    @FindBy(xpath = "//a[contains(@id,'AssignAlert')]/img")
+    private WebElement assignArrow;
 
-    @FindBy(id = "AML_CustomerAlerts_AMLOpen_ISPEIM_AssignAlertToMeEIM_AssignAlert_AssignToMeAlert20_spanicon")
-    private WebElement assigneToMeOption;
+    @FindBy(xpath = "//span[contains(@id,'AssignToMeAlert')][contains(text(),'Assign to me')]")
+    private WebElement assignToMeOption;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
 
-    @FindBy(id = "outerSectionEIM_CustomerAlerts_AllAlerts_ISP")
-    private WebElement additionalAlertSection;
-
-    @FindBy(id = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a")
+    @FindBy(xpath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a")
     private WebElement alertHyperlink;
-
-    public boolean verifyCustomerExists(String customerName) {
-        waits.waitForElementToBeClickable(customerNameField);
-        customerNameField.clear();
-        customerNameField.sendKeys(customerName.toUpperCase());
-        searchButton.click();
-        waits.waitForElementVisibility(firstMatchingCustomerName);
-        return firstMatchingCustomerName.getText().equals(customerName.toUpperCase());
-    }
 
     public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
@@ -90,38 +62,18 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         searchButton.click();
     }
 
-    public void openAlertsTab() {
-        waits.waitForElementToBeClickableAndClick(alertsTab);
-    }
-
-    public void clickOnTheFirstAlert() {
-        waits.waitForElementToBeClickableAndClick(firstMatchingAlertIdentifier);
-    }
-
-    public void alertTabInsertFilterDescriptionCriteria(String description) {
-        waits.waitForElementVisibility(descriptionFilter);
-        descriptionFilter.clear();
-        descriptionFilter.sendKeys(description);
-        descriptionFilter.sendKeys(Keys.ENTER);
-        waits.waitForElementInvisibility(allAlertsTableProcessing);
-    }
-
     public void accessFirstAvailableCustomer() {
         waits.waitForElementToBeClickableAndClick(firstMatchingCustomerName);
-    }
-
-    public void accessOpenAmlAlertsTab() {
-        waits.waitForElementToBeClickableAndClick(openAmlAlertsTab);
     }
 
     public void assureThatInOpenAMLAlertsTabHasAtLeastOneRecord() {
         waits.waitForElementVisibility(getHeader());
         if (!utils.isElementPresent(firstMatchingAlertIdentifier)) {
-            addAlertToOpenAmlAletsTab();
+            addAlertToOpenAmlAlertsTab();
         }
     }
 
-    public void addAlertToOpenAmlAletsTab() {
+    public void addAlertToOpenAmlAlertsTab() {
         waits.waitForElementToBeClickableAndClick(addAlertIconInOpenAmlAlertsTab);
         waits.waitForElementVisibility(descriptionField);
         descriptionField.sendKeys("BEAST comment");
@@ -136,8 +88,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void chooseAssignToMeIcon() {
-        waits.waitForElementToBeClickableAndClick(assigneArrow);
-        waits.waitForElementToBeClickableAndClick(assigneToMeOption);
+        waits.waitForElementToBeClickableAndClick(assignArrow);
+        waits.waitForElementToBeClickableAndClick(assignToMeOption);
     }
 
     public boolean isCorrectStatusPresent(String status) {
@@ -149,15 +101,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 
-    public boolean isAdditionalAlertSectionDisplayedt() {
-        return utils.isElementPresent(additionalAlertSection);
-    }
-
     public boolean isAssignIconPresent() {
-        return utils.isElementPresent(assigneArrow);
+        return utils.isElementPresent(assignArrow);
     }
 
-    public boolean isAlesrtIdentifierHyperlinkPresent() {
+    public boolean isAlertIdentifierHyperlinkPresent() {
         return utils.isElementPresent(alertHyperlink);
     }
 

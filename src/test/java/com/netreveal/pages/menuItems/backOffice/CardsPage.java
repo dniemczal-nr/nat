@@ -12,7 +12,7 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     @FindBy(xpath = "//input[contains(@id,'SearchCardholderName')]")
     private WebElement searchCardholderName;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
     @FindBy(xpath = "(//td[contains(@class,'CARD_NUMBER')]/a)[1]")

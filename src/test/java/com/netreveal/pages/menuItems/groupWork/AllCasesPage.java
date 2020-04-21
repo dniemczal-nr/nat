@@ -4,7 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 import java.sql.Timestamp;
 
@@ -13,52 +12,31 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         return new AllCasesPage().get();
     }
 
-    @FindBy(id = "EIM_SearchCase_1__ORGUNIT_ID")
-    private WebElement organizationUnitDropDown;
-
-    @FindBy(id = "EIM_SearchOtherAttributes")
+    @FindBy(xpath = "//a[contains(@id,'SearchOtherAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(id = "EIM_SearchCase_ISP__STATUS_ID")
+    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
     private WebElement caseStatus;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(id = "clear_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'clear')]")
     private WebElement clearButton;
 
-    @FindBy(id = "EIM_ListCaseSearchResults_ISP_interactiveListTable_next")
+    @FindBy(id = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextResultPage;
-
-    @FindBy(id = "EIM_buttonSection_14EIM_Toolbar_Item_1685_button70_spanicon")
-    private WebElement myTasks;
 
     @FindBy(xpath = "//a[contains(text(),'Assign to me')]")
     private WebElement assignToMe;
 
-    @FindBy(id = "AML_CaseDetails_v32AML__CaseSummary_Update_v3210_spanicon")
-    private WebElement buttonUpdateCaseDetails;
-
-    @FindBy(xpath = "//a[contains(text(),'BEAST')]")
-    private WebElement caseNameButton;
-
-    @FindBy(id = "EIM_SearchCase_ISP__EIM_SearchCaseNameIncludes_3")
-    private WebElement caseName;
-
-    @FindBy(xpath = "//img[contains(@alt, 'Refresh')]")
-    private WebElement refreshButton;
-
-    @FindBy(id = "EIM__SearchCase_Search__EIM_SearchCases_CaseIdentifier")
-    private WebElement searchCaseId;
-
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
     private WebElement firstAvailableCase;
 
-    @FindBy(xpath = "//input[@id='EIM_SearchCase_ISP__EIM_SearchAssignedTo_3']")
+    @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
     private WebElement assignToTextArea;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[@type='checkbox'])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
     private WebElement firstAvailableCaseCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'AddToMinorGroup')]/img")
@@ -82,15 +60,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
     private String sampleText = "BEAST text " + timestamp;
-
-    public boolean isOrgUnitOptionPresent(String option) {
-        try {
-            new Select(organizationUnitDropDown).selectByVisibleText(option);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-    }
 
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
@@ -139,11 +108,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             }
         }
         return false;
-    }
-
-    public void fillSearchCaseIdField(String id) {
-        searchCaseId.clear();
-        searchCaseId.sendKeys(id);
     }
 
     public void selectFirstAvailableCase() {
