@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
     public static MyActiveAlertsPage initMyActiveAlertsPage() {
         return new MyActiveAlertsPage().get();
@@ -117,6 +119,18 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next ui-state-disabled']")
     private WebElement nextPageDisabled;
+
+    @FindBy(xpath = "//span[contains(@id, \"AssignAlert\")]")
+    private WebElement assignButton;
+
+    @FindBy(xpath = "//div[@class=\"success\" and contains(text(), \"Workflow action completed\")]")
+    private WebElement workflowActionCompletedNotification;
+
+    @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
+    private WebElement alertsTable;
+
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
+    private WebElement nextPage;
 
     private static final String sNextPageDisabledXpath = "//a[@class='fg-button ui-button ui-state-default next "
             + "ui-state-disabled']";
@@ -369,5 +383,38 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
                 break;
         }
         return processingField;
+    }
+
+    public void clickOnAssign() {
+        assignButton.click();
+    }
+
+    public void checkIfWorkflowActionWasSuccessfullyCompleted() {
+        waits.waitForElementVisibility(workflowActionCompletedNotification);
+    }
+
+    public void checkAlertUnlocked() {
+        waits.waitForElementVisibility(alertsTable, 10);
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (isAlertUnlocked(tableRows.get(i)) & !isAlertChecked(i + 1)) {
+                tableRows.get(i).findElement(By.xpath(".//td[1]")).click();
+                break;
+            }
+            if (i == tableRows.size() - 1) {
+                nextPage.click();
+                waitForProcessingToFinish();
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
+            }
+        }
+    }
+
+    private boolean isAlertUnlocked(WebElement row) {
+        return row.findElements(By.xpath(".//td[2]//img")).isEmpty();
+    }
+
+    private boolean isAlertChecked(int rowNum) {
+        return utils.isElementPresent(By.xpath("//tr[" + rowNum + "][contains(@class,\"DTTT_selected selected\")]"));
     }
 }

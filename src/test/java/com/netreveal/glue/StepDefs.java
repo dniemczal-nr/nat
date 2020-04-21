@@ -94,6 +94,9 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
+            case "bl":
+                loginPage.loginToNetReveal("bl", "Password1", 3);
+                break;
             case "amlinvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword(), 3);
@@ -1195,5 +1198,23 @@ public class StepDefs {
     public void iCanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
+    }
+
+    @When("^I click on the first not locked alert from the search results list on the My Alerts screen$")
+    public void iClickOnTheFirstNotLockedAlertFromTheSearchResultsListOnTheMyAlertsScreen() {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.checkAlertUnlocked();
+    }
+
+    @When("^I click on the Assign button on the My Alerts screen$")
+    public void iClickOnTheAssignButtonOnTheMyAlertsScreen() {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.clickOnAssign();
+    }
+
+    @Then("^The success message is displayed on the My Alerts screen$")
+    public void theSuccessMessageIsDisplayedOnTheMyAlertsScreen() {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.checkIfWorkflowActionWasSuccessfullyCompleted();
     }
 }

@@ -1,4 +1,5 @@
 #mvn clean verify -Dtags="@21" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@21-3" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0623
 
 @21
 @WLM
@@ -54,6 +55,41 @@ Feature: 21 My Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to the current Case | Watch List Manager |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Link to the current Case | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
+
+  @21-3
+  @NetReveal
+  @P2
+  @Workflows
+  @MassActionAssign
+  @Positive
+  @MyAlertsScreenGeneric
+  @EBE000320-1520
+  Scenario Outline: 21-3 Verify that logged user with <User> role can perform the Assign mass action on alert on <View> View on the My Alerts screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Active/Inactive        | Active     |
+      | Type/Sub-Type          | AML        |
+    Then I select Assign to me option for an unlocked alert
+    When I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch My Alerts screen view to "<View>"
+    And I click on the first not locked alert from the search results list on the My Alerts screen
+    And I click on the Assign button on the My Alerts screen
+    And I search for "admin lastname" Name in Find User section
+    And I select "admin lastname" from search results list in Matching Users section
+    And I add comment in Action Comment Section and click Save button
+    Then The success message is displayed on the My Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User | View    |
+      | bl   | Generic |
 
   @ignore
   @21-4

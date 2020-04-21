@@ -472,7 +472,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private void findUnlockedAlertWithAssignToMe() {
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
-            if (isAlertUnlocked(tableRows.get(i)) & !isAlertAssigned(tableRows.get(i))) {
+            if (isAlertUnlocked(tableRows.get(i)) & canAlertBeAssignedToMe(tableRows.get(i))) {
                 tableRows.get(i).findElement(By.xpath(".//td[7]/a")).click();
                 break;
             }
@@ -483,6 +483,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 i = 0;
             }
         }
+    }
+
+    private boolean canAlertBeAssignedToMe(WebElement row) {
+        return row.findElement(By.xpath(".//td[7]")).getText().matches("Assign to me");
     }
 
     private boolean isAlertAssigned(WebElement row) {
