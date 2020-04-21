@@ -92,16 +92,18 @@ Feature: 4 Manually create an alert
     When I provide and submit following values on Create Alert screen:
       | field             | value                     |
       | Description       | [AUTOTEST] Testing        |
-      | Type/Sub-Type     | Filtering Transactions    |
+      | Type/Sub-Type     | AML                       |
       | Organization Unit | Nordea Bank Denmark - CBB |
+      | Alert Reason      | Money Laundering          |
       | Score             | 120                       |
     And I note down opened alertID
-    And I go to EIM: screen by clicking on "Link To Existing Case" button
+    And I go to EIM: screen by clicking on "Link to Existing Case" button
     And I search for cases with following data on Eim Search Cases screen:
       | field         | value                  |
       | Type/Sub-Type | Filtering Transactions |
     And I select first case and save it's identifier on Eim Search Cases screen
-    And I populate mandatory fields on Action Comment Section with "Stay" option and click Save button
-    Then I can see selected case identifier on Alert Details screen
-    And I see alert in status "linked" on Alert Details screen
+    And I get case name by case identifier from Database
+    And I add comment in Action Comment Section and click Save button
+    Then I can see selected case name on Manual Alert Details screen
+    And I see alert in status "Linked" on Alert Details screen
 

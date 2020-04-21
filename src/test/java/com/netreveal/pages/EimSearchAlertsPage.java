@@ -24,7 +24,7 @@ public class EimSearchAlertsPage extends CommonNetRevealPage<EimSearchAlertsPage
         searchButton.click();
     }
 
-    public void selectFirstAlertAndSaveItsName() {
+    public void selectFirstAlertAndSaveItsId() {
         waits.waitForElementToBeClickable(By.xpath("(//td[contains(@class, 'SELECT_ALERT')])[1]//a"));
         WebElement alertLink = driver.findElement(By.xpath("(//td[contains(@class, 'SELECT_ALERT')])[1]//a"));
         saveAlertId(alertLink.getText());

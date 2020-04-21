@@ -71,6 +71,7 @@ public class StepDefs {
     private CreateCasePage createCasePage;
     private MyActiveCasesPage myActiveCasesPage;
     private EimSearchAlertsPage eimSearchAlertsPage;
+    private EimSearchCasesPage eimSearchCasesPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -286,6 +287,7 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
         createAlertPage.fillCreateAlertWorkflowFields(simpleSupport.getCreateAlert());
     }
@@ -673,6 +675,7 @@ public class StepDefs {
 
     @When("^I go to EIM: screen by clicking on \"(.*)\" button$")
     public void iGoToEIMScreenByClickingOnButton(String button) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.clickKeyActionButton(button);
     }
 
@@ -833,6 +836,7 @@ public class StepDefs {
 
     @When("^I note down opened alertID$")
     public void iNoteDownOpenedAlertID() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.saveAlertsId();
     }
 
@@ -1156,7 +1160,7 @@ public class StepDefs {
     @When("^I select first alert and save it's identifier on Eim Search Alerts screen$")
     public void iSelectFirstAlertAndSaveItSIdentifierOnEimSearchAlertsScreen() {
         eimSearchAlertsPage = EimSearchAlertsPage.initEimSearchAlertsPage();
-        eimSearchAlertsPage.selectFirstAlertAndSaveItsName();
+        eimSearchAlertsPage.selectFirstAlertAndSaveItsId();
     }
 
     @Then("^I can see selected alert in Current Alerts tab on Case Details screen$")
@@ -1164,5 +1168,34 @@ public class StepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
         assertThat(caseDetailsPage.isAlertInCurrentAlerts(scenarioDataContainer.getValue(alertId))).isTrue();
+    }
+
+    @When("^I search for cases with following data on Eim Search Cases screen:$")
+    public void iSearchForCasesWithFollowingDataOnEimSearchCasesScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchCases(dataTable.asMaps(String.class, String.class));
+        eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
+        eimSearchCasesPage.fillSearchForCase(simpleSupport.getEimSearchCases());
+    }
+
+    @When("^I select first case and save it's identifier on Eim Search Cases screen$")
+    public void iSelectFirstCaseAndSaveItSIdentifierOnEimSearchCasesScreen() {
+        eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
+        eimSearchCasesPage.selectFirstCaseAndSaveItsId();
+    }
+
+    @Then("^I can see selected case name on Manual Alert Details screen$")
+    public void iCanSeeSelectedCaseNameOnManualAlertDetailsScreen() throws Exception {
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsAmlManualPage.getCaseNameText()).isEqualTo(ScenarioDataContainer.getInstance()
+                .getValue(caseName));
+    }
+
+    @When("^I get case name by case identifier from Database$")
+    public void iGetCaseNameByCaseIdentifierFromDatabase() throws Exception {
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        Queries queries = new Queries();
+        String caseNameStr = queries.getCaseNameById(scenarioDataContainer.getValue(caseId));
+        ScenarioDataContainer.getInstance().putValue(caseName, caseNameStr);
     }
 }

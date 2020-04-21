@@ -19,6 +19,7 @@ public class SimpleSupport {
     private CreateAlert createAlert;
     private CreateCase createCase;
     private EimSearchAlerts eimSearchAlerts;
+    private EimSearchCases eimSearchCases;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -136,6 +137,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             eimSearchAlerts.setValues(field, value);
+        }
+    }
+
+    public EimSearchCases getEimSearchCases() {
+        return eimSearchCases;
+    }
+
+    public void setEimSearchCases(List<Map<String, String>> list) {
+        eimSearchCases = new EimSearchCases();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchCases.setValues(field, value);
         }
     }
 
