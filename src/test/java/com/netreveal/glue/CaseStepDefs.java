@@ -9,14 +9,6 @@ import static com.google.common.truth.Truth.assertThat;
 public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
 
-
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
-            + "Case Details Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCaseDetailsPage(String option) {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -98,15 +90,6 @@ public class CaseStepDefs {
         caseDetailsPage.clickCurrentAlertButton();
     }
 
-    @When("^I link an Alert to Current Case on Case Details Page$")
-    public void iLinkAnAlertToCurrentCaseOnCaseDetailsPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickLinkAlertToCurrentCaseButton();
-        caseDetailsPage.fillSearchAlertIdField("%A%");
-        caseDetailsPage.clickSearch();
-        caseDetailsPage.selectFirstAvailableAlert();
-    }
-
     @When("^I link a specific Alert to Current Case on Case Details Page - Mass Action$")
     public void iLinkASpecificAlertToCurrentCaseOnCaseDetailsPageMassAction() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -152,12 +135,6 @@ public class CaseStepDefs {
     public void iSelectTheFirstAvailableAlertOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectFirstAvailableAlertinRelatedAlertTab();
-    }
-
-    @When("^I navigate to Related Cases tab on Case Details Page$")
-    public void iNavigateToRelatedCasesTabOnCaseDetailsPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickOnRelatedCasesTab();
     }
 
     @When("^I navigate to Related Alerts tab on Case Details Page$")
