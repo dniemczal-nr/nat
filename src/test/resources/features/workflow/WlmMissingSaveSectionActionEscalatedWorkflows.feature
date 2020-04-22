@@ -58,7 +58,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     | Escalated           | Close              | Close          | Get next alert     | Escalated   |
     | Escalated           | Whitelist          | Close          | Stay on this alert | Closed L2   |
 
-  @AXAGC-617v2
+  @AXAGC-617v2v3
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -77,11 +77,6 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I enter a comment "Auto Test" and submit on Action Comment section
     And I enter a comment "Auto Test" and submit on Action Comment section
-    And I enter a comment "Auto Test" and submit on Action Comment section
-    Then I select action "<actionOnSave>" on save on Select Reason and Comment page
-    When I click Save button on Select Reason and Comment page
-    Then I assert that the screen ID of the page contains: "WLM__SelectReasonCommentFlags"
-    When I click Save button on Select Reason and Comment page
     Then I assert that the screen ID of the page contains: "EIM__SearchCaseForLinking_ToAlert"
     When I provide and submit a search criteria on Search Case page:
       | field           | value |
