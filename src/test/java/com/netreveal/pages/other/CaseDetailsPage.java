@@ -123,7 +123,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCorrectIconPresent(String iconName) {
-        if (iconName.equals("Link selected alert(s) to the current case")){
+        if (iconName.equals("Link selected alert(s) to the current case")) {
             iconName = "link Alert to current Case";
         }
         String path = "//img[contains(@alt,'" + iconName + "')]";

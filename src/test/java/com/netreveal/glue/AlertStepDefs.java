@@ -2,8 +2,8 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
-import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -34,15 +34,6 @@ public class AlertStepDefs {
     public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifier() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAlertIdentifierClickable()).isFalse();
-    }
-
-    @When("^I select first alert and choose icon Close as Non Suspicious \\(Mass Action\\)$")
-    public void iSelectFirstAlertAndChooseIconCloseAsNonSuspiciousMassAction() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.chooseFirstAlertCheckBox();
-        alertDetailsManualPage.closeAlertAsNonSuspicious();
-        alertDetailsManualPage.fillCloseAsNonSuspiciousCommentSecion();
-        alertDetailsManualPage.clickSaveForCloseAsNonSuspicious();
     }
 
     @When("^I open AML Alerts Tab on Alert Details Page$")
@@ -79,7 +70,7 @@ public class AlertStepDefs {
     public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTab() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.chooseFirstAlertCheckBox();
-        alertDetailsManualPage.assignAlertByClickinIcon();
+        alertDetailsManualPage.assignAlertByClickAssignIcon();
     }
 
     @Then("^I assert that Alert is assigned to \"(.*)\"$")

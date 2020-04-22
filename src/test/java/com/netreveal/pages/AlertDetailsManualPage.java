@@ -4,197 +4,104 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 import java.sql.Timestamp;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
-    @FindBy(xpath = "//div[contains(@class, 'success')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
-    @FindBy(id = "AML__ManualAlertDetails_v32__ORGUNIT_ID")
-    private WebElement organizationUnitDropDown;
-
-    @FindBy(id = "EIM_AlertKeyActiontab")
+    @FindBy(xpath = "//a[contains(@id,'AlertKeyActiontab')]")
     private WebElement alertStatus;
 
-    @FindBy(xpath = "//input[@name = \"ALERT_IDENTIFIER\"]")
+    @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
-    @FindBy(xpath = "//span[@id=\"AML__uAssingAlert(Triage)_spanicon\"]")
+    @FindBy(xpath = "//span[contains(@id,'AssingAlert')]")
     private WebElement firstAction;
-
-    @FindBy(xpath = "//span[contains(text(),'To be Escalated to Case')]")
-    private WebElement toBeEscalatedToCase;
-
-    @FindBy(id = "AML__uLinkAlertToNewCaseFromToBeEscalatedToCase_spanicon")
-    private WebElement linkToNewCase;
-
-    @FindBy(id = "AML__uLinkAlerttoExistingCaseFromToBeEscalatedToCase_spanicon")
-    private WebElement linkToExistingCase;
-
-    @FindBy(id = "AML__uLinkAlerttoCurrentCaseFromToBeEscalatedToCase_spanicon")
-    private WebElement linkToCurrentCase;
 
     @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
     private WebElement closeAsNonSuspicious;
 
-    @FindBy(xpath = "//span[contains(text(),'Reopen')]")
-    private WebElement reopen;
-
-    @FindBy(xpath = "//span[contains(text(),'Unlink')]")
-    private WebElement unlink;
-
-    @FindBy(xpath = "//span[contains(text(),'Assign')]")
-    private WebElement assign;
-
-    @FindBy(xpath = "//span[contains(text(),'Close')]")
-    private WebElement close;
-
-    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30_dd_icon")
-    private WebElement entitiesButton;
-
-    @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities_CardsEIM_"
-            + "AlertDetailsAssembleViewCaseInformation_Entities30_spanicon")
-    private WebElement cardsTab;
-
-    @FindBy(xpath = "//span[@id='EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Entities30"
-            + "_spanicon']/img[@alt='Alerts, Accounts, Cards and Transactions']")
+    @FindBy(xpath = "//span[contains(@id,'AlertDetailsAssembleViewCaseInformation_Entities')]/img")
     private WebElement entitiesOverlap;
 
-    @FindBy(xpath = "//a[@id='EIM_AlertCardstab']")
+    @FindBy(xpath = "//a[contains(@id,'AlertCardstab')]")
     private WebElement cardEntitiesOverlap;
 
-    @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert_1__EIM_Comment_2")
-    private WebElement commentFieldToBeEscalatedToCase;
-
-    @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert_LinkAlToCase_1__EIM_Comment_3")
-    private WebElement commentFieldLinkToNewExistingCase;
-
-    @FindBy(xpath = "//textarea[contains(@id,'EIM_ReasonAndCommentEdit')]")
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentFields;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert_1__EIM__GetNextAlert_1__1")
+    @FindBy(xpath = "//input[contains(@id,'LinkAlertToCase_1__2')]")
     private WebElement stayOnThisAlertCheckBox;
 
-    @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert_LinkAlToCase_1__EIM__GetNextAlert_LinkAlertToCase_1__0")
+    @FindBy(xpath = "//input[contains(@id,'LinkAlertToCase_1__0')]")
     private WebElement goToCaseDetailsCheckBox;
 
-    @FindBy(id = "EIM_ReasonAndCommentEdit_GetNextAlert_LinkAlToCase_1__EIM__GetNextAlert_LinkAlertToCase_1__1")
+    @FindBy(xpath = "//input[contains(@id,'LinkAlertToCase_1__1')]")
     private WebElement getNextAlertCheckBox;
 
-    @FindBy(id = "EIM_AlertCardsEIM_LinkCardToAlert2_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]")
     private WebElement linkCardToNewAlertButton;
 
-    @FindBy(xpath = "//input[contains(@id,'SearchCard')]")
+    @FindBy(xpath = "//input[contains(@name,'CARD_HOLDER_NAME')]")
     private WebElement searchCardName;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CARD')]/a)[1]")
-    private WebElement firtAvailableCard;
+    private WebElement firstAvailableCard;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CARD_NUMBER')]/a)[1]")
     private WebElement cardIdentifier;
 
-    @FindBy(id = "EIM_EntityDetails_ToolbarEIM_Toolbar_Item_GoToAlertDetails110_spanicon")
-    private WebElement alertDetailPageButton;
-
-    @FindBy(xpath = "//a[contains(text(),'Linked')]")
-    private WebElement keyActionLinked;
-
-    @FindBy(xpath = "//a[contains(text(),'To be Escalated to Case')]")
-    private WebElement keyActionToBeEscalatedToCase;
-
-    @FindBy(xpath = "//a[contains(text(),'Closed Non Suspicious')]")
-    private WebElement keyActionClosedNonSuspicious;
-
-    @FindBy(xpath = "//a[contains(text(),'New')]")
-    private WebElement keyActionNew;
-
-    @FindBy(xpath = "//a[contains(text(),'Assigned')]")
-    private WebElement keyActionAssigned;
-
-    @FindBy(id = "AML__uLinkAlertToNewCaseFromToBeEscalatedToCase_spanicon")
-    private WebElement linkToNewExistingCaseButton;
-
-    @FindBy(id = "AML__uLinkAlerttoCurrentCaseFromToBeEscalatedToCase_spanicon")
-    private WebElement linkToCurrentCaseButton;
-
-    @FindBy(id = "AML__uReopenToBeEscalatedToCase_spanicon")
-    private WebElement reopenButton;
-
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement manualAlertDetails;
 
-    @FindBy(xpath = "//div[@class=\"warning\"]")
+    @FindBy(xpath = "//div[contains(@class,'warning')]")
     private WebElement warning;
 
-    @FindBy(xpath = "(//input[@name='checkedRow3749'])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
     private WebElement firstCheckboxButton;
-
-    @FindBy(xpath = "(//input[@name='checkedRow3191'])[1]")
-    private WebElement firstCheckboxButtonOnOpenAmlAlertsSection;
-
-    @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLAlertsCloseAsNonSuspiciousAML_OpenAMLALertsKey"
-            + "Actions10_spanicon")
-    private WebElement closeAsNonSuspiciousTab;
 
     private static final String sKeyActionTabIdString = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLALertsKey"
             + "Actions100_dd_icon";
     @FindBy(id = sKeyActionTabIdString)
     private WebElement keyActionTab;
 
-    @FindBy(id = "AML__CloseAsNonSuspiciousPopUp__AML_Comment_v45")
-    private WebElement closeAsNonSuspiciousCommentField;
-
-    @FindBy(id = "AML__CloseAsNonSuspiciousPopUpAML__CloseAsNonSuspiciousSave10_spanicon")
-    private WebElement saveForCloseAsNonSuspicious;
-
-    @FindBy(id = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
-    private WebElement firstAlert;
-
-    @FindBy(xpath = "(//ul[@id=\"ui-id-2\"]/li[@class=\"ui-menu-item\"]/a[contains(text(),'New')]")
-    private WebElement statusNewFromListExpander;
-
-    @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45tab")
+    @FindBy(xpath = "//a[contains(@id,'AMLOpen')]")
     private WebElement openAmlAlertsTab;
 
-    @FindBy(xpath = "//span[@class='pairRight fieldspan_EIM_searchEIMUser_userName_8 ']"
-            + "/input[@id='EIM_searchEIMUser_8__EIM_searchEIMUser_userName_8']")
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement groupNameField;
 
-    @FindBy(xpath = "//td[@class=\"cell_EIM_AlertUserNameResults_1\"]/a")
-    private WebElement groupNameButton;
+    @FindBy(xpath = "(//td[contains(@class,'NameResults')]/a)[1]")
+    private WebElement firstGroupNameButton;
 
-    @FindBy(id = "AML_AlertsDetails_AMLOpenForCust_v45EIM_AssignAlert_AssignToMeAlert80_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement assignIcon;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
 
-    @FindBy(xpath = "//span[@class=\"pairLeft captionspan_AML__AssignedTo_RO_v32\"]"
-            + "/label[contains(text(),'Assigned To:')]")
+    @FindBy(xpath = "//label[contains(text(),'Assigned To:')]")
     private WebElement assignedToText;
 
-    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_AML__AssignedTo_RO_v32 \"]/text")
-    private WebElement assignment;
-
-    @FindBy(xpath = "//img[@class=\"SectionDivider\"]")
+    @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]/img")
     private WebElement peopleAndDatesSection;
 
-    @FindBy(xpath = "//textarea[@id=\"AML__ManualAlertDetails_v32__AML__AlertDescription_Edit_v32\"]")
+    @FindBy(xpath = "//textarea[contains(@id,'Description')]")
     private WebElement descriptionField;
 
-    @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'AlertUpdateSave')]")
     private WebElement updateAlertDetailsButton;
 
-    @FindBy(xpath = "//img[@alt='Back ']")
+    @FindBy(xpath = "//img[contains(@alt,'Back')]")
     private WebElement backButton;
 
     @FindBy(xpath = "//span[contains(@id,'AlertTasks_NewTask')]")
@@ -265,16 +172,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return successLabel.getText().contains(succesLabelCorrect);
     }
 
-    public boolean isOrgUnitOptionPresent(String option) {
-        Select orgUnitDropDown = new Select(organizationUnitDropDown);
-        try {
-            orgUnitDropDown.selectByVisibleText(option);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
     public boolean isThereStatus(String status) {
         return alertStatus.getText().contains(status);
     }
@@ -289,45 +186,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(backButton);
     }
 
-    /**
-     *
-     */
     public void selectAlertAction(String action) {
-        switch (action.toLowerCase()) {
-            case "to be escalated to case":
-                waits.waitForElementToBeClickableAndClick(toBeEscalatedToCase);
-                break;
-            case "link to new case":
-                waits.waitForElementToBeClickableAndClick(linkToNewCase);
-                break;
-            case "link to existing case":
-                waits.waitForElementToBeClickableAndClick(linkToExistingCase);
-                break;
-            case "link to current case":
-                waits.waitForElementToBeClickableAndClick(linkToCurrentCase);
-                break;
-            case "close as non suspicious":
-                waits.waitForElementToBeClickableAndClick(closeAsNonSuspicious);
-                break;
-            case "reopen":
-                waits.waitForElementToBeClickableAndClick(reopen);
-                break;
-            case "unlink":
-                waits.waitForElementToBeClickableAndClick(unlink);
-                break;
-            case "assign":
-                waits.waitForElementToBeClickableAndClick(assign);
-                break;
-            case "close":
-                if (utils.isElementPresent(firstAction)) {
-                    keyAction(close);
-                } else {
-                    waits.waitForElementToBeClickableAndClick(close);
-                }
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
+        String path = "//span[contains(text(),'" + action + "')]";
+        if (utils.isElementPresent(firstAction)) {
+            keyAction((WebElement) By.xpath(path));
+        } else {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
         }
     }
 
@@ -347,17 +211,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(cardEntitiesOverlap);
     }
 
-    private void selectOverlapFromEntitiesTab(WebElement action) {
-        waits.waitForElementToBeClickable(entitiesButton);
-        new Actions(driver)
-                .moveToElement(entitiesButton)
-                .pause(3000)
-                .moveToElement(action)
-                .click(action)
-                .build()
-                .perform();
-    }
-
     public void fillCommentField() {
         commentFields.sendKeys("BEAST comment");
     }
@@ -369,7 +222,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void fillSearchCaseNameField(String name) {
         searchCardName.clear();
         searchCardName.sendKeys(name);
-
     }
 
     public void clickSearch() {
@@ -377,16 +229,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectFirstAvailableCard() {
-        waits.waitForElementToBeClickableAndClick(firtAvailableCard);
+        waits.waitForElementToBeClickableAndClick(firstAvailableCard);
     }
 
     public void getCardId() {
         String cardId = cardIdentifier.getText();
         scenarioDataContainer.putValue("cardId", cardId);
-    }
-
-    public void goBackToMainAletsDetailsPage() {
-        waits.waitForElementToBeClickableAndClick(alertDetailPageButton);
     }
 
     public void chooseCheckbox(String checkbox) {
@@ -410,66 +258,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isCorrectStatusPresent(String status) {
-        switch (status.toLowerCase()) {
-            case "linked":
-                if (keyActionLinked.getText().equals("Linked: Key Actions")) {
-                    return true;
-                }
-                break;
-            case "to be escalated to case":
-                if (keyActionToBeEscalatedToCase.getText().equals("To be Escalated to Case: Key Actions")) {
-                    return true;
-                }
-                break;
-            case "closed non suspicious":
-                if (keyActionClosedNonSuspicious.getText().equals("Closed Non Suspicious: Key Actions")) {
-                    return true;
-                }
-                break;
-            case "new":
-                if (keyActionNew.getText().equals("New: Key Actions")) {
-                    return true;
-                }
-                break;
-            case "assigned":
-                if (keyActionAssigned.getText().equals("Assigned: Key Actions")) {
-                    return true;
-                }
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
-        }
-        return false;
+        String path = "//a[contains(text(),'" + status + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public boolean isCorrectButtonPresent(String action) {
-        switch (action.toLowerCase()) {
-            case "link to new case":
-            case "link to existing case":
-                if (utils.isElementPresent(linkToNewExistingCaseButton)) {
-                    return true;
-                }
-                break;
-            case "link to current case":
-                if (utils.isElementPresent(linkToCurrentCaseButton)) {
-                    return true;
-                }
-                break;
-            case "reopen":
-                if (utils.isElementPresent(reopenButton)) {
-                    return true;
-                }
-                break;
-            case "close as non suspicious":
-                if (utils.isElementPresent(closeAsNonSuspicious)) {
-                    return true;
-                }
-                break;
-            default:
-                System.out.println("Action not found");
-        }
-        return false;
+        String path = "//span[contains(text(),'" + action + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void manualAlertDetailsClick() {
@@ -480,34 +275,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(warning);
     }
 
-    public void closeAlertAsNonSuspicious() {
-        selectOverlapFromKeyActionTab(closeAsNonSuspiciousTab);
-    }
-
     private void selectOverlapFromKeyActionTab(WebElement action) {
         waits.waitForElementToBeClickable(keyActionTab);
         new Actions(driver)
                 .moveToElement(driver.findElement(By.id(sKeyActionTabIdString)))
                 .click(action)
                 .build().perform();
-    }
-
-    public void fillCloseAsNonSuspiciousCommentSecion() {
-        waits.waitForElementVisibility(closeAsNonSuspiciousCommentField);
-        closeAsNonSuspiciousCommentField.sendKeys("BEAST comment");
-    }
-
-    public void clickSaveForCloseAsNonSuspicious() {
-        waits.waitForElementToBeClickableAndClick(saveForCloseAsNonSuspicious);
-    }
-
-    public void getAlertIdAlertIdentifier() {
-        String alertId = firstAlert.getText();
-        scenarioDataContainer.putValue("alertId", alertId);
-    }
-
-    public void selectStatusNewFromStaustList() {
-        waits.waitForElementToBeClickableAndClick(statusNewFromListExpander);
     }
 
     public void clickOpenAmlAlertsTab() {
@@ -532,14 +305,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         groupNameField.clear();
         groupNameField.sendKeys(name);
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(groupNameButton);
+        waits.waitForElementToBeClickableAndClick(firstGroupNameButton);
     }
 
     public void chooseFirstAlertCheckBox() {
-        waits.waitForElementToBeClickableAndClick(firstCheckboxButtonOnOpenAmlAlertsSection);
+        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
     }
 
-    public void assignAlertByClickinIcon() {
+    public void assignAlertByClickAssignIcon() {
         waits.waitForElementToBeClickableAndClick(assignIcon);
     }
 
@@ -602,9 +375,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void navigateToTab(String tabName) {
-        if ( tabName.equals("Task") || tabName.equals("Tasks") ) {
+        if (tabName.equals("Task") || tabName.equals("Tasks")) {
             tabName = "Work10";
-        } else if ( tabName.equals("Alert Details") ) {
+        } else if (tabName.equals("Alert Details")) {
             tabName = "Summary";
         }
         String path = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'" + tabName + "')]";

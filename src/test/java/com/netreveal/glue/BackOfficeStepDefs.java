@@ -2,13 +2,9 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CardsPage;
-import com.netreveal.pages.menuItems.backOffice.subjects.CounterpartiesPage;
-import com.netreveal.pages.menuItems.backOffice.subjects.CounterpartsFSGs;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
-import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.other.AccountDetailsPage;
 import com.netreveal.pages.other.CustomerDetailsPage;
-import com.netreveal.support.SimpleSupport;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
