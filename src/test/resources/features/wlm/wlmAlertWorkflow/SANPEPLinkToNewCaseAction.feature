@@ -1,8 +1,10 @@
 @NetRevealAxaUs
-@WLMSANPEPAlertWorkflowSingleAction
-@WLMSANPEPAlertWorkflowLinkToNewCase
+@Wlm
+@WlmSingleAction
+@WlmAlertWorkflow
+@WlmAlertWorkflowLinkToNewCase
 
-Feature: WLM SAN & PEP Alert Workflow Single Action
+Feature: WLM SAN & PEP Alert Workflow Link to New Case Action
   As a WLM User
   I want to be able to perform the Single workflow action on Sanctions & PEP Alerts
   So that this will allows me to move the alert to the expected status
