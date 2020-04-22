@@ -10,7 +10,7 @@
 @TestCaseId:TESTAUTOAI-380
 @AXAGC-617
 
-Feature: As admin I want to check if an action on Save section is not missing
+Feature: As admin I want to check if an action on Save section is not missing for Referred Status
 
   Background:
     Given I open NetReveal Environment
@@ -88,6 +88,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I enter a comment "Auto Test" and submit on Action Comment section
     And I enter a comment "Auto Test" and submit on Action Comment section
+    And I enter a comment "Auto Test" and submit on Action Comment section
     Then I select action "<actionOnSave>" on save on Select Reason and Comment page
     When I click Save button on Select Reason and Comment page
     Then I assert that the screen ID of the page contains: "WLM__SelectReasonCommentFlags"
@@ -127,6 +128,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I enter a comment "Auto Test" and submit on Action Comment section
+    And I enter a comment "Auto Test" and submit on Action Comment section
     And I enter a comment "Auto Test" and submit on Action Comment section
     Then I select action "<actionOnSave>" on save on Select Reason and Comment page
     When I click Save button on Select Reason and Comment page
@@ -168,6 +170,7 @@ Feature: As admin I want to check if an action on Save section is not missing
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I enter a comment "Auto Test" and submit on Action Comment section
+    And I enter a comment "Auto Test" and submit on Action Comment section
     And I enter a comment "Auto Test" and submit on Action Comment section
     Then I select action "<actionOnSave>" on save on Select Reason and Comment page
     When I click Save button on Select Reason and Comment page
