@@ -1,6 +1,8 @@
 @NetRevealAxaUs
-@WLMSANPEPAlertWorkflowMassAction
-@WLMSANPEPAlertWorkflowAssign
+@Wlm
+@WlmMassAction
+@WlmAlertWorkflow
+@WlmAlertWorkflowAssign
 
 Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
   As a WLM User
@@ -10,7 +12,8 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM SAN & PEP Alert Workflow Mass Action=ASSIGN; TC-441182
+    @TC467172
+  Scenario Outline: WLM SAN & PEP Alert Workflow Mass Action=ASSIGN; TC-467172
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
