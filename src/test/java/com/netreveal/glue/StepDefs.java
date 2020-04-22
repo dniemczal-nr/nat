@@ -10,10 +10,7 @@ import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
 import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
-import com.netreveal.support.DatabaseOperations;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.User;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import com.netreveal.support.stepDefsHelpers.LoginHelper;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -40,6 +37,7 @@ public class StepDefs {
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private CaseDetailsPage caseDetailsPage;
+    private CaseAuditLogPage caseAuditLogPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CorporateCustomerSummaryPage corporateCustomerSummaryPage;
     private CreateAlertPage createAlertPage;
@@ -817,7 +815,14 @@ public class StepDefs {
 
     @Then("^I assert that status of the case is \"(.*)\" on WLM Case Details page$")
     public void iAssertThatStatusOfTheCaseIsOnWlmCaseDetailsPage(String expectedCaseStatus) {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
         assertThat(wlmCaseDetailsPage.getCaseStatus()).isEqualTo(expectedCaseStatus);
+    }
+
+    @Then("^I assert that assignee of the case is \"(.*)\" on WLM Case Details page$")
+    public void iAssertThatAssigneeOfTheCaseIsOnWlmCaseDetailsPage(String expectedCaseStatus) {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        assertThat(wlmCaseDetailsPage.getCaseOwner()).isEqualTo(expectedCaseStatus);
     }
 
     @Then("^I assert that Reason dropdown contains only following options on Select Reason and Comment page:$")
@@ -839,6 +844,12 @@ public class StepDefs {
         wlmAlertDetailsPage.clickAuditButton();
     }
 
+    @When("^I click Audit button on WLM Case Details Page$")
+    public void iClickAuditButtonOnWlmCaseDetailsPage() {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        wlmCaseDetailsPage.clickAuditButton();
+    }
+
     @When("^I provide and submit a search criteria on Alert Audit Log page:$")
     public void iProvideAndSubmitASearchCriteriaOnAlertAuditLogPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -847,6 +858,16 @@ public class StepDefs {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         alertAuditLogPage.fillAlertAuditLogFields(simpleSupport.getAlertAuditLog(), list);
         alertAuditLogPage.clickSearch();
+    }
+
+    @When("^I provide and submit a search criteria on WLM Case Audit Log page:$")
+    public void iProvideAndSubmitASearchCriteriaOnWlmCaseAuditLogPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCaseAuditLog(list);
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        caseAuditLogPage.fillCaseAuditLogFields(simpleSupport.getCaseAuditLog(), list);
+        caseAuditLogPage.clickSearch();
     }
 
     @When("^I am on Main Menu and I open menu item \"(.*)\" if \"(.*)\" subscribe to queues$")
@@ -884,6 +905,14 @@ public class StepDefs {
         alertAuditLogPage.returnAuditLogResultList(list);
         assertThat(alertAuditLogPage.returnAuditLogResultList(list))
                 .containsExactlyElementsIn(alertAuditLogPage.getUserExpectedValuesList(list));
+    }
+
+    @Then("^Subject Case Audit Log Table shows values as follows in Audit Log:$")
+    public void subjectCaseAuditLogTableShowsValuesAsFollowsInAuditLog(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        assertThat(caseAuditLogPage.returnAuditLogResultList(list))
+                .containsExactlyElementsIn(caseAuditLogPage.getUserExpectedValuesList(list));
     }
 
     @Then("^I assert that Reason dropdown has at least following options on Select Reason and Comment page:$")
