@@ -29,6 +29,6 @@ public class UserListPage extends CommonNetRevealPage<UserListPage> {
 
     private void processingWait() {
         By xpath = By.xpath("//div[contains(@id, 'interactiveListTable_processing')]");
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(xpath));
+        wait.until(ExpectedConditions.attributeContains(xpath, "style", "display: none"));
     }
 }

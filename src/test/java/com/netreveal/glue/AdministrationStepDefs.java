@@ -124,8 +124,10 @@ public class AdministrationStepDefs {
 
     @When("^I assert that priorities are set correctly on Manage Subscribers page$")
     public void iAssertThatPrioritiesAreSetCorrectlyOnManageSubscribersPage() {
-        assertThat(manageSubscribersPage.getExpectedQueuesAndPrioritiesMap(
-                simpleSupport.getUser().getUsername())).isEqualTo(
-                manageSubscribersPage.getQueuesAndPrioritiesMap());
+        if (!manageSubscribersPage.getExpectedQueuesAndPrioritiesMap(simpleSupport.getUser().getUsername()).isEmpty()) {
+            assertThat(manageSubscribersPage.getExpectedQueuesAndPrioritiesMap(
+                    simpleSupport.getUser().getUsername())).isEqualTo(
+                    manageSubscribersPage.getQueuesAndPrioritiesMap());
+        }
     }
 }
