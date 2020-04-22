@@ -1,4 +1,4 @@
-ńcan#mvn clean verify -Dtags="@33" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@33" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 
 @33
@@ -11,6 +11,7 @@ Feature: Users Groups
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @33-1
   @NetRevealSanity
   @Authentication
   @CreateGroup
@@ -24,11 +25,7 @@ Feature: Users Groups
       | field       | value                |
       | Name        | Test User Group 33-1 |
       | Description | test                 |
-    Then I see success message "CFG-10058 - Action completed successfully."
-    When I am on Main Menu
-    And I open menu item: "Menu->Administration->Authentication->Groups"
-    And I open group with name "" on Groups screen
-    And I open "" tab on Groups screen
-    And I add user "" to group
-    Then I see user "" in Member Of list
+    And I click on link with text: "Group Members"
+    And I add user "wlminvestigator" to group on Group Details screen
+    Then I see user "wlminvestigator" in Member Of list
 

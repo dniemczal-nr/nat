@@ -6,10 +6,7 @@ import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
-import com.netreveal.pages.menuItems.administration.CreateUserPage;
-import com.netreveal.pages.menuItems.administration.ManageSubscribersPage;
-import com.netreveal.pages.menuItems.administration.RolesPage;
-import com.netreveal.pages.menuItems.administration.UserPage;
+import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.groupWork.*;
@@ -75,8 +72,10 @@ public class StepDefs {
     private EimSearchCasesPage eimSearchCasesPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private RolesPage rolesPage;
-    private UserRoleDetails userRoleDetails;
+    private UserRoleDetailsPage userRoleDetailsPage;
     private ChangePasswordPage changePasswordPage;
+    private CreateGroupsPage createGroupsPage;
+    private UserGroupDetailsPage userGroupDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1246,8 +1245,8 @@ public class StepDefs {
 
     @When("^I click Roles icon on Roles Details screen$")
     public void iClickRolesIconOnRolesDetailsScreen() {
-        userRoleDetails = UserRoleDetails.initUserRoleDetails();
-        userRoleDetails.backToRolesPage();
+        userRoleDetailsPage = UserRoleDetailsPage.initUserRoleDetailsPage();
+        userRoleDetailsPage.backToRolesPage();
     }
 
     @Then("^I see that role with name \"(.*)\" is disabled$")
@@ -1256,8 +1255,8 @@ public class StepDefs {
         assertThat(rolesPage.isRoleDisabled(roleName)).isTrue();
     }
 
-    @When("^I add user to \"(.*)\" group$")
-    public void iAddUserToGroup(String groupName) {
+    @When("^I add user to \"(.*)\" group on User Details screen")
+    public void iAddUserToGroupOnUserDetailsScreen(String groupName) {
         userDetailPage = UserDetailPage.initUserDetailPage();
         userDetailPage.addToGroup(groupName);
     }
@@ -1276,5 +1275,25 @@ public class StepDefs {
         changePasswordPage = ChangePasswordPage.initChangePasswordPage();
         changePasswordPage.changePassword(user.getPassword(), newPassword);
         user.setValues("Password", newPassword);
+    }
+
+    @When("^I create a new user group with following data:$")
+    public void iCreateANewUserGroupWithFollowingData(DataTable dataTable) {
+        createGroupsPage = CreateGroupsPage.initCreateGroupsPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUserGroup(dataTable.asMaps(String.class, String.class));
+        createGroupsPage.createGroup(simpleSupport.getUserGroup());
+    }
+
+    @When("^I add user \"(.*)\" to group on Group Details screen$")
+    public void iAddUserToGroupOnGroupDetailsScreen(String userName) {
+        userGroupDetailsPage = UserGroupDetailsPage.initUserGroupDetailsPage();
+        userGroupDetailsPage.addUserToGroup(userName);
+    }
+
+    @Then("^I see user \"(.*)\" in Member Of list$")
+    public void iSeeUserInMemberOfList(String userName) {
+        userGroupDetailsPage = UserGroupDetailsPage.initUserGroupDetailsPage();
+        assertThat(userGroupDetailsPage.getMembersOfGroup()).contains(userName);
     }
 }

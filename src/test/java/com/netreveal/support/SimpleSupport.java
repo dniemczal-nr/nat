@@ -21,6 +21,7 @@ public class SimpleSupport {
     private EimSearchAlerts eimSearchAlerts;
     private EimSearchCases eimSearchCases;
     private UserRole userRole;
+    private UserGroup userGroup;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -164,6 +165,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             userRole.setValues(field, value);
+        }
+    }
+
+    public UserGroup getUserGroup() {
+        return userGroup;
+    }
+
+    public void setUserGroup(List<Map<String, String>> list) {
+        userGroup = new UserGroup();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            userGroup.setValues(field, value);
         }
     }
 

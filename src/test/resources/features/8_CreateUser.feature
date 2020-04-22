@@ -60,7 +60,7 @@ Feature: 8 Create user
     And I save user details
     Then I see "CFG-10058 - Action completed successfully." success message
     When I click on link with text: "Groups"
-    And I add user to "System Administration Group" group
+    And I add user to "System Administration Group" group on User Details screen
     And I am on Main Menu
     And I log out
     And I log into application by saved credentials
