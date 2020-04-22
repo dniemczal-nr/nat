@@ -39,6 +39,7 @@ public class StepDefs {
     private AlertDetailsPage alertDetailsPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
+    private CaseAuditLogPage caseAuditLogPage;
     private CaseDetailsPage caseDetailsPage;
     private CddAlertDetailsPage cddAlertDetailsPage;
     private CddCaseDetailsPage cddCaseDetailsPage;
@@ -1273,5 +1274,25 @@ public class StepDefs {
     @When("^I click on Audit button on CDD Case Details page$")
     public void iClickOnAuditButtonOnCddCaseDetailsPage() {
         cddCaseDetailsPage.clickAuditButton();
+    }
+
+    @When("^I provide and submit a search criteria on Case Audit Log page:$")
+    public void iProvideAndSubmitASearchCriteriaOnCaseAuditLogPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCaseAuditLog(list);
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        caseAuditLogPage.fillCaseAuditLogFields(simpleSupport.getCaseAuditLog(), list);
+        caseAuditLogPage.clickSearch();
+    }
+
+    @Then("^I assert that elements are displayed on list table on Case Audit Log page:$")
+    public void iAssertThatElementsAreDisplayedOnListTableOnCaseAuditLogPage() {
+
+    }
+
+    @When("^I click Case Details button on Case Audit Log page$")
+    public void iClickCaseDetailsButtonOnCaseAuditLogPage() {
+
     }
 }

@@ -1,7 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.AlertAuditLog;
+import com.netreveal.support.CaseAuditLog;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -46,10 +46,10 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
     @FindBy(xpath = "//td[@class = 'cell_EIM_AuditReason']")
     private List<WebElement> reasonAuditLogValues;
 
-    @FindBy(xpath = "//span[contains(text(), 'Alert Details')]")
-    private WebElement alertDetails;
+    @FindBy(xpath = "//span[contains(text(), 'Case Details')]")
+    private WebElement caseDetails;
 
-    public void fillAlertAuditLogFields(AlertAuditLog alertAuditLog, List<Map<String, String>> mapList) {
+    public void fillCaseAuditLogFields(CaseAuditLog caseAuditLog, List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -58,21 +58,21 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
                     case "Performed By":
                         waits.waitForElementVisibility(performedBy);
                         performedBy.clear();
-                        performedBy.sendKeys(alertAuditLog.getPerformedBy());
+                        performedBy.sendKeys(caseAuditLog.getPerformedBy());
                         break;
                     case "Performed Between From":
                         waits.waitForElementVisibility(performedFrom);
                         performedFrom.clear();
-                        performedFrom.sendKeys(alertAuditLog.getPerformedFrom());
+                        performedFrom.sendKeys(caseAuditLog.getPerformedFrom());
                         break;
                     case "Performed Between To":
                         waits.waitForElementVisibility(performedTo);
                         performedTo.clear();
-                        performedTo.sendKeys(alertAuditLog.getPerformedTo());
+                        performedTo.sendKeys(caseAuditLog.getPerformedTo());
                         break;
                     case "Action":
                         waits.waitForElementVisibility(actionDropdown);
-                        utils.selectElementByVisibleText(actionDropdown, alertAuditLog.getAction());
+                        utils.selectElementByVisibleText(actionDropdown, caseAuditLog.getAction());
                         break;
                     default:
                         break;
@@ -85,7 +85,7 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
-    public boolean hasAuditLogEntrySpecifiedData(AlertAuditLog alertAuditLog, List<Map<String, String>> mapList) {
+    public boolean hasAuditLogEntrySpecifiedData(CaseAuditLog caseAuditLog, List<Map<String, String>> mapList) {
         boolean flag = true;
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -93,22 +93,22 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
             if (value != null) {
                 switch (field) {
                     case "Action":
-                        flag &= utils.containsName(actionAuditLogValues, alertAuditLog.getAction());
+                        flag &= utils.containsName(actionAuditLogValues, caseAuditLog.getAction());
                         break;
                     case "Comment":
-                        flag &= utils.containsName(commentAuditLogValues, alertAuditLog.getComment());
+                        flag &= utils.containsName(commentAuditLogValues, caseAuditLog.getComment());
                         break;
                     case "Performed By":
-                        flag &= utils.containsName(performedByAuditLogValues, alertAuditLog.getPerformedBy());
+                        flag &= utils.containsName(performedByAuditLogValues, caseAuditLog.getPerformedBy());
                         break;
                     case "From Status":
-                        flag &= utils.containsName(fromStatusAuditLogValues, alertAuditLog.getFromStatus());
+                        flag &= utils.containsName(fromStatusAuditLogValues, caseAuditLog.getFromStatus());
                         break;
                     case "To Status":
-                        flag &= utils.containsName(toStatusAuditLogValues, alertAuditLog.getToStatus());
+                        flag &= utils.containsName(toStatusAuditLogValues, caseAuditLog.getToStatus());
                         break;
                     case "Reason":
-                        flag &= utils.containsName(reasonAuditLogValues, alertAuditLog.getReason());
+                        flag &= utils.containsName(reasonAuditLogValues, caseAuditLog.getReason());
                         break;
                     default:
                         flag = false;
@@ -119,7 +119,7 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
         return flag;
     }
 
-    public void clickAlertDetailsButton() {
-        waits.waitForElementToBeClickableAndClick(alertDetails);
+    public void clickCaseDetailsButton() {
+        waits.waitForElementToBeClickableAndClick(caseDetails);
     }
 }
