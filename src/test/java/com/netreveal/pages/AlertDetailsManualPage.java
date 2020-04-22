@@ -155,6 +155,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//th[contains(@class,'ASSOCIATED_PARTY_TYPE')]")
     private WebElement associatedPartyTypeColumn;
 
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_ALERT')]/a)[1]")
+    private WebElement firstAlertToSelect;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
@@ -486,6 +489,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectFirstAlertToSelect() {
+        waits.waitForElementToBeClickableAndClick(firstAlertToSelect);
+    }
+
+    public void getFirstSelectAlertId() {
+        String firstAlertId = firstAlertToSelect.getText().substring(7);
+        scenarioDataContainer.putValue("firstAlertId", firstAlertId);
+    }
+
+    public boolean isCorrectTaskLinked() {
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("firstAlertId") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 }
