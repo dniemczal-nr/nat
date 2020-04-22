@@ -382,10 +382,10 @@ public class MyWorkStepDefs {
         assertThat(weeklyViewPage.isCorrectDelegationPresent(user, baseUser)).isTrue();
     }
 
-    @When("^I delegate Overdue Task to \"(.*)\" for \"(.*)\"$")
-    public void iDelegateOverdueTaskToFor(String user, String baseUser) {
+    @When("^I delegate Overdue Task to \"(.*)\"$")
+    public void iDelegateOverdueTaskTo(String user) {
         overduePage = OverduePage.initMyTasksOverduePage();
-        overduePage.delegateTaskToUser(user, baseUser);
+        overduePage.delegateTaskToUser(user);
     }
 
     @Then("^I assert that Overdue task is delegate to \"(.*)\" for \"(.*)\"$")

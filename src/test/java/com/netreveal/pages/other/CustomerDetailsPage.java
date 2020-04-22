@@ -103,7 +103,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//select[contains(@id,'CUSTOMER_TYPE')]")
     private WebElement customerTypeDropdown;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
     @FindBy(xpath = "(//td[contains(@class,\"SELECT_CUSTOMER\")])[1]/a")

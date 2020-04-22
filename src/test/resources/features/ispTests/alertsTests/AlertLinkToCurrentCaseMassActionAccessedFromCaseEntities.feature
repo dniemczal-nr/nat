@@ -25,7 +25,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I am getting Alert ID from main content on Alert Details Page
     And I click back button on Alert Details Page
     And I select first alert and choose icon link Alert to current Case (Mass Action) in Related Alerts tab on Case Detail Page
-    And I enter the comment on Action Comment Section for action "link Alert to current Case" on Case Details Page
+    And I enter the comment on Action Comment Section on Case Details Page
     And I navigate to Current Alerts tab on Case Details Page
     Then I assert that specific Alert is in Current Alerts tab on Case Details Page
 
@@ -44,7 +44,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
     And I open menu item: "Group Work->All Cases"
     And I select the first available case on All Cases Page
     And I navigate to Related Alerts tab on Case Details Page
-    Then I assert that button "link Alert to current Case" is not displayed on Case Details Page
+    Then I assert that icon "link Alert to current Case" is not displayed on Case Details Page
 
     Examples:
       | user                    |

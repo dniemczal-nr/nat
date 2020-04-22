@@ -12,112 +12,109 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         return new WeeklyViewPage().get();
     }
 
-    @FindBy(id = "EIM_ListTaskMondaysEIM_TaskCreateNewMonday3_spanicon")
+    @FindBy(xpath = "(//span[contains(@id,'TaskCreateNew')])[1]")
     private WebElement newTaskButton;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//textarea[@id='EIM_CreateNewTask__EIM_TaskDescription']")
+    @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
     private WebElement descriptionField;
 
-    @FindBy(xpath = "(//input[@name='checkedRow2422'])[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Monday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstMondayTask;
 
-    @FindBy(xpath = "(//input[@name='checkedRow2980'])[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Tuesday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstTuesdayTask;
 
-    @FindBy(xpath = "(//input[@name='checkedRow3044'])[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Wednesday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstWednesdayTask;
 
-    @FindBy(xpath = "(//input[@name='checkedRow3152'])[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Thursday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstThursdayTask;
 
-    @FindBy(xpath = "(//input[@name='checkedRow2871'])[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Friday')]/td/input[contains(@type,'checkbox')])[1]")
     private WebElement firstFridayTask;
 
-    @FindBy(xpath = "(//span[@id='EIM_ListTaskMondaysEIM_CaseTask_delete_41_spanicon'])[1]")
+    @FindBy(xpath = "//a[contains(@id,'Monday')]/span[contains(@id,'delete')]")
     private WebElement mondayTrash;
 
-    @FindBy(xpath = "(//span[@id='EIM_ListTaskTuesdayEIM_CaseTask_delete_21_spanicon'])[1]")
+    @FindBy(xpath = "//a[contains(@id,'Tuesday')]/span[contains(@id,'delete')]")
     private WebElement tuesdayTrash;
 
-    @FindBy(xpath = "(//span[@id='EIM_ListTaskWednesdayEIM_CaseTask_delete_61_spanicon'])[1]")
+    @FindBy(xpath = "//a[contains(@id,'Wednesday')]/span[contains(@id,'delete')]")
     private WebElement wednesdayTrash;
 
-    @FindBy(xpath = "(//span[@id='EIM_ListTaskThursdayEIM_CaseTask_delete_81_spanicon'])[1]")
+    @FindBy(xpath = "//a[contains(@id,'Thursday')]/span[contains(@id,'delete')]")
     private WebElement thursdayTrash;
 
-    @FindBy(xpath = "(//span[@id='EIM_ListTaskFridayEIM_CaseTask_delete1_spanicon'])[1]")
+    @FindBy(xpath = "//a[contains(@id,'Friday')]/span[contains(@id,'delete')]")
     private WebElement fridayTrash;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_Task_urlLink']/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Monday')]/td[contains(@class,'Link')]/a)[1]")
     private WebElement firstMondayTaskDescription;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_Task_urlLinkTue']/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Tuesday')]/td[contains(@class,'Link')]/a)[1]")
     private WebElement firstTuesdayTaskDescription;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_Task_urlLinkWedn']/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Wednesday')]/td[contains(@class,'Link')]/a)[1]")
     private WebElement firstWednesdayTaskDescription;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_Task_urlLinkThur']/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Thursday')]/td[contains(@class,'Link')]/a)[1]")
     private WebElement firstThursdayTaskDescription;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_Task_urlLinkFri']/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Friday')]/td[contains(@class,'Link')]/a)[1]")
     private WebElement firstFridayTaskDescription;
 
-    @FindBy(id = "EIM_ListTaskMondaysEIM_CaseTask_Done_42_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Monday')]/span[contains(@id,'Done')]")
     private WebElement mondayMarkAsDoneHyperlink;
 
-    @FindBy(id = "EIM_ListTaskTuesdayEIM_CaseTask_Done_22_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Tuesday')]/span[contains(@id,'Done')]")
     private WebElement tuesdayMarkAsDoneHyperlink;
 
-    @FindBy(id = "EIM_ListTaskWednesdayEIM_CaseTask_Done_62_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Wednesday')]/span[contains(@id,'Done')]")
     private WebElement wednesdayMarkAsDoneHyperlink;
 
-    @FindBy(id = "EIM_ListTaskThursdayEIM_CaseTask_Done_82_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Thursday')]/span[contains(@id,'Done')]")
     private WebElement thursdayMarkAsDoneHyperlink;
 
-    @FindBy(id = "EIM_ListTaskFridayEIM_CaseTask_Done2_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Friday')]/span[contains(@id,'Done')]")
     private WebElement fridayMarkAsDoneHyperlink;
 
-    @FindBy(id = "EIM_ListTaskMondaysEIM_CaseTask_ToDo_43_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Monday')]/span[contains(@id,'ToDo')]")
     private WebElement mondayMarkAsToDoHyperlink;
 
-    @FindBy(id = "EIM_ListTaskTuesdayEIM_CaseTask_ToDo_23_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Tuesday')]/span[contains(@id,'ToDo')]")
     private WebElement tuesdayMarkAsToDoHyperlink;
 
-    @FindBy(id = "EIM_ListTaskWednesdayEIM_CaseTask_ToDo_63_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Wednesday')]/span[contains(@id,'ToDo')]")
     private WebElement wednesdayMarkAsToDoHyperlink;
 
-    @FindBy(id = "EIM_ListTaskThursdayEIM_CaseTask_ToDo_83_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Thursday')]/span[contains(@id,'ToDo')]")
     private WebElement thursdayMarkAsToDoHyperlink;
 
-    @FindBy(id = "EIM_ListTaskFridayEIM_CaseTask_ToDo3_spanicon")
+    @FindBy(xpath = "//a[contains(@id,'Friday')]/span[contains(@id,'ToDo')]")
     private WebElement fridayMarkAsToDoHyperlink;
 
-    @FindBy(xpath = "//div[@class='success'][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
-    @FindBy(xpath = "//textarea[@id='EIM_EditWeeklyTask__EIM_EditDescription_1']")
+    @FindBy(xpath = "//textarea[contains(@id,'EditDescription')]")
     private WebElement editableDescriptionField;
 
-    @FindBy(id = "EIM_EditWeeklyTaskEIM_UpdateWeeklyTask1_spanicon")
-    private WebElement saveWhileEditingButton;
+    @FindBy(xpath = "//span[contains(@id,'UpdateWeeklyTask')]")
+    private WebElement updateTaskButton;
 
-    @FindBy(id = "EIM_EditWeeklyTaskEIM_DelegateWeeklyTaskTo2_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Delegate')]")
     private WebElement delegateToButton;
 
-    @FindBy(id = "EIM_EditDelegatedTaskEIM_DelegateWeeklyTaskTo_12_spanicon")
-    private WebElement analystDelegateToButton;
-
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//input[@id='EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1']")
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement userNameTextArea;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_UserNameResults_1']/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement userGroupResult;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
@@ -273,7 +270,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         editableDescriptionField.clear();
         editableDescriptionField.sendKeys(sampleDescription);
         scenarioDataContainer.putValue("sampleDescription", sampleDescription);
-        waits.waitForElementToBeClickableAndClick(saveWhileEditingButton);
+        waits.waitForElementToBeClickableAndClick(updateTaskButton);
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
@@ -287,11 +284,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public void delegateTaskToUser(String user, String baseUser) {
-        if (baseUser.toLowerCase().equals("aml_analyst")) {
-            waits.waitForElementToBeClickableAndClick(analystDelegateToButton);
-        } else {
-            waits.waitForElementToBeClickableAndClick(delegateToButton);
-        }
+        waits.waitForElementToBeClickableAndClick(delegateToButton);
         userNameTextArea.sendKeys(user);
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(userGroupResult);

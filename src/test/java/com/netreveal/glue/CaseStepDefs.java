@@ -22,12 +22,6 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
     }
 
-    @Then("^I enter the comment on Action Comment Section for action \"(.*)\" on Case Details Page$")
-    public void iEnterTheCommentOnActionCommentSectionForActionOnCaseDetailsPage(String action) {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillCommentField(action);
-    }
-
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")
     public void iEnterTheCommentOnActionCommentSectionOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -57,7 +51,7 @@ public class CaseStepDefs {
             + "Page$")
     public void iCheckIfCaseHasAppropriateAlertWithCorrectStatusInCurrentAlertsTabOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isAppropriateLinkdAlertStatusPresent(status)).isTrue();
+        assertThat(caseDetailsPage.isAppropriateLinkedAlertStatusPresent(status)).isTrue();
     }
 
     @When("^I am updating description area with text on Case Details Page$")
@@ -93,16 +87,16 @@ public class CaseStepDefs {
     @When("^I link a specific Alert to Current Case on Case Details Page - Mass Action$")
     public void iLinkASpecificAlertToCurrentCaseOnCaseDetailsPageMassAction() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickLinkAlertToCurrentCaseButton();
+        caseDetailsPage.clickLinkAlertToTheCaseButton();
         caseDetailsPage.fillSearchAlertIdFieldWithSpecificId();
         caseDetailsPage.clickSearch();
         caseDetailsPage.selectFirstAvailableAlert();
     }
 
-    @Then("^I assert that button \"(.*)\" is not displayed on Case Details Page$")
-    public void iAssertThatButtonIsNotDisplayedOnCaseDetailsPage(String buttonName) {
+    @Then("^I assert that icon \"(.*)\" is not displayed on Case Details Page$")
+    public void iAssertThatIconIsNotDisplayedOnCaseDetailsPage(String iconName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isCorrectButtonPresent(buttonName)).isFalse();
+        assertThat(caseDetailsPage.isCorrectIconPresent(iconName)).isFalse();
     }
 
     @When("^I am searching for all alerts in status \"(.*)\" using subsearcher on Case Details Page$")
@@ -116,7 +110,7 @@ public class CaseStepDefs {
     public void iSelectFirstAlertAndChooseIconLinkAlertToCurrentCaseMassActionInRelatedAlertsTabOnCaseDetailPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.chooseFirstAlertCheckBox();
-        caseDetailsPage.chooseLinkAlertToCurentCaseIcon();
+        caseDetailsPage.chooseLinkAlertToCurrentCaseIcon();
     }
 
     @When("^I navigate to Current Alerts tab on Case Details Page$")
@@ -134,7 +128,7 @@ public class CaseStepDefs {
     @When("^I select the first available alert on Case Details Page$")
     public void iSelectTheFirstAvailableAlertOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.selectFirstAvailableAlertinRelatedAlertTab();
+        caseDetailsPage.selectFirstAvailableAlertInRelatedAlertTab();
     }
 
     @When("^I navigate to Related Alerts tab on Case Details Page$")

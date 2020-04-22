@@ -24,7 +24,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//span[contains(@id,'clear')]")
     private WebElement clearButton;
 
-    @FindBy(id = "//a[contains(@id,'interactiveListTable_next')]")
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextResultPage;
 
     @FindBy(xpath = "//a[contains(text(),'Assign to me')]")

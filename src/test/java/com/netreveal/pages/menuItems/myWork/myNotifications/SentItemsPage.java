@@ -15,7 +15,7 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement nameField;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
     @FindBy(xpath = "(//td[contains(@class,'UserResults_userName')]/a)[1]")
@@ -24,7 +24,7 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
     @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
     private WebElement notificationMessageField;
 
-    @FindBy(id = "Send_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Send')]")
     private WebElement sendButton;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());

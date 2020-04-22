@@ -50,7 +50,7 @@ Feature: Change Alert Status - Link To Current Case - Workflow 19
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first available case on All Cases Page
-    Then I assert that button "Link an Alert to the Case" is not displayed on Case Details Page
+    Then I assert that icon "Link an Alert to the Case" is not displayed on Case Details Page
 
     Examples:
       | user                           |

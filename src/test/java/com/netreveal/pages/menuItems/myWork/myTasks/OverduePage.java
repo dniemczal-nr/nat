@@ -28,44 +28,41 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
     private WebElement firstTaskCheckbox;
 
-    @FindBy(id = "//span[contains(@id,'Task_Delete')]/img")
+    @FindBy(xpath = "//span[contains(@id,'Task_Delete')]/img")
     private WebElement trashIcon;
 
-    @FindBy(id = "EIM_OverdueTasksEIM_CaseTask_Done_102_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Task_Done')]")
     private WebElement markAsDoneHyperlink;
 
-    @FindBy(id = "EIM_OverdueTasksEIM_CaseTask_ToDo_103_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Task_ToDo')]")
     private WebElement markAsToDoHyperlink;
 
-    @FindBy(xpath = "//div[@class='success'][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_Task_overdueUrlLink']/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'overdueUrlLink')]/a)[1]")
     private WebElement firstAvailableOverdueTask;
 
-    @FindBy(xpath = "//select[@id='EIM_EditWeeklyTask__STATUS_ID']/option[@selected='selected'][contains(text(),"
+    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]/option[contains(@selected,'selected')][contains(text(),"
             + "'To Do')]")
     private WebElement toDoStatus;
 
-    @FindBy(xpath = "//textarea[@id='EIM_EditWeeklyTask__EIM_EditDescription_1']")
+    @FindBy(xpath = "//textarea[contains(@id,'EditDescription')]")
     private WebElement editableDescriptionField;
 
-    @FindBy(id = "EIM_EditWeeklyTaskEIM_UpdateWeeklyTask1_spanicon")
-    private WebElement saveWhileEditingButton;
+    @FindBy(xpath = "//span[contains(@id,'UpdateWeeklyTask')]")
+    private WebElement updateTaskButton;
 
-    @FindBy(id = "EIM_EditWeeklyTaskEIM_DelegateWeeklyTaskTo2_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Delegate')]")
     private WebElement delegateToButton;
 
-    @FindBy(id = "EIM_EditDelegatedTaskEIM_DelegateWeeklyTaskTo_12_spanicon")
-    private WebElement analystDelegateToButton;
-
-    @FindBy(xpath = "//input[@id='EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1']")
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement userNameTextArea;
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_UserNameResults_1']/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement userGroupResult;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
@@ -139,7 +136,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         editableDescriptionField.clear();
         editableDescriptionField.sendKeys(sampleDescription);
         scenarioDataContainer.putValue("sampleDescription", sampleDescription);
-        waits.waitForElementToBeClickableAndClick(saveWhileEditingButton);
+        waits.waitForElementToBeClickableAndClick(updateTaskButton);
     }
 
     public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
@@ -148,12 +145,8 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public void delegateTaskToUser(String user, String baseUser) {
-        if (baseUser.toLowerCase().equals("aml_analyst")) {
-            waits.waitForElementToBeClickableAndClick(analystDelegateToButton);
-        } else {
-            waits.waitForElementToBeClickableAndClick(delegateToButton);
-        }
+    public void delegateTaskToUser(String user) {
+        waits.waitForElementToBeClickableAndClick(delegateToButton);
         userNameTextArea.sendKeys(user);
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(userGroupResult);

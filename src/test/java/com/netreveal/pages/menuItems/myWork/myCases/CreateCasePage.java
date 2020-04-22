@@ -10,13 +10,13 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         return new CreateCasePage().get();
     }
 
-    @FindBy(id = "//input[contains(@id,'NameCreateCase')]")
+    @FindBy(xpath = "//input[contains(@id,'NameCreateCase')]")
     private WebElement name;
 
-    @FindBy(id = "//textarea[contains(@id,'DescriptionCreateCase')]")
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateCase')]")
     private WebElement description;
 
-    @FindBy(id = "//select[contains(@id,'DOMAIN_ID')]")
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement domainType;
 
     @FindBy(xpath = "//span[contains(@id,'Continue')]")

@@ -23,9 +23,6 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "(//td[contains(@class,'EIM_Name')]/a)[1]")
     private WebElement firstAvailableMinorGroupName;
 
-    @FindBy(id = "EIM_SearchMinorGroup__ORG_UNIT_ID")
-    private WebElement organizationUnitDropDown;
-
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement groupNameField;
 
@@ -40,15 +37,6 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
 
     public static AllMinorGroupsPage initAllMinorGroupsPage() {
         return new AllMinorGroupsPage().get();
-    }
-
-    public boolean isOrgUnitOptionPresent(String option) {
-        try {
-            new Select(organizationUnitDropDown).selectByVisibleText(option);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
     }
 
     public void fillRequiredFields() {
