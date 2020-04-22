@@ -12,8 +12,8 @@
     Background:
       Given I open NetReveal Environment
 
-  @TC467170
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REOPEN; TC-467170 from <INITIAL_STATUS>
+  @TC467182
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REOPEN; TC-467182 from <INITIAL_STATUS>
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"

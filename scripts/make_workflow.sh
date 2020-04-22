@@ -1,10 +1,11 @@
 #!/bin/bash
-#New to Triage
-${TEST_ROOT}/scripts/run_test_bro.sh @AChangeToTriage 30
-#Triage to Awaiting alocation
-${TEST_ROOT}/scripts/run_test_bro.sh @AChangeToAwaitAllocation 18
-#Awainting Alocation to In Progress
-${TEST_ROOT}/scripts/run_test_bro.sh @AChangeToInProgress 10
+TEST_ROOT=$(pwd)
+#New to Disprove
+${TEST_ROOT}/scripts/run_test_bro.sh @TC467162 X
+#New to Match
+${TEST_ROOT}/scripts/run_test_bro.sh @TC467163 X
+#New to Refer
+${TEST_ROOT}/scripts/run_test_bro.sh @TC467181 X
 #Non-Suspicious from Triage 
 #./scripts/run_test_bro.sh @ANotInvestigated 2
 #Non-Suspicious from In Progress

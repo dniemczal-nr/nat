@@ -13,7 +13,7 @@ Feature: WLM SAN & PEP Alert Workflow Link to Existing Case Action
     Given I open NetReveal Environment
 
   @TC467180
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=LINK TO EXISTING CASE; TC-467180,x
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=LINK TO EXISTING CASE; TC-467180
     Given I log into NetReveal as "<USER>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
