@@ -13,22 +13,22 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         return new OverduePage().get();
     }
 
-    @FindBy(id = "EIM_OverdueTasksEIM_CaseTaskNewTaskFromOverdueList3_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'CaseTaskNewTaskFromOverdue')]")
     private WebElement newTaskButton;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//textarea[@id='EIM_CreateNewTask__EIM_TaskDescription']")
+    @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
     private WebElement descriptionField;
 
-    @FindBy(xpath = "(//td[@class='cell_EIM_Task_overdueUrlLink']/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'Task_overdueUrlLink')]/a)[1]")
     private WebElement firstTaskDescription;
 
-    @FindBy(xpath = "(//input[@name='checkedRow3114'])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
     private WebElement firstTaskCheckbox;
 
-    @FindBy(id = "EIM_OverdueTasksEIM_CaseTask_Delete1_spanicon")
+    @FindBy(id = "//span[contains(@id,'Task_Delete')]/img")
     private WebElement trashIcon;
 
     @FindBy(id = "EIM_OverdueTasksEIM_CaseTask_Done_102_spanicon")
@@ -62,7 +62,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "//input[@id='EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1']")
     private WebElement userNameTextArea;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
     @FindBy(xpath = "(//td[@class='cell_EIM_UserNameResults_1']/a)[1]")
