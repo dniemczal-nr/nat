@@ -76,6 +76,7 @@ public class StepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private RolesPage rolesPage;
     private UserRoleDetails userRoleDetails;
+    private ChangePasswordPage changePasswordPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -139,6 +140,7 @@ public class StepDefs {
         simpleSupport.setUser(list);
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(simpleSupport.getUser());
+        ScenarioDataContainer.getInstance().putValue(userDetails, simpleSupport.getUser());
     }
 
     @When("^I save user details$")
@@ -1254,4 +1256,25 @@ public class StepDefs {
         assertThat(rolesPage.isRoleDisabled(roleName)).isTrue();
     }
 
+    @When("^I add user to \"(.*)\" group$")
+    public void iAddUserToGroup(String groupName) {
+        userDetailPage = UserDetailPage.initUserDetailPage();
+        userDetailPage.addToGroup(groupName);
+    }
+
+    @When("^I log into application by saved credentials$")
+    public void iLogIntoApplicationBySavedCredentials() {
+        User user = (User) ScenarioDataContainer.getInstance().getObject(userDetails);
+        loginPage = LoginPage.initLoginPage();
+        System.out.println(user.getLogin() + user.getPassword());
+        loginPage.loginToNetReveal(user.getLogin(), user.getPassword(), 3);
+    }
+
+    @When("^I change password to \"(.*)\" and save it$")
+    public void iChangePasswordToAndSaveIt(String newPassword) {
+        User user = (User) ScenarioDataContainer.getInstance().getObject(userDetails);
+        changePasswordPage = ChangePasswordPage.initChangePasswordPage();
+        changePasswordPage.changePassword(user.getPassword(), newPassword);
+        user.setValues("Password", newPassword);
+    }
 }

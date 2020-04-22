@@ -29,8 +29,14 @@ public class UserDetailPage extends CommonNetRevealPage<UserDetailPage> {
     @FindBy(id = "base_UserGrantNewRole__ORGANIZATION_ID")
     private WebElement organizationDropdown;
 
-    @FindBy(id = "save_spanicon")
-    private WebElement grantButton;
+    @FindBy(xpath = "//span[@id='Save_spanicon' or @id='save_spanicon']")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//select[contains(@id,'fromList')]")
+    private WebElement groupFromList;
+
+    @FindBy(xpath = "//input[@type='image' and contains(@src, 'right')]")
+    private WebElement addGroupToUserArrow;
 
     private Waits waits = new Waits();
 
@@ -50,7 +56,14 @@ public class UserDetailPage extends CommonNetRevealPage<UserDetailPage> {
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
-        waits.waitForElementToBeClickableAndClick(grantButton);
+        waits.waitForElementToBeClickableAndClick(saveButton);
         waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
+    }
+
+    public void addToGroup(String groupName) {
+        waits.waitForElementVisibility(groupFromList);
+        selectElementByVisibleText(groupFromList, groupName);
+        addGroupToUserArrow.click();
+        saveButton.click();
     }
 }
