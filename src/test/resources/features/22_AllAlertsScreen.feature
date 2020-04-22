@@ -28,7 +28,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenWLM
   @AllAlertsScreenGeneric
   @EBE000320-625
-  @EBE000320-1586
+  @EBE000320-1520
   Scenario Outline: 22-1 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -94,7 +94,7 @@ Feature: 22 All Alerts Screen
   @Negative
   @ActionAssignToMe
   @AllAlertsScreenGeneric
-  @EBE000320-1586
+  @EBE000320-1520
   Scenario Outline: 22-2 Verify that logged user with <User> role can't see 'Assign to me' on All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -189,7 +189,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
   @EBE000320-623
-  @EBE000320-1586
+  @EBE000320-1520
   Scenario Outline: 22-7 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status1> on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -222,7 +222,6 @@ Feature: 22 All Alerts Screen
 
       | AML  Investigator | New       | Generic | Triage    | AML  |        |
       | AML  Investigator | Triage    | Generic | Triage    | AML  |        |
-      | AML  Investigator | Escalated | Generic | Escalated | AML  |        |
 
       | AML  Supervisor   | New       | Generic | Triage    | AML  |        |
       | AML  Supervisor   | Triage    | Generic | Triage    | AML  |        |
@@ -249,7 +248,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
   @EBE000320-622
-  @EBE000320-1586
+  @EBE000320-1520
   Scenario Outline: 22-8 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -283,8 +282,8 @@ Feature: 22 All Alerts Screen
   @MassActionLinkToANewCase
   @Screens
   @Positive
-  @EBE000320-1586
-  Scenario Outline: 22-9 Verify that logged user with <User> role can use mass action 'Link to a new Case' on All Alerts screen
+  @EBE000320-1520
+  Scenario Outline: 22-9 Verify that logged user with <User> role can use mass action 'Link to a new Case' on AML SA alerts in status <StatusBefore>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -292,7 +291,7 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value          |
       | Created Between (From) | 01/01/2000     |
-      | Active/Inactive        | Inactive       |
+      | Active/Inactive        | Active         |
       | Status                 | <StatusBefore> |
       | Type/Sub-Type          | AML            |
     And I select "1" unlocked alerts without "<User>" value in Assigned to column
@@ -323,8 +322,8 @@ Feature: 22 All Alerts Screen
   @Screens
   @Positive
   @ChangingStatus
-  @EBE000320-1586
-  Scenario Outline: 22-10 Verify that logged user with <User> role can use mass action 'Link to the current Case' on All Alerts screen
+  @EBE000320-1520
+  Scenario Outline: 22-10 Verify that logged user with <User> role can use mass action 'Link to the current Case' on AML SA alerts in status <StatusBefore>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -370,8 +369,8 @@ Feature: 22 All Alerts Screen
   @Screens
   @Positive
   @ChangingStatus
-  @EBE000320-1586
-  Scenario Outline: 22-11 Verify that logged user with <User> role can use mass action 'Link to an existing Case' on All Alerts screen
+  @EBE000320-1520
+  Scenario Outline: 22-11 Verify that logged user with <User> role can use mass action 'Link to an existing Case' on AML SA alerts in status <StatusBefore>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -495,7 +494,7 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
   @EBE000320-623
-  @EBE000320-1586
+  @EBE000320-1520
   Scenario Outline: 22-18 Verify that logged user with <User> role can perform Assign to me action on alerts on <View> View
     When I log into NetReveal as "<User>"
     And I am on Main Menu

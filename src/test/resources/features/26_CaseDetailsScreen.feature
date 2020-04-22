@@ -1,28 +1,27 @@
-#mvn clean verify -Dtags="@26" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@26" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0623
 
 @26
 @CaseDetailsScreen
 @NetReveal
-@NetRevealSanity
-@P1
-@Workflows
-@Screens
 
 Feature: 26 Case Details Screen
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Cases->Create Case"
 
   @26-1
+  @P1
+  @Workflows
+  @NetRevealSanity
   @Sanctions&PEP
   @ActionClose
   @ActionReOpen
   @Positive
   Scenario: 26-1 Close and re-open Sanctions & PEP case
-    When I create a new case with the following data:
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | testCasePep         |
       | Description       | testCasePep         |
@@ -44,13 +43,19 @@ Feature: 26 Case Details Screen
     Then I log out
 
   @26-2
+  @P1
+  @Workflows
+  @NetRevealSanity
   @FilteringTransactions
   @ActionRequestInfo
   @ActionInfoReceived
   @ActionCreateFinCenDisclosure
   @Positive
   Scenario: 26-2 Filtering Transactions case workflow
-    When I create a new case with the following data:
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
       | field             | value               |
       | Name              | testCasePep         |
       | Description       | testCasePep         |
@@ -74,11 +79,17 @@ Feature: 26 Case Details Screen
     Then I log out
 
   @26-3
+  @P1
+  @Workflows
+  @NetRevealSanity
   @Aml
   @ActionLinkToANewMinorGroup
   @Positive
   Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
-    When I create a new case with the following data:
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
       | field             | value                     |
       | Name              | testCaseAmlSa             |
       | Description       | testCaseAmlSa             |
@@ -105,32 +116,73 @@ Feature: 26 Case Details Screen
     Then I log out
 
   @26-4
+  @P2
   @Aml
-  @ActionLinkToANewMinorGroup
   @Positive
-  Scenario: 26-3 Link an AML - Suspicious Activity case to a New Minor Group
-    When I create a new case with the following data:
+  @Workflows
+  @EBE000320-1520
+  Scenario Outline: 26-4 Verify that logged user with <User2> role is able to to see cases in status 'QA Review'
+    When I log into NetReveal as "<User1>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
       | field             | value                     |
       | Name              | testCaseAmlSa             |
       | Description       | testCaseAmlSa             |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
-    And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
-    And I click on link with text: "admin lastname"
+      | Risk              | High                      |
+    And In Key Actions section I click on "Close" button on Case Details screen
     And I populate mandatory fields on Action Comment Section and click Save button
-    Then I assert that Case is assigned to "admin lastname"
-    When In Key Actions section I click on "QA REVIEW" button on Case Details screen
-    And I store case identifier on Case Details screen
     And I am on Main Menu
     And I log out
-    And I log into NetReveal as "AML Quality Assurance"
+    And I log into NetReveal as "<User2>"
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases screen:
-      | field           | value  |
-      | Case Identifier | stored |
+      | field  | value   |
+      | Status | Case QA |
     Then I see at least one case in Matching Cases section
     And I am on Main Menu
     And I log out
 
+    Examples:
+      | User1 | User2 |
+      | pioz  | pioz  |
+#      | pioz  | AML Quality Assurance |
 
+  @26-5
+  @P2
+  @Aml
+  @Negative
+  @Workflows
+  @KeyActionsSection
+  @EBE000320-1520
+  Scenario Outline: 26-5 Verify that key actions section is empty for logged user with <User2> role
+    When I log into NetReveal as "<User1>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value                     |
+      | Name              | testCaseAmlSa             |
+      | Description       | testCaseAmlSa             |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User2>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field             | value                     |
+      | Case Name         | testCaseAmlSa%            |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Finland       |
+    And I open the first not locked case from the search results list
+    Then Key Actions section is empty on Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User1 | User2 |
+      | pioz  | pioz  |
+#      | pioz  | AML Read Only |

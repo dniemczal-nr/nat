@@ -346,4 +346,24 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
         return topKeyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
     }
+
+    @Override
+    public void editAlert(String field, String newValue) {
+    }
+
+
+    @Override
+    public String getAlertsDueDate() {
+        return "";
+    }
+
+    @Override
+    public String getAlertsOrgUnit() {
+        return "";
+    }
+
+    @Override
+    public String getAlertsDescription() {
+        return "";
+    }
 }

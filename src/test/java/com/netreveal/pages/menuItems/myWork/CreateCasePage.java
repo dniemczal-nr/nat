@@ -34,6 +34,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(xpath = "//input[contains(@name, \"DUE_DATE\")]")
     private WebElement dueDate;
 
+    @FindBy(xpath = "//select[contains(@name, \"CASE_RISK\")]")
+    private WebElement caseRisk;
+
     public void fillCreateNewCaseFields(CreateCase createCase) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
@@ -43,6 +46,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         continueButton.click();
         waits.waitForElementVisibility(dueDate);
         utils.fillTextField(dueDate, createCase.getDueDate());
+        utils.selectElementByVisibleText(caseRisk, createCase.getOrgUnit());
         saveButton.click();
     }
 }

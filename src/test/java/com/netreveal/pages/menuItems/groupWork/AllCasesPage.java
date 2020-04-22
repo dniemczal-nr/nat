@@ -31,6 +31,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//input[@name = \"CASE_IDENTIFIER\"]")
     private WebElement caseIdentifierTextbox;
 
+    @FindBy(xpath = "//input[@name = \"NAME\"]")
+    private WebElement caseNameTextbox;
+
     @FindBy(xpath = "//tr[1]/td[contains(@class,\"SELECT_CASE\")]/a")
     private WebElement firstMatchingCaseIdentifierToLinkAlert;
 
@@ -94,10 +97,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         if (utils.isElementPresent(supplementaryAttributesLabel)) {
             supplementaryAttributesLabel.click();
         }
+        utils.fillTextField(caseNameTextbox, allCases.getCaseName());
         utils.fillTextField(caseIdentifierTextbox, allCases.getCaseIdentifier());
         utils.selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
         utils.fillTextField(createdBetweenFromTextbox, allCases.getCreatedBetweenFrom());
         utils.selectElementByVisibleText(statusDropDown, allCases.getStatus());
+        utils.selectElementByVisibleText(organizationUnitDropDown, allCases.getOrgUnit());
     }
 
     private boolean isCaseUnlocked(WebElement row) {
@@ -148,5 +153,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void linkAlertToTheFirstMatchingCase() {
         waits.waitForElementToBeClickableAndClick(firstMatchingCaseIdentifierToLinkAlert);
+    }
+
+    public boolean isAnyCaseDisplayed() {
+        waitForProcessingToFinish();
+        waits.waitForElementVisibility(casesTable);
+        return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"CASE_NAME\")]/a"));
     }
 }

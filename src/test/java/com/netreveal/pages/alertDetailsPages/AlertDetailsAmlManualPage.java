@@ -213,7 +213,7 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     }
 
     @Override
-    public String getDueDate() {
+    public String getAlertsDueDate() {
         openManualAlertDetailsSection();
         waits.waitForElementVisibility(dueDate);
         return dueDate.getText();

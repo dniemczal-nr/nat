@@ -206,6 +206,11 @@ public class StepDefs {
         assertThat(allAlertsPage.isAnyAlertDisplayed()).isTrue();
     }
 
+    @Then("^I see at least one case in Matching Cases section$")
+    public void iSeeAtLeastOneCaseInMatchingCasesSection() {
+        assertThat(allCasesPage.isAnyCaseDisplayed()).isTrue();
+    }
+
     @When("^I provide and submit a search criteria on All Alerts screen:$")
     public void iProvideAndSubmitASearchCriteriaOnAllAlertsScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -1151,8 +1156,14 @@ public class StepDefs {
     @Then("^Key Actions section is empty on Alert Details screen$")
     public void keyActionsSectionIsEmptyOnAlertDetailsScreen() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        System.out.println(alertDetailsPage.getListOfVisibleKeyActions());
         assertThat(alertDetailsPage.getListOfVisibleKeyActions()).isEmpty();
+    }
+
+    @Then("^Key Actions section is empty on Case Details screen$")
+    public void keyActionsSectionIsEmptyOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        System.out.println(caseDetailsPage.getListOfVisibleKeyActions());
+        assertThat(caseDetailsPage.getListOfVisibleKeyActions()).isEmpty();
     }
 
     @Then("^I cannot use 'Assign to me' on any alert on All Alerts screen$")
@@ -1182,7 +1193,7 @@ public class StepDefs {
                 getField = alertDetailsPage.getAlertsOrgUnit();
                 break;
             case "Due Date":
-                getField = alertDetailsPage.getDueDate();
+                getField = alertDetailsPage.getAlertsDueDate();
                 break;
             default:
                 System.out.println("Choose field to get text from");
@@ -1190,7 +1201,10 @@ public class StepDefs {
         assertThat(getField).matches(fieldValue);
     }
 
-    @Then("^I play COD$")
-    public void iPlayCOD() {
+    @Given("^I have \"(.*)\" \"(.*)\" alert in status \"(.*)\"$")
+    public void iHaveAlertInStatus(String domain, String source, String desiredStatus) throws SQLException {
+        Queries queries = new Queries();
+        queries.updateAlertsStatusIfThereAreNoAlertsInDesiredStatus(domain, source, "Triage", desiredStatus);
+        assertThat(queries.getNumberOfAlerts(domain, source, desiredStatus)).isAtLeast(1);
     }
 }

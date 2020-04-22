@@ -98,6 +98,9 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
     private WebElement notesTable;
 
+    @FindBy(xpath = "//input[@name=\"DUE_DATE\")]")
+    private WebElement dueDate;
+
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 
     public String getFirstMatchingTimePeriod() {
@@ -226,6 +229,12 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return assignedTo.getText();
     }
 
+    public String getDueDate() {
+        openTab("Alert Management");
+        waits.waitForElementVisibility(dueDate);
+        return dueDate.getText();
+    }
+
     @Override
     public void maximizeSection(String section) {
         switch (section) {
@@ -325,5 +334,25 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         utils.maximiseSection(keyActionSection);
         return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
+    }
+
+    @Override
+    public void editAlert(String field, String newValue) {
+    }
+
+
+    @Override
+    public String getAlertsDueDate() {
+        return "";
+    }
+
+    @Override
+    public String getAlertsOrgUnit() {
+        return "";
+    }
+
+    @Override
+    public String getAlertsDescription() {
+        return "";
     }
 }

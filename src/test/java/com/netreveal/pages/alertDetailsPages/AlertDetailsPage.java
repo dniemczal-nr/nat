@@ -87,13 +87,13 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract void openAlertsCase();
 
-    public abstract void editAlert(String field, String newFieldValue);
+    public abstract void editAlert(String field, String newValue);
 
     public abstract String getAlertsDescription();
 
-    public abstract String getAlertsOrgUnit();
+    public abstract String getAlertsDueDate();
 
-    public abstract String getDueDate();
+    public abstract String getAlertsOrgUnit();
 
     public abstract List<String> getListOfVisibleKeyActions();
 

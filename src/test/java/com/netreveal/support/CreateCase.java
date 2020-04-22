@@ -9,6 +9,7 @@ public class CreateCase {
     private String orgUnit = "";
     private String typeSubType = "";
     private String dueDate = "";
+    private String risk = "";
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -26,6 +27,9 @@ public class CreateCase {
                 break;
             case "Due Date":
                 dueDate = value;
+                break;
+            case "Risk":
+                risk = value;
                 break;
             default:
                 break;
@@ -48,7 +52,11 @@ public class CreateCase {
         return Optional.ofNullable(dueDate).orElse("");
     }
 
+    public String getRisk() {
+        return Optional.ofNullable(risk).orElse("");
+    }
+
     public String getName() {
-        return name;
+        return Optional.ofNullable(name).orElse("");
     }
 }

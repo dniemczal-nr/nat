@@ -141,13 +141,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
-        waitForProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return alertsTable.findElements(By.xpath(".//tr"));
     }
 
     public boolean isAnyAlertDisplayed() {
-        waitForProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"ALERT_IDENTIFIER\")]/a"));
     }
@@ -439,6 +437,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return row.findElement(By.xpath(".//td[7]")).getText().isEmpty();
     }
 
+    private boolean canAlertBeAssignedToMe(WebElement row) {
+        boolean canBeAssigned = false;
+        if (utils.isElementPresent(row.findElement(By.xpath(".//td[7]/a")))) {
+            canBeAssigned = true;
+        }
+        return canBeAssigned;
+    }
+
     public void checkAlertsUnlockedNotAssignedToGivenAssignee(String assigneeName, int numberOfAlerts) {
         waitForProcessingToFinish();
         scenarioDataContainer.putValue(numberOfAlertsUsed, Integer.toString(numberOfAlerts));
@@ -448,6 +454,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void checkAlertUnlockedNotAssignedToGivenAssignee(String assigneeName) {
+        waits.waitForElementVisibility(alertsTable);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i)) & !isAlertAssignedToGivenAssignee(tableRows.get(i), assigneeName)
@@ -537,7 +544,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private void findUnlockedAlertWithAssignToMe() {
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
-            if (isAlertUnlocked(tableRows.get(i)) & !isAlertAssigned(tableRows.get(i))) {
+            if (isAlertUnlocked(tableRows.get(i)) & canAlertBeAssignedToMe(tableRows.get(i))) {
                 tableRows.get(i).findElement(By.xpath(".//td[7]/a")).click();
                 break;
             }
