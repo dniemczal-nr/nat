@@ -10,10 +10,21 @@
 @TestCaseId:TESTAUTOAI-380
 @AXAGC-617
 
-Feature: As admin I want to check if an action on Save section is not missing
+Feature: As admin I want to check if an action on Save section is not missing for Under Investigation Status
 
   Background:
     Given I open NetReveal Environment
+    When I log into NetReveal as "test_coe_analyst"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I assert that there is section Key Actions on WLM Alert Details page
+    When I click Escalate button on WLM Alert Details page
+    And I enter a comment "Test1" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Escalated" on WLM Alert Details page
+    And I assert that alert has no assignee on Database
+    And I log out
     When I log into NetReveal as "test_coe_investigator"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
@@ -36,16 +47,6 @@ Feature: As admin I want to check if an action on Save section is not missing
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
-    When I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that there is section Key Actions on WLM Alert Details page
-    When I click Request Information button on WLM Alert Details page
-    And I enter a comment "test" and submit on Action Comment section
-    Then I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
-    When I click Info Received button on WLM Alert Details page
-    And I enter a comment "test" and submit on Action Comment section
-    Then I assert that status of the alert is "Referred" on WLM Alert Details page
     And I log out
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -76,13 +77,8 @@ Feature: As admin I want to check if an action on Save section is not missing
 
     Examples:
     | status              | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
-    | Escalated           | Close              | Close          | Stay on this alert | Closed L2   |
-    | Referred            | Close              | Close          | Stay on this alert | Closed L2   |
     | Under Investigation | Close              | Close          | Stay on this alert | Closed L2   |
-    | Escalated           | Close              | Close          | Get next alert     | Escalated   |
-    | Referred            | Close              | Close          | Get next alert     | Escalated   |
     | Under Investigation | Close              | Close          | Get next alert     | Escalated   |
-    | Escalated           | Whitelist          | Close          | Stay on this alert | Closed L2   |
     | Under Investigation | Whitelist          | Close          | Get next alert     | Escalated   |
 
   @AXAGC-617v2
@@ -122,11 +118,7 @@ Feature: As admin I want to check if an action on Save section is not missing
 
     Examples:
       | status              | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
-      | Escalated           | Link to existing case | Link to existing case | Get next alert     | Escalated        |
-      | Referred            | Link to existing case | Link to existing case | Get next alert     | Escalated        |
       | Under Investigation | Link to existing case | Link to existing case | Get next alert     | Escalated        |
-      | Escalated           | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
-      | Referred            | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
       | Under Investigation | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
   @AXAGC-617v2
@@ -168,8 +160,6 @@ Feature: As admin I want to check if an action on Save section is not missing
 
     Examples:
       | status              | keyActionAvailable    | keyActionClick        | actionOnSave       |
-      | Escalated           | Link to existing case | Link to existing case | Go to case details |
-      | Referred            | Link to existing case | Link to existing case | Go to case details |
       | Under Investigation | Link to existing case | Link to existing case | Go to case details |
 
   @AXAGC-617v2
@@ -212,12 +202,6 @@ Feature: As admin I want to check if an action on Save section is not missing
 
     Examples:
       | status              | keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
-      | Escalated           | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
-      | Referred            | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
       | Under Investigation | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
-      | Escalated           | Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
-      | Referred            | Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
       | Under Investigation | Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
-      | Escalated           | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
-      | Referred            | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
       | Under Investigation | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
