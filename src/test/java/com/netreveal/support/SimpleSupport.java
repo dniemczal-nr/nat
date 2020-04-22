@@ -232,7 +232,7 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             if (value.equals("/Today/")) {
-                value = getDateStringInMmDdYyyyFormat(new Date());
+                value = getDateString(new Date());
             }
             alertAuditLog.setValues(field, value);
         }
