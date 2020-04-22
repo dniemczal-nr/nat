@@ -25,5 +25,10 @@ Feature: Permissions - 209 - Associated Party - Add Associated Information
 
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+      | admin                          |
+      | aml_analyst                    |
+      | aml_officer                    |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

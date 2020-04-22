@@ -23,5 +23,7 @@ Feature: Permissions - 002 - Alert - Add Task
     Then I assert that new Task is created on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | admin       |
+      | aml_analyst |
+      | aml_officer |

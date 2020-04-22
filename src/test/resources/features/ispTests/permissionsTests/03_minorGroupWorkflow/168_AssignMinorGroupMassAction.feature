@@ -25,3 +25,5 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group Mass Action
     Examples:
       | user        |
       | admin       |
+      | aml_analyst |
+      | aml_officer |

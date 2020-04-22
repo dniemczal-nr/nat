@@ -26,5 +26,10 @@ Feature: Permissions - 191 - Customer - Copy Associated Information
     Then I assert that copied Arrest Details Associated Information are correct
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+      | admin                          |
+      | aml_analyst                    |
+      | aml_officer                    |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

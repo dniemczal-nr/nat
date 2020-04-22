@@ -25,3 +25,5 @@ Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
     Examples:
       | user        |
       | admin       |
+      | aml_analyst |
+      | aml_officer |

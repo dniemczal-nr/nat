@@ -28,5 +28,7 @@ Feature:  Permissions - 110 - Case - Link Card to Current Case Single Action
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | admin       |
+      | aml_analyst |
+      | aml_officer |

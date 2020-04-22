@@ -23,5 +23,6 @@ Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
     Then I assert that Customer Monitoring status contains text entered during adding or updating on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | admin       |
+      | aml_officer |

@@ -3,12 +3,10 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import org.openqa.selenium.By;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -136,15 +134,8 @@ public class StepDefs {
 
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
-        Utils utils = new Utils();
-        if (!title.equals("")) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
-        } else if ((utils.isElementPresent(By.id(commonNetRevealPage.getsHeaderId())))
-                || (utils.isElementPresent(By.id(commonNetRevealPage.getsAlternativeHeaderId())))) {
-            assertThat(commonNetRevealPage.getHeader().getText().contains(title));
-        } else {
-            assertThat((commonNetRevealPage.getFooter().getText().contains("NRK-HOM")));
-        }
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.checkPageHeaderEquals(title);
     }
 
     @Then("^I assert that menu item: \"(.*)\" is \"(.*)\"$")

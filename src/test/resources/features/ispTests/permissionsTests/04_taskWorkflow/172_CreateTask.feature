@@ -20,5 +20,10 @@ Feature:  Permissions - 172 - Tasks - Create Task
     Then I assert that new Daily Task is created
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+      | admin                          |
+      | aml_analyst                    |
+      | aml_officer                    |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

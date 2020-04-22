@@ -24,5 +24,7 @@ Feature:  Permissions - 074 - Case - Link to a New Minor Group Single Action
     Then I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | admin       |
+      | aml_analyst |
+      | aml_officer |

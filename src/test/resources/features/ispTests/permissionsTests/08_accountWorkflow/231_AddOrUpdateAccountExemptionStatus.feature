@@ -23,5 +23,6 @@ Feature: Permissions - 231 - Account - Add or Update Account Exemption Status
     Then I assert that Exemptions tab is updated with correct data
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | admin       |
+      | aml_officer |

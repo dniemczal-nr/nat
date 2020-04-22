@@ -24,5 +24,7 @@ Feature: Permissions - 004 - Alert - Remove Task
     Then I assert that task is deleted on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | admin       |
+      | aml_analyst |
+      | aml_officer |

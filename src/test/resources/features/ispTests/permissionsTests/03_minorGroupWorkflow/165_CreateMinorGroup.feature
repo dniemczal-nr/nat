@@ -22,3 +22,5 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
     Examples:
       | user        |
       | admin       |
+      | aml_analyst |
+      | aml_officer |

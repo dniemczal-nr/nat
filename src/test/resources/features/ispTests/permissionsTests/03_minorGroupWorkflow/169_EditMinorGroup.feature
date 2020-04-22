@@ -24,3 +24,5 @@ Feature: Permissions - 169 - Minor Groups - Edit Minor Group
     Examples:
       | user        |
       | admin       |
+      | aml_analyst |
+      | aml_officer |

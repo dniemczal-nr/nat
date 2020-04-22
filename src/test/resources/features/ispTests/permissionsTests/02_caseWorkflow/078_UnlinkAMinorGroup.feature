@@ -24,5 +24,7 @@ Feature:  Permissions - 078 - Case - Unlink Minor Group
     Then I assert that Case is unliked from Minor Group in Cases Tab on Minor Group Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | admin       |
+      | aml_analyst |
+      | aml_officer |

@@ -24,3 +24,5 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     Examples:
       | user        |
       | admin       |
+      | aml_analyst |
+      | aml_officer |

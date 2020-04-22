@@ -26,5 +26,10 @@ Feature: Permissions - 215 - Associated Party - Add Note
 
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+      | admin                          |
+      | aml_analyst                    |
+      | aml_officer                    |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

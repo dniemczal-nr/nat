@@ -21,5 +21,10 @@ Feature:  Permissions - 178 - Tasks - Update
     Then I assert that task description contains text entered during updating
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+      | admin                          |
+      | aml_analyst                    |
+      | aml_officer                    |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

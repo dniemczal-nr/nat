@@ -20,5 +20,10 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     Then I assert that task is marked as "To Do"
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+      | admin                          |
+      | aml_analyst                    |
+      | aml_officer                    |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

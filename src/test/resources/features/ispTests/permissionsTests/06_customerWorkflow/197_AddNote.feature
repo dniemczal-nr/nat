@@ -24,5 +24,10 @@ Feature: Permissions - 197 - Customer - Add Note
     Then I assert that note is added and contains appropriate information
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+      | admin                          |
+      | aml_analyst                    |
+      | aml_officer                    |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

@@ -24,5 +24,7 @@ Feature:  Permissions - 076 - Case - Link to a Existing Minor Group Single Actio
     Then I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | admin       |
+      | aml_analyst |
+      | aml_officer |

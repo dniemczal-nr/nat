@@ -26,5 +26,10 @@ Feature: Permissions - 210 - Associated Party - Update Associated Information
 
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+      | admin                          |
+      | aml_analyst                    |
+      | aml_officer                    |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

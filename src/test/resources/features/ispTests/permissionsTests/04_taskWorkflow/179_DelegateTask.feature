@@ -21,5 +21,10 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Then I assert that task is delegate to "ISP AML Analyst"
 
     Examples:
-      | user  |
-      | admin |
+      | user                           |
+      | admin                          |
+      | aml_analyst                    |
+      | aml_officer                    |
+      | relationship_manager           |
+      | assistant_relationship_manager |
+      | general_manager                |

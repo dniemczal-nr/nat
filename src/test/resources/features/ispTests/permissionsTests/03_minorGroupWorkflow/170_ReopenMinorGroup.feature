@@ -24,3 +24,5 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     Examples:
       | user        |
       | admin       |
+      | aml_analyst |
+      | aml_officer |

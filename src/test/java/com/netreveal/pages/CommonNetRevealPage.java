@@ -4,8 +4,11 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import static com.google.common.truth.Truth.assertThat;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
     public static CommonNetRevealPage initCommonNetRevealPage() {
@@ -13,6 +16,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     private static final String sHeaderId = "main-content";
+    private static final String sHeaderPath = "//h1";
     private static final String sAlternativeHeaderId = "content";
 
     @FindBy(id = sHeaderId)
@@ -33,6 +37,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
+
+    public String getsHeaderPath() {
+        return sHeaderPath;
+    }
 
     public String getsHeaderId() {
         return sHeaderId;
@@ -70,5 +78,16 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         getFtsSearchTextBox().clear();
         getFtsSearchTextBox().sendKeys(name);
         getFtsSearchButton().click();
+    }
+
+    public void checkPageHeaderEquals(String title) {
+        if (!title.equals("")) {
+            assertThat(getHeader().getText().contains(title));
+        } else if ((utils.isElementPresent(By.xpath(getsHeaderPath())))
+                || (utils.isElementPresent(By.id(getsAlternativeHeaderId())))) {
+            assertThat(getHeader().getText().contains(title));
+        } else {
+            assertThat((getFooter().getText().contains("NRK-HOM")));
+        }
     }
 }
