@@ -508,3 +508,35 @@ Feature: 20 Alert Details Screen
     Then I see alert in status "Suspected" on Alert Details screen
     When I am on Main Menu
     Then I log out
+
+  @20-21
+  @AML
+  @Permissions
+  @P2
+  @Visibility
+  @Negative
+  @Functional
+  @EBE000320-1520
+  Scenario Outline: 20-21 Verify that logged user with <User> role cannot edit details of <Active/Inactive> alert in <Status> status
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Type/Sub-Type          | AML               |
+      | Alert Source           | MANUAL            |
+      | Created Between (From) | 01/01/2018        |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    And I open the first not locked alert from the search results list
+    Then I cannot edit the alert's details on the Manual Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User | Active/Inactive | Status                      |
+#      | bl   | Active          | New                         |
+#      | bl   | Active          | Triage                      |
+#      | bl   | Active          | Linked                      |
+      | bl   | Inactive        | Closed by Risk Event Triage |

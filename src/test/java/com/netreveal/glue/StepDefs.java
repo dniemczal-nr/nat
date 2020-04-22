@@ -1217,4 +1217,10 @@ public class StepDefs {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.checkIfWorkflowActionWasSuccessfullyCompleted();
     }
+
+    @Then("^I cannot edit the alert's details on the Manual Alert Details screen$")
+    public void iCannotEditTheAlertSDetailsOnTheManualAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isSaveButtonEnabled()).isFalse();
+    }
 }
