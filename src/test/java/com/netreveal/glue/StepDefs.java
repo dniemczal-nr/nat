@@ -10,6 +10,7 @@ import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
 import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
+import com.netreveal.pages.workflows.createCase.CreateCddCasePage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -40,11 +41,13 @@ public class StepDefs {
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
     private CaseDetailsPage caseDetailsPage;
     private CddAlertDetailsPage cddAlertDetailsPage;
+    private CddCaseDetailsPage cddCaseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CustomerFullDetailsPage customerFullDetailsPage;
     private CustomerSummaryPage customerSummaryPage;
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
+    private CreateCddCasePage createCddCasePage;
     private CreateEmailPage createEmailPage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CustomerOperationsPage customerOperationsPage;
@@ -1222,5 +1225,53 @@ public class StepDefs {
     @Then("^I assert that alert is assigned to \"(.*)\" on Alert Management tab on CDD Alert Details page$")
     public void iAssertThatAlertIsAssignedToOnAlertManagementTabOnCDDAlertDetailsPage(String username) {
         assertThat(cddAlertDetailsPage.getAssignedUsernameOnAlertManagementTab()).isEqualTo(username);
+    }
+
+    @When("^I select Go to case details on Select Reason and Comment page$")
+    public void iSelectGoToCaseDetailsOnSelectReasonAndCommentPage() {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectGoToCaseDetailsOption();
+    }
+
+    @When("^I enter case name \"(.*)\" on Create CDD Case page$")
+    public void iEnterCaseNameOnCreateCddCasePage(String caseName) {
+        createCddCasePage = CreateCddCasePage.initCreateCddCasePage();
+        createCddCasePage.enterNameOfTheCase(caseName);
+    }
+
+    @When("^I enter text \"(.*)\" into description on Create CDD Case page$")
+    public void iEnterTextIntoDescriptionOnCreateCddCasePage(String text) {
+        createCddCasePage.enterDescription(text);
+    }
+
+    @When("^I click Continue button on Create CDD Case page$")
+    public void iClickContinueButtonOnCreateCddCasePage() {
+        createCddCasePage.clickContinueButton();
+    }
+
+    @Then("^I assert that section with name \"(.*)\" is visible on Create CDD Case page$")
+    public void iAssertThatSectionWithNameIsVisibleOnCreateCddCasePage(String sectionName) {
+        assertThat(createCddCasePage.isSectionPresent(sectionName)).isTrue();
+    }
+
+    @When("^I enter \"(.*)\" as a Due Date on Create CDD Case page$")
+    public void iEnterAsADueDateOnCreateCddCasePage(String date) {
+        createCddCasePage.enterDueDate(date);
+    }
+
+    @When("^I click on Save button on Create CDD Case page$")
+    public void iClickOnSaveButtonOnCreateCddCasePage() {
+        createCddCasePage.clickSaveButton();
+    }
+
+    @Then("^I assert that status of the case is \"(.*)\" on CDD Case Details page$")
+    public void iAssertThatStatusOfTheCaseIsOnCddCaseDetailsPage(String status) {
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
+        assertThat(cddCaseDetailsPage.getStatusOfCase()).isEqualTo(status);
+    }
+
+    @When("^I click on Audit button on CDD Case Details page$")
+    public void iClickOnAuditButtonOnCddCaseDetailsPage() {
+        cddCaseDetailsPage.clickAuditButton();
     }
 }
