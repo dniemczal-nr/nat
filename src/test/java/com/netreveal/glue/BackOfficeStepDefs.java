@@ -12,7 +12,6 @@ import com.netreveal.pages.other.AssociatedPartyDetailsPage;
 import com.netreveal.pages.other.CustomerDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
@@ -535,26 +534,26 @@ public class BackOfficeStepDefs {
         cardsPage.clickLinkCardToCurrentCaseSingleActionButton();
     }
 
-    @And("^I search any Associated Party on Associated Parties Page$")
+    @When("^I search any Associated Party on Associated Parties Page$")
     public void iSearchAnyAssociatedPartyOnAssociatedPartiesPage() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
         associatedPartiesPage.clickSearch();
     }
 
-    @And("^I select the first available Associated Party on Associated Parties Page$")
+    @When("^I select the first available Associated Party on Associated Parties Page$")
     public void iSelectTheFirstAvailableAssociatedPartyOnAssociatedPartiesPage() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.selectTheFirstAvailableAssociatedParty();
     }
 
-    @And("^I navigate to \"(.*)\" tab on Associated Party Details Page$")
+    @When("^I navigate to \"(.*)\" tab on Associated Party Details Page$")
     public void iNavigateToTabOnAssociatedPartyDetailsPage(String tab) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.navigateToTab(tab);
     }
 
-    @And("^I add Associated Information about Arrest Details on Associated Party Details Page$")
+    @When("^I add Associated Information about Arrest Details on Associated Party Details Page$")
     public void iAddAssociatedInformationAboutArrestDetailsOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickAddItemButton();
@@ -570,20 +569,20 @@ public class BackOfficeStepDefs {
         assertThat(associatedPartyDetailsPage.isCorrectAssociatedInformationAboutArrestDetailsPresent()).isTrue();
     }
 
-    @And("^I update Associated Information about Arrest Details on Associated Party Details Page$")
+    @When("^I update Associated Information about Arrest Details on Associated Party Details Page$")
     public void iUpdateAssociatedInformationAboutArrestDetailsOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.updateRequiredFields();
         associatedPartyDetailsPage.clickSaveInformationButton();
     }
 
-    @And("^I get data from Charged Offence Field on Associated Party Details Page$")
+    @When("^I get data from Charged Offence Field on Associated Party Details Page$")
     public void iGetDataFromChargedOffenceFieldOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.getDataFromChargedOffenceField();
     }
 
-    @And("^I delete Associated Information about Arrest Details on Associated Party Details Page$")
+    @When("^I delete Associated Information about Arrest Details on Associated Party Details Page$")
     public void iDeleteAssociatedInformationAboutArrestDetailsOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickDeleteButton();
@@ -595,13 +594,13 @@ public class BackOfficeStepDefs {
         assertThat(associatedPartyDetailsPage.isRememberedAssociatedInformationAboutArrestDetailsPresent()).isFalse();
     }
 
-    @And("^I navigate to \"(.*)\" Arrest Details editing section on Associated Party Details Page$")
+    @When("^I navigate to \"(.*)\" Arrest Details editing section on Associated Party Details Page$")
     public void iNavigateToArrestDetailsEditingSectionOnAssociatedPartyDetailsPage(Integer number) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.navigateToArrestDetailsEditingSection(number);
     }
 
-    @And("^I copy Associated Information about Arrest Details on Associated Party Details Page$")
+    @When("^I copy Associated Information about Arrest Details on Associated Party Details Page$")
     public void iCopyAssociatedInformationAboutArrestDetailsOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.copyArrestDetailsAssociatedInformation();
@@ -613,7 +612,7 @@ public class BackOfficeStepDefs {
         assertThat(associatedPartyDetailsPage.isRememberedAssociatedInformationAboutArrestDetailsPresent()).isTrue();
     }
 
-    @And("^I create new Personal Associated Party on Associated Parties Page$")
+    @When("^I create new Personal Associated Party on Associated Parties Page$")
     public void iCreateNewPersonalAssociatedPartyOnAssociatedPartiesPage() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.clickCreateNewAssociatedPartyArrow();
@@ -622,7 +621,7 @@ public class BackOfficeStepDefs {
         associatedPartiesPage.clickCreateAssociatedPartyButton();
     }
 
-    @And("^I search Associated Party with specific name on Associated Parties Page$")
+    @When("^I search Associated Party with specific name on Associated Parties Page$")
     public void iSearchAssociatedPartyWithSpecificNameOnAssociatedPartiesPage() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.fillSearchAssociatedPartyNameFieldWithSpecificName();
@@ -636,7 +635,7 @@ public class BackOfficeStepDefs {
         assertThat(associatedPartiesPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
     }
 
-    @And("^I update Associated Party Name on Associated Party Details Page$")
+    @When("^I update Associated Party Name on Associated Party Details Page$")
     public void iUpdateAssociatedPartyNameOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickEditNameButton();
@@ -650,7 +649,7 @@ public class BackOfficeStepDefs {
         assertThat(associatedPartyDetailsPage.isCorrectAssociatedPartyNamePresent()).isTrue();
     }
 
-    @And("^I add note on Associated Party Details Page$")
+    @When("^I add note on Associated Party Details Page$")
     public void iAddNoteOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickAttachNewToAssociatedPartyNoteButton();
