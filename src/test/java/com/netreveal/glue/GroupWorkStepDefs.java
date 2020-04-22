@@ -30,6 +30,7 @@ public class GroupWorkStepDefs {
     private AllAlertsPage allAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
+    private CaseDetailsPage caseDetailsPage;
     private DatabaseOperations databaseOperations;
     private Logger logger;
     private OperationAlertDetailsPage operationAlertDetailsPage;
@@ -599,6 +600,12 @@ public class GroupWorkStepDefs {
     public void iSelectKeyActionOnAlertDetailsPage(String keyActionName) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.performKeyAction(keyActionName);
+    }
+
+    @When("^I select key action \"(.*)\" on WLM Case Details Page$")
+    public void iSelectKeyActionOnWLMCaseDetailsPage(String keyActionName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.performKeyAction(keyActionName);
     }
 
     @When("^I search for alert ID saved in container$")

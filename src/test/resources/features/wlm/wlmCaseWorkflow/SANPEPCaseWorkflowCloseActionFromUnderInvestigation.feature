@@ -17,12 +17,13 @@ Feature: WLM SAN & PEP Case Workflow Close Action From Under Investigation
   Scenario Outline: WLM SAN & PEP Case Workflow Action=Close;
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
-    When I open menu item: "My Work->My Cases->My Active Cases"
-    And I am providing and submitting a search criteria on My Cases:
-      | field  | value               |
-      | Status | Under Investigation |
-    And I open first available case on My Cases
-    And I select key action "Close" on Case Details Page
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases page:
+      | field       | value               |
+      | Assigned To | <USER_VALUE>        |
+      | Status      | Under Investigation |
+    And I select first case link on All Cases page
+    And I select key action "Close" on Alert Details Page
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Client Identified                   |
       | Client Not Identified               |
@@ -40,7 +41,7 @@ Feature: WLM SAN & PEP Case Workflow Close Action From Under Investigation
     When I select Reason "Other" on Select Reason and Comment page
     And I click Save button on Select Reason and Comment page
     Then Success prompt is visible on Any Page
-    And I assert that status of the case is "Under Investigation" on WLM Case Details page
+    And I assert that status of the case is "Closed" on WLM Case Details page
     And I assert that assignee of the case is "<USER_VALUE>" on WLM Case Details page
     When I click Audit button on WLM Case Details Page
     And I provide and submit a search criteria on WLM Case Audit Log page:
