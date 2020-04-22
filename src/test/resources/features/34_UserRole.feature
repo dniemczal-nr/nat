@@ -10,6 +10,7 @@ Feature: Users Roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
+  @34-1
   @NetRevealSanity
   @Authorisation
   @Roles
@@ -23,10 +24,7 @@ Feature: Users Roles
       | field       | value               |
       | Name        | Test User Role 34-1 |
       | Description | test                |
-    Then I see "CFG-10058 - Action completed successfully." success message
     When I open role with name "Test User Role 34-1"
     And I click on link with text: "Disable"
-    And I populate mandatory fields on Action Comment Section and click Save button
-    Then I see "CFG-10058 - Action completed successfully" success message
-    When I click on Roles icon on Roles Details screen
+    When I click Roles icon on Roles Details screen
     Then I see that role with name "Test User Role 34-1" is disabled

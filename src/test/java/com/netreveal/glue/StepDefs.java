@@ -1242,8 +1242,8 @@ public class StepDefs {
         rolesPage.openRoleByName(name);
     }
 
-    @When("^I click on Roles icon on Roles Details screen$")
-    public void iClickOnRolesIconOnRolesDetailsScreen() {
+    @When("^I click Roles icon on Roles Details screen$")
+    public void iClickRolesIconOnRolesDetailsScreen() {
         userRoleDetails = UserRoleDetails.initUserRoleDetails();
         userRoleDetails.backToRolesPage();
     }
