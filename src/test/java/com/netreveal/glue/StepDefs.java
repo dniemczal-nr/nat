@@ -16,6 +16,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -1287,12 +1288,22 @@ public class StepDefs {
     }
 
     @Then("^I assert that elements are displayed on list table on Case Audit Log page:$")
-    public void iAssertThatElementsAreDisplayedOnListTableOnCaseAuditLogPage() {
-
+    public void iAssertThatElementsAreDisplayedOnListTableOnCaseAuditLogPage(DataTable dataTable) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCaseAuditLog(list);
+        assertThat(caseAuditLogPage.hasAuditLogEntrySpecifiedData(simpleSupport.getCaseAuditLog(), list)).isTrue();
     }
 
     @When("^I click Case Details button on Case Audit Log page$")
     public void iClickCaseDetailsButtonOnCaseAuditLogPage() {
+        caseAuditLogPage.clickCaseDetailsButton();
+    }
 
+    @When("^I open first alert from the list of current alerts on CDD Case Details page$")
+    public void iOpenFirstAlertFromTheListOfCurrentAlertsOnCddCaseDetailsPage() {
+        cddCaseDetailsPage.clickOnTab("Current Alerts");
+        cddCaseDetailsPage.iOpenAlertDetailsForFirstAlertFromList();
     }
 }

@@ -103,4 +103,10 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     public void clickAuditButton() {
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
+
+    public void clickOnTab(String tabName) {
+        By tab = By.xpath("//a[text() = " + tabName + "]");
+        waits.waitForElementVisibility(tab);
+        waits.waitForElementToBeClickableAndClick(tab);
+    }
 }

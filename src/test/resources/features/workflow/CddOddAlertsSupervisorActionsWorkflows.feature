@@ -96,13 +96,32 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | To Status    | Under Investigation           |
       | Reason       | Further Investigation on Case |
     When I click Case Details button on Case Audit Log page
+    And I open first alert from the list of current alerts on CDD Case Details page
+    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    Then I assert that status of the alert is "Linked/Confirmed" on CDD Alert Details page
+    And I click on Audit button on CDD Alert Details page
+    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    When I provide and submit a search criteria on Alert Audit Log page:
+      | field                  | value      |
+      | Performed Between From | 01/01/2000 |
+    Then I assert that elements are displayed on list table on Alert Audit Log page:
+      | field        | value |
+      | Comment      | Changing the Status. User comments : automated test for AXAGC-1071     |
+      | Performed By | Cdd Supervisor_AT      |
+      | Action       | Link alert to new CDD Case      |
+      | From Status  | Ready for review      |
+      | To Status    |       |
+      | Reason       |       |
+    Then I assert that elements are displayed on list table on Alert Audit Log page:
+      | field        | value |
+      | Comment      | Changing the Status. User comments : automated test for AXAGC-1071      |
+      | Performed By | Cdd Supervisor_AT      |
+      | Action       | Link alert to new CDD Case      |
+      | From Status  | Ready for review      |
+      | To Status    |       |
+      | Reason       |       |
 
 
-  From section Assemble and View Case Information I click on Case Details button.
-  From section / tab Current Alerts I select first alert from the list.
-  I assume screen name now is CDD__iCDDAlertDetailsSM_v48, and alert is in Linked/Confirmed status.
-  From Assemble and View Alert Information I select Audit button.
-  I assume screen name is EIM_Alert_AuditLog and sections Search Audit Log and Audit Log are visible.
   Within section Search Audit Log, in field Performed between I enter TO today, and click on Search button.
   Within Audit Log section, I assume that 2 newest row has information below (top to bottom):
   Action: Link alert to new CDD Case, Link alert to new CDD Case
