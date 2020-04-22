@@ -1,8 +1,8 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
-import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import cucumber.api.java.en.Then;
