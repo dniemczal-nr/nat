@@ -12,6 +12,7 @@ import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
+import com.netreveal.pages.menuItems.watchlistManager.BatchProcessingPage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
 import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
 import com.netreveal.support.*;
@@ -43,7 +44,9 @@ public class StepDefs {
     private AccountsPage accountsPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
+    private AmlScenarioManagerPage amlScenarioManagerPage;
     private AllAlertsPage allAlertsPage;
+    private BatchProcessingPage batchProcessingPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateAlertPage createAlertPage;
     private CreateUserPage createUserPage;
@@ -1365,5 +1368,96 @@ public class StepDefs {
     public void iCanTSeeAnyAlertsInMatchingAlertsSectionOnAllAlertsScreen() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAnyAlertDisplayed()).isFalse();
+    }
+
+    @When("^I download \"(.*)\" file from SVN into \"(.*)\" directory$")
+    public void iDownloadFileFromSVNIntoDirectory(String filename, String localDir) throws IOException {
+        SvnClient svnClient = new SvnClient();
+        svnClient.createTxtFileAndFillItFromSvn(filename, Paths.get(localDir), getSvnMessageDirectory());
+    }
+
+    @When("^I provide and submit a batch processing criteria on Batch Processing screen:$")
+    public void iProvideAndSubmitABatchProcessingCriteriaOnBatchProcessingScreen(DataTable data) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setBatchProcessing(data.asMaps(String.class, String.class));
+        batchProcessingPage = BatchProcessingPage.initBatchProcessingPage();
+        batchProcessingPage.processFile(simpleSupport.getBatchProcessing());
+    }
+
+    @Then("^I see \"(.*)\" success message$")
+    public void iSeeSuccessMessage(String message) {
+        assertThat(commonNetRevealPage.getSuccessText()).contains(message);
+    }
+
+    @Then("^I can see \"(.*)\" in hovered for the data labels on Aml Sa Scenario Manager screen$")
+    public void iCanSeeInHoveredForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getHoveredForTheDataLabel()).isEqualTo(dataLabelCondition);
+    }
+
+    @When("^I open production configuration on Aml Scenario Manager page$")
+    public void iOpenProductionConfigurationOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.openConfigurationInProduction();
+    }
+
+    @Then("^I see \"(.*)\" status message on Aml Scenario Manager page$")
+    public void iSeeStatusMessageOnAmlScenarioManagerPage(String statusMessage) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getSmStatusMessage()).isEqualTo(statusMessage);
+    }
+
+    @When("^I open \"(.*)\" tab on Aml Scenario Manager page$")
+    public void iOpenTabOnAmlScenarioManagerPage(String tab) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.openTab(tab);
+    }
+
+    @When("^I select \"(.*)\" from Fetr tab on Aml Scenario Manager page$")
+    public void iSelectFromFetrTabOnAmlScenarioManagerPage(String field) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectFetrField(field);
+    }
+
+    @When("^I hover over For the data labels on Aml Scenario Manager page$")
+    public void iHoverOverForTheDataLabelsOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.hoverOverForTheDataLabels();
+    }
+
+    @When("^I select \"(.*)\" from \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager page$")
+    public void iSelectFromPanelOnTabOnAmlScenarioManagerPage(String field, String panel, String tab) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectFieldFromPanel(field, panel, tab);
+    }
+
+    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenraio Manager page$")
+    public void iOpenPanelOnTabOnAmlScenraioManagerPage(String panel, String tab) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.openPanelOnTab(panel, tab);
+    }
+
+    @Then("^I can see \"(.*)\" in scenario applies to data labels on Aml Sa Scenario Manager screen$")
+    public void iCanSeeInScenarioAppliesToDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getScenarioAppliesToDataLabels()).isEqualTo(dataLabelCondition);
+    }
+
+    @When("^I open latest configuration on Aml Scenario Manager page$")
+    public void iOpenLatestConfigurationOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.openLatestConfiguration();
+    }
+
+    @When("^I start editing configuration on Aml Scenario Manager page$")
+    public void iStartEditingConfigurationOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.startEditing();
+    }
+
+    @Then("^I can see \"(.*)\" in for the data labels on Aml Sa Scenario Manager screen$")
+    public void iCanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
     }
 }

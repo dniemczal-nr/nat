@@ -16,6 +16,7 @@ public class SimpleSupport {
     private AllCases allCases;
     private CreateMinorGroup createMinorGroup;
     private AllMinorGroups allMinorGroups;
+    private BatchProcessing batchProcessing;
     private CreateAlert createAlert;
     private CreateCase createCase;
     private EimSearchAlerts eimSearchAlerts;
@@ -75,6 +76,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             allCases.setValues(field, value);
+        }
+    }
+
+    public BatchProcessing getBatchProcessing() {
+        return batchProcessing;
+    }
+
+    public void setBatchProcessing(List<Map<String, String>> list) {
+        batchProcessing = new BatchProcessing();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            batchProcessing.setValues(field, value);
         }
     }
 
@@ -224,5 +238,4 @@ public class SimpleSupport {
             }
         }
     }
-
 }

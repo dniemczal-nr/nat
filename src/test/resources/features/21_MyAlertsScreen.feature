@@ -85,7 +85,7 @@ Feature: 21 My Alerts Screen
     And I click on "Assign" mass action link
     And I search for "<Name>" Name in Find User section
     And I select "<Name>" from search results list in Matching Users section
-    And I populate mandatory fields on Action Comment Section
+    And I populate mandatory fields on Action Comment Section and click Save button
     When I am on Main Menu
     And I log out
     When I open NetReveal Environment
