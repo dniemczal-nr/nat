@@ -1,5 +1,6 @@
-package com.netreveal.pages;
+package com.netreveal.pages.UserPages;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;

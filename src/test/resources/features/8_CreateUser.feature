@@ -42,6 +42,7 @@ Feature: 8 Create user
   @NetRevealSanity
   @Authentication
   @CreateUser
+  @OpenJDK
   @Administration
   @Users
   @LogIn
@@ -70,3 +71,4 @@ Feature: 8 Create user
     Then I see "CBP-11101 - Please login again as you have changed your password." success message
     When I log into application by saved credentials
     Then I am on Main Menu
+    And I log out

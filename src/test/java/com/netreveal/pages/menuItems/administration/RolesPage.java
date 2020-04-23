@@ -13,16 +13,22 @@ import java.util.Map;
 public class RolesPage extends CommonNetRevealPage<RolesPage> {
     @FindBy(xpath = "//span[contains(@id, 'RoleCreate')]//img")
     private WebElement createRoleButton;
+
     @FindBy(xpath = "//div[@id='screenPopupContainer']")
     private WebElement createRolePopUp;
+
     @FindBy(xpath = "//div[contains(@id,'Popup')]//input[contains(@id, 'RoleName')]")
     private WebElement createRoleName;
+
     @FindBy(xpath = "//div[contains(@id,'Popup')]//textarea[contains(@id, 'RoleDescription')]")
     private WebElement createRoleDescription;
+
     @FindBy(xpath = "//div[contains(@id,'Popup')]//span[contains(@id, 'save')]")
     private WebElement createButton;
+
     @FindBy(xpath = "//table[contains(@id,'RoleList')]//tbody")
     private WebElement rolesTableBody;
+
     @FindBy(xpath = "//table[contains(@class, 'dataTable')]//thead[2]")
     private WebElement rolesTableHead;
 

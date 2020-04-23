@@ -1,6 +1,9 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.UserPages.UserDetailsPage;
+import com.netreveal.pages.UserPages.UserGroupDetailsPage;
+import com.netreveal.pages.UserPages.UserRoleDetailsPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
@@ -58,7 +61,7 @@ public class StepDefs {
     private MainMenuPage mainMenuPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
-    private UserDetailPage userDetailPage;
+    private UserDetailsPage userDetailsPage;
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
@@ -156,19 +159,19 @@ public class StepDefs {
 
     @When("^I open the Roles tab$")
     public void iOpenTheRolesTab() {
-        userDetailPage = UserDetailPage.initUserDetailPage();
-        userDetailPage.goToRolesTab();
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.goToRolesTab();
     }
 
     @When("^I add user role with values - Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
     public void iAddUserRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
-        userDetailPage.grantRole(role, domain, unit);
+        userDetailsPage.grantRole(role, domain, unit);
     }
 
     @Then("^I search for the created user on the Users list$")
     public void iSearchForTheCreatedUserOnTheUsersList() {
         userPage = UserPage.initUserPage();
-        userDetailPage = userPage.findUser(simpleSupport.getUser().getLogin());
+        userDetailsPage = userPage.findUser(simpleSupport.getUser().getLogin());
     }
 
     @When("^I provide any value for Message Text field$")
@@ -1259,8 +1262,8 @@ public class StepDefs {
 
     @When("^I add user to \"(.*)\" group on User Details screen")
     public void iAddUserToGroupOnUserDetailsScreen(String groupName) {
-        userDetailPage = UserDetailPage.initUserDetailPage();
-        userDetailPage.addToGroup(groupName);
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.addToGroup(groupName);
     }
 
     @When("^I log into application by saved credentials$")

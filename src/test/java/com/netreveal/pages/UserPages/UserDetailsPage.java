@@ -1,15 +1,16 @@
-package com.netreveal.pages;
+package com.netreveal.pages.UserPages;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-public class UserDetailPage extends CommonNetRevealPage<UserDetailPage> {
+public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
-    public static UserDetailPage initUserDetailPage() {
-        return new UserDetailPage().get();
+    public static UserDetailsPage initUserDetailPage() {
+        return new UserDetailsPage().get();
     }
 
     private static final String LIST_TABLE_WRAPPER = "#base_UserDetailRoles_interactiveListTable_wrapper";

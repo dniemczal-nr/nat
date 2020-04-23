@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.UserDetailPage;
+import com.netreveal.pages.UserPages.UserDetailsPage;
 import com.netreveal.support.User;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
@@ -33,9 +33,9 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
 
     private Waits waits = new Waits();
 
-    public UserDetailPage saveCreatedUser() {
+    public UserDetailsPage saveCreatedUser() {
         clickSaveButton();
-        return (UserDetailPage) new UserDetailPage().get();
+        return (UserDetailsPage) new UserDetailsPage().get();
     }
 
     public void fillUserFields(User user) {

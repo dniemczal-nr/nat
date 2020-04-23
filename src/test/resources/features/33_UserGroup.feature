@@ -12,6 +12,7 @@ Feature: Users Groups
     And I am on Main Menu
 
   @33-1
+  @OpenJDK
   @NetRevealSanity
   @Authentication
   @CreateGroup
