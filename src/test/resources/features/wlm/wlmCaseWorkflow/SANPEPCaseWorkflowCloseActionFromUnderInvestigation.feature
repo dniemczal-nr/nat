@@ -50,7 +50,7 @@ Feature: WLM SAN & PEP Case Workflow Close Action From Under Investigation
       | Status      | Under Investigation |
     And I select first case link on All Cases page
     And I select key action "Close" on WLM Case Details Page
-    When I select Reason "Other" and default Comenton Select Reason and Comment page
+    When I select Reason "Other" and default Comment on Select Reason and Comment page
     And I click Save button on Select Reason and Comment page
     Then Success prompt is visible on Any Page
     And I assert that status of the case is "Closed" on WLM Case Details page
