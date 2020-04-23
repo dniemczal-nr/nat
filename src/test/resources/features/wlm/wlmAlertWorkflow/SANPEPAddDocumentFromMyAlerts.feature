@@ -11,7 +11,6 @@ Feature: Alert Workflow - Add Document to an Alert from All Alerts
   @TC467194
   Scenario Outline: Add Document to an Alert TC-467194
     Given I log into NetReveal as "<USER>"
-
     And I am on Main Menu
     When I open menu item: "<path>"
     And I open first not locked alert on top 10 list of home page

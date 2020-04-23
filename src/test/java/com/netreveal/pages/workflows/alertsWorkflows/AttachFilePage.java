@@ -37,7 +37,7 @@ public class AttachFilePage extends CommonNetRevealPage<AttachFilePage> {
     @FindBy(xpath = "//div[contains(@class,\'error\')]")
     private WebElement errorPrompt;
 
-    @FindBy(xpath = "//a[img[contains(@alt,\'Delete Attachment\')]]")
+    @FindBy(xpath = "//a[img[contains(@alt,\'Remove Document\')]]")
     private WebElement trashCanButton;
 
     @FindBy(xpath = "//tr[1]//td[contains(@class,\'document\')]")

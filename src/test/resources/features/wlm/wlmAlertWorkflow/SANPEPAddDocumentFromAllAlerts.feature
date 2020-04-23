@@ -11,7 +11,6 @@ Feature: Alert Workflow - Add Document to an Alert from All Alerts
   @TC467173
   Scenario Outline: Add Document to an Alert TC-467173
     Given I log into NetReveal as "<USER>"
-
     And I am on Main Menu
     When I open menu item: "<path>"
     And I provide and submit a search criteria on All Alerts page:
@@ -31,17 +30,17 @@ Feature: Alert Workflow - Add Document to an Alert from All Alerts
       | comment | <comment>      |
     And I pass default path to "correct" file on Attach File
     And I finalize attaching file after verification
-    And Success prompt is visible on Any Page
+    Then Success prompt is visible on Any Page
 #    try to attach empty file
-    And I click on attach new file on Attach File Page
+    When I click on attach new file on Attach File Page
     And I fill and submit all the fields for new file on Attach File Page:
       | field   | value             |
       | Name    | emptyDocumentName |
       | comment | <comment>         |
     And I pass default path to "empty" file on Attach File
     And I finalize attaching file after verification
-    And Error prompt is visible at Attach file page
-    And I click button with role button and title "Cancel"
+    Then Error prompt is visible at Attach file page
+    When I click button with role button and title "Cancel"
     Then I assert "<comment>" with record of last attached file is in Attached Files List
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
@@ -54,8 +53,8 @@ Feature: Alert Workflow - Add Document to an Alert from All Alerts
       | Reason       | Information logged |
       | Comment      | Document added     |
     And I assert that status did not changed on Audit Log Page
-    And I am on Main Menu
-    And I log out
+    When I am on Main Menu
+    Then I log out
 
     Examples:
       | USER          | USER_VALUE     | USER_ACTION  | path                   | documentName | comment       |
