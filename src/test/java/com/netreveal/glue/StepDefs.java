@@ -11,6 +11,7 @@ import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
+import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.AmlScenarioManagerPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.BatchProcessingPage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
@@ -1135,11 +1136,6 @@ public class StepDefs {
     public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
-    }
-
-    @Then("^I see \"(.*)\" success message$")
-    public void iSeeSuccessMessage(String message) {
-        assertThat(commonNetRevealPage.getSuccessText()).contains(message);
     }
 
     @When("^I note case name on Case Details screen$")
