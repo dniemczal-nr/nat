@@ -19,7 +19,7 @@ Feature: Standard lists screen
   @Functional
   @P2
   Scenario: Verify edit row action on a list
-    When I click on link with text: "Eu Country list"
+    When I click on link with text: "EU Country list"
     And I add remarks "edit test" to first entry on Standard lists screen
     Then I can see "edit test" remarks on the first entry on Standard Lists screen
 
@@ -32,7 +32,7 @@ Feature: Standard lists screen
   @Functional
   @P2
   Scenario: Verify possibility of add and delete list row
-    When I click on link with text: "Eu Country list"
+    When I click on link with text: "EU Country list"
     And I click add row icon on Standard Lists screen
     And I add row with following data on Standard Lists screen:
       | field        | value           |
@@ -44,14 +44,21 @@ Feature: Standard lists screen
     Then The message gets successfully processed
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
-      | field | value |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Message ID             | EBE000320-1694#HIT     |
     Then I see at least one alert in Matching Alerts section
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
-    And I delete row with Country Name "AutoTestsCountry" on Standard Lists screen
-    Then I can't see row with Country Name "AutoTestsCountry" on Standard Lists screen
-    When I rebuild "" index on Standard Lists screen
+    When I click on link with text: "EU Country list"
+    And I delete row with Country Name "AutoTestCountry" on Standard Lists screen
+    Then I can't see row with Country Name "AutoTestCountry" on Standard Lists screen
+    When I rebuild "country" index on Standard Lists screen
     Then I see that last build time for "country" index correspond with today's date on Standard Lists screen
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
@@ -60,7 +67,10 @@ Feature: Standard lists screen
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field | value |
+      | field                  | value                  |
+      | Type/Sub-Type          | Filtering Transactions |
+      | Alert Source           | Real Time              |
+      | Created Between (From) | 01/01/2018             |
+      | Active/Inactive        | Active                 |
+      | Message ID             | EBE000320-1694#NOHIT   |
     Then I can't see any alerts in Matching Alerts section on All Alerts screen
-
-

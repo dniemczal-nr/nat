@@ -22,6 +22,7 @@ public class SimpleSupport {
     private EimSearchCases eimSearchCases;
     private UserRole userRole;
     private UserGroup userGroup;
+    private StandardListRow standardListRow;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -178,6 +179,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             userGroup.setValues(field, value);
+        }
+    }
+
+    public StandardListRow getStandardListRow() {
+        return standardListRow;
+    }
+
+    public void setStandardListRow(List<Map<String, String>> list) {
+        standardListRow = new StandardListRow();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            standardListRow.setValues(field, value);
         }
     }
 

@@ -13,6 +13,7 @@ import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
+import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -26,6 +27,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -76,6 +78,7 @@ public class StepDefs {
     private ChangePasswordPage changePasswordPage;
     private CreateGroupsPage createGroupsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
+    private StandardListsPage standardListsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1295,5 +1298,72 @@ public class StepDefs {
     public void iSeeUserInMemberOfList(String userName) {
         userGroupDetailsPage = UserGroupDetailsPage.initUserGroupDetailsPage();
         assertThat(userGroupDetailsPage.getMembersOfGroup()).contains(userName);
+    }
+
+    @When("^I add remarks \"(.*)\" to first entry on Standard lists screen$")
+    public void iAddRemarksToFirstEntryOnStandardListsScreen(String remarks) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.startEditingFirstEntry();
+        standardListsPage.editRemarks(remarks);
+    }
+
+    @Then("^I can see \"(.*)\" remarks on the first entry on Standard Lists screen$")
+    public void iCanSeeRemarksOnTheFirstEntryOnStandardListsScreen(String remarks) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        assertThat(standardListsPage.getRemarks().get(0)).isEqualTo(remarks);
+    }
+
+    @When("^I click add row icon on Standard Lists screen$")
+    public void iClickAddRowIconOnStandardListsScreen() {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.clickOnAddRowIcon();
+    }
+
+    @When("^I add row with following data on Standard Lists screen:$")
+    public void iAddRowWithFollowingDataOnStandardListsScreen(DataTable dataTable) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setStandardListRow(dataTable.asMaps(String.class, String.class));
+        standardListsPage.addRow(simpleSupport.getStandardListRow());
+    }
+
+    @Then("^I can see row with Country Name \"(.*)\" on Standard Lists screen$")
+    public void iCanSeeRowWithCountryNameOnStandardListsScreen(String countryName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        assertThat(standardListsPage.getAllCountryNames()).contains(countryName);
+    }
+
+    @When("^I delete row with Country Name \"(.*)\" on Standard Lists screen$")
+    public void iDeleteRowWithCountryNameOnStandardListsScreen(String countryName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.deleteRowByCountryName(countryName);
+    }
+
+    @Then("^I can't see row with Country Name \"(.*)\" on Standard Lists screen$")
+    public void iCanTSeeRowWithCountryNameOnStandardListsScreen(String countryName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        assertThat(standardListsPage.getAllCountryNames()).doesNotContain(countryName);
+    }
+
+    @When("^I rebuild \"(.*)\" index on Standard Lists screen$")
+    public void iRebuildIndexOnStandardListsScreen(String indexName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.rebuildIndex(indexName);
+    }
+
+    @Then("^I see that last build time for \"(.*)\" index correspond with today's date on Standard Lists screen$")
+    public void iSeeThatLastBuildTimeForIndexCorrespondWithTodaySDateOnStandardListsScreen(String indexName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        LocalDateTime now = LocalDateTime.now().minusHours(1).minusMinutes(5);
+        await().atMost(5, TimeUnit.MINUTES)
+                .pollDelay(1, TimeUnit.SECONDS)
+                .pollInterval(20, TimeUnit.SECONDS)
+                .until(() -> standardListsPage.getLastBuildTimeOfIndex(indexName).isAfter(now));
+    }
+
+    @Then("^I can't see any alerts in Matching Alerts section on All Alerts screen$")
+    public void iCanTSeeAnyAlertsInMatchingAlertsSectionOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAnyAlertDisplayed()).isFalse();
     }
 }
