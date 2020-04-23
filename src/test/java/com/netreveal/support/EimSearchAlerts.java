@@ -16,5 +16,4 @@ public class EimSearchAlerts {
     public String getTypeSubType() {
         return typeSubType;
     }
-
 }

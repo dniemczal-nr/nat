@@ -16,5 +16,4 @@ public class EimSearchCases {
     public String getTypeSubType() {
         return typeSubType;
     }
-
 }
