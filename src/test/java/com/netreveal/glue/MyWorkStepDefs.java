@@ -1,15 +1,15 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.menuItems.MyWork.MyActiveCasesPage;
-import com.netreveal.pages.menuItems.MyWork.MyAlerts.CreateAlertPage;
-import com.netreveal.pages.menuItems.MyWork.MyAlerts.MyAlertsPage;
-import com.netreveal.pages.menuItems.MyWork.MyCases.CreateCasePage;
-import com.netreveal.pages.menuItems.MyWork.MyCases.MyCasesPage;
-import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.CreateMinorGroupPage;
-import com.netreveal.pages.menuItems.MyWork.MyMinorGroups.MyMinorGroupsPage;
-import com.netreveal.pages.menuItems.MyWork.MyTasks.DailyViewPage;
-import com.netreveal.pages.menuItems.MyWork.MyTasks.OverduePage;
-import com.netreveal.pages.menuItems.MyWork.MyTasks.WeeklyViewPage;
+import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
+import com.netreveal.pages.menuItems.myWork.myAlerts.MyAlertsPage;
+import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
+import com.netreveal.pages.menuItems.myWork.myCases.MyCasesPage;
+import com.netreveal.pages.menuItems.myWork.myDelegatedTasks.DelegatedDailyViewPage;
+import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
+import com.netreveal.pages.menuItems.myWork.myNotifications.SentItemsPage;
+import com.netreveal.pages.menuItems.myWork.myTasks.DailyViewPage;
+import com.netreveal.pages.menuItems.myWork.myTasks.OverduePage;
+import com.netreveal.pages.menuItems.myWork.myTasks.WeeklyViewPage;
 import com.netreveal.support.SimpleSupport;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Then;
@@ -23,13 +23,13 @@ import static com.google.common.truth.Truth.assertThat;
 public class MyWorkStepDefs {
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
-    private CreateMinorGroupPage createMinorGroupPage;
     private DailyViewPage dailyViewPage;
-    private MyActiveCasesPage myActiveCasesPage;
+    private DelegatedDailyViewPage delegatedDailyViewPage;
+    private InboxPage inboxPage;
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
-    private MyMinorGroupsPage myMinorGroupsPage;
     private OverduePage overduePage;
+    private SentItemsPage sentItemsPage;
     private SimpleSupport simpleSupport;
     private WeeklyViewPage weeklyViewPage;
 
@@ -49,27 +49,12 @@ public class MyWorkStepDefs {
         myAlertsPage.clickSearch();
     }
 
-    @Then("^I see multiple Organization Unit on Create Alert:$")
-    public void iSeeMultipleOrganizationUnitOnCreateAlert(DataTable dataTable) {
-        List<String> organizationUnitOptionList = dataTable.asList(String.class);
-        createAlertPage = CreateAlertPage.initCreateAlertPage();
-        for (String orgUnitOption : organizationUnitOptionList) {
-            createAlertPage.chooseElementFromOrgUnit(orgUnitOption);
-        }
-    }
-
     @When("^I am providing and submitting a search criteria on Create Alert:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
-    }
-
-    @Then("^In the My Alerts section table there should be a column \"(.*)\"$")
-    public void inTheMyAlertsSectionTableThereShouldBeAColumn(String name) {
-        myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        assertThat(myAlertsPage.checkOpenForColumn(name)).isTrue();
     }
 
     @Then("^I add the \"(.*)\" column to the result section on my alerts$")
@@ -99,15 +84,6 @@ public class MyWorkStepDefs {
         myAlertsPage.dynamicallyFilterBasedOnTheColumn(simpleSupport.getMyAlerts(), list);
     }
 
-    @Then("^I double-check if Description column can be added to my alerts$")
-    public void iDoubleCheckIfDescriptionColumnCanBeAddedToMyAlerts() {
-        myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        myAlertsPage.selectDescriptionToBeVisible();
-        assertThat(myAlertsPage.isDescriptionVisible()).isTrue();
-        myAlertsPage.selectDescriptionToBeInvisible();
-        assertThat(myAlertsPage.isDescriptionVisible()).isFalse();
-    }
-
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from my alerts$")
     public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromMyAlerts(String column) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
@@ -117,67 +93,12 @@ public class MyWorkStepDefs {
         assertThat(myAlertsPage.isColumnVisible(column)).isFalse();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Alerts Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyAlertsPage(String option) {
-        myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        assertThat(myAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
-            + "Create Alert Page \"(.*)\"$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateAlertPage(String option,
-                                                                                                 String screenNumber) {
-        createAlertPage = CreateAlertPage.initCreateAlertPage();
-        assertThat(createAlertPage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
-    }
-
-    @When("^I enter the test description on Create Alert Page$")
-    public void iEnterTheTestDescriptionOnCreateAlertPage() {
-        createAlertPage = CreateAlertPage.initCreateAlertPage();
-        createAlertPage.fillTestDescription();
-    }
-
-    @When("^I proceed to second step of Create Alert$")
-    public void iProceedToSecondStepOfCreateAlert() {
-        createAlertPage.goToNextStep();
-    }
-
-    @Then("^I assert that options on Create alert page in dropdown are$")
-    public void iAssertThatOptionsOnCreateAlertPageInDropdownAre(DataTable dataTable) {
-        List<Map<String, String>> organizationUnitOptionList = dataTable.asMaps(String.class, String.class);
-        createAlertPage = CreateAlertPage.initCreateAlertPage();
-        String page = "";
-        for (Map<String, String> aList : organizationUnitOptionList) {
-            String orgUnit = aList.get("orgUnit");
-            page = aList.get("page");
-            assertThat(createAlertPage.isOrgUnitOptionPresent(orgUnit, page)).isTrue();
-        }
-        assertThat(organizationUnitOptionList.size() == createAlertPage.getOrgUnitCount(page)).isTrue();
-    }
-
     @When("^I am searching for alert with ID \"(.*)\" on My alerts page$")
     public void iAmSearchingForAlertWithIdOnMyAlertsPage(String id) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.fillDateFromField("01/05/2009");
         myAlertsPage.fillSearchAlertIdField(id);
         myAlertsPage.clickSearch();
-    }
-
-    @Then("^I assert that Scenario Name popup on my alerts page contains more than \"(.*)\" characters$")
-    public void iAssertThatScenarioNamePopupOnMyAlertsPageContainsMoreThanCharacters(String numberOfChars) {
-        myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        assertThat(myAlertsPage.getNumberOfCharsScenarioNamePopup() > Integer.parseInt(numberOfChars)).isTrue();
-    }
-
-    @When("^I filter Scenario name on my alerts page using: \"(.*)\"$")
-    public void iFilterScenarioNameOnMyAlertsPageUsing(String value) {
-        myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        myAlertsPage.filterResultsTableByScenarioName(value);
-    }
-
-    @Then("^I see exactly: \"(.*)\" rows in My Alerts section$")
-    public void iSeeExactlyRowsInMyAlertsSection(String rowNumber) {
-        assertThat(myAlertsPage.getListOfAlertsSearchResults().size()).isEqualTo(Integer.parseInt(rowNumber));
     }
 
     @When("^I am searching for all alerts in status \"(.*)\" on My Alerts Page$")
@@ -205,57 +126,6 @@ public class MyWorkStepDefs {
         myAlertsPage.clickSearch();
     }
 
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list My Cases Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyCasesPage(String option) {
-        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
-        assertThat(myActiveCasesPage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
-    @When("^I am providing a search criteria on My Cases:$")
-    public void iAmProvidingASearchCriteriaOnMyCases(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setMyCasesList(list);
-        myCasesPage = MyCasesPage.initMyCasesPage();
-        myCasesPage.fillMyCasesFields(simpleSupport.getMyCases());
-    }
-
-    @When("^I click on \"(.*)\" alert link on My Cases$")
-    public void iClickOnAlertLinkOnMyCases(String row) {
-        myCasesPage.openAlertFromListWithRow(row);
-    }
-
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
-            + "Create Case Page \"(.*)\"$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateCasePage(String option,
-                                                                                                String screenNumber) {
-        createCasePage = CreateCasePage.initCreateCasePage();
-        assertThat(createCasePage.isOrgUnitOptionPresent(option, screenNumber)).isFalse();
-    }
-
-    @When("^I am providing and submitting a search criteria on Create Case:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnCreateCase(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setCreateCaseList(list);
-        createCasePage = CreateCasePage.initCreateCasePage();
-        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
-    }
-
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
-            + "My Minor Group Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListMyMinorGroupPage(String option) {
-        myMinorGroupsPage = MyMinorGroupsPage.initMyMinorGroupsPage();
-        assertThat(myMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
-    @Then("^I assert that the \"(.*)\" option is not visible on the Organization Unit drop down list "
-            + "Create Minor Group Page$")
-    public void iAssertThatTheOptionIsNotVisibleOnTheOrganizationUnitDropDownListCreateMinorGroupPage(String option) {
-        createMinorGroupPage = CreateMinorGroupPage.initCreateMyMinorGroupsPage();
-        assertThat(createMinorGroupPage.isOrgUnitOptionPresent(option)).isFalse();
-    }
-
     @Then("^I create case with following data and save:$")
     public void iCreateCaseWithFollowingDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -276,7 +146,7 @@ public class MyWorkStepDefs {
     }
 
     @When("^I create a new Daily Task$")
-    public void iCreateANewCailyTask() {
+    public void iCreateANewDailyTask() {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
         dailyViewPage.createNewTask();
     }
@@ -378,7 +248,7 @@ public class MyWorkStepDefs {
     public void iAssertThatTaskIsMarkedAs(String status) {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
         dailyViewPage.accessFirstTaskDetails();
-        assertThat(dailyViewPage.isCorrectStatusPresent(status)).isTrue();
+        assertThat(dailyViewPage.isCorrectTaskStatusPresent(status)).isTrue();
     }
 
     @When("^I mark first overdue to do task as done$")
@@ -488,16 +358,16 @@ public class MyWorkStepDefs {
         assertThat(overduePage.isTaskDescriptionContainsTextEnteredDuringUpdating()).isTrue();
     }
 
-    @When("^I delegate Task to \"(.*)\" for \"(.*)\"$")
-    public void iDelegateTaskToFor(String user, String baseUser) {
+    @When("^I delegate Task to \"(.*)\"$")
+    public void iDelegateTaskTo(String user) {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
-        dailyViewPage.delegateTaskToUser(user, baseUser);
+        dailyViewPage.delegateTaskToUser(user);
     }
 
-    @Then("^I assert that task is delegate to \"(.*)\" for \"(.*)\"$")
-    public void iAssertThatTaskIsDelegateToFor(String user, String baseUser) {
+    @Then("^I assert that task is delegate to \"(.*)\"$")
+    public void iAssertThatTaskIsDelegateToFor(String user) {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
-        assertThat(dailyViewPage.isCorrectDelegationPresent(user, baseUser)).isTrue();
+        assertThat(dailyViewPage.isCorrectDelegationPresent(user)).isTrue();
     }
 
     @When("^I delegate Weekly Task to \"(.*)\" for \"(.*)\"$")
@@ -512,15 +382,91 @@ public class MyWorkStepDefs {
         assertThat(weeklyViewPage.isCorrectDelegationPresent(user, baseUser)).isTrue();
     }
 
-    @When("^I delegate Overdue Task to \"(.*)\" for \"(.*)\"$")
-    public void iDelegateOverdueTaskToFor(String user, String baseUser) {
+    @When("^I delegate Overdue Task to \"(.*)\"$")
+    public void iDelegateOverdueTaskTo(String user) {
         overduePage = OverduePage.initMyTasksOverduePage();
-        overduePage.delegateTaskToUser(user, baseUser);
+        overduePage.delegateTaskToUser(user);
     }
 
     @Then("^I assert that Overdue task is delegate to \"(.*)\" for \"(.*)\"$")
     public void iAssertThatOverdueTaskIsDelegateToFor(String user, String baseUser) {
         overduePage = OverduePage.initMyTasksOverduePage();
         assertThat(overduePage.isCorrectDelegationPresent(user, baseUser)).isTrue();
+    }
+
+    @When("^I create and delegate to \"(.*)\" new Daily Task on Delegated Task Page$")
+    public void iCreateAndDelegateToNewDailyTaskOnDelegatedTaskPage(String delegation) {
+        delegatedDailyViewPage = DelegatedDailyViewPage.initMyDelegatedTasksDelegatedDailyViewPage();
+        delegatedDailyViewPage.createNewTask();
+        delegatedDailyViewPage.delegateNewTask(delegation);
+    }
+
+    @Then("^I assert that new Daily Task is created on Delegated Task Page$")
+    public void iAssertThatNewDailyTaskIsCreatedOnDelegatedTaskPage() {
+        delegatedDailyViewPage = DelegatedDailyViewPage.initMyDelegatedTasksDelegatedDailyViewPage();
+        assertThat(delegatedDailyViewPage.isNewTaskPresent()).isTrue();
+    }
+
+    @When("^I access specified Task by clicking Task description on Delegated Task Page$")
+    public void iAccessSpecifiedTaskByClickingTaskDescriptionOnDelegatedTaskPage() {
+        delegatedDailyViewPage = DelegatedDailyViewPage.initMyDelegatedTasksDelegatedDailyViewPage();
+        delegatedDailyViewPage.accessSpecifiedTask();
+    }
+
+    @Then("^I assert that Task is delegated to \"(.*)\" on Delegated Task Page$")
+    public void iAssertThatTaskIsDelegatedToOnDelegatedTaskPage(String delegation) {
+        delegatedDailyViewPage = DelegatedDailyViewPage.initMyDelegatedTasksDelegatedDailyViewPage();
+        assertThat(delegatedDailyViewPage.isCorrectDelegationPresent(delegation)).isTrue();
+    }
+
+    @When("^I send Notification to \"(.*)\" on Sent Items Notification Page$")
+    public void iSendNotificationToOnSentItemsNotificationPage(String user) {
+        sentItemsPage = SentItemsPage.initSentItemsPage();
+        sentItemsPage.sendNotificationButton();
+        sentItemsPage.selectUserToWhomNotificationWillBeSent(user);
+        sentItemsPage.fillNotificationMessage();
+        sentItemsPage.clickSend();
+    }
+
+    @Then("^I assert that Notification is sent on Sent Items Notification Page$")
+    public void iAssertThatNotificationIsSentOnSentItemsNotificationPage() {
+        sentItemsPage = SentItemsPage.initSentItemsPage();
+        assertThat(sentItemsPage.isNotificationPresent()).isTrue();
+    }
+
+    @Then("^I assert that Notification is sent on Inbox Notification Page$")
+    public void iAssertThatNotificationIsSentOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        assertThat(inboxPage.isNotificationPresent()).isTrue();
+    }
+
+    @When("^I access first available Notification on Inbox Notification Page$")
+    public void iAccessFirstAvailableNotificationOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        inboxPage.accessFirstAvailableNotification();
+    }
+
+    @When("^I get first available Notification text on Inbox Notification Page$")
+    public void iGetFirstAvailableNotificationTextOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        inboxPage.getFirstAvailableNotificationText();
+    }
+
+    @Then("^I assert that Notification can be read on Inbox Notification Page$")
+    public void iAssertThatNotificationCanBeReadOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        assertThat(inboxPage.isNotificationReadable()).isTrue();
+    }
+
+    @When("^I mark Notification as unread on Inbox Notification Page$")
+    public void iMarkNotificationAsUnreadOnInboxNotificationPage() {
+        inboxPage = InboxPage.initInboxPage();
+        inboxPage.clickMarkNotificationAsUnreadButton();
+    }
+
+    @Then("^I assert that first Notification is in \"(.*)\" status on Inbox Notification Page$")
+    public void iAssertThatFirstNotificationIsInStatusOnInboxNotificationPage(String status) {
+        inboxPage = InboxPage.initInboxPage();
+        assertThat(inboxPage.isFirstNotificationCorrectStatusPresent(status)).isTrue();
     }
 }

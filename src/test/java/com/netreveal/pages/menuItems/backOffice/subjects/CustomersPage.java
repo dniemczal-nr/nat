@@ -1,0 +1,139 @@
+package com.netreveal.pages.menuItems.backOffice.subjects;
+
+import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
+    public static CustomersPage initCustomersPage() {
+        return new CustomersPage().get();
+    }
+
+    @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
+    private WebElement firstMatchingCustomerName;
+
+    @FindBy(xpath = "//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a")
+    private WebElement firstMatchingAlertIdentifier;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchCustomerSourceRefId')]")
+    private WebElement customerIdField;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateNewAlertLinkCustomer')]/img")
+    private WebElement addAlertIconInOpenAmlAlertsTab;
+
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    private WebElement scoreField;
+
+    @FindBy(xpath = "//a[contains(@id,'back')]/img")
+    private WebElement goBackButton;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    private WebElement firstIndividualCheckbox;
+
+    @FindBy(xpath = "//a[contains(@id,'AssignAlert')]/img")
+    private WebElement assignArrow;
+
+    @FindBy(xpath = "//span[contains(@id,'AssignToMeAlert')][contains(text(),'Assign to me')]")
+    private WebElement assignToMeOption;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstAvailableAlert;
+
+    @FindBy(xpath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a")
+    private WebElement alertHyperlink;
+
+    public void findCustomerById(String customerId) {
+        waits.waitForElementVisibility(customerIdField);
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        searchButton.click();
+    }
+
+    public void accessFirstAvailableCustomer() {
+        waits.waitForElementToBeClickableAndClick(firstMatchingCustomerName);
+    }
+
+    public void assureThatInOpenAMLAlertsTabHasAtLeastOneRecord() {
+        waits.waitForElementVisibility(getHeader());
+        if (!utils.isElementPresent(firstMatchingAlertIdentifier)) {
+            addAlertToOpenAmlAlertsTab();
+        }
+    }
+
+    public void addAlertToOpenAmlAlertsTab() {
+        waits.waitForElementToBeClickableAndClick(addAlertIconInOpenAmlAlertsTab);
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.sendKeys("BEAST comment");
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+        waits.waitForElementToBeClickableAndClick(goBackButton);
+    }
+
+    public void chooseFirstAlertCheckBox() {
+        waits.waitForElementToBeClickableAndClick(firstIndividualCheckbox);
+    }
+
+    public void chooseAssignToMeIcon() {
+        waits.waitForElementToBeClickableAndClick(assignArrow);
+        waits.waitForElementToBeClickableAndClick(assignToMeOption);
+    }
+
+    public boolean isCorrectStatusPresent(String status) {
+        String path = "//a[contains(text(),'" + status + ": Key Actions']";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public boolean isAssignIconPresent() {
+        return utils.isElementPresent(assignArrow);
+    }
+
+    public boolean isAlertIdentifierHyperlinkPresent() {
+        return utils.isElementPresent(alertHyperlink);
+    }
+
+    public boolean isCorrectStatusPresentInOpenAmlAlertsTab(String status) {
+        waits.waitForElementVisibility(firstAvailableAlert);
+        String path = "(//td[@class=\" STATUS_RESOURCE_KEY\"][contains(text(),'" + status + "')])[1]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isCorrectAssignmentPresentInOpenAmlAlertsTab(String assignment) {
+        String user;
+        switch (assignment.toLowerCase()) {
+            case "aml_officer":
+                user = "ISP AML Officer";
+                break;
+            case "aml_analyst":
+                user = "ISP AML Analyst";
+                break;
+            case "admin":
+                user = "admin lastname";
+                break;
+            default:
+                System.out.println("Action not found");
+                user = "error";
+                break;
+        }
+        waits.waitForElementVisibility(firstAvailableAlert);
+        String path = "(//td[@class=\" ASSIGNED_TO\"][contains(text(),'" + user + "')])[1]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+}
