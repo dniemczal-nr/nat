@@ -3,6 +3,7 @@
 @26
 @CaseDetailsScreen
 @NetReveal
+@Cases
 
 Feature: 26 Case Details Screen
 
@@ -115,13 +116,13 @@ Feature: 26 Case Details Screen
     When I am on Main Menu
     Then I log out
 
-  @26-4
+  @26-5
   @P2
   @Aml
   @Positive
   @Workflows
   @EBE000320-1520
-  Scenario Outline: 26-4 Verify that logged user with <User2> role is able to to see cases in status 'QA Review'
+  Scenario Outline: 26-5 Verify that logged user with <User2> role is able to to see cases in status 'Case QA'
     When I log into NetReveal as "<User1>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -150,14 +151,14 @@ Feature: 26 Case Details Screen
       | pioz  | pioz  |
 #      | pioz  | AML Quality Assurance |
 
-  @26-5
+  @26-6
   @P2
   @Aml
   @Negative
   @Workflows
   @KeyActionsSection
   @EBE000320-1520
-  Scenario Outline: 26-5 Verify that key actions section is empty for logged user with <User2> role
+  Scenario Outline: 26-6 Verify that user logged with <User2> role can't perform any workflow action on cases
     When I log into NetReveal as "<User1>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"

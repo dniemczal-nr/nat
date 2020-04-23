@@ -122,10 +122,4 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         }
         addCommentSaveButton.click();
     }
-
-    //input[@id='EIM_AlertsSearch__EIM_SearchAlertId']/ancestor::div[contains(@id,'outerSection')]
-    //input[@id='EIM_AlertsSearch__EIM_SearchAlertId']//ancestor::div[contains(@id,'outerSection')][1]
-
-    //input[@id='EIM_AlertsSearch__EIM_SearchAlertId']/ancestor::div[contains(@id,'tab')]
-    //input[@id='EIM_AlertsSearch__EIM_SearchAlertId']//ancestor::div[contains(@id,'tab')][1]
 }
