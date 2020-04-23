@@ -228,4 +228,19 @@ public class SimpleSupport {
         }
     }
 
+    private AttachFile attachFile;
+
+    public AttachFile getAttachFile() {
+        return attachFile;
+    }
+
+    public void setAttachFile(List<Map<String, String>> list) {
+        attachFile = new AttachFile();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            attachFile.setValues(field, value);
+        }
+    }
+
 }

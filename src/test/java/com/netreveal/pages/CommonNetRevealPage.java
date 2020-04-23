@@ -136,4 +136,16 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public void clickRefreshButton() {
         waits.waitForElementToBeClickableAndClick(refreshButton);
     }
+
+    public boolean checkIsPromptVisibleByWebElementAndMessage(WebElement element, String text) {
+        try {
+            waits.waitForElementVisibility(getHeader());
+            waits.waitForElementVisibility(element);
+            PromptHandler.isElementPresentHasText(element, text);
+            return true;
+        } catch (NoSuchElementException ex) {
+            ExceptionHelper.noPromptExc(getHeader().getText());
+            return false;
+        }
+    }
 }

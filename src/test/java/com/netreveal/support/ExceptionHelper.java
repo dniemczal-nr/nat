@@ -12,6 +12,10 @@ public class ExceptionHelper {
         throw new NoSuccessPromptException(text);
     }
 
+    public static void noPromptExc(String text) {
+        throw new NoPromptException(text);
+    }
+
     public static void navigationItemNotFoundExc(String text) {
         throw new NavigationItemNotFoundException(text);
     }
