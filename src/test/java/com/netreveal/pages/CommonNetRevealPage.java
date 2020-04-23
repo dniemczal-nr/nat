@@ -46,6 +46,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
     private WebElement refreshButton;
 
+    @FindBy(xpath = "//div[contains(@class,\'warning\')]")
+    public WebElement warning;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();

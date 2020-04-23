@@ -102,9 +102,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
 
-    @FindBy(xpath = "//div[contains(@class,\'warning\')]")
-    private WebElement warning;
-
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement description;
 

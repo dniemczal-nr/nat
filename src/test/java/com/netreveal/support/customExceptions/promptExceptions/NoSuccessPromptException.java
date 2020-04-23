@@ -1,4 +1,4 @@
-package com.netreveal.support.customExceptions;
+package com.netreveal.support.customExceptions.promptExceptions;
 
 public class NoSuccessPromptException extends RuntimeException {
 

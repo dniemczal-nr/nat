@@ -3,25 +3,18 @@
 @WlmSingleAction
 @WlmAlertWorkflow
 @WlmAlertWorkflowAddDocument
-Feature: Alert Workflow - Add Document to an Alert
+Feature: Alert Workflow - Add Document to an Alert from All Alerts
 
   Background:
     Given I open NetReveal Environment
 
-  @TC467173
-  Scenario Outline: Add Document to an Alert TC-467173
+  @TC467194
+  Scenario Outline: Add Document to an Alert TC-467194
     Given I log into NetReveal as "<USER>"
 
     And I am on Main Menu
     When I open menu item: "<path>"
-    And I provide and submit a search criteria on All Alerts page:
-      | field           | value            |
-      | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
-      | Alert Source    | Batch            |
-      | Active/Inactive | Active           |
-      | Subject         | Customer         |
-    And I open first available alert
+    And I open first not locked alert on top 10 list of home page
     And I open Attach File Page on Alert Details Page
 #    attach new not empty file
     And I click on attach new file on Attach File Page
@@ -58,5 +51,5 @@ Feature: Alert Workflow - Add Document to an Alert
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | USER_ACTION  | path                   | documentName | comment       |
-      | wlmsupervisor | wlm supervisor | Add Document | Group Work->All Alerts | newFile      | short comment |
+      | USER          | USER_VALUE     | USER_ACTION  | path          | documentName | comment       |
+      | wlmsupervisor | wlm supervisor | Add Document | My Work->Home | newFile      | short comment |

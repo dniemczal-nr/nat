@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
+import com.netreveal.pages.menuItems.myWork.HomePage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.watchListManger.lists.StandardLists;

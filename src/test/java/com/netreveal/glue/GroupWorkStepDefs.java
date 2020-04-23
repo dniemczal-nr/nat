@@ -156,7 +156,6 @@ public class GroupWorkStepDefs {
     @When("^I open first available alert$")
     public void iOpenFirstAvailableAlert() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.clickSearch();
         allAlertsPage.openFirstAvailableAlert();
     }
 

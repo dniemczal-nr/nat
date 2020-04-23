@@ -52,9 +52,6 @@ public class AttachFilePage extends CommonNetRevealPage<AttachFilePage> {
     }
 
     private void attachPreparedFileFile(String pathToFile) {
-        //waits.waitForElementVisibility(fileAddButton);
-        //TODO:to delete just testing
-        System.out.println(pathToFile);
         fileAddButton.sendKeys(pathToFile);
     }
 
