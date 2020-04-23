@@ -414,7 +414,7 @@ public class GroupWorkStepDefs {
     public void iAmSearchingForAllAlertsOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
-        allAlertsPage.fillSearchAlertIdField("A000001143%");
+        allAlertsPage.fillSearchAlertIdField("A%");
         allAlertsPage.clickSearch();
     }
 
