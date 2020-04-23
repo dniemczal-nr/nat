@@ -16,9 +16,9 @@ public class DatabaseConnection {
 
     static {
         config.setConnectionTimeout(TimeUnit.MINUTES.toMillis(1));
-        config.setJdbcUrl("jdbc:oracle:thin:@10.222.21.108:1521:ORCLCDB");
-        config.setUsername("C##NORDEA_UPGR_04");
-        config.setPassword("NORDEA_UPGR");
+        config.setJdbcUrl(getDBConnectString());
+        config.setUsername(getDBUserName());
+        config.setPassword(getDBPassword());
         config.setDriverClassName("oracle.jdbc.OracleDriver");
         dataSource = new HikariDataSource(config);
     }
