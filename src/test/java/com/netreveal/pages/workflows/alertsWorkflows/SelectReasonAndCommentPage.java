@@ -89,6 +89,11 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
         utils.selectElementByVisibleText(reasonsDropdown, reason);
     }
 
+    public void giveDefaultComment() {
+        waits.waitForElementVisibility(commentField);
+        commentField.sendKeys("AutoTest");
+    }
+
     public void selectPepType(String reason) {
         waits.waitForElementVisibility(pepTypeDropdown);
         utils.selectElementByVisibleText(pepTypeDropdown, reason);

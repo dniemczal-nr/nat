@@ -694,7 +694,7 @@ public class StepDefs {
 
     @When("^I select first case link on All Cases page$")
     public void iClickOnFirstAlertLinkOnAllCasesPage() {
-        allCasesPage.selectFirstCase();
+        allCasesPage.selectFirstNoLockedCase();
     }
 
     @Then("^I assert that status of the case is \"(.*)\" on Case Details page$")
@@ -805,7 +805,7 @@ public class StepDefs {
 
                 allCasesPage = AllCasesPage.initAllCasesPage();
                 allCasesPage.searchForSavedCaseId();
-                allCasesPage.selectFirstCase();
+                allCasesPage.selectFirstNoLockedCase();
             }
         } else {
             Logger logger = Logger.getLogger(AdministrationStepDefs.class.getName());
@@ -832,10 +832,11 @@ public class StepDefs {
         assertThat(selectReasonAndCommentPage.getAvailableReasons().size()).isEqualTo(list.size());
     }
 
-    @When("^I select Reason \"(.*)\" on Select Reason and Comment page$")
-    public void iSelectReasonOnSelectReasonAndCommentPage(String reason) {
+    @When("^I select Reason \"(.*)\" and default Comment on Select Reason and Comment page$")
+    public void iSelectReasonAndDefaultCommentOnSelectReasonAndCommentPage(String reason) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
         selectReasonAndCommentPage.selectReason(reason);
+        selectReasonAndCommentPage.giveDefaultComment();
     }
 
     @When("^I click Audit button on WLM Alert Details Page$")
