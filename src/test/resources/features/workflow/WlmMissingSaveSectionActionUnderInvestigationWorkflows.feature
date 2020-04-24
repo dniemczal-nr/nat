@@ -39,11 +39,11 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | field             | value                         |
       | Name              | Test                          |
       | Description       | Test                          |
-      | Type/Sub-Type     | WLM                           |
+      | Type/Sub-Type     | Sanctions & PEP               |
       | Organization Unit | ES                            |
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
-      | Due Date          | 01/08/2021                    |
+      | Due Date          | 01/04/2020                    |
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
@@ -76,10 +76,10 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-    | status                              | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
-    | Under Investigation - Case Rejected | Close              | Close          | Stay on this alert | Closed L2   |
-    | Under Investigation - Case Rejected | Close              | Close          | Get next alert     | Escalated   |
-    | Under Investigation - Case Rejected | Whitelist          | Close          | Get next alert     | Escalated   |
+    | status              | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
+    | Under Investigation | Close              | Close          | Stay on this alert | Closed L2   |
+    | Under Investigation | Close              | Close          | Get next alert     | Escalated   |
+    | Under Investigation | Whitelist          | Close          | Get next alert     | Escalated   |
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -115,9 +115,9 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status                              | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
-      | Under Investigation - Case Rejected | Link to existing case | Link to existing case | Get next alert     | Escalated        |
-      | Under Investigation - Case Rejected | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
+      | status              | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
+      | Under Investigation | Link to existing case | Link to existing case | Get next alert     | Escalated        |
+      | Under Investigation | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -155,8 +155,8 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status                              | keyActionAvailable    | keyActionClick        | actionOnSave       |
-      | Under Investigation - Case Rejected | Link to existing case | Link to existing case | Go to case details |
+      | status              | keyActionAvailable    | keyActionClick        | actionOnSave       |
+      | Under Investigation | Link to existing case | Link to existing case | Go to case details |
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
@@ -196,7 +196,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status                              |  keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
-      | Under Investigation - Case Rejected |  Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
-      | Under Investigation - Case Rejected |  Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
-      | Under Investigation - Case Rejected |  Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
+      | status              |  keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
+      | Under Investigation |  Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
+      | Under Investigation |  Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
+      | Under Investigation |  Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
