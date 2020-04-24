@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-617v1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
+#mvn clean verify -Dtags="@AXAGC-617v1v4" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -39,19 +39,35 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | field             | value                         |
       | Name              | Test                          |
       | Description       | Test                          |
-      | Type/Sub-Type     | Sanctions & PEP               |
+      | Type/Sub-Type     | WLM                           |
       | Organization Unit | ES                            |
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
-      | Due Date          | 01/04/2020                    |
+      | Due Date          | 01/08/2021                    |
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
-    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
+    And I log out
+    When I log into NetReveal as "test_coe_supervisor_l2"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts page:
+      | field           | value            |
+      | Date From       | 01/10/2009       |
+      | Type/Sub-Type   | WLM              |
+      | Active/Inactive | Active           |
+      | Status          | Linked/Confirmed |
+    And I click on first not locked alert id link on All Alerts page
+    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
+    And I click Unlink button on WLM Alert Details page
+    And I click Save button on Select Reason and Comment page
+    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    And I assert that status of the alert is "Under Investigation - Case Rejected" on WLM Alert Details page
     And I log out
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-  @AXAGC-617v1
+  @AXAGC-617v1v4
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Close Disprove Whitelist Alert
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -76,10 +92,10 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-    | status              | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
-    | Under Investigation | Close              | Close          | Stay on this alert | Closed L2   |
-    | Under Investigation | Close              | Close          | Get next alert     | Escalated   |
-    | Under Investigation | Whitelist          | Close          | Get next alert     | Escalated   |
+    | status                              | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
+    | Under Investigation - Case Rejected | Close              | Close          | Stay on this alert | Closed L2   |
+    | Under Investigation - Case Rejected | Close              | Close          | Get next alert     | Escalated   |
+    | Under Investigation - Case Rejected | Whitelist          | Close          | Get next alert     | Escalated   |
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -115,9 +131,9 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status              | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
-      | Under Investigation | Link to existing case | Link to existing case | Get next alert     | Escalated        |
-      | Under Investigation | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
+      | status                              | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
+      | Under Investigation - Case Rejected | Link to existing case | Link to existing case | Get next alert     | Escalated        |
+      | Under Investigation - Case Rejected | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -155,8 +171,8 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status              | keyActionAvailable    | keyActionClick        | actionOnSave       |
-      | Under Investigation | Link to existing case | Link to existing case | Go to case details |
+      | status                              | keyActionAvailable    | keyActionClick        | actionOnSave       |
+      | Under Investigation - Case Rejected | Link to existing case | Link to existing case | Go to case details |
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
@@ -196,7 +212,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status              |  keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
-      | Under Investigation |  Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
-      | Under Investigation |  Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
-      | Under Investigation |  Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
+      | status                              |  keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
+      | Under Investigation - Case Rejected |  Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
+      | Under Investigation - Case Rejected |  Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
+      | Under Investigation - Case Rejected |  Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
