@@ -535,8 +535,42 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User | Active/Inactive | Status                      |
-#      | bl   | Active          | New                         |
-#      | bl   | Active          | Triage                      |
-#      | bl   | Active          | Linked                      |
-      | bl   | Inactive        | Closed by Risk Event Triage |
+      | User            | Active/Inactive | Status                      |
+      | amlinvestigator | Active          | New                         |
+      | amlinvestigator | Active          | Triage                      |
+      | amlinvestigator | Active          | Linked                      |
+      | amlinvestigator | Inactive        | Closed by Risk Event Triage |
+
+  @20-22
+  @AML
+  @Permissions
+  @P2
+  @Visibility
+  @Negative
+  @Functional
+  @EBE000320-1520
+  Scenario Outline: 20-22 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2018        |
+      | Type/Sub-Type          | AML               |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    And I open the first not locked alert from the search results list
+    Then I see "<NumberOfActions>" Key Actions which cannot move an alert into the 'Closed by Risk Event Triage' status
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User            | Active/Inactive | Status                | NumberOfActions |
+      | amlinvestigator | Active          | New                   | 6               |
+      | amlinvestigator | Active          | Triage                | 7               |
+      | amlinvestigator | Active          | Escalated             | 7               |
+      | amlinvestigator | Active          | Linked                | 2               |
+      | amlinvestigator | Inactive        | Linked Closed         | 1               |
+      | amlinvestigator | Inactive        | Closed Suspicious     | 1               |
+      | amlinvestigator | Inactive        | Closed Non Suspicious | 1               |

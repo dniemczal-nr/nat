@@ -1223,4 +1223,10 @@ public class StepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isSaveButtonEnabled()).isFalse();
     }
+
+    @Then("^I see \"(.*)\" Key Actions which cannot move an alert into the 'Closed by Risk Event Triage' status$")
+    public void iSeeKeyActionsWhichCannotMoveAnAlertIntoTheClosedByRiskEventTriageStatus(Integer numberOfActions) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getListOfVisibleKeyActions().size()).isEqualTo(numberOfActions);
+    }
 }

@@ -87,8 +87,8 @@ Feature: 21 My Alerts Screen
     And I log out
 
     Examples:
-      | User | View    |
-      | bl   | Generic |
+      | User            | View    |
+      | amlinvestigator | Generic |
 
   @ignore
   @21-4
