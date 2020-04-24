@@ -212,6 +212,24 @@ public class SimpleSupport {
         }
     }
 
+    private CaseAuditLog caseAuditLog;
+
+    public CaseAuditLog getCaseAuditLog() {
+        return caseAuditLog;
+    }
+
+    public void setCaseAuditLog(List<Map<String, String>> list) {
+        caseAuditLog = new CaseAuditLog();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value.equals("/Today/")) {
+                value = getDateString(new Date());
+            }
+            caseAuditLog.setValues(field, value);
+        }
+    }
+
     public List<String> getUserExpectedValuesList(List<Map<String, String>> mapList, String required) {
         List<String> tempList = new ArrayList<>();
         if (required.equals("value") || required.equals("field")) {

@@ -1,6 +1,5 @@
 #mvn clean verify -Dtags="@AWorkflow_42" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealAxaUs
 @AWorkflow
 @AuditLog
 

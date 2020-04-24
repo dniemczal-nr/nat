@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@MenuItemsAccess" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealAxaUs
+
 @NetRevealSanity
 @P1
 @MenuItemsAccess

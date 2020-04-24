@@ -3,6 +3,7 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -43,6 +44,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlertFromList;
 
+    private final String actionListXpath = "(//form[contains("
+            + "@name,\'KeyAction\')]//a)[1]";
+    @FindBy(xpath = actionListXpath)
+    private WebElement firstKeyAction;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -80,6 +86,19 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void iOpenAlertDetailsForFirstAlertFromList() {
         waits.waitForElementToBeClickableAndClick(firstAlertFromList);
+    }
+
+    public void performKeyAction(String keyActionName) {
+        String xpath = "//form[contains(@name,\'KeyAction\')]//a[contains(.,\'" + keyActionName + "\')]";
+        String xpathFirst = "(//form[contains(@name,\'KeyAction\')]//a)[1]";
+        waits.waitForElementToBeClickable(firstKeyAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(driver.findElement(By.xpath(xpathFirst)))
+                .pause(3000)
+                .moveToElement(driver.findElement(By.xpath(xpath)))
+                .click(driver.findElement(By.xpath(xpath)))
+                .build()
+                .perform();
     }
 
     public void iOpenSavedAlertDetailsFromList() throws Exception {
