@@ -8,7 +8,7 @@
 @P2
 @GoldenCode
 @TestCaseId:TESTAUTOAI-380
-@AXAGC-617
+@AXAGC-617v4
 
 Feature: As admin I want to check if an action on Save section is not missing for Under Investigation Status
 
@@ -39,7 +39,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | field             | value                         |
       | Name              | Test                          |
       | Description       | Test                          |
-      | Type/Sub-Type     | Sanctions & PEP               |
+      | Type/Sub-Type     | WLM                           |
       | Organization Unit | ES                            |
       | Risk              | Low                           |
       | Case Reason       | Further Investigation on Case |
