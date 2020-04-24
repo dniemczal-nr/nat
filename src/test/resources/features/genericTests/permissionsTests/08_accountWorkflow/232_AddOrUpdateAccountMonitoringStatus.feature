@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddOrUpdateAccountMonitoringStatus
-@Ignore
+@ignore
 
 Feature: Permissions - 232 - Account - Add or Update Account Monitoring Status
 

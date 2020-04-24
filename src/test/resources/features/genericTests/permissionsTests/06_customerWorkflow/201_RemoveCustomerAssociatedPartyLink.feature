@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_RemoveCustomerAssociatedPartyLink
-@Ignore
+@ignore
 
 Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
 

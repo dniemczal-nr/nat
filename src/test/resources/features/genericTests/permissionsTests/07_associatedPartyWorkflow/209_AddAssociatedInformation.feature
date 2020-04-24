@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddAssociatedInformationToAssociatedParty
-@Ignore
+@ignore
 
 Feature: Permissions - 209 - Associated Party - Add Associated Information
 

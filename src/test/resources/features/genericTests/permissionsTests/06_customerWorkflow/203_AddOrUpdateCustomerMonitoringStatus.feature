@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddOrUpdateCustomerMonitoringStatus
-@Ignore
+@ignore
 
 Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
 

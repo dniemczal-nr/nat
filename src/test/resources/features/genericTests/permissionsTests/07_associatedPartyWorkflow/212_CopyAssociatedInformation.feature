@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_CopyAssociatedInformationOnAssociatedPartyPage
-@Ignore
+@ignore
 
 Feature: Permissions - 212 - Associated Party - Copy Associated Information
 

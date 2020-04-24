@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddNoteToAssociatedParty
-@Ignore
+@ignore
 
 Feature: Permissions - 215 - Associated Party - Add Note
 

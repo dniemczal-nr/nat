@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddNoteToMinorGroup
-@Ignore
+@ignore
 
 Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
 

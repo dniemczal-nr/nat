@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_LinkCardToCurrentCaseSingleAction
-@Ignore
+@ignore
 
 Feature:  Permissions - 110 - Case - Link Card to Current Case Single Action
 

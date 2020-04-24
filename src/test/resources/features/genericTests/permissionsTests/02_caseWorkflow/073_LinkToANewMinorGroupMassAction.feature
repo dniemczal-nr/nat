@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_LinkCaseToNewMinorGroupMassAction
-@Ignore
+@ignore
 
 Feature:  Permissions - 073 - Case - Link to a New Minor Group Mass Action
 

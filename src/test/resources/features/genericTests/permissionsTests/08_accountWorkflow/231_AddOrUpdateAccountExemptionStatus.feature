@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddOrUpdateAccountExemptionStatus
-@Ignore
+@ignore
 
 Feature: Permissions - 231 - Account - Add or Update Account Exemption Status
 

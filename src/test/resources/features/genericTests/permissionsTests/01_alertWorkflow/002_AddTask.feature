@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddTaskToAlert
-@Ignore
+@ignore
 
 Feature: Permissions - 002 - Alert - Add Task
 

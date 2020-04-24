@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_DelegateTask
-@Ignore
+@ignore
 
 Feature:  Permissions - 179 - Tasks - Delegate
 

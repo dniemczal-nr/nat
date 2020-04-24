@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_CreateAssociatedInformation
-@Ignore
+@ignore
 
 Feature: Permissions - 192 - Customer - Create Associated Party
 

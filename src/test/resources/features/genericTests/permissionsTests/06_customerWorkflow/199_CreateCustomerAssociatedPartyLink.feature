@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_CreateCustomerAssociatedPartyLink
-@Ignore
+@ignore
 
 Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
 

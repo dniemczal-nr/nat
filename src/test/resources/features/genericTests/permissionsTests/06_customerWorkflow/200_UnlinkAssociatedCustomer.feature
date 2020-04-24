@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_UnlinkAssociatedCustomer
-@Ignore
+@ignore
 
 Feature: Permissions - 200 - Customer - Unlink Associated Customer
 

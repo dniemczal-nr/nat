@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_LinkCaseToExistingMinorGroupMassAction
-@Ignore
+@ignore
 
 Feature:  Permissions - 075 - Case - Link to a Existing Minor Group Mass Action
 

@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_CloseMinorGroup
-@Ignore
+@ignore
 
 Feature: Permissions - 166 - Minor Groups - Close Minor Group
 

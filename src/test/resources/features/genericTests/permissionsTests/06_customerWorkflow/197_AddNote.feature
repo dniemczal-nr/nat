@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddNoteToCustomer
-@Ignore
+@ignore
 
 Feature: Permissions - 197 - Customer - Add Note
 

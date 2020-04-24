@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddNoteToAlert
-@Ignore
+@ignore
 
 Feature: Permissions - 007 - Alert - Add Note
 

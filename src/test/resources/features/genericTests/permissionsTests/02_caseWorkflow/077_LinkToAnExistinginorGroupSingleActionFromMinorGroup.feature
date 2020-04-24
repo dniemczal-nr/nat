@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_LinkCaseToExistingMinorGroupSingleActionFromMinorGroup
-@Ignore
+@ignore
 
 Feature:  Permissions - 077 - Case - Link to a Existing Minor Group Single Action From Minor Group
 

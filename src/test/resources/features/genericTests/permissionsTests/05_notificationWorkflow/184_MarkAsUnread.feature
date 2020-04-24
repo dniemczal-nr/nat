@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_MarkNotificationAsUnread
-@Ignore
+@ignore
 
 Feature:  Permissions - 184 - Notifications - Mark As Unread
 

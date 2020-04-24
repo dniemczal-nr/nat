@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_ChangeRelationshipTypeOfCustomerToCustomer
-@Ignore
+@ignore
 
 Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to Customer
 

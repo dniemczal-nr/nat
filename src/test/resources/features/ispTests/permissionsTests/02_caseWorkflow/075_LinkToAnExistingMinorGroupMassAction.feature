@@ -29,5 +29,5 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group Mass Action
     Examples:
       | user        |
       | admin       |
-      | aml_analyst |
-      | aml_officer |
+#      | aml_analyst |
+#      | aml_officer |

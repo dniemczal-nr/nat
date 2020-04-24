@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_RemoveTaskFromAlert
-@Ignore
+@ignore
 
 Feature: Permissions - 004 - Alert - Remove Task
 

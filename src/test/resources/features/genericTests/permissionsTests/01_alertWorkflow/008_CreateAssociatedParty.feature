@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_CreateAssociatedPartyBaseOnAlert
-@Ignore
+@ignore
 
 Feature: Permissions - 008 - Alert - Create Associated Party
 

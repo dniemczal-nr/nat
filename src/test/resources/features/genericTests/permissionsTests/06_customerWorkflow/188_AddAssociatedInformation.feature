@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_AddAssociatedInformationToCustomer
-@Ignore
+@ignore
 
 Feature: Permissions - 188 - Customer - Add Associated Information
 

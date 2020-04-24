@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_ReadNotification
-@Ignore
+@ignore
 
 Feature:  Permissions - 181 - Notifications - Read
 

@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_MarkTaskAsToDo
-@Ignore
+@ignore
 
 Feature:  Permissions - 177 - Tasks - Mark as To Do
 

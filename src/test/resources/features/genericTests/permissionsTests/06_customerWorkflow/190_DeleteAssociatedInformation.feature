@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @GEN_DeleteAssociatedInformation
-@Ignore
+@ignore
 
 Feature: Permissions - 190 - Customer - Delete Associated Information
 
