@@ -1,6 +1,7 @@
 package com.netreveal.pages.caseDetailsPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -58,6 +59,15 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
     private WebElement keyActionsSection;
 
+    @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
+    private WebElement caseName;
+
+    @FindBy(xpath = "//span[contains(@id, \"LinkToCase\")]//img")
+    private WebElement linkAlertToCaseIcon;
+
+    @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
+    private WebElement tableBody;
+
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(keyActionsSection);
         keyActionsSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
@@ -93,5 +103,21 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
             throw new IllegalStateException();
         }
         return currentStatus;
+    }
+
+    public void saveCaseName() {
+        waits.waitForElementVisibility(caseName);
+        ScenarioDataContainer.getInstance().putValue(ScenarioDataContainer.Property.caseName, caseName.getText());
+    }
+
+    public void clickLinkAlertToCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToCaseIcon);
+    }
+
+    public boolean isAlertInCurrentAlerts(String id) {
+        System.out.println(id);
+        waits.waitForElementVisibility(tableBody);
+        return driver.findElements(By.xpath("//td[contains(@class, 'ALERT_IDENTIFIER')]//a")).stream()
+                .anyMatch(identifier -> identifier.getText().equalsIgnoreCase(id));
     }
 }

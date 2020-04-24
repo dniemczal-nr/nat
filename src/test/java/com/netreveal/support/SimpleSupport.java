@@ -14,11 +14,16 @@ public class SimpleSupport {
     private User user;
     private AllAlerts allAlerts;
     private AllCases allCases;
-    private BatchProcessing batchProcessing;
     private CreateMinorGroup createMinorGroup;
     private AllMinorGroups allMinorGroups;
+    private BatchProcessing batchProcessing;
     private CreateAlert createAlert;
     private CreateCase createCase;
+    private EimSearchAlerts eimSearchAlerts;
+    private EimSearchCases eimSearchCases;
+    private UserRole userRole;
+    private UserGroup userGroup;
+    private StandardListRow standardListRow;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -139,6 +144,71 @@ public class SimpleSupport {
         }
     }
 
+    public EimSearchAlerts getEimSearchAlerts() {
+        return eimSearchAlerts;
+    }
+
+    public void setEimSearchAlerts(List<Map<String, String>> list) {
+        eimSearchAlerts = new EimSearchAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchAlerts.setValues(field, value);
+        }
+    }
+
+    public EimSearchCases getEimSearchCases() {
+        return eimSearchCases;
+    }
+
+    public void setEimSearchCases(List<Map<String, String>> list) {
+        eimSearchCases = new EimSearchCases();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchCases.setValues(field, value);
+        }
+    }
+
+    public UserRole getUserRole() {
+        return userRole;
+    }
+
+    public void setUserRole(List<Map<String, String>> list) {
+        userRole = new UserRole();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            userRole.setValues(field, value);
+        }
+    }
+
+    public UserGroup getUserGroup() {
+        return userGroup;
+    }
+
+    public void setUserGroup(List<Map<String, String>> list) {
+        userGroup = new UserGroup();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            userGroup.setValues(field, value);
+        }
+    }
+
+    public StandardListRow getStandardListRow() {
+        return standardListRow;
+    }
+
+    public void setStandardListRow(List<Map<String, String>> list) {
+        standardListRow = new StandardListRow();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            standardListRow.setValues(field, value);
+        }
+    }
+
     public Date dateYesterday() {
         Calendar calendar = Calendar.getInstance();
         calendar.add(Calendar.DATE, -1);
@@ -168,5 +238,4 @@ public class SimpleSupport {
             }
         }
     }
-
 }

@@ -369,4 +369,19 @@ public class Queries {
         }
         return alertCount;
     }
+
+    public String getCaseNameById(String caseId) throws SQLException {
+        String strSelect = "SELECT CASE_NAME FROM CASES\n"
+                + "WHERE CASE_IDENTIFIER = ?";
+        String caseName = "";
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            stmt.setString(1, caseId);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                caseName = resultSet.getString("CASE_NAME");
+            }
+        }
+        return caseName;
+    }
 }

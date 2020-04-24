@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.UserDetailPage;
+import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -44,8 +44,8 @@ public class UserPage extends CommonNetRevealPage<UserPage> {
         waits.waitForElementVisibility(existedUserByLogin);
     }
 
-    public UserDetailPage findUser(String login) {
+    public UserDetailsPage findUser(String login) {
         searchUserByLogin(login);
-        return (UserDetailPage) new UserDetailPage().get();
+        return (UserDetailsPage) new UserDetailsPage().get();
     }
 }

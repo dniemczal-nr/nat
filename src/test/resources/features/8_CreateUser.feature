@@ -37,3 +37,38 @@ Feature: 8 Create user
       | wlm_supervisor        | Password1 | Password1        | wlm        | supervisor        | WLM Supervisor        | WLM    | Nordea Group |
       | wlm_investigator      | Password1 | Password1        | wlm        | investigator      | WLM Investigator      | WLM    | Nordea Group |
       | wlm_quality-assurance | Password1 | Password1        | wlm        | quality-assurance | WLM Quality Assurance | WLM    | Nordea Group |
+
+  @8-2
+  @NetRevealSanity
+  @Authentication
+  @CreateUser
+  @OpenJDK
+  @Administration
+  @Users
+  @LogIn
+  @Functional
+  Scenario: BasePlatform: create a user and change its password
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Create User"
+    And I provide following values on Create User screen:
+      | field            | value         |
+      | Login            | test_user_8-2 |
+      | Password         | Password1     |
+      | Confirm Password | Password1     |
+      | First Name       | FirstName     |
+      | Last Name        | LastName      |
+    And I save user details
+    Then I see "CFG-10058 - Action completed successfully." success message
+    When I click on link with text: "Groups"
+    And I add user to "System Administration Group" group on User Details screen
+    And I am on Main Menu
+    And I log out
+    And I log into application by saved credentials
+    And I am on Main Menu
+    And I click on link with text: "Change Password"
+    And I change password to "Testtest123" and save it
+    Then I see "CBP-11101 - Please login again as you have changed your password." success message
+    When I log into application by saved credentials
+    Then I am on Main Menu
+    And I log out
