@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.UserPages.UserDetailsPage;
-import com.netreveal.pages.UserPages.UserGroupDetailsPage;
-import com.netreveal.pages.UserPages.UserRoleDetailsPage;
+import com.netreveal.pages.userPages.UserDetailsPage;
+import com.netreveal.pages.userPages.UserGroupDetailsPage;
+import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;

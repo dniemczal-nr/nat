@@ -1,7 +1,7 @@
 package com.netreveal.pages.menuItems.administration;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.pages.UserPages.UserDetailsPage;
+import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.support.User;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.WebElement;

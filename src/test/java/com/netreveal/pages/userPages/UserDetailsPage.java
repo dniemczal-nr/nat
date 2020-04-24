@@ -1,4 +1,4 @@
-package com.netreveal.pages.UserPages;
+package com.netreveal.pages.userPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Waits;
