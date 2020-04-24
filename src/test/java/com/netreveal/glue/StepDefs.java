@@ -532,6 +532,12 @@ public class StepDefs {
         selectReasonAndCommentPage.enterCommentAndClickSaveButton(text);
     }
 
+    @When("^I enter a comment \"(.*)\" on Select Reason and Comment page$")
+    public void iEnterACommentOnActionCommentSection(String text) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.enterComment(text);
+    }
+
     @When("^I enter email address \"(.*)\" and send a test message on Assign Alert workflow$")
     public void iEnterEmailAddressAndSendATestMessageOnAssignAlertWorkflow(String email) {
         assignAlertSendEmailPage = AssignAlertSendEmailPage.initAssignAlertSendEmailPage();
