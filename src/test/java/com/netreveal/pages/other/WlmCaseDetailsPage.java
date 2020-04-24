@@ -20,10 +20,12 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
             + "'pairRight fieldspan_EIM_CaseSummary_Identifier ')]")
     private WebElement caseIdField;
 
-    @FindBy(xpath = "//span[@class = 'pairRight fieldspan_EIM_CaseSummary_AssignedTo ']")
+    @FindBy(xpath = "//div[@id = 'WLM_CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"
+            + "'pairRight fieldspan_EIM_CaseSummary_AssignedTo ')]")
     private WebElement caseOwnerField;
 
-    @FindBy(xpath = "//span[@class = 'pairRight fieldspan_EIM_StatusResourceKey_internationalized ']")
+    @FindBy(xpath = "//div[@id = 'WLM_CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"
+            + "'pairRight fieldspan_EIM_StatusResourceKey_internationalized ')]")
     private WebElement caseStatusField;
 
     @FindBy(xpath = "(//table[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable']"
@@ -56,7 +58,6 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     public List<WebElement> getListOfAlertsAssignedToCase() {
         By alertIdXpath = By.xpath("//table[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable']"
                 + "//td[contains(concat(' ',normalize-space(@class),' '), 'ALERT_IDENTIFIER')]/a");
-
         waits.waitForElementVisibility(currentAlertsTableInfo);
         return driver.findElements(alertIdXpath);
     }
@@ -67,7 +68,6 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
 
     public String getCaseStatus() {
         waits.waitForElementVisibility(caseStatusField);
-        System.out.println("!!!!!!!!!");
         return caseStatusField.getText();
     }
 
