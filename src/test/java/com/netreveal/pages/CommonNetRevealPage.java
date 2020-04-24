@@ -9,6 +9,12 @@ import org.openqa.selenium.support.FindBy;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
 
+    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+
+    public Utils utils = new Utils();
+
+    public Waits waits = new Waits();
+
     @FindBy(xpath = "//h1[contains(@id, \"content\")]")
     private WebElement header;
 
@@ -32,12 +38,6 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     @FindBy(xpath =  "//a[@id=\"back\"]")
     private WebElement backButton;
-
-    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-
-    public Utils utils = new Utils();
-
-    public Waits waits = new Waits();
 
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
@@ -66,6 +66,11 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public WebElement getSuccess() {
         return success;
+    }
+
+    public String getSuccessText() {
+        waits.waitForElementVisibility(success);
+        return success.getText();
     }
 
     public WebElement getProcessing() {

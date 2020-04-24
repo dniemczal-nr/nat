@@ -16,10 +16,10 @@ public class CreateMyMinorGroupsPage extends CommonNetRevealPage<CreateMyMinorGr
     @FindBy(xpath = "//select[contains(@id,\"ORGUNIT\")]")
     private WebElement organizationUnitDropdown;
 
-    @FindBy(id = "Save")
+    @FindBy(xpath = "//span[contains(@id, 'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//select[contains(@id,\"TYPE\")]")
+    @FindBy(xpath = "//select[contains(@id,'TYPE') or contains(@id, 'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
     public void fillCreateMinorGroupFields(CreateMinorGroup createMinorGroup) {

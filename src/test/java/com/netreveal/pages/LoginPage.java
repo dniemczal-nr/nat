@@ -13,7 +13,7 @@ import java.util.List;
 public class LoginPage extends BasePage<LoginPage> {
 
     public static LoginPage initLoginPage() {
-        return new LoginPage();
+        return new LoginPage().get();
     }
 
     @FindBy(css = "#username")

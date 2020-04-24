@@ -1,22 +1,25 @@
 #mvn clean verify -Dtags="@4" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @4
-@AML
 @Alerts
+@ManualAlert
+@Screens
+@EIM
 
-Feature: 4 Manually create an AML alert
+Feature: 4 Manually create an alert
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "amlinvestigator"
-    And I am on Main Menu
 
   @4-1
   @NetReveal
   @P1
+  @AML
   @AMLSuspActivity
   Scenario: 4-1 Manually create an AML - Suspicious Activity alert
-    When I open menu item: "My Work->My Alerts->Create Alert"
+    When I log into NetReveal as "amlinvestigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
     Then I see multiple Organization Unit on Create Alert screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
@@ -73,3 +76,34 @@ Feature: 4 Manually create an AML alert
     Then I see successfully created Manual Alert with alert ID, status and description
     And I am on Main Menu
     And I log out
+
+  @4-2
+  @NetRevealSanity
+  @Positive
+  @OpenJDK
+  @CreateAlert
+  @Functional
+  @NetReveal
+  @P2
+  Scenario: Verify possibility of manually creating an alert in EIM from My Alerts 
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    When I provide and submit following values on Create Alert screen:
+      | field             | value                     |
+      | Description       | [AUTOTEST] Testing        |
+      | Type/Sub-Type     | AML                       |
+      | Organization Unit | Nordea Bank Denmark - CBB |
+      | Alert Reason      | Money Laundering          |
+      | Score             | 120                       |
+    And I note down opened alertID
+    And I go to EIM: screen by clicking on "Link to Existing Case" button
+    And I search for cases with following data on Eim Search Cases screen:
+      | field         | value                  |
+      | Type/Sub-Type | Filtering Transactions |
+    And I select first case and save it's identifier on Eim Search Cases screen
+    And I get case name by case identifier from Database
+    And I add comment in Action Comment Section and click Save button
+    Then I can see selected case name on Manual Alert Details screen
+    And I see alert in status "Linked" on Alert Details screen
+

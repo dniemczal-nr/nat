@@ -1,11 +1,6 @@
 #mvn clean verify -Dtags="@14" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0531
 
 @ignore
-@14
-@NetReveal
-@P2
-@WLM
-@SWIFT
 Feature: 14 Generate Swift alerts
 
   Background:
@@ -13,10 +8,7 @@ Feature: 14 Generate Swift alerts
     And I log into NetReveal as "admin"
     And I am on Main Menu
 
-  @14-1
-  @Batch
-  @SwiftBatch
-  @Functional
+  @ignore
   Scenario Outline: Generate SWIFT alert using <filename> via batch
     When I have file "<filename>" available in SVN
     And I put "SWIFT" batch named "<filename>" from SVN dir "" with its corresponding flag file
@@ -33,11 +25,7 @@ Feature: 14 Generate Swift alerts
       | filename                | transaction reference | check name | match text | index   |
       | WLM_SWIFT_BATCH_001.txt | TEST001               | 39_EU_na   | Salih al   | eu_name |
 
-  @14-2
-  @RT
-  @SwiftRealTime
-  @SendTestMessage
-  @Functional
+  @ignore
   Scenario Outline: Generate SWIFT alert using <filename> via Send Test Message
     When I have file "<filename>" available in SVN
     And I open menu item: "Services Manager->Send Test Message"
