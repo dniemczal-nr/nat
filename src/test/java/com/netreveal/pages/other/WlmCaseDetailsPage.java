@@ -16,16 +16,13 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
-    @FindBy(xpath = "//div[@id = 'WLM_CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"
-            + "'pairRight fieldspan_EIM_CaseSummary_Identifier ')]")
+    @FindBy(xpath = "//span[contains(@class,'CaseSummary_Identifier')]")
     private WebElement caseIdField;
 
-    @FindBy(xpath = "//div[@id = 'WLM_CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"
-            + "'pairRight fieldspan_EIM_CaseSummary_AssignedTo ')]")
+    @FindBy(xpath = "//span[contains(@class,'AssignedTo')]")
     private WebElement caseOwnerField;
 
-    @FindBy(xpath = "//div[@id = 'WLM_CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"
-            + "'pairRight fieldspan_EIM_StatusResourceKey_internationalized ')]")
+    @FindBy(xpath = "//span[contains(@class,'StatusResourceKey')]")
     private WebElement caseStatusField;
 
     @FindBy(xpath = "(//table[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable']"
