@@ -72,16 +72,6 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isDescriptionVisible()).isFalse();
     }
 
-    @When("^I am searching for all alerts in status \"(.*)\"$")
-    public void iAmSearchingForAllAlertsInStatus(String status) throws Exception {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillDateFromField("01/05/2009");
-        allAlertsPage.fillSearchAlertIdField("A%");
-        allAlertsPage.openAdditionalAttributesSection();
-        allAlertsPage.selectStatus(status);
-        allAlertsPage.clickSearch();
-    }
-
     @When("^I open alert in status \"(.*)\"$")
     public void iOpenAlertInStatus(String status) {
         allAlertsPage.openAlertInStatus(status);
@@ -102,20 +92,6 @@ public class GroupWorkStepDefs {
     public void iAssertThatTheValueIsPresentInTheList(String value) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
-    }
-
-    /**
-     * @param id - Searched Alert Id,
-     *           if set to "saved" will get this parameter from scenarioDataContainer.getValue("alertId")
-     * @throws Exception - exception
-     */
-    @When("^I search for alert with ID \"(.*)\" on All Alerts page$")
-    public void iSearchForAlertWithIdOnAllAlertsPage(String id) throws Exception {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillDateFromField("01/05/2009");
-        allAlertsPage.fillSearchAlertIdField(id);
-        allAlertsPage.fillTypeSubType("");
-        allAlertsPage.clickSearch();
     }
 
     @Then("^I assert that Scenario Name popup on all alerts page contains more than \"(.*)\" characters$")

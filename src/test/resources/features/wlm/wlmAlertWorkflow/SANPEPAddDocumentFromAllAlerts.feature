@@ -3,7 +3,10 @@
 @WlmSingleAction
 @WlmAlertWorkflow
 @WlmAlertWorkflowAddDocument
-Feature: Alert Workflow - Add Document to an Alert from All Alerts
+Feature: Alert Workflow - Add Document to an Alert via All Alerts
+  As different users
+  I want to be able to add document to Alert from Group Work All -> Alerts
+  So that all values will be populated in documents tab and audit log of alert
 
   Background:
     Given I open NetReveal Environment

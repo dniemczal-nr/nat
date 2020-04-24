@@ -3,7 +3,10 @@
 @WlmSingleAction
 @WlmAlertWorkflow
 @WlmAlertWorkflowRemoveDocument
-Feature: Alert Workflow - Remove Document to an Alert from All Alerts
+Feature: Alert Workflow - Remove Document to an Alert via All Alerts
+  As different users
+  I want to be able to remove document to Alert from My Work Home Page
+  So that all values will be populated in audit log of alert
 
   Background:
     Given I open NetReveal Environment

@@ -8,6 +8,8 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 import static com.google.common.truth.Truth.assertThat;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
@@ -149,6 +151,14 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         } catch (NoSuchElementException ex) {
             ExceptionHelper.noPromptExc(getHeader().getText());
             return false;
+        }
+    }
+
+    public void expandAllCollapsedElementsOnPage() {
+        List<WebElement> elements = driver.findElements(By.xpath("//a[contains(@class,\'collapsed\')]"));
+        for (WebElement element : elements) {
+            waits.waitForElementVisibility(element);
+            element.click();
         }
     }
 }
