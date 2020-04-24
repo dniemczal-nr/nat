@@ -151,4 +151,19 @@ public class SimpleSupport {
         alertDetails = new AlertDetails();
         alertDetails.setValues(type, value);
     }
+
+    private AllCases allCases;
+
+    public AllCases getAllCases() {
+        return allCases;
+    }
+
+    public void setAllCases(List<Map<String, String>> list) {
+        allCases = new AllCases();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            allCases.setValues(field, value);
+        }
+    }
 }

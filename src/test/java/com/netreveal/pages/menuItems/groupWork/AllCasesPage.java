@@ -1,11 +1,15 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.AllCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.sql.Timestamp;
+import java.util.List;
+import java.util.Map;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public static AllCasesPage initAllCasesPage() {
@@ -56,6 +60,18 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'EIM_Name')]/a)[1]")
     private WebElement firstAvailableMinorGroupName;
+
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement typeSubTypeDropDown;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
+    private WebElement assignedToField;
+
+    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
+    private WebElement caseStatusDropDown;
+
+    @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
+    private WebElement caseOrgUnitDropDown;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
@@ -181,5 +197,46 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                 + scenarioDataContainer.getValue("firstAvailableMinorGroupName") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    private void expandSupplementaryAttributesLabel() {
+        if (!typeSubTypeDropDown.isDisplayed()) {
+            supplementaryAttributesLabel.click();
+        }
+    }
+
+    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        new Select(elementDropdown).selectByVisibleText(value);
+    }
+
+    public void fillAllCasesFields(AllCases allCases, List<Map<String, String>> mapList) {
+        expandSupplementaryAttributesLabel();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(caseStatusDropDown);
+                        selectElementByVisibleText(caseStatusDropDown, allCases.getCaseStatus());
+                        break;
+                    case "Organization Unit":
+                        waits.waitForElementVisibility(caseOrgUnitDropDown);
+                        selectElementByVisibleText(caseOrgUnitDropDown, allCases.getCaseOrgUnit());
+                        break;
+                    case "Assigned to":
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(allCases.getAssignedTo());
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
     }
 }

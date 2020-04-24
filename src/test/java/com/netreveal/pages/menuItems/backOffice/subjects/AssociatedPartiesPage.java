@@ -44,7 +44,6 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
         return new AssociatedPartiesPage().get();
     }
 
-
     public void fillSearchAssociatedPartyNameField(String name) {
         waits.waitForElementVisibility(associatedPartyNameField);
         associatedPartyNameField.sendKeys(name);

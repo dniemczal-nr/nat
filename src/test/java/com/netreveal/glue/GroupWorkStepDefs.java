@@ -643,4 +643,31 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isCorrectTaskLinked()).isTrue();
     }
+
+    @When("^I am providing and submitting a search criteria on All Cases:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAllCases(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllCases(list);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
+        allCasesPage.clickSearch();
+    }
+
+    @When("^I link Case assigned to \"(.*)\" to Existing Minor Group \\(single action\\) on Minor Group Details Page$")
+    public void iLinkCaseAssignedToToExistingMinorGroupSingleActionOnMinorGroupDetailsPage(String assignment) {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.clickLinkAnotherCaseToThisMinorGroupButton();
+        minorGroupDetailsPage.fillSearchCaseIdField("%C%");
+        minorGroupDetailsPage.fillSearchCaseAssignToField(assignment);
+        minorGroupDetailsPage.clickSearch();
+        minorGroupDetailsPage.getFirstCaseId();
+        minorGroupDetailsPage.selectFirstAvailableCase();
+    }
+
+    @When("^I search Cases assigned to \"(.*)\" on Minor Group Details Page$")
+    public void iSearchCasesAssignedToOnMinorGroupDetailsPage(String assignment) {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.fillSearchCaseAssignToFieldInSubSearcher(assignment);
+    }
 }
