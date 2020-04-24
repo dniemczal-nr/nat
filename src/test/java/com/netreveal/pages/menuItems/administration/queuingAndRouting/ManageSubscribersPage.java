@@ -52,9 +52,12 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         List<String> queuesList = User.getQueuesList(username);
 
         for (String element : queuesList) {
+            By firstRowXpath = By.xpath("(//table[contains(@id, 'queues')]/tbody/tr[1]"
+                    + " | //table[contains(@id, 'subscribed')]/tbody/tr[1])[1]");
+            waits.waitForElementVisibility(firstRowXpath);
+
             By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']//span[text() = '"
                     + element + "']/ancestor::td/preceding-sibling::td/label");
-            waits.waitForElementVisibility(By.xpath("//a[@title = 'Subscribe']"));
             if (utils.isElementPresent(xpath)) {
                 waits.waitForElementToBeClickableAndClick(xpath);
             }
