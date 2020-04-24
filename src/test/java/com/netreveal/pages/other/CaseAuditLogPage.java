@@ -57,6 +57,7 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
                         waits.waitForElementVisibility(actionDropdown);
                         utils.selectElementByVisibleText(actionDropdown, caseAuditLog.getAction());
                         actionDropdown.sendKeys(Keys.ENTER);
+                        // todo: try to implement solution without Keys.Enter if we have some spare time
                         break;
                     default:
                         break;
