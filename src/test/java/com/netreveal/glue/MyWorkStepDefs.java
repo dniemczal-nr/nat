@@ -154,7 +154,7 @@ public class MyWorkStepDefs {
     @Then("^I assert that new Daily Task is created$")
     public void iAssertThatNewDailyTaskIsCreated() {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
-        assertThat(dailyViewPage.isNewTaskPresent()).isFalse();
+        assertThat(dailyViewPage.isNewTaskPresent()).isTrue();
     }
 
     @When("^I create a new Weekly Task$")

@@ -1,0 +1,23 @@
+#mvn clean verify -Dtags="@GEN_CreateAndDelegateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@GEN_CreateAndDelegateTask
+@ignore
+
+Feature:  Permissions - 173 - Tasks - Create and Delegate Task
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can create a Daily Task
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "My Work->My Delegated Tasks->Daily View"
+    And I create and delegate to "Analyst" new Daily Task on Delegated Task Page
+    Then I assert that new Daily Task is created on Delegated Task Page
+    And I access specified Task by clicking Task description on Delegated Task Page
+    Then I assert that Task is delegated to "Analyst" on Delegated Task Page
+
+    Examples:
+      | user  |
+      | admin |

@@ -16,6 +16,9 @@ Feature:  Permissions - 110 - Case - Link Card to Current Case Single Action
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value           |
+      | Assigned to   | ISP AML Analyst |
     And I click on first Case Name to see Case Details on all Cases Page
     And I am on Main Menu
     And I open menu item: "Back Office->Cards"

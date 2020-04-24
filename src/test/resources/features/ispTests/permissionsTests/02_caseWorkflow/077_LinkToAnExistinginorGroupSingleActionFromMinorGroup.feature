@@ -19,7 +19,7 @@ Feature:  Permissions - 077 - Case - Link to a Existing Minor Group Single Actio
     And I search all Minor Groups in status "New" on All Minor Groups Page
     And I select first available Minor Group
     And I navigate to "Cases" tab on Minor Group Details Page
-    And I link Case to Existing Minor Group (single action) on Minor Group Details Page
+    And I link Case assigned to "ISP AML Analyst" to Existing Minor Group (single action) on Minor Group Details Page
     Then I assert that Existing Minor Group is linked to Case in Cases Tab on Minor Group Details Page
 
     Examples:

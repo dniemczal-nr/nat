@@ -16,6 +16,9 @@ Feature:  Permissions - 073 - Case - Link to a New Minor Group Mass Action
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value           |
+      | Assigned to   | ISP AML Analyst |
     And I select first available Case checkbox on all Cases Page
     And I link Case to new Minor Group (mass action) on all Cases Page
     And I click on first Case Name to see Case Details on all Cases Page

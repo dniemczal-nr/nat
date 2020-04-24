@@ -13,7 +13,7 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
 
   @AML_CASE_WORKFLOW_ACTION_14
   @AML_CASE_WORKFLOW_ACTION_14_WITH_PERMISSION
-  @Ignore
+  @ignore
   Scenario Outline: Checking if case can update status after automatic cron action for users with permissions
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu

@@ -26,7 +26,6 @@ Feature: Permissions - 212 - Associated Party - Copy Associated Information
     And I navigate to "2" Arrest Details editing section on Associated Party Details Page
     Then I assert that copied Arrest Details Associated Information are correct on Associated Party Details Page
 
-
     Examples:
       | user                           |
       | admin                          |

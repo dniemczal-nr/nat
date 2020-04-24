@@ -66,14 +66,20 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstSelectCaseName;
 
-    @FindBy(xpath = "//div[contains(@id,'Cases_interactiveListTable')][contains(text(),'Showing')]")
-    private WebElement endOfCaseTable;
+    @FindBy(xpath = "//div[contains(@id,'Cases_interactiveListTable')]/a[contains(@class,'previous')]")
+    private WebElement previousButton;
 
     @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
     private WebElement unlinkIcon;
 
     @FindBy(xpath = "//td[contains(@class,'NAME')]/a")
     private WebElement firstCaseName;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchCases_AssignedTo')]")
+    private WebElement caseAssignToField;
+
+    @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_AssignedTo')]")
+    private WebElement caseAssignToFieldInSubSearcher;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
@@ -181,11 +187,23 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     public boolean isCaseLinkedToMinorGroup() {
         String path = "//td[contains(@class,'CASE_IDENTIFIER')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseId") + "')]";
-        waits.waitForElementVisibility(endOfCaseTable);
+        waits.waitForElementVisibility(previousButton);
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickFirstUnlinkIcon() {
         waits.waitForElementToBeClickableAndClick(unlinkIcon);
+    }
+
+    public void fillSearchCaseAssignToField(String assignment) {
+        waits.waitForElementVisibility(caseAssignToField);
+        caseAssignToField.clear();
+        caseAssignToField.sendKeys(assignment);
+    }
+
+    public void fillSearchCaseAssignToFieldInSubSearcher(String assignment) {
+        waits.waitForElementVisibility(caseAssignToFieldInSubSearcher);
+        caseAssignToFieldInSubSearcher.clear();
+        caseAssignToFieldInSubSearcher.sendKeys(assignment);
     }
 }
