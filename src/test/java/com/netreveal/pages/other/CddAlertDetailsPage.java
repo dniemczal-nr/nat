@@ -14,7 +14,7 @@ import java.util.List;
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage> {
-    public static CddAlertDetailsPage initWlmAlertDetailsPage() {
+    public static CddAlertDetailsPage initCddAlertDetailsPage() {
         return new CddAlertDetailsPage().get();
     }
 
@@ -107,7 +107,7 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     @FindBy(xpath = "//span[contains(text(), 'Create disclosure')]")
     private WebElement createDisclosureButton;
 
-    @FindBy(xpath = "//span[contains(text(), 'Audit')]")
+    @FindBy(xpath = "//img[@alt = 'Alert Audit Log']")
     private WebElement auditButton;
 
     @FindBy(xpath = "//a[contains(@title, 'Refresh')]")

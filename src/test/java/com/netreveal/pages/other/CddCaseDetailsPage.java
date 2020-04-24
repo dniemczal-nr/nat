@@ -83,6 +83,8 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     }
 
     public void iOpenAlertDetailsForFirstAlertFromList() {
+        By firstRow = By.xpath("//tr[@role = 'row' and @class]");
+        waits.waitForElementVisibility(firstRow);
         waits.waitForElementToBeClickableAndClick(firstAlertFromList);
     }
 
@@ -105,7 +107,7 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     }
 
     public void clickOnTab(String tabName) {
-        By tab = By.xpath("//a[text() = " + tabName + "]");
+        By tab = By.xpath("//a[text() = '" + tabName + "']");
         waits.waitForElementVisibility(tab);
         waits.waitForElementToBeClickableAndClick(tab);
     }

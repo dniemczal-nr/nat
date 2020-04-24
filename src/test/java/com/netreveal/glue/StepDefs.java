@@ -16,7 +16,6 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -29,9 +28,13 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.core.IsCollectionContaining.hasItem;
+import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class StepDefs {
     private AllCasesPage allCasesPage;
@@ -1165,25 +1168,25 @@ public class StepDefs {
 
     @When("^I click Assign to me button on CDD Alert Details page$")
     public void iClickAssignToMeButtonOnCddAlertDetailsPage() {
-        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         cddAlertDetailsPage.clickCloseButton();
     }
 
     @Then("^I assert that status of the alert is \"(.*)\" on CDD Alert Details page$")
     public void iAssertThatStatusOfTheAlertIsOnCddAlertDetailsPage(String statusOfAlert) {
-        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         assertThat(cddAlertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
     }
 
     @When("^I click Send for Review button on CDD Alert Details page$")
     public void iClickSendForReviewButtonOnCddAlertDetailsPage() {
-        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         cddAlertDetailsPage.clickSendForReviewButton();
     }
 
     @Then("^I assert that Key Actions section has no buttons on CDD Alert Details page$")
     public void iAssertThatKeyActionsSectionHasNoButtonsOnCddAlertDetailsPage() {
-        cddAlertDetailsPage = CddAlertDetailsPage.initWlmAlertDetailsPage();
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         assertThat(cddAlertDetailsPage.isKeyActionsEmpty()).isTrue();
     }
 
@@ -1284,6 +1287,7 @@ public class StepDefs {
         simpleSupport.setCaseAuditLog(list);
         caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
         caseAuditLogPage.fillCaseAuditLogFields(simpleSupport.getCaseAuditLog(), list);
+        caseAuditLogPage.clickOnOtherSpaceToHideCalendarWidget();
         caseAuditLogPage.clickSearch();
     }
 
@@ -1303,7 +1307,28 @@ public class StepDefs {
 
     @When("^I open first alert from the list of current alerts on CDD Case Details page$")
     public void iOpenFirstAlertFromTheListOfCurrentAlertsOnCddCaseDetailsPage() {
-        cddCaseDetailsPage.clickOnTab("Current Alerts");
         cddCaseDetailsPage.iOpenAlertDetailsForFirstAlertFromList();
+    }
+
+    @Then("^I assert that following keys and values are present in audit log entries on Case Audit Log page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnCaseAuditLogPage(DataTable dataTable) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> auditLogEntries = caseAuditLogPage.getAuditLogEntries();
+
+        assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+    }
+
+    @Then("^I assert that following keys and values are present in audit log entries on Alert Audit Log page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnAlertAuditLogPage(DataTable dataTable) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
+
+        assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 }

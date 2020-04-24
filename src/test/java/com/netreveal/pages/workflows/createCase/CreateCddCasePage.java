@@ -13,7 +13,7 @@ public class CreateCddCasePage extends CommonNetRevealPage<CreateCddCasePage> {
     @FindBy(xpath = "//input[contains(@id, 'NameCreateCase')]")
     private WebElement name;
 
-    @FindBy(id = "//textarea[contains(@id, 'DescriptionCreateCase')]")
+    @FindBy(xpath = "//textarea['DescriptionCreateCase']")
     private WebElement description;
 
     @FindBy(id = "Continue_spanicon")
