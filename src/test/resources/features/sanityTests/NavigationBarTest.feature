@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@NavBarTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealAxaUs
+
 @NetRevealSanity
 @SanityTest
 Feature: Test of the navigation bar functionality
