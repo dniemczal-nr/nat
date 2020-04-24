@@ -21,7 +21,6 @@ Feature: Permissions - 213 - Associated Party - Create Associated Party
     And I search Associated Party with specific name on Associated Parties Page
     Then I assert that Associated Party is created and contains data entered during creation on Associated Parties Page
 
-
     Examples:
       | user                           |
       | admin                          |
