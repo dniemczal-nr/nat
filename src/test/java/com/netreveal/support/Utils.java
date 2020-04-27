@@ -39,6 +39,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -49,6 +50,38 @@ public class Utils extends BasePage<Utils> {
     private Waits waits = new Waits();
 
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
+
+    public static List<Map<String, String>> getMapsFromTable(WebElement table, WebElement tableHead) {
+        List<Map<String, String>> rows = new LinkedList<>();
+        List<String> columnNames = getColumnNamesFromTable(tableHead);
+        for (WebElement tableRow : table.findElements(By.tagName("tr"))) {
+            HashMap<String, String> row = getRow(columnNames, tableRow);
+            if (!row.isEmpty()) {
+                rows.add(getRow(columnNames, tableRow));
+            }
+        }
+        return rows;
+    }
+
+    private static List<String> getColumnNamesFromTable(WebElement table) {
+        return table.findElements(By.tagName("th")).stream().map(head -> {
+            if (head.getText().isEmpty()) {
+                return head.getAttribute("class").trim();
+            } else {
+                return head.getText().trim();
+            }
+        }).collect(Collectors.toList());
+    }
+
+    private static HashMap<String, String> getRow(List<String> columnNames, WebElement tableRow) {
+        int columnIndex = 0;
+        HashMap<String, String> row = new HashMap<>();
+        for (WebElement tableCell : tableRow.findElements(By.tagName("td"))) {
+            row.put(columnNames.get(columnIndex), tableCell.getText());
+            columnIndex += 1;
+        }
+        return row;
+    }
 
     public String getVariable(String variable) {
         return replacementContainer.get(variable);
@@ -462,7 +495,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    private void waitForTableProcessingToFinish() {
+    public void waitForTableProcessingToFinish() {
         String tableProcessing = ".//div[contains(@class, \"dataTables_processing\")]";
         try {
             waits.waitForElementVisibility(By.xpath(tableProcessing));

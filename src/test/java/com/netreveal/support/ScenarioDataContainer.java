@@ -22,11 +22,18 @@ public class ScenarioDataContainer {
         numberOfAlertsUsed,
         alertId,
         alertsIds,
-        alertStatus
+        alertStatus,
+        caseName,
+        caseId,
+        userDetails
     }
 
     public void putValue(Property property, String value) {
         container.put(property, value);
+    }
+
+    public void putValue(Property property, Object obj) {
+        container.put(property, obj);
     }
 
     public void putValue(Property property, List<String> value) {
@@ -42,6 +49,10 @@ public class ScenarioDataContainer {
         } else {
             throw new Exception("ScenarioDataContainer: Object is not an instance of String!");
         }
+    }
+
+    public Object getObject(Property property) {
+        return container.get(property);
     }
 
     public List getValues(Property property) throws Exception {

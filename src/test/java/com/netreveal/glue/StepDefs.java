@@ -1,24 +1,24 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.userPages.UserDetailsPage;
+import com.netreveal.pages.userPages.UserGroupDetailsPage;
+import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
-import com.netreveal.pages.menuItems.administration.CreateUserPage;
-import com.netreveal.pages.menuItems.administration.ManageSubscribersPage;
-import com.netreveal.pages.menuItems.administration.UserPage;
+import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.groupWork.*;
-import com.netreveal.pages.menuItems.myWork.CreateAlertPage;
-import com.netreveal.pages.menuItems.myWork.CreateCasePage;
-import com.netreveal.pages.menuItems.myWork.CreateMyMinorGroupsPage;
-import com.netreveal.pages.menuItems.myWork.MyActiveAlertsPage;
+import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.AmlScenarioManagerPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
+import com.netreveal.pages.menuItems.watchlistManager.BatchProcessingPage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
+import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -32,6 +32,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -49,6 +50,7 @@ public class StepDefs {
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AmlScenarioManagerPage amlScenarioManagerPage;
     private AllAlertsPage allAlertsPage;
+    private BatchProcessingPage batchProcessingPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateAlertPage createAlertPage;
     private CreateUserPage createUserPage;
@@ -59,7 +61,7 @@ public class StepDefs {
     private MainMenuPage mainMenuPage;
     private SendTestMessagePage sendTestMessagePage;
     private SimpleSupport simpleSupport;
-    private UserDetailPage userDetailPage;
+    private UserDetailsPage userDetailsPage;
     private UserPage userPage;
     private TransactionWorklistPage transactionWorklistPage;
     private AllScreeningBatchesPage allScreeningBatchesPage;
@@ -74,6 +76,16 @@ public class StepDefs {
     private AllMinorGroupsPage allMinorGroupsPage;
     private CaseDetailsPage caseDetailsPage;
     private CreateCasePage createCasePage;
+    private MyActiveCasesPage myActiveCasesPage;
+    private EimSearchAlertsPage eimSearchAlertsPage;
+    private EimSearchCasesPage eimSearchCasesPage;
+    private MinorGroupDetailsPage minorGroupDetailsPage;
+    private RolesPage rolesPage;
+    private UserRoleDetailsPage userRoleDetailsPage;
+    private ChangePasswordPage changePasswordPage;
+    private CreateGroupsPage createGroupsPage;
+    private UserGroupDetailsPage userGroupDetailsPage;
+    private StandardListsPage standardListsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -137,6 +149,7 @@ public class StepDefs {
         simpleSupport.setUser(list);
         createUserPage = CreateUserPage.initCreateUserPage();
         createUserPage.fillUserFields(simpleSupport.getUser());
+        ScenarioDataContainer.getInstance().putValue(userDetails, simpleSupport.getUser());
     }
 
     @When("^I save user details$")
@@ -146,19 +159,19 @@ public class StepDefs {
 
     @When("^I open the Roles tab$")
     public void iOpenTheRolesTab() {
-        userDetailPage = UserDetailPage.initUserDetailPage();
-        userDetailPage.goToRolesTab();
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.goToRolesTab();
     }
 
     @When("^I add user role with values - Role: \"(.*)\", Domain: \"(.*)\", Organization Unit: \"(.*)\"$")
     public void iAddUserRoleWithRoleDomainOrganizationUnit(String role, String domain, String unit) {
-        userDetailPage.grantRole(role, domain, unit);
+        userDetailsPage.grantRole(role, domain, unit);
     }
 
     @Then("^I search for the created user on the Users list$")
     public void iSearchForTheCreatedUserOnTheUsersList() {
         userPage = UserPage.initUserPage();
-        userDetailPage = userPage.findUser(simpleSupport.getUser().getLogin());
+        userDetailsPage = userPage.findUser(simpleSupport.getUser().getLogin());
     }
 
     @When("^I provide any value for Message Text field$")
@@ -289,6 +302,7 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
         createAlertPage.fillCreateAlertWorkflowFields(simpleSupport.getCreateAlert());
     }
@@ -676,6 +690,7 @@ public class StepDefs {
 
     @When("^I go to EIM: screen by clicking on \"(.*)\" button$")
     public void iGoToEIMScreenByClickingOnButton(String button) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.clickKeyActionButton(button);
     }
 
@@ -836,6 +851,7 @@ public class StepDefs {
 
     @When("^I note down opened alertID$")
     public void iNoteDownOpenedAlertID() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.saveAlertsId();
     }
 
@@ -1123,6 +1139,253 @@ public class StepDefs {
     public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
+    }
+
+    @When("^I note case name on Case Details screen$")
+    public void iNoteCaseNameOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.saveCaseName();
+    }
+
+    @When("^I open case with saved case name on My Active Cases screen$")
+    public void iOpenCaseWithSavedCaseNameOnMyActiveCasesScreen() throws Exception {
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        myActiveCasesPage.openCaseByName(ScenarioDataContainer.getInstance().getValue(caseName));
+    }
+
+    @When("^I click link alert to case icon on Case Details screen$")
+    public void iClickLinkAlertToCaseIconOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAlertToCaseIcon();
+    }
+
+    @When("^I search for alerts with following data on Eim Search Alerts screen:$")
+    public void iSearchForAlertsWithFollowingDataOnEimSearchAlertsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchAlerts(dataTable.asMaps(String.class, String.class));
+        eimSearchAlertsPage = EimSearchAlertsPage.initEimSearchAlertsPage();
+        eimSearchAlertsPage.fillSearchForAlert(simpleSupport.getEimSearchAlerts());
+    }
+
+    @When("^I select first alert and save it's identifier on Eim Search Alerts screen$")
+    public void iSelectFirstAlertAndSaveItSIdentifierOnEimSearchAlertsScreen() {
+        eimSearchAlertsPage = EimSearchAlertsPage.initEimSearchAlertsPage();
+        eimSearchAlertsPage.selectFirstAlertAndSaveItsId();
+    }
+
+    @Then("^I can see selected alert in Current Alerts tab on Case Details screen$")
+    public void iCanSeeSelectedAlertInCurrentAlertsTabOnCaseDetailsScreen() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        assertThat(caseDetailsPage.isAlertInCurrentAlerts(scenarioDataContainer.getValue(alertId))).isTrue();
+    }
+
+    @When("^I search for cases with following data on Eim Search Cases screen:$")
+    public void iSearchForCasesWithFollowingDataOnEimSearchCasesScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchCases(dataTable.asMaps(String.class, String.class));
+        eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
+        eimSearchCasesPage.fillSearchForCase(simpleSupport.getEimSearchCases());
+    }
+
+    @When("^I select first case and save it's identifier on Eim Search Cases screen$")
+    public void iSelectFirstCaseAndSaveItSIdentifierOnEimSearchCasesScreen() {
+        eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
+        eimSearchCasesPage.selectFirstCaseAndSaveItsId();
+    }
+
+    @Then("^I can see selected case name on Manual Alert Details screen$")
+    public void iCanSeeSelectedCaseNameOnManualAlertDetailsScreen() throws Exception {
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsAmlManualPage.getCaseNameText()).isEqualTo(ScenarioDataContainer.getInstance()
+                .getValue(caseName));
+    }
+
+    @When("^I get case name by case identifier from Database$")
+    public void iGetCaseNameByCaseIdentifierFromDatabase() throws Exception {
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        Queries queries = new Queries();
+        String caseNameStr = queries.getCaseNameById(scenarioDataContainer.getValue(caseId));
+        ScenarioDataContainer.getInstance().putValue(caseName, caseNameStr);
+    }
+
+    @When("^I click on Link another Case to this Minor Group icon on Minor Group Details screen$")
+    public void iClickOnLinkAnotherCaseToThisMinorGroupIconOnMinorGroupDetailsScreen() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.linkCaseToMinorGroup();
+    }
+
+    @When("^I open cases tab on Minor Group Details screen$")
+    public void iOpenCasesTabOnMinorGroupDetailsScreen() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.openCasesTab();
+    }
+
+    @Then("^I see case with saved identifier in Matching cases on Minor Group Details screen$")
+    public void iSeeCaseWithSavedIdentifierInMatchingCasesOnMinorGroupDetailsScreen() throws Exception {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.getLinkedCasesIdentifiers()).contains(
+                minorGroupDetailsPage.scenarioDataContainer.getValue(caseId));
+    }
+
+    @When("^I click Create Role icon on Roles screen$")
+    public void iClickCreateRoleIconOnRolesScreen() {
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.clickCreateRoleButton();
+    }
+
+    @When("^I create a new user role with following data:$")
+    public void iCreateANewUserRoleWithFollowingData(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUserRole(dataTable.asMaps(String.class, String.class));
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.fillCreateNewRolePopUp(simpleSupport.getUserRole());
+    }
+
+    @When("^I open role with name \"(.*)\"$")
+    public void iOpenRoleWithName(String name) {
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.openRoleByName(name);
+    }
+
+    @When("^I click Roles icon on Roles Details screen$")
+    public void iClickRolesIconOnRolesDetailsScreen() {
+        userRoleDetailsPage = UserRoleDetailsPage.initUserRoleDetailsPage();
+        userRoleDetailsPage.backToRolesPage();
+    }
+
+    @Then("^I see that role with name \"(.*)\" is disabled$")
+    public void iSeeThatRoleWithNameIsDisabled(String roleName) {
+        rolesPage = RolesPage.initRolesPage();
+        assertThat(rolesPage.isRoleDisabled(roleName)).isTrue();
+    }
+
+    @When("^I add user to \"(.*)\" group on User Details screen")
+    public void iAddUserToGroupOnUserDetailsScreen(String groupName) {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.addToGroup(groupName);
+    }
+
+    @When("^I log into application by saved credentials$")
+    public void iLogIntoApplicationBySavedCredentials() {
+        User user = (User) ScenarioDataContainer.getInstance().getObject(userDetails);
+        loginPage = LoginPage.initLoginPage();
+        System.out.println(user.getLogin() + user.getPassword());
+        loginPage.loginToNetReveal(user.getLogin(), user.getPassword(), 3);
+    }
+
+    @When("^I change password to \"(.*)\" and save it$")
+    public void iChangePasswordToAndSaveIt(String newPassword) {
+        User user = (User) ScenarioDataContainer.getInstance().getObject(userDetails);
+        changePasswordPage = ChangePasswordPage.initChangePasswordPage();
+        changePasswordPage.changePassword(user.getPassword(), newPassword);
+        user.setValues("Password", newPassword);
+    }
+
+    @When("^I create a new user group with following data:$")
+    public void iCreateANewUserGroupWithFollowingData(DataTable dataTable) {
+        createGroupsPage = CreateGroupsPage.initCreateGroupsPage();
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setUserGroup(dataTable.asMaps(String.class, String.class));
+        createGroupsPage.createGroup(simpleSupport.getUserGroup());
+    }
+
+    @When("^I add user \"(.*)\" to group on Group Details screen$")
+    public void iAddUserToGroupOnGroupDetailsScreen(String userName) {
+        userGroupDetailsPage = UserGroupDetailsPage.initUserGroupDetailsPage();
+        userGroupDetailsPage.addUserToGroup(userName);
+    }
+
+    @Then("^I see user \"(.*)\" in Member Of list$")
+    public void iSeeUserInMemberOfList(String userName) {
+        userGroupDetailsPage = UserGroupDetailsPage.initUserGroupDetailsPage();
+        assertThat(userGroupDetailsPage.getMembersOfGroup()).contains(userName);
+    }
+
+    @When("^I add remarks \"(.*)\" to first entry on Standard lists screen$")
+    public void iAddRemarksToFirstEntryOnStandardListsScreen(String remarks) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.startEditingFirstEntry();
+        standardListsPage.editRemarks(remarks);
+    }
+
+    @Then("^I can see \"(.*)\" remarks on the first entry on Standard Lists screen$")
+    public void iCanSeeRemarksOnTheFirstEntryOnStandardListsScreen(String remarks) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        assertThat(standardListsPage.getRemarks().get(0)).isEqualTo(remarks);
+    }
+
+    @When("^I click add row icon on Standard Lists screen$")
+    public void iClickAddRowIconOnStandardListsScreen() {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.clickOnAddRowIcon();
+    }
+
+    @When("^I add row with following data on Standard Lists screen:$")
+    public void iAddRowWithFollowingDataOnStandardListsScreen(DataTable dataTable) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setStandardListRow(dataTable.asMaps(String.class, String.class));
+        standardListsPage.addRow(simpleSupport.getStandardListRow());
+    }
+
+    @Then("^I can see row with Country Name \"(.*)\" on Standard Lists screen$")
+    public void iCanSeeRowWithCountryNameOnStandardListsScreen(String countryName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        assertThat(standardListsPage.getAllCountryNames()).contains(countryName);
+    }
+
+    @When("^I delete row with Country Name \"(.*)\" on Standard Lists screen$")
+    public void iDeleteRowWithCountryNameOnStandardListsScreen(String countryName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.deleteRowByCountryName(countryName);
+    }
+
+    @Then("^I can't see row with Country Name \"(.*)\" on Standard Lists screen$")
+    public void iCanTSeeRowWithCountryNameOnStandardListsScreen(String countryName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        assertThat(standardListsPage.getAllCountryNames()).doesNotContain(countryName);
+    }
+
+    @When("^I rebuild \"(.*)\" index on Standard Lists screen$")
+    public void iRebuildIndexOnStandardListsScreen(String indexName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.rebuildIndex(indexName);
+    }
+
+    @Then("^I see that last build time for \"(.*)\" index correspond with today's date on Standard Lists screen$")
+    public void iSeeThatLastBuildTimeForIndexCorrespondWithTodaySDateOnStandardListsScreen(String indexName) {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        LocalDateTime now = LocalDateTime.now().minusHours(1).minusMinutes(5);
+        await().atMost(5, TimeUnit.MINUTES)
+                .pollDelay(1, TimeUnit.SECONDS)
+                .pollInterval(20, TimeUnit.SECONDS)
+                .until(() -> standardListsPage.getLastBuildTimeOfIndex(indexName).isAfter(now));
+    }
+
+    @Then("^I can't see any alerts in Matching Alerts section on All Alerts screen$")
+    public void iCanTSeeAnyAlertsInMatchingAlertsSectionOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isAnyAlertDisplayed()).isFalse();
+    }
+
+    @When("^I download \"(.*)\" file from SVN into \"(.*)\" directory$")
+    public void iDownloadFileFromSVNIntoDirectory(String filename, String localDir) throws IOException {
+        SvnClient svnClient = new SvnClient();
+        svnClient.createTxtFileAndFillItFromSvn(filename, Paths.get(localDir), getSvnMessageDirectory());
+    }
+
+    @When("^I provide and submit a batch processing criteria on Batch Processing screen:$")
+    public void iProvideAndSubmitABatchProcessingCriteriaOnBatchProcessingScreen(DataTable data) {
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setBatchProcessing(data.asMaps(String.class, String.class));
+        batchProcessingPage = BatchProcessingPage.initBatchProcessingPage();
+        batchProcessingPage.processFile(simpleSupport.getBatchProcessing());
+    }
+
+    @Then("^I see \"(.*)\" success message$")
+    public void iSeeSuccessMessage(String message) {
+        assertThat(commonNetRevealPage.getSuccessText()).contains(message);
     }
 
     @Then("^I can see \"(.*)\" in hovered for the data labels on Aml Sa Scenario Manager screen$")

@@ -2,13 +2,43 @@ package com.netreveal.support;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 import static com.util.Config.*;
 
 public class SimpleSupport {
 
     private User user;
+    private AllAlerts allAlerts;
+    private AllCases allCases;
+    private CreateMinorGroup createMinorGroup;
+    private AllMinorGroups allMinorGroups;
+    private BatchProcessing batchProcessing;
+    private CreateAlert createAlert;
+    private CreateCase createCase;
+    private EimSearchAlerts eimSearchAlerts;
+    private EimSearchCases eimSearchCases;
+    private UserRole userRole;
+    private UserGroup userGroup;
+    private StandardListRow standardListRow;
+
+    public static String setUploadDir(String dir) {
+        switch (dir) {
+            case "SMBD acquisition folder":
+                return getNordeaSmbdAcquisitionFolder();
+            case "SMBD bin directory":
+                return getNordeaSmbdBinDirectory();
+            case "SWIFT":
+                return getNordeaQaBatchSwiftMessagesDirectory();
+            case "SEPA":
+                return getNordeaQaBatchSepaMessagesDirectory();
+            default:
+                throw new IllegalArgumentException();
+        }
+    }
 
     public User getUser() {
         return user;
@@ -23,8 +53,6 @@ public class SimpleSupport {
         }
     }
 
-    private AllAlerts allAlerts;
-
     public AllAlerts getAllAlerts() {
         return allAlerts;
     }
@@ -37,8 +65,6 @@ public class SimpleSupport {
             allAlerts.setValues(field, value);
         }
     }
-
-    private AllCases allCases;
 
     public AllCases getAllCases() {
         return allCases;
@@ -53,7 +79,18 @@ public class SimpleSupport {
         }
     }
 
-    private CreateMinorGroup createMinorGroup;
+    public BatchProcessing getBatchProcessing() {
+        return batchProcessing;
+    }
+
+    public void setBatchProcessing(List<Map<String, String>> list) {
+        batchProcessing = new BatchProcessing();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            batchProcessing.setValues(field, value);
+        }
+    }
 
     public CreateMinorGroup getCreateMinorGroup() {
         return createMinorGroup;
@@ -68,8 +105,6 @@ public class SimpleSupport {
         }
     }
 
-    private AllMinorGroups allMinorGroups;
-
     public AllMinorGroups getAllMinorGroups() {
         return allMinorGroups;
     }
@@ -82,8 +117,6 @@ public class SimpleSupport {
             allMinorGroups.setValues(field, value);
         }
     }
-
-    private CreateAlert createAlert;
 
     public CreateAlert getCreateAlert() {
         return createAlert;
@@ -98,8 +131,6 @@ public class SimpleSupport {
         }
     }
 
-    private CreateCase createCase;
-
     public CreateCase getCreateCase() {
         return createCase;
     }
@@ -110,6 +141,71 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             createCase.setValues(field, value);
+        }
+    }
+
+    public EimSearchAlerts getEimSearchAlerts() {
+        return eimSearchAlerts;
+    }
+
+    public void setEimSearchAlerts(List<Map<String, String>> list) {
+        eimSearchAlerts = new EimSearchAlerts();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchAlerts.setValues(field, value);
+        }
+    }
+
+    public EimSearchCases getEimSearchCases() {
+        return eimSearchCases;
+    }
+
+    public void setEimSearchCases(List<Map<String, String>> list) {
+        eimSearchCases = new EimSearchCases();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchCases.setValues(field, value);
+        }
+    }
+
+    public UserRole getUserRole() {
+        return userRole;
+    }
+
+    public void setUserRole(List<Map<String, String>> list) {
+        userRole = new UserRole();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            userRole.setValues(field, value);
+        }
+    }
+
+    public UserGroup getUserGroup() {
+        return userGroup;
+    }
+
+    public void setUserGroup(List<Map<String, String>> list) {
+        userGroup = new UserGroup();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            userGroup.setValues(field, value);
+        }
+    }
+
+    public StandardListRow getStandardListRow() {
+        return standardListRow;
+    }
+
+    public void setStandardListRow(List<Map<String, String>> list) {
+        standardListRow = new StandardListRow();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            standardListRow.setValues(field, value);
         }
     }
 
@@ -142,20 +238,4 @@ public class SimpleSupport {
             }
         }
     }
-
-    public static String setUploadDir(String dir) {
-        switch (dir) {
-            case "SMBD acquisition folder":
-                return getNordeaSmbdAcquisitionFolder();
-            case "SMBD bin directory":
-                return getNordeaSmbdBinDirectory();
-            case "SWIFT":
-                return getNordeaQaBatchSwiftMessagesDirectory();
-            case "SEPA":
-                return getNordeaQaBatchSepaMessagesDirectory();
-            default:
-                throw new IllegalArgumentException();
-        }
-    }
-
 }

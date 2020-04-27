@@ -61,6 +61,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(id = "Save_spanicon")
     private WebElement addCommentSaveButton;
 
+    @FindBy(xpath = "//span[contains(@id,'LinkToCase')]//img")
+    private WebElement linkAlertToCaseIcon;
+
     @FindBy(xpath = "//a[@title=\"Save\" and not(contains(@class, \"disabledButton\"))]")
     private WebElement saveButtonEnabled;
 

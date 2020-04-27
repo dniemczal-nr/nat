@@ -33,7 +33,7 @@ public class User {
         return lastName;
     }
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Login":
                 login = value + new Date().getTime();
