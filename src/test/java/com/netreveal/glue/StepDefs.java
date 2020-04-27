@@ -2,15 +2,17 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
+import com.netreveal.pages.menuItems.myWork.HomePage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myMinorGroups.CreateMinorGroupPage;
 import com.netreveal.pages.menuItems.watchListManger.lists.StandardLists;
 import com.netreveal.pages.other.*;
-import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
-import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
-import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
+import com.netreveal.pages.workflows.alertsWorkflows.*;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
-import com.netreveal.support.*;
+import com.netreveal.support.DatabaseOperations;
+import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.User;
+import com.netreveal.support.Utils;
 import com.netreveal.support.stepDefsHelpers.LoginHelper;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
@@ -26,16 +28,20 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
+    private AddNotePage addNotePage;
     private AllCasesPage allCasesPage;
     private AlertAuditLogPage alertAuditLogPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
+    private AttachFilePage attachFilePage;
     private CaseDetailsPage caseDetailsPage;
     private CaseAuditLogPage caseAuditLogPage;
     private CommonNetRevealPage commonNetRevealPage;
@@ -832,6 +838,12 @@ public class StepDefs {
         assertThat(selectReasonAndCommentPage.getAvailableReasons().size()).isEqualTo(list.size());
     }
 
+    @When("^I select Reason \"(.*)\" on Select Reason and Comment page$")
+    public void iSelectReasonOnSelectReasonAndCommentPage(String reason) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectReason(reason);
+    }
+
     @When("^I select Reason \"(.*)\" and default Comment on Select Reason and Comment page$")
     public void iSelectReasonAndDefaultCommentOnSelectReasonAndCommentPage(String reason) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
@@ -982,5 +994,65 @@ public class StepDefs {
         assertWithMessage("Element was not found in exclusion list")
                 .that(standardLists.validateListWithStoredInformationDisprove())
                 .doesNotContain("false");
+    }
+
+    @When("^I fill and submit all the fields for new file on Attach File Page:$")
+    public void iFillAndSubmitAllTheFieldsForNewFileOnAttachFilePage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAttachFile(list);
+        attachFilePage = AttachFilePage.initAttachFilePage();
+        attachFilePage.fillAllFieldsForAttachingNewFile(simpleSupport.getAttachFile(), list);
+    }
+
+    @When("^I pass default path to \"(.*)\" file on Attach File$")
+    public void iPassDefaultPathToFileOnAttachFile(String fileType) {
+        attachFilePage = AttachFilePage.initAttachFilePage();
+        attachFilePage.addPathToFile(fileType);
+    }
+
+    @Then("^Error prompt is visible at Attach file page$")
+    public void errorPromptIsVisibleAtAttachFilePage() {
+        attachFilePage = AttachFilePage.initAttachFilePage();
+        attachFilePage.isEmptyFilePromptDisplayed();
+    }
+
+    @When("^I click on delete attachment on Attach File$")
+    public void iClickOnDeleteAttachmentOnAttachFile() {
+        attachFilePage = AttachFilePage.initAttachFilePage();
+        attachFilePage.removeAttachment();
+    }
+
+    @When("^I finalize attaching file after verification$")
+    public void iFinalizeAttachingFileAfterVerification() {
+        attachFilePage = AttachFilePage.initAttachFilePage();
+        attachFilePage.attachFile();
+    }
+
+    @When("^I click on attach new file on Attach File Page$")
+    public void iClickOnAttachNewFileOnAttachFilePage() {
+        attachFilePage = AttachFilePage.initAttachFilePage();
+        attachFilePage.clickOnAttachNewFile();
+    }
+
+    @Then("^I assert \"(.*)\" with record of last attached file is in Attached Files List$")
+    public void iAssertWithRecordOfLastAttachedFileIsInAttachedFilesList(String listOfRecords) {
+        attachFilePage = AttachFilePage.initAttachFilePage();
+        List<String> valuesForLastRecord = Stream.of(listOfRecords.split(",")).collect(Collectors.toList());
+        assertWithMessage("Record is missing of the expected values")
+                .that(attachFilePage.getValuesFromDocumentList())
+                .containsAtLeastElementsIn(valuesForLastRecord);
+    }
+
+    @When("^I enter note less then max chars to alert$")
+    public void iEnterNoteLessThenMaxCharsToAlert() {
+        addNotePage = AddNotePage.initAddNotePage();
+        addNotePage.enterLessThen4kLengthNoteIntoDialogBoxOnAllAlertPage();
+    }
+
+    @When("^I add note more then max chars to alert$")
+    public void iAddNoteMoreThenMaxCharsToAlert() {
+        addNotePage = AddNotePage.initAddNotePage();
+        addNotePage.enterOver4kLengthNoteIntoDialogBoxOnAllAlertPage();
     }
 }

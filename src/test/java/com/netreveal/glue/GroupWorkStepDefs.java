@@ -73,16 +73,6 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isDescriptionVisible()).isFalse();
     }
 
-    @When("^I am searching for all alerts in status \"(.*)\"$")
-    public void iAmSearchingForAllAlertsInStatus(String status) throws Exception {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillDateFromField("01/05/2009");
-        allAlertsPage.fillSearchAlertIdField("A%");
-        allAlertsPage.openAdditionalAttributesSection();
-        allAlertsPage.selectStatus(status);
-        allAlertsPage.clickSearch();
-    }
-
     @When("^I open alert in status \"(.*)\"$")
     public void iOpenAlertInStatus(String status) {
         allAlertsPage.openAlertInStatus(status);
@@ -103,20 +93,6 @@ public class GroupWorkStepDefs {
     public void iAssertThatTheValueIsPresentInTheList(String value) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
-    }
-
-    /**
-     * @param id - Searched Alert Id,
-     *           if set to "saved" will get this parameter from scenarioDataContainer.getValue("alertId")
-     * @throws Exception - exception
-     */
-    @When("^I search for alert with ID \"(.*)\" on All Alerts page$")
-    public void iSearchForAlertWithIdOnAllAlertsPage(String id) throws Exception {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillDateFromField("01/05/2009");
-        allAlertsPage.fillSearchAlertIdField(id);
-        allAlertsPage.fillTypeSubType("");
-        allAlertsPage.clickSearch();
     }
 
     @Then("^I assert that Scenario Name popup on all alerts page contains more than \"(.*)\" characters$")
@@ -157,7 +133,6 @@ public class GroupWorkStepDefs {
     @When("^I open first available alert$")
     public void iOpenFirstAvailableAlert() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.clickSearch();
         allAlertsPage.openFirstAvailableAlert();
     }
 
@@ -544,7 +519,7 @@ public class GroupWorkStepDefs {
     @Then("^Listed alert should have \"(.*)\" and \"(.*)\" values in search result row on All Alerts Page$")
     public void listedAlertShouldHaveAndValuesInSearchResultRowOnAllAlertsPage(String firstValue, String secondValue) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.searchForAlertWithTwoGivenColumns(firstValue,secondValue);
+        allAlertsPage.searchForAlertWithTwoGivenColumns(firstValue, secondValue);
     }
 
     @Then("^The Key Action buttons should be enabled on the Alert Details Page$")
@@ -592,7 +567,7 @@ public class GroupWorkStepDefs {
         simpleSupport = new SimpleSupport();
         List<String> valueList = simpleSupport.getUserExpectedValuesList(alertManagementTabList, "value");
         assertWithMessage("Value in one or more of the fields is different")
-                .that(alertDetailsPage.getListOfValuesByLabels(valueList,"value"))
+                .that(alertDetailsPage.getListOfValuesByLabels(valueList, "value"))
                 .containsExactlyElementsIn(alertManagementTabList);
     }
 
@@ -650,7 +625,7 @@ public class GroupWorkStepDefs {
     public void iVerifyTheFollowingFieldsAreVisibleInSanctionsPEPAlertManagementTab(List<String> list) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertWithMessage("The label in Alert Management Tab is incorrect")
-                .that(alertDetailsPage.getListOfSancAndPepManTab(list,"label"))
+                .that(alertDetailsPage.getListOfSancAndPepManTab(list, "label"))
                 .containsExactlyElementsIn(list);
     }
 
@@ -670,7 +645,7 @@ public class GroupWorkStepDefs {
         simpleSupport = new SimpleSupport();
         List<String> valueList = simpleSupport.getUserExpectedValuesList(alertManagementTabList, "field");
         assertWithMessage("Value in one or more of the fields is different")
-                .that(alertDetailsPage.getListOfCddKyc(valueList,"value"))
+                .that(alertDetailsPage.getListOfCddKyc(valueList, "value"))
                 .containsExactlyElementsIn(alertManagementTabList);
     }
 
@@ -703,5 +678,25 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSearch();
         allAlertsPage.openFirstAvailableAlertWithNumberOfMatches(matchNumber);
+    }
+
+    @Then("^Error validation prompt with text \"(.*)\" is displayed on All Details Page$")
+    public void errorValidationPromptWithTextIsDisplayedOnAllDetailsPage(String promptMessage) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertWithMessage("Error prompt with provided message not been present")
+                .that(alertDetailsPage.isErrorPromptVisibleWithText(promptMessage))
+                .isTrue();
+    }
+
+    @When("^I open \"(.*)\" tab on Alert Details Page$")
+    public void iOpenTabOnAlertDetailsPage(String tabName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnTabWithName(tabName);
+    }
+
+    @When("^I click on attach new note on Alert Details Page$")
+    public void iClickOnAttachNewNoteOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnAddNote();
     }
 }

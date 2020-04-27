@@ -103,21 +103,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(@id, 'EIM_AllCases_AssignmentAttributes')]")
     private WebElement assignmentAttributesLabel;
 
-    private void expandLabels() {
-        int repeat = 0;
-        while (!customerName.isDisplayed() & repeat < 5) {
-            linkedToLabel.click();
-            repeat++;
-        }
-        repeat = 0;
-        while (!typeSubTypeDropdown.isDisplayed() & repeat < 5) {
-            supplementaryAttributesLabel.click();
-            repeat++;
-        }
-    }
-
     public void fillAllCasesFields(AllCases allCases, List<Map<String, String>> mapList) throws Exception {
-        expandLabels();
+        expandAllCollapsedElementsOnPage();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");

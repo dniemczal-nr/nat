@@ -461,4 +461,9 @@ public class Utils extends BasePage<Utils> {
             return false;
         }
     }
+
+    public String getPathToFileInProjectRoot(String pathFromProjectRootToFile) {
+        String filePath = new File("").getAbsolutePath();
+        return filePath.concat("/" + pathFromProjectRootToFile);
+    }
 }

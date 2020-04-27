@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.menuItems.myWork.HomePage;
 import com.netreveal.pages.menuItems.myWork.MyActiveCasesPage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.myWork.myCases.MyCasesPage;
@@ -19,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 public class MyWorkStepDefs {
 
     private DatabaseOperations databaseOperations;
+    private HomePage homePage;
     private MyActiveCasesPage myActiveCasesPage;
     private MyAlertsPage myAlertsPage;
     private MyCasesPage myCasesPage;
@@ -130,5 +132,11 @@ public class MyWorkStepDefs {
     public void iVerifyTheAlertIDIsPresentInTheCurrentAlertsTabWithStatusAndClickLink(String status ) {
         myCasesPage = MyCasesPage.initMyCasesPage();
         myCasesPage.findAndClickOnSavedAlertNumberWithStatus(status);
+    }
+
+    @When("^I open first not locked alert on top 10 list of home page$")
+    public void iOpenFirstNotLockedAlertOnTopListOfHomePage() {
+        homePage = HomePage.initHomePage();
+        homePage.openFirstAvailableAlertFroTop10();
     }
 }
