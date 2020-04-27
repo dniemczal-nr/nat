@@ -1,5 +1,5 @@
 #mvn clean verify -Dtags="@AXAGC-1071" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-1071" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-1071" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 
 @GroupWork
 @NetReveal
@@ -14,17 +14,33 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
 
   Background:
     Given I open NetReveal Environment
-
-  Scenario: As a Local Entity Supervisor I want to Close Accept CDD - Customer Acceptance alerts
+    
+    @helper
+    Scenario: As local CDD Investigator I set new CDD alert to be ready for review
+      When I log into NetReveal as "test_cdd_investigator"
+      And I am on Main Menu
+      And I open menu item: "My Work->Get Next Alert"
+      Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+      And I assert that status of the alert is "New" on CDD Alert Details page
+      When I click on "Assign to me" action button on CDD Alert Details page
+      Then I assert that workflow action is completed successfully on CDD Alert Details page
+      And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+      When I click on "Send for Review" action button on CDD Alert Details page
+      Then I assert that workflow action is completed successfully on CDD Alert Details page
+      And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+      And I log out
+      
+  Scenario Outline: As a Local Entity Supervisor I want to Close Accept CDD - Customer Acceptance alerts
     When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I provide and submit a search criteria on All Alerts page:
-      | field           | value                     |
-      | Date From       | 01/10/2009                |
-      | Type/Sub-Type   | CDD - Customer Acceptance |
-      | Active/Inactive | Active                    |
-      | Status          | Ready for review          |
+    Then I assert that the screen ID of the page contains: "EIM__iAlertsSearch"
+    When I provide and submit a search criteria on All Alerts page:
+      | field           | value            |
+      | Date From       | 01/10/2009       |
+      | Type/Sub-Type   | <Type/Sub-Type>  |
+      | Active/Inactive | Active           |
+      | Status          | Ready for review |
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
@@ -36,26 +52,108 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
     And I log out
 
-  #TODO: uncomment when CDD - ODD alerts are present
-#  Scenario: As a Local Entity Supervisor I want to Close Accept CDD - ODD alerts
-#    When I log into NetReveal as "test_cdd_supervisor"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    And I provide and submit a search criteria on All Alerts page:
-#      | field           | value            |
-#      | Date From       | 01/10/2009       |
-#      | Type/Sub-Type   | CDD - ODD        |
-#      | Active/Inactive | Active           |
-#      | Status          | Ready for review |
-#    And I click on first not locked alert id link on All Alerts page
-#    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
-#    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-#    When I click "Close Accept" key action button on CDD Alert Details page
-#    Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
-#    When I select Stay on this alert on Select Reason and Comment page
-#    And I enter a comment "automated test" and submit on Action Comment section
-#    Then I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
-#    And I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
-#    And I log out
+    Examples:
+      | Type/Sub-Type             |
+      | CDD - Customer Acceptance |
+#      | CDD - ODD                 |
 
-  #TODO: add another scenarios when AXAGC-1073 is updated
+  @helper
+  Scenario: As local CDD Investigator I set new CDD alert to be ready for review
+    When I log into NetReveal as "test_cdd_investigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->Get Next Alert"
+    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    And I assert that status of the alert is "New" on CDD Alert Details page
+    When I click on "Assign to me" action button on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Alert Details page
+    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+    When I click on "Send for Review" action button on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Alert Details page
+    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    And I log out
+
+  Scenario Outline: As a Local Entity Supervisor I want to link CDD/ODD alerts to cases
+    When I log into NetReveal as "test_cdd_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that the screen ID of the page contains: "EIM__iAlertsSearch"
+    When I provide and submit a search criteria on All Alerts page:
+      | field           | value            |
+      | Date From       | 01/10/2009       |
+      | Type/Sub-Type   | <Type/Sub-Type>  |
+      | Active/Inactive | Active           |
+      | Status          | Ready for review |
+    And I click on first not locked alert id link on All Alerts page
+    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    When I click "Link alert to new CDD Case" key action button on CDD Alert Details page
+    Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
+    When I select Go to case details on Select Reason and Comment page
+    And I enter a comment "automated test for AXAGC-1071" and submit on Action Comment section
+    Then I assert that the screen ID of the page contains: "<Screen ID>"
+    When I enter case name "AT case AXAGC-1071" on Create CDD Case page
+    And I enter text "Case created by automated test for AXAGC-1071" into description on Create CDD Case page
+    And I click Continue button on Create CDD Case page
+    Then I assert that the screen ID of the page contains: "CDD__iCddTlCreateCaseStep2"
+    And I assert that section with name "Create Case(Step2)" is visible on Create CDD Case page
+    When I enter "01/01/2025" as a Due Date on Create CDD Case page
+    And I click on Save button on Create CDD Case page
+    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    And I assert that status of the case is "Under Investigation" on CDD Case Details page
+    When I click on Audit button on CDD Case Details page
+    Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
+    When I provide and submit a search criteria on Case Audit Log page:
+      | field                  | value      |
+      | Performed Between From | 01/01/2000 |
+    Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
+      | Comment      | Linking alert automated customer to Case |
+      | Performed By | Cdd Supervisor_AT                        |
+      | Action       | <Key Action>                             |
+      | From Status  | Under Investigation                      |
+      | To Status    | Under Investigation                      |
+      | Reason       | Relationship Identified                  |
+    And I assert that following keys and values are present in audit log entries on Case Audit Log page:
+      | Comment      | Linking alert to case. User comment: automated test for AXAGC-1071 |
+      | Performed By | Cdd Supervisor_AT                                                  |
+      | Action       | <Key Action>                                                       |
+      | From Status  | Under Investigation                                                |
+      | To Status    | Under Investigation                                                |
+      | Reason       | Alert must be Reported                                             |
+    And I assert that following keys and values are present in audit log entries on Case Audit Log page:
+      | Comment      | Creating Case                 |
+      | Performed By | Cdd Supervisor_AT             |
+      | Action       | <Key Action>                  |
+      | From Status  | No Status                     |
+      | To Status    | Under Investigation           |
+      | Reason       | Further Investigation on Case |
+    When I click Case Details button on Case Audit Log page
+    And I open first alert from the list of current alerts on CDD Case Details page
+    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    And I assert that status of the alert is "Linked/Confirmed" on CDD Alert Details page
+    When I click on Audit button on CDD Alert Details page
+    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    When I provide and submit a search criteria on Alert Audit Log page:
+      | field                  | value      |
+      | Performed Between From | 01/01/2000 |
+    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Comment      | Changing the Status. User comments : automated test for AXAGC-1071 |
+      | Performed By | Cdd Supervisor_AT                                                  |
+      | Action       | <Key Action>                                                       |
+      | From Status  | Ready for review                                                   |
+      | To Status    | Linked/Confirmed                                                   |
+      | Reason       | Alert must be Reported                                             |
+    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Comment      | Linking alert to case. User comment: automated test for AXAGC-1071 |
+      | Performed By | Cdd Supervisor_AT                                                  |
+      | Action       | <Key Action>                                                       |
+      | From Status  | Ready for review                                                   |
+      | To Status    | Ready for review                                                   |
+      | Reason       | Alert must be Reported                                             |
+    And I log out
+
+    Examples:
+      | Type/Sub-Type             | Key Action                 | Screen ID            |
+      | CDD - Customer Acceptance | Link alert to new CDD Case | CDD_Case_CreateCDDCA |
+#      | CDD - ODD                 | Link alert to a new Case | EIM__CreateCaseStep1 |
+
+    #TODO: add other scenarios from ticket connected to steps to reproduce: AXAGC-1073

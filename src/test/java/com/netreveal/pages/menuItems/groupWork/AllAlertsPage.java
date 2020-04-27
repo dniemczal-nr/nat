@@ -206,7 +206,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String field = aList.get("field");
             String value = aList.get("value");
             if (value != null) {
-                System.out.println(field);
                 switch (field) {
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropdown);

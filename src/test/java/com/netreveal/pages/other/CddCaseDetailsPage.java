@@ -1,0 +1,85 @@
+package com.netreveal.pages.other;
+
+import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+
+public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> {
+    public static CddCaseDetailsPage initCddCaseDetailsPage() {
+        return new CddCaseDetailsPage().get();
+    }
+
+    @FindBy(xpath = "//textarea[contains(@id, 'Description')]")
+    private WebElement description;
+
+    @FindBy(xpath = "//input[contains(@id, 'DueDate')]")
+    private WebElement dueDate;
+
+    @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_CDD_OrgUnitName ')]")
+    private WebElement orgUnit;
+
+    @FindBy(xpath = "//input[contains(@id, 'AlternativeId')]")
+    private WebElement alternativeIdentifier;
+
+    @FindBy(xpath = "//a[contains(@id, 'KeyAction')]")
+    private WebElement keyActionsTab;
+
+    @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstAlertFromList;
+
+    @FindBy(xpath = "//span[text() = 'Audit']")
+    private WebElement auditButton;
+
+    public boolean isAccessToCaseActionsForbidden() {
+        String actionButtons = "//form[@name=\"EIM_CaseKeyActionForm\"]"
+                + "//div[@class=\"collapsibleButtons full\"]/a";
+        String disabledActions = "//div[@class=\"collapsibleButtons full\"]"
+                + "/a[@class=\"disabledButton textbutton left\"]";
+        return driver.findElements(By.xpath(actionButtons)).size()
+                == driver.findElements(By.xpath(disabledActions)).size();
+    }
+
+    public String getStatusOfCase() {
+        waits.waitForElementVisibility(keyActionsTab);
+        String[] splitSectionName = keyActionsTab.getText().split(": ");
+        return splitSectionName[0];
+    }
+
+    public void iOpenAlertDetailsForFirstAlertFromList() {
+        By firstRow = By.xpath("//tr[@role = 'row' and @class]");
+        waits.waitForElementVisibility(firstRow);
+        waits.waitForElementToBeClickableAndClick(firstAlertFromList);
+    }
+
+    public void iOpenSavedAlertDetailsFromList() throws Exception {
+        By xpath = By.xpath("//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]"
+                + "/a[contains(text(), '" + scenarioDataContainer.getValue(alertId) + "')]");
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
+
+    public void hoverMouseOverAvailableKeyActionsArea() {
+        By xpath = By.xpath("//div[contains(@id, 'CaseKeyAction')]//div[@class = 'collapsibleButtonsOuter']");
+
+        WebElement element = driver.findElement(xpath);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
+    }
+
+    public void clickAuditButton() {
+        waits.waitForElementToBeClickableAndClick(auditButton);
+    }
+
+    public void clickOnTab(String tabName) {
+        By tab = By.xpath("//a[text() = '" + tabName + "']");
+        waits.waitForElementVisibility(tab);
+        waits.waitForElementToBeClickableAndClick(tab);
+    }
+}
