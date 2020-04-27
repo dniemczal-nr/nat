@@ -24,7 +24,7 @@ Feature: WLM SAN & PEP Case Workflow Info Received Action From Awaiting Informat
       | Status      | Awaiting Information |
     And I select first case link on All Cases page
     And I select key action "Info Received" on WLM Case Details Page
-    When I select Reason "Information received" and default Comment on Select Reason and Comment page
+    When I select Reason "Information Received" and default Comment on Select Reason and Comment page
     And I click Save button on Select Reason and Comment page
     Then Success prompt is visible on Any Page
     And I assert that status of the case is "Under Investigation" on WLM Case Details page
@@ -40,7 +40,7 @@ Feature: WLM SAN & PEP Case Workflow Info Received Action From Awaiting Informat
       | Performed By | <USER_VALUE>         |
       | From Status  | Awaiting Information |
       | To Status    | Under Investigation  |
-      | Reason       | Information received |
+      | Reason       | Information Received |
     And I log out
 
     Examples:
