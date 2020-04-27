@@ -1,4 +1,3 @@
-@NetRevealAxaUs
 @WLMSANPEPAlertWorkflowSingleAction
 @WLMSANPEPAlertWorkflowConfirm
 

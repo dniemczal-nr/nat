@@ -16,9 +16,14 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
-    @FindBy(xpath = "//div[@id = 'WLM_CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"
-            + "'pairRight fieldspan_EIM_CaseSummary_Identifier ')]")
+    @FindBy(xpath = "//span[contains(@class,'CaseSummary_Identifier')]")
     private WebElement caseIdField;
+
+    @FindBy(xpath = "//span[contains(@class,'AssignedTo')]")
+    private WebElement caseOwnerField;
+
+    @FindBy(xpath = "//span[contains(@class,'StatusResourceKey')]")
+    private WebElement caseStatusField;
 
     @FindBy(xpath = "(//table[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable']"
             + "//td[contains(concat(' ',normalize-space(@class),' '), 'ALERT_IDENTIFIER')]/a)[1]")
@@ -30,6 +35,9 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
 
     @FindBy(id = "EIM_CaseKeyActiontab")
     private WebElement keyActionsTab;
+
+    @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6")
+    private WebElement auditButton;
 
     public boolean isWorkflowActionSuccessPresent() {
         return utils.isElementPresent(workflowActionSuccess);
@@ -47,15 +55,22 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     public List<WebElement> getListOfAlertsAssignedToCase() {
         By alertIdXpath = By.xpath("//table[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable']"
                 + "//td[contains(concat(' ',normalize-space(@class),' '), 'ALERT_IDENTIFIER')]/a");
-
         waits.waitForElementVisibility(currentAlertsTableInfo);
         return driver.findElements(alertIdXpath);
     }
 
+    public void clickAuditButton() {
+        waits.waitForElementToBeClickableAndClick(auditButton);
+    }
+
     public String getCaseStatus() {
-        waits.waitForElementVisibility(keyActionsTab);
-        String[] splitSectionName = keyActionsTab.getText().split(": ");
-        return splitSectionName[0];
+        waits.waitForElementVisibility(caseStatusField);
+        return caseStatusField.getText();
+    }
+
+    public String getCaseOwner() {
+        waits.waitForElementVisibility(caseOwnerField);
+        return caseOwnerField.getText();
     }
 
     public void clickFirstAlertFromList() {

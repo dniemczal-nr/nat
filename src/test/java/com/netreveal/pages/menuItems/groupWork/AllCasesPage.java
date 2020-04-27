@@ -104,11 +104,15 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement assignmentAttributesLabel;
 
     private void expandLabels() {
-        if (!customerName.isDisplayed()) {
+        int repeat = 0;
+        while (!customerName.isDisplayed() & repeat < 5) {
             linkedToLabel.click();
+            repeat++;
         }
-        if (!typeSubTypeDropdown.isDisplayed()) {
+        repeat = 0;
+        while (!typeSubTypeDropdown.isDisplayed() & repeat < 5) {
             supplementaryAttributesLabel.click();
+            repeat++;
         }
     }
 
@@ -286,9 +290,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(createNewCaseButton);
     }
 
-    public void selectFirstCase() {
-        String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
-                + "'CASE_NAME')]/a)[1]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    public void selectFirstNoLockedCase() {
+        waits.waitForElementToBeClickableAndClick(
+                By.xpath("(//tbody/tr[td[contains(@class,'ROW_LOCK')][not(img)]]/td/a)[1]"));
     }
 }
