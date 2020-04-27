@@ -75,12 +75,9 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Then I assert that "<keyActionAvailable>" button is on WLM Alert Details page
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
-    When I enter a comment "Auto Test" and submit on Action Comment section
+    When I select action "<actionOnSave>" on save on Select Reason and Comment page
     And I enter a comment "Auto Test" and submit on Action Comment section
-    Then I select action "<actionOnSave>" on save on Select Reason and Comment page
-    When I click Save button on Select Reason and Comment page
-    Then I assert that the screen ID of the page contains: "WLM__SelectReasonCommentFlags"
-    When I click Save button on Select Reason and Comment page
+    And I enter a comment "Auto Test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "EIM__SearchCaseForLinking_ToAlert"
     When I provide and submit a search criteria on Search Case page:
       | field           | value |
@@ -115,12 +112,9 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Then I assert that "<keyActionAvailable>" button is on WLM Alert Details page
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
-    When I enter a comment "Auto Test" and submit on Action Comment section
+    When I select action "<actionOnSave>" on save on Select Reason and Comment page
     And I enter a comment "Auto Test" and submit on Action Comment section
-    Then I select action "<actionOnSave>" on save on Select Reason and Comment page
-    When I click Save button on Select Reason and Comment page
-    Then I assert that the screen ID of the page contains: "WLM__SelectReasonCommentFlags"
-    When I click Save button on Select Reason and Comment page
+    And I enter a comment "Auto Test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "EIM__SearchCaseForLinking_ToAlert"
     When I provide and submit a search criteria on Search Case page:
       | field           | value |
@@ -156,10 +150,9 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Then I assert that "<keyActionAvailable>" button is on WLM Alert Details page
     When I click "<keyActionClick>" button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
-    When I enter a comment "Auto Test" and submit on Action Comment section
+    When I select action "<actionOnSave>" on save on Select Reason and Comment page
     And I enter a comment "Auto Test" and submit on Action Comment section
-    Then I select action "<actionOnSave>" on save on Select Reason and Comment page
-    When I click Save button on Select Reason and Comment page
+    And I enter a comment "Auto Test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "EIM__CreateCaseStep1"
     When I provide data and execute Create New Case workflow:
       | field             | value                         |
