@@ -90,13 +90,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id, 'AlertsSearchResults_interactiveListTable_processing')]")
     private WebElement processingField;
 
+    @FindBy(xpath = "//div[contains(@id, \'WLM_AlertsSearchResults_interactiveListTable_processing\')]")
+    private WebElement processingTable;
+
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
 
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement description;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
+    @FindBy(xpath = "//a[contains(.,\'Go To Next Page\')]")
     private WebElement nextResultPage;
 
     @FindBy(id = "WLM_AlertsSearch__SUBJECT_SOURCE")
@@ -202,8 +205,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waits.waitForElementVisibility(dateFrom);
                     dateFrom.clear();
                     dateFrom.sendKeys(allAlerts.getDateFrom());
-                } else if (field.equals("Status")) {
-                    selectStatus(allAlerts.getStatus());
                 } else if (utils.isDropdown(mapHelper.getWebElementByNameAndMap(field,
                         MapOfInputNames.getMapOfNames()))) {
                     mapHelper.selectOptionFromDropdownByNameAndOption(field,
@@ -398,6 +399,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (!found) {
                 nextResultPage.click();
+                waits.waitForElementInvisibility(processingTable);
                 row = 1;
             }
         }

@@ -591,4 +591,9 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         return element.findElement(By.xpath("//td[contains(@class,\'"
                 + className + "\')]")).getText();
     }
+
+    public boolean isErrorPromptVisibleWithText(String promptMessage) {
+        WebElement element = driver.findElement(By.xpath("//div[contains(@class,\'error\')]"));
+        return checkIsPromptVisibleByWebElementAndMessage(element,promptMessage);
+    }
 }

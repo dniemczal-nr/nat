@@ -15,7 +15,7 @@ Feature: Alert Workflow - Remove Document to an Alert via All Alerts
   Scenario Outline: Remove Document to an Alert TC-467177
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
-    When I open menu item: "<path>"
+    When I open menu item: "<PATH>"
     And I provide and submit a search criteria on All Alerts page:
       | field           | value           |
       | Date From       | 01/10/2009      |
@@ -28,9 +28,9 @@ Feature: Alert Workflow - Remove Document to an Alert via All Alerts
 #    attach new not empty file
     And I click on attach new file on Attach File Page
     And I fill and submit all the fields for new file on Attach File Page:
-      | field   | value          |
-      | Name    | <documentName> |
-      | comment | <comment>      |
+      | field   | value     |
+      | Name    | newFile   |
+      | comment | <COMMENT> |
     And I pass default path to "correct" file on Attach File
     And I finalize attaching file after verification
     Then Success prompt is visible on Any Page
@@ -49,9 +49,8 @@ Feature: Alert Workflow - Remove Document to an Alert via All Alerts
       | Comment      | Document removed               |
       | Comment      | Remove Document                |
     And I assert that status did not changed on Audit Log Page
-    When I am on Main Menu
-    Then I log out
+    And I log out
 
     Examples:
-      | USER          | USER_VALUE     | USER_ACTION     | path                   | documentName | comment       |
-      | admin         | System User    | Remove Document | Group Work->All Alerts | newFile      | short comment |
+      | USER  | USER_VALUE  | USER_ACTION     | PATH                   | COMMENT       |
+      | admin | System User | Remove Document | Group Work->All Alerts | short comment |
