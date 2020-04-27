@@ -94,9 +94,6 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
-            case "bl":
-                loginPage.loginToNetReveal("bl", "Password1", 3);
-                break;
             case "amlinvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword(), 3);

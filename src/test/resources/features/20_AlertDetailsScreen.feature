@@ -540,6 +540,10 @@ Feature: 20 Alert Details Screen
       | amlinvestigator | Active          | Triage                      |
       | amlinvestigator | Active          | Linked                      |
       | amlinvestigator | Inactive        | Closed by Risk Event Triage |
+      | amlsupervisor   | Active          | New                         |
+      | amlsupervisor   | Active          | Triage                      |
+      | amlsupervisor   | Active          | Linked                      |
+      | amlsupervisor   | Inactive        | Closed by Risk Event Triage |
 
   @20-22
   @AML
@@ -574,3 +578,10 @@ Feature: 20 Alert Details Screen
       | amlinvestigator | Inactive        | Linked Closed         | 1               |
       | amlinvestigator | Inactive        | Closed Suspicious     | 1               |
       | amlinvestigator | Inactive        | Closed Non Suspicious | 1               |
+      | amlsupervisor   | Active          | New                   | 1               |
+      | amlsupervisor   | Active          | Triage                | 2               |
+      | amlsupervisor   | Active          | Escalated             | 2               |
+      | amlsupervisor   | Active          | Linked                | 0               |
+      | amlsupervisor   | Inactive        | Linked Closed         | 0               |
+      | amlsupervisor   | Inactive        | Closed Suspicious     | 0               |
+      | amlsupervisor   | Inactive        | Closed Non Suspicious | 0               |
