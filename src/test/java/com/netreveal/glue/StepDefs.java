@@ -1331,4 +1331,9 @@ public class StepDefs {
         assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
+
+    @Then("^I assert that workflow action is completed successfully on CDD Case Details page$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCddCaseDetailsPage() {
+        assertThat(cddCaseDetailsPage.getStatusOfWorkflowAction()).contains("success");
+    }
 }

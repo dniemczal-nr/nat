@@ -5,10 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
-
-import java.util.Arrays;
-import java.util.List;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 
@@ -37,6 +33,9 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
 
     @FindBy(xpath = "//span[text() = 'Audit']")
     private WebElement auditButton;
+
+    @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
+    private WebElement statusOfWorkflowAction;
 
     public boolean isAccessToCaseActionsForbidden() {
         String actionButtons = "//form[@name=\"EIM_CaseKeyActionForm\"]"
@@ -81,5 +80,10 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
         By tab = By.xpath("//a[text() = '" + tabName + "']");
         waits.waitForElementVisibility(tab);
         waits.waitForElementToBeClickableAndClick(tab);
+    }
+
+    public String getStatusOfWorkflowAction() {
+        utils.isElementPresent(statusOfWorkflowAction);
+        return statusOfWorkflowAction.getAttribute("class");
     }
 }
