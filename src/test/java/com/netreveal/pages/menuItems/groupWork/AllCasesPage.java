@@ -118,6 +118,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void fillAllCasesFields(AllCases allCases, List<Map<String, String>> mapList) throws Exception {
         expandLabels();
+        //more generic function on CommonNetRevealPage for expanding all not expanded fields
+        //expandAllCollapsedElementsOnPage()
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");

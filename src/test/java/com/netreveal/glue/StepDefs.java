@@ -837,6 +837,12 @@ public class StepDefs {
         assertThat(selectReasonAndCommentPage.getAvailableReasons().size()).isEqualTo(list.size());
     }
 
+    @When("^I select Reason \"(.*)\" on Select Reason and Comment page$")
+    public void iSelectReasonOnSelectReasonAndCommentPage(String reason) {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectReason(reason);
+    }
+
     @When("^I select Reason \"(.*)\" and default Comment on Select Reason and Comment page$")
     public void iSelectReasonAndDefaultCommentOnSelectReasonAndCommentPage(String reason) {
         selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
