@@ -17,7 +17,7 @@ Feature: Alert Workflow - Add Document to an Alert via All Alerts
     And I am on Main Menu
     When I open menu item: "<PATH>"
     And I open first not locked alert on top 10 list of home page
-    And I open Attach File Page on Alert Details Page
+    And I open "Documents" tab on Alert Details Page
 #    attach new not empty file
     And I click on attach new file on Attach File Page
     And I fill and submit all the fields for new file on Attach File Page:

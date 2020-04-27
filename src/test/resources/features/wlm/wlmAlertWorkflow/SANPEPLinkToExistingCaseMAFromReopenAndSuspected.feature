@@ -39,22 +39,22 @@ Feature: WLM SAN & PEP Alert Workflow LinkToExistingCase Mass Action from Reopen
       | Regrouping of Alerts |
     And I click button with role button and title "Save"
     When I provide and submit a search criteria on Search Case page:
-      | field           | value                  |
-      | Case Name       | A%                     |
+      | field     | value |
+      | Case Name | A%    |
     And I select first case link on All Alerts page
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
-      | Doubt Present           |
-      | Regrouping of Alerts    |
+      | Doubt Present        |
+      | Regrouping of Alerts |
     And I verify that the PEP Type dropdown has the following values on Select Reason and Comment page:
-      | Domestic                |
-      | Foreign                 |
-      | International           |
-      | Unknown                 |
+      | Domestic      |
+      | Foreign       |
+      | International |
+      | Unknown       |
     And I select the following Sanctions & PEP flags in the Action Comment Section:
-      | On Sanctions List       |
-      | On PEP List             |
-      | On RCA List             |
-      | On Other Watch List     |
+      | On Sanctions List   |
+      | On PEP List         |
+      | On RCA List         |
+      | On Other Watch List |
     Then I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     Then Success prompt is visible on Any Page
 		#first alert verification
@@ -73,12 +73,12 @@ Feature: WLM SAN & PEP Alert Workflow LinkToExistingCase Mass Action from Reopen
       | field  | value         |
       | Action | <USER_ACTION> |
     Then Subject Alert Audit Log Table shows values as follows in Audit Log:
-      | field        | value            |
-      | Action       | <USER_ACTION>    |
-      | Performed By | <USER_VALUE>     |
+      | field        | value         |
+      | Action       | <USER_ACTION> |
+      | Performed By | <USER_VALUE>  |
 #      | From Status  | <INITIAL_STATUS> |
-      | To Status    | <NEW_STATUS>     |
-      | Reason       | Doubt Present    |
+      | To Status    | <NEW_STATUS>  |
+      | Reason       | Doubt Present |
     And I log out
     #second alert verification
     Given I open NetReveal Environment
@@ -98,15 +98,15 @@ Feature: WLM SAN & PEP Alert Workflow LinkToExistingCase Mass Action from Reopen
       | field  | value         |
       | Action | <USER_ACTION> |
     Then Subject Alert Audit Log Table shows values as follows in Audit Log:
-      | field        | value            |
-      | Action       | <USER_ACTION>    |
-      | Performed By | <USER_VALUE>     |
+      | field        | value         |
+      | Action       | <USER_ACTION> |
+      | Performed By | <USER_VALUE>  |
 #      | From Status  | <INITIAL_STATUS> |
-      | To Status    | <NEW_STATUS>     |
-      | Reason       | Doubt Present    |
+      | To Status    | <NEW_STATUS>  |
+      | Reason       | Doubt Present |
     And I log out
 
     Examples:
-      | USER          | USER_VALUE  | INITIAL_STATUS | NEW_STATUS | USER_ACTION           | MASS_ACTIONS                                                                            |
+      | USER          | USER_VALUE     | INITIAL_STATUS | NEW_STATUS | USER_ACTION           | MASS_ACTIONS                                                                            |
 #      | wlmsupervisor | wlm supervisor | Reopened       | Linked     | Link to Existing Case | Assign,Disprove,Link to Current Case,Link to Existing Case,Link to New Case,Match,Refer |
       | wlmsupervisor | wlm supervisor | Suspected      | Linked     | Link to Existing Case | Assign,Disprove,Link to Current Case,Link to Existing Case,Link to New Case,Match,Refer |

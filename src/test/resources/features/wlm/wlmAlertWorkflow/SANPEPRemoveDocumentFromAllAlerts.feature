@@ -24,8 +24,7 @@ Feature: Alert Workflow - Remove Document to an Alert via All Alerts
       | Active/Inactive | Active          |
       | Subject         | Customer        |
     And I open first available alert
-    And I open Attach File Page on Alert Details Page
-#    attach new not empty file
+    And I open "Documents" tab on Alert Details Page
     And I click on attach new file on Attach File Page
     And I fill and submit all the fields for new file on Attach File Page:
       | field   | value     |
@@ -34,7 +33,6 @@ Feature: Alert Workflow - Remove Document to an Alert via All Alerts
     And I pass default path to "correct" file on Attach File
     And I finalize attaching file after verification
     Then Success prompt is visible on Any Page
-#    remove
     When I click on delete attachment on Attach File
     Then Success prompt is visible on Any Page
     When I click Audit button on WLM Alert Details Page
@@ -52,5 +50,5 @@ Feature: Alert Workflow - Remove Document to an Alert via All Alerts
     And I log out
 
     Examples:
-      | USER  | USER_VALUE  | USER_ACTION     | PATH                   | COMMENT       |
-      | admin | System User | Remove Document | Group Work->All Alerts | short comment |
+      | USER          | USER_VALUE     | USER_ACTION     | PATH                   | COMMENT       |
+      | wlmsupervisor | wlm supervisor | Remove Document | Group Work->All Alerts | short comment |

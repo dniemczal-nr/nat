@@ -24,7 +24,7 @@ Feature: Alert Workflow - Add Document to an Alert via All Alerts
       | Active/Inactive | Active          |
       | Subject         | Customer        |
     And I open first available alert
-    And I open Attach File Page on Alert Details Page
+    And I open "Documents" tab on Alert Details Page
 #    attach new not empty file
     And I click on attach new file on Attach File Page
     And I fill and submit all the fields for new file on Attach File Page:
@@ -44,7 +44,7 @@ Feature: Alert Workflow - Add Document to an Alert via All Alerts
     And I finalize attaching file after verification
     Then Error prompt is visible at Attach file page
     When I click button with role button and title "Cancel"
-    Then I assert "<comment>" with record of last attached file is in Attached Files List
+    Then I assert "<COMMENT>" with record of last attached file is in Attached Files List
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
       | field  | value         |

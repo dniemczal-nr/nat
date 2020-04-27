@@ -21,8 +21,8 @@ Feature: WLM SAN & PEP Alert Workflow Link to Existing Case Action
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
       | Subject         | Customer         |
-    Then I open first available alert
-    When I select key action "<USER_ACTION>" on Alert Details Page
+    And I open first available alert
+    And I select key action "<USER_ACTION>" on Alert Details Page
     And I select the following Sanctions & PEP flags in the Action Comment Section:
       | On Sanctions List   |
       | On PEP List         |
@@ -33,8 +33,8 @@ Feature: WLM SAN & PEP Alert Workflow Link to Existing Case Action
       | field     | value |
       | Case Name | A%    |
     And I select first case link on All Alerts page
-    Then I log out
+    And I log out
 
     Examples:
-      | USER  | INITIAL_STATUS | USER_ACTION           |
-      | admin | Suspected      | Link to Existing Case |
+      | USER          | INITIAL_STATUS | USER_ACTION           |
+      | wlmsupervisor | Suspected      | Link to Existing Case |

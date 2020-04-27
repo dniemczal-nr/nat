@@ -27,5 +27,5 @@ Feature: WLM SAN & PEP Alert Workflow Request Info Action from Referred
     And I log out
 
     Examples:
-      | USER  | INITIAL_STATUS | USER_ACTION  |
-      | admin | Referred       | Request Info |
+      | USER          | INITIAL_STATUS | USER_ACTION  |
+      | wlmsupervisor | Referred       | Request Info |

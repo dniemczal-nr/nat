@@ -680,11 +680,23 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstAvailableAlertWithNumberOfMatches(matchNumber);
     }
 
-    @Then("^Error validation prompt with text \"([^\"]*)\" is displayed on All Details Page$")
+    @Then("^Error validation prompt with text \"(.*)\" is displayed on All Details Page$")
     public void errorValidationPromptWithTextIsDisplayedOnAllDetailsPage(String promptMessage) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertWithMessage("Error prompt with provided message not been present")
                 .that(alertDetailsPage.isErrorPromptVisibleWithText(promptMessage))
                 .isTrue();
+    }
+
+    @When("^I open \"(.*)\" tab on Alert Details Page$")
+    public void iOpenTabOnAlertDetailsPage(String tabName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnTabWithName(tabName);
+    }
+
+    @When("^I click on attach new note on Alert Details Page$")
+    public void iClickOnAttachNewNoteOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnAddNote();
     }
 }

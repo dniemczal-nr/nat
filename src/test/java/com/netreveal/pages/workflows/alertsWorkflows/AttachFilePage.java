@@ -19,9 +19,6 @@ public class AttachFilePage extends CommonNetRevealPage<AttachFilePage> {
     private final String notEmptyFilePath = utils.getPathToFileInProjectRoot("newDoc.txt");
     private final String pathToEmptyFile = utils.getPathToFileInProjectRoot("emptyFile.txt");
 
-    @FindBy(xpath = "//li[contains(.,\'Documents\')]//a")
-    private WebElement addFileTab;
-
     @FindBy(xpath = "//a[*[img[contains(@alt,\'Add Document\')]]]")
     private WebElement plusButton;
 
@@ -42,10 +39,6 @@ public class AttachFilePage extends CommonNetRevealPage<AttachFilePage> {
 
     @FindBy(xpath = "//tr[1]//td[contains(@class,\'document\')]")
     private List<WebElement> lastDocumentRecord;
-
-    public void clickOnAttachTabIcon() {
-        waits.waitForElementToBeClickableAndClick(addFileTab);
-    }
 
     public void clickOnAttachNewFile() {
         waits.waitForElementToBeClickableAndClick(plusButton);

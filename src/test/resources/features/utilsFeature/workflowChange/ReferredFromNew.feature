@@ -27,8 +27,8 @@ Feature: WLM SAN & PEP Alert Workflow Refer Action from New
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Investigation Needed |
     And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
-    Then I log out
+    And I log out
 
     Examples:
-      | USER  | USER_VALUE  | USER_ACTION | INITIAL_STATUS |
-      | admin | System User | Refer       | New            |
+      | USER          | USER_VALUE  | USER_ACTION | INITIAL_STATUS |
+      | wlmsupervisor | System User | Refer       | New            |
