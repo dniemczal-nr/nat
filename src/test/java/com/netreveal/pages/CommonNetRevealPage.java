@@ -8,6 +8,9 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.Iterator;
+import java.util.List;
+
 import static com.google.common.truth.Truth.assertThat;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
@@ -45,6 +48,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
     private WebElement refreshButton;
+
+    @FindBy(xpath = "//div[contains(@class,\'warning\')]")
+    public WebElement warning;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
@@ -135,5 +141,31 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void clickRefreshButton() {
         waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
+    public boolean checkIsPromptVisibleByWebElementAndMessage(WebElement element, String text) {
+        try {
+            waits.waitForElementVisibility(getHeader());
+            waits.waitForElementVisibility(element);
+            PromptHandler.isElementPresentHasText(element, text);
+            return true;
+        } catch (NoSuchElementException ex) {
+            ExceptionHelper.noPromptExc(getHeader().getText());
+            return false;
+        }
+    }
+
+    public void expandAllCollapsedElementsOnPage() {
+        String xpath = "//a[contains(@class,\'collapsed\')]";
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        Iterator itr = elements.iterator();
+        waits.waitForElementToBeClickable(elements.get(0));
+        itr.next();
+        for (WebElement element : elements) {
+            waits.waitForElementToBeClickableAndClick(element);
+            if (itr.hasNext()) {
+                waits.waitForElementVisibility((WebElement) itr.next());
+            }
+        }
     }
 }

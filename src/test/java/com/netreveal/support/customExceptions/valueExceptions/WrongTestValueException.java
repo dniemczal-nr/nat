@@ -1,4 +1,4 @@
-package com.netreveal.support.customExceptions;
+package com.netreveal.support.customExceptions.valueExceptions;
 
 public class WrongTestValueException extends RuntimeException {
 

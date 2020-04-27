@@ -52,15 +52,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
     private WebElement scenarioTextbox;
 
-    @FindBy(xpath = "//div[contains(.,\'Linked To\')]/a")
-    private WebElement linkedToLabel;
-
-    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
-    private WebElement supplementaryAttributesLabel;
-
-    @FindBy(xpath = "//a[contains(@id, 'SupplementaryAttr')]")
-    private WebElement supplementaryAttributes;
-
     @FindBy(xpath = "//input[contains(@name, \'CREATION_TIMESTAMP_FROM\')]")
     private WebElement dateFrom;
 
@@ -99,16 +90,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id, 'AlertsSearchResults_interactiveListTable_processing')]")
     private WebElement processingField;
 
+    @FindBy(xpath = "//div[contains(@id, \'WLM_AlertsSearchResults_interactiveListTable_processing\')]")
+    private WebElement processingTable;
+
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
-
-    @FindBy(xpath = "//div[contains(@class,\'warning\')]")
-    private WebElement warning;
 
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement description;
 
-    @FindBy(id = "EIM_AlertsSearchResults_interactiveListTable_next")
+    @FindBy(xpath = "//a[contains(.,\'Go To Next Page\')]")
     private WebElement nextResultPage;
 
     @FindBy(id = "WLM_AlertsSearch__SUBJECT_SOURCE")
@@ -204,8 +195,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      * @param allAlerts - separate object for All Alerts
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
-        expandSupplementaryAttributesLabel();
-        expandLinkedToLabel();
+        expandAllCollapsedElementsOnPage();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -301,7 +291,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(description);
     }
 
-    public void selectStatus(String status) {
+    private void selectStatus(String status) {
         String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\"" + status + "\")]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.selectElementByVisibleText(activeFlag, "Active");
@@ -310,12 +300,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         waits.waitForElementToBeClickable(By.xpath(path));
         utils.selectElementByVisibleText(alertStatus, status);
-    }
-
-    public void openAdditionalAttributesSection() {
-        if (!activeFlag.isDisplayed()) {
-            supplementaryAttributesLabel.click();
-        }
     }
 
     /**
@@ -415,6 +399,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
             if (!found) {
                 nextResultPage.click();
+                waits.waitForElementInvisibility(processingTable);
                 row = 1;
             }
         }
@@ -500,26 +485,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return element.getText();
     }
 
-    private void expandSupplementaryAttributesLabel() {
-        if (!activeFlag.isDisplayed()) {
-            supplementaryAttributesLabel.click();
-        }
-    }
-
-    private void expandLinkedToLabel() {
-        if (!caseId.isDisplayed()) {
-            //linkedToLabel.click();
-        }
-    }
-
     public void clickCreateNewAlert() {
         waits.waitForElementToBeClickableAndClick(createNewAlertButton);
     }
 
     public void fillTypeSubType(String type) {
-        if (!typeSubTypeDropdown.isDisplayed()) {
-            supplementaryAttributes.click();
-        }
+        expandAllCollapsedElementsOnPage();
         waits.waitForElementVisibility(typeSubTypeDropdown);
         utils.selectElementByVisibleText(typeSubTypeDropdown, type);
     }
@@ -668,8 +639,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public List<String> getAllOptionsFromDropdownByName(String dropdownName) {
-        expandSupplementaryAttributesLabel();
-        expandLinkedToLabel();
+        expandAllCollapsedElementsOnPage();
         String xpath = "//td[span[contains(.,\'"
                 + dropdownName + "\')]]//select";
         return selectToListOfValues(driver.findElement(By.xpath(xpath)));

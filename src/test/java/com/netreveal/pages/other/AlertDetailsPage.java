@@ -145,6 +145,9 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//tr[contains(@id,\'BatchMatchResult\')]")
     private List<WebElement> listOfWlmMatchRecords;
 
+    @FindBy(xpath = "//a[span[img[contains(@alt,\'Add a note to Alert\')]]]")
+    private WebElement plusAddNote;
+
     public String getUpdatedByValue() {
         return getLabelOrValueByLabelName("Updated By","value");
     }
@@ -590,5 +593,22 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     private String getValueFromWlmMatchesByClassName(WebElement element, String className) {
         return element.findElement(By.xpath("//td[contains(@class,\'"
                 + className + "\')]")).getText();
+    }
+
+    public boolean isErrorPromptVisibleWithText(String promptMessage) {
+        WebElement element = driver.findElement(By.xpath("//div[contains(@class,\'error\')]"));
+        return checkIsPromptVisibleByWebElementAndMessage(element,promptMessage);
+    }
+
+    public void clickOnTabWithName(String tabName) {
+        WebElement element = driver.findElement(By.xpath("//ul[contains(@class,'multipleTabs')]/li[contains(.,\'"
+                + tabName + "\')]/a"));
+        waits.waitForElementVisibility(element);
+        waits.waitForElementToBeClickableAndClick(element);
+    }
+
+    public void clickOnAddNote() {
+        waits.waitForElementVisibility(plusAddNote);
+        waits.waitForElementToBeClickableAndClick(plusAddNote);
     }
 }
