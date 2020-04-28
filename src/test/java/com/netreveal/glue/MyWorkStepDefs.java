@@ -138,5 +138,6 @@ public class MyWorkStepDefs {
     public void iOpenFirstNotLockedAlertOnTopListOfHomePage() {
         homePage = HomePage.initHomePage();
         homePage.openFirstAvailableAlertFroTop10();
+        homePage.isNotLoginPage();
     }
 }

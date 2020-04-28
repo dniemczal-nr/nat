@@ -168,4 +168,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             }
         }
     }
+
+    public boolean isNotLoginPage() {
+        return utils.isElementPresent(By.xpath("//form[contains(@id,\'loginForm\')]"));
+    }
 }
