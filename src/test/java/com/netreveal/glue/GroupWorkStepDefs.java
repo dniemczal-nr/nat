@@ -4,6 +4,7 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.*;
+import com.netreveal.pages.workflows.alertsWorkflows.TaskPage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
@@ -36,6 +37,7 @@ public class GroupWorkStepDefs {
     private OperationAlertDetailsPage operationAlertDetailsPage;
     private SearchCasePage searchCasePage;
     private SimpleSupport simpleSupport;
+    private TaskPage taskPage;
 
     @When("^I am searching default alerts$")
     public void iAmSearchingDefaultAlerts() {
@@ -700,9 +702,28 @@ public class GroupWorkStepDefs {
         alertDetailsPage.clickOnAddNote();
     }
 
-    @When("^I click on mass action \"([^\"]*)\" with image link on All Alerts Page$")
+    @When("^I click on mass action \"(.*)\" with image link on All Alerts Page$")
     public void iClickOnMassActionWithImageLinkOnAllAlertsPage(String massAction) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.performMassActionWithImg(massAction);
+    }
+
+    @When("^I move to \"(.*)\" from Assemble and View Alert Information$")
+    public void iMoveToFromAssembleAndViewAlertInformation(String sectionName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.clickOnButtonByButtonNameUnderAlertAssembleAndView(sectionName);
+    }
+
+    @When("^I click on add new task on task Page$")
+    public void iClickOnAddNewTaskOnTaskPage() {
+        taskPage = TaskPage.initTaskPage();
+        taskPage.clickOnAddNewTask();
+    }
+
+    @When("^I fill all new task fields on New Task Page$")
+    public void iFillAllNewTaskFieldsOnNewTaskPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        taskPage = TaskPage.initTaskPage();
+        taskPage.fillAllNewTaskFields(list);
     }
 }
