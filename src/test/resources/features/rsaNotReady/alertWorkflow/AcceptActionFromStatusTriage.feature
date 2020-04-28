@@ -1,6 +1,5 @@
 #mvn clean verify -Dtags="@AWorkflow_15" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealAxaUs
 @AWorkflow
 @AssignToMe
 Feature: Alert Workflow - Send Action for Investigation from status Triage
