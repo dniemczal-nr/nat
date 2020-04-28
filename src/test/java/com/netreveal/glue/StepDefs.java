@@ -1334,6 +1334,7 @@ public class StepDefs {
 
     @Then("^I assert that workflow action is completed successfully on CDD Case Details page$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCddCaseDetailsPage() {
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
         assertThat(cddCaseDetailsPage.getStatusOfWorkflowAction()).contains("success");
     }
 }
