@@ -6,7 +6,7 @@
 @WlmCaseWorkflow
 @WlmCaseWorkflowRequestInfoActionFromUnderInvestigation
 
-@TC467132
+@TC467133
 Feature: WLM SAN & PEP Case Workflow Request Info Action From Under Investigation
   As a WLM Supervisor or WLM Investigator
   I want to be able to act Request Info case that is on status under investigation

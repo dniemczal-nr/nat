@@ -700,6 +700,7 @@ public class StepDefs {
 
     @When("^I select first case link on All Cases page$")
     public void iClickOnFirstAlertLinkOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstNoLockedCase();
     }
 

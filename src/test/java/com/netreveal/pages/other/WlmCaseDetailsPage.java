@@ -16,13 +16,13 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     @FindBy(xpath = "//div[@class = 'success']")
     private WebElement workflowActionSuccess;
 
-    @FindBy(xpath = "//span[contains(@class,'CaseSummary_Identifier')]")
+    @FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'CaseSummary_Identifier')]")
     private WebElement caseIdField;
 
-    @FindBy(xpath = "//span[contains(@class,'AssignedTo')]")
+    @FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'AssignedTo')]")
     private WebElement caseOwnerField;
 
-    @FindBy(xpath = "//span[contains(@class,'StatusResourceKey')]")
+    @FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'StatusResourceKey')]")
     private WebElement caseStatusField;
 
     @FindBy(xpath = "(//table[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable']"
