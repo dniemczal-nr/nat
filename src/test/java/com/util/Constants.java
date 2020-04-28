@@ -113,4 +113,10 @@ public class Constants {
 
     public static final String sUserDataTestCddAmloUsername = "userDataTestCddAmlo";
     public static final String sUserDataTestCddAmloPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestCddInvestigatorCddQueuesUsername = "userDataTestCddInvestigatorCddQueues";
+    public static final String sUserDataTestCddInvestigatorCddQueuesPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestCddInvestigatorOddQueuesUsername = "userDataTestCddInvestigatorOddQueues";
+    public static final String sUserDataTestCddInvestigatorOddQueuesPassword = "userDataTestPassword";
 }
