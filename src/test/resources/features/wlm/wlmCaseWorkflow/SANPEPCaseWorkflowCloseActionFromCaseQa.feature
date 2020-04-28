@@ -62,3 +62,5 @@ Feature: WLM SAN & PEP Case Workflow Close Action From Case QA
       | USER            | USER_VALUE       |
       | wlmsupervisor   | wlm supervisor   |
       | wlminvestigator | wlm investigator |
+
+    #todo: negative assertion and wlm case qa and wlm service center users
