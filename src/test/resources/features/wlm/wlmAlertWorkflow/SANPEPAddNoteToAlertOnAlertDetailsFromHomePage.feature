@@ -1,31 +1,24 @@
-#mvn clean verify -Dtags="@TC467174" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@TC467195" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealAxaUs
 @Wlm
 @WlmSingleAction
 @WlmAlertWorkflow
-@WlmAlertWorkflowAddDocument
+@WlmAlertWorkflowAddNote
 Feature: Add Note - Adding note to alert on Alert Details
   As different users
-  I want to be able to add note to Alert on Alert Details from Group Work -> All Alerts -> Alert Details
+  I want to be able to add note to Alert on Alert Details from Home Page -> Alert Details
   So that all values will be populated in audit log of alert
 
   Background:
     Given I open NetReveal Environment
 
-  @TC467174
-  Scenario Outline: Add Note - Adding note on Alert Details - KA TC-467174
+  @TC467195
+  Scenario Outline: Add Note - Adding note on Alert Details - KA TC-467195
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "<PATH>"
-    And I provide and submit a search criteria on All Alerts page:
-      | field           | value           |
-      | Date From       | 01/10/2009      |
-      | Type/Sub-Type   | Sanctions & PEP |
-      | Alert Source    | Batch           |
-      | Active/Inactive | Active          |
-      | Subject         | Customer        |
-    And I open first available alert
+    And I open first not locked alert on top 10 list of home page
     And I open "Notes" tab on Alert Details Page
     And I click on attach new note on Alert Details Page
     And I enter note less then max chars to alert
@@ -34,7 +27,7 @@ Feature: Add Note - Adding note to alert on Alert Details
     When I click on attach new note on Alert Details Page
     And I add note more then max chars to alert
     And I click button with role button and title "Save"
-    Then Error validation prompt with text "Add Note exceeds maximum length of 4,000." is displayed on All Details Page
+#    Then Error validation prompt with text "Add Note exceeds maximum length of 4,000." is displayed on All Details Page
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
       | field  | value         |
@@ -49,5 +42,5 @@ Feature: Add Note - Adding note to alert on Alert Details
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | USER_ACTION | PATH                   | REASON             | COMMENT    |
-      | wlmsupervisor | wlm supervisor | Add note    | Group Work->All Alerts | Information logged | Added note |
+      | USER          | USER_VALUE     | USER_ACTION | PATH          | REASON             | COMMENT    |
+      | wlmsupervisor | wlm supervisor | Add note    | My Work->Home | Information logged | Added note |

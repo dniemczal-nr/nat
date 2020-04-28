@@ -699,4 +699,10 @@ public class GroupWorkStepDefs {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.clickOnAddNote();
     }
+
+    @When("^I click on mass action \"([^\"]*)\" with image link on All Alerts Page$")
+    public void iClickOnMassActionWithImageLinkOnAllAlertsPage(String massAction) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.performMassActionWithImg(massAction);
+    }
 }

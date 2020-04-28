@@ -16,7 +16,7 @@ public class MapHelper extends BasePage<MapHelper> {
     Utils utils = new Utils();
     Waits waits = new Waits();
 
-    public void selectOptionFromDropdownByNameAndOption(String name, String option, Map<String,String> map) {
+    public void selectOptionFromDropdownByNameAndOption(String name, String option, Map<String, String> map) {
         if (map.get(name).isEmpty()) {
             ExceptionHelper.wrongTestValueExc(getAllPossibleValuesFromMap(map));
         } else {
@@ -26,7 +26,7 @@ public class MapHelper extends BasePage<MapHelper> {
         }
     }
 
-    public void sendKeyByNameAndValue(String name, String option, Map<String,String> map) {
+    public void sendKeyByNameAndValue(String name, String option, Map<String, String> map) {
         if (map.get(name).isEmpty()) {
             ExceptionHelper.wrongTestValueExc(getAllPossibleValuesFromMap(map));
         } else {
@@ -36,18 +36,32 @@ public class MapHelper extends BasePage<MapHelper> {
         }
     }
 
-    public WebElement getWebElementByNameAndMap(String name, Map<String,String> map) {
+    public WebElement getWebElementByNameAndMap(String name, Map<String, String> map) {
         if (map.get(name).isEmpty()) {
             ExceptionHelper.wrongTestValueExc(getAllPossibleValuesFromMap(map));
             return null;
         } else {
-            String cssSelector = "*[name$=\'" + map.get(name) + "\']";
-            waits.waitForElementVisibility(driver.findElement(By.cssSelector(cssSelector)));
-            return driver.findElement(By.cssSelector(cssSelector));
+            return getWebElementByFieldTypeAndValue("name", map.get(name));
         }
     }
 
-    public List<String> getListOfOptionFromDropdownNameAndMap(String name,Map<String,String> map) {
+    public WebElement getWebElementByTitleAndMap(String name, Map<String, String> map) {
+        if (map.get(name).isEmpty()) {
+            ExceptionHelper.wrongTestValueExc(getAllPossibleValuesFromMap(map));
+            return null;
+        } else {
+            return getWebElementByFieldTypeAndValue("title", map.get(name));
+        }
+    }
+
+    private WebElement getWebElementByFieldTypeAndValue(String field, String value) {
+        String cssSelector = "*["
+                + field + "$=\'" + value + "\']";
+        waits.waitForElementVisibility(driver.findElement(By.cssSelector(cssSelector)));
+        return driver.findElement(By.cssSelector(cssSelector));
+    }
+
+    public List<String> getListOfOptionFromDropdownNameAndMap(String name, Map<String, String> map) {
         List<String> listOptions = new ArrayList<>();
         List<WebElement> optionsList = getWebElementByNameAndMap(name, map).findElements(By.cssSelector(" option"));
         WebElement firstOption = optionsList.get(0);
@@ -62,7 +76,7 @@ public class MapHelper extends BasePage<MapHelper> {
         return listOptions;
     }
 
-    private String getAllPossibleValuesFromMap(Map<String,String> map) {
+    private String getAllPossibleValuesFromMap(Map<String, String> map) {
         StringBuilder sb = new StringBuilder();
         sb.append("\nWrong value been passed correct are:\n");
         for (Map.Entry<String, String> value : map.entrySet()) {
