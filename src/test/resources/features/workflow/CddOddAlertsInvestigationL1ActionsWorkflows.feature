@@ -19,7 +19,8 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
 
   Scenario: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Cases as part of investigation from All Cases
     When I open menu item: "Group Work->All Cases"
-    And I provide and submit a search criteria on All Cases page:
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
       | field              | value               |
       | Created Between To | /Today/             |
       | Type/Sub-Type      | CDD                 |
@@ -29,4 +30,86 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     When I click Send for Review button on CDD Alert Details page
     Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
     And I assert that Key Actions section has no buttons on CDD Alert Details page
+    And I log out
+
+  Scenario: As a CDD Investigator I want to perform Ready for Review for CDD - Customer Acceptance Cases and check Audit Log as part of investigation from All Cases
+    When I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field              | value                     |
+      | Created Between To | /Today/                   |
+      | Type/Sub-Type      | CDD - Customer Acceptance |
+      | Status             | Under Investigation       |
+    And I select first not locked case link on All Cases page
+    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+    And I save case ID on WLM Case Details page
+    When I click "Send for Review" key action button on CDD Alert Details page
+    Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    And I assert that Key Actions section has no buttons on CDD Alert Details page
+    And I log out
+    When I log into NetReveal as "test_cdd_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field           | value |
+      | Case Identifier | saved |
+    And I select first not locked case link on All Cases page
+    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    When I click on Audit button on CDD Alert Details page
+    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    When I provide and submit a search criteria on Alert Audit Log page:
+      | field                  | value      |
+      | Performed Between From | 01/01/2000 |
+    Then I assert that elements are displayed on list table on Alert Audit Log page:
+      | field        | value                 |
+      | Comment      | Ready for review      |
+      | Performed By | Cdd Supervisor_AT     |
+      | Action       | Send for Review       |
+      | From Status  | Under Investigation   |
+      | To Status    | Ready for review      |
+      | Reason       | Final Risk for Review |
+    And I log out
+
+  Scenario: As a CDD Investigator I want to perform Ready for Review for CDD - ODD Cases and check Audit Log as part of investigation from All Cases
+    When I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field              | value               |
+      | Created Between To | /Today/             |
+      | Type/Sub-Type      | CDD - ODD           |
+      | Status             | Under Investigation |
+    And I select first not locked case link on All Cases page
+    Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
+    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+    And I save case ID on WLM Case Details page
+    When I click "Send for Review" key action button on CDD Alert Details page
+    Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    And I assert that Key Actions section has no buttons on CDD Alert Details page
+    And I log out
+    When I log into NetReveal as "test_cdd_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
+    When I provide and submit a search criteria on All Cases page:
+      | field           | value |
+      | Case Identifier | saved |
+    And I select first not locked case link on All Cases page
+    Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
+    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    When I click on Audit button on CDD Alert Details page
+    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    When I provide and submit a search criteria on Alert Audit Log page:
+      | field                  | value      |
+      | Performed Between From | 01/01/2000 |
+    Then I assert that elements are displayed on list table on Alert Audit Log page:
+      | field        | value                 |
+      | Comment      | Ready for review      |
+      | Performed By | Cdd Supervisor_AT     |
+      | Action       | Send for Review       |
+      | From Status  | Under Investigation   |
+      | To Status    | Ready for review      |
+      | Reason       | Final Risk for Review |
     And I log out
