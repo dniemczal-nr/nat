@@ -215,6 +215,8 @@ public class User {
                 userGroups.add("Entity Alert Supervisor Group");
                 break;
             case "test_cdd_investigator_AT":
+            case "test_cdd_investigator_cdd_queues_AT":
+            case "test_cdd_investigator_odd_queues_AT":
                 userGroups.add("CRR Entity Alert Investigator");
                 break;
             case "test_cdd_amlo_AT":
@@ -257,6 +259,18 @@ public class User {
                 queues.add("AXA GC ODD Investigators Indonesia");
                 queues.add("AXA GC ODD Investigators Italy");
                 queues.add("AXA GC ODD Investigators Spain");
+                break;
+            case "test_cdd_investigator_odd_queues_AT":
+                queues.add("AXA GC ODD Investigators France");
+                queues.add("AXA GC ODD Investigators Indonesia");
+                queues.add("AXA GC ODD Investigators Italy");
+                queues.add("AXA GC ODD Investigators Spain");
+                break;
+            case "test_cdd_investigator_cdd_queues_AT":
+                queues.add("AXA GC CDD Investigators France");
+                queues.add("AXA GC CDD Investigators Indonesia");
+                queues.add("AXA GC CDD Investigators Italy");
+                queues.add("AXA GC CDD Investigators Spain");
                 break;
             default:
                 System.out.println("Invalid username or user is not supposed to have assigned queues.");
