@@ -13,7 +13,9 @@ Feature: 31 Minor Groups Screen
     And I am on Main Menu
 
   @32-1
+  @ignore
   @NetRevealSanity
+  @RemovalOfDevelopment
   @Positive
   @OpenJDK
   @MyMinorGroups
@@ -26,7 +28,7 @@ Feature: 31 Minor Groups Screen
     When I open menu item: "My Work->My Minor Groups->Create Minor Group"
     And I create a new Minor Group with following data:
       | field             | value                     |
-      | Name              | Test Minor Group 32-1     |
+      | Name              | Test Minor Group 32       |
       | Type/Sub-Type     | Filtering Transactions    |
       | Organization Unit | Nordea Bank Denmark - CBB |
     And I open cases tab on Minor Group Details screen

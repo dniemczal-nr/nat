@@ -8,6 +8,29 @@ import org.openqa.selenium.support.FindBy;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
+    @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
+    private WebElement caseDetailsSection;
+    @FindBy(xpath = "//a[contains(@id,\"AML__CaseDetails_CaseManagement\")]")
+    private WebElement caseManagementSection;
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
+    private WebElement caseIdentifier;
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
+    private WebElement assignedTo;
+    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
+    private WebElement status;
+    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseClosedOn\")]")
+    private WebElement closedOn;
+    @FindBy(id = "load")
+    private WebElement processingField;
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
+    private WebElement keyActionsSection;
+    @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
+    private WebElement caseName;
+    @FindBy(xpath = "//span[contains(@id, \"LinkToCase\")]//img")
+    private WebElement linkAlertToCaseIcon;
+    @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
+    private WebElement tableBody;
+
     /**
      */
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -34,39 +57,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         }
         return caseDetailsPage;
     }
-
-    @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
-    private WebElement caseDetailsSection;
-
-    @FindBy(xpath = "//a[contains(@id,\"AML__CaseDetails_CaseManagement\")]")
-    private WebElement caseManagementSection;
-
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
-    private WebElement caseIdentifier;
-
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
-    private WebElement assignedTo;
-
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
-    private WebElement status;
-
-    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseClosedOn\")]")
-    private WebElement closedOn;
-
-    @FindBy(id = "load")
-    private WebElement processingField;
-
-    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
-    private WebElement keyActionsSection;
-
-    @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
-    private WebElement caseName;
-
-    @FindBy(xpath = "//span[contains(@id, \"LinkToCase\")]//img")
-    private WebElement linkAlertToCaseIcon;
-
-    @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
-    private WebElement tableBody;
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(keyActionsSection);
@@ -107,7 +97,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public void saveCaseName() {
         waits.waitForElementVisibility(caseName);
-        ScenarioDataContainer.getInstance().putValue(ScenarioDataContainer.Property.caseName, caseName.getText());
+        System.out.println(caseName.getAttribute("value"));
+        ScenarioDataContainer.getInstance().putValue(
+                ScenarioDataContainer.Property.caseName, caseName.getAttribute("value"));
     }
 
     public void clickLinkAlertToCaseIcon() {

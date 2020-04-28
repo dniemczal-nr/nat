@@ -12,6 +12,7 @@ Feature: 14 Verify batch processing
     And I am on Main Menu
 
   @14-1
+  @RemovalOfDevelopment
   @WlmBatchSwift
   @Positive
   @Functional

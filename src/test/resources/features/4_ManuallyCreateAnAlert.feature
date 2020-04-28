@@ -78,6 +78,8 @@ Feature: 4 Manually create an alert
     And I log out
 
   @4-2
+  @ignore
+  @RemovalOfDevelopment
   @NetRevealSanity
   @Positive
   @OpenJDK

@@ -29,6 +29,7 @@ Feature: 12 Generate SEPA alerts versus ofac_name index
   @P2
   @Batch
   @SepaBatch
+  @RemovalOfDevelopment
   @Functional
   Scenario: 12-2 Generate SEPA alerts versus ofac_name index using batch triggering 13 related checks
     Given I have file "testallchecks.xml" available in SVN

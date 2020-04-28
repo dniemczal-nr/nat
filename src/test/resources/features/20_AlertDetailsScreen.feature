@@ -209,6 +209,7 @@ Feature: 20 Alert Details Screen
   @Permissions
   @P2
   @Workflows
+  @RemovalOfDevelopment
   @TssLevel1
   @WorkflowLevel1
   @Positive
@@ -229,7 +230,6 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list
     And I go to Alert Details tab
     And I note down opened alertID
-    And I provide outcome "NSI - Vessel not Individual" for all matches
     Then I see "Release" button in Key Actions section on Alert Details screen
     When I go to EIM: screen by clicking on "Release" button
     And I select Get next alert Action on Save and save changes
@@ -239,11 +239,11 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User                                          | Status Before    | Status After     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Released         |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
+#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Released         |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Released         |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
-      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
+#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
+#      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
 
   @ignore
   @20-14

@@ -11,7 +11,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-
+  @RemovalOfDevelopment
   @13-1
   @NetReveal
   @P1
@@ -48,6 +48,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     And I log out
 
   @13-2
+  @RemovalOfDevelopment
   @NetReveal
   @P1
   @AlertCreation

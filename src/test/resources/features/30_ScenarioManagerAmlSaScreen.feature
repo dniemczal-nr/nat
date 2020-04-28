@@ -15,6 +15,7 @@ Feature: 30 Scenario Manager AML SA Screen
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
 
   @30-1
+  @ignore
   @ForTheDataLabels
   @Positive
   @SMAMLProfilingScreen
@@ -113,6 +114,7 @@ Feature: 30 Scenario Manager AML SA Screen
 
 
   @30-2
+  @ignore
   @ForTheDataLabels
   @Positive
   @SMAMLDetectionScreen
@@ -142,6 +144,7 @@ Feature: 30 Scenario Manager AML SA Screen
 
 
   @30-3
+  @ignore
   @ForTheDataLabels
   @Positive
   @SMAMLProfilingScreen
@@ -239,6 +242,7 @@ Feature: 30 Scenario Manager AML SA Screen
       | DirectlySanctionedLoroSanctionedCountryAmount          | Loro AND SanctionedCountry AND NOT(Domicile) AND CustomerLinkedToSanctionedCountry                                                                                                                                |
 
   @30-4
+  @ignore
   @ForTheDataLabels
   @Positive
   @SMAMLDetectionScreen
@@ -266,4 +270,3 @@ Feature: 30 Scenario Manager AML SA Screen
       | CB14a Large outgoing cross border Nostro transaction with a new country compared to outgoing history | Nostro AND CrossBorder AND NOT(Domicile) AND Credit AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry) |
       | DA02 Large cash deposit or withdrawal from a dormant wholesale banking customer                      | Cash AND Corporate AND  NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Loro OR Nostro OR GlobalCashPool OR LoroGlobalCashPool OR NostroGlobalCashPool)                                                     |
       | DA03 Large cross-border wire transfer on account dormant within previous month                       | Corporate AND Wire AND CrossBorder AND  NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Loro OR Nostro OR  LoroGlobalCashPool OR NostroGlobalCashPool OR AccountInternal)                                   |
-#
