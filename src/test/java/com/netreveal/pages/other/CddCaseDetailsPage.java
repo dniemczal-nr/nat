@@ -19,7 +19,7 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     @FindBy(xpath = "//input[contains(@id, 'DueDate')]")
     private WebElement dueDate;
 
-    @FindBy(xpath = "//span[contains(concat(' ',normalize-space(@class),' '),'pairRight fieldspan_CDD_OrgUnitName ')]")
+    @FindBy(xpath = "//input[contains(@name, 'ORGANIZATION_UNIT')]/preceding-sibling::span")
     private WebElement orgUnit;
 
     @FindBy(xpath = "//input[contains(@id, 'AlternativeId')]")
@@ -38,10 +38,10 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     private WebElement statusOfWorkflowAction;
 
     public boolean isAccessToCaseActionsForbidden() {
-        String actionButtons = "//form[@name=\"EIM_CaseKeyActionForm\"]"
-                + "//div[@class=\"collapsibleButtons full\"]/a";
-        String disabledActions = "//div[@class=\"collapsibleButtons full\"]"
-                + "/a[@class=\"disabledButton textbutton left\"]";
+        String actionButtons = "//form[@name='EIM_CaseKeyActionForm']"
+                + "//div[@class='collapsibleButtons full']/a";
+        String disabledActions = "//div[@class='collapsibleButtons full']"
+                + "/a[@class='disabledButton textbutton left']";
         return driver.findElements(By.xpath(actionButtons)).size()
                 == driver.findElements(By.xpath(disabledActions)).size();
     }

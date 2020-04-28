@@ -320,6 +320,22 @@ public class Config {
         return getProperty(sUserDataTestCddAmloPassword, false);
     }
 
+    public static String getUserDataTestCddInvestigatorCddQueuesUserName() {
+        return getProperty(sUserDataTestCddInvestigatorCddQueuesUsername, false);
+    }
+
+    public static String getUserDataTestCddInvestigatorCddQueuesUserPassword() {
+        return getProperty(sUserDataTestCddInvestigatorCddQueuesPassword, false);
+    }
+
+    public static String getUserDataTestCddInvestigatorOddQueuesUserName() {
+        return getProperty(sUserDataTestCddInvestigatorOddQueuesUsername, false);
+    }
+
+    public static String getUserDataTestCddInvestigatorOddQueuesUserPassword() {
+        return getProperty(sUserDataTestCddInvestigatorOddQueuesPassword, false);
+    }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }
