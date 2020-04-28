@@ -20,8 +20,8 @@ Feature: Add Task - Adding task to alert on Alert Details
     When I open menu item: "<PATH>"
     And I open first not locked alert on top 10 list of home page
     And I move to "Tasks" from Assemble and View Alert Information
-    When I click on add new task on task Page
-    When I fill all new task fields on New Task Page
+    And I click on add new task on task Page
+    And I fill all new task fields on New Task Page
       | field       | value                       |
       | Description | Automated added Description |
       | Due Date    | 10/10/2021                  |
@@ -38,7 +38,7 @@ Feature: Add Task - Adding task to alert on Alert Details
       | Action       | <USER_ACTION> |
       | Performed By | <USER_VALUE>  |
       | Reason       | <REASON>      |
-    Then I assert does comment field on Alert Audit Log contains text "<COMMENT>"
+    And I assert does comment field on Alert Audit Log contains text "<COMMENT>"
     And I assert that status did not changed on Audit Log Page
     And I log out
 
