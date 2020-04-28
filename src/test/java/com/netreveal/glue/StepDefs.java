@@ -10,6 +10,7 @@ import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertFindUserPage;
 import com.netreveal.pages.workflows.alertsWorkflows.AssignAlertSendEmailPage;
 import com.netreveal.pages.workflows.alertsWorkflows.SelectReasonAndCommentPage;
 import com.netreveal.pages.workflows.createCase.CreateCasePage;
+import com.netreveal.pages.workflows.createCase.CreateCddCasePage;
 import com.netreveal.support.DatabaseOperations;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
@@ -27,9 +28,13 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.core.IsCollectionContaining.hasItem;
+import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class StepDefs {
     private AllCasesPage allCasesPage;
@@ -38,13 +43,16 @@ public class StepDefs {
     private AlertDetailsPage alertDetailsPage;
     private AssignAlertFindUserPage assignAlertFindUserPage;
     private AssignAlertSendEmailPage assignAlertSendEmailPage;
+    private CaseAuditLogPage caseAuditLogPage;
     private CaseDetailsPage caseDetailsPage;
     private CddAlertDetailsPage cddAlertDetailsPage;
+    private CddCaseDetailsPage cddCaseDetailsPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CustomerFullDetailsPage customerFullDetailsPage;
     private CustomerSummaryPage customerSummaryPage;
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
+    private CreateCddCasePage createCddCasePage;
     private CreateEmailPage createEmailPage;
     private CreateMinorGroupPage createMinorGroupPage;
     private CustomerOperationsPage customerOperationsPage;
@@ -203,6 +211,14 @@ public class StepDefs {
             case "test_cdd_amlo":
                 loginPage.loginToNetReveal(Config.getUserDataTestCddAmloUserName(),
                         Config.getUserDataTestCddAmloUserPassword(), 3);
+                break;
+            case "test_cdd_investigator_cdd_queues_AT":
+                loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorCddQueuesUserName(),
+                        Config.getUserDataTestCddInvestigatorCddQueuesUserPassword(), 3);
+                break;
+            case "test_cdd_investigator_odd_queues_AT":
+                loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorOddQueuesUserName(),
+                        Config.getUserDataTestCddInvestigatorOddQueuesUserPassword(), 3);
                 break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
@@ -1228,5 +1244,105 @@ public class StepDefs {
     public void iClickOnCaseDetailsButtonOnCDDAlertDetailsPage() {
         cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         cddAlertDetailsPage.clickCaseDetailsButton();
+    }
+
+    @When("^I select Go to case details on Select Reason and Comment page$")
+    public void iSelectGoToCaseDetailsOnSelectReasonAndCommentPage() {
+        selectReasonAndCommentPage = SelectReasonAndCommentPage.initSelectReasonAndCommentPage();
+        selectReasonAndCommentPage.selectGoToCaseDetailsOption();
+    }
+
+    @When("^I enter case name \"(.*)\" on Create CDD Case page$")
+    public void iEnterCaseNameOnCreateCddCasePage(String caseName) {
+        createCddCasePage = CreateCddCasePage.initCreateCddCasePage();
+        createCddCasePage.enterNameOfTheCase(caseName);
+    }
+
+    @When("^I enter text \"(.*)\" into description on Create CDD Case page$")
+    public void iEnterTextIntoDescriptionOnCreateCddCasePage(String text) {
+        createCddCasePage.enterDescription(text);
+    }
+
+    @When("^I click Continue button on Create CDD Case page$")
+    public void iClickContinueButtonOnCreateCddCasePage() {
+        createCddCasePage.clickContinueButton();
+    }
+
+    @Then("^I assert that section with name \"(.*)\" is visible on Create CDD Case page$")
+    public void iAssertThatSectionWithNameIsVisibleOnCreateCddCasePage(String sectionName) {
+        assertThat(createCddCasePage.isSectionPresent(sectionName)).isTrue();
+    }
+
+    @When("^I enter \"(.*)\" as a Due Date on Create CDD Case page$")
+    public void iEnterAsADueDateOnCreateCddCasePage(String date) {
+        createCddCasePage.enterDueDate(date);
+    }
+
+    @When("^I click on Save button on Create CDD Case page$")
+    public void iClickOnSaveButtonOnCreateCddCasePage() {
+        createCddCasePage.clickSaveButton();
+    }
+
+    @Then("^I assert that status of the case is \"(.*)\" on CDD Case Details page$")
+    public void iAssertThatStatusOfTheCaseIsOnCddCaseDetailsPage(String status) {
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
+        assertThat(cddCaseDetailsPage.getStatusOfCase()).isEqualTo(status);
+    }
+
+    @When("^I click on Audit button on CDD Case Details page$")
+    public void iClickOnAuditButtonOnCddCaseDetailsPage() {
+        cddCaseDetailsPage.clickAuditButton();
+    }
+
+    @When("^I provide and submit a search criteria on Case Audit Log page:$")
+    public void iProvideAndSubmitASearchCriteriaOnCaseAuditLogPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCaseAuditLog(list);
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        caseAuditLogPage.fillCaseAuditLogFields(simpleSupport.getCaseAuditLog(), list);
+        caseAuditLogPage.clickOnOtherSpaceToHideCalendarWidget();
+        caseAuditLogPage.clickSearch();
+    }
+
+    @Then("^I assert that elements are displayed on list table on Case Audit Log page:$")
+    public void iAssertThatElementsAreDisplayedOnListTableOnCaseAuditLogPage(DataTable dataTable) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCaseAuditLog(list);
+        assertThat(caseAuditLogPage.hasAuditLogEntrySpecifiedData(simpleSupport.getCaseAuditLog(), list)).isTrue();
+    }
+
+    @When("^I click Case Details button on Case Audit Log page$")
+    public void iClickCaseDetailsButtonOnCaseAuditLogPage() {
+        caseAuditLogPage.clickCaseDetailsButton();
+    }
+
+    @When("^I open first alert from the list of current alerts on CDD Case Details page$")
+    public void iOpenFirstAlertFromTheListOfCurrentAlertsOnCddCaseDetailsPage() {
+        cddCaseDetailsPage.iOpenAlertDetailsForFirstAlertFromList();
+    }
+
+    @Then("^I assert that following keys and values are present in audit log entries on Case Audit Log page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnCaseAuditLogPage(DataTable dataTable) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> auditLogEntries = caseAuditLogPage.getAuditLogEntries();
+
+        assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+    }
+
+    @Then("^I assert that following keys and values are present in audit log entries on Alert Audit Log page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnAlertAuditLogPage(DataTable dataTable) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
+
+        assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 }
