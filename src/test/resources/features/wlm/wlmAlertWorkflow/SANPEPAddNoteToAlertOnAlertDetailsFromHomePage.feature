@@ -27,7 +27,7 @@ Feature: Add Note - Adding note to alert on Alert Details
     When I click on attach new note on Alert Details Page
     And I add note more then max chars to alert
     And I click button with role button and title "Save"
-#    Then Error validation prompt with text "Add Note exceeds maximum length of 4,000." is displayed on All Details Page
+    Then Error validation prompt with text "Add Note exceeds maximum length of 4,000." is displayed on All Details Page
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
       | field  | value         |

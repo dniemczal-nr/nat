@@ -1056,4 +1056,13 @@ public class StepDefs {
         addNotePage = AddNotePage.initAddNotePage();
         addNotePage.enterOver4kLengthNoteIntoDialogBoxOnAllAlertPage();
     }
+
+    @Then("^I assert does comment field on Alert Audit Log contains text \"(.*)\"$")
+    public void iAssertDoesCommentFieldOnAlertAuditLogContainsText(String requiredText) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertWithMessage("Comment field on Audit log Page does not contains text"
+        + requiredText)
+                .that(alertAuditLogPage.getValueFromResultAuditLog("Comment"))
+                .contains(requiredText);
+    }
 }
