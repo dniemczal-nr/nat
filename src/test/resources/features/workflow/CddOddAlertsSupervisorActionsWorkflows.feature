@@ -203,7 +203,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I provide and submit a search criteria on Case Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
-    And I assert that following keys and values are present in audit log entries on Case Audit Log page:
+    Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
       | Comment      | Linking alert automated customer to Case |
       | Performed By | Cdd Supervisor_AT                        |
       | Action       | <Action>                                 |
