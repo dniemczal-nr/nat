@@ -214,7 +214,7 @@ public class BackOfficeStepDefs {
             String nameOfTab = aList.get("name of tab");
             customersPage.selectTab(nameOfTab);
             String screenID = aList.get("screen ID");
-            commonNetRevealPage.checkPageFooterEquals(screenID);
+            assertThat(commonNetRevealPage.getPageFooter()).isEqualTo(screenID);
         }
     }
 
@@ -352,7 +352,7 @@ public class BackOfficeStepDefs {
             String nameOfTab = aList.get("name of tab");
             accountDetailsPage.selectTab(nameOfTab);
             String screenID = aList.get("screen ID");
-            commonNetRevealPage.checkPageFooterEquals(screenID);
+            assertThat(commonNetRevealPage.getPageFooter()).isEqualTo(screenID);
         }
     }
 
@@ -364,7 +364,7 @@ public class BackOfficeStepDefs {
             String nameOfTab = aList.get("name of tab");
             accountDetailsPage.selectTab(nameOfTab);
             String screenID = aList.get("screen ID");
-            commonNetRevealPage.checkPageFooterEquals(screenID);
+            assertThat(commonNetRevealPage.getPageFooter()).isEqualTo(screenID);
         }
     }
 
@@ -727,6 +727,7 @@ public class BackOfficeStepDefs {
 
     @When("^I select \"(.*)\" customer from Customer Type dropdown on Customers Page$")
     public void iSelectCustomerFromCustomerTypeDropdownOnCustomersPage(String customerType) {
+        customersPage = CustomersPage.initCustomersPage();
         customersPage.selectCustomerType(customerType);
     }
 
