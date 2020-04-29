@@ -1235,9 +1235,15 @@ public class StepDefs {
         cddAlertDetailsPage.goToTab(tabName);
     }
 
-    @Then("^I assert that alert is assigned to \"(.*)\" on Alert Management tab on CDD Alert Details page$")
-    public void iAssertThatAlertIsAssignedToOnAlertManagementTabOnCDDAlertDetailsPage(String username) {
-        assertThat(cddAlertDetailsPage.getAssignedUsernameOnAlertManagementTab()).isEqualTo(username);
+    @Then("^I assert that alert is assigned to \"(.*)\" on CDD Alert Details page$")
+    public void iAssertThatAlertIsAssignedToOnCddAlertDetailsPage(String username) {
+        assertThat(cddAlertDetailsPage.getAssignedUsername()).isEqualTo(username);
+    }
+
+    @When("^I click on Case Details button on CDD Alert Details page$")
+    public void iClickOnCaseDetailsButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
+        cddAlertDetailsPage.clickCaseDetailsButton();
     }
 
     @When("^I select Go to case details on Select Reason and Comment page$")

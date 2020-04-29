@@ -200,8 +200,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      * @param allAlerts - separate object for All Alerts
      */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) throws Exception {
-        expandSupplementaryAttributesLabel();
-        expandLinkedToLabel();
+        expandAllCollapsedElementsOnPage();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -495,26 +494,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return element.getText();
     }
 
-    private void expandSupplementaryAttributesLabel() {
-        if (!activeFlag.isDisplayed()) {
-            supplementaryAttributesLabel.click();
-        }
-    }
-
-    private void expandLinkedToLabel() {
-        if (!caseName.isDisplayed()) {
-            linkedToLabel.click();
-        }
-    }
-
     public void clickCreateNewAlert() {
         waits.waitForElementToBeClickableAndClick(createNewAlertButton);
     }
 
     public void fillTypeSubType(String type) {
-        if (!typeSubTypeDropDownSelect.isDisplayed()) {
-            supplementaryAttributesLabel.click();
-        }
+        expandAllCollapsedElementsOnPage();
         waits.waitForElementVisibility(typeSubTypeDropDownSelect);
         utils.selectElementByVisibleText(typeSubTypeDropDownSelect, type);
     }
@@ -662,8 +647,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean checkIfPageContainsFields(List<String> listOfFields) {
-        expandLinkedToLabel();
-        expandSupplementaryAttributesLabel();
+        expandAllCollapsedElementsOnPage();
         boolean result = false;
         for (String element : listOfFields) {
             result = utils.isElementPresent(By.xpath("//label[text() = '" + element + "']"));

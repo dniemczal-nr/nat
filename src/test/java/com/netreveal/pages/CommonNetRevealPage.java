@@ -8,6 +8,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.Iterator;
+import java.util.List;
+
 import static com.google.common.truth.Truth.assertThat;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
@@ -113,5 +116,19 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void clickRefreshButton() {
         waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
+    public void expandAllCollapsedElementsOnPage() {
+        String xpath = "//a[contains(@class,\'collapsed\')]";
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        Iterator itr = elements.iterator();
+        waits.waitForElementToBeClickable(elements.get(0));
+        itr.next();
+        for (WebElement element : elements) {
+            waits.waitForElementToBeClickableAndClick(element);
+            if (itr.hasNext()) {
+                waits.waitForElementVisibility((WebElement) itr.next());
+            }
+        }
     }
 }

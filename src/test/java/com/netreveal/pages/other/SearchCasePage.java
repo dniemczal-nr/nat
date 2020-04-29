@@ -81,18 +81,12 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
         }
     }
 
-    private void expandLinkedToLabel() {
-        if (!customerName.isDisplayed()) {
-            linkedToLabel.click();
-        }
-    }
-
     public void clickSearch() {
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
     public void fillSearchCaseFields(SearchCase searchCase, List<Map<String, String>> mapList) {
-        expandLinkedToLabel();
+        expandAllCollapsedElementsOnPage();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");

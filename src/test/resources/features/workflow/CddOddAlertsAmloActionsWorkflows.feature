@@ -62,7 +62,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Reason       | Approved to L2   |
     When I click Alert Details button on Alert Audit Log page
     And I go to tab with label "Alert Management" on CDD Alert Details page
-    Then I assert that alert is assigned to "Cdd Supervisor_AT" on Alert Management tab on CDD Alert Details page
+    Then I assert that alert is assigned to "Cdd Supervisor_AT" on CDD Alert Details page
     And I log out
 
     Examples:
@@ -106,7 +106,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     When I click Alert Details button on Alert Audit Log page
     And I go to tab with label "Alert Management" on CDD Alert Details page
     #TODO: uncomment below line when ticket AXAGC-1064 is finished by developers
-#    Then I assert that alert is assigned to "Cdd Investigator_AT" on Alert Management tab on CDD Alert Details page
+#    Then I assert that alert is assigned to "Cdd Investigator_AT" on CDD Alert Details page
     And I log out
 
     Examples:

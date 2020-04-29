@@ -153,7 +153,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
      * @param mapList - mapping list
      */
     public void fillTransactionFields(Transactions transactions, List<Map<String, String>> mapList) {
-        expandOtherTransactionsAttributesLabel();
+        expandAllCollapsedElementsOnPage();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -173,12 +173,6 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
                         break;
                 }
             }
-        }
-    }
-
-    private void expandOtherTransactionsAttributesLabel() {
-        if (utils.isElementPresent(otherTransactionAttributesLabelCollapsed)) {
-            otherTransactionAttributesLabelCollapsed.click();
         }
     }
 
