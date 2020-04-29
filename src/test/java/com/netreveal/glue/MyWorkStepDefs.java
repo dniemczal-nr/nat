@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class MyWorkStepDefs {
 
@@ -138,5 +139,7 @@ public class MyWorkStepDefs {
     public void iOpenFirstNotLockedAlertOnTopListOfHomePage() {
         homePage = HomePage.initHomePage();
         homePage.openFirstAvailableAlertFroTop10();
+        assertWithMessage("User been redirected to log in").that(homePage.isNotLoginPage())
+                .isTrue();
     }
 }

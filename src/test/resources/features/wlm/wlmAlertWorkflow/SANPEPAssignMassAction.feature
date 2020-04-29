@@ -1,3 +1,5 @@
+#mvn clean verify -Dtags="@TC467172" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @NetRevealAxaUs
 @Wlm
 @WlmMassAction
@@ -87,8 +89,6 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
       | field        | value            |
       | Action       | <USER_ACTION>    |
       | Performed By | <USER_VALUE>     |
-      | From Status  | <INITIAL_STATUS> |
-      | To Status    | <INITIAL_STATUS> |
       | Reason       | Other            |
     And I assert that status did not changed on Audit Log Page
     And I log out
