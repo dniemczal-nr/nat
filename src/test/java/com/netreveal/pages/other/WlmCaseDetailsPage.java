@@ -39,6 +39,9 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6")
     private WebElement auditButton;
 
+    @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseFraudSubjects2")
+    private WebElement subjectButton;
+
     public boolean isWorkflowActionSuccessPresent() {
         return utils.isElementPresent(workflowActionSuccess);
     }
@@ -62,6 +65,11 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     public void clickAuditButton() {
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
+
+    public void clickSubjectButton() {
+        waits.waitForElementToBeClickableAndClick(subjectButton);
+    }
+
 
     public String getCaseStatus() {
         waits.waitForElementVisibility(caseStatusField);
