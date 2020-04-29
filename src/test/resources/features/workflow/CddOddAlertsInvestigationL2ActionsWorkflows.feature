@@ -32,7 +32,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     And I search and select user "*amlo_at*" on Assign Alert workflow
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
-    Then I assert that status of the alert is "Final Review" on CDD Alert Details page
+    And I assert that status of the alert is "Final Review" on CDD Alert Details page
     When I click on Audit button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
@@ -65,7 +65,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     And I search and select user "*amlo_at*" on Assign Alert workflow
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
-    Then I assert that status of the alert is "Final Review" on CDD Alert Details page
+    And I assert that status of the alert is "Final Review" on CDD Alert Details page
     When I click on Audit button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:

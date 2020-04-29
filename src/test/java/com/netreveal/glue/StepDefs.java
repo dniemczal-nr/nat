@@ -1241,7 +1241,7 @@ public class StepDefs {
     }
 
     @When("^I click on Case Details button on CDD Alert Details page$")
-    public void iClickOnCaseDetailsButtonOnCDDAlertDetailsPage() {
+    public void iClickOnCaseDetailsButtonOnCddAlertDetailsPage() {
         cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         cddAlertDetailsPage.clickCaseDetailsButton();
     }
