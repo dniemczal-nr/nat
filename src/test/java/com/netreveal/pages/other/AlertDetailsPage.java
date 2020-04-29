@@ -5,6 +5,7 @@ import com.netreveal.support.AlertDetails;
 import com.netreveal.support.ExceptionHelper;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.WlmListRecord;
+import com.netreveal.support.mapOfValues.AlertDetails.MapOfAssembleAndView;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -610,5 +611,12 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     public void clickOnAddNote() {
         waits.waitForElementVisibility(plusAddNote);
         waits.waitForElementToBeClickableAndClick(plusAddNote);
+    }
+
+    public void clickOnButtonByButtonNameUnderAlertAssembleAndView(String buttonName) {
+        WebElement webElementByTitleAndMap = mapHelper.getWebElementByTitleAndMap(buttonName,
+                MapOfAssembleAndView.getMapOfAnchorTitles());
+        waits.waitForElementVisibility(webElementByTitleAndMap);
+        waits.waitForElementToBeClickableAndClick(webElementByTitleAndMap);
     }
 }

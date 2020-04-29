@@ -1,3 +1,5 @@
+#mvn clean verify -Dtags="@TC467170" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @NetRevealAxaUs
 @Wlm
 @WlmSingleAction

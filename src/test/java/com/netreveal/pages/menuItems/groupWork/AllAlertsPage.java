@@ -489,12 +489,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(createNewAlertButton);
     }
 
-    public void fillTypeSubType(String type) {
-        expandAllCollapsedElementsOnPage();
-        waits.waitForElementVisibility(typeSubTypeDropdown);
-        utils.selectElementByVisibleText(typeSubTypeDropdown, type);
-    }
-
     public String theAlertStatusIs(String id) throws Exception {
         if (id.toLowerCase().equals("saved")) {
             id = scenarioDataContainer.getValue(alertId);
@@ -839,5 +833,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public List<String> getListOfMassActionsFromDropdown() {
         return mapHelper.getListOfOptionFromDropdownNameAndMap("Action",
                 MapOfMassAction.getMapOfSelectsNames());
+    }
+
+    public void performMassActionWithImg(String massAction) {
+        WebElement webElementByTitle = mapHelper.getWebElementByTitleAndMap(massAction,
+                MapOfMassAction.getMapOfTitles());
+        waits.waitForElementToBeClickableAndClick(webElementByTitle);
     }
 }
