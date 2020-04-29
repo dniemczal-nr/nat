@@ -212,6 +212,14 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCddAmloUserName(),
                         Config.getUserDataTestCddAmloUserPassword(), 3);
                 break;
+            case "test_cdd_investigator_cdd_queues_AT":
+                loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorCddQueuesUserName(),
+                        Config.getUserDataTestCddInvestigatorCddQueuesUserPassword(), 3);
+                break;
+            case "test_cdd_investigator_odd_queues_AT":
+                loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorOddQueuesUserName(),
+                        Config.getUserDataTestCddInvestigatorOddQueuesUserPassword(), 3);
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;
@@ -1227,9 +1235,15 @@ public class StepDefs {
         cddAlertDetailsPage.goToTab(tabName);
     }
 
-    @Then("^I assert that alert is assigned to \"(.*)\" on Alert Management tab on CDD Alert Details page$")
-    public void iAssertThatAlertIsAssignedToOnAlertManagementTabOnCDDAlertDetailsPage(String username) {
-        assertThat(cddAlertDetailsPage.getAssignedUsernameOnAlertManagementTab()).isEqualTo(username);
+    @Then("^I assert that alert is assigned to \"(.*)\" on CDD Alert Details page$")
+    public void iAssertThatAlertIsAssignedToOnCddAlertDetailsPage(String username) {
+        assertThat(cddAlertDetailsPage.getAssignedUsername()).isEqualTo(username);
+    }
+
+    @When("^I click on Case Details button on CDD Alert Details page$")
+    public void iClickOnCaseDetailsButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
+        cddAlertDetailsPage.clickCaseDetailsButton();
     }
 
     @When("^I select Go to case details on Select Reason and Comment page$")
