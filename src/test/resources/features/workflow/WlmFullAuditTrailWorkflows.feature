@@ -33,11 +33,11 @@ Feature: The case management solution must keep a full audit trail of all invest
       | field                | value   |
       | Performed Between To | /Today/ |
     Then I assert that elements are displayed on list table on Alert Audit Log page:
-      | field           | value        |
-      | Action          | Close        |
-      | From Status     | New          |
-      | To Status       | Closed       |
-      | Reason          | Alert Closed |
+      | field       | value        |
+      | Action      | Close        |
+      | From Status | New          |
+      | To Status   | Closed       |
+      | Reason      | Alert Closed |
     And I log out
 
   Scenario: The case management solution must keep a full audit trail of all investigation results and decisions
@@ -56,9 +56,9 @@ Feature: The case management solution must keep a full audit trail of all invest
       | field                | value   |
       | Performed Between To | /Today/ |
     Then I assert that elements are displayed on list table on Alert Audit Log page:
-      | field           | value                        |
-      | Action          | Exclude                      |
-      | Reason          | Match Disproved and Excluded |
+      | field  | value                        |
+      | Action | Whitelist                    |
+      | Reason | Match Disproved and Excluded |
     And I log out
 
   Scenario: The case management solution must keep a full audit trail of all investigation results and decisions
