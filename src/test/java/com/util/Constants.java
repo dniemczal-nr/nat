@@ -121,4 +121,26 @@ public class Constants {
 
     public static final String sWlmInvestigatorUserName = "userWlmInvestigatorUserName";
     public static final String sWlmInvestigatorPassword = "userWlmInvestigatorPassword";
+
+    public static final String sWlmFincenInvestigatorUserName = "userWlmFincenInvestigatorUserName";
+    public static final String sWlmFincenInvestigatorPassword = "userWlmFincenInvestigatorPassword";
+
+    public static final String sWlmNonMdmInvestigatorUserName = "userWlmNonMdmInvestigatorUserName";
+    public static final String sWlmNonMdmInvestigatorPassword = "userWlmNonMdmInvestigatorPassword";
+
+    public static final String sWlmRealtimeInvestigatorUserName = "userWlmRealtimeInvestigatorUserName";
+    public static final String sWlmRealtimeInvestigatorPassword = "userWlmRealtimeInvestigatorPassword";
+
+    public static final String sWlmFincenSupervisorUserName = "userWlmFincenSupervisorUserName";
+    public static final String sWlmFincenSupervisorPassword = "userWlmFincenSupervisorPassword";
+
+    public static final String sWlmNonMdmSupervisorUserName = "userWlmNonMdmSupervisorUserName";
+    public static final String sWlmNonMdmSupervisorPassword = "userWlmNonMdmSupervisorPassword";
+
+    public static final String sWlmRealtimeSupervisorUserName = "userWlmRealtimeSupervisorUserName";
+    public static final String sWlmRealtimeSupervisorPassword = "userWlmRealtimeSupervisorPassword";
+
+    public static final String sWlmServiceCenterUserName = "userWlmServiceCenterUserName";
+    public static final String sWlmServiceCenterPassword = "userWlmServiceCenterPassword";
+
 }

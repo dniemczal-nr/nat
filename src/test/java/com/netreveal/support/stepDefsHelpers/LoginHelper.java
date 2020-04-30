@@ -151,6 +151,34 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getWlmInvestigatorUserName(),
                         Config.getWlmInvestigatorPassword(), 3);
                 break;
+            case "eqh_fincen_investigator":
+                loginPage.loginToNetReveal(Config.getWlmFincenInvestigatorUserName(),
+                        Config.getFincenSupervisorPassword(), 3);
+                break;
+            case "eqh_nonmdm_investigator":
+                loginPage.loginToNetReveal(Config.getWlmNonMdmInvestigatorUserName(),
+                        Config.getWlmNonMdmInvestigatorPassword(), 3);
+                break;
+            case "eqh_realtime_investigator":
+                loginPage.loginToNetReveal(Config.getWlmNonMdmInvestigatorUserName(),
+                        Config.getWlmNonMdmInvestigatorPassword(), 3);
+                break;
+            case "eqh_fincen_supervisor":
+                loginPage.loginToNetReveal(Config.getWlmFincenSupervisorUserName(),
+                        Config.getFincenSupervisorPassword(), 3);
+                break;
+            case "eqh_nonmdm_supervisor":
+                loginPage.loginToNetReveal(Config.getWlmNonMdmSupervisorUserName(),
+                        Config.getWlmNonMdmSupervisorPassword(), 3);
+                break;
+            case "eqh_realtime_supervisor":
+                loginPage.loginToNetReveal(Config.getWlmNonMdmSupervisorUserName(),
+                        Config.getWlmNonMdmSupervisorPassword(), 3);
+                break;
+            case "eqh_service_center":
+                loginPage.loginToNetReveal(Config.getWlmServiceCenterUserName(),
+                        Config.getWlmServiceCenterPassword(), 3);
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userName);
                 break;

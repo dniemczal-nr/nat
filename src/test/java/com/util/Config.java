@@ -183,7 +183,7 @@ public class Config {
     public static String getUserDataTestAsiaWlmSupUsername() {
         return getProperty(sUserDataTestAsiaWlmSupUsername, false);
     }
-    
+
     public static String getUserDataTestAsiaWlmSupPassword() {
         return getProperty(sUserDataTestAsiaWlmSupPassword, false);
     }
@@ -281,60 +281,60 @@ public class Config {
     }
 
     public static String getUserTFInvestigatorUserName() {
-        return getProperty(sUserTFInvestigatorUserName,false);
+        return getProperty(sUserTFInvestigatorUserName, false);
     }
 
     public static String getUserTFInvestigatorPassword() {
-        return getProperty(sUserTFInvestigatorPassword,false);
+        return getProperty(sUserTFInvestigatorPassword, false);
     }
 
     public static String getUserTFSeniorInvestigatorUserName() {
-        return getProperty(sUserTFSeniorInvestigatorUserName,false);
+        return getProperty(sUserTFSeniorInvestigatorUserName, false);
     }
 
     public static String getUserTFSeniorInvestigatorPassword() {
-        return getProperty(sUserTFSeniorInvestigatorPassword,false);
+        return getProperty(sUserTFSeniorInvestigatorPassword, false);
     }
 
     public static String getUserTFSupervisorUserName() {
-        return getProperty(sUserTFSupervisorUserName,false);
+        return getProperty(sUserTFSupervisorUserName, false);
     }
 
     public static String getSanPepInvestigatorUserName() {
-        return getProperty(sSanPepInvestigatorUserName,false);
+        return getProperty(sSanPepInvestigatorUserName, false);
     }
 
     public static String getSanPepInvestigatorPassword() {
-        return getProperty(sSanPepInvestigatorPassword,false);
+        return getProperty(sSanPepInvestigatorPassword, false);
     }
 
     public static String getSanPepSeniorInvestigatorUserName() {
-        return getProperty(sSanPepSeniorInvestigatorUserName,false);
+        return getProperty(sSanPepSeniorInvestigatorUserName, false);
     }
 
     public static String getSanPepSeniorInvestigatorPassword() {
-        return getProperty(sSanPepSeniorInvestigatorPassword,false);
+        return getProperty(sSanPepSeniorInvestigatorPassword, false);
     }
 
     public static String getSanPepSupervisorUserName() {
-        return getProperty(sSanPepSupervisorUserName,false);
+        return getProperty(sSanPepSupervisorUserName, false);
     }
 
     public static String getSanPepSupervisorPassword() {
-        return getProperty(sSanPepSupervisorPassword,false);
+        return getProperty(sSanPepSupervisorPassword, false);
     }
 
     public static String getWlmSupervisorUserName() {
-        return getProperty(sWlmSupervisorUserName,false);
+        return getProperty(sWlmSupervisorUserName, false);
     }
 
     public static String getWlmSupervisorPassword() {
-        return getProperty(sWlmSupervisorPassword,false);
+        return getProperty(sWlmSupervisorPassword, false);
     }
 
 
     public static String getUserTFSupervisorPassword() {
-        return getProperty(sUserTFSupervisorPassword,false);
+        return getProperty(sUserTFSupervisorPassword, false);
     }
 
     public static String getUserDataTestPassword() {
@@ -354,10 +354,69 @@ public class Config {
     }
 
     public static String getWlmInvestigatorUserName() {
-        return getProperty(sWlmInvestigatorUserName,false);
+        return getProperty(sWlmInvestigatorUserName, false);
     }
 
     public static String getWlmInvestigatorPassword() {
-        return getProperty(sWlmInvestigatorPassword,false);
+        return getProperty(sWlmInvestigatorPassword, false);
     }
+
+    public static String getWlmFincenInvestigatorUserName() {
+        return getProperty(sWlmFincenInvestigatorUserName, false);
+    }
+
+    public static String getFincenInvestigatorPassword() {
+        return getProperty(sWlmFincenInvestigatorPassword, false);
+    }
+
+    public static String getWlmNonMdmInvestigatorUserName() {
+        return getProperty(sWlmNonMdmInvestigatorUserName, false);
+    }
+
+    public static String getWlmNonMdmInvestigatorPassword() {
+        return getProperty(sWlmNonMdmInvestigatorPassword, false);
+    }
+
+    public static String getWlmRealtimeInvestigatorUserName() {
+        return getProperty(sWlmRealtimeInvestigatorUserName, false);
+    }
+
+    public static String getWlmRealtimeInvestigatorPassword() {
+        return getProperty(sWlmRealtimeInvestigatorPassword, false);
+    }
+
+    public static String getWlmFincenSupervisorUserName() {
+        return getProperty(sWlmFincenSupervisorUserName, false);
+    }
+
+    public static String getFincenSupervisorPassword() {
+        return getProperty(sWlmFincenSupervisorPassword, false);
+    }
+
+    public static String getWlmNonMdmSupervisorUserName() {
+        return getProperty(sWlmNonMdmSupervisorUserName, false);
+    }
+
+    public static String getWlmNonMdmSupervisorPassword() {
+        return getProperty(sWlmNonMdmSupervisorPassword, false);
+    }
+
+    public static String getWlmRealtimeSupervisorUserName() {
+        return getProperty(sWlmRealtimeSupervisorUserName, false);
+    }
+
+    public static String getWlmRealtimeSupervisorPassword() {
+        return getProperty(sWlmRealtimeSupervisorPassword, false);
+    }
+
+
+    public static String getWlmServiceCenterUserName() {
+        return getProperty(sWlmServiceCenterUserName, false);
+    }
+
+    public static String getWlmServiceCenterPassword() {
+        return getProperty(sWlmServiceCenterPassword, false);
+    }
+
 }
+
