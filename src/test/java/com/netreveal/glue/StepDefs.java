@@ -392,7 +392,7 @@ public class StepDefs {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         assertThat(transactionWorklistPage.getListOfDisplayedAlerts()).isNotEmpty();
         for (String tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
-            assertThat(tableRow).matches(transactionReference);
+            assertThat(tableRow).isEqualTo(transactionReference);
         }
     }
 
