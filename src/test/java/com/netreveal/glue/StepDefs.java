@@ -1225,8 +1225,8 @@ public class StepDefs {
         cddAlertDetailsPage.clickAuditButton();
     }
 
-    @When("^I click Alert Details button on Alert Audit Log page$")
-    public void iClickAlertDetailsButtonOnAlertAuditLogPage() {
+    @When("^I click on Alert Details button on Alert Audit Log page$")
+    public void iClickOnAlertDetailsButtonOnAlertAuditLogPage() {
         alertAuditLogPage.clickAlertDetailsButton();
     }
 

@@ -458,7 +458,7 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     }
 
     public void clickKeyActionButton(String buttonName) {
-        String actionButtonsXpath = "//span[contains(text(), '" + buttonName + "')]";
+        String actionButtonsXpath = "//span[text() = '" + buttonName + "']";
         WebElement keyActionButton = driver.findElement(By.xpath(actionButtonsXpath));
         keyActionButton.click();
     }
