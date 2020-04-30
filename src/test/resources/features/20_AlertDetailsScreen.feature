@@ -209,7 +209,6 @@ Feature: 20 Alert Details Screen
   @Permissions
   @P2
   @Workflows
-  @RemovalOfDevelopment
   @Positive
   @ActionRelease
   @ChangingStatus

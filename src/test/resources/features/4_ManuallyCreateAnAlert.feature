@@ -79,7 +79,6 @@ Feature: 4 Manually create an alert
 
   @4-2
   @ignore
-  @RemovalOfDevelopment
   @NetRevealSanity
   @Positive
   @OpenJDK

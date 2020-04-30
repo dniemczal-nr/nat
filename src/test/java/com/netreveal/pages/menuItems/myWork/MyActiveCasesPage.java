@@ -17,7 +17,6 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     }
 
     public void openCaseByName(String caseName) {
-        System.out.println("Case Name" + caseName);
         utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(caseNameInput);
         caseNameInput.clear();

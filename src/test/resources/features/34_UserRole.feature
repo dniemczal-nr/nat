@@ -15,7 +15,6 @@ Feature: Users Roles
   @OpenJDK
   @NetRevealSanity
   @Authorisation
-  @RemovalOfDevelopment
   @Roles
   @Administration
   @Functional
@@ -24,10 +23,10 @@ Feature: Users Roles
     When I open menu item: "Administration->Authorisation->Roles"
     And I click Create Role icon on Roles screen
     And I create a new user role with following data:
-      | field       | value             |
-      | Name        | Test User Role 34 |
-      | Description | test              |
-    When I open role with name "Test User Role 34"
+      | field       | value               |
+      | Name        | Test User Role 34-1 |
+      | Description | test                |
+    When I open role with name "Test User Role 34-1"
     And I click on link with text: "Disable"
     When I click Roles icon on Roles Details screen
-    Then I see that role with name "Test User Role 34" is disabled
+    Then I see that role with name "Test User Role 34-1" is disabled

@@ -8,7 +8,7 @@ Feature: 3 Log in and log out from NetReveal
 
   Background:
     Given I open NetReveal Environment
-  @RemovalOfDevelopment
+
   @3-1
   @NetReveal
   @P1

@@ -16,7 +16,6 @@ Feature: Users Groups
   @OpenJDK
   @NetRevealSanity
   @Authentication
-  @RemovalOfDevelopment
   @CreateGroup
   @Administration
   @Groups
@@ -25,9 +24,9 @@ Feature: Users Groups
   Scenario: Create a group and add members to it
     When I open menu item: "Administration->Authentication->Create Group"
     And I create a new user group with following data:
-      | field       | value              |
-      | Name        | Test User Group 33 |
-      | Description | test               |
+      | field       | value                |
+      | Name        | Test User Group 33-1 |
+      | Description | test                 |
     And I click on link with text: "Group Members"
     And I add user "wlminvestigator" to group on Group Details screen
     Then I see user "wlminvestigator" in Member Of list

@@ -12,7 +12,6 @@ Feature: Standard lists screen
 
   @35-1
   @ignore
-  @RemovalOfDevelopment
   @OpenJDK
   @NetRevealSanity
   @WatchlistManager
@@ -29,7 +28,6 @@ Feature: Standard lists screen
   @35-2
   @ignore
   @OpenJDK
-  @RemovalOfDevelopment
   @NetRevealSanity
   @WatchlistManager
   @Lists

@@ -15,7 +15,6 @@ Feature: 31 Minor Groups Screen
   @32-1
   @ignore
   @NetRevealSanity
-  @RemovalOfDevelopment
   @Positive
   @OpenJDK
   @MyMinorGroups

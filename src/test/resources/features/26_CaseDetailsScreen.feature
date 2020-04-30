@@ -117,7 +117,6 @@ Feature: 26 Case Details Screen
   @MyCases
   @Functional
   @NetReveal
-  @RemovalOfDevelopment
   @P2
   Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
     When I create a new case with the following data:
