@@ -252,7 +252,7 @@ public class StepDefs {
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        commonNetRevealPage.checkPageHeaderEquals(title);
+        assertThat(commonNetRevealPage.getPageHeader()).contains(title);
     }
 
     @When("^I search for \"(.*)\" using free text search$")
@@ -447,7 +447,7 @@ public class StepDefs {
 
     @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
     public void iAssertThatTheScreenIdOfThePageContains(String title) {
-        commonNetRevealPage.checkPageFooterEquals(title);
+        assertThat(commonNetRevealPage.getPageFooter()).contains(title);
     }
 
     @When("^I select \"(.*)\" tab on Corporate Customer Summary screen$")
@@ -1225,8 +1225,8 @@ public class StepDefs {
         cddAlertDetailsPage.clickAuditButton();
     }
 
-    @When("^I click Alert Details button on Alert Audit Log page$")
-    public void iClickAlertDetailsButtonOnAlertAuditLogPage() {
+    @When("^I click on Alert Details button on Alert Audit Log page$")
+    public void iClickOnAlertDetailsButtonOnAlertAuditLogPage() {
         alertAuditLogPage.clickAlertDetailsButton();
     }
 
@@ -1344,5 +1344,11 @@ public class StepDefs {
 
         assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+    }
+
+    @Then("^I assert that workflow action is completed successfully on CDD Case Details page$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCddCaseDetailsPage() {
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
+        assertThat(cddCaseDetailsPage.getStatusOfWorkflowAction()).contains("success");
     }
 }

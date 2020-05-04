@@ -34,6 +34,9 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     @FindBy(xpath = "//span[text() = 'Audit']")
     private WebElement auditButton;
 
+    @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
+    private WebElement statusOfWorkflowAction;
+
     public boolean isAccessToCaseActionsForbidden() {
         String actionButtons = "//form[@name='EIM_CaseKeyActionForm']"
                 + "//div[@class='collapsibleButtons full']/a";
@@ -77,5 +80,10 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
         By tab = By.xpath("//a[text() = '" + tabName + "']");
         waits.waitForElementVisibility(tab);
         waits.waitForElementToBeClickableAndClick(tab);
+    }
+
+    public String getStatusOfWorkflowAction() {
+        utils.isElementPresent(statusOfWorkflowAction);
+        return statusOfWorkflowAction.getAttribute("class");
     }
 }

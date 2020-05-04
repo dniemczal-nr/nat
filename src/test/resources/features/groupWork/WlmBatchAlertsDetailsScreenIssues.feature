@@ -15,14 +15,13 @@ Feature: Checking if hyperlinks on WLM__BatchAlertDetails_Subject_EimInt_v47 do 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if Subject ID hyperlink does not redirect user to Customer Summary page
+  Scenario Outline: Checking if Subject ID hyperlink redirects user to Customer Summary page
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click on Subject ID hyperlink on WLM Alert Details page
-    Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
-    And I assert that notification with text "Your privileges do not allow you to view this screen." is displayed on WLM Alert Details page
+    Then I assert that the screen ID of the page contains: "CustomerSummary"
     And I log out
 
     Examples:

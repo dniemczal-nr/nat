@@ -31,9 +31,6 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "EIM_SearchCustomer__ACTIVE_FLAG")
     private WebElement activeFlag;
 
-    @FindBy(id = "EIM_OtherCustAttributesPartition")
-    private WebElement otherCustomerAttributesPartition;
-
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
@@ -53,15 +50,15 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//input[@name = 'RUN_TIMESTAMP_FROM']")
     private WebElement dateFrom;
 
-    @FindBy(xpath = "//a[contains(@id, 'AdditionalAttributes')]")
-    private WebElement additionalAttributesButton;
+    @FindBy(xpath = "//a[contains(@id, 'CustAttributes')]")
+    private WebElement supplementaryAttributes;
 
     /**
      * @param customers - separate object for Customers
      * @param mapList   - mapping list
      */
     public void fillAccountsFields(Customers customers, List<Map<String, String>> mapList) {
-        openAdditionalAttributesSection();
+        expandSupplementaryAttributes();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -83,12 +80,6 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
                         break;
                 }
             }
-        }
-    }
-
-    private void openAdditionalAttributesSection() {
-        if (!customerType.isDisplayed()) {
-            otherCustomerAttributesPartition.click();
         }
     }
 
@@ -172,7 +163,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void selectCustomerType(String type) {
-        waits.waitForElementToBeClickable(customerType);
+        if (supplementaryAttributes.getAttribute("class").contains("collapsed")) {
+            expandSupplementaryAttributes();
+        }
         utils.selectElementByVisibleText(customerType, type);
     }
 
@@ -180,7 +173,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(customerIdField);
         waits.waitForElementVisibility(customerNameField);
         if (!dateFrom.isDisplayed()) {
-            expandAdditionalAttributes();
+            expandSupplementaryAttributes();
         }
 
         dateFrom.clear();
@@ -190,8 +183,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         searchButton.click();
     }
 
-    private void expandAdditionalAttributes() {
-        waits.waitForElementToBeClickableAndClick(additionalAttributesButton);
+    private void expandSupplementaryAttributes() {
+        waits.waitForElementToBeClickableAndClick(supplementaryAttributes);
     }
 
     public int getNumberOfRecordsFound() {
