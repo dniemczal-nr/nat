@@ -107,7 +107,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public void saveCaseName() {
         waits.waitForElementVisibility(caseName);
-        System.out.println(caseName.getAttribute("value"));
         ScenarioDataContainer.getInstance().putValue(
                 ScenarioDataContainer.Property.caseName, caseName.getAttribute("value"));
     }

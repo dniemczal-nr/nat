@@ -236,11 +236,11 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User                                          | Status Before    | Status After     |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
-#      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Released         |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Review Requested |
+      | WLM Real-Time L1 Investigator (4-eyes ON)     | Review Requested | Released         |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Released         |
-#      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
-#      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
+      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Review Requested | Released         |
+      | WLM Real-Time L1 Investigator 4-eyes Required | New              | Review Requested |
 
   @ignore
   @20-14
