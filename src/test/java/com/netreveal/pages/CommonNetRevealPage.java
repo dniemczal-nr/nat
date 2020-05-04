@@ -86,12 +86,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void checkPageFooterEquals(String title) {
         if (!title.equals("")) {
-            assertThat(getFooter().getText().contains(title));
+            assertThat(getFooter().getText()).contains(title);
         } else if ((utils.isElementPresent(By.xpath(getsHeaderPath())))
                 || (utils.isElementPresent(By.id(getsAlternativeHeaderId())))) {
-            assertThat(getFooter().getText().contains(title));
+            assertThat(getFooter().getText()).contains(title);
         } else {
-            assertThat((getFooter().getText().contains("NRK-HOM")));
+            assertThat(getFooter().getText()).contains("NRK-HOM");
         }
     }
 

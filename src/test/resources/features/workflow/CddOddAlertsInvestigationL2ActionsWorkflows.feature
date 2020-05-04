@@ -7,8 +7,8 @@
 @NetRevealNonSanity
 @P2
 @GoldenGoal
-@TestCaseId:TESTAUTOAI-436
-@AXAGC-1104
+@TestCaseId:TESTAUTOAI-435
+@AXAGC-1109
 
 Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as part of investigation from All Cases
 
