@@ -27,7 +27,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Status             | Under Investigation |
     And I select first not locked case link on All Cases page
     Then I assert that status of the alert is "Under Investigation" on CDD Alert Details page
-    When I click Send for Review button on CDD Alert Details page
+    When I click on "Send for Review" action button on CDD Alert Details page
     Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
     And I assert that Key Actions section has no buttons on CDD Alert Details page
     And I log out
@@ -44,7 +44,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
     When I save case ID on WLM Case Details page
-    And I click "Send for Review" key action button on CDD Alert Details page
+    And I click on "Send for Review" action button on CDD Alert Details page
     Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
     And I assert that Key Actions section has no buttons on CDD Alert Details page
     And I log out
@@ -85,7 +85,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
     When I save case ID on WLM Case Details page
-    And I click "Send for Review" key action button on CDD Alert Details page
+    And I click on "Send for Review" action button on CDD Alert Details page
     Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
     And I assert that Key Actions section has no buttons on CDD Alert Details page
     And I log out

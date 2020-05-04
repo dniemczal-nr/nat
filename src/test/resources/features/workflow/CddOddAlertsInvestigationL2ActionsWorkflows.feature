@@ -28,7 +28,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     And I select first not locked case link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click "Submit Case for Final Review" key action button on CDD Alert Details page
+    When I click on "Submit Case for Final Review" action button on CDD Alert Details page
     And I search and select user "*amlo_at*" on Assign Alert workflow
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
@@ -61,7 +61,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     And I select first not locked case link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click "Submit Case for Final Review" key action button on CDD Alert Details page
+    When I click on "Submit Case for Final Review" action button on CDD Alert Details page
     And I search and select user "*amlo_at*" on Assign Alert workflow
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
