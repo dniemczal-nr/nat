@@ -45,7 +45,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click "Close Accept" key action button on CDD Alert Details page
+    When I click on "Close Accept" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert"
     When I select Stay on this alert on Select Reason and Comment page
     And I enter a comment "automated test" and submit on Action Comment section
@@ -87,7 +87,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click "<Action>" key action button on CDD Alert Details page
+    When I click on "<Action>" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I select Go to case details on Select Reason and Comment page
     And I enter a comment "automated test for AXAGC-1071" and submit on Action Comment section
@@ -186,7 +186,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
     And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click "<Action>" key action button on CDD Alert Details page
+    When I click on "<Action>" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
     When I select action "Go to case details" on save on Select Reason and Comment page
     And I enter a comment "AT linking to existing case" and submit on Action Comment section
@@ -261,7 +261,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
     And I assert that status of the alert is "Linked/Confirmed" on CDD Alert Details page
-    When I click "<Action>" key action button on CDD Alert Details page
+    When I click on "<Action>" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "AT unlinking alert from case" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"

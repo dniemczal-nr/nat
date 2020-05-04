@@ -459,8 +459,7 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
 
     public void clickKeyActionButton(String buttonName) {
         String actionButtonsXpath = "//span[text() = '" + buttonName + "']";
-        WebElement keyActionButton = driver.findElement(By.xpath(actionButtonsXpath));
-        keyActionButton.click();
+        waits.waitForElementToBeClickableAndClick(By.xpath(actionButtonsXpath));
     }
 
     public List<String> getListOfKeyActions() {
@@ -491,10 +490,6 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     public String getNotificationMessage() {
         By xpath = By.xpath("//div[contains(concat(' ',normalize-space(@class),' '),'ab-notification')]");
         return driver.findElement(xpath).getText();
-    }
-
-    public void clickSendForReviewButton() {
-        waits.waitForElementToBeClickableAndClick(sendForReviewButton);
     }
 
     public boolean isKeyActionsEmpty() {

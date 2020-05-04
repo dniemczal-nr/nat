@@ -1174,22 +1174,10 @@ public class StepDefs {
         caseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
     }
 
-    @When("^I click Assign to me button on CDD Alert Details page$")
-    public void iClickAssignToMeButtonOnCddAlertDetailsPage() {
-        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
-        cddAlertDetailsPage.clickCloseButton();
-    }
-
     @Then("^I assert that status of the alert is \"(.*)\" on CDD Alert Details page$")
     public void iAssertThatStatusOfTheAlertIsOnCddAlertDetailsPage(String statusOfAlert) {
         cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         assertThat(cddAlertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
-    }
-
-    @When("^I click Send for Review button on CDD Alert Details page$")
-    public void iClickSendForReviewButtonOnCddAlertDetailsPage() {
-        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
-        cddAlertDetailsPage.clickSendForReviewButton();
     }
 
     @Then("^I assert that Key Actions section has no buttons on CDD Alert Details page$")
@@ -1204,14 +1192,10 @@ public class StepDefs {
         assertThat(cddAlertDetailsPage.getKeyActions()).contains(action);
     }
 
-    @When("^I click \"(.*)\" key action button on CDD Alert Details page$")
-    public void iClickKeyActionButtonOnCddAlertDetailsPage(String button) {
-        cddAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
-        cddAlertDetailsPage.clickKeyActionButton(button);
-    }
-
     @When("^I click on \"(.*)\" action button on CDD Alert Details page$")
     public void iClickOnActionButtonOnCddAlertDetailsPage(String keyAction) {
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
+        cddAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
         cddAlertDetailsPage.clickKeyActionButton(keyAction);
     }
 

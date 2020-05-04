@@ -57,7 +57,7 @@ Feature: The case management solution must keep a full audit trail of all invest
       | Performed Between To | /Today/ |
     Then I assert that elements are displayed on list table on Alert Audit Log page:
       | field  | value                        |
-      | Action | Whitelist                    |
+      | Action | Exclude                      |
       | Reason | Match Disproved and Excluded |
     And I log out
 
