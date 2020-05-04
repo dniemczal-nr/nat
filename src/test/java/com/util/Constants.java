@@ -125,8 +125,11 @@ public class Constants {
     public static final String sWlmFincenInvestigatorUserName = "userWlmFincenInvestigatorUserName";
     public static final String sWlmFincenInvestigatorPassword = "userWlmFincenInvestigatorPassword";
 
-    public static final String sWlmNonMdmInvestigatorUserName = "userWlmNonMdmInvestigatorUserName";
-    public static final String sWlmNonMdmInvestigatorPassword = "userWlmNonMdmInvestigatorPassword";
+    public static final String sWlmNonMdmOnboardInvestigatorUserName = "userWlmNonMdmOnboardInvestigatorUserName";
+    public static final String sWlmNonMdmOnboardInvestigatorPassword = "userWlmNonMdmOnboardInvestigatorPassword";
+
+    public static final String sWlmNonMdmAbsInvestigatorUserName = "userWlmNonMdmAbsInvestigatorUserName";
+    public static final String sWlmNonMdmAbsInvestigatorPassword = "userWlmNonMdmAbsInvestigatorPassword";
 
     public static final String sWlmRealtimeInvestigatorUserName = "userWlmRealtimeInvestigatorUserName";
     public static final String sWlmRealtimeInvestigatorPassword = "userWlmRealtimeInvestigatorPassword";
@@ -134,13 +137,25 @@ public class Constants {
     public static final String sWlmFincenSupervisorUserName = "userWlmFincenSupervisorUserName";
     public static final String sWlmFincenSupervisorPassword = "userWlmFincenSupervisorPassword";
 
-    public static final String sWlmNonMdmSupervisorUserName = "userWlmNonMdmSupervisorUserName";
-    public static final String sWlmNonMdmSupervisorPassword = "userWlmNonMdmSupervisorPassword";
+    public static final String sWlmNonMdmOnboardSupervisorUserName = "userWlmNonMdmOnboardSupervisorUserName";
+    public static final String sWlmNonMdmOnboardSupervisorPassword = "userWlmNonMdmOnboardSupervisorPassword";
+
+    public static final String sWlmNonMdmAbsSupervisorUserName = "userWlmNonMdmAbsSupervisorUserName";
+    public static final String sWlmNonMdmAbsSupervisorPassword = "userWlmNonMdmAbsSupervisorPassword";
 
     public static final String sWlmRealtimeSupervisorUserName = "userWlmRealtimeSupervisorUserName";
     public static final String sWlmRealtimeSupervisorPassword = "userWlmRealtimeSupervisorPassword";
 
-    public static final String sWlmServiceCenterUserName = "userWlmServiceCenterUserName";
-    public static final String sWlmServiceCenterPassword = "userWlmServiceCenterPassword";
+    public static final String sWlmNonMdmOnboardServiceCenterUserName = "userWlmNonMdmOnboardServiceCenterUserName";
+    public static final String sWlmNonMdmOnboardServiceCenterPassword = "userWlmNonMdmOnboardServiceCenterPassword";
+
+    public static final String sWlmNonMdmAbsServiceCenterUserName = "userWlmNonMdmAbsServiceCenterUserName";
+    public static final String sWlmNonMdmAbsServiceCenterPassword = "userWlmNonMdmAbsServiceCenterPassword";
+
+    public static final String sWlmRealtimeServiceCenterUserName = "userWlmRealtimeServiceCenterUserName";
+    public static final String sWlmRealtimeServiceCenterPassword = "userWlmRealtimeServiceCenterPassword";
+
+    public static final String sWlmFincenServiceCenterUserName = "userWlmFincenServiceCenterUserName";
+    public static final String sWlmFincenServiceCenterPassword = "userWlmFincenServiceCenterPassword";
 
 }

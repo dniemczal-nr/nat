@@ -369,12 +369,19 @@ public class Config {
         return getProperty(sWlmFincenInvestigatorPassword, false);
     }
 
-    public static String getWlmNonMdmInvestigatorUserName() {
-        return getProperty(sWlmNonMdmInvestigatorUserName, false);
+    public static String getWlmNonMdmOnboardInvestigatorUserName() {
+        return getProperty(sWlmNonMdmOnboardInvestigatorUserName, false);
     }
 
-    public static String getWlmNonMdmInvestigatorPassword() {
-        return getProperty(sWlmNonMdmInvestigatorPassword, false);
+    public static String getWlmNonMdmAbsInvestigatorUserName() {
+        return getProperty(sWlmNonMdmAbsInvestigatorUserName, false);
+    }
+
+    public static String getWlmNonMdmOnboardInvestigatorPassword() {
+        return getProperty(sWlmNonMdmOnboardInvestigatorPassword, false);
+    }
+    public static String getWlmNonMdmAbsInvestigatorPassword() {
+        return getProperty(sWlmNonMdmAbsInvestigatorPassword, false);
     }
 
     public static String getWlmRealtimeInvestigatorUserName() {
@@ -393,12 +400,20 @@ public class Config {
         return getProperty(sWlmFincenSupervisorPassword, false);
     }
 
-    public static String getWlmNonMdmSupervisorUserName() {
-        return getProperty(sWlmNonMdmSupervisorUserName, false);
+    public static String getWlmNonMdmOnboardSupervisorUserName() {
+        return getProperty(sWlmNonMdmOnboardSupervisorUserName, false);
     }
 
-    public static String getWlmNonMdmSupervisorPassword() {
-        return getProperty(sWlmNonMdmSupervisorPassword, false);
+    public static String getWlmNonMdmOnboardSupervisorPassword() {
+        return getProperty(sWlmNonMdmOnboardSupervisorPassword, false);
+    }
+
+    public static String getWlmNonMdmAbsSupervisorUserName() {
+        return getProperty(sWlmNonMdmAbsSupervisorUserName, false);
+    }
+
+    public static String getWlmNonMdmAbsSupervisorPassword() {
+        return getProperty(sWlmNonMdmAbsSupervisorPassword, false);
     }
 
     public static String getWlmRealtimeSupervisorUserName() {
@@ -410,12 +425,36 @@ public class Config {
     }
 
 
-    public static String getWlmServiceCenterUserName() {
-        return getProperty(sWlmServiceCenterUserName, false);
+    public static String getWlmNonMdmAbsServiceCenterUserName() {
+        return getProperty(sWlmNonMdmAbsServiceCenterUserName, false);
     }
 
-    public static String getWlmServiceCenterPassword() {
-        return getProperty(sWlmServiceCenterPassword, false);
+    public static String getWlmNonMdmAbsServiceCenterPassword() {
+        return getProperty(sWlmNonMdmAbsServiceCenterPassword, false);
+    }
+
+    public static String getWlmNonMdmOnboardServiceCenterUserName() {
+        return getProperty(sWlmNonMdmOnboardServiceCenterUserName, false);
+    }
+
+    public static String getWlmNonMdmOnboardServiceCenterPassword() {
+        return getProperty(sWlmNonMdmOnboardServiceCenterPassword, false);
+    }
+
+    public static String getWlmFincenServiceCenterUserName() {
+        return getProperty(sWlmFincenServiceCenterUserName, false);
+    }
+
+    public static String getWlmFincenServiceCenterPassword() {
+        return getProperty(sWlmFincenServiceCenterPassword, false);
+    }
+
+    public static String getWlmRealtimeServiceCenterUserName() {
+        return getProperty(sWlmRealtimeServiceCenterUserName, false);
+    }
+
+    public static String getWlmRealtimeServiceCenterPassword() {
+        return getProperty(sWlmRealtimeServiceCenterPassword, false);
     }
 
 }
