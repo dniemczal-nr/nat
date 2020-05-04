@@ -6,7 +6,6 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlManualPage> {
 
@@ -24,9 +23,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
 
     @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
     private WebElement peopleAndDatesDivider;
-
-    @FindBy(id = "outerSectionEIM_AlertKeyAction")
-    private WebElement keyActionSection;
 
     @FindBy(xpath = "//a[contains(@id, \"Notes\")][contains(@id, \"tab\")]")
     private WebElement notesTab;
@@ -49,7 +45,7 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
 
-    @FindBy(xpath = "//textarea[@name=\"ALERT_TEXT\")]")
+    @FindBy(xpath = "//textarea[@name=\"ALERT_TEXT\"]")
     private WebElement description;
 
     @FindBy(xpath = "//input[@name=\"DUE_DATE\")]")
@@ -94,11 +90,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
 
     @Override
     public boolean isButtonOnToolbarVisible(String buttonName) {
-        return false;
-    }
-
-    @Override
-    public boolean isKeyActionButtonDisplayed(String buttonText) {
         return false;
     }
 
@@ -150,12 +141,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     }
 
     @Override
-    public void clickKeyActionButton(String buttonText) {
-        waits.waitForElementVisibility(keyActionSection);
-        keyActionSection.findElement(By.linkText(buttonText)).click();
-    }
-
-    @Override
     public void openAlertsCase() {
         openTab("Alert Details");
         waits.waitForElementVisibility(alertsId);
@@ -170,13 +155,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
 
     @Override
     public void maximizeSection(String section) {
-    }
-
-    @Override
-    public List<String> getListOfVisibleKeyActions() {
-        utils.maximiseSection(keyActionSection);
-        return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
-                .map(element -> element.getText()).collect(Collectors.toList());
     }
 
     @Override

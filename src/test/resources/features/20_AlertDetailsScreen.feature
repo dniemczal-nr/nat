@@ -85,11 +85,14 @@ Feature: 20 Alert Details Screen
   @P2
   @AML
   @Workflows
+  @Screens
   @Permissions
   @ActionLinkToExistingCase
   @ChangingStatus
   @Positive
   @Functional
+  @ActionOnSave
+  @EBE000320-1428
   @EBE000320-1520
   Scenario Outline: 20-3 Verify that logged user with <User> role can Link <Status1> AML alert to Existing Case and that changes its status to <Status2>
     When I log into NetReveal as "<User>"
@@ -102,20 +105,25 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status1>  |
       | Type/Sub-Type          | AML        |
     And I open the first not locked alert from the search results list
+    And I note down opened alertID
     And I go to EIM: screen by clicking on "Link to Existing Case" button
     And I provide and submit a search criteria on All Cases screen:
       | field           | value |
       | Case Identifier | c%    |
     And I link an alert to the first matching case
     And I add comment in Action Comment Section and click Save button
-    Then I see alert in status "<Status2>" on Alert Details screen
+    Then I assert that I am back on the same Alert Details screen
+    And I see alert in status "<Status2>" on Alert Details screen
     And I am on Main Menu
     And I log out
+#    Test WORKING ON DEV 0623
 
     Examples:
-      | User             | Status1 | Status2 |
-      | Aml Investigator | New     | Linked  |
-      | Aml Investigator | Triage  | Linked  |
+      | User             | Status1   | Status2 |
+#      | admin lastname | Triage  | Linked  |
+      | aml_investigator | New       | Linked  |
+      | aml_investigator | Triage    | Linked  |
+      | aml_investigator | Escalated | Linked  |
 
   @20-4
   @P2
@@ -126,6 +134,8 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @Positive
   @Functional
+  @ActionOnSave
+  @EBE000320-1428
   @EBE000320-1520
   Scenario Outline: 20-4 Verify that logged user with <User> role can Link <Status1> AML alert to New Case and that changes its status to <Status2>
     When I log into NetReveal as "<User>"
@@ -142,18 +152,24 @@ Feature: 20 Alert Details Screen
     And I add comment in Action Comment Section and click Save button
     And I create a new case with the following data:
       | field             | value                     |
-      | Name              | testCaseAmlSa             |
-      | Description       | testCaseAmlSa             |
+      | Name              | <CaseName>                |
+      | Description       | <CaseDescription>         |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
+    Then I assert that the title of the page contains: "<CaseName>"
+    When I go to the previous screen by clicking Back button
     Then I see alert in status "<Status2>" on Alert Details screen
     And I am on Main Menu
     And I log out
+#    Test WORKING ON DEV 0623; Action on save fail
+
 
     Examples:
-      | User             | Status1 | Status2 |
-      | Aml Investigator | New     | Linked  |
-      | Aml Investigator | Triage  | Linked  |
+      | User             | Status1   | Status2 | CaseName            | CaseDescription     |
+#      | admin lastname   | Triage    | Linked  | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
+      | aml_investigator | New       | Linked  | [AUTOTEST] amlCase1 | [AUTOTEST] amlCase1 |
+      | aml_investigator | Triage    | Linked  | [AUTOTEST] amlCase2 | [AUTOTEST] amlCase2 |
+      | aml_investigator | Escalated | Linked  | [AUTOTEST] amlCase3 | [AUTOTEST] amlCase3 |
 
   @20-5
   @P2
@@ -164,8 +180,10 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @Positive
   @Functional
+  @ActionOnSave
+  @EBE000320-1428
   @EBE000320-1520
-  Scenario Outline: 20-5 Verify that logged user with <User> role can Link <Status1e> AML alert to Current Case and that changes its status to <Status2>
+  Scenario Outline: 20-5 Verify that logged user with <User> role can Link <Status1> AML alert to Current Case and that changes its status to <Status2>
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -175,12 +193,7 @@ Feature: 20 Alert Details Screen
       | Description       | testCase            |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
-    And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "<User>" Name in Find User section
-    And I click on link with text: "<User>"
-    And I populate mandatory fields on Action Comment Section and click Save button
-    Then I assert that Case is assigned to "<User>"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value      |
@@ -189,16 +202,20 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status1>  |
       | Type/Sub-Type          | AML        |
     And I open the first not locked alert from the search results list
+    And I note down opened alertID
     And I go to EIM: screen by clicking on "Link to Current Case" button
     And I add comment in Action Comment Section and click Save button
-    Then I see alert in status "<Status2>" on Alert Details screen
+    Then I assert that I am back on the same Alert Details screen
+    And I see alert in status "<Status2>" on Alert Details screen
     And I am on Main Menu
     And I log out
-
+#    Test WORKING ON DEV 0623;
     Examples:
-      | User             | Status1 | Status2 |
-      | Aml Investigator | New     | Linked  |
-      | Aml Investigator | Triage  | Linked  |
+      | User             | Status1   | Status2 |
+#      | admin lastname   | Triage    | Linked  |
+      | aml_investigator | New       | Linked  |
+      | aml_investigator | Triage    | Linked  |
+      | aml_investigator | Escalated | Linked  |
 
   @20-6
   @P2
@@ -231,21 +248,22 @@ Feature: 20 Alert Details Screen
     Then I see alert in status "<Status2>" on Alert Details screen
     And I am on Main Menu
     And I log out
+#   Test WORKING ON DEV 0623;
 
     Examples:
       | User             | Active/Inactive | Status1               | Action                  | Status2               |
-      | AML Investigator | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
-      | AML Investigator | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
-      | AML Investigator | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
-      | AML Investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
-      | AML Investigator | Active          | Linked                | Unlink                  | Triage                |
-      | AML Investigator | Active          | Triage                | Escalate                | Escalated             |
-      | AML Investigator | Active          | Escalate              | Revert to Triage        | Triage                |
-      | AML Investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
-      | AML Investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
-
-      | AML Supervisor   | Active          | Triage                | Escalate                | Escalated             |
-      | AML Supervisor   | Active          | Escalate              | Revert to Triage        | Triage                |
+#      | aml_investigator | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
+#      | aml_investigator | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
+      | aml_investigator | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
+      | aml_investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
+#      | aml_investigator | Active          | Linked                | Unlink                  | Triage                |
+#      | aml_investigator | Active          | Triage                | Escalate                | Escalated             |
+#      | aml_investigator | Active          | Escalated             | Revert to Triage        | Triage                |
+#      | aml_investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
+#      | aml_investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
+#
+#      | aml_supervisor   | Active          | Triage                | Escalate                | Escalated             |
+#      | aml_supervisor   | Active          | Escalated             | Revert to Triage        | Triage                |
 
 
   @20-7
@@ -260,9 +278,18 @@ Feature: 20 Alert Details Screen
   @Functional
   @EBE000320-1520
   Scenario: 20-7 Verify that logged user with AML Investigator role can close and reopen AML Alert linked to a case
-    When I log into NetReveal as "AML Investigator"
+    When I log into NetReveal as "aml_investigator"
     And I am on Main Menu
-    And I open menu item: "My Work->Get Next Alert"
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Active/Inactive        | Active     |
+      | Status                 | Triage     |
+      | Type/Sub-Type          | AML        |
+#    And I am on Main Menu
+#    And I open menu item: "My Work->Get Next Alert"
+    And I open the first not locked alert from the search results list
     And I go to EIM: screen by clicking on "Link to New Case" button
     And I add comment in Action Comment Section and click Save button
     And I create a new case with the following data:
@@ -283,6 +310,7 @@ Feature: 20 Alert Details Screen
     Then I see alert in status "Linked" on Alert Details screen
     And I am on Main Menu
     And I log out
+#    Test WORKING ON DEV 0623;
 
   @20-8
   @P2
@@ -302,6 +330,7 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                     |
       | Created Between (From) | 01/01/2000                |
+      | Alert Source           | MANUAL                    |
       | Active/Inactive        | Active                    |
       | Status                 | <Status>                  |
       | Type/Sub-Type          | AML - Suspicious Activity |
@@ -311,12 +340,15 @@ Feature: 20 Alert Details Screen
     And I see alert's "<Field>" field value equals "<NewValue>"
     And I am on Main Menu
     And I log out
+#    Test WORKING ON DEV 0623;
 
     Examples:
-      | User             | Status | Field       | NewValue |
-      | AML Investigator | New    | Description | Test01   |
-      | AML Investigator | Triage | Description | Test01   |
-      | AML Investigator | Linked | Description | Test01   |
+      | User             | Status    | Field       | NewValue |
+#      | aml_investigator | New       | Description | Test01   |
+      | aml_investigator | Triage    | Description | Test01   |
+      | aml_investigator | Escalated | Description | Test01   |
+      | aml_investigator | Linked    | Description | Test01   |
+
 
   @ignore
   @P2
@@ -385,53 +417,53 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User                                   | Active/Inactive | Status                |
-      | AML Quality Assurance                  | Active          | New                   |
-      | AML Quality Assurance                  | Active          | Triage                |
-      | AML Quality Assurance                  | Active          | Escalated             |
-      | AML Quality Assurance                  | Active          | Linked                |
-      | AML Quality Assurance                  | Inactive        | Closed Suspicious     |
-      | AML Quality Assurance                  | Inactive        | Closed Non Suspicious |
-      | AML Quality Assurance                  | Inactive        | Linked Closed         |
+#      | aml_quality_assurance                  | Active          | New                   |
+      | aml_quality_assurance                  | Active          | Triage                |
+      | aml_quality_assurance                  | Active          | Escalated             |
+      | aml_quality_assurance                  | Active          | Linked                |
+      | aml_quality_assurance                  | Inactive        | Closed Suspicious     |
+      | aml_quality_assurance                  | Inactive        | Closed Non Suspicious |
+      | aml_quality_assurance                  | Inactive        | Linked Closed         |
 
-      | System Administration                  | Active          | New                   |
-      | System Administration                  | Active          | Triage                |
-      | System Administration                  | Active          | Escalated             |
-      | System Administration                  | Active          | Linked                |
-      | System Administration                  | Inactive        | Closed Suspicious     |
-      | System Administration                  | Inactive        | Closed Non Suspicious |
-      | System Administration                  | Inactive        | Linked Closed         |
+#      | system_administration                  | Active          | New                   |
+      | system_administration                  | Active          | Triage                |
+      | system_administration                  | Active          | Escalated             |
+      | system_administration                  | Active          | Linked                |
+      | system_administration                  | Inactive        | Closed Suspicious     |
+      | system_administration                  | Inactive        | Closed Non Suspicious |
+      | system_administration                  | Inactive        | Linked Closed         |
 
-      | User Administration                    | Active          | New                   |
-      | User Administration                    | Active          | Triage                |
-      | User Administration                    | Active          | Escalated             |
-      | User Administration                    | Active          | Linked                |
-      | User Administration                    | Inactive        | Closed Suspicious     |
-      | User Administration                    | Inactive        | Closed Non Suspicious |
-      | User Administration                    | Inactive        | Linked Closed         |
+#      | user_administration                    | Active          | New                   |
+      | user_administration                    | Active          | Triage                |
+      | user_administration                    | Active          | Escalated             |
+      | user_administration                    | Active          | Linked                |
+      | user_administration                    | Inactive        | Closed Suspicious     |
+      | user_administration                    | Inactive        | Closed Non Suspicious |
+      | user_administration                    | Inactive        | Linked Closed         |
 
-      | Administration Role                    | Active          | New                   |
-      | Administration Role                    | Active          | Triage                |
-      | Administration Role                    | Active          | Escalated             |
-      | Administration Role                    | Active          | Linked                |
-      | Administration Role                    | Inactive        | Closed Suspicious     |
-      | Administration Role                    | Inactive        | Closed Non Suspicious |
-      | Administration Role                    | Inactive        | Linked Closed         |
+#      | administration_role                    | Active          | New                   |
+      | administration_role                    | Active          | Triage                |
+      | administration_role                    | Active          | Escalated             |
+      | administration_role                    | Active          | Linked                |
+      | administration_role                    | Inactive        | Closed Suspicious     |
+      | administration_role                    | Inactive        | Closed Non Suspicious |
+      | administration_role                    | Inactive        | Linked Closed         |
 
-      | Enterprise Investigation Administrator | Active          | New                   |
-      | Enterprise Investigation Administrator | Active          | Triage                |
-      | Enterprise Investigation Administrator | Active          | Escalated             |
-      | Enterprise Investigation Administrator | Active          | Linked                |
-      | Enterprise Investigation Administrator | Inactive        | Closed Suspicious     |
-      | Enterprise Investigation Administrator | Inactive        | Closed Non Suspicious |
-      | Enterprise Investigation Administrator | Inactive        | Linked Closed         |
+#      | enterprise_investigation_administrator | Active          | New                   |
+      | enterprise_investigation_administrator | Active          | Triage                |
+      | enterprise_investigation_administrator | Active          | Escalated             |
+      | enterprise_investigation_administrator | Active          | Linked                |
+      | enterprise_investigation_administrator | Inactive        | Closed Suspicious     |
+      | enterprise_investigation_administrator | Inactive        | Closed Non Suspicious |
+      | enterprise_investigation_administrator | Inactive        | Linked Closed         |
 
-      | AML Read-Only                          | Active          | New                   |
-      | AML Read-Only                          | Active          | Triage                |
-      | AML Read-Only                          | Active          | Escalated             |
-      | AML Read-Only                          | Active          | Linked                |
-      | AML Read-Only                          | Inactive        | Closed Suspicious     |
-      | AML Read-Only                          | Inactive        | Closed Non Suspicious |
-      | AML Read-Only                          | Inactive        | Linked Closed         |
+#      | aml_read_only                          | Active          | New                   |
+      | aml_read_only                          | Active          | Triage                |
+      | aml_read_only                          | Active          | Escalated             |
+      | aml_read_only                          | Active          | Linked                |
+      | aml_read_only                          | Inactive        | Closed Suspicious     |
+      | aml_read_only                          | Inactive        | Closed Non Suspicious |
+      | aml_read_only                          | Inactive        | Linked Closed         |
 
   @ignore
   @P2
@@ -634,6 +666,11 @@ Feature: 20 Alert Details Screen
       | AML Supervisor | Active          | AML  |        | Triage                | Link to Existing Case   |
       | AML Supervisor | Active          | AML  |        | Triage                | Link to Current Case    |
       | AML Supervisor | Active          | AML  |        | Triage                | Link to New Case        |
+      | AML Supervisor | Active          | AML  |        | Escalated             | Close as Suspicious     |
+      | AML Supervisor | Active          | AML  |        | Escalated             | Close as Non Suspicious |
+      | AML Supervisor | Active          | AML  |        | Escalated             | Link to Existing Case   |
+      | AML Supervisor | Active          | AML  |        | Escalated             | Link to Current Case    |
+      | AML Supervisor | Active          | AML  |        | Escalated             | Link to New Case        |
       | AML Supervisor | Active          | AML  |        | Linked                | Unlink                  |
       | AML Supervisor | Inactive        | AML  |        | Closed Suspicious     | Re-open                 |
       | AML Supervisor | Inactive        | AML  |        | Closed Non Suspicious | Re-open                 |
@@ -697,7 +734,7 @@ Feature: 20 Alert Details Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value                  |
       | Type/Sub-Type          | Filtering Transactions |
-      | Alert Source           | Real Time            |
+      | Alert Source           | Real Time              |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
       | Message ID             | EBE000320-625#20-16    |
@@ -793,7 +830,7 @@ Feature: 20 Alert Details Screen
   @EBE000320-1520
   Scenario: 20-19 Verify that AML alert can exist in status 'Closed by Risk Event Triage' and can't be moved back to any other status
     Given I have "AML" "MANUAL" alert in status "Closed by Risk Event Triage"
-    When I log into NetReveal as "pioz"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"

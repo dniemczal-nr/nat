@@ -15,12 +15,6 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
         return new AlertDetailsSaPepBatchPage().get();
     }
 
-    @FindBy(id = "outerSectionWLM_BatchAlert_Actions_EimInt_v47")
-    private WebElement topKeyActionSection;
-
-    @FindBy(id = "outerSectionWLM_BatchAlert_Actions_EimInt_v47_1")
-    private WebElement bottomKeyActionSection;
-
     @FindBy(xpath = "//a[contains(@id,\"ListMatches\")][contains(@id,\"tab\")]")
     private WebElement allMatchesTab;
 
@@ -131,30 +125,6 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
         }
     }
 
-    @Override
-    public boolean isKeyActionButtonDisplayed(String buttonText) {
-        return isKeyActionButtonDisplayedOnTopSection(buttonText)
-                | isKeyActionButtonDisplayedOnBottomSection(buttonText);
-    }
-
-    public boolean isKeyActionButtonDisplayedOnTopSection(String buttonText) {
-        waits.waitForElementVisibility(topKeyActionSection);
-        try {
-            return utils.isElementPresent(topKeyActionSection.findElement(By.linkText(buttonText)));
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    public boolean isKeyActionButtonDisplayedOnBottomSection(String buttonText) {
-        waits.waitForElementVisibility(bottomKeyActionSection);
-        try {
-            return utils.isElementPresent(bottomKeyActionSection.findElement(By.linkText(buttonText)));
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
     public String getAssignedToValue() {
         openTab("Alert Management");
         waits.waitForElementVisibility(assignedTo);
@@ -229,12 +199,6 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
     }
 
     @Override
-    public void clickKeyActionButton(String buttonText) {
-        waits.waitForElementVisibility(topKeyActionSection);
-        topKeyActionSection.findElement(By.linkText(buttonText)).click();
-    }
-
-    @Override
     public boolean isElementPresent(String element) {
         boolean isPresent = false;
         element = element.toLowerCase();
@@ -255,7 +219,7 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
                 isPresent = utils.isElementPresent(outcomeSection);
                 break;
             case "bottom key action section":
-                isPresent = utils.isElementPresent(bottomKeyActionSection);
+                isPresent = utils.isElementPresent(bottomKeyActionsSection);
                 break;
             default:
                 System.out.println("Available buttons: Outcome, Exclude, Add Note");
@@ -300,7 +264,7 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
                 utils.maximiseSection(allMatchesSection);
                 break;
             case "top key action section":
-                utils.maximiseSection(topKeyActionSection);
+                utils.maximiseSection(topKeyActionsSection);
                 break;
             case "alert details section":
                 utils.maximiseSection(alertDetailsSection);
@@ -358,16 +322,8 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
     }
 
     @Override
-    public List<String> getListOfVisibleKeyActions() {
-        utils.maximiseSection(topKeyActionSection);
-        return topKeyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
-                .map(element -> element.getText()).collect(Collectors.toList());
-    }
-
-    @Override
     public void editAlert(String field, String newValue) {
     }
-
 
     @Override
     public String getAlertsDueDate() {

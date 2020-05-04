@@ -187,6 +187,7 @@ Feature: 26 Case Details Screen
 
 
   @26-4
+  @P2
   @EIM
   @ManualCase
   @NetRevealSanity
@@ -197,7 +198,8 @@ Feature: 26 Case Details Screen
   @MyCases
   @Functional
   @NetReveal
-  @P2
+  @ActionOnSave
+  @EBE000320-1428
   Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
     When I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
@@ -208,6 +210,7 @@ Feature: 26 Case Details Screen
       | Organization Unit | Nordea Bank Denmark - CBB |
       | Due Date          | 01/01/2022                |
     Then I see "CFG-20009 - Workflow action completed" success message
+    And I assert that the title of the page contains: "CaseName"
     When I note case name on Case Details screen
     And In Key Actions section I click on "Assign" button on Case Details screen
     And I search for "admin lastname" Name in Find User section

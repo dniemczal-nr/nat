@@ -1,9 +1,6 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.userPages.UserDetailsPage;
-import com.netreveal.pages.userPages.UserGroupDetailsPage;
-import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
@@ -19,6 +16,9 @@ import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.BatchProcessingPage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
 import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
+import com.netreveal.pages.userPages.UserDetailsPage;
+import com.netreveal.pages.userPages.UserGroupDetailsPage;
+import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -67,6 +67,7 @@ public class StepDefs {
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private EimActionEscalatePage eimActionEscalatePage;
+    private EimActionCommentPage eimActionCommentPage;
     private SearchEimUserPage searchEimUserPage;
     private MyActiveAlertsPage myActiveAlertsPage;
     private AlertDetailsPage alertDetailsPage;
@@ -102,7 +103,49 @@ public class StepDefs {
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
         switch (userType) {
+            /*
+            AML auto tests
+             */
+            case "aml_investigator":
+                loginPage.loginToNetReveal("aml_investigator",
+                        "Password123!", 3);
+                break;
+            case "aml_supervisor":
+                loginPage.loginToNetReveal("aml_supervisor",
+                        "Password123!", 3);
+                break;
+            case "aml_quality_assurance":
+                loginPage.loginToNetReveal("aml_quality_assurance",
+                        "Password123!", 3);
+                break;
+            case "system_administration":
+                loginPage.loginToNetReveal("system_administration",
+                        "Password123!", 3);
+                break;
+            case "user_administration":
+                loginPage.loginToNetReveal("user_administration",
+                        "Password123!", 3);
+                break;
+            case "administration_role":
+                loginPage.loginToNetReveal("administration_role",
+                        "Password123!", 3);
+                break;
+            case "enterprise_investigation_administrator":
+                loginPage.loginToNetReveal("enterprise_investigation_administrator",
+                        "Password123!", 3);
+                break;
+            case "aml_read_only":
+                loginPage.loginToNetReveal("aml_read_only",
+                        "Password123!", 3);
+                /*
+                Default
+                 */
+                break;
             case "admin":
+                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
+                        Config.getUserDataAdminPassword(), 3);
+                break;
+            case "admin lastname":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
@@ -1062,7 +1105,8 @@ public class StepDefs {
 
     @When("^I add comment in Action Comment Section and click Save button$")
     public void iAddCommentInActionCommentSectionAndClickSaveButton() {
-        alertDetailsPage.workflowAddComment();
+        eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
+        eimActionCommentPage.workflowAddComment("AutoTest");
     }
 
     @When("^I store alert identifier on Alert Details screen$")
@@ -1534,5 +1578,11 @@ public class StepDefs {
         Queries queries = new Queries();
         queries.updateAlertsStatusIfThereAreNoAlertsInDesiredStatus(domain, source, "Triage", desiredStatus);
         assertThat(queries.getNumberOfAlerts(domain, source, desiredStatus)).isAtLeast(1);
+    }
+
+    @Then("^I assert that I am back on the same Alert Details screen$")
+    public void iAssertThatIAmBackOnTheSameAlertDetailsScreen() throws Exception {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getAlertsId()).isEqualTo(alertDetailsPage.scenarioDataContainer.getValue(alertId));
     }
 }

@@ -63,12 +63,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
     private WebElement keyActionsSection;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"ReasonAndComment\")]")
-    private WebElement addCommentField;
-
-    @FindBy(id = "Save_spanicon")
-    private WebElement addCommentSaveButton;
-
     @FindBy(xpath = "//div[contains(@id,\"KeyAction\")]")
     private WebElement keyActionSection;
 
@@ -80,6 +74,10 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
     private WebElement tableBody;
+
+    public String getCaseName() {
+        return caseName.getText();
+    }
 
     public void clickKeyActionButton(String buttonText) {
         waits.waitForElementVisibility(keyActionsSection);
@@ -116,12 +114,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
             throw new IllegalStateException();
         }
         return currentStatus;
-    }
-
-    public void workflowAddComment() {
-        waits.waitForElementVisibility(addCommentField);
-        addCommentField.sendKeys("test01");
-        addCommentSaveButton.click();
     }
 
     public List<String> getListOfVisibleKeyActions() {

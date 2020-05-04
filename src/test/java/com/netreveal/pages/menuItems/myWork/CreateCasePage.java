@@ -41,12 +41,11 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
         utils.selectElementByVisibleText(typeSubTypeDropDown, createCase.getTypeSubType());
-        utils.fillTextField(caseName, createCase.getName() + (System.currentTimeMillis()));
+        utils.fillTextField(caseName, createCase.getName());
         utils.fillTextField(caseDescription, createCase.getDescription());
         continueButton.click();
         waits.waitForElementVisibility(dueDate);
         utils.fillTextField(dueDate, createCase.getDueDate());
-        utils.selectElementByVisibleText(caseRisk, createCase.getOrgUnit());
         saveButton.click();
     }
 }

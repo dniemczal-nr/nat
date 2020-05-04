@@ -222,6 +222,8 @@ Feature: 22 All Alerts Screen
 
       | AML  Investigator | New       | Generic | Triage    | AML  |        |
       | AML  Investigator | Triage    | Generic | Triage    | AML  |        |
+      | AML  Investigator | Triage    | Generic | Escalated | AML  |        |
+
 
       | AML  Supervisor   | New       | Generic | Triage    | AML  |        |
       | AML  Supervisor   | Triage    | Generic | Triage    | AML  |        |
@@ -282,6 +284,8 @@ Feature: 22 All Alerts Screen
   @MassActionLinkToANewCase
   @Screens
   @Positive
+  @ActionOnSave
+  @EBE000320-1428
   @EBE000320-1520
   Scenario Outline: 22-9 Verify that logged user with <User> role can use mass action 'Link to a new Case' on AML SA alerts in status <StatusBefore>
     When I log into NetReveal as "<User>"
@@ -304,14 +308,18 @@ Feature: 22 All Alerts Screen
       | Description       | testCaseAmlSa             |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
+    Then I assert that the title of the page contains: "CaseName"
+    When I go to the previous screen by clicking Back button
     Then Previously assigned alerts are assigned to "<User>" in Assigned to column and they are in status "<StatusAfter>"
     When I am on Main Menu
     Then I log out
 
     Examples:
-      | User             | StatusBefore | StatusAfter |
-      | AML Investigator | New          | Linked      |
-      | AML Investigator | Triage       | Linked      |
+      | User           | StatusBefore | StatusAfter |
+      | admin lastname | Triage       | Linked      |
+#      | AML Investigator | New          | Linked      |
+#      | AML Investigator | Triage       | Linked      |
+#      | AML Investigator | Escalated    | Linked      |
 
   @22-10
   @P2
@@ -322,6 +330,8 @@ Feature: 22 All Alerts Screen
   @Screens
   @Positive
   @ChangingStatus
+  @ActionOnSave
+  @EBE000320-1428
   @EBE000320-1520
   Scenario Outline: 22-10 Verify that logged user with <User> role can use mass action 'Link to the current Case' on AML SA alerts in status <StatusBefore>
     When I log into NetReveal as "<User>"
@@ -344,21 +354,25 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value          |
       | Created Between (From) | 01/01/2000     |
-      | Active/Inactive        | Inactive       |
+      | Active/Inactive        | Active         |
       | Status                 | <StatusBefore> |
       | Type/Sub-Type          | AML            |
     And I select "1" unlocked alerts without "<User>" value in Assigned to column
     And I note down selected Alerts IDs
     And I click on "Link to the current Case" mass action button
     And I add comment in Action Comment Section and click Save button
+    Then I assert that the title of the page contains: "CaseName"
+    When I go to the previous screen by clicking Back button
     Then Previously assigned alerts are assigned to "<User>" in Assigned to column and they are in status "<StatusAfter>"
     When I am on Main Menu
     Then I log out
 
     Examples:
-      | User             | StatusBefore | StatusAfter |
-      | AML Investigator | New          | Linked      |
-      | AML Investigator | Triage       | Linked      |
+      | User           | StatusBefore | StatusAfter |
+      | admin lastname | Triage       | Linked      |
+#      | AML Investigator | New          | Linked      |
+#      | AML Investigator | Triage       | Linked      |
+#      | AML Investigator | Escalated    | Linked      |
 
   @22-11
   @P2
@@ -369,6 +383,8 @@ Feature: 22 All Alerts Screen
   @Screens
   @Positive
   @ChangingStatus
+  @ActionOnSave
+  @EBE000320-1428
   @EBE000320-1520
   Scenario Outline: 22-11 Verify that logged user with <User> role can use mass action 'Link to an existing Case' on AML SA alerts in status <StatusBefore>
     When I log into NetReveal as "<User>"
@@ -378,7 +394,7 @@ Feature: 22 All Alerts Screen
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value          |
       | Created Between (From) | 01/01/2000     |
-      | Active/Inactive        | Inactive       |
+      | Active/Inactive        | Active         |
       | Status                 | <StatusBefore> |
       | Type/Sub-Type          | AML            |
     And I select "1" unlocked alerts without "<User>" value in Assigned to column
@@ -389,14 +405,18 @@ Feature: 22 All Alerts Screen
       | Case Identifier | c%    |
     And I link an alert to the first matching case
     And I add comment in Action Comment Section and click Save button
+    Then I assert that the title of the page contains: "CaseName"
+    When I go to the previous screen by clicking Back button
     Then Previously assigned alerts are assigned to "<User>" in Assigned to column and they are in status "<StatusAfter>"
     When I am on Main Menu
     Then I log out
 
     Examples:
-      | User             | StatusBefore | StatusAfter |
-      | AML Investigator | New          | Linked      |
-      | AML Investigator | Triage       | Linked      |
+      | User           | StatusBefore | StatusAfter |
+      | admin lastname | Triage       | Linked      |
+#      | AML Investigator | New          | Linked      |
+#      | AML Investigator | Triage       | Linked      |
+#      | AML Investigator | Escalated    | Linked      |
 
   @ignore
   @22-16
@@ -524,6 +544,7 @@ Feature: 22 All Alerts Screen
 
       | AML Investigator | AML Investigator | Generic | AML  | New       |        | Triage    |
       | AML Investigator | AML Investigator | Generic | AML  | Triage    |        | Triage    |
+      | AML Investigator | AML Investigator | Generic | AML  | Escalated |        | Triage    |
 
       | AML Supervisor   | AML Investigator | Generic | AML  | New       |        | Triage    |
       | AML Supervisor   | AML Investigator | Generic | AML  | Triage    |        | Triage    |
