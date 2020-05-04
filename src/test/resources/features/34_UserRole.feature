@@ -11,6 +11,7 @@ Feature: Users Roles
     And I am on Main Menu
 
   @34-1
+  @ignore
   @OpenJDK
   @NetRevealSanity
   @Authorisation

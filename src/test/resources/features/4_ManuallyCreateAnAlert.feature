@@ -78,6 +78,7 @@ Feature: 4 Manually create an alert
     And I log out
 
   @4-2
+  @ignore
   @NetRevealSanity
   @Positive
   @OpenJDK
@@ -101,6 +102,7 @@ Feature: 4 Manually create an alert
     And I search for cases with following data on Eim Search Cases screen:
       | field         | value                  |
       | Type/Sub-Type | Filtering Transactions |
+      | Case Name     | %[%                    |
     And I select first case and save it's identifier on Eim Search Cases screen
     And I get case name by case identifier from Database
     And I add comment in Action Comment Section and click Save button

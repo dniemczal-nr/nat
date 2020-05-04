@@ -39,6 +39,7 @@ Feature: 8 Create user
       | wlm_quality-assurance | Password1 | Password1        | wlm        | quality-assurance | WLM Quality Assurance | WLM    | Nordea Group |
 
   @8-2
+  @ignore
   @NetRevealSanity
   @Authentication
   @CreateUser

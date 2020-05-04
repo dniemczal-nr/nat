@@ -135,7 +135,7 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
     public LocalDateTime getLastBuildTimeOfIndex(String indexName) {
         waits.waitForElementVisibility(indexesDataTableBody);
         String xPath = String.format(".//td[text()='%s']/../td[contains(@class, 'LastBuildTime')]", indexName);
-        String dateFormat = "MM/dd/yyyy HH:mm:ss";
+        String dateFormat = "dd/MM/yyyy HH:mm:ss";
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(dateFormat);
         refreshButton.click();
         return LocalDateTime.parse(indexesDataTableBody.findElement(By.xpath(xPath)).getText(), dateTimeFormatter);

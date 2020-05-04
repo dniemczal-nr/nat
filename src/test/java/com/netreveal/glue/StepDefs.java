@@ -392,7 +392,7 @@ public class StepDefs {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         assertThat(transactionWorklistPage.getListOfDisplayedAlerts()).isNotEmpty();
         for (String tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
-            assertThat(tableRow).matches(transactionReference);
+            assertThat(tableRow).isEqualTo(transactionReference);
         }
     }
 
@@ -1356,7 +1356,7 @@ public class StepDefs {
     @Then("^I see that last build time for \"(.*)\" index correspond with today's date on Standard Lists screen$")
     public void iSeeThatLastBuildTimeForIndexCorrespondWithTodaySDateOnStandardListsScreen(String indexName) {
         standardListsPage = StandardListsPage.initStandardListsPage();
-        LocalDateTime now = LocalDateTime.now().minusHours(1).minusMinutes(5);
+        LocalDateTime now = LocalDateTime.now().minusHours(1);
         await().atMost(5, TimeUnit.MINUTES)
                 .pollDelay(1, TimeUnit.SECONDS)
                 .pollInterval(20, TimeUnit.SECONDS)

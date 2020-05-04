@@ -106,6 +106,7 @@ Feature: 26 Case Details Screen
 
 
   @26-4
+  @ignore
   @EIM
   @ManualCase
   @NetRevealSanity
@@ -118,10 +119,9 @@ Feature: 26 Case Details Screen
   @NetReveal
   @P2
   Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
-    When I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value                     |
-      | Name              | AutoTestCase[1]           |
+      | Name              | AutoTestCase[2]           |
       | Description       | testest                   |
       | Type/Sub-Type     | Filtering Transactions    |
       | Organization Unit | Nordea Bank Denmark - CBB |
