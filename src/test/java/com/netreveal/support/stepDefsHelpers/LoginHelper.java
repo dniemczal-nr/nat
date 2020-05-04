@@ -171,7 +171,7 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getWlmFincenSupervisorUserName(),
                         Config.getFincenSupervisorPassword(), 3);
                 break;
-            case "eqh_nonmdm__onboard_sup":
+            case "eqh_nonmdm_onboard_sup":
                 loginPage.loginToNetReveal(Config.getWlmNonMdmOnboardSupervisorUserName(),
                         Config.getWlmNonMdmOnboardSupervisorPassword(), 3);
                 break;
