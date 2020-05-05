@@ -8,7 +8,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import static com.google.common.truth.Truth.assertThat;
+import java.util.Iterator;
+import java.util.List;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
     public static CommonNetRevealPage initCommonNetRevealPage() {
@@ -81,26 +82,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         getFtsSearchButton().click();
     }
 
-    public void checkPageFooterEquals(String title) {
-        if (!title.equals("")) {
-            assertThat(getFooter().getText().contains(title));
-        } else if ((utils.isElementPresent(By.xpath(getsHeaderPath())))
-                || (utils.isElementPresent(By.id(getsAlternativeHeaderId())))) {
-            assertThat(getFooter().getText().contains(title));
-        } else {
-            assertThat((getFooter().getText().contains("NRK-HOM")));
-        }
+    public String getPageFooter() {
+        return getFooter().getText();
     }
 
-    public void checkPageHeaderEquals(String title) {
-        if (!title.equals("")) {
-            assertThat(getHeader().getText().contains(title));
-        } else if ((utils.isElementPresent(By.xpath(getsHeaderPath())))
-                || (utils.isElementPresent(By.id(getsAlternativeHeaderId())))) {
-            assertThat(getHeader().getText().contains(title));
-        } else {
-            assertThat((getFooter().getText().contains("NRK-HOM")));
-        }
+    public String getPageHeader() {
+        return getHeader().getText();
     }
 
     public void clickBackButton() {
@@ -113,5 +100,19 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void clickRefreshButton() {
         waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
+    public void expandAllCollapsedElementsOnPage() {
+        String xpath = "//a[contains(@class,\'collapsed\')]";
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        Iterator itr = elements.iterator();
+        waits.waitForElementToBeClickable(elements.get(0));
+        itr.next();
+        for (WebElement element : elements) {
+            waits.waitForElementToBeClickableAndClick(element);
+            if (itr.hasNext()) {
+                waits.waitForElementVisibility((WebElement) itr.next());
+            }
+        }
     }
 }

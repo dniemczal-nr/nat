@@ -109,17 +109,8 @@ public class WlmCasesPage extends CommonNetRevealPage<WlmCasesPage> {
     @FindBy(xpath = "//div[contains(text(), 'Case Age')]")
     private WebElement caseAgeLabel;
 
-    private void expandLabels() {
-        if (!customerName.isDisplayed()) {
-            linkedToLabel.click();
-        }
-        if (!caseTypeDropdown.isDisplayed()) {
-            supplementaryAttributesLabel.click();
-        }
-    }
-
     public void fillWlmCasesFields(WlmCases wlmCases, List<Map<String, String>> mapList) throws Exception {
-        expandLabels();
+        expandAllCollapsedElementsOnPage();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");

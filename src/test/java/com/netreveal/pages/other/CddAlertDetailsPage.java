@@ -110,6 +110,9 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     @FindBy(xpath = "//img[@alt = 'Alert Audit Log']")
     private WebElement auditButton;
 
+    @FindBy(xpath = "//span[text() = \"Case Details\"]")
+    private WebElement caseDetails;
+
     @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
     private WebElement refreshButton;
 
@@ -142,6 +145,9 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
 
     @FindBy(xpath = "(//td[@class = 'cell_WLM_MatchDetailed_Link_Limited_v47']//span[text() = 'Detailed'])[1]")
     private WebElement detailedHyperlink;
+
+    @FindBy(xpath = "//span[contains(@class, 'AssignedTo')]/span")
+    private WebElement assignedToValue;
 
     public boolean isKeyActionSectionPresent() {
         return utils.isElementPresent(keyActionsSection);
@@ -424,6 +430,10 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
+    public void clickCaseDetailsButton() {
+        waits.waitForElementToBeClickableAndClick(caseDetails);
+    }
+
     public void clickRefreshButton() {
         waits.waitForElementToBeClickableAndClick(refreshButton);
     }
@@ -448,9 +458,8 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     }
 
     public void clickKeyActionButton(String buttonName) {
-        String actionButtonsXpath = "//span[contains(text(), '" + buttonName + "')]";
-        WebElement keyActionButton = driver.findElement(By.xpath(actionButtonsXpath));
-        keyActionButton.click();
+        String actionButtonsXpath = "//span[text() = '" + buttonName + "']";
+        waits.waitForElementToBeClickableAndClick(By.xpath(actionButtonsXpath));
     }
 
     public List<String> getListOfKeyActions() {
@@ -483,22 +492,13 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
         return driver.findElement(xpath).getText();
     }
 
-    public void clickSendForReviewButton() {
-        waits.waitForElementToBeClickableAndClick(sendForReviewButton);
-    }
-
     public boolean isKeyActionsEmpty() {
         return keyActionsButtonsSections.getText().isEmpty();
     }
 
-    public String getAssignedUsernameOnAlertManagementTab() {
-        By assignedTo = By.xpath("//span[contains(concat(' ',normalize-space(@class),' '),"
-                + "'pairRight fieldspan_EIM_SMPrintSummaryAssignedTo')]");
-        waits.waitForElementVisibility(assignedTo);
-
-        By xpath = By.xpath("//span[contains(concat(' ',normalize-space(@class),' '),"
-                + "'pairRight fieldspan_EIM_SMPrintSummaryAssignedTo')]/span");
-        return driver.findElement(xpath).getText();
+    public String getAssignedUsername() {
+        waits.waitForElementVisibility(assignedToValue);
+        return assignedToValue.getText();
     }
 
     public List<String> getKeyActions() {

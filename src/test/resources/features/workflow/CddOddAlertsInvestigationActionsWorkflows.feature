@@ -21,9 +21,9 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     When I open menu item: "My Work->Get Next Alert"
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
     And I assert that status of the alert is "New" on CDD Alert Details page
-    When I click Assign to me button on CDD Alert Details page
+    When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that status of the alert is "Under Investigation" on CDD Alert Details page
-    When I click Send for Review button on CDD Alert Details page
+    When I click on "Send for Review" action button on CDD Alert Details page
     Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
     And I assert that Key Actions section has no buttons on CDD Alert Details page
     And I log out

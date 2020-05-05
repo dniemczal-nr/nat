@@ -13,7 +13,7 @@ public class CustomerFullDetailsPage extends CommonNetRevealPage<CustomerFullDet
     }
 
     public List<String> getFieldsList() {
-        By xpath = By.xpath("//form[@name = 'INS_FullCustomerRecordPersonalForm']//label");
+        By xpath = By.xpath("//form[contains(@name, 'INS_FullCustomerRecord')]//label");
         List<String> listOfFields = new ArrayList<>();
         List<WebElement> listOfWebElements = driver.findElements(xpath);
         for (WebElement webElement : listOfWebElements) {

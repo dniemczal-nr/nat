@@ -252,7 +252,7 @@ public class StepDefs {
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        commonNetRevealPage.checkPageHeaderEquals(title);
+        assertThat(commonNetRevealPage.getPageHeader()).contains(title);
     }
 
     @When("^I search for \"(.*)\" using free text search$")
@@ -447,7 +447,7 @@ public class StepDefs {
 
     @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
     public void iAssertThatTheScreenIdOfThePageContains(String title) {
-        commonNetRevealPage.checkPageFooterEquals(title);
+        assertThat(commonNetRevealPage.getPageFooter()).contains(title);
     }
 
     @When("^I select \"(.*)\" tab on Corporate Customer Summary screen$")
@@ -1174,22 +1174,10 @@ public class StepDefs {
         caseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
     }
 
-    @When("^I click Assign to me button on CDD Alert Details page$")
-    public void iClickAssignToMeButtonOnCddAlertDetailsPage() {
-        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
-        cddAlertDetailsPage.clickCloseButton();
-    }
-
     @Then("^I assert that status of the alert is \"(.*)\" on CDD Alert Details page$")
     public void iAssertThatStatusOfTheAlertIsOnCddAlertDetailsPage(String statusOfAlert) {
         cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         assertThat(cddAlertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
-    }
-
-    @When("^I click Send for Review button on CDD Alert Details page$")
-    public void iClickSendForReviewButtonOnCddAlertDetailsPage() {
-        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
-        cddAlertDetailsPage.clickSendForReviewButton();
     }
 
     @Then("^I assert that Key Actions section has no buttons on CDD Alert Details page$")
@@ -1204,14 +1192,10 @@ public class StepDefs {
         assertThat(cddAlertDetailsPage.getKeyActions()).contains(action);
     }
 
-    @When("^I click \"(.*)\" key action button on CDD Alert Details page$")
-    public void iClickKeyActionButtonOnCddAlertDetailsPage(String button) {
-        cddAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
-        cddAlertDetailsPage.clickKeyActionButton(button);
-    }
-
     @When("^I click on \"(.*)\" action button on CDD Alert Details page$")
     public void iClickOnActionButtonOnCddAlertDetailsPage(String keyAction) {
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
+        cddAlertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
         cddAlertDetailsPage.clickKeyActionButton(keyAction);
     }
 
@@ -1225,8 +1209,8 @@ public class StepDefs {
         cddAlertDetailsPage.clickAuditButton();
     }
 
-    @When("^I click Alert Details button on Alert Audit Log page$")
-    public void iClickAlertDetailsButtonOnAlertAuditLogPage() {
+    @When("^I click on Alert Details button on Alert Audit Log page$")
+    public void iClickOnAlertDetailsButtonOnAlertAuditLogPage() {
         alertAuditLogPage.clickAlertDetailsButton();
     }
 
@@ -1235,9 +1219,15 @@ public class StepDefs {
         cddAlertDetailsPage.goToTab(tabName);
     }
 
-    @Then("^I assert that alert is assigned to \"(.*)\" on Alert Management tab on CDD Alert Details page$")
-    public void iAssertThatAlertIsAssignedToOnAlertManagementTabOnCDDAlertDetailsPage(String username) {
-        assertThat(cddAlertDetailsPage.getAssignedUsernameOnAlertManagementTab()).isEqualTo(username);
+    @Then("^I assert that alert is assigned to \"(.*)\" on CDD Alert Details page$")
+    public void iAssertThatAlertIsAssignedToOnCddAlertDetailsPage(String username) {
+        assertThat(cddAlertDetailsPage.getAssignedUsername()).isEqualTo(username);
+    }
+
+    @When("^I click on Case Details button on CDD Alert Details page$")
+    public void iClickOnCaseDetailsButtonOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
+        cddAlertDetailsPage.clickCaseDetailsButton();
     }
 
     @When("^I select Go to case details on Select Reason and Comment page$")
@@ -1338,5 +1328,11 @@ public class StepDefs {
 
         assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+    }
+
+    @Then("^I assert that workflow action is completed successfully on CDD Case Details page$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCddCaseDetailsPage() {
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
+        assertThat(cddCaseDetailsPage.getStatusOfWorkflowAction()).contains("success");
     }
 }
