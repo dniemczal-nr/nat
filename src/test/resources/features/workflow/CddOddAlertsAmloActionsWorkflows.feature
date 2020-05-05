@@ -29,7 +29,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     When I log into NetReveal as "test_cdd_amlo"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "EIM_iAlertsSearch"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value             |
       | Date From       | 01/01/2000        |
@@ -75,7 +75,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     When I log into NetReveal as "test_cdd_amlo"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "EIM_iAlertsSearch"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/01/2000       |
