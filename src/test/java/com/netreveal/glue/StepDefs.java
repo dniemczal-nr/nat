@@ -1335,4 +1335,11 @@ public class StepDefs {
         cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
         assertThat(cddCaseDetailsPage.getStatusOfWorkflowAction()).contains("success");
     }
+
+    @When("^I click on \"(.*)\" action button on CDD Case Details page$")
+    public void iClickOnActionButtonOnCddCaseDetailsPage(String keyAction) {
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
+        cddCaseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+        cddCaseDetailsPage.clickKeyActionButton(keyAction);
+    }
 }

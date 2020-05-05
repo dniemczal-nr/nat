@@ -102,8 +102,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         waits.waitForElementToBeClickableAndClick(refreshButton);
     }
 
-    public void expandAllCollapsedElementsOnPage() {
-        String xpath = "//a[contains(@class,\'collapsed\')]";
+    public void expandAllCollapsedElementsOnPageWithIterator() {
+        String xpath = "//a[contains(@class,'collapsed')]";
         List<WebElement> elements = driver.findElements(By.xpath(xpath));
         Iterator itr = elements.iterator();
         waits.waitForElementToBeClickable(elements.get(0));
@@ -113,6 +113,15 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             if (itr.hasNext()) {
                 waits.waitForElementVisibility((WebElement) itr.next());
             }
+        }
+    }
+
+    public void expandAllCollapsedElementsOnPage() {
+        waits.waitForElementVisibility(By.xpath("//table[contains(@id, 'Search')]/tbody/tr/td"));
+        By xpath = By.xpath("//a[contains(@class,'collapsed')]");
+        List<WebElement> elements = driver.findElements(xpath);
+        for (WebElement element : elements) {
+            waits.waitForElementToBeClickableAndClick(element);
         }
     }
 }

@@ -86,4 +86,9 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
         utils.isElementPresent(statusOfWorkflowAction);
         return statusOfWorkflowAction.getAttribute("class");
     }
+
+    public void clickKeyActionButton(String buttonName) {
+        String actionButtonsXpath = "//span[text() = '" + buttonName + "']";
+        waits.waitForElementToBeClickableAndClick(By.xpath(actionButtonsXpath));
+    }
 }
