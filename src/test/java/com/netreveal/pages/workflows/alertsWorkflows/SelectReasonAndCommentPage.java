@@ -41,8 +41,7 @@ public class SelectReasonAndCommentPage extends CommonNetRevealPage<SelectReason
         waits.waitForElementVisibility(commentField);
         commentField.sendKeys(text);
 
-        waits.waitForElementVisibility(saveButton);
-        saveButton.click();
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void clickSaveButton() {
