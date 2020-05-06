@@ -82,7 +82,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     Then I assert that status of the case is "Closed Accepted" on CDD Case Details page
     And I log out
 
-  Scenario: As a AMLO/Delegate(L3) I want to perform Close Accept Case for CDD - ODD Cases as part of investigation from All Cases
+  Scenario: As a AMLO/Delegate(L3) I want to perform Close Reject Case for CDD - ODD Cases as part of investigation from All Cases
     When I log into NetReveal as "test_cdd_amlo"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
