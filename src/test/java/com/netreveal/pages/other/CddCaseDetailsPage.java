@@ -38,7 +38,7 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
 
-    @FindBy(xpath = "//div[contains(@class, 'workflow-wizard-buttons')]")
+    @FindBy(xpath = "//form[contains(@name, 'Actions')]/div/div")
     private WebElement keyActionsButtonsSections;
 
     @FindBy(xpath = "//div[contains(@id, 'CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"

@@ -140,7 +140,7 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     @FindBy(xpath = "//label[text() = 'Subject ID']/ancestor::td/span[contains(@class, 'pairRight')]/a")
     private WebElement subjectIdHyperlink;
 
-    @FindBy(xpath = "//div[contains(@class, 'workflow-wizard-buttons')]")
+    @FindBy(xpath = "//form[contains(@name, 'Actions')]/div/div")
     private WebElement keyActionsButtonsSections;
 
     @FindBy(xpath = "(//td[@class = 'cell_WLM_MatchDetailed_Link_Limited_v47']//span[text() = 'Detailed'])[1]")
