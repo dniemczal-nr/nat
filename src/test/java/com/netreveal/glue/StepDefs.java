@@ -1184,7 +1184,7 @@ public class StepDefs {
     @Then("^I assert that Key Actions section has no buttons on CDD Alert Details page$")
     public void iAssertThatKeyActionsSectionHasNoButtonsOnCddAlertDetailsPage() {
         cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
-        assertThat(cddAlertDetailsPage.isKeyActionsEmpty()).isTrue();
+        assertThat(cddAlertDetailsPage.isKeyActionButtonsPresent()).isFalse();
     }
 
     @Then("^I assert there is \"(.*)\" in Key Actions on CDD Alert Details page$")
@@ -1344,13 +1344,30 @@ public class StepDefs {
         cddCaseDetailsPage.clickKeyActionButton(keyAction);
     }
 
+    @Then("^I assert that Key Actions section has no buttons on CDD Case Details page$")
+    public void iAssertThatKeyActionsSectionHasNoButtonsOnCddCaseDetailsPage() {
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
+        assertThat(cddCaseDetailsPage.isKeyActionButtonsPresent()).isFalse();
+    }
+
+    @When("^I save case ID on CDD Case Details page$")
+    public void iSaveCaseIdOnCddCaseDetailsPage() {
+        cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
+        cddCaseDetailsPage.saveCaseId();
+    }
+
+    @Then("^I assert that case is assigned to \"(.*)\" on CDD Case Details page$")
+    public void iAssertThatCaseIsAssignedToOnCddCaseDetailsPage(String username) {
+        assertThat(cddCaseDetailsPage.getAssignedUsername()).isEqualTo(username);
+    }
+
     @Then("^I assert that Watchperson Details section contains elements with text on Matching Watchperson page:$")
     public void iAssertThatWatchpersonDetailsSectionContainsElementsWithTextOnMatchingWatchpersonPage(
             DataTable dataTable) {
         matchingWatchpersonPage = MatchingWatchpersonPage.initMatchingWatchpersonPage();
         List<String> list = dataTable.asList(String.class);
         List<Boolean> booleanList = matchingWatchpersonPage.checkIfWatchpersonDetailsSectionContainsText(list);
-        
+
         if (!booleanList.isEmpty()) {
             booleanList.forEach(listEntry -> assertThat(listEntry).isTrue());
         }
