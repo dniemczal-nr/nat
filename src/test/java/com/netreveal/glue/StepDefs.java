@@ -1183,7 +1183,7 @@ public class StepDefs {
     @Then("^I assert that Key Actions section has no buttons on CDD Alert Details page$")
     public void iAssertThatKeyActionsSectionHasNoButtonsOnCddAlertDetailsPage() {
         cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
-        assertThat(cddAlertDetailsPage.isKeyActionsEmpty()).isTrue();
+        assertThat(cddAlertDetailsPage.isKeyActionButtonsPresent()).isFalse();
     }
 
     @Then("^I assert there is \"(.*)\" in Key Actions on CDD Alert Details page$")
@@ -1346,7 +1346,7 @@ public class StepDefs {
     @Then("^I assert that Key Actions section has no buttons on CDD Case Details page$")
     public void iAssertThatKeyActionsSectionHasNoButtonsOnCddCaseDetailsPage() {
         cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
-        assertThat(cddCaseDetailsPage.isKeyActionsEmpty()).isTrue();
+        assertThat(cddCaseDetailsPage.isKeyActionButtonsPresent()).isFalse();
     }
 
     @When("^I save case ID on CDD Case Details page$")

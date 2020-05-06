@@ -103,8 +103,8 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
         waits.waitForElementToBeClickableAndClick(By.xpath(actionButtonsXpath));
     }
 
-    public boolean isKeyActionsEmpty() {
-        return keyActionsButtonsSections.getText().isEmpty();
+    public boolean isKeyActionButtonsPresent() {
+        return utils.isElementPresent(keyActionsButtonsSections);
     }
 
     public void saveCaseId() {
