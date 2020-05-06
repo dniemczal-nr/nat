@@ -70,8 +70,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
-    Then I assert that elements are displayed on list table on Alert Audit Log page:
-      | field        | value                 |
+    Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
       | Comment      | Ready for review      |
       | Performed By | Cdd Supervisor_AT     |
       | Action       | Send for Review       |
@@ -111,8 +110,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
-    Then I assert that elements are displayed on list table on Alert Audit Log page:
-      | field        | value                 |
+    Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
       | Comment      | Ready for review      |
       | Performed By | Cdd Supervisor_AT     |
       | Action       | Send for Review       |
