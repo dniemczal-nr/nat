@@ -27,8 +27,10 @@ import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -461,6 +463,9 @@ public class StepDefs {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
         Path localPath = Paths.get("TestFiles/" + messageType);
+        new SvnClient()
+                .createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
+        Files.write(Paths.get(localPath + "/" + filename + ".flag"), "".getBytes(), StandardOpenOption.CREATE);
         sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
         sshClient.uploadFileToTheServer(filename + ".flag", localPath.toString(), uploadDir);
         sshClient.waitForFilesToBeProcessed(filename, uploadDir);
