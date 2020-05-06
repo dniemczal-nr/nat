@@ -106,41 +106,45 @@ public class StepDefs {
             /*
             AML auto tests
              */
-            case "aml_investigator":
+            case "AML Investigator":
                 loginPage.loginToNetReveal("aml_investigator",
                         "Password123!", 3);
                 break;
-            case "aml_supervisor":
+            case "AML Supervisor":
                 loginPage.loginToNetReveal("aml_supervisor",
                         "Password123!", 3);
                 break;
-            case "aml_quality_assurance":
+            case "AML Quality Assurance":
                 loginPage.loginToNetReveal("aml_quality_assurance",
                         "Password123!", 3);
                 break;
-            case "system_administration":
+            case "System Administration":
                 loginPage.loginToNetReveal("system_administration",
                         "Password123!", 3);
                 break;
-            case "user_administration":
+            case "User Administration":
                 loginPage.loginToNetReveal("user_administration",
                         "Password123!", 3);
                 break;
-            case "administration_role":
+            case "Administration Role":
                 loginPage.loginToNetReveal("administration_role",
                         "Password123!", 3);
                 break;
-            case "enterprise_investigation_administrator":
+            case "Enterprise Investigation Administrator":
                 loginPage.loginToNetReveal("enterprise_investigation_administrator",
                         "Password123!", 3);
                 break;
-            case "aml_read_only":
+            case "AML Read-Only":
                 loginPage.loginToNetReveal("aml_read_only",
                         "Password123!", 3);
+                break;
+            case "pioz":
+                loginPage.loginToNetReveal("pioz",
+                        "password", 3);
+                break;
                 /*
                 Default
                  */
-                break;
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
@@ -268,18 +272,7 @@ public class StepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        switch (allAlertsPage.getActualViewName()) {
-            case "View: Generic":
-                allAlertsPage.fillAllAlertsFieldsGeneric(simpleSupport.getAllAlerts());
-                break;
-            case "View: Watch List Manager":
-                allAlertsPage.fillAllAlertsFieldsWlm(simpleSupport.getAllAlerts());
-                break;
-            default:
-                System.out.println("Could't find view name, using generic view");
-                allAlertsPage.fillAllAlertsFieldsGeneric(simpleSupport.getAllAlerts());
-                break;
-        }
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
         allAlertsPage.clickSearch();
     }
 
@@ -776,6 +769,12 @@ public class StepDefs {
         allAlertsPage.checkAlertsUnlockedNotAssignedToGivenAssignee(assigneeName, numberOfAlerts);
     }
 
+    @When("^I select \"(.*)\" unlocked alerts on All Alerts screen$")
+    public void iSelectUnlockedAlertsOnAllAlertsScreen(int numberOfAlerts) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.checkUnlockedAlerts(numberOfAlerts);
+    }
+
     @When("^I select an unlocked alert without \"(.*)\" value in Assigned to column$")
     public void iSelectAnUnlockedAlertWithoutValueInAssignedToColumn(String assigneeName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -792,7 +791,7 @@ public class StepDefs {
     @When("^I click on \"(.*)\" mass action link$")
     public void iClickOnMassActionLink(String actionLinkName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.massAssignClick(actionLinkName);
+        allAlertsPage.performMassActionByLink(actionLinkName);
     }
 
     @When("^I search for \"(.*)\" Name in Find User section$")
@@ -815,12 +814,21 @@ public class StepDefs {
     }
 
     @Then("^Previously assigned alerts are assigned to \"(.*)\" in Assigned to column and they are in status \"(.*)\"$")
-    public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreStillInStatus(
+    public void previouslyAssignedAlertsAreAssignedToInAssignedToColumnAlertsAreInStatus(
             String userName, String status) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
             assertThat(allAlertsPage.getUserAssignedToAlert(alertId.toString())).matches(userName);
+            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).matches(status);
+        }
+    }
+
+    @Then("^Previously selected alerts are in status \"(.*)\"$")
+    public void previouslySelectedAlertsAreInStatus(String status) throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.waitForProcessingToFinish();
+        for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
             assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).matches(status);
         }
     }
@@ -1573,8 +1581,8 @@ public class StepDefs {
         assertThat(getField).matches(fieldValue);
     }
 
-    @Given("^I have \"(.*)\" \"(.*)\" alert in status \"(.*)\"$")
-    public void iHaveAlertInStatus(String domain, String source, String desiredStatus) throws SQLException {
+    @Given("^I have \"(.*)\" \"(.*)\" alert in status \"(.*)\" in DB$")
+    public void iHaveAlertInStatusInDb(String domain, String source, String desiredStatus) throws SQLException {
         Queries queries = new Queries();
         queries.updateAlertsStatusIfThereAreNoAlertsInDesiredStatus(domain, source, "Triage", desiredStatus);
         assertThat(queries.getNumberOfAlerts(domain, source, desiredStatus)).isAtLeast(1);
@@ -1584,5 +1592,17 @@ public class StepDefs {
     public void iAssertThatIAmBackOnTheSameAlertDetailsScreen() throws Exception {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getAlertsId()).isEqualTo(alertDetailsPage.scenarioDataContainer.getValue(alertId));
+    }
+
+    @Then("^I am not able to open Alert Details screen by clicking on alert identifier due to role permissions$")
+    public void iAmNotAbleToOpenAlertDetailsScreenByClickingOnAlertIdentifierDueToRolePermissions() {
+        allAlertsPage.clickOnTheFirstVisibleAlertIdentifierInMatchingAlertsSection();
+        assertThat(allAlertsPage.getWarningMessageText())
+                .isEqualTo("CFG-10038 - Your privileges do not allow you to view this screen.");
+    }
+
+    @When("^I refresh page$")
+    public void iRefreshPage() {
+        commonNetRevealPage.refreshPage();
     }
 }

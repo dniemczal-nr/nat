@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0623
 
 @20
 @NetReveal
@@ -85,6 +85,7 @@ Feature: 20 Alert Details Screen
   @P2
   @AML
   @Workflows
+  @BasePlat
   @Screens
   @Permissions
   @ActionLinkToExistingCase
@@ -129,6 +130,7 @@ Feature: 20 Alert Details Screen
   @P2
   @AML
   @Workflows
+  @BasePlat
   @Permissions
   @ActionLinkToANewCase
   @ChangingStatus
@@ -175,6 +177,7 @@ Feature: 20 Alert Details Screen
   @P2
   @AML
   @Workflows
+  @BasePlat
   @Permissions
   @ActionLinkToTheCurrentCase
   @ChangingStatus
@@ -221,6 +224,7 @@ Feature: 20 Alert Details Screen
   @P2
   @AML
   @Workflows
+  @BasePlat
   @Permissions
   @ActionCloseAsSuspicious
   @ActionCloseAsNonSuspicious
@@ -252,24 +256,25 @@ Feature: 20 Alert Details Screen
 
     Examples:
       | User             | Active/Inactive | Status1               | Action                  | Status2               |
-#      | aml_investigator | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
-#      | aml_investigator | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
+      | aml_investigator | Active          | New                   | Close as Suspicious     | Closed Suspicious     |
+      | aml_investigator | Active          | New                   | Close as Non Suspicious | Closed Non Suspicious |
       | aml_investigator | Active          | Triage                | Close as Suspicious     | Closed Suspicious     |
       | aml_investigator | Active          | Triage                | Close as Non Suspicious | Closed Non Suspicious |
-#      | aml_investigator | Active          | Linked                | Unlink                  | Triage                |
-#      | aml_investigator | Active          | Triage                | Escalate                | Escalated             |
-#      | aml_investigator | Active          | Escalated             | Revert to Triage        | Triage                |
-#      | aml_investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
-#      | aml_investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
-#
-#      | aml_supervisor   | Active          | Triage                | Escalate                | Escalated             |
-#      | aml_supervisor   | Active          | Escalated             | Revert to Triage        | Triage                |
+      | aml_investigator | Active          | Linked                | Unlink                  | Triage                |
+      | aml_investigator | Active          | Triage                | Escalate                | Escalated             |
+      | aml_investigator | Active          | Escalated             | Revert to Triage        | Triage                |
+      | aml_investigator | Inactive        | Closed Suspicious     | Reopen                  | Triage                |
+      | aml_investigator | Inactive        | Closed Non Suspicious | Reopen                  | Triage                |
+
+      | aml_supervisor   | Active          | Triage                | Escalate                | Escalated             |
+      | aml_supervisor   | Active          | Escalated             | Revert to Triage        | Triage                |
 
 
   @20-7
   @P2
   @AML
   @Workflows
+  @BasePlat
   @Permissions
   @ActionClose
   @ActionReopen
@@ -317,6 +322,7 @@ Feature: 20 Alert Details Screen
   @AML
   @EditAlert
   @Screens
+  @BasePlat
   @Workflows
   @Permissions
   @NotChangingStatus
@@ -395,6 +401,7 @@ Feature: 20 Alert Details Screen
   @Workflows
   @Visibility
   @Screens
+  @BasePlat
   @Permissions
   @Negative
   @Functional
@@ -410,60 +417,28 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
       | Type/Sub-Type          | AML               |
-    And I open the first not locked alert from the search results list
-    Then Key Actions section is empty on Alert Details screen
+    Then I am not able to open Alert Details screen by clicking on alert identifier due to role permissions
     And I am on Main Menu
     And I log out
+    #    Test WORKING ON DEV 0623;
 
     Examples:
-      | User                                   | Active/Inactive | Status                |
-#      | aml_quality_assurance                  | Active          | New                   |
-      | aml_quality_assurance                  | Active          | Triage                |
-      | aml_quality_assurance                  | Active          | Escalated             |
-      | aml_quality_assurance                  | Active          | Linked                |
-      | aml_quality_assurance                  | Inactive        | Closed Suspicious     |
-      | aml_quality_assurance                  | Inactive        | Closed Non Suspicious |
-      | aml_quality_assurance                  | Inactive        | Linked Closed         |
+      | User                  | Active/Inactive | Status                |
+#      | aml_quality_assurance | Active          | New                   |
+      | aml_quality_assurance | Active          | Triage                |
+      | aml_quality_assurance | Active          | Escalated             |
+      | aml_quality_assurance | Active          | Linked                |
+      | aml_quality_assurance | Inactive        | Closed Suspicious     |
+      | aml_quality_assurance | Inactive        | Closed Non Suspicious |
+      | aml_quality_assurance | Inactive        | Linked Closed         |
 
-#      | system_administration                  | Active          | New                   |
-      | system_administration                  | Active          | Triage                |
-      | system_administration                  | Active          | Escalated             |
-      | system_administration                  | Active          | Linked                |
-      | system_administration                  | Inactive        | Closed Suspicious     |
-      | system_administration                  | Inactive        | Closed Non Suspicious |
-      | system_administration                  | Inactive        | Linked Closed         |
-
-#      | user_administration                    | Active          | New                   |
-      | user_administration                    | Active          | Triage                |
-      | user_administration                    | Active          | Escalated             |
-      | user_administration                    | Active          | Linked                |
-      | user_administration                    | Inactive        | Closed Suspicious     |
-      | user_administration                    | Inactive        | Closed Non Suspicious |
-      | user_administration                    | Inactive        | Linked Closed         |
-
-#      | administration_role                    | Active          | New                   |
-      | administration_role                    | Active          | Triage                |
-      | administration_role                    | Active          | Escalated             |
-      | administration_role                    | Active          | Linked                |
-      | administration_role                    | Inactive        | Closed Suspicious     |
-      | administration_role                    | Inactive        | Closed Non Suspicious |
-      | administration_role                    | Inactive        | Linked Closed         |
-
-#      | enterprise_investigation_administrator | Active          | New                   |
-      | enterprise_investigation_administrator | Active          | Triage                |
-      | enterprise_investigation_administrator | Active          | Escalated             |
-      | enterprise_investigation_administrator | Active          | Linked                |
-      | enterprise_investigation_administrator | Inactive        | Closed Suspicious     |
-      | enterprise_investigation_administrator | Inactive        | Closed Non Suspicious |
-      | enterprise_investigation_administrator | Inactive        | Linked Closed         |
-
-#      | aml_read_only                          | Active          | New                   |
-      | aml_read_only                          | Active          | Triage                |
-      | aml_read_only                          | Active          | Escalated             |
-      | aml_read_only                          | Active          | Linked                |
-      | aml_read_only                          | Inactive        | Closed Suspicious     |
-      | aml_read_only                          | Inactive        | Closed Non Suspicious |
-      | aml_read_only                          | Inactive        | Linked Closed         |
+#      | aml_read_only         | Active          | New                   |
+      | aml_read_only         | Active          | Triage                |
+      | aml_read_only         | Active          | Escalated             |
+      | aml_read_only         | Active          | Linked                |
+      | aml_read_only         | Inactive        | Closed Suspicious     |
+      | aml_read_only         | Inactive        | Closed Non Suspicious |
+      | aml_read_only         | Inactive        | Linked Closed         |
 
   @ignore
   @P2
@@ -512,6 +487,7 @@ Feature: 20 Alert Details Screen
   @P2
   @WLM
   @AML
+  @BasePlat
   @Permissions
   @TssLevel1
   @Workflows
@@ -543,20 +519,21 @@ Feature: 20 Alert Details Screen
     And I see alert in status "<Status2>" on Alert Details screen
     And I am on Main Menu
     And I log out
+        #    Test WORKING ON DEV 0623;
+#    alerty linked wystwietlaja sie w triage
 
     Examples:
       | User1            | User2          | Status1   | Type | Alert Source | Status2   |
 #      | WLM Real-Time L1 Supervisor | admin lastname | New              | Filtering Transactions | Real Time    | New       |
 #      | WLM Real-Time L1 Supervisor | admin lastname | Review Requested | Filtering Transactions | Real Time    | New       |
 
-      | Aml Investigator | admin lastname | New       | AML  |              | Triage    |
-      | Aml Investigator | admin lastname | Triage    | AML  |              | Triage    |
-      | Aml Investigator | admin lastname | Escalated | AML  |              | Escalated |
+      | aml_investigator | admin lastname | New       | AML  |              | Triage    |
+      | aml_investigator | admin lastname | Triage    | AML  |              | Triage    |
+      | aml_investigator | admin lastname | Escalated | AML  |              | Escalated |
 
-      | Aml Supervisor   | admin lastname | New       | AML  |              | Triage    |
-      | Aml Supervisor   | admin lastname | Triage    | AML  |              | Triage    |
-      | Aml Supervisor   | admin lastname | Escalated | AML  |              | Escalated |
-
+      | aml_supervisor  | admin lastname | New       | AML  |              | Triage    |
+      | aml_supervisor   | admin lastname | Triage    | AML  |              | Triage    |
+      | aml_supervisor   | admin lastname | Escalated | AML  |              | Escalated |
 
   @ignore
   @P2
@@ -607,6 +584,7 @@ Feature: 20 Alert Details Screen
   @Permissions
   @TssLevel1
   @Workflows
+  @BasePlat
   @WorkflowLevel1
   @Negative
   @ActionRequestBlock
@@ -630,11 +608,12 @@ Feature: 20 Alert Details Screen
       | Created Between (From) | 01/01/2018        |
       | Active/Inactive        | <Active/Inactive> |
       | Status                 | <Status>          |
-
     And I open the first not locked alert from the search results list
     Then I cannot see "<Button>" button in Key Actions sections on SWIFT Alert Details screen
     And I am on Main Menu
     And I log out
+      #    Test WORKING ON DEV 0623;
+
 
     Examples:
       | User           | Active/Inactive | Type | Source | Status                | Button                  |
@@ -822,6 +801,7 @@ Feature: 20 Alert Details Screen
   @20-19
   @P2
   @AML
+  @BasePlat
   @Workflows
   @Negative
   @NonChangingStatus
@@ -829,8 +809,8 @@ Feature: 20 Alert Details Screen
   @EBE000320-1529
   @EBE000320-1520
   Scenario: 20-19 Verify that AML alert can exist in status 'Closed by Risk Event Triage' and can't be moved back to any other status
-    Given I have "AML" "MANUAL" alert in status "Closed by Risk Event Triage"
-    When I log into NetReveal as "admin"
+    Given I have "AML" "MANUAL" alert in status "Closed by Risk Event Triage" in DB
+    When I log into NetReveal as "pioz"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
@@ -845,3 +825,4 @@ Feature: 20 Alert Details Screen
     Then Key Actions section is empty on Alert Details screen
     And I am on Main Menu
     And I log out
+          #    Test WORKING ON DEV 0623;

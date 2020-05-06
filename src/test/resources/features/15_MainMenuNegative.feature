@@ -340,3 +340,33 @@ Feature: 15 Main Menu Negative
       | WLM Real-Time L1 Investigator (4-eyes ON)     |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    |
       | WLM Real-Time L1 Investigator 4-eyes Required |
+
+  @15-16
+  @P2
+  @AML
+  @Visibility
+  @Screens
+  @AllAlertsScreen
+  @MyAlertsScreen
+  @KeyActionsSection
+  @Permissions
+  @Negative
+  @Functional
+  @EBE000320-1520
+  Scenario Outline: 15-16 Verify that logged user with <User> role can't see Group Work and My Work menu items
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    Then I cannot open menu item: "<Menu item>"
+    And I log out
+    #    Test WORKING ON DEV 0623;
+
+    Examples:
+      | User                                   | Menu item  |
+      | System Administration                  | Group Work |
+      | User Administration                    | Group Work |
+      | Administration Role                    | Group Work |
+      | Enterprise Investigation Administrator | Group Work |
+      | System Administration                  | My Work    |
+      | User Administration                    | My Work    |
+      | Administration Role                    | My Work    |
+      | Enterprise Investigation Administrator | My Work    |

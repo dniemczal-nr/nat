@@ -128,7 +128,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     }
 
     public List<String> getListOfVisibleKeyActions() {
-        utils.maximiseSection(topKeyActionsSection);
+        waits.waitForElementVisibility(getKeyActionsSection());
+        utils.maximiseSection(getKeyActionsSection());
         return getKeyActionsSection().findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
     }

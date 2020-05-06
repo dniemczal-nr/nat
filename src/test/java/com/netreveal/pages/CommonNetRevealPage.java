@@ -39,6 +39,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath =  "//a[@id=\"back\"]")
     private WebElement backButton;
 
+    @FindBy(xpath = "//a[contains(@title,\"Refresh\")]")
+    private WebElement refreshButton;
+
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
@@ -75,6 +78,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public WebElement getProcessing() {
         return processing;
+    }
+
+    public void refreshPage() {
+        waits.waitForElementToBeClickableAndClick(refreshButton);
     }
 
     public void searchUsingFreeTextSearch(String name) {
