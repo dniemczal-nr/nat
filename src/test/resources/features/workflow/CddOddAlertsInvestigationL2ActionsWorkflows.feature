@@ -131,4 +131,3 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     When I click on Case Details button on CDD Alert Details page
     Then I assert that alert is assigned to "Cdd Amlo_AT" on CDD Alert Details page
     And I log out
-

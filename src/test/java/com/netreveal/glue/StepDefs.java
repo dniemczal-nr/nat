@@ -61,6 +61,7 @@ public class StepDefs {
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
+    private MatchingWatchpersonPage matchingWatchpersonPage;
     private OperationCaseDetailsPage operationCaseDetailsPage;
     private SearchCasePage searchCasePage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
@@ -1341,5 +1342,17 @@ public class StepDefs {
         cddCaseDetailsPage = CddCaseDetailsPage.initCddCaseDetailsPage();
         cddCaseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
         cddCaseDetailsPage.clickKeyActionButton(keyAction);
+    }
+
+    @Then("^I assert that Watchperson Details section contains elements with text on Matching Watchperson page:$")
+    public void iAssertThatWatchpersonDetailsSectionContainsElementsWithTextOnMatchingWatchpersonPage(
+            DataTable dataTable) {
+        matchingWatchpersonPage = MatchingWatchpersonPage.initMatchingWatchpersonPage();
+        List<String> list = dataTable.asList(String.class);
+        List<Boolean> booleanList = matchingWatchpersonPage.checkIfWatchpersonDetailsSectionContainsText(list);
+        
+        if (!booleanList.isEmpty()) {
+            booleanList.forEach(listEntry -> assertThat(listEntry).isTrue());
+        }
     }
 }
