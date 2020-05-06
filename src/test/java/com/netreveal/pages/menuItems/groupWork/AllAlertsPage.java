@@ -516,4 +516,23 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         selectElementByVisibleText(alertSourceDropDown, "");
         searchButton.click();
     }
+
+    public void chooseElementFromOrgUnit(String value) {
+        selectElementByVisibleText(organizationUnitDropDown, value);
+    }
+
+    private Integer getNumberOfDropdownElements(WebElement webElement) {
+        Select dropdown = new Select(webElement);
+        List<WebElement> elementsList = dropdown.getOptions();
+        return elementsList.size();
+    }
+
+    public Integer getNumberOfElementsFromOrgUnitDropdown() {
+        return getNumberOfDropdownElements(organizationUnitDropDown) - 1;
+    }
+
+    public void locateOrgUnitDropdown() {
+        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+        waits.waitForElementToBeClickable(organizationUnitDropDown);
+    }
 }

@@ -1570,4 +1570,16 @@ public class StepDefs {
         }
         assertThat(myActiveAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the All Alerts screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheAllAlertsScreen(Integer numberOfValues,
+                                                                                     DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.locateOrgUnitDropdown();
+        for (String orgUnit : organizationUnitList) {
+            allAlertsPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(allAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
 }
