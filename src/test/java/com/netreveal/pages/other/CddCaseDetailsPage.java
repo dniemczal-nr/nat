@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -36,6 +37,16 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
 
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
+
+    @FindBy(xpath = "//div[contains(@class, 'workflow-wizard-buttons')]")
+    private WebElement keyActionsButtonsSections;
+
+    @FindBy(xpath = "//div[contains(@id, 'CaseDetails']//span[contains(concat(' ',normalize-space(@class),' '),"
+            + "'pairRight fieldspan_EIM_CaseSummary_Identifier ')]")
+    private WebElement caseIdField;
+
+    @FindBy(xpath = "//span[contains(@class, 'AssignedTo')]/span")
+    private WebElement assignedToValue;
 
     public boolean isAccessToCaseActionsForbidden() {
         String actionButtons = "//form[@name='EIM_CaseKeyActionForm']"
@@ -90,5 +101,19 @@ public class CddCaseDetailsPage extends CommonNetRevealPage<CddCaseDetailsPage> 
     public void clickKeyActionButton(String buttonName) {
         String actionButtonsXpath = "//span[text() = '" + buttonName + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(actionButtonsXpath));
+    }
+
+    public boolean isKeyActionsEmpty() {
+        return keyActionsButtonsSections.getText().isEmpty();
+    }
+
+    public void saveCaseId() {
+        waits.waitForElementToBeClickable(caseIdField);
+        scenarioDataContainer.putValue(ScenarioDataContainer.Property.caseId, caseIdField.getText());
+    }
+
+    public String getAssignedUsername() {
+        waits.waitForElementVisibility(assignedToValue);
+        return assignedToValue.getText();
     }
 }

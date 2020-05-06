@@ -36,12 +36,12 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Type/Sub-Type      | CDD - Customer Acceptance |
       | Status             | Final Review              |
     And I select first not locked case link on All Cases page
-    Then I assert that status of the alert is "Final Review" on CDD Alert Details page
-    When I click on "Close Accept" action button on CDD Alert Details page
+    Then I assert that status of the case is "Final Review" on CDD Case Details page
+    When I click on "Close Accept" action button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "automated test" and submit on Action Comment section
-    Then I assert that workflow action is completed successfully on CDD Alert Details page
-    Then I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Case Details page
+    Then I assert that status of the case is "Closed Accepted" on CDD Case Details page
     And I log out
 
   Scenario: As a AMLO/Delegate(L3) I want to perform Close Reject Case for CDD - Customer Acceptance Cases as part of investigation from All Cases
@@ -55,12 +55,12 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Type/Sub-Type      | CDD - Customer Acceptance |
       | Status             | Final Review              |
     And I select first not locked case link on All Cases page
-    Then I assert that status of the alert is "Final Review" on CDD Alert Details page
-    When I click on "Close Reject" action button on CDD Alert Details page
+    Then I assert that status of the case is "Final Review" on CDD Case Details page
+    When I click on "Close Reject" action button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "automated test" and submit on Action Comment section
-    Then I assert that workflow action is completed successfully on CDD Alert Details page
-    Then I assert that status of the alert is "Case Rejected" on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Case Details page
+    Then I assert that status of the case is "Case Rejected" on CDD Case Details page
     And I log out
 
   Scenario: As a AMLO/Delegate(L3) I want to perform Close Accept Case for CDD - ODD Cases as part of investigation from All Cases
@@ -74,12 +74,12 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Type/Sub-Type      | CDD - ODD    |
       | Status             | Final Review |
     And I select first not locked case link on All Cases page
-    Then I assert that status of the alert is "Final Review" on CDD Alert Details page
-    When I click on "Close Accept" action button on CDD Alert Details page
+    Then I assert that status of the case is "Final Review" on CDD Case Details page
+    When I click on "Close Accept" action button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "automated test" and submit on Action Comment section
-    Then I assert that workflow action is completed successfully on CDD Alert Details page
-    Then I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Case Details page
+    Then I assert that status of the case is "Closed Accepted" on CDD Case Details page
     And I log out
 
   Scenario: As a AMLO/Delegate(L3) I want to perform Close Accept Case for CDD - ODD Cases as part of investigation from All Cases
@@ -93,10 +93,10 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Type/Sub-Type      | CDD - ODD    |
       | Status             | Final Review |
     And I select first not locked case link on All Cases page
-    Then I assert that status of the alert is "Final Review" on CDD Alert Details page
-    When I click on "Close Reject" action button on CDD Alert Details page
+    Then I assert that status of the case is "Final Review" on CDD Case Details page
+    When I click on "Close Reject" action button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "automated test" and submit on Action Comment section
-    Then I assert that workflow action is completed successfully on CDD Alert Details page
-    Then I assert that status of the alert is "Case Rejected" on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Case Details page
+    Then I assert that status of the case is "Case Rejected" on CDD Case Details page
     And I log out

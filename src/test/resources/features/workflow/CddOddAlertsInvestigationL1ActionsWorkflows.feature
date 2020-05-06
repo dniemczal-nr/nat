@@ -33,10 +33,10 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Type/Sub-Type      | CDD                 |
       | Status             | Under Investigation |
     And I select first not locked case link on All Cases page
-    Then I assert that status of the alert is "Under Investigation" on CDD Alert Details page
-    When I click on "Send for Review" action button on CDD Alert Details page
-    Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    And I assert that Key Actions section has no buttons on CDD Alert Details page
+    Then I assert that status of the case is "Under Investigation" on CDD Case Details page
+    When I click on "Send for Review" action button on CDD Case Details page
+    Then I assert that status of the case is "Ready for review" on CDD Case Details page
+    And I assert that Key Actions section has no buttons on CDD Case Details page
     And I log out
 
   Scenario: As a CDD Investigator I want to perform Ready for Review for CDD - Customer Acceptance Cases and check Audit Log as part of investigation from All Cases
@@ -49,11 +49,11 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Status             | Under Investigation       |
     And I select first not locked case link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
-    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
-    When I save case ID on WLM Case Details page
-    And I click on "Send for Review" action button on CDD Alert Details page
-    Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    And I assert that Key Actions section has no buttons on CDD Alert Details page
+    And I assert that status of the case is "Under Investigation" on CDD Case Details page
+    When I save case ID on CDD Case Details page
+    And I click on "Send for Review" action button on CDD Case Details page
+    Then I assert that status of the case is "Ready for review" on CDD Case Details page
+    And I assert that Key Actions section has no buttons on CDD Case Details page
     And I log out
     When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
@@ -64,8 +64,8 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Case Identifier | saved |
     And I select first not locked case link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
-    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click on Audit button on CDD Alert Details page
+    And I assert that status of the case is "Ready for review" on CDD Case Details page
+    When I click on Audit button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |
@@ -90,11 +90,11 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Status             | Under Investigation |
     And I select first not locked case link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
-    And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
-    When I save case ID on WLM Case Details page
-    And I click on "Send for Review" action button on CDD Alert Details page
-    Then I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    And I assert that Key Actions section has no buttons on CDD Alert Details page
+    And I assert that status of the case is "Under Investigation" on CDD Case Details page
+    When I save case ID on CDD Case Details page
+    And I click on "Send for Review" action button on CDD Case Details page
+    Then I assert that status of the case is "Ready for review" on CDD Case Details page
+    And I assert that Key Actions section has no buttons on CDD Case Details page
     And I log out
     When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
@@ -105,8 +105,8 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Case Identifier | saved |
     And I select first not locked case link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
-    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
-    When I click on Audit button on CDD Alert Details page
+    And I assert that status of the case is "Ready for review" on CDD Case Details page
+    When I click on Audit button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value      |

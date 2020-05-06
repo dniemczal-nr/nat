@@ -87,7 +87,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | From Status  | Ready for review             |
       | To Status    | Final Review                 |
       | Reason       | Other                        |
-    When I click on Case Details button on CDD Alert Details page
+    When I click Case Details button on Case Audit Log page
     Then I assert that alert is assigned to "Cdd Amlo_AT" on CDD Alert Details page
     And I log out
 
@@ -119,7 +119,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | From Status  | Ready for review             |
       | To Status    | Final Review                 |
       | Reason       | Other                        |
-    When I click on Case Details button on CDD Alert Details page
+    When I click Case Details button on Case Audit Log page
     Then I assert that alert is assigned to "Cdd Amlo_AT" on CDD Alert Details page
     And I log out
 
@@ -137,8 +137,8 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
     When I click on "Rework needed" action button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "test" and submit on Action Comment section
-    Then I assert that workflow action is completed successfully on CDD Alert Details page
-    Then I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Case Details page
+    And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Case Audit Log page:
@@ -151,8 +151,8 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | From Status  | Ready for review              |
       | To Status    | Under Investigation           |
       | Reason       | Missing/Incorrect Information |
-    When I click on Case Details button on CDD Alert Details page
-    Then I assert that alert is assigned to "Cdd Investigator_AT" on CDD Alert Details page
+    When I click Case Details button on Case Audit Log page
+    Then I assert that case is assigned to "Cdd Investigator_AT" on CDD Case Details page
     And I log out
 
   Scenario: As a CDD Supervisor L2 I want to perform Rework needed Action for CDD - ODD Cases as part of investigation from All Cases
@@ -165,12 +165,12 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | Status             | Ready for review |
     And I select first not locked case link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
-    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on "Rework needed" action button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "test" and submit on Action Comment section
-    Then I assert that workflow action is completed successfully on CDD Alert Details page
-    Then I assert that status of the alert is "Under Investigation" on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Case Details page
+    And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on Audit button on CDD Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:
@@ -183,6 +183,6 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | From Status  | Ready for review              |
       | To Status    | Under Investigation           |
       | Reason       | Missing/Incorrect Information |
-    When I click on Case Details button on CDD Alert Details page
-    Then I assert that alert is assigned to "Cdd Investigator_AT" on CDD Alert Details page
+    When I click Case Details button on Case Audit Log page
+    Then I assert that case is assigned to "Cdd Investigator_AT" on CDD Case Details page
     And I log out
