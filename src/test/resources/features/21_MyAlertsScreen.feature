@@ -268,3 +268,68 @@ Feature: 21 My Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Create New Case |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create New Case |
       | WLM Real-Time L1 Investigator 4-eyes Required | Create New Case |
+
+  @21-17
+  @OrganizationUnit
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  Scenario Outline: 21-17 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Alerts screen
+    When I log into NetReveal as "bl"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch My Alerts screen view to "<View>"
+    Then I see "45" following values in the Organization Unit dropdown on the My Alerts screen:
+      | Nordea Bank Denmark                |
+      | Nordea Bank Denmark - CBB          |
+      | Nordea Bank Denmark - Employee     |
+      | Nordea Bank Denmark - PeB          |
+      | Nordea Bank Denmark - Wealth       |
+      | Nordea Bank Denmark - Wholesale    |
+      | Nordea Bank Estonia                |
+      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank Finland                |
+      | Nordea Bank Finland - CBB          |
+      | Nordea Bank Finland - Employee     |
+      | Nordea Bank Finland - PeB          |
+      | Nordea Bank Finland - Wealth       |
+      | Nordea Bank Finland - Wholesale    |
+      | Nordea Bank Frankfurt              |
+      | Nordea Bank Frankfurt - Employee   |
+      | Nordea Bank Frankfurt - Wholesale  |
+      | Nordea Bank London                 |
+      | Nordea Bank London - Employee      |
+      | Nordea Bank London - Wholesale     |
+      | Nordea Bank Luxembourg             |
+      | Nordea Bank Luxembourg - Employee  |
+      | Nordea Bank Luxembourg - Wholesale |
+      | Nordea Bank Norway                 |
+      | Nordea Bank Norway - CBB           |
+      | Nordea Bank Norway - Employee      |
+      | Nordea Bank Norway - PeB           |
+      | Nordea Bank Norway - Wealth        |
+      | Nordea Bank Norway - Wholesale     |
+      | Nordea Bank Poland                 |
+      | Nordea Bank Poland - Employee      |
+      | Nordea Bank Shanghai               |
+      | Nordea Bank Shanghai - Employee    |
+      | Nordea Bank Shanghai - Wholesale   |
+      | Nordea Bank Singapore              |
+      | Nordea Bank Singapore - Employee   |
+      | Nordea Bank Singapore - Wholesale  |
+      | Nordea Bank Sweden                 |
+      | Nordea Bank Sweden - CBB           |
+      | Nordea Bank Sweden - Employee      |
+      | Nordea Bank Sweden - PeB           |
+      | Nordea Bank Sweden - Wealth        |
+      | Nordea Bank Sweden - Wholesale     |
+      | Nordea Group                       |
+      | Shared                             |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | View               |
+      | Generic            |
+      | Watch List Manager |

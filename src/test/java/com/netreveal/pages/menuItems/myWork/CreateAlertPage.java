@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.List;
+
 public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
 
     @FindBy(id = "EIM_ChangeAlertType__EIM_DescriptionCreateAlert")
@@ -14,7 +16,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(id = "EIM_ChangeAlertType__DOMAIN_ID")
     private WebElement domainType;
 
-    @FindBy(id = "EIM_ChangeAlertType__ORGUNIT_ID")
+    @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
     private WebElement orgUnit;
 
     @FindBy(id = "Continue_spanicon")
@@ -55,6 +57,28 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
 
     public void chooseElementFromOrgUnit(String value) {
         selectElementByVisibleText(orgUnit, value);
+    }
+
+    public void chooseElementFromAlertCategory(String value) {
+        selectElementByVisibleText(alertCategory, value);
+    }
+
+    public void chooseElementFromAlertSubCategory(String value) {
+        selectElementByVisibleText(subAlertCategory, value);
+    }
+
+    private Integer getNumberOfDropdownElements(WebElement webElement) {
+        Select dropdown = new Select(webElement);
+        List<WebElement> elementsList = dropdown.getOptions();
+        return elementsList.size();
+    }
+
+    public Integer getNumberOfElementsFromOrgUnitDropdown() {
+        return getNumberOfDropdownElements(orgUnit);
+    }
+
+    public Integer getNumberOfElementsFromAlertSubCategoryDropdown() {
+        return getNumberOfDropdownElements(subAlertCategory) - 1;
     }
 
     public void fillCreateAlertFirstFields(CreateAlert createAlert) {

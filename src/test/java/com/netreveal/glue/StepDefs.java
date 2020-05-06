@@ -106,6 +106,9 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
+            case "bl":
+                loginPage.loginToNetReveal("bl", "Password1", 3);
+                break;
             case "amlinvestigator":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
                         Config.getUserDataAmlInvestigatorPassword(), 3);
@@ -1488,5 +1491,83 @@ public class StepDefs {
     public void iSeeKeyActionsWhichCannotMoveAnAlertIntoTheClosedByRiskEventTriageStatus(Integer numberOfActions) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getListOfVisibleKeyActions().size()).isEqualTo(numberOfActions);
+    }
+
+    @When("^I provide and submit the following values in the first step on the Create Alert screen:$")
+    public void iProvideAndSubmitTheFollowingValuesInTheFirstStepOnTheCreateAlertScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateAlert(list);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
+    }
+
+    @When("^I select the \"([^\"]*)\" alert category on the Create Alert screen$")
+    public void iSelectTheAlertCategoryOnTheCreateAlertScreen(String alertCategory) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.chooseElementFromAlertCategory(alertCategory);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Sub-Category dropdown on the Create Alert screen:$")
+    public void iSeeFollowingValuesInTheSubCategoryDropdownOnTheCreateAlertScreen(Integer numberOfValues,
+                                                                                  DataTable dataTable) {
+        List<String> subCategoryList = dataTable.asList(String.class);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        for (String subCategory : subCategoryList) {
+            createAlertPage.chooseElementFromAlertSubCategory(subCategory);
+        }
+        assertThat(createAlertPage.getNumberOfElementsFromAlertSubCategoryDropdown()).isEqualTo(numberOfValues);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Create Alert screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheCreateAlertScreen(Integer numberOfValues,
+                                                                                       DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        for (String orgUnit : organizationUnitList) {
+            createAlertPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(createAlertPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
+
+    @When("^I select the \"([^\"]*)\" alert category on the Manual Alert Details screen$")
+    public void iSelectTheAlertCategoryOnTheManualAlertDetailsScreen(String alertCategory) {
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        alertDetailsAmlManualPage.chooseElementFromAlertCategory(alertCategory);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Sub-Category dropdown on the Manual Alert Details screen:$")
+    public void iSeeFollowingValuesInTheSubCategoryDropdownOnTheManualAlertDetailsScreen(Integer numberOfValues,
+                                                                                         DataTable dataTable) {
+        List<String> subCategoryList = dataTable.asList(String.class);
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        for (String subCategory : subCategoryList) {
+            alertDetailsAmlManualPage.chooseElementFromAlertSubCategory(subCategory);
+        }
+        assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromAlertSubCategoryDropdown())
+                .isEqualTo(numberOfValues);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Manual Alert Details screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheManualAlertDetailsScreen(Integer numberOfValues,
+                                                                                              DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        for (String orgUnit : organizationUnitList) {
+            alertDetailsAmlManualPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the My Alerts screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheMyAlertsScreen(Integer numberOfValues,
+                                                                                    DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.locateOrgUnitDropdown();
+        for (String orgUnit : organizationUnitList) {
+            myActiveAlertsPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(myActiveAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 }

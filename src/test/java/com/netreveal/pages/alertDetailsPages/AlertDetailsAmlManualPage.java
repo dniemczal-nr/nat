@@ -3,6 +3,7 @@ package com.netreveal.pages.alertDetailsPages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -50,6 +51,15 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     @FindBy(xpath = "//span[contains(@class, 'CaseName')]//b")
     private WebElement caseName;
 
+    @FindBy(xpath = "//select[contains(@id, \"REASON_CODE_PARENT\")]")
+    private WebElement alertCategory;
+
+    @FindBy(xpath = "//select[contains(@id, \"REASON_CODE\") and not(contains(@id, \"PARENT\"))]")
+    private WebElement alertSubCategory;
+
+    @FindBy(xpath = "//select[contains(@id, \"ORGUNIT_ID\")]")
+    private WebElement orgUnit;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public static AlertDetailsAmlManualPage initAlertDetailsManualPage() {
@@ -72,6 +82,37 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
                 + "//img[contains(@src, \"plus\")]"))) {
             peopleAndDatesDivider.click();
         }
+    }
+
+    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        dropdown.selectByVisibleText(value);
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        selectElementByVisibleText(orgUnit, value);
+    }
+
+    public void chooseElementFromAlertCategory(String value) {
+        selectElementByVisibleText(alertCategory, value);
+    }
+
+    public void chooseElementFromAlertSubCategory(String value) {
+        selectElementByVisibleText(alertSubCategory, value);
+    }
+
+    private Integer getNumberOfDropdownElements(WebElement webElement) {
+        Select dropdown = new Select(webElement);
+        List<WebElement> elementsList = dropdown.getOptions();
+        return elementsList.size();
+    }
+
+    public Integer getNumberOfElementsFromOrgUnitDropdown() {
+        return getNumberOfDropdownElements(orgUnit);
+    }
+
+    public Integer getNumberOfElementsFromAlertSubCategoryDropdown() {
+        return getNumberOfDropdownElements(alertSubCategory) - 1;
     }
 
     @Override

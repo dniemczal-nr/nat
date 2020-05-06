@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -131,6 +132,12 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
     private WebElement nextPage;
+
+    @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
+    private WebElement orgUnit;
+
+    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealSuppAttrButton;
 
     private static final String sNextPageDisabledXpath = "//a[@class='fg-button ui-button ui-state-default next "
             + "ui-state-disabled']";
@@ -416,5 +423,32 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     private boolean isAlertChecked(int rowNum) {
         return utils.isElementPresent(By.xpath("//tr[" + rowNum + "][contains(@class,\"DTTT_selected selected\")]"));
+    }
+
+    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        dropdown.selectByVisibleText(value);
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        selectElementByVisibleText(orgUnit, value);
+    }
+
+    private Integer getNumberOfDropdownElements(WebElement webElement) {
+        Select dropdown = new Select(webElement);
+        List<WebElement> elementsList = dropdown.getOptions();
+        return elementsList.size();
+    }
+
+    public Integer getNumberOfElementsFromOrgUnitDropdown() {
+        return getNumberOfDropdownElements(orgUnit) - 1;
+    }
+
+    public void locateOrgUnitDropdown() {
+        waits.waitForElementToBeClickableAndClick(minMaxButton);
+        if (getActualViewName().contains("Watch List Manager")) {
+            waits.waitForElementToBeClickableAndClick(revealSuppAttrButton);
+        }
+        waits.waitForElementToBeClickable(orgUnit);
     }
 }

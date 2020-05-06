@@ -585,3 +585,127 @@ Feature: 20 Alert Details Screen
       | amlsupervisor   | Inactive        | Linked Closed         | 0               |
       | amlsupervisor   | Inactive        | Closed Suspicious     | 0               |
       | amlsupervisor   | Inactive        | Closed Non Suspicious | 0               |
+
+  @20-23
+  @AML
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  Scenario Outline: 20-23 Verify that for an <Type/Sub-Type> alert, all required alert sub-categories are available on the Manual Alert Details screen
+    When I log into NetReveal as "bl"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Active/Inactive        | Active          |
+      | Alert Source           | MANUAL          |
+    And I open the first not locked alert from the search results list
+    And I select the "Cash" alert category on the Manual Alert Details screen
+    Then I see "6" following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Large cash deposit amount(s)    |
+      | Large cash withdrawal amount(s) |
+      | Large volume of cash deposits   |
+      | Multiple cash deposits          |
+      | Multiple cash withdrawals       |
+      | Unusual foreign exchange        |
+    When I select the "Cheque" alert category on the Manual Alert Details screen
+    Then I see "3" following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Large cheque transaction amount(s)      |
+      | Large volume of cheque transactions     |
+      | Multiple cheques from different sources |
+    When I select the "Deposits" alert category on the Manual Alert Details screen
+    Then I see "5" following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Deposit(s) from high risk country |
+      | Multiple Branches                 |
+      | Unusually high deposit volume     |
+      | Unusually high deposit amount(s)  |
+      | Unusual safe deposit box activity |
+    When I select the "Other" alert category on the Manual Alert Details screen
+    Then I see "2" following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Intended Use breach |
+      | Tip off             |
+    When I select the "Suspicious Presentation" alert category on the Manual Alert Details screen
+    Then I see "5" following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Branch distant from customer address         |
+      | Customer reluctant to provide information    |
+      | Identification concerns                      |
+      | Incomplete/Inconsistent customer information |
+      | Suspicious behaviour                         |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Type/Sub-Type             |
+      | AML                       |
+      | AML - Suspicious Activity |
+
+  @20-24
+  @OrganizationUnit
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  Scenario: 20-24 Verify that all required Organization Units are available in the Organization Unit dropdown on the Manual Alert Details screen
+    When I log into NetReveal as "bl"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Active/Inactive        | Active     |
+      | Alert Source           | MANUAL     |
+    And I open the first not locked alert from the search results list
+    Then I see "45" following values in the Organization Unit dropdown on the Manual Alert Details screen:
+      | Nordea Bank Denmark                |
+      | Nordea Bank Denmark - CBB          |
+      | Nordea Bank Denmark - Employee     |
+      | Nordea Bank Denmark - PeB          |
+      | Nordea Bank Denmark - Wealth       |
+      | Nordea Bank Denmark - Wholesale    |
+      | Nordea Bank Estonia                |
+      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank Finland                |
+      | Nordea Bank Finland - CBB          |
+      | Nordea Bank Finland - Employee     |
+      | Nordea Bank Finland - PeB          |
+      | Nordea Bank Finland - Wealth       |
+      | Nordea Bank Finland - Wholesale    |
+      | Nordea Bank Frankfurt              |
+      | Nordea Bank Frankfurt - Employee   |
+      | Nordea Bank Frankfurt - Wholesale  |
+      | Nordea Bank London                 |
+      | Nordea Bank London - Employee      |
+      | Nordea Bank London - Wholesale     |
+      | Nordea Bank Luxembourg             |
+      | Nordea Bank Luxembourg - Employee  |
+      | Nordea Bank Luxembourg - Wholesale |
+      | Nordea Bank Norway                 |
+      | Nordea Bank Norway - CBB           |
+      | Nordea Bank Norway - Employee      |
+      | Nordea Bank Norway - PeB           |
+      | Nordea Bank Norway - Wealth        |
+      | Nordea Bank Norway - Wholesale     |
+      | Nordea Bank Poland                 |
+      | Nordea Bank Poland - Employee      |
+      | Nordea Bank Shanghai               |
+      | Nordea Bank Shanghai - Employee    |
+      | Nordea Bank Shanghai - Wholesale   |
+      | Nordea Bank Singapore              |
+      | Nordea Bank Singapore - Employee   |
+      | Nordea Bank Singapore - Wholesale  |
+      | Nordea Bank Sweden                 |
+      | Nordea Bank Sweden - CBB           |
+      | Nordea Bank Sweden - Employee      |
+      | Nordea Bank Sweden - PeB           |
+      | Nordea Bank Sweden - Wealth        |
+      | Nordea Bank Sweden - Wholesale     |
+      | Nordea Group                       |
+      | Shared                             |
+    And I am on Main Menu
+    And I log out
