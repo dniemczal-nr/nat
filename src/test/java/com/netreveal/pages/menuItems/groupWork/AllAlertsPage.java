@@ -183,7 +183,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void openLinkedToSection() {
         waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Linked')]//img"));
         if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
-            supplementaryAttributesLabel.click();
+            linkedToLabel.click();
         }
     }
 
