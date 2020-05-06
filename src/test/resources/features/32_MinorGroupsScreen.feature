@@ -5,7 +5,7 @@
 @Screens
 @EIM
 
-Feature: 31 Minor Groups Screen
+Feature: 32 Minor Groups Screen
 
   Background:
     Given I open NetReveal Environment

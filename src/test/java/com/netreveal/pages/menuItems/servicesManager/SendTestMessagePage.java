@@ -1,7 +1,6 @@
 package com.netreveal.pages.menuItems.servicesManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.tmatesoft.svn.core.SVNDirEntry;
@@ -176,8 +175,7 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         Clipboard clipboard = toolkit.getSystemClipboard();
         StringSelection copiedString = new StringSelection(message);
         clipboard.setContents(copiedString, null);
-        messageTextField.sendKeys(Keys.LEFT_CONTROL + "v");
-        messageTextField.sendKeys(Keys.CLEAR);
+        messageTextField.sendKeys(message);
         send.click();
     }
 }

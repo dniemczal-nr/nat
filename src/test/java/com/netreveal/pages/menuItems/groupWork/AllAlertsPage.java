@@ -166,7 +166,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillAllAlertsFieldsWlm(AllAlerts allAlerts) {
-        supplementaryAttributesLabel.click();
+        utils.waitForTableProcessingToFinish();
+        openSupplementaryAttributesSection();
         waits.waitForElementVisibility(typeSubTypeDropDown);
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
@@ -174,9 +175,23 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
         selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
         selectElementByVisibleText(dataSourceDropDown, allAlerts.getDataSource());
-        linkedToLabel.click();
+        openLinkedToSection();
         waits.waitForElementVisibility(messageIdTextBoxWLM);
         utils.fillTextField(messageIdTextBoxWLM, allAlerts.getMessageId());
+    }
+
+    public void openLinkedToSection() {
+        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Linked')]//img"));
+        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
+            supplementaryAttributesLabel.click();
+        }
+    }
+
+    public void openSupplementaryAttributesSection() {
+        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Supplementary')]//img"));
+        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Supplementary')]//img[contains(@src, 'plus')]"))) {
+            supplementaryAttributesLabel.click();
+        }
     }
 
     public String getActualViewName() {

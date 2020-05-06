@@ -1,9 +1,6 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.userPages.UserDetailsPage;
-import com.netreveal.pages.userPages.UserGroupDetailsPage;
-import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlManualPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsAmlPage;
 import com.netreveal.pages.alertDetailsPages.AlertDetailsPage;
@@ -19,6 +16,9 @@ import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.BatchProcessingPage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
 import com.netreveal.pages.menuItems.watchlistManager.StandardListsPage;
+import com.netreveal.pages.userPages.UserDetailsPage;
+import com.netreveal.pages.userPages.UserGroupDetailsPage;
+import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
@@ -27,7 +27,6 @@ import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
@@ -462,9 +461,6 @@ public class StepDefs {
         String uploadDir = SimpleSupport.setUploadDir(messageType);
         SshClient sshClient = new SshClient(getNordeaQaBatchHostname(), getNordeaQaUsername(), getNordeaQaPassword());
         Path localPath = Paths.get("TestFiles/" + messageType);
-        new SvnClient()
-                .createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
-        Files.createFile(Paths.get(localPath + "/" + filename + ".flag"));
         sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
         sshClient.uploadFileToTheServer(filename + ".flag", localPath.toString(), uploadDir);
         sshClient.waitForFilesToBeProcessed(filename, uploadDir);
