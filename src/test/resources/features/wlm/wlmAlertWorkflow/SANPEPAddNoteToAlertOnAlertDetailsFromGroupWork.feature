@@ -19,12 +19,12 @@ Feature: Add Note - Adding note to alert on Alert Details
     And I am on Main Menu
     When I open menu item: "<PATH>"
     And I provide and submit a search criteria on All Alerts page:
-      | field           | value           |
-      | Date From       | 01/10/2009      |
-      | Type/Sub-Type   | Sanctions & PEP |
-      | Alert Source    | Batch           |
-      | Active/Inactive | Active          |
-      | Subject         | Customer        |
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | <TYPE>     |
+      | Alert Source    | Batch      |
+      | Active/Inactive | Active     |
+      | Subject         | Customer   |
     And I open first available alert
     And I open "Notes" tab on Alert Details Page
     And I click on attach new note on Alert Details Page
@@ -49,5 +49,8 @@ Feature: Add Note - Adding note to alert on Alert Details
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | USER_ACTION | PATH                   | REASON             | COMMENT    |
-      | wlmsupervisor | wlm supervisor | Add note    | Group Work->All Alerts | Information logged | Added note |
+      | USER                   | USER_VALUE                   | USER_ACTION  | PATH                   | REASON             | COMMENT    | TYPE                               |
+      | eqh_nonmdm_abs_sup     | NonMDM ABS Supervisor        | Add Document | Group Work->All Alerts | Information logged | Added note | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup | NonMDM Onboarding Supervisor | Add Document | Group Work->All Alerts | Information logged | Added note | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor  | FinCEN Supervisor            | Add Document | Group Work->All Alerts | Information logged | Added note | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor | RealTime Supervisor          | Add Document | Group Work->All Alerts | Information logged | Added note | WLM - Realtime                     |

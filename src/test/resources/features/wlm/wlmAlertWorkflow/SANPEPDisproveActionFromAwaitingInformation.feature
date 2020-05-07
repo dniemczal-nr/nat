@@ -22,13 +22,12 @@ Feature: WLM SAN & PEP Alert Workflow Disprove Action from Awaiting Information
     And I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
+      | Type/Sub-Type   | <TYPE>  |
       | Alert Source    | Batch            |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
       | Subject         | Customer         |
     And I open first available alert with number of matches "1"
-    Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     And I take note of the Reason of Match & Watchlist Entry ID in All Matches section for verification
     When I select key action "<USER_ACTION>" on Alert Details Page
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
@@ -60,5 +59,8 @@ Feature: WLM SAN & PEP Alert Workflow Disprove Action from Awaiting Information
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | INITIAL_STATUS       | NEW_STATUS | USER_ACTION | ENABLED_KEY_ACTIONS                         |
-      | wlmsupervisor | wlm supervisor | Awaiting Information | Disproved  | Disprove    | Assign,Confirm,Disprove,Match,Info Received |
+      | USER                    | USER_VALUE                   | INITIAL_STATUS       | NEW_STATUS | USER_ACTION | TYPE |
+      | eqh_nonmdm_abs_sup      | NonMDM ABS Supervisor        | Awaiting Information | Disproved  | Disprove    | WLM ABS-Customers-Employees-NonMDM          |
+      | eqh_nonmdm_onboard_sup  | NonMDM Onboarding Supervisor | Awaiting Information | Disproved  | Disprove    | WLM NonMDM-EQH-Network-Onboarding           |
+      | eqh_fincen_supervisor   | FinCEN Supervisor            | Awaiting Information | Disproved  | Disprove    | WLM - FinCEN                                |
+#      | eqh_realtime_supervisor | RealTime Supervisor          | Awaiting Information | Disproved  | Disprove    | WLM - Realtime                              |

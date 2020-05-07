@@ -22,7 +22,7 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
     And I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
+      | Type/Sub-Type   | <TYPE>           |
       | Data Source     | Subject          |
       | Alert Source    | Batch            |
       | Active/Inactive | Active           |
@@ -30,7 +30,6 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
     And I open Watch list Manager View on all Alerts Page
     And I checked "2" checkbox of the first record listed in Search results on All Alerts Page
     Then I open "Sanctions & PEP" Mass Action window on All Alert Page
-    And I verify that Action dropdown in has mass actions: "<MASS_ACTIONS>" on All Alert Page
     And I provide all fields for Mass Action on All Alerts page:
       | field   | value                              |
       | Action  | <USER_ACTION>                      |
@@ -86,13 +85,16 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
       | field  | value         |
       | Action | <USER_ACTION> |
     Then Subject Alert Audit Log Table shows values as follows in Audit Log:
-      | field        | value            |
-      | Action       | <USER_ACTION>    |
-      | Performed By | <USER_VALUE>     |
-      | Reason       | Other            |
+      | field        | value         |
+      | Action       | <USER_ACTION> |
+      | Performed By | <USER_VALUE>  |
+      | Reason       | Other         |
     And I assert that status did not changed on Audit Log Page
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | INITIAL_STATUS | USER_ACTION | MASS_ACTIONS                                                                            |
-      | wlmsupervisor | wlm supervisor | New            | Assign      | Assign,Disprove,Link to Current Case,Link to Existing Case,Link to New Case,Match,Refer |
+      | USER                    | USER_VALUE                   | INITIAL_STATUS | USER_ACTION | TYPE                               |
+      | eqh_nonmdm_abs_sup      | NonMDM ABS Supervisor        | New            | Assign      | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup  | NonMDM Onboarding Supervisor | New            | Assign      | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor   | FinCEN Supervisor            | New            | Assign      | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor | RealTime Supervisor          | New            | Assign      | WLM - Realtime                     |

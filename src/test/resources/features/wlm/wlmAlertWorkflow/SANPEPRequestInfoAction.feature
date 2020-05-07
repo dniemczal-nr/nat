@@ -23,17 +23,16 @@ Feature: WLM SAN & PEP Alert Workflow Request Info Action from Referred
     And I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
+      | Type/Sub-Type   | <TYPE>           |
       | Alert Source    | Batch            |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
     #      | Subject         | Customer               |
     And I open first available alert
-    Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
-    When I select key action "<USER_ACTION>" on Alert Details Page
-    And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
+    And I select key action "<USER_ACTION>" on Alert Details Page
+    Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Information Required |
-    And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
+    When I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     Then Success prompt is visible on Any Page
     And I assert that status of the alert is "Awaiting Information" on WLM Alert Details page
     When I open Alert Management tab on the Alert details screen
@@ -55,6 +54,12 @@ Feature: WLM SAN & PEP Alert Workflow Request Info Action from Referred
     And I log out
 
     Examples:
-      | USER            | USER_VALUE       | INITIAL_STATUS | USER_ACTION  | ENABLED_KEY_ACTIONS                        |
-      | wlminvestigator | wlm investigator | Referred       | Request Info | Confirm,Disprove,Match,Request Info        |
-      | wlmsupervisor   | wlm supervisor   | Referred       | Request Info | Assign,Confirm,Disprove,Match,Request Info |
+      | USER                      | USER_VALUE                     | INITIAL_STATUS | USER_ACTION  | TYPE                               |
+      | eqh_nonmdm_abs_inv        | NonMDM ABS Investigator        | Referred       | Request Info | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_inv    | NonMDM Onboarding Investigator | Referred       | Request Info | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_investigator   | FinCEN Investigator            | Referred       | Request Info | WLM - FinCEN                       |
+#      | eqh_realtime_investigator | RealTime Investigator          | Referred       | Request Info | WLM - Realtime                     |
+      | eqh_nonmdm_abs_sup        | NonMDM ABS Supervisor          | Referred       | Request Info | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup    | NonMDM Onboarding Supervisor   | Referred       | Request Info | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor     | FinCEN Supervisor              | Referred       | Request Info | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor   | RealTime Supervisor            | Referred       | Request Info | WLM - Realtime                     |

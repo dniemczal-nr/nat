@@ -22,18 +22,17 @@ Feature: WLM SAN & PEP Alert Workflow Match Action from Reopen
     And I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
+      | Type/Sub-Type   | <TYPE>           |
       | Alert Source    | Batch            |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
       | Subject         | Customer         |
     And I open first available alert
-    Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
-    When I select key action "<USER_ACTION>" on Alert Details Page
+    And I select key action "<USER_ACTION>" on Alert Details Page
     Then Success prompt is visible on Any Page
     And I assert that status of the alert is "Suspected" on WLM Alert Details page
-    And I open Alert Management tab on the Alert details screen
-    And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
+    When I open Alert Management tab on the Alert details screen
+    Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |
       | Assigned By     |
       | Last Updated By |
@@ -51,5 +50,8 @@ Feature: WLM SAN & PEP Alert Workflow Match Action from Reopen
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | INITIAL_STATUS | USER_ACTION | ENABLED_KEY_ACTIONS                                                                             |
-      | wlmsupervisor | wlm supervisor | Reopened       | Match       | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case |
+      | USER                      | USER_VALUE                     | INITIAL_STATUS | USER_ACTION | TYPE                               |
+      | eqh_nonmdm_abs_inv        | NonMDM ABS Investigator        | Reopened       | Match       | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_inv    | NonMDM Onboarding Investigator | Reopened       | Match       | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_investigator   | FinCEN Investigator            | Reopened       | Match       | WLM - FinCEN                       |
+#      | eqh_realtime_investigator | RealTime Investigator          | Reopened       | Match       | WLM - Realtime                     |

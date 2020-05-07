@@ -424,5 +424,4 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + title + "\')]";
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(xpath)));
     }
-
 }

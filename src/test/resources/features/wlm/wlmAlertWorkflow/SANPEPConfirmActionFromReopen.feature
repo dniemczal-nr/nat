@@ -22,13 +22,12 @@ Feature: WLM SAN & PEP Alert Workflow Confirm Action from Reopen
     And I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
+      | Type/Sub-Type   | <TYPE>           |
       | Alert Source    | Batch            |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
       | Subject         | Customer         |
     And I open first available alert
-    And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Other |
@@ -66,5 +65,8 @@ Feature: WLM SAN & PEP Alert Workflow Confirm Action from Reopen
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | INITIAL_STATUS | USER_ACTION | NEW_STATUS | ENABLED_KEY_ACTIONS                                                                             |
-      | wlmsupervisor | wlm supervisor | Reopened       | Confirm     | Confirmed  | Assign,Confirm,Disprove,Match,Refer,Link to Existing Case,Link to New Case,Link to Current Case |
+      | USER                   | USER_VALUE                   | INITIAL_STATUS | USER_ACTION | NEW_STATUS | TYPE                               |
+      | eqh_nonmdm_abs_sup     | NonMDM ABS Supervisor        | Reopened       | Confirm     | Confirmed  | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup | NonMDM Onboarding Supervisor | Reopened       | Confirm     | Confirmed  | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor  | FinCEN Supervisor            | Reopened       | Confirm     | Confirmed  | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor | RealTime Supervisor          | Reopened       | Confirm     | Confirmed  | WLM - Realtime                     |

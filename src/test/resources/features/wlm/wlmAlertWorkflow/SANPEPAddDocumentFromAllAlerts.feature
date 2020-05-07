@@ -19,12 +19,12 @@ Feature: Alert Workflow - Add Document to an Alert via All Alerts
     And I am on Main Menu
     When I open menu item: "<PATH>"
     And I provide and submit a search criteria on All Alerts page:
-      | field           | value           |
-      | Date From       | 01/10/2009      |
-      | Type/Sub-Type   | Sanctions & PEP |
-      | Alert Source    | Batch           |
-      | Active/Inactive | Active          |
-      | Subject         | Customer        |
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | <TYPE>     |
+      | Alert Source    | Batch      |
+      | Active/Inactive | Active     |
+      | Subject         | Customer   |
     And I open first available alert
     And I open "Documents" tab on Alert Details Page
 #    attach new not empty file
@@ -61,5 +61,8 @@ Feature: Alert Workflow - Add Document to an Alert via All Alerts
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | USER_ACTION  | PATH                   | COMMENT       |
-      | wlmsupervisor | wlm supervisor | Add Document | Group Work->All Alerts | short comment |
+      | USER                    | USER_VALUE                   | USER_ACTION  | PATH                   | COMMENT       | TYPE                               |
+      | eqh_nonmdm_abs_sup      | NonMDM ABS Supervisor        | Add Document | Group Work->All Alerts | short comment | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup  | NonMDM Onboarding Supervisor | Add Document | Group Work->All Alerts | short comment | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor   | FinCEN Supervisor            | Add Document | Group Work->All Alerts | short comment | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor | RealTime Supervisor          | Add Document | Group Work->All Alerts | short comment | WLM - Realtime                     |

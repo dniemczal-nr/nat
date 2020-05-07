@@ -22,22 +22,21 @@ Feature: WLM SAN & PEP Alert Workflow Refer Action from New
     And I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
+      | Type/Sub-Type   | <TYPE>           |
       | Alert Source    | Batch            |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
     #      | Subject         | Customer               |
     And I open first available alert
-    Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
-    When I select key action "<USER_ACTION>" on Alert Details Page
+    And I select key action "<USER_ACTION>" on Alert Details Page
     And I search and select user "<USER_VALUE>" on Assign Alert workflow
-    And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
+    Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Investigation Needed |
-    And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
+    When I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     Then Success prompt is visible on Any Page
     And I assert that status of the alert is "<NEW_STATUS>" on WLM Alert Details page
     When I open Alert Management tab on the Alert details screen
-    And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
+    Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |
       | Assigned By     |
       | Last Updated By |
@@ -55,7 +54,12 @@ Feature: WLM SAN & PEP Alert Workflow Refer Action from New
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | USER_ACTION | INITIAL_STATUS | NEW_STATUS | ENABLED_KEY_ACTIONS         |
-#      | wlminvestigator   | wlm investigator | Refer       | New            | Referred   | Disprove,Match,Refer                                                                           |
-      | wlmsupervisor | wlm supervisor | Refer       | New            | Referred   | Assign,Disprove,Match,Refer |
-#      | wlmsupervisor     | wlm supervisor   | Refer       | New            | Referred   | Assign,Disprove,Match,Refer                                                                    |
+      | USER                    | USER_VALUE                     | USER_ACTION | INITIAL_STATUS | NEW_STATUS | TYPE                               |
+      | eqh_nonmdm_abs_inv      | NonMDM ABS Investigator        | Refer       | New            | Referred   | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_inv  | NonMDM Onboarding Investigator | Refer       | New            | Referred   | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_investigator | FinCEN Investigator            | Refer       | New            | Referred   | WLM - FinCEN                       |
+#      | eqh_realtime_investigator | RealTime Investigator          | Refer       | New       | Referred   | WLM - Realtime                     |
+      | eqh_nonmdm_abs_sup      | NonMDM ABS Supervisor          | Refer       | New            | Referred   | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup  | NonMDM Onboarding Supervisor   | Refer       | New            | Referred   | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor   | FinCEN Supervisor              | Refer       | New            | Referred   | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor   | RealTime Supervisor            | Refer       | New       | Referred   | WLM - Realtime                     |

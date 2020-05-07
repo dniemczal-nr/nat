@@ -22,7 +22,7 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Confirmed
     And I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
+      | Type/Sub-Type   | <TYPE>           |
       | Alert Source    | Batch            |
       | Active/Inactive | Inactive         |
       | Status          | <INITIAL_STATUS> |
@@ -56,9 +56,11 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Confirmed
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | INITIAL_STATUS | USER_ACTION | ENABLED_KEY_ACTION | NEW_STATUS |
-      | wlmsupervisor | wlm supervisor | Confirmed      | Reopen      | Reopen             | Reopened   |
-      | wlmsupervisor | wlm supervisor | Disproved      | Reopen      | Reopen             | Reopened   |
+      | USER                   | USER_VALUE                   | INITIAL_STATUS | USER_ACTION | ENABLED_KEY_ACTION | NEW_STATUS | TYPE                               |
+      | eqh_nonmdm_abs_sup     | NonMDM ABS Supervisor        | Confirmed      | Reopen      | Reopen             | Reopened   | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup | NonMDM Onboarding Supervisor | Confirmed      | Reopen      | Reopen             | Reopened   | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor  | FinCEN Supervisor            | Confirmed      | Reopen      | Reopen             | Reopened   | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor | RealTime Supervisor          | Confirmed      | Reopen       | Reopen             | Reopened   | WLM - Realtime                     |
 
   Scenario Outline: Negative Testing - WLM SAN & PEP Alert Workflow Action=REOPEN by other than supervisor users
     Given I log into NetReveal as "<USER>"
@@ -67,7 +69,7 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Confirmed
     And I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
+      | Type/Sub-Type   | <TYPE>           |
       | Alert Source    | Batch            |
       | Active/Inactive | Inactive         |
       | Status          | <INITIAL_STATUS> |
@@ -76,5 +78,8 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Confirmed
     Then The Key Action Buttons not present on the Alert Details page: "Reopen"
 
     Examples:
-      | USER            | INITIAL_STATUS |
-      | wlminvestigator | Confirmed      |
+      | USER                    | INITIAL_STATUS | TYPE                               |
+      | eqh_nonmdm_abs_inv      | Confirmed      | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_inv  | Confirmed      | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_investigator | Confirmed      | WLM - FinCEN                       |
+#      | eqh_realtime_investigator | Confirmed                      | WLM - Realtime                     |
