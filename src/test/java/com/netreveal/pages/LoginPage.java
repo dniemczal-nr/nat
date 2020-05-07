@@ -62,7 +62,7 @@ public class LoginPage extends BasePage<LoginPage> {
         return threads;
     }
 
-    private boolean wasLoginSuccessful() {
+    private boolean wasLoginSuccessfulThreaded() {
         List<Thread> threads = getLoginWaitThreads();
         while (true) {
             for (Thread t : threads) {
@@ -73,6 +73,10 @@ public class LoginPage extends BasePage<LoginPage> {
                 }
             }
         }
+    }
+
+    private boolean wasLoginSuccessful() {
+        return !utils.isElementPresent(By.xpath("//div[@role = 'alert']"));
     }
 
     /**
