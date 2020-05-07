@@ -120,6 +120,8 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
             goToNextPageButton.click();
             waitForProcessing();
             waits.waitForElementVisibility(listDataTableBody);
+            waits.waitForElementVisibility(By.xpath("//div[contains(@id, 'ListData_StdList') "
+                    + "and @style ='opacity: 1;']"));
             dataTableData.addAll(Utils.getMapsFromTable(listDataTableBody, listDataTableHead));
         }
         return dataTableData.stream().map(row -> row.get("COUNTRY_NAME")).collect(Collectors.toList());

@@ -35,12 +35,15 @@ public class LoginPage extends BasePage<LoginPage> {
     protected Waits waits = new Waits();
 
     private void fillUsernameAndPassword(String username, String password) {
-        waits.waitForElementVisibility(usernameField);
+        waits.waitForElementToBeClickableAndClick(usernameField);
         usernameField.clear();
         usernameField.sendKeys(username);
+
+        waits.waitForElementToBeClickableAndClick(passwordField);
         passwordField.clear();
         passwordField.sendKeys(password);
     }
+
 
     public LoginPage open(String website) {
         return new LoginPage().get(website);
@@ -62,7 +65,7 @@ public class LoginPage extends BasePage<LoginPage> {
         return threads;
     }
 
-    private boolean wasLoginSuccessful() {
+    private boolean wasLoginSuccessfulThreaded() {
         List<Thread> threads = getLoginWaitThreads();
         while (true) {
             for (Thread t : threads) {
@@ -73,6 +76,10 @@ public class LoginPage extends BasePage<LoginPage> {
                 }
             }
         }
+    }
+
+    private boolean wasLoginSuccessful() {
+        return !utils.isElementPresent(By.xpath("//div[@role = 'alert']"));
     }
 
     /**

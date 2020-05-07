@@ -108,4 +108,5 @@ Feature: 4 Manually create an alert
     And I add comment in Action Comment Section and click Save button
     Then I can see selected case name on Manual Alert Details screen
     And I see alert in status "Linked" on Alert Details screen
-
+    And I am on Main Menu
+    And I log out

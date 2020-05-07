@@ -13,13 +13,13 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return new AlertDetailsAmlPage().get();
     }
 
-    @FindBy(xpath = "//input[contains(@title,\"Time Period\")]")
+    @FindBy(xpath = "//input[contains(@id, 'TimePeriod')]")
     private WebElement timePeriodFilter;
 
-    @FindBy(xpath = "//input[contains(@title,\"Scenario Name\")]")
+    @FindBy(xpath = "//input[contains(@id,\"ScenarioName\")]")
     private WebElement scenarioNameFilter;
 
-    @FindBy(xpath = "//input[contains(@title,\"Account ID\")]")
+    @FindBy(xpath = "//input[contains(@id,\"Account\")]")
     private WebElement accountIdFilter;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_TIME_PERIOD\")]")

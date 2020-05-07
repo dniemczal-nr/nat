@@ -4,7 +4,7 @@
 @33
 @Groups
 @BasePlat
-Feature: Users Groups
+Feature: 33 Users Groups
 
   Background:
     Given I open NetReveal Environment
