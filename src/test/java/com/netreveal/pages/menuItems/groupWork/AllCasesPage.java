@@ -5,6 +5,7 @@ import com.netreveal.support.AllCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -22,7 +23,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@name, \"ORGUNIT_ID\")]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//a[contains(@id, \"EIM_SearchCase_1__EIM_SearchOtherAttributes\")]")
+    @FindBy(xpath = "//a[contains(@id, \"EIM_SearchOtherAttributes\")]")
     private WebElement supplementaryAttributesLabel;
 
     @FindBy(id = "EIM_SearchCase_1__EIM_SearchCreatedDate__FROM")
@@ -138,5 +139,29 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void goToCreateNewCase() {
         waits.waitForElementToBeClickableAndClick(createNewCaseButtonToolbar);
+    }
+
+    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        dropdown.selectByVisibleText(value);
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        selectElementByVisibleText(organizationUnitDropDown, value);
+    }
+
+    private Integer getNumberOfDropdownElements(WebElement webElement) {
+        Select dropdown = new Select(webElement);
+        List<WebElement> elementsList = dropdown.getOptions();
+        return elementsList.size();
+    }
+
+    public Integer getNumberOfElementsFromOrgUnitDropdown() {
+        return getNumberOfDropdownElements(organizationUnitDropDown) - 1;
+    }
+
+    public void locateOrgUnitDropdown() {
+        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+        waits.waitForElementToBeClickable(organizationUnitDropDown);
     }
 }

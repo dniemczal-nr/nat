@@ -134,7 +134,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     private WebElement nextPage;
 
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
-    private WebElement orgUnit;
+    private WebElement orgUnitDropdown;
 
     @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
@@ -431,7 +431,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(orgUnit, value);
+        selectElementByVisibleText(orgUnitDropdown, value);
     }
 
     private Integer getNumberOfDropdownElements(WebElement webElement) {
@@ -441,7 +441,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     }
 
     public Integer getNumberOfElementsFromOrgUnitDropdown() {
-        return getNumberOfDropdownElements(orgUnit) - 1;
+        return getNumberOfDropdownElements(orgUnitDropdown) - 1;
     }
 
     public void locateOrgUnitDropdown() {
@@ -449,6 +449,6 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         if (getActualViewName().contains("Watch List Manager")) {
             waits.waitForElementToBeClickableAndClick(revealSuppAttrButton);
         }
-        waits.waitForElementToBeClickable(orgUnit);
+        waits.waitForElementToBeClickable(orgUnitDropdown);
     }
 }

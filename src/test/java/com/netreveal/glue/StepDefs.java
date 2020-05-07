@@ -1582,4 +1582,48 @@ public class StepDefs {
         }
         assertThat(allAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the All Cases screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheAllCasesScreen(Integer numberOfValues,
+                                                                                    DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.locateOrgUnitDropdown();
+        for (String orgUnit : organizationUnitList) {
+            allCasesPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(allCasesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the My Cases screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheMyCasesScreen(Integer numberOfValues,
+                                                                                   DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        myActiveCasesPage.locateOrgUnitDropdown();
+        for (String orgUnit : organizationUnitList) {
+            myActiveCasesPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(myActiveCasesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
+
+    @When("^I provide and submit the following values in the first step on the Create Case screen:$")
+    public void iProvideAndSubmitTheFollowingValuesInTheFirstStepOnTheCreateCaseScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCase(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateNewCaseFirstStepFields(simpleSupport.getCreateCase());
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Create Case screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheCreateCaseScreen(Integer numberOfValues,
+                                                                                      DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        for (String orgUnit : organizationUnitList) {
+            createCasePage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(createCasePage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
 }

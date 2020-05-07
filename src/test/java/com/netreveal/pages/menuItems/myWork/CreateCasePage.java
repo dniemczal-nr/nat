@@ -4,6 +4,9 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CreateCase;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
+
+import java.util.List;
 
 public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     public static CreateCasePage initCreateCasePage() {
@@ -44,5 +47,33 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(dueDate);
         utils.fillTextField(dueDate, createCase.getDueDate());
         saveButton.click();
+    }
+
+    public void fillCreateNewCaseFirstStepFields(CreateCase createCase) {
+        waits.waitForElementVisibility(typeSubTypeDropDown);
+        utils.selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
+        utils.selectElementByVisibleText(typeSubTypeDropDown, createCase.getTypeSubType());
+        utils.fillTextField(caseName, createCase.getName() + (System.currentTimeMillis()));
+        utils.fillTextField(caseDescription, createCase.getDescription());
+        continueButton.click();
+    }
+
+    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        dropdown.selectByVisibleText(value);
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        selectElementByVisibleText(organizationUnitDropDown, value);
+    }
+
+    private Integer getNumberOfDropdownElements(WebElement webElement) {
+        Select dropdown = new Select(webElement);
+        List<WebElement> elementsList = dropdown.getOptions();
+        return elementsList.size();
+    }
+
+    public Integer getNumberOfElementsFromOrgUnitDropdown() {
+        return getNumberOfDropdownElements(organizationUnitDropDown);
     }
 }
