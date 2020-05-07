@@ -23,7 +23,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     private WebElement caseReason;
 
     @FindBy(xpath = "//select[contains(@name, \"ORGANIZATION_UNIT\")]")
-    private WebElement organizationUnitDropDown;
+    private WebElement organizationUnitDropdown;
 
     @FindBy(xpath = "//input[contains(@name, \"CASE_NAME\")]")
     private WebElement caseName;
@@ -39,7 +39,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     public void fillCreateNewCaseFields(CreateCase createCase) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
-        utils.selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
+        utils.selectElementByVisibleText(organizationUnitDropdown, createCase.getOrgUnit());
         utils.selectElementByVisibleText(typeSubTypeDropDown, createCase.getTypeSubType());
         utils.fillTextField(caseName, createCase.getName() + (System.currentTimeMillis()));
         utils.fillTextField(caseDescription, createCase.getDescription());
@@ -51,7 +51,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     public void fillCreateNewCaseFirstStepFields(CreateCase createCase) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
-        utils.selectElementByVisibleText(organizationUnitDropDown, createCase.getOrgUnit());
+        utils.selectElementByVisibleText(organizationUnitDropdown, createCase.getOrgUnit());
         utils.selectElementByVisibleText(typeSubTypeDropDown, createCase.getTypeSubType());
         utils.fillTextField(caseName, createCase.getName() + (System.currentTimeMillis()));
         utils.fillTextField(caseDescription, createCase.getDescription());
@@ -64,7 +64,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     }
 
     public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(organizationUnitDropDown, value);
+        selectElementByVisibleText(organizationUnitDropdown, value);
     }
 
     private Integer getNumberOfDropdownElements(WebElement webElement) {
@@ -74,6 +74,6 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     }
 
     public Integer getNumberOfElementsFromOrgUnitDropdown() {
-        return getNumberOfDropdownElements(organizationUnitDropDown);
+        return getNumberOfDropdownElements(organizationUnitDropdown);
     }
 }

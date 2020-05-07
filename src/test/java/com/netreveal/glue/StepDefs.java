@@ -86,6 +86,7 @@ public class StepDefs {
     private CreateGroupsPage createGroupsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
     private StandardListsPage standardListsPage;
+    private AllDisclosuresPage allDisclosuresPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -109,9 +110,13 @@ public class StepDefs {
             case "bl":
                 loginPage.loginToNetReveal("bl", "Password1", 3);
                 break;
-            case "amlinvestigator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword(), 3);
+            case "AML Investigator":
+                loginPage.loginToNetReveal("aml_investigator",
+                        "Password123!", 3);
+                break;
+            case "AML Supervisor":
+                loginPage.loginToNetReveal("aml_supervisor",
+                        "Password123!", 3);
                 break;
             case "WLM Real-Time L1 Investigator (4-eyes ON)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
@@ -1625,5 +1630,57 @@ public class StepDefs {
             createCasePage.chooseElementFromOrgUnit(orgUnit);
         }
         assertThat(createCasePage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Create Minor Group screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheCreateMinorGroupScreen(Integer numberOfValues,
+                                                                                            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        createMyMinorGroupsPage = CreateMyMinorGroupsPage.initCreateMyMinorGroupsPage();
+        for (String orgUnit : organizationUnitList) {
+            createMyMinorGroupsPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(createMyMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the All Minor Groups screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheAllMinorGroupsScreen(Integer numberOfValues,
+                                                                                          DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        for (String orgUnit : organizationUnitList) {
+            allMinorGroupsPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(allMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
+
+    @When("^I switch All Disclosures screen view to \"(.*)\"$")
+    public void iSwitchAllDisclosuresScreenViewTo(String viewName) {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.changeView(viewName);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the All Disclosures screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheAllDisclosuresScreen(Integer numberOfValues,
+                                                                                          DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.locateOrgUnitDropdown();
+        for (String orgUnit : organizationUnitList) {
+            allDisclosuresPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(allDisclosuresPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
+    }
+
+    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Transaction Worklist screen:$")
+    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheTransactionWorklistScreen(Integer numberOfValues,
+                                                                                               DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.locateOrgUnitDropdown();
+        for (String orgUnit : organizationUnitList) {
+            transactionWorklistPage.chooseElementFromOrgUnit(orgUnit);
+        }
+        assertThat(transactionWorklistPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 }

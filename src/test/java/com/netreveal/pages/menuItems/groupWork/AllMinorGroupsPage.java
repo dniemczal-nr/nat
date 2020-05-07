@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.List;
+
 public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> {
     public static AllMinorGroupsPage initAllMinorGroupsPage() {
         return new AllMinorGroupsPage().get();
@@ -26,6 +28,9 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "//td[contains(@class,\"cell_EIM_Name\")][1]")
     private WebElement firstMatchingMinorGroup;
 
+    @FindBy(xpath = "//select[contains(@id,\"ORG_UNIT_ID\")]")
+    private WebElement organizationUnitDropdown;
+
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
@@ -37,5 +42,19 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
         utils.fillTextField(ageInDaysTo, allMinorGroups.getAgeInDaysTo());
         utils.fillTextField(nameBox, allMinorGroups.getName());
         searchButton.click();
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        selectElementByVisibleText(organizationUnitDropdown, value);
+    }
+
+    private Integer getNumberOfDropdownElements(WebElement webElement) {
+        Select dropdown = new Select(webElement);
+        List<WebElement> elementsList = dropdown.getOptions();
+        return elementsList.size();
+    }
+
+    public Integer getNumberOfElementsFromOrgUnitDropdown() {
+        return getNumberOfDropdownElements(organizationUnitDropdown) - 1;
     }
 }

@@ -509,6 +509,7 @@ Feature: 20 Alert Details Screen
     When I am on Main Menu
     Then I log out
 
+  @ignore
   @20-21
   @AML
   @Permissions
@@ -521,7 +522,6 @@ Feature: 20 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Type/Sub-Type          | AML               |
@@ -535,16 +535,21 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User            | Active/Inactive | Status                      |
-      | amlinvestigator | Active          | New                         |
-      | amlinvestigator | Active          | Triage                      |
-      | amlinvestigator | Active          | Linked                      |
-      | amlinvestigator | Inactive        | Closed by Risk Event Triage |
-      | amlsupervisor   | Active          | New                         |
-      | amlsupervisor   | Active          | Triage                      |
-      | amlsupervisor   | Active          | Linked                      |
-      | amlsupervisor   | Inactive        | Closed by Risk Event Triage |
+      | User             | Active/Inactive | Status                      |
+      | AML Investigator | Inactive        | Linked Closed               |
+      | AML Investigator | Inactive        | Closed Suspicious           |
+      | AML Investigator | Inactive        | Closed Non Suspicious       |
+      | AML Investigator | Inactive        | Closed by Risk Event Triage |
+      | AML Supervisor   | Active          | New                         |
+      | AML Supervisor   | Active          | Triage                      |
+      | AML Supervisor   | Active          | Escalated                   |
+      | AML Supervisor   | Active          | Linked                      |
+      | AML Supervisor   | Inactive        | Linked Closed               |
+      | AML Supervisor   | Inactive        | Closed Suspicious           |
+      | AML Supervisor   | Inactive        | Closed Non Suspicious       |
+      | AML Supervisor   | Inactive        | Closed by Risk Event Triage |
 
+  @ignore
   @20-22
   @AML
   @Permissions
@@ -557,7 +562,6 @@ Feature: 20 Alert Details Screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value             |
       | Created Between (From) | 01/01/2018        |
@@ -570,21 +574,21 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User            | Active/Inactive | Status                | NumberOfActions |
-      | amlinvestigator | Active          | New                   | 6               |
-      | amlinvestigator | Active          | Triage                | 7               |
-      | amlinvestigator | Active          | Escalated             | 7               |
-      | amlinvestigator | Active          | Linked                | 2               |
-      | amlinvestigator | Inactive        | Linked Closed         | 1               |
-      | amlinvestigator | Inactive        | Closed Suspicious     | 1               |
-      | amlinvestigator | Inactive        | Closed Non Suspicious | 1               |
-      | amlsupervisor   | Active          | New                   | 1               |
-      | amlsupervisor   | Active          | Triage                | 2               |
-      | amlsupervisor   | Active          | Escalated             | 2               |
-      | amlsupervisor   | Active          | Linked                | 0               |
-      | amlsupervisor   | Inactive        | Linked Closed         | 0               |
-      | amlsupervisor   | Inactive        | Closed Suspicious     | 0               |
-      | amlsupervisor   | Inactive        | Closed Non Suspicious | 0               |
+      | User             | Active/Inactive | Status                | NumberOfActions |
+      | AML Investigator | Active          | New                   | 6               |
+      | AML Investigator | Active          | Triage                | 7               |
+      | AML Investigator | Active          | Escalated             | 7               |
+      | AML Investigator | Active          | Linked                | 2               |
+      | AML Investigator | Inactive        | Linked Closed         | 1               |
+      | AML Investigator | Inactive        | Closed Suspicious     | 1               |
+      | AML Investigator | Inactive        | Closed Non Suspicious | 1               |
+      | AML Supervisor   | Active          | New                   | 1               |
+      | AML Supervisor   | Active          | Triage                | 2               |
+      | AML Supervisor   | Active          | Escalated             | 2               |
+      | AML Supervisor   | Active          | Linked                | 0               |
+      | AML Supervisor   | Inactive        | Linked Closed         | 0               |
+      | AML Supervisor   | Inactive        | Closed Suspicious     | 0               |
+      | AML Supervisor   | Inactive        | Closed Non Suspicious | 0               |
 
   @20-23
   @AML
