@@ -35,12 +35,15 @@ public class LoginPage extends BasePage<LoginPage> {
     protected Waits waits = new Waits();
 
     private void fillUsernameAndPassword(String username, String password) {
-        waits.waitForElementVisibility(usernameField);
+        waits.waitForElementToBeClickableAndClick(usernameField);
         usernameField.clear();
         usernameField.sendKeys(username);
+
+        waits.waitForElementToBeClickableAndClick(passwordField);
         passwordField.clear();
         passwordField.sendKeys(password);
     }
+
 
     public LoginPage open(String website) {
         return new LoginPage().get(website);
