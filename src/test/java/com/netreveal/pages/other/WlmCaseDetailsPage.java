@@ -33,11 +33,14 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
             + "//td[text() = 'No records found']")
     private WebElement currentAlertsTableInfo;
 
-    @FindBy(id = "EIM_CaseKeyActiontab")
+    @FindBy(xpath = "//a[contains(@id,'CaseKeyActiontab')]")
     private WebElement keyActionsTab;
 
-    @FindBy(id = "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6")
+    @FindBy(xpath = "//span[contains(@id,'CaseAuditLog')]")
     private WebElement auditButton;
+
+    @FindBy(xpath = "//span[contains(@id,'CaseFraudSubjects')]")
+    private WebElement subjectButton;
 
     public boolean isWorkflowActionSuccessPresent() {
         return utils.isElementPresent(workflowActionSuccess);
@@ -63,6 +66,10 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
+    public void clickSubjectButton() {
+        waits.waitForElementToBeClickableAndClick(subjectButton);
+    }
+
     public String getCaseStatus() {
         waits.waitForElementVisibility(caseStatusField);
         return caseStatusField.getText();
@@ -76,5 +83,10 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     public void clickFirstAlertFromList() {
         waits.waitForElementVisibility(currentAlertsTableInfo);
         waits.waitForElementToBeClickableAndClick(firstAlertFromList);
+    }
+
+    public void clickElementOnAssembleAndViewCaseInformation(String elementName) {
+        waits.waitForElementToBeClickableAndClick(
+                By.xpath("//span[contains(@id,'AssembleCaseInformation') and contains(text(),'" + elementName + "')]"));
     }
 }

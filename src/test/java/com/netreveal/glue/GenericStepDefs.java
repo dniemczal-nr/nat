@@ -420,8 +420,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click button with role button and title \"(.*)\"$")
     public void iClickButtonWithRoleButtonAndTitle(String title) {
-        String xpath = "//a[contains(@role,'button')][contains(.,\'"
+        String xpath = "//a[contains(@role,'button')][contains(@title,\'"
                 + title + "\')]";
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(xpath)));
     }
+
 }

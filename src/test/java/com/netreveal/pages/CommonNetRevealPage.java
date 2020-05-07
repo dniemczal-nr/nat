@@ -156,16 +156,20 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public void expandAllCollapsedElementsOnPage() {
-        String xpath = "//a[contains(@class,\'collapsed\')]";
-        List<WebElement> elements = driver.findElements(By.xpath(xpath));
-        Iterator itr = elements.iterator();
-        waits.waitForElementToBeClickable(elements.get(0));
-        itr.next();
+        waits.waitForElementVisibility(By.xpath("//table[contains(@id, 'Search')]/tbody/tr/td"));
+        By xpath = By.xpath("//a[contains(@class,'collapsed')]");
+        List<WebElement> elements = driver.findElements(xpath);
         for (WebElement element : elements) {
             waits.waitForElementToBeClickableAndClick(element);
-            if (itr.hasNext()) {
-                waits.waitForElementVisibility((WebElement) itr.next());
-            }
+        }
+    }
+
+    public boolean isNotLoginPage() {
+        try {
+            driver.findElement(By.xpath("//body[contains(@class,\'loginPage\')]"));
+            return false;
+        } catch (Exception e) {
+            return true;
         }
     }
 }

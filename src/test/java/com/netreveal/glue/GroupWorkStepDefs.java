@@ -136,6 +136,8 @@ public class GroupWorkStepDefs {
     public void iOpenFirstAvailableAlert() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstAvailableAlert();
+        assertWithMessage("User been redirected to log in").that(allAlertsPage.isNotLoginPage())
+        .isTrue();
     }
 
     @When("^I select \"(.*)\" view on All Alerts page$")
@@ -680,6 +682,8 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSearch();
         allAlertsPage.openFirstAvailableAlertWithNumberOfMatches(matchNumber);
+        assertWithMessage("User been redirected to log in").that(allAlertsPage.isNotLoginPage())
+                .isTrue();
     }
 
     @Then("^Error validation prompt with text \"(.*)\" is displayed on All Details Page$")
