@@ -5,8 +5,8 @@ public class Constants {
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
-    public static final String sDefaultAppHostname = "10.222.2.126";
-    public static final String sDefaultAppPort = "8080";
+    public static final String sDefaultAppHostname = "10.194.2.11";
+    public static final String sDefaultAppPort = "9080";
     public static final String appsLoginURL = "/netreveal/login.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
@@ -121,4 +121,41 @@ public class Constants {
 
     public static final String sWlmInvestigatorUserName = "userWlmInvestigatorUserName";
     public static final String sWlmInvestigatorPassword = "userWlmInvestigatorPassword";
+
+    public static final String sWlmFincenInvestigatorUserName = "userWlmFincenInvestigatorUserName";
+    public static final String sWlmFincenInvestigatorPassword = "userWlmFincenInvestigatorPassword";
+
+    public static final String sWlmNonMdmOnboardInvestigatorUserName = "userWlmNonMdmOnboardInvestigatorUserName";
+    public static final String sWlmNonMdmOnboardInvestigatorPassword = "userWlmNonMdmOnboardInvestigatorPassword";
+
+    public static final String sWlmNonMdmAbsInvestigatorUserName = "userWlmNonMdmAbsInvestigatorUserName";
+    public static final String sWlmNonMdmAbsInvestigatorPassword = "userWlmNonMdmAbsInvestigatorPassword";
+
+    public static final String sWlmRealtimeInvestigatorUserName = "userWlmRealtimeInvestigatorUserName";
+    public static final String sWlmRealtimeInvestigatorPassword = "userWlmRealtimeInvestigatorPassword";
+
+    public static final String sWlmFincenSupervisorUserName = "userWlmFincenSupervisorUserName";
+    public static final String sWlmFincenSupervisorPassword = "userWlmFincenSupervisorPassword";
+
+    public static final String sWlmNonMdmOnboardSupervisorUserName = "userWlmNonMdmOnboardSupervisorUserName";
+    public static final String sWlmNonMdmOnboardSupervisorPassword = "userWlmNonMdmOnboardSupervisorPassword";
+
+    public static final String sWlmNonMdmAbsSupervisorUserName = "userWlmNonMdmAbsSupervisorUserName";
+    public static final String sWlmNonMdmAbsSupervisorPassword = "userWlmNonMdmAbsSupervisorPassword";
+
+    public static final String sWlmRealtimeSupervisorUserName = "userWlmRealtimeSupervisorUserName";
+    public static final String sWlmRealtimeSupervisorPassword = "userWlmRealtimeSupervisorPassword";
+
+    public static final String sWlmNonMdmOnboardServiceCenterUserName = "userWlmNonMdmOnboardServiceCenterUserName";
+    public static final String sWlmNonMdmOnboardServiceCenterPassword = "userWlmNonMdmOnboardServiceCenterPassword";
+
+    public static final String sWlmNonMdmAbsServiceCenterUserName = "userWlmNonMdmAbsServiceCenterUserName";
+    public static final String sWlmNonMdmAbsServiceCenterPassword = "userWlmNonMdmAbsServiceCenterPassword";
+
+    public static final String sWlmRealtimeServiceCenterUserName = "userWlmRealtimeServiceCenterUserName";
+    public static final String sWlmRealtimeServiceCenterPassword = "userWlmRealtimeServiceCenterPassword";
+
+    public static final String sWlmFincenServiceCenterUserName = "userWlmFincenServiceCenterUserName";
+    public static final String sWlmFincenServiceCenterPassword = "userWlmFincenServiceCenterPassword";
+
 }

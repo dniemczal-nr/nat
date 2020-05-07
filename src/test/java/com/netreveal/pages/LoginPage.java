@@ -75,16 +75,7 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     private boolean wasLoginSuccessful() {
-        List<Thread> threads = getLoginWaitThreads();
-        while (true) {
-            for (Thread t : threads) {
-                if (!t.isAlive()) {
-                    threads.remove(t);
-                    threads.get(0).interrupt();
-                    return t.getName().equals("success");
-                }
-            }
-        }
+        return !utils.isElementPresent(By.xpath("//div[@role = 'alert']"));
     }
 
     /**

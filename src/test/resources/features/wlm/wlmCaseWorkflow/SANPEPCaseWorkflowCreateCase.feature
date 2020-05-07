@@ -24,7 +24,7 @@ Feature: WLM SAN & PEP Case Workflow Create Case Action
       | Name                   | AutoTest        |
       | Description            | AutoTest        |
       | Type/Sub-Type          | Sanctions & PEP |
-      | Organization Unit      | AXA_USA         |
+      | Organization Unit      | AXA-US         |
       | Alternative Identifier | TestingCase     |
     And I provide data and execute Create New Case workflow next Page:
       | field       | value                         |

@@ -864,6 +864,12 @@ public class StepDefs {
         wlmCaseDetailsPage.clickAuditButton();
     }
 
+    @When("^I click Subjects button on WLM Case Details Page$")
+    public void iClickSubjectsButtonOnWlmCaseDetailsPage() {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        wlmCaseDetailsPage.clickSubjectButton();
+    }
+
     @When("^I provide and submit a search criteria on Alert Audit Log page:$")
     public void iProvideAndSubmitASearchCriteriaOnAlertAuditLogPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
