@@ -641,8 +641,9 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstCase();
     }
 
-    @When("^I select first not locked case link on All Cases page$")
-    public void iSelectFirstNotLockedCaseLinkOnAllCasesPage() {
+    @When("^I click on first not locked case id link on All Cases page$")
+    public void iClickOnFirstNotLockedCaseIdLinkOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstNotLockedCase();
     }
 

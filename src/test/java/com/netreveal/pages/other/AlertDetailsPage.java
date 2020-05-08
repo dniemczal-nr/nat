@@ -134,6 +134,15 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//label[text() = 'Subject ID']/ancestor::td/span[contains(@class, 'pairRight')]/a")
     private WebElement subjectIdHyperlink;
 
+    @FindBy(xpath = "//a[contains(@id, 'Action')]")
+    private WebElement keyActionsTab;
+
+    @FindBy(xpath = "//img[@alt = 'Alert Audit Log']")
+    private WebElement auditButton;
+
+    @FindBy(xpath = "//span[contains(@class, 'AssignedTo')]/span")
+    private WebElement assignedToValue;
+
     public String getUpdatedByValue() {
         return updatedBy.getText();
     }
@@ -442,5 +451,38 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public void clickSubjectIdHyperlink() {
         waits.waitForElementToBeClickableAndClick(subjectIdHyperlink);
+    }
+
+    public void hoverMouseOverAvailableKeyActionsArea() {
+        By xpath = By.xpath("//div[contains(@id, 'AlertKeyAction')]//div[@class = 'collapsibleButtonsOuter']");
+
+        WebElement element = driver.findElement(xpath);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
+    }
+
+    public void clickKeyActionButton(String buttonName) {
+        String actionButtonsXpath = "//span[text() = '" + buttonName + "']";
+        waits.waitForElementToBeClickableAndClick(By.xpath(actionButtonsXpath));
+    }
+
+    public String getStatusOfAlert() {
+        waits.waitForElementVisibility(keyActionsTab);
+        String[] splitSectionName = keyActionsTab.getText().split(": ");
+        return splitSectionName[0];
+    }
+
+    public void clickAuditButton() {
+        waits.waitForElementToBeClickableAndClick(auditButton);
+    }
+
+    public void goToTab(String tabName) {
+        By xpath = By.xpath("//a[text() = '" + tabName + "']");
+        waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
+    }
+
+    public String getAssignedUsername() {
+        waits.waitForElementVisibility(assignedToValue);
+        return assignedToValue.getText();
     }
 }
