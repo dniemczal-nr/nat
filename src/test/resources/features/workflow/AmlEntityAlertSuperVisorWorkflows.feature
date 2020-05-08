@@ -34,8 +34,6 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Type/Sub-Type   | AML              |
       | Active/Inactive | Active           |
       | Status          | Linked/Confirmed |
-    And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
-    And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
     And I click on first not locked alert id link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on Alert Details page
     When I click on "Unlink Alert From Case" action button on Alert Details page
@@ -70,8 +68,6 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Type/Sub-Type   | AML                   |
       | Active/Inactive | Inactive              |
       | Status          | Closed Non Suspicious |
-    And I save alert identifier values for first "1" alerts in Matching Alerts section on All Alerts page
-    And I select check box for first "1" alerts in Matching Alerts section on All Alerts page
     And I click on first not locked alert id link on All Alerts page
     Then I assert that status of the alert is "Closed Non Suspicious" on Alert Details page
     When I click on "Reopen Alert" action button on Alert Details page
