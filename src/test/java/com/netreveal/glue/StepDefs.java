@@ -1408,7 +1408,6 @@ public class StepDefs {
         caseDetailsPage.clickKeyActionButton(keyAction);
     }
 
-
     @When("^I click on Audit button on Case Details page$")
     public void iClickOnAuditButtonOnCaseDetailsPage() {
         caseDetailsPage.clickAuditButton();

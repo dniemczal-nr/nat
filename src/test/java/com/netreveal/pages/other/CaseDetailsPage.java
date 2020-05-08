@@ -47,7 +47,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//img[@alt = 'Alert Audit Log']")
     private WebElement auditButton;
 
-    @FindBy(xpath = "//span[text() = \"Case Details\"]")
+    @FindBy(xpath = "//span[text() = 'Case Details']")
     private WebElement caseDetails;
 
     @FindBy(xpath = "//span[contains(@class, 'AssignedTo')]/span")
