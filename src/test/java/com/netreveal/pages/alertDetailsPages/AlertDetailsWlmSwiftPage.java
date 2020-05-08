@@ -113,8 +113,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     public boolean isKeyActionButtonDisplayedOnTopSection(String buttonText) {
-        waits.waitForElementVisibility(topKeyActionSection);
         try {
+            waits.waitForElementVisibility(topKeyActionSection, 5);
             return utils.isElementPresent(topKeyActionSection.findElement(By.linkText(buttonText)));
         } catch (Exception e) {
             return false;
@@ -122,8 +122,8 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     public boolean isKeyActionButtonDisplayedOnBottomSection(String buttonText) {
-        waits.waitForElementVisibility(bottomKeyActionSection);
         try {
+            waits.waitForElementVisibility(bottomKeyActionSection, 5);
             return utils.isElementPresent(bottomKeyActionSection.findElement(By.linkText(buttonText)));
         } catch (Exception e) {
             return false;

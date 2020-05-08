@@ -11,6 +11,7 @@ Feature: 7 Open each item from menu
     When I log into NetReveal as "admin"
 
   @7-1
+  @OpenJDK
   @NetReveal
   @P1
   Scenario Outline: 7-1 Open <page> item from menu and verify that it is displayed correctly

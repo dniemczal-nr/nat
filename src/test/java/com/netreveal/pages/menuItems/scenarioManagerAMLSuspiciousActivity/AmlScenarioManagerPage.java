@@ -78,6 +78,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public void openConfigurationInProduction() {
         for (int i = 0; i < 5; i++) {
+            waitForProcessingToFinish();
             waits.waitForElementToBeClickable(By.xpath("//td[4]"));
             configurationTableBody.findElements(By.xpath("./tr[not(contains(@class, 'cs-detail-row collapse'))]"))
                     .stream()

@@ -27,6 +27,7 @@ Feature: 12 Generate SEPA alerts versus ofac_name index
   @12-2
   @NetReveal
   @P2
+  @OpenJDK
   @Batch
   @SepaBatch
   @Functional

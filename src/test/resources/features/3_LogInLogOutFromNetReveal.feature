@@ -10,6 +10,7 @@ Feature: 3 Log in and log out from NetReveal
     Given I open NetReveal Environment
 
   @3-1
+  @OpenJdk
   @NetReveal
   @P1
   Scenario: 3-1 Log in and log out from NetReveal as Admin

@@ -16,6 +16,9 @@ public class EimSearchCasesPage extends CommonNetRevealPage<EimSearchCasesPage> 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN')]")
     private WebElement typeSubTypeDropDown;
 
+    @FindBy(xpath = "//input[contains(@id, 'CaseName')]")
+    private WebElement caseName;
+
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
@@ -36,6 +39,7 @@ public class EimSearchCasesPage extends CommonNetRevealPage<EimSearchCasesPage> 
     public void fillSearchForCase(EimSearchCases eimSearchCases) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(typeSubTypeDropDown, eimSearchCases.getTypeSubType());
+        caseName.sendKeys(eimSearchCases.getCaseName());
         searchButton.click();
         System.out.println("Searched for case");
     }

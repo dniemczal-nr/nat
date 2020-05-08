@@ -15,6 +15,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
   @13-1
   @NetReveal
   @P1
+  @OpenJDK
   @AlertCreation
   @TimeBased
   @Functional
@@ -49,6 +50,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
 
   @13-2
   @NetReveal
+  @OpenJDK
   @P1
   @AlertCreation
   @FETR
