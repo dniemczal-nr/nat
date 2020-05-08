@@ -448,18 +448,8 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 
-    public void goToTab(String tabName) {
-        By xpath = By.xpath("//a[text() = '" + tabName + "']");
-        waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
-    }
-
     public void clickUnlinkButton() {
         waits.waitForElementToBeClickableAndClick(unlinkButton);
-    }
-
-    public void clickKeyActionButton(String buttonName) {
-        String actionButtonsXpath = "//span[text() = '" + buttonName + "']";
-        waits.waitForElementToBeClickableAndClick(By.xpath(actionButtonsXpath));
     }
 
     public List<String> getListOfKeyActions() {
@@ -487,6 +477,11 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
         action.moveToElement(element).perform();
     }
 
+    public void clickKeyActionButton(String buttonName) {
+        String actionButtonsXpath = "//span[text() = '" + buttonName + "']";
+        waits.waitForElementToBeClickableAndClick(By.xpath(actionButtonsXpath));
+    }
+
     public String getNotificationMessage() {
         By xpath = By.xpath("//div[contains(concat(' ',normalize-space(@class),' '),'ab-notification')]");
         return driver.findElement(xpath).getText();
@@ -494,6 +489,11 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
 
     public boolean isKeyActionButtonsPresent() {
         return utils.isElementPresent(keyActionsButtonsSections);
+    }
+
+    public void goToTab(String tabName) {
+        By xpath = By.xpath("//a[text() = '" + tabName + "']");
+        waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
     }
 
     public String getAssignedUsername() {

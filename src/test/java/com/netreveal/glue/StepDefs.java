@@ -1372,4 +1372,60 @@ public class StepDefs {
             booleanList.forEach(listEntry -> assertThat(listEntry).isTrue());
         }
     }
+
+    @When("^I click on \"(.*)\" action button on Alert Details page$")
+    public void iClickOnActionButtonOnAlertDetailsPage(String keyAction) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+        alertDetailsPage.clickKeyActionButton(keyAction);
+    }
+
+    @Then("^I assert that status of the alert is \"(.*)\" on Alert Details page$")
+    public void iAssertThatStatusOfTheAlertIsOnAlertDetailsPage(String statusOfAlert) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getStatusOfAlert()).isEqualTo(statusOfAlert);
+    }
+
+    @When("^I click on Audit button on Alert Details page$")
+    public void iClickOnAuditButtonOnAlertDetailsPage() {
+        alertDetailsPage.clickAuditButton();
+    }
+
+    @When("^I go to tab with label \"(.*)\" on Alert Details page$")
+    public void iGoToTabWithLabelOnAlertDetailsPage(String tabName) {
+        alertDetailsPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that alert is assigned to \"(.*)\" on Alert Details page$")
+    public void iAssertThatAlertIsAssignedToOnAlertDetailsPage(String username) {
+        assertThat(alertDetailsPage.getAssignedUsername()).isEqualTo(username);
+    }
+
+    @When("^I click on \"(.*)\" action button on Case Details page$")
+    public void iClickOnActionButtonOnCaseDetailsPage(String keyAction) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+        caseDetailsPage.clickKeyActionButton(keyAction);
+    }
+
+    @When("^I click on Audit button on Case Details page$")
+    public void iClickOnAuditButtonOnCaseDetailsPage() {
+        caseDetailsPage.clickAuditButton();
+    }
+
+    @When("^I click on Case Details button on Case Details page$")
+    public void iClickOnCaseDetailsButtonOnCasetDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickCaseDetailsButton();
+    }
+
+    @When("^I go to tab with label \"(.*)\" on Case Details page$")
+    public void iGoToTabWithLabelOnCasetDetailsPage(String tabName) {
+        caseDetailsPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that case is assigned to \"(.*)\" on Case Details page$")
+    public void iAssertThatCaseIsAssignedToOnCaseDetailsPage(String username) {
+        assertThat(caseDetailsPage.getAssignedUsername()).isEqualTo(username);
+    }
 }
