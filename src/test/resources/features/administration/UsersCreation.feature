@@ -39,6 +39,9 @@ Feature: Creates users and assign to them groups and queues
       | test_cdd_amlo_AT                    | Test1234% | Test1234%        | Cdd        | Amlo_AT          | 02        |
       | test_cdd_investigator_cdd_queues_AT | Test1234% | Test1234%        | Cdd Queues | Investigator_AT  | 02        |
       | test_cdd_investigator_odd_queues_AT | Test1234% | Test1234%        | Odd Queues | Investigator_AT  | 02        |
+      | test_aml_alert_analyst_AT           | Test1234% | Test1234%        | AML        | Analyst_AT       | 02        |
+      | test_aml_entity_investigator_AT     | Test1234% | Test1234%        | AML        | Investigator_AT  | 02        |
+      | test_aml_entity_alert_supervisor_AT | Test1234% | Test1234%        | AML        | Supervisor_AT    | 02        |
 
   @UsersCreation
   Scenario Outline: Assign appropriate queues for "<Username>" user
@@ -61,3 +64,4 @@ Feature: Creates users and assign to them groups and queues
       | test_cdd_investigator_AT            | Cdd        | Investigator_AT  |
       | test_cdd_investigator_cdd_queues_AT | Cdd Queues | Investigator_AT  |
       | test_cdd_investigator_odd_queues_AT | Odd Queues | Investigator_AT  |
+      | test_aml_alert_analyst_AT           | AML        | Analyst_AT       |

@@ -336,6 +336,30 @@ public class Config {
         return getProperty(sUserDataTestCddInvestigatorOddQueuesPassword, false);
     }
 
+    public static String getUserDataTestAmlAlertAnalystUserName() {
+        return getProperty(sUserDataTestAmlAlertAnalystUsername, false);
+    }
+
+    public static String getUserDataTestAmlAlertAnalystUserPassword() {
+        return getProperty(sUserDataTestAmlAlertAnalystUserPassword, false);
+    }
+
+    public static String getUserDataTestAmlEntityInvestigatorUserName() {
+        return getProperty(sUserDataTestAmlEntityInvestigatorUsername, false);
+    }
+
+    public static String getUserDataTestAmlEntityInvestigatorUserPassword() {
+        return getProperty(sUserDataTestAmlEntityInvestigatorPassword, false);
+    }
+
+    public static String getUserDataTestAmlEntityAlertSupervisorUserName() {
+        return getProperty(sUserDataTestAmlEntityAlertSupervisorUsername, false);
+    }
+
+    public static String getUserDataTestAmlEntityAlertSupervisorUserPassword() {
+        return getProperty(sUserDataTestAmlEntityAlertSupervisorUserPassword, false);
+    }
+
     public static String getUserDataTestPassword() {
         return getProperty(sUserDataTestPassword, false);
     }
