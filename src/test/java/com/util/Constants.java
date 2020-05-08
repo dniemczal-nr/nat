@@ -119,4 +119,13 @@ public class Constants {
 
     public static final String sUserDataTestCddInvestigatorOddQueuesUsername = "userDataTestCddInvestigatorOddQueues";
     public static final String sUserDataTestCddInvestigatorOddQueuesPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAmlAlertAnalystUsername = "userDataTestAmlAlertAnalyst";
+    public static final String sUserDataTestAmlAlertAnalystUserPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAmlEntityInvestigatorUsername = "userDataTestAmlEntityInvestigator";
+    public static final String sUserDataTestAmlEntityInvestigatorPassword = "userDataTestPassword";
+
+    public static final String sUserDataTestAmlEntityAlertSupervisorUsername = "userDataTestAmlEntityAlertSupervisor";
+    public static final String sUserDataTestAmlEntityAlertSupervisorUserPassword = "userDataTestPassword";
 }

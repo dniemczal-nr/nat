@@ -9,7 +9,6 @@ import com.netreveal.support.SimpleSupport;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -88,10 +87,8 @@ public class AdministrationStepDefs {
         List<String> subscriptionsList = manageSubscribersPage.getSubscriptions();
         List<String> expectedSubscriptionsList = manageSubscribersPage.getExpectedSubscriptions(username);
 
-        Collections.sort(subscriptionsList);
-        Collections.sort(expectedSubscriptionsList);
-
-        assertThat(subscriptionsList).isEqualTo(expectedSubscriptionsList);
+        assertThat(subscriptionsList.stream().allMatch(subscription -> expectedSubscriptionsList.stream()
+                .anyMatch(subscription::contains))).isTrue();
     }
 
     @When("^I search and select \"(.*)\" on Users page$")
