@@ -143,11 +143,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
+        waitForProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return alertsTable.findElements(By.xpath(".//tr"));
     }
 
     public boolean isAnyAlertDisplayed() {
+        waitForProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"ALERT_IDENTIFIER\")]/a"));
     }

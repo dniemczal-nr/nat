@@ -352,7 +352,7 @@ Feature: 15 Main Menu Negative
   @Permissions
   @Negative
   @Functional
-  @EBE000320-1520
+  @EBE000320-1520b
   Scenario Outline: 15-16 Verify that logged user with <UserRole> role can't see Group Work and My Work menu items
     When I log into NetReveal as "<UserRole>"
     And I am on Main Menu

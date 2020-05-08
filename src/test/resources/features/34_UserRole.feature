@@ -3,7 +3,7 @@
 @34
 @Roles
 @BasePlat
-Feature: Users Roles
+Feature: 34 Users Roles
 
   Background:
     Given I open NetReveal Environment
@@ -11,6 +11,7 @@ Feature: Users Roles
     And I am on Main Menu
 
   @34-1
+  @ignore
   @OpenJDK
   @NetRevealSanity
   @Authorisation

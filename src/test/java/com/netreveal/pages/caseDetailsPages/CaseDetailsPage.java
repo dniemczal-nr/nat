@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
     /**
-     *
      */
     public static CaseDetailsPage initCaseDetailsPage() {
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
@@ -33,10 +32,8 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         } else if (header.contains("EIM: WLM Case")) {
             caseDetailsPage = CaseDetailsWlmPage.initCaseDetailsWlmPage();
         } else {
-            System.out.println("Can't find case details page implementation");
-
-            System.out.println(header);
-
+            System.out.println("Can't find case details page implementation. Implementation found: "
+                    + header);
             throw new IllegalStateException();
         }
         return caseDetailsPage;
@@ -127,7 +124,8 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     public void saveCaseName() {
         waits.waitForElementVisibility(caseName);
-        ScenarioDataContainer.getInstance().putValue(ScenarioDataContainer.Property.caseName, caseName.getText());
+        ScenarioDataContainer.getInstance().putValue(
+                ScenarioDataContainer.Property.caseName, caseName.getAttribute("value"));
     }
 
     public void clickLinkAlertToCaseIcon() {

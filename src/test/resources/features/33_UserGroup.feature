@@ -4,7 +4,7 @@
 @33
 @Groups
 @BasePlat
-Feature: Users Groups
+Feature: 33 Users Groups
 
   Background:
     Given I open NetReveal Environment
@@ -12,6 +12,7 @@ Feature: Users Groups
     And I am on Main Menu
 
   @33-1
+  @ignore
   @OpenJDK
   @NetRevealSanity
   @Authentication

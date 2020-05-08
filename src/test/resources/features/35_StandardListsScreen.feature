@@ -11,6 +11,7 @@ Feature: Standard lists screen
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
 
   @35-1
+  @ignore
   @OpenJDK
   @NetRevealSanity
   @WatchlistManager
@@ -25,6 +26,7 @@ Feature: Standard lists screen
     Then I can see "edit test" remarks on the first entry on Standard Lists screen
 
   @35-2
+  @ignore
   @OpenJDK
   @NetRevealSanity
   @WatchlistManager

@@ -30,6 +30,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -433,7 +434,7 @@ public class StepDefs {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         assertThat(transactionWorklistPage.getListOfDisplayedAlerts()).isNotEmpty();
         for (String tableRow : transactionWorklistPage.getListOfDisplayedAlerts()) {
-            assertThat(tableRow).matches(transactionReference);
+            assertThat(tableRow).isEqualTo(transactionReference);
         }
     }
 
@@ -505,7 +506,7 @@ public class StepDefs {
         Path localPath = Paths.get("TestFiles/" + messageType);
         new SvnClient()
                 .createTxtFileAndFillItFromSvn(filename, localPath, getSvnMessageDirectory() + dir);
-        Files.createFile(Paths.get(localPath + "/" + filename + ".flag"));
+        Files.write(Paths.get(localPath + "/" + filename + ".flag"), "".getBytes(), StandardOpenOption.CREATE);
         sshClient.uploadFileToTheServer(filename, localPath.toString(), uploadDir);
         sshClient.uploadFileToTheServer(filename + ".flag", localPath.toString(), uploadDir);
         sshClient.waitForFilesToBeProcessed(filename, uploadDir);
@@ -1420,7 +1421,7 @@ public class StepDefs {
     @Then("^I see that last build time for \"(.*)\" index correspond with today's date on Standard Lists screen$")
     public void iSeeThatLastBuildTimeForIndexCorrespondWithTodaySDateOnStandardListsScreen(String indexName) {
         standardListsPage = StandardListsPage.initStandardListsPage();
-        LocalDateTime now = LocalDateTime.now().minusHours(1).minusMinutes(5);
+        LocalDateTime now = LocalDateTime.now().minusHours(1);
         await().atMost(5, TimeUnit.MINUTES)
                 .pollDelay(1, TimeUnit.SECONDS)
                 .pollInterval(20, TimeUnit.SECONDS)

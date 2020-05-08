@@ -546,8 +546,6 @@ Feature: 20 Alert Details Screen
   @WLM
   @Permissions
   @Workflows
-  @TssLevel1
-  @WorkflowLevel1
   @Positive
   @ActionRelease
   @ChangingStatus
@@ -566,9 +564,8 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list
     And I go to Alert Details tab
     And I note down opened alertID
-    And I provide outcome "NSI - Vessel not Individual" for all matches
     Then I see "Release" button in Key Actions section on Alert Details screen
-    When I go to EIM: screen by clicking on "Release" button
+    When I click on link with text: "Release"
     And I select Get next alert Action on Save and save changes
     Then I assert that changed alert has now status "<Status After>"
     And I am on Main Menu

@@ -4,9 +4,9 @@ import java.util.Optional;
 
 public class EimSearchCases {
     private String typeSubType;
+    private String caseName;
     private String status;
     private String caseIdentifier;
-    private String caseName;
     private String orgUnit;
 
     void setValues(String field, String value) {
@@ -14,14 +14,14 @@ public class EimSearchCases {
             case "Type/Sub-Type":
                 typeSubType = value;
                 break;
+            case "Case Name":
+                caseName = value;
+                break;
             case "Status":
                 status = value;
                 break;
             case "Case Identifier":
                 caseIdentifier = value;
-                break;
-            case "Case Name":
-                caseName = value;
                 break;
             case "Organization Unit":
                 orgUnit = value;

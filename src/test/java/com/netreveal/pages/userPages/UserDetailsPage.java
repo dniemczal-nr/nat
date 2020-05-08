@@ -33,6 +33,9 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(xpath = "//span[@id='Save_spanicon' or @id='save_spanicon']")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[text()='Grant']")
+    private WebElement grantButton;
+
     @FindBy(xpath = "//select[contains(@id,'fromList')]")
     private WebElement groupFromList;
 
@@ -57,7 +60,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
         selectElementByVisibleText(organizationDropdown, organization);
-        waits.waitForElementToBeClickableAndClick(saveButton);
+        waits.waitForElementToBeClickableAndClick(grantButton);
         waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }
 
