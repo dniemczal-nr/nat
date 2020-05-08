@@ -44,6 +44,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlertFromList;
 
+    @FindBy(xpath = "//img[@alt = 'Alert Audit Log']")
+    private WebElement auditButton;
+
+    @FindBy(xpath = "//span[text() = \"Case Details\"]")
+    private WebElement caseDetails;
+
+    @FindBy(xpath = "//span[contains(@class, 'AssignedTo')]/span")
+    private WebElement assignedToValue;
+
     public boolean isOrgUnitOptionPresent(String option) {
         try {
             new Select(organizationUnitDropDown).selectByVisibleText(option);
@@ -95,5 +104,28 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         WebElement element = driver.findElement(xpath);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
+    }
+
+    public void clickKeyActionButton(String buttonName) {
+        String actionButtonsXpath = "//span[text() = '" + buttonName + "']";
+        waits.waitForElementToBeClickableAndClick(By.xpath(actionButtonsXpath));
+    }
+
+    public void clickAuditButton() {
+        waits.waitForElementToBeClickableAndClick(auditButton);
+    }
+
+    public void clickCaseDetailsButton() {
+        waits.waitForElementToBeClickableAndClick(caseDetails);
+    }
+
+    public void goToTab(String tabName) {
+        By xpath = By.xpath("//a[text() = '" + tabName + "']");
+        waits.waitForElementToBeClickableAndClick(driver.findElement(xpath));
+    }
+
+    public String getAssignedUsername() {
+        waits.waitForElementVisibility(assignedToValue);
+        return assignedToValue.getText();
     }
 }

@@ -1400,4 +1400,33 @@ public class StepDefs {
     public void iAssertThatAlertIsAssignedToOnAlertDetailsPage(String username) {
         assertThat(alertDetailsPage.getAssignedUsername()).isEqualTo(username);
     }
+
+    @When("^I click on \"(.*)\" action button on Case Details page$")
+    public void iClickOnActionButtonOnCaseDetailsPage(String keyAction) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.hoverMouseOverAvailableKeyActionsArea();
+        caseDetailsPage.clickKeyActionButton(keyAction);
+    }
+
+
+    @When("^I click on Audit button on Case Details page$")
+    public void iClickOnAuditButtonOnCaseDetailsPage() {
+        caseDetailsPage.clickAuditButton();
+    }
+
+    @When("^I click on Case Details button on Case Details page$")
+    public void iClickOnCaseDetailsButtonOnCasetDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickCaseDetailsButton();
+    }
+
+    @When("^I go to tab with label \"(.*)\" on Case Details page$")
+    public void iGoToTabWithLabelOnCasetDetailsPage(String tabName) {
+        caseDetailsPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that case is assigned to \"(.*)\" on Case Details page$")
+    public void iAssertThatCaseIsAssignedToOnCaseDetailsPage(String username) {
+        assertThat(caseDetailsPage.getAssignedUsername()).isEqualTo(username);
+    }
 }
