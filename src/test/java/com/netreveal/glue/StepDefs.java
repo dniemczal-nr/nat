@@ -1146,6 +1146,7 @@ public class StepDefs {
     @When("^I open the first not locked case from the search results list$")
     public void iOpenTheFirstNotLockedCaseFromTheSearchResultsList() {
         allCasesPage.openUnlockedCaseFromAllCasesScreen();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
     }
 
     @Then("^I assert that Case is assigned to \"(.*)\"$")
@@ -1542,7 +1543,6 @@ public class StepDefs {
     @Then("^Key Actions section is empty on Case Details screen$")
     public void keyActionsSectionIsEmptyOnCaseDetailsScreen() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        System.out.println(caseDetailsPage.getListOfVisibleKeyActions());
         assertThat(caseDetailsPage.getListOfVisibleKeyActions()).isEmpty();
     }
 

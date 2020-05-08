@@ -29,8 +29,8 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @EBE000320-625
   @EBE000320-1520
-  Scenario Outline: 22-1 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View>
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 22-1 Verify that logged user with <UserRole> role cannot perform <Action> mass action on alerts on <View>
+    When I log into NetReveal as "<UserRole>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
@@ -40,7 +40,7 @@ Feature: 22 All Alerts Screen
           #    Test WORKING ON DEV 0623;
 
     Examples:
-      | User                  | Actions                  | View |
+      | UserRole              | Actions                  | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to a new Case       | Watch List Manager |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Link to an existing Case | Generic            |
@@ -74,6 +74,7 @@ Feature: 22 All Alerts Screen
       | AML Quality Assurance | Link to an existing Case |      |
       | AML Quality Assurance | Link to the current Case |      |
 
+  @ignore
   @22-2
   @P2
   @AML
@@ -84,8 +85,8 @@ Feature: 22 All Alerts Screen
   @ActionAssignToMe
   @AllAlertsScreenGeneric
   @EBE000320-1520
-  Scenario Outline: 22-2 Verify that logged user with <User> role can't see 'Assign to me' on All Alerts screen
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 22-2 Verify that logged user with <UserRole> role can't see 'Assign to me' on All Alerts screen
+    When I log into NetReveal as "<UserRole>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
@@ -101,7 +102,7 @@ Feature: 22 All Alerts Screen
               #    Test WORKING ON DEV 0623;
 
     Examples:
-      | User                  | Status    |
+      | UserRole              | Status    |
 #      | AML Read-Only                          | New       |
       | AML Read-Only         | Triage    |
       | AML Read-Only         | Escalated |
@@ -122,8 +123,8 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenGeneric
   @AllAlertsScreenWLM
   @EBE000320-625
-  Scenario Outline: 22-4 Verify that logged <User> can see TSS alerts in status <Status> on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 22-4 Verify that logged <UserRole> can see TSS alerts in status <Status> on <View> View
+    When I log into NetReveal as "<UserRole>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
@@ -139,7 +140,7 @@ Feature: 22 All Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Status           | View               |
+      | UserRole                                      | Status           | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Generic            |
@@ -174,18 +175,18 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenWLM
   @EBE000320-623
   @EBE000320-1520
-  Scenario Outline: 22-7 Verify that logged user with <User> role can perform Assign mass action on alerts in status <Status1> on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 22-7 Verify that logged user with <UserRole> role can perform Assign mass action on alerts in status <StatusBefore> on <View> View
+    When I log into NetReveal as "<UserRole>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status1>  |
-      | Type/Sub-Type          | <Type>     |
-      | Alert Source           | <Source>   |
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Active/Inactive        | Active         |
+      | Status                 | <StatusBefore> |
+      | Type/Sub-Type          | <Type>         |
+      | Alert Source           | <Source>       |
     Then I see "Assign" link in Matching Alerts section
     When I select "1" unlocked alerts without "admin" value in Assigned to column
     Then I note down selected Alerts IDs
@@ -193,22 +194,22 @@ Feature: 22 All Alerts Screen
     And I search for "admin lastname" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section
     And I populate mandatory fields on Action Comment Section and click Save button
-    Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status2>"
+    Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<StatusAfter>"
     And I am on Main Menu
     And I log out
 #    Working on dev 0623
 #    dowiedziec sie, czy supervisor powinien miec mass assign czy nie
 
     Examples:
-      | User             | Status1   | View    | Status2   | Type | Source |
+      | UserRole         | StatusBefore | View    | StatusAfter | Type | Source |
 #      | WLM Real-Time L1 Supervisor | New              | Generic            | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | Review Requested | Generic            | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | New              | Watch List Manager | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | Review Requested | Watch List Manager | New     |Filtering Transactions|Real Time|
 
 #      | AML  Investigator | New       | Generic | Triage    | AML  |        |
-      | AML Investigator | Triage    | Generic | Triage    | AML  |        |
-      | AML Investigator | Escalated | Generic | Escalated | AML  |        |
+      | AML Investigator | Triage       | Generic | Triage      | AML  |        |
+      | AML Investigator | Escalated    | Generic | Escalated   | AML  |        |
 
 #      | AML  Supervisor   | New       | Generic | Triage    | AML  |        |
 #      | AML Supervisor   | Triage    | Generic | Triage    | AML  |        |
@@ -235,8 +236,8 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenWLM
   @EBE000320-622
   @EBE000320-1520
-  Scenario Outline: 22-8 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 22-8 Verify that logged user with <UserRole> role cannot perform <Action> mass action on alerts on <View> View
+    When I log into NetReveal as "<UserRole>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
@@ -247,7 +248,7 @@ Feature: 22 All Alerts Screen
 #    dowiedziec sie, czy supervisor powinien miec mass assign czy nie
 
     Examples:
-      | User                  | Actions | View |
+      | UserRole              | Actions | View |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
@@ -258,6 +259,7 @@ Feature: 22 All Alerts Screen
       | AML Read-Only         | Assign  |      |
       | AML Quality Assurance | Assign  |      |
 
+  @ignore
   @22-9
   @P2
   @AML
@@ -310,6 +312,7 @@ Feature: 22 All Alerts Screen
       | AML Investigator | Triage       | Linked      | newCaseLinkTriage    |
       | AML Investigator | Escalated    | Linked      | newCaseLinkEscalated |
 
+  @ignore
   @22-10
   @P2
   @AML
@@ -364,6 +367,7 @@ Feature: 22 All Alerts Screen
       | AML Investigator | Triage       | Linked      | CurrentCaseLinkTriage    |
       | AML Investigator | Escalated    | Linked      | CurrentCaseLinkEscalated |
 
+  @ignore
   @22-11
   @P2
   @AML
@@ -376,7 +380,7 @@ Feature: 22 All Alerts Screen
   @ActionOnSave
   @EBE000320-1428
   @EBE000320-1520
-  Scenario Outline: 22-11 Verify that logged user with <User> role can use mass action 'Link to an existing Case' on AML SA alerts in status <StatusBefore>
+  Scenario Outline: 22-11 Verify that logged user with <UserRole> role can use mass action 'Link to an existing Case' on AML SA alerts in status <StatusBefore>
     When I log into NetReveal as "<UserRole>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -389,9 +393,9 @@ Feature: 22 All Alerts Screen
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs
     And I click on "Link to an existing Case" mass action button
-    And I provide and submit a search criteria on All Cases screen:
-      | field     | value |
-      | Case Name | c%    |
+    And I search for cases with following data on Eim Search Cases screen:
+      | field           | value |
+      | Case Identifier | c%    |
     And I link an alert to the first matching case
     And I add comment in Action Comment Section and click Save button
     Then I assert that the title of the page contains: "Case"
@@ -427,8 +431,8 @@ Feature: 22 All Alerts Screen
   @MyCasesButton
   @CreateNewCaseButton
   @EBE000320-625
-  Scenario Outline: 22-16 Verify that logged user with <User> role can't see <Button> button in EIM: Search Alerts screen toolbar
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 22-16 Verify that logged user with <UserRole> role can't see <Button> button in EIM: Search Alerts screen toolbar
+    When I log into NetReveal as "<UserRole>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I don't see "<Button>" button in Toolbar section on All Alerts screen
@@ -436,7 +440,7 @@ Feature: 22 All Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Button          |
+      | UserRole                                      | Button          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | My Cases        |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | My Cases        |
       | WLM Real-Time L1 Investigator 4-eyes Required | My Cases        |
@@ -459,8 +463,8 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenWLM
   @EBE000320-623
   @EBE000320-625
-  Scenario Outline: 22-17 Verify that logged user with <User> role cannot perform <Actions> mass action on alerts on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 22-17 Verify that logged user with <UserRole> role cannot perform <Actions> mass action on alerts on <View> View
+    When I log into NetReveal as "<UserRole>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
@@ -469,7 +473,7 @@ Feature: 22 All Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Actions           | View               |
+      | UserRole                                      | Actions           | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Generic            |
@@ -511,27 +515,27 @@ Feature: 22 All Alerts Screen
   @AllAlertsScreenWLM
   @EBE000320-623
   @EBE000320-1520
-  Scenario Outline: 22-18 Verify that logged user with <User> role can perform Assign to me action on alerts on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 22-18 Verify that logged user with <UserRole> role can perform Assign to me action on alerts on <View> View
+    When I log into NetReveal as "<UserRole>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value      |
-      | Created Between (From) | 01/01/2018 |
-      | Active/Inactive        | Active     |
-      | Status                 | <Status1>  |
-      | Type/Sub-Type          | <Type>     |
-      | Alert Source           | <Source>   |
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Active/Inactive        | Active         |
+      | Status                 | <StatusBefore> |
+      | Type/Sub-Type          | <Type>         |
+      | Alert Source           | <Source>       |
     And I select Assign to me option for an unlocked alert
-    Then I can see logged user's "<Name>" in Assigned To field on Alert Details tab
-    And I see alert in status "<Status2>" on Alert Details screen
+    Then I can see logged user's "<UserName>" in Assigned To field on Alert Details tab
+    And I see alert in status "<StatusAfter>" on Alert Details screen
     And I am on Main Menu
     And I log out
     #working on dev
 
     Examples:
-      | User             | Name                      | View | Type | Status1 | Source | Status2 |
+      | UserRole         | UserName                  | View    | Type | StatusBefore | Source | StatusAfter |
 #      | WLM Real-Time L1 Investigator (4-eyes ON)     | A L1_ON                              | Generic            | Filtering Transactions | New    | Real Time |
 #      | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             | Generic            | Filtering Transactions | New    | Real Time |
 #      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required | Generic            | Filtering Transactions | New    | Real Time |
@@ -540,9 +544,9 @@ Feature: 22 All Alerts Screen
 #      | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required | Watch List Manager | Filtering Transactions | New    | Real Time |
 
 #      | AML Investigator | aml_investigator lastname | Generic | AML  | New       |        | Triage    |
-      | AML Investigator | aml_investigator lastname |      | AML  | Triage  |        | Triage  |
-      | AML Investigator | aml_investigator lastname | Generic | AML  | Escalated |        | Escalated    |
+      | AML Investigator | aml_investigator lastname |         | AML  | Triage       |        | Triage      |
+      | AML Investigator | aml_investigator lastname | Generic | AML  | Escalated    |        | Escalated   |
 #
-##      | AML Supervisor   | aml_supervisor lastname   | Generic | AML  | New       |        | Triage    |
-      | AML Supervisor   | aml_supervisor lastname   | Generic | AML  | Triage    |        | Triage    |
-      | AML Supervisor   | aml_supervisor lastname   | Generic | AML  | Escalated |        | Escalated |
+#      | AML Supervisor   | aml_supervisor lastname   | Generic | AML  | New       |        | Triage    |
+      | AML Supervisor   | aml_supervisor lastname   | Generic | AML  | Triage       |        | Triage      |
+      | AML Supervisor   | aml_supervisor lastname   | Generic | AML  | Escalated    |        | Escalated   |

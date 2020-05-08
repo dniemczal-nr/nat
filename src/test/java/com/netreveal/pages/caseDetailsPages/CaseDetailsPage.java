@@ -34,6 +34,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
             caseDetailsPage = CaseDetailsWlmPage.initCaseDetailsWlmPage();
         } else {
             System.out.println("Can't find case details page implementation");
+
+            System.out.println(header);
+
             throw new IllegalStateException();
         }
         return caseDetailsPage;

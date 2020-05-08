@@ -172,20 +172,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void openLinkedToSection() {
+    private void openLinkedToSection() {
         if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
             linkedToLabel.click();
         }
     }
 
-    public void openSupplementaryAttributesSection() {
+    private void openSupplementaryAttributesSection() {
         waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Supplementary')]//img"));
         if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Supplementary')]//img[contains(@src, 'plus')]"))) {
             supplementaryAttributesLabel.click();
         }
     }
 
-    public String getActualViewName() {
+    private String getActualViewName() {
         waits.waitForElementVisibility(alertsTable);
         String view = "";
         if (utils.isElementPresent(viewButton)) {

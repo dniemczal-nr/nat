@@ -113,79 +113,6 @@ Feature: 26 Case Details Screen
     When I am on Main Menu
     Then I log out
 
-  @26-5
-  @P2
-  @Aml
-  @Positive
-  @Workflows
-  @EBE000320-1520
-  Scenario Outline: 26-5 Verify that logged user with <User2> role is able to to see cases in status 'Case QA'
-    When I log into NetReveal as "<User1>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Cases->Create Case"
-    And I create a new case with the following data:
-      | field             | value                     |
-      | Name              | testCaseAmlSa             |
-      | Description       | testCaseAmlSa             |
-      | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Nordea Bank Finland       |
-      | Risk              | High                      |
-    And In Key Actions section I click on "Close" button on Case Details screen
-    And I populate mandatory fields on Action Comment Section and click Save button
-    And I am on Main Menu
-    And I log out
-    And I log into NetReveal as "<User2>"
-    And I open menu item: "Group Work->All Cases"
-    And I provide and submit a search criteria on All Cases screen:
-      | field  | value   |
-      | Status | Case QA |
-    Then I see at least one case in Matching Cases section
-    And I am on Main Menu
-    And I log out
-
-    Examples:
-      | User1 | User2 |
-      | pioz  | pioz  |
-#      | pioz  | AML Quality Assurance |
-
-  @26-6
-  @P2
-  @Aml
-  @Negative
-  @Workflows
-  @KeyActionsSection
-  @EBE000320-1520
-  Scenario Outline: 26-6 Verify that user logged with <User2> role can't perform any workflow action on cases
-    When I log into NetReveal as "<User1>"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Cases->Create Case"
-    And I create a new case with the following data:
-      | field             | value                     |
-      | Name              | testCaseAmlSa             |
-      | Description       | testCaseAmlSa             |
-      | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Nordea Bank Finland       |
-    And I am on Main Menu
-    And I log out
-    And I log into NetReveal as "<User2>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Cases"
-    And I provide and submit a search criteria on All Cases screen:
-      | field             | value                     |
-      | Case Name         | testCaseAmlSa%            |
-      | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Nordea Bank Finland       |
-    And I open the first not locked case from the search results list
-    Then Key Actions section is empty on Case Details screen
-    And I am on Main Menu
-    And I log out
-
-    Examples:
-      | User1 | User2 |
-      | pioz  | pioz  |
-#      | pioz  | AML Read Only |
-
-
   @26-4
   @P2
   @EIM
@@ -227,3 +154,81 @@ Feature: 26 Case Details Screen
     And I select first alert and save it's identifier on Eim Search Alerts screen
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I can see selected alert in Current Alerts tab on Case Details screen
+
+  @ignore
+  @26-5
+  @P2
+  @Aml
+  @Positive
+  @Workflows
+  @EBE000320-1520
+  Scenario Outline: 26-5 Verify that logged user with <User2Role> role is able to to see cases in status 'Case QA'
+    When I log into NetReveal as "<User1Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value         |
+      | Name              | <CaseName>    |
+      | Description       | <CaseName>    |
+      | Type/Sub-Type     | <TypeSubType> |
+      | Organization Unit | <OrgUnit>     |
+      | Risk              | High          |
+    And In Key Actions section I click on "Close" button on Case Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User2Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field             | value         |
+      | Case Name         | <CaseName>    |
+      | Status            | Case QA       |
+      | Type/Sub-Type     | <TypeSubType> |
+      | Organization Unit | <OrgUnit>     |
+    Then I see at least one case in Matching Cases section
+    And I am on Main Menu
+    And I log out
+    # working on dev 0623
+
+    Examples:
+      | User1Role | User2Role             | CaseName        | TypeSubType               | OrgUnit             |
+      | pioz      | AML Quality Assurance | testAmlSaCaseQa | AML - Suspicious Activity | Nordea Bank Finland |
+
+  @ignore
+  @26-6
+  @P2
+  @Aml
+  @Negative
+  @Workflows
+  @KeyActionsSection
+  @EBE000320-1520
+  Scenario Outline: 26-6 Verify that user logged with <User2Role> role can't perform any workflow action on cases
+    When I log into NetReveal as "<User1Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value         |
+      | Name              | <CaseName>    |
+      | Description       | <CaseName>    |
+      | Type/Sub-Type     | <TypeSubType> |
+      | Organization Unit | <OrgUnit>     |
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User2Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field             | value         |
+      | Case Name         | <CaseName>    |
+      | Type/Sub-Type     | <TypeSubType> |
+      | Organization Unit | <OrgUnit>     |
+    And I open the first not locked case from the search results list
+    Then Key Actions section is empty on Case Details screen
+    And I am on Main Menu
+    And I log out
+#    working on dev 0623
+
+    Examples:
+      | User1Role | User2Role     | CaseName              | TypeSubType               | OrgUnit             |
+      | pioz      | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |

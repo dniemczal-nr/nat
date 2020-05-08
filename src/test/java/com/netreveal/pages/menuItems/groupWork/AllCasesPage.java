@@ -31,7 +31,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//input[@name = \"CASE_IDENTIFIER\"]")
     private WebElement caseIdentifierTextbox;
 
-    @FindBy(xpath = "//input[@name = \"CASE_NAME\"]")
+    @FindBy(xpath = "//input[contains(@id, \"CaseName\")][contains(@id,\"SearchCase\")]")
     private WebElement caseNameTextbox;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,\"SELECT_CASE\")]/a")

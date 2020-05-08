@@ -425,7 +425,6 @@ public class Queries {
                 + "WW_STATUS_CODE=(select CODE from WORKFLOW_STATUSES where NAME = '" + desiredStatus + "'),"
                 + "WW_LATEST_ACTION_REASON_ID = (select ID from WORKFLOW_ACTION_REASONS "
                 + "where CODE =(select CODE from WORKFLOW_STATUSES where NAME = '" + desiredStatus + "')) "
-
                 + "where ALERT_KEY in (select * from (select ALERT_KEY from ALERT_HEADER "
                 + "where WW_DOMAIN_CODE = '" + domain + "' and SOURCE_SYSTEM = '" + source + "' "
                 + "and WW_STATUS_CODE = (select CODE from WORKFLOW_STATUSES where NAME = '" + statusBefore + "') "
