@@ -303,6 +303,7 @@ Feature: 22 All Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | A L1_OFF                             | Watch List Manager |
       | WLM Real-Time L1 Investigator 4-eyes Required | A wlm_l1_investigator_4eyes_required | Watch List Manager |
 
+  @ignore
   @22-19
   @OrganizationUnit
   @Positive
@@ -310,7 +311,7 @@ Feature: 22 All Alerts Screen
   @NetReveal
   @P2
   Scenario Outline: 22-19 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Alerts screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "<View>"

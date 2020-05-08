@@ -10,6 +10,7 @@ Feature: 29 Create Case Screen
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @29-1
   @OrganizationUnit
   @Positive
@@ -17,7 +18,7 @@ Feature: 29 Create Case Screen
   @NetReveal
   @P2
   Scenario: 29-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Case screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     Then I see "45" following values in the Organization Unit dropdown on the Create Case screen:

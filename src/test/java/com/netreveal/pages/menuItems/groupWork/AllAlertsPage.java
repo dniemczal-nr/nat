@@ -154,8 +154,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillAllAlertsFieldsGeneric(AllAlerts allAlerts) {
-        showPossibleViewsButton.click();
-        genericViewButton.click();
+        if (utils.isElementPresent(showPossibleViewsButton)) {
+            showPossibleViewsButton.click();
+            genericViewButton.click();
+        }
         supplementaryAttributesLabel.click();
         waits.waitForElementVisibility(typeSubTypeDropDown);
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
@@ -180,8 +182,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public String getActualViewName() {
-        waits.waitForElementVisibility(viewButton);
-        return viewButton.getText();
+        if (utils.isElementPresent(viewButton)) {
+            return viewButton.getText();
+        }
+        return "View button not found";
     }
 
     public void changeView(String viewName) {

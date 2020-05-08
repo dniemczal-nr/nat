@@ -10,6 +10,7 @@ Feature: 28 My Cases Screen
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @28-1
   @OrganizationUnit
   @Positive
@@ -17,7 +18,7 @@ Feature: 28 My Cases Screen
   @NetReveal
   @P2
   Scenario: 28-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Cases screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
     Then I see "45" following values in the Organization Unit dropdown on the My Cases screen:

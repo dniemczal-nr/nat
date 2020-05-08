@@ -107,6 +107,7 @@ Feature: 4 Manually create an alert
     Then I can see selected case name on Manual Alert Details screen
     And I see alert in status "Linked" on Alert Details screen
 
+  @ignore
   @4-3
   @Positive
   @CreateAlert
@@ -114,7 +115,7 @@ Feature: 4 Manually create an alert
   @NetReveal
   @P2
   Scenario Outline: 4-3 Verify that for the <Type/Sub-Type> domain, all required alert sub-categories are available on the Create Alert screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I provide and submit the following values in the first step on the Create Alert screen:
@@ -161,6 +162,7 @@ Feature: 4 Manually create an alert
       | AML                       |
       | AML - Suspicious Activity |
 
+  @ignore
   @4-4
   @Positive
   @CreateAlert
@@ -169,7 +171,7 @@ Feature: 4 Manually create an alert
   @NetReveal
   @P2
   Scenario: 4-4 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Alert screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     Then I see "45" following values in the Organization Unit dropdown on the Create Alert screen:

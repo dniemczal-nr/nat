@@ -540,7 +540,6 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Inactive        | Closed Suspicious           |
       | AML Investigator | Inactive        | Closed Non Suspicious       |
       | AML Investigator | Inactive        | Closed by Risk Event Triage |
-      | AML Supervisor   | Active          | New                         |
       | AML Supervisor   | Active          | Triage                      |
       | AML Supervisor   | Active          | Escalated                   |
       | AML Supervisor   | Active          | Linked                      |
@@ -578,8 +577,8 @@ Feature: 20 Alert Details Screen
       | AML Investigator | Active          | New                   | 6               |
       | AML Investigator | Active          | Triage                | 7               |
       | AML Investigator | Active          | Escalated             | 7               |
-      | AML Investigator | Active          | Linked                | 2               |
-      | AML Investigator | Inactive        | Linked Closed         | 1               |
+      | AML Investigator | Active          | Linked                | 1               |
+      | AML Investigator | Inactive        | Linked Closed         | 0               |
       | AML Investigator | Inactive        | Closed Suspicious     | 1               |
       | AML Investigator | Inactive        | Closed Non Suspicious | 1               |
       | AML Supervisor   | Active          | New                   | 1               |
@@ -590,6 +589,7 @@ Feature: 20 Alert Details Screen
       | AML Supervisor   | Inactive        | Closed Suspicious     | 0               |
       | AML Supervisor   | Inactive        | Closed Non Suspicious | 0               |
 
+  @ignore
   @20-23
   @AML
   @Positive
@@ -597,7 +597,7 @@ Feature: 20 Alert Details Screen
   @NetReveal
   @P2
   Scenario Outline: 20-23 Verify that for an <Type/Sub-Type> alert, all required alert sub-categories are available on the Manual Alert Details screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
@@ -647,6 +647,7 @@ Feature: 20 Alert Details Screen
       | AML                       |
       | AML - Suspicious Activity |
 
+  @ignore
   @20-24
   @OrganizationUnit
   @Positive
@@ -654,7 +655,7 @@ Feature: 20 Alert Details Screen
   @NetReveal
   @P2
   Scenario: 20-24 Verify that all required Organization Units are available in the Organization Unit dropdown on the Manual Alert Details screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"

@@ -8,6 +8,7 @@ Feature: 36 Create Minor Group Screen
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @36-1
   @OrganizationUnit
   @Positive
@@ -15,7 +16,7 @@ Feature: 36 Create Minor Group Screen
   @NetReveal
   @P2
   Scenario: 36-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Minor Group screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Minor Groups->Create Minor Group"
     Then I see "45" following values in the Organization Unit dropdown on the Create Minor Group screen:

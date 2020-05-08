@@ -128,10 +128,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public Boolean isSaveButtonEnabled() {
         if (utils.isElementPresent(saveButtonEnabled)) {
             return true;
-        } else if (utils.isElementPresent(saveButtonDisabled)) {
-            return false;
         }
-        return null;
+        return false;
     }
 
     public List<String> getListOfVisibleKeyActions() {

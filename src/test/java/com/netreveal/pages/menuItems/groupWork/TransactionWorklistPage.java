@@ -5,7 +5,6 @@ import com.netreveal.support.Queries;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -59,12 +58,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "Send_spanicon")
     private WebElement sendButton;
 
-    @FindBy(xpath = "//div[@id=\"WLM_Work_OrgUnit_EimInt_v46_tokenised_dropdown_WLM_TransactionWorklist_Parameters\"]")
-    private WebElement orgUnitDropdown;
-
-    @FindBy(xpath = "//select[contains(@id, \"OrgUnit\")]")
-    private WebElement orgUnitDropdown2;
-
     private void maximiseTransactionWorklistParametersSection() {
         waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);
     }
@@ -115,31 +108,5 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 .xpath("//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains(@id, "
                         + "\"interactiveListTable\")]//span[@class='platformHighlighted']")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
-    }
-
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
-    }
-
-    public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(orgUnitDropdown, value);
-    }
-
-    private Integer getNumberOfDropdownElements(WebElement webElement) {
-        Select dropdown = new Select(webElement);
-        List<WebElement> elementsList = dropdown.getOptions();
-        return elementsList.size();
-    }
-
-    public Integer getNumberOfElementsFromOrgUnitDropdown() {
-        return getNumberOfDropdownElements(orgUnitDropdown) - 1;
-    }
-
-    public void locateOrgUnitDropdown() {
-        if (utils.isElementPresent(maximiseAndMinimiseButton)) {
-            maximiseAndMinimiseButton.click();
-        }
-        waits.waitForElementToBeClickableAndClick(orgUnitDropdown);
     }
 }

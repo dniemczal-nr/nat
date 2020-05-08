@@ -263,6 +263,7 @@ Feature: 21 My Alerts Screen
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create New Case |
       | WLM Real-Time L1 Investigator 4-eyes Required | Create New Case |
 
+  @ignore
   @21-17
   @OrganizationUnit
   @Positive
@@ -270,7 +271,7 @@ Feature: 21 My Alerts Screen
   @NetReveal
   @P2
   Scenario Outline: 21-17 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Alerts screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"

@@ -107,17 +107,6 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
-            case "bl":
-                loginPage.loginToNetReveal("bl", "Password1", 3);
-                break;
-            case "AML Investigator":
-                loginPage.loginToNetReveal("aml_investigator",
-                        "Password123!", 3);
-                break;
-            case "AML Supervisor":
-                loginPage.loginToNetReveal("aml_supervisor",
-                        "Password123!", 3);
-                break;
             case "WLM Real-Time L1 Investigator (4-eyes ON)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesOnPassword(), 3);
@@ -1670,17 +1659,5 @@ public class StepDefs {
             allDisclosuresPage.chooseElementFromOrgUnit(orgUnit);
         }
         assertThat(allDisclosuresPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
-    }
-
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Transaction Worklist screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheTransactionWorklistScreen(Integer numberOfValues,
-                                                                                               DataTable dataTable) {
-        List<String> organizationUnitList = dataTable.asList(String.class);
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.locateOrgUnitDropdown();
-        for (String orgUnit : organizationUnitList) {
-            transactionWorklistPage.chooseElementFromOrgUnit(orgUnit);
-        }
-        assertThat(transactionWorklistPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 }

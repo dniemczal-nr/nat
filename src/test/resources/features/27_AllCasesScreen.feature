@@ -10,6 +10,7 @@ Feature: 27 All Cases Screen
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   @27-1
   @OrganizationUnit
   @Positive
@@ -17,7 +18,7 @@ Feature: 27 All Cases Screen
   @NetReveal
   @P2
   Scenario: 27-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Cases screen
-    When I log into NetReveal as "bl"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I see "45" following values in the Organization Unit dropdown on the All Cases screen:
