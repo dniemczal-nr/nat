@@ -1,5 +1,3 @@
-@WLMSANPEPAlertWorkflowSingleAction
-@WLMSANPEPAlertWorkflowAssign
 
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
@@ -9,7 +7,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  @TC467161
   Scenario Outline: WLM SAN & PEP Alert Workflow Action=ASSIGN; TC-467161
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu

@@ -24,25 +24,23 @@ Feature: WLM SAN & PEP Alert Workflow Link to New Case Mass Action from Reopen a
     And I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
+      | Type/Sub-Type   | <TYPE>           |
       | Alert Source    | Batch            |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
-      | Subject         | Customer         |
     And I open Watch list Manager View on all Alerts Page
     And I checked "2" checkbox of the first record listed in Search results on All Alerts Page
-    Then I open "Sanctions & PEP" Mass Action window on All Alert Page
-    And I verify that Action dropdown in has mass actions: "<MASS_ACTIONS>" on All Alert Page
+    And I open "Sanctions & PEP" Mass Action window on All Alert Page
     And I provide all fields for Mass Action on All Alerts page:
       | field   | value                              |
-      | Action  | <USER_ACTION>                      |
+      | Action  | Link to New Case                   |
       | Reason  | Doubt Present                      |
       | Comment | Custom comment for automated tests |
-    And I assert that Reason dropdown has at least following options on Select Reason and Comment page:
+    Then I assert that Reason dropdown has at least following options on Select Reason and Comment page:
       | Doubt Present        |
       | Regrouping of Alerts |
-    And I click button with role button and title "Save"
-    And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
+    When I click button with role button and text "Save"
+    Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Doubt Present        |
       | Regrouping of Alerts |
     And I verify that the PEP Type dropdown has the following values on Select Reason and Comment page:
@@ -50,13 +48,13 @@ Feature: WLM SAN & PEP Alert Workflow Link to New Case Mass Action from Reopen a
       | Foreign       |
       | International |
       | Unknown       |
-    And I select the following Sanctions & PEP flags in the Action Comment Section:
+    When I select the following Sanctions & PEP flags in the Action Comment Section:
       | On Sanctions List   |
       | On PEP List         |
       | On RCA List         |
       | On Other Watch List |
-    Then I enter a comment "Custom comment for automated tests" and submit on Action Comment section
-    When I provide data and execute Create New Case workflow:
+    And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
+    And I provide data and execute Create New Case workflow:
       | field             | value           |
       | Name              | AutoTest        |
       | Description       | AutoTest        |
@@ -70,24 +68,23 @@ Feature: WLM SAN & PEP Alert Workflow Link to New Case Mass Action from Reopen a
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for alert ID saved in container
-    Then I open first available alert
+    And I open first available alert
     And I open Alert Management tab on the Alert details screen
-    And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
+    Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |
       | Assigned By     |
       | Last Updated By |
-    And I assert that status of the alert is "<NEW_STATUS>" on WLM Alert Details page
+    And I assert that status of the alert is "Linked" on WLM Alert Details page
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
-      | field  | value         |
-      | Action | <USER_ACTION> |
+      | field  | value            |
+      | Action | Link to New Case |
     Then Subject Alert Audit Log Table shows values as follows in Audit Log:
-      | field        | value         |
-      | Action       | <USER_ACTION> |
-      | Performed By | <USER_VALUE>  |
-#      | From Status  | <INITIAL_STATUS> |
-      | To Status    | <NEW_STATUS>  |
-      | Reason       | Doubt Present |
+      | field        | value            |
+      | Action       | Link to New Case |
+      | Performed By | <USER_VALUE>     |
+      | To Status    | Linked           |
+      | Reason       | Doubt Present    |
     And I log out
     #second alert verification
     Given I open NetReveal Environment
@@ -95,27 +92,48 @@ Feature: WLM SAN & PEP Alert Workflow Link to New Case Mass Action from Reopen a
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for alert ID saved in container
-    Then I open first available alert
+    And I open first available alert
     And I open Alert Management tab on the Alert details screen
-    And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
+    Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |
       | Assigned By     |
       | Last Updated By |
-    And I assert that status of the alert is "<NEW_STATUS>" on WLM Alert Details page
+    And I assert that status of the alert is "Linked" on WLM Alert Details page
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
-      | field  | value         |
-      | Action | <USER_ACTION> |
+      | field  | value            |
+      | Action | Link to New Case |
     Then Subject Alert Audit Log Table shows values as follows in Audit Log:
-      | field        | value         |
-      | Action       | <USER_ACTION> |
-      | Performed By | <USER_VALUE>  |
-#      | From Status  | <INITIAL_STATUS> |
-      | To Status    | <NEW_STATUS>  |
-      | Reason       | Doubt Present |
+      | field        | value            |
+      | Action       | Link to New Case |
+      | Performed By | <USER_VALUE>     |
+      | To Status    | Linked           |
+      | Reason       | Doubt Present    |
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | INITIAL_STATUS | NEW_STATUS | USER_ACTION      | MASS_ACTIONS                                                                            |
-      | wlmsupervisor | wlm supervisor | Reopened       | Linked     | Link to New Case | Assign,Disprove,Link to Current Case,Link to Existing Case,Link to New Case,Match,Refer |
-      | wlmsupervisor | wlm supervisor | Suspected      | Linked     | Link to New Case | Assign,Disprove,Link to Current Case,Link to Existing Case,Link to New Case,Match,Refer |
+      | USER                       | USER_VALUE                       | INITIAL_STATUS | TYPE                               |
+      | eqh_nonmdm_abs_sup         | NonMDM ABS Supervisor            | Reopened       | WLM ABS-Customers-Employees-NonMDM |
+#      | eqh_nonmdm_onboard_sup     | NonMDM Onboarding Supervisor     | Reopened       | WLM NonMDM-EQH-Network-Onboarding  |
+#      | eqh_fincen_supervisor      | FinCEN Supervisor                | Reopened       | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor    | RealTime Supervisor              | Reopened       | WLM - Realtime                     |
+#      | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | Reopened       | WLM ABS-Customers-Employees-NonMDM |
+#      | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | Reopened       | WLM NonMDM-EQH-Network-Onboarding  |
+#      | eqh_fincen_investigator    | FinCEN Investigator              | Reopened       | WLM - FinCEN                       |
+#      | eqh_realtime_investigator  | RealTime Investigator            | Reopened       | WLM - Realtime                     |
+#      | eqh_nonmdm_abs_service     | NonMDM ABS Service Center        | Reopened       | WLM ABS-Customers-Employees-NonMDM |
+#      | eqh_nonmdm_onboard_service | NonMDM Onboarding Service Center | Reopened       | WLM NonMDM-EQH-Network-Onboarding  |
+#      | eqh_fincen_service         | FinCEN Service Center            | Reopened       | WLM - FinCEN                       |
+#      | eqh_realtime_service       | RealTime Service Center          | Reopened       | WLM - Realtime                     |
+#      | eqh_nonmdm_abs_sup         | NonMDM ABS Supervisor            | Suspected      | WLM ABS-Customers-Employees-NonMDM |
+#      | eqh_nonmdm_onboard_sup     | NonMDM Onboarding Supervisor     | Suspected      | WLM NonMDM-EQH-Network-Onboarding  |
+#      | eqh_fincen_supervisor      | FinCEN Supervisor                | Suspected      | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor    | RealTime Supervisor              | Suspected      | WLM - Realtime                     |
+#      | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | Suspected      | WLM ABS-Customers-Employees-NonMDM |
+#      | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | Suspected      | WLM NonMDM-EQH-Network-Onboarding  |
+#      | eqh_fincen_investigator    | FinCEN Investigator              | Suspected      | WLM - FinCEN                       |
+#      | eqh_realtime_investigator  | RealTime Investigator            | Reopened       | WLM - Realtime                     |
+#      | eqh_nonmdm_abs_service     | NonMDM ABS Service Center        | Suspected      | WLM ABS-Customers-Employees-NonMDM |
+#      | eqh_nonmdm_onboard_service | NonMDM Onboarding Service Center | Suspected      | WLM NonMDM-EQH-Network-Onboarding  |
+#      | eqh_fincen_service         | FinCEN Service Center            | Suspected      | WLM - FinCEN                       |
+#      | eqh_realtime_service       | RealTime Service Center          | Reopened       | WLM - Realtime                     |

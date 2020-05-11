@@ -9,20 +9,19 @@ Feature: WLM SAN & PEP Alert Workflow Refer Action from New
     Given I open NetReveal Environment
 
   @NewToReferred
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REFER; TC-467181 from <INITIAL_STATUS>
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REFER; TC-467181 from New
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts page:
-      | field           | value            |
-      | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
-      | Alert Source    | Batch            |
-      | Active/Inactive | Active           |
-      | Status          | <INITIAL_STATUS> |
-      | Subject         | Customer         |
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | <TYPE>     |
+      | Alert Source    | Batch      |
+      | Active/Inactive | Active     |
+      | Status          | New        |
     And I open first available alert
-    And I select key action "<USER_ACTION>" on Alert Details Page
+    And I select key action "Refer" on Alert Details Page
     And I search and select user "<USER_VALUE>" on Assign Alert workflow
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Investigation Needed |
@@ -30,5 +29,8 @@ Feature: WLM SAN & PEP Alert Workflow Refer Action from New
     And I log out
 
     Examples:
-      | USER          | USER_VALUE  | USER_ACTION | INITIAL_STATUS |
-      | wlmsupervisor | System User | Refer       | New            |
+      | USER                    | USER_VALUE                   | TYPE                               |
+      | eqh_nonmdm_abs_sup      | NonMDM ABS Supervisor        | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup  | NonMDM Onboarding Supervisor | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor   | FinCEN Supervisor            | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor | RealTime Supervisor          | WLM - Realtime                     |

@@ -9,23 +9,25 @@ Feature: WLM SAN & PEP Alert Workflow Request Info Action from Referred
     Given I open NetReveal Environment
 
   @ReferredToAwaitingInformation
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REQUEST INFO; TC-467164 from <INITIAL_STATUS>
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REQUEST INFO; TC-467164 from Referred
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts page:
-      | field           | value            |
-      | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
-      | Alert Source    | Batch            |
-      | Active/Inactive | Active           |
-      | Status          | <INITIAL_STATUS> |
-      | Subject         | Customer         |
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | <TYPE>     |
+      | Alert Source    | Batch      |
+      | Active/Inactive | Active     |
+      | Status          | Referred   |
     And I open first available alert
-    And I select key action "<USER_ACTION>" on Alert Details Page
+    And I select key action "Request Info" on Alert Details Page
     And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     And I log out
 
     Examples:
-      | USER          | INITIAL_STATUS | USER_ACTION  |
-      | wlmsupervisor | Referred       | Request Info |
+      | USER                    | TYPE                               |
+      | eqh_nonmdm_abs_sup      | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup  | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor   | WLM - FinCEN                       |
+#      | eqh_realtime_supervisor | WLM - Realtime                     |

@@ -1,5 +1,3 @@
-@WLMSANPEPAlertWorkflowSingleAction
-@WLMSANPEPAlertWorkflowDisprove
 
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
@@ -9,11 +7,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  @TC467162
-  @TC467165
-  @TC467166
-  @TC467183
-  @TC467184
   Scenario Outline: WLM SAN & PEP Alert Workflow Action=DISPROVE; TC-467162,467165,467166,467183,467184 from <INITIAL_STATUS>
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu

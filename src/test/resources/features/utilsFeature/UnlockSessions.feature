@@ -13,6 +13,6 @@ Feature: Unlock closed sessions
     When I am on Main Menu
     And I open menu item: "Administration->Operations->Lock Manager"
     And I unlock all closed session on Lock Manager Page
-    And I click button with role button and title "Perform"
+    And I click button with role button and text "Perform"
     Then Success prompt is visible on Any Page
     And I log out

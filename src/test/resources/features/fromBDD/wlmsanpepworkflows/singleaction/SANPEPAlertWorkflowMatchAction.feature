@@ -1,5 +1,3 @@
-@WLMSANPEPAlertWorkflowSingleAction
-@WLMSANPEPAlertWorkflowMatch
 
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
@@ -9,10 +7,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  @TC467163
-  @TC467167
-  @TC467186
-  @TC467187
   Scenario Outline: WLM SAN & PEP Alert Workflow Action=MATCH; TC-467163,467167,467187,467186 from <INITIAL_STATUS>
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu

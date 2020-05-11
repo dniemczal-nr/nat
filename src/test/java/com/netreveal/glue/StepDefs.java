@@ -1071,4 +1071,10 @@ public class StepDefs {
                 .that(alertAuditLogPage.getValueFromResultAuditLog("Comment"))
                 .contains(requiredText);
     }
+
+    @When("^I click button with role button and text \"(.*)\"$")
+    public void iClickButtonWithRoleButtonAndText(String text) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickOnButtonWithText(text);
+    }
 }

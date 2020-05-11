@@ -1,5 +1,3 @@
-@WLMSANPEPAlertWorkflowSingleAction
-@WLMSANPEPAlertWorkflowRefer
 
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
@@ -9,8 +7,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  @TC467181
-  @TC467185
   Scenario Outline: WLM SAN & PEP Alert Workflow Action=REFER; TC-467181,467185 from <INITIAL_STATUS>
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
