@@ -103,7 +103,7 @@ public class User {
                 userGroups.add("AMM CoE Alert Analysts");
                 break;
             case "test_aml_entity_investigator_AT":
-                userGroups.add("AMM Entity Investigator");
+                userGroups.add("AMM Entity Investigators");
                 break;
             case "test_aml_entity_alert_supervisor_AT":
                 userGroups.add("AMM Entity Alert Supervisors");
