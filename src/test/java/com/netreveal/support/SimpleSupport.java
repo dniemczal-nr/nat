@@ -179,6 +179,21 @@ public class SimpleSupport {
         }
     }
 
+    private SearchAssociatedParty searchAssociatedParty;
+
+    public SearchAssociatedParty getAssociatedParty() {
+        return searchAssociatedParty;
+    }
+
+    public void setAssociatedParty(List<Map<String, String>> list) {
+        searchAssociatedParty = new SearchAssociatedParty();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            searchAssociatedParty.setValues(field, value);
+        }
+    }
+
     private AllCases allCases;
 
     public AllCases getAllCases() {

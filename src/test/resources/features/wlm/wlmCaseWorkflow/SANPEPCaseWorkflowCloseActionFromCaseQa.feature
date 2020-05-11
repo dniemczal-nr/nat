@@ -1,27 +1,27 @@
 #mvn clean verify -Dtags="@WlmCaseWorkflow" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealAxaUs
-#@Wlm
-#@WlmSingleAction
-#@WlmCaseWorkflow
-#@WlmCaseWorkflowCloseActionFromCaseQA
+@NetRevealAxaUs
+@Wlm
+@WlmSingleAction
+@WlmCaseWorkflow
+@WlmCaseWorkflowCloseActionFromCaseQA
 
 @TC467134
 Feature: WLM SAN & PEP Case Workflow Close Action From Case QA
-  As a WLM Supervisor , WLM Investigator, WLM Case QA
+  As a users described in outline
   I want to be able to close case that is on status Case Qa
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: WLM SAN & PEP Case Workflow Action=Close, assert reason dropdown;
-    Given I log into NetReveal as "wlminvestigator"
+  Scenario Outline: WLM SAN & PEP Case Workflow Action=Close, assert reason dropdown;
+    Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases page:
-      | field       | value            |
-      | Assigned To | wlm investigator |
-      | Status      | Case QA          |
+      | field     | value   |
+      | Case Name | %t%     |
+      | Status    | Case QA |
     And I select first case link on All Cases page
     And I select key action "Close" on WLM Case Details Page
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
@@ -29,14 +29,27 @@ Feature: WLM SAN & PEP Case Workflow Close Action From Case QA
       | Other                  |
     And I log out
 
+    Examples:
+      | USER                      |
+     #Investigators users
+      | eqh_nonmdm_abs_inv        |
+      | eqh_nonmdm_onboard_inv    |
+      | eqh_fincen_investigator   |
+      | eqh_realtime_investigator |
+    #Supervisor users
+      | eqh_nonmdm_abs_sup        |
+      | eqh_nonmdm_onboard_sup    |
+      | eqh_fincen_supervisor     |
+      | eqh_realtime_supervisor   |
+
   Scenario Outline: WLM SAN & PEP Case Workflow Action=Close,;
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases page:
-      | field       | value        |
-      | Assigned To | <USER_VALUE> |
-      | Status      | Case QA      |
+      | field     | value   |
+      | Case Name | %t%     |
+      | Status    | Case QA |
     And I select first case link on All Cases page
     And I select key action "Close" on WLM Case Details Page
     When I select Reason "Other" and default Comment on Select Reason and Comment page
@@ -59,8 +72,15 @@ Feature: WLM SAN & PEP Case Workflow Close Action From Case QA
     And I log out
 
     Examples:
-      | USER            | USER_VALUE       |
-      | wlmsupervisor   | wlm supervisor   |
-      | wlminvestigator | wlm investigator |
+      | USER                      | USER_VALUE                     |
+     #Investigators users
+      | eqh_nonmdm_abs_inv        | NonMDM ABS Investigator        |
+      | eqh_nonmdm_onboard_inv    | NonMDM Onboarding Investigator |
+      | eqh_fincen_investigator   | FinCEN Investigator            |
+      | eqh_realtime_investigator | RealTime Investigator          |
+    #Supervisor users
+      | eqh_nonmdm_abs_sup        | NonMDM ABS Supervisor          |
+      | eqh_nonmdm_onboard_sup    | NonMDM Onboarding Supervisor   |
+      | eqh_fincen_supervisor     | FinCEN Supervisor              |
+      | eqh_realtime_supervisor   | RealTime Supervisor            |
 
-    #todo: negative assertion and wlm case qa and wlm service center users

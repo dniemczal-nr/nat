@@ -380,6 +380,7 @@ public class Config {
     public static String getWlmNonMdmOnboardInvestigatorPassword() {
         return getProperty(sWlmNonMdmOnboardInvestigatorPassword, false);
     }
+
     public static String getWlmNonMdmAbsInvestigatorPassword() {
         return getProperty(sWlmNonMdmAbsInvestigatorPassword, false);
     }

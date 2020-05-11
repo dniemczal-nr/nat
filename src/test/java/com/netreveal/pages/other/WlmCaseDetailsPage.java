@@ -89,4 +89,14 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
         waits.waitForElementToBeClickableAndClick(
                 By.xpath("//span[contains(@id,'AssembleCaseInformation') and contains(text(),'" + elementName + "')]"));
     }
+
+    public void clickOnTab(String tabName) {
+        waits.waitForElementToBeClickableAndClick(
+                By.xpath("//li/a[contains(text(),'" + tabName + "')]"));
+    }
+
+    public void clickOnButton(String buttonAltName) {
+        waits.waitForElementToBeClickableAndClick(
+                By.xpath("//span/img[contains(@alt,'" + buttonAltName + "')]"));
+    }
 }

@@ -15,6 +15,7 @@ import com.netreveal.support.User;
 import com.netreveal.support.Utils;
 import com.netreveal.support.stepDefsHelpers.LoginHelper;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -59,6 +60,7 @@ public class StepDefs {
     private MainMenuPage mainMenuPage;
     private OperationCaseDetailsPage operationCaseDetailsPage;
     private SearchCasePage searchCasePage;
+    private SearchSubjectsPage searchSubjectsPage;
     private SelectReasonAndCommentPage selectReasonAndCommentPage;
     private SimpleSupport simpleSupport;
     private StandardLists standardLists;
@@ -698,6 +700,16 @@ public class StepDefs {
         allCasesPage.clickSearch();
     }
 
+    @When("^I provide and submit a search criteria on Search Subject page:$")
+    public void iProvideAndSubmitASearchCriteriaOnSearchSubjectPage(DataTable dataTable) throws Exception {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAssociatedParty(list);
+        searchSubjectsPage = SearchSubjectsPage.initSearchSubjectsPage();
+        searchSubjectsPage.fillSearchAssociatedPartiesFields(simpleSupport.getAssociatedParty(), list);
+        searchSubjectsPage.clickSearch();
+    }
+
     @When("^I select first case link on All Cases page$")
     public void iClickOnFirstAlertLinkOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -1070,5 +1082,23 @@ public class StepDefs {
         + requiredText)
                 .that(alertAuditLogPage.getValueFromResultAuditLog("Comment"))
                 .contains(requiredText);
+    }
+
+    @And("^I click \"([^\"]*)\" tab on Wlm Case Details Page$")
+    public void iClickTabOnWlmCaseDetailsPage(String tabName)  {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        wlmCaseDetailsPage.clickOnTab(tabName);
+    }
+
+    @And("^I click \"([^\"]*)\" button on Wlm Case Details Page$")
+    public void iClickButtonOnWlmCaseDetailsPage(String buttonAltName)  {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        wlmCaseDetailsPage.clickOnButton(buttonAltName);
+    }
+
+    @And("^I add first matched associated party to current case on Search Subject page$")
+    public void iAddFirstMatchedAssociatedPartyToCurrentCaseOnSearchSubjectPage() {
+        searchSubjectsPage = SearchSubjectsPage.initSearchSubjectsPage();
+        searchSubjectsPage.linkFirstMatchedAssociatedPartyToCurrentCase();
     }
 }

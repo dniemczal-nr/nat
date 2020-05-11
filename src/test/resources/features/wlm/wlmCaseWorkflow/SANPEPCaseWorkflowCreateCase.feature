@@ -6,10 +6,11 @@
 @WlmCaseWorkflow
 @WlmCaseWorkflowCreateCase
 @TC467130
+@8052020
 
   
 Feature: WLM SAN & PEP Case Workflow Create Case Action
-  As a WLM Supervisor
+  As a users described in outline
   I want to be able to create case via My Cases --> Create Case
 
   Background:
@@ -23,8 +24,8 @@ Feature: WLM SAN & PEP Case Workflow Create Case Action
       | field                  | value           |
       | Name                   | AutoTest        |
       | Description            | AutoTest        |
-      | Type/Sub-Type          | Sanctions & PEP |
-      | Organization Unit      | AXA-US         |
+      | Type/Sub-Type          | <TYPE/SUB-TYPE> |
+      | Organization Unit      | AXA-US          |
       | Alternative Identifier | TestingCase     |
     And I provide data and execute Create New Case workflow next Page:
       | field       | value                         |
@@ -46,8 +47,17 @@ Feature: WLM SAN & PEP Case Workflow Create Case Action
       | Reason       | Further Investigation on Case |
     And I log out
 
-
     Examples:
-      | USER            | USER_VALUE       |
-      | wlmsupervisor   | wlm supervisor   |
-      | wlminvestigator | wlm investigator |
+      | USER                      | USER_VALUE                     | TYPE/SUB-TYPE                      |
+     #Investigators users
+      | eqh_nonmdm_abs_inv        | NonMDM ABS Investigator        | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_inv    | NonMDM Onboarding Investigator | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_investigator   | FinCEN Investigator            | WLM - FinCEN                       |
+      | eqh_realtime_investigator | RealTime Investigator          | WLM - Realtime                     |
+    #Supervisor users
+      | eqh_nonmdm_abs_sup        | NonMDM ABS Supervisor          | WLM ABS-Customers-Employees-NonMDM |
+      | eqh_nonmdm_onboard_sup    | NonMDM Onboarding Supervisor   | WLM NonMDM-EQH-Network-Onboarding  |
+      | eqh_fincen_supervisor     | FinCEN Supervisor              | WLM - FinCEN                       |
+      | eqh_realtime_supervisor   | RealTime Supervisor            | WLM - Realtime                     |
+
+
