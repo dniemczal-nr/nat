@@ -270,12 +270,13 @@ Feature: 21 My Alerts Screen
   @Functional
   @NetReveal
   @P2
+  @EBE000320-1549
   Scenario Outline: 21-17 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    Then I see "45" following values in the Organization Unit dropdown on the My Alerts screen:
+    Then I see the following values in the Organization Unit dropdown on the My Alerts screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

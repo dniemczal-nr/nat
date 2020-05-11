@@ -4,7 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -108,6 +107,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     @FindBy(className = "minMaxButton")
     private WebElement minMaxButton;
+
+    @FindBy(xpath = "//a[@class=\"minMaxButton\" and @title=\"Maximise\"]")
+    private WebElement maximiseButton;
 
     @FindBy(id = "WLM_MyAlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
     private WebElement createdBetweenFromWlm;
@@ -425,27 +427,18 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return utils.isElementPresent(By.xpath("//tr[" + rowNum + "][contains(@class,\"DTTT_selected selected\")]"));
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
-    }
-
     public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(orgUnitDropdown, value);
+        utils.selectElementByVisibleText(orgUnitDropdown, value);
     }
 
-    private Integer getNumberOfDropdownElements(WebElement webElement) {
-        Select dropdown = new Select(webElement);
-        List<WebElement> elementsList = dropdown.getOptions();
-        return elementsList.size();
-    }
-
-    public Integer getNumberOfElementsFromOrgUnitDropdown() {
-        return getNumberOfDropdownElements(orgUnitDropdown) - 1;
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(orgUnitDropdown);
     }
 
     public void locateOrgUnitDropdown() {
-        waits.waitForElementToBeClickableAndClick(minMaxButton);
+        if (utils.isElementPresent(maximiseButton)) {
+            maximiseButton.click();
+        }
         if (getActualViewName().contains("Watch List Manager")) {
             waits.waitForElementToBeClickableAndClick(revealSuppAttrButton);
         }

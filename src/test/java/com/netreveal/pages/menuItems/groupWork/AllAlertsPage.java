@@ -42,6 +42,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealSuppAttrButton;
+
     @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
     private WebElement linkedToLabel;
 
@@ -537,21 +540,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(organizationUnitDropDown, value);
+        utils.selectElementByVisibleText(organizationUnitDropDown, value);
     }
 
-    private Integer getNumberOfDropdownElements(WebElement webElement) {
-        Select dropdown = new Select(webElement);
-        List<WebElement> elementsList = dropdown.getOptions();
-        return elementsList.size();
-    }
-
-    public Integer getNumberOfElementsFromOrgUnitDropdown() {
-        return getNumberOfDropdownElements(organizationUnitDropDown) - 1;
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(organizationUnitDropDown);
     }
 
     public void locateOrgUnitDropdown() {
-        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
         waits.waitForElementToBeClickable(organizationUnitDropDown);
     }
 }

@@ -5,7 +5,6 @@ import com.netreveal.support.AllCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -25,6 +24,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//a[contains(@id, \"EIM_SearchOtherAttributes\")]")
     private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//a[contains(@id, \"SearchOtherAttributes\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealSuppAttrButton;
 
     @FindBy(id = "EIM_SearchCase_1__EIM_SearchCreatedDate__FROM")
     private WebElement createdBetweenFromTextbox;
@@ -141,27 +143,18 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(createNewCaseButtonToolbar);
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
-    }
-
     public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(organizationUnitDropDown, value);
+        utils.selectElementByVisibleText(organizationUnitDropDown, value);
     }
 
-    private Integer getNumberOfDropdownElements(WebElement webElement) {
-        Select dropdown = new Select(webElement);
-        List<WebElement> elementsList = dropdown.getOptions();
-        return elementsList.size();
-    }
-
-    public Integer getNumberOfElementsFromOrgUnitDropdown() {
-        return getNumberOfDropdownElements(organizationUnitDropDown) - 1;
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(organizationUnitDropDown);
     }
 
     public void locateOrgUnitDropdown() {
-        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
         waits.waitForElementToBeClickable(organizationUnitDropDown);
     }
 }

@@ -15,11 +15,12 @@ Feature: 36 Create Minor Group Screen
   @Functional
   @NetReveal
   @P2
+  @EBE000320-1549
   Scenario: 36-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Minor Group screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Minor Groups->Create Minor Group"
-    Then I see "45" following values in the Organization Unit dropdown on the Create Minor Group screen:
+    Then I see the following values in the Organization Unit dropdown on the Create Minor Group screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

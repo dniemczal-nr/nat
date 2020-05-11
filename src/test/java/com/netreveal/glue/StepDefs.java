@@ -1497,109 +1497,102 @@ public class StepDefs {
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
     }
 
-    @When("^I select the \"([^\"]*)\" alert category on the Create Alert screen$")
+    @When("^I select the \"(.*)\" alert category on the Create Alert screen$")
     public void iSelectTheAlertCategoryOnTheCreateAlertScreen(String alertCategory) {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         createAlertPage.chooseElementFromAlertCategory(alertCategory);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Sub-Category dropdown on the Create Alert screen:$")
-    public void iSeeFollowingValuesInTheSubCategoryDropdownOnTheCreateAlertScreen(Integer numberOfValues,
-                                                                                  DataTable dataTable) {
+    @Then("^I see the following values in the Sub-Category dropdown on the Create Alert screen:$")
+    public void iSeeTheFollowingValuesInTheSubCategoryDropdownOnTheCreateAlertScreen(DataTable dataTable) {
         List<String> subCategoryList = dataTable.asList(String.class);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.getNumberOfElementsFromAlertSubCategoryDropdown()).isEqualTo(subCategoryList.size());
         for (String subCategory : subCategoryList) {
             createAlertPage.chooseElementFromAlertSubCategory(subCategory);
         }
-        assertThat(createAlertPage.getNumberOfElementsFromAlertSubCategoryDropdown()).isEqualTo(numberOfValues);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Create Alert screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheCreateAlertScreen(Integer numberOfValues,
-                                                                                       DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the Create Alert screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateAlertScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             createAlertPage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(createAlertPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 
-    @When("^I select the \"([^\"]*)\" alert category on the Manual Alert Details screen$")
+    @When("^I select the \"(.*)\" alert category on the Manual Alert Details screen$")
     public void iSelectTheAlertCategoryOnTheManualAlertDetailsScreen(String alertCategory) {
         alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
         alertDetailsAmlManualPage.chooseElementFromAlertCategory(alertCategory);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Sub-Category dropdown on the Manual Alert Details screen:$")
-    public void iSeeFollowingValuesInTheSubCategoryDropdownOnTheManualAlertDetailsScreen(Integer numberOfValues,
-                                                                                         DataTable dataTable) {
+    @Then("^I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:$")
+    public void iSeeTheFollowingValuesInTheSubCategoryDropdownOnTheManualAlertDetailsScreen(DataTable dataTable) {
         List<String> subCategoryList = dataTable.asList(String.class);
         alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromAlertSubCategoryDropdown())
+                .isEqualTo(subCategoryList.size());
         for (String subCategory : subCategoryList) {
             alertDetailsAmlManualPage.chooseElementFromAlertSubCategory(subCategory);
         }
-        assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromAlertSubCategoryDropdown())
-                .isEqualTo(numberOfValues);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Manual Alert Details screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheManualAlertDetailsScreen(Integer numberOfValues,
-                                                                                              DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the Manual Alert Details screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheManualAlertDetailsScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromOrgUnitDropdown())
+                .isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             alertDetailsAmlManualPage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the My Alerts screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheMyAlertsScreen(Integer numberOfValues,
-                                                                                    DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the My Alerts screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheMyAlertsScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.locateOrgUnitDropdown();
+        assertThat(myActiveAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             myActiveAlertsPage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(myActiveAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the All Alerts screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheAllAlertsScreen(Integer numberOfValues,
-                                                                                     DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the All Alerts screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllAlertsScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.locateOrgUnitDropdown();
+        assertThat(allAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             allAlertsPage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(allAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the All Cases screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheAllCasesScreen(Integer numberOfValues,
-                                                                                    DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the All Cases screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllCasesScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.locateOrgUnitDropdown();
+        assertThat(allCasesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             allCasesPage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(allCasesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the My Cases screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheMyCasesScreen(Integer numberOfValues,
-                                                                                   DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the My Cases screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheMyCasesScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
         myActiveCasesPage.locateOrgUnitDropdown();
+        assertThat(myActiveCasesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             myActiveCasesPage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(myActiveCasesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 
     @When("^I provide and submit the following values in the first step on the Create Case screen:$")
@@ -1611,37 +1604,35 @@ public class StepDefs {
         createCasePage.fillCreateNewCaseFirstStepFields(simpleSupport.getCreateCase());
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Create Case screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheCreateCaseScreen(Integer numberOfValues,
-                                                                                      DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the Create Case screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateCaseScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         createCasePage = CreateCasePage.initCreateCasePage();
+        assertThat(createCasePage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             createCasePage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(createCasePage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the Create Minor Group screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheCreateMinorGroupScreen(Integer numberOfValues,
-                                                                                            DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the Create Minor Group screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateMinorGroupScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         createMyMinorGroupsPage = CreateMyMinorGroupsPage.initCreateMyMinorGroupsPage();
+        assertThat(createMyMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown())
+                .isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             createMyMinorGroupsPage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(createMyMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the All Minor Groups screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheAllMinorGroupsScreen(Integer numberOfValues,
-                                                                                          DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the All Minor Groups screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllMinorGroupsScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             allMinorGroupsPage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(allMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 
     @When("^I switch All Disclosures screen view to \"(.*)\"$")
@@ -1650,15 +1641,14 @@ public class StepDefs {
         allDisclosuresPage.changeView(viewName);
     }
 
-    @Then("^I see \"([^\"]*)\" following values in the Organization Unit dropdown on the All Disclosures screen:$")
-    public void iSeeFollowingValuesInTheOrganizationUnitDropdownOnTheAllDisclosuresScreen(Integer numberOfValues,
-                                                                                          DataTable dataTable) {
+    @Then("^I see the following values in the Organization Unit dropdown on the All Disclosures screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllDisclosuresScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
         allDisclosuresPage.locateOrgUnitDropdown();
+        assertThat(allDisclosuresPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
         for (String orgUnit : organizationUnitList) {
             allDisclosuresPage.chooseElementFromOrgUnit(orgUnit);
         }
-        assertThat(allDisclosuresPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(numberOfValues);
     }
 }

@@ -4,9 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CreateCase;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
-
-import java.util.List;
 
 public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     public static CreateCasePage initCreateCasePage() {
@@ -58,22 +55,11 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         continueButton.click();
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
-    }
-
     public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(organizationUnitDropdown, value);
+        utils.selectElementByVisibleText(organizationUnitDropdown, value);
     }
 
-    private Integer getNumberOfDropdownElements(WebElement webElement) {
-        Select dropdown = new Select(webElement);
-        List<WebElement> elementsList = dropdown.getOptions();
-        return elementsList.size();
-    }
-
-    public Integer getNumberOfElementsFromOrgUnitDropdown() {
-        return getNumberOfDropdownElements(organizationUnitDropdown);
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(organizationUnitDropdown);
     }
 }

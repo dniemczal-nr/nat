@@ -17,11 +17,12 @@ Feature: 28 My Cases Screen
   @Functional
   @NetReveal
   @P2
+  @EBE000320-1549
   Scenario: 28-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
-    Then I see "45" following values in the Organization Unit dropdown on the My Cases screen:
+    Then I see the following values in the Organization Unit dropdown on the My Cases screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

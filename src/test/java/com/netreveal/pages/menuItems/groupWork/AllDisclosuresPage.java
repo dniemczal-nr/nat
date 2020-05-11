@@ -3,9 +3,6 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
-
-import java.util.List;
 
 public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> {
     public static AllDisclosuresPage initAllDisclosuresPage() {
@@ -27,8 +24,8 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
             + "Item_ContextSwitch_DFRM\")]")
     private WebElement fincenViewButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"SearchDiscSupplementary\")]")
-    private WebElement supplementaryAttributesLabel;
+    @FindBy(xpath = "//a[contains(@id, \"SearchDiscSupplementary\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealSuppAttrButton;
 
     @FindBy(xpath = "//select[contains(@id,\"ORGUNIT_CODE\")]")
     private WebElement organizationUnitDropdown;
@@ -58,27 +55,18 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         }
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
-    }
-
     public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(organizationUnitDropdown, value);
+        utils.selectElementByVisibleText(organizationUnitDropdown, value);
     }
 
-    private Integer getNumberOfDropdownElements(WebElement webElement) {
-        Select dropdown = new Select(webElement);
-        List<WebElement> elementsList = dropdown.getOptions();
-        return elementsList.size();
-    }
-
-    public Integer getNumberOfElementsFromOrgUnitDropdown() {
-        return getNumberOfDropdownElements(organizationUnitDropdown) - 1;
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(organizationUnitDropdown);
     }
 
     public void locateOrgUnitDropdown() {
-        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
         waits.waitForElementToBeClickable(organizationUnitDropdown);
     }
 }
