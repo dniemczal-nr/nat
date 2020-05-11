@@ -16,7 +16,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//tr[1]/td[contains(@class,\"CUSTOMER_NAME\")]/a")
     private WebElement firstMatchingCustomerName;
 
-    @FindBy(xpath = "//tr[1]/[contains(@class,\"ALERT_IDENTIFIER\")]/a")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"ALERT_IDENTIFIER\")]/a")
     private WebElement firstMatchingAlertIdentifier;
 
     @FindBy(id = "Search_spanicon")
