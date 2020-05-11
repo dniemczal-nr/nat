@@ -305,23 +305,4 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     public List<WebElement> getRelatedAlerts() {
         throw new NotImplementedException("Related alerts for AML are not used for now");
     }
-
-    @Override
-    public void editAlert(String field, String newValue) {
-    }
-
-    @Override
-    public String getAlertsDueDate() {
-        return "";
-    }
-
-    @Override
-    public String getAlertsOrgUnit() {
-        return "";
-    }
-
-    @Override
-    public String getAlertsDescription() {
-        return "";
-    }
 }

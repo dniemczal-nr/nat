@@ -303,23 +303,4 @@ public class AlertDetailsWlmSwiftBatchPage extends AlertDetailsPage<AlertDetails
         waits.waitForElementVisibility(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")]"));
         return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
     }
-
-    @Override
-    public void editAlert(String field, String newValue) {
-    }
-
-    @Override
-    public String getAlertsDueDate() {
-        return "";
-    }
-
-    @Override
-    public String getAlertsOrgUnit() {
-        return "";
-    }
-
-    @Override
-    public String getAlertsDescription() {
-        return "";
-    }
 }

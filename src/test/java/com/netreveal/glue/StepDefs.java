@@ -1511,24 +1511,24 @@ public class StepDefs {
         allAlertsPage.performMassActionInMatchingAlertsSection(buttonName);
     }
 
-    @When("^I edit alert by replacing \"(.*)\" field value with \"(.*)\" on Alert Details screen$")
-    public void iEditAlertByReplacingFieldValueWithOnAlertDetailsScreen(String field, String newFieldValue) {
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.editAlert(field, newFieldValue);
+    @When("^I edit alert by replacing \"(.*)\" field value with \"(.*)\" on Manual AML Alert Details screen$")
+    public void iEditAlertByReplacingFieldValueWithOnManualAmlAlertDetailsScreen(String field, String newFieldValue) {
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        alertDetailsAmlManualPage.editAlert(field, newFieldValue);
     }
 
-    @Then("^I see alert's \"(.*)\" field value equals \"(.*)\"$")
-    public void iSeeAlertsFieldValueEquals(String field, String fieldValue) {
+    @Then("^I see alert's \"(.*)\" field value equals \"(.*)\" on Manual AML Alert Details Screen$")
+    public void iSeeAlertsFieldValueEqualsOnManualAmlAlertDetailsScreen(String field, String fieldValue) {
         String getField = "";
         switch (field) {
             case "Description":
-                getField = alertDetailsPage.getAlertsDescription();
+                getField = alertDetailsAmlManualPage.getAlertsDescription();
                 break;
             case "Organization Unit":
-                getField = alertDetailsPage.getAlertsOrgUnit();
+                getField = alertDetailsAmlManualPage.getAlertsOrgUnit();
                 break;
             case "Due Date":
-                getField = alertDetailsPage.getAlertsDueDate();
+                getField = alertDetailsAmlManualPage.getAlertsDueDate();
                 break;
             default:
                 System.out.println("Choose field to get text from");

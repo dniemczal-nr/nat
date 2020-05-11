@@ -156,7 +156,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     public void maximizeSection(String section) {
     }
 
-    @Override
     public void editAlert(String field, String newFieldValue) {
         openManualAlertDetailsSection();
         waits.waitForElementVisibility(alertsId);
@@ -179,21 +178,18 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
         waitForProcessingToFinish();
     }
 
-    @Override
     public String getAlertsDescription() {
         openManualAlertDetailsSection();
         waits.waitForElementVisibility(description);
         return description.getText();
     }
 
-    @Override
     public String getAlertsOrgUnit() {
         openManualAlertDetailsSection();
         waits.waitForElementVisibility(organizationUnit);
         return organizationUnit.getText();
     }
 
-    @Override
     public String getAlertsDueDate() {
         openManualAlertDetailsSection();
         waits.waitForElementVisibility(dueDate);
