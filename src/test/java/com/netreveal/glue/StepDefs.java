@@ -743,12 +743,6 @@ public class StepDefs {
         allAlertsPage.saveCheckedAlertsId();
     }
 
-    @When("^I click on \"(.*)\" mass action link$")
-    public void iClickOnMassActionLink(String actionLinkName) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.performMassActionByLink(actionLinkName);
-    }
-
     @When("^I search for \"(.*)\" Name in Find User section$")
     public void iSearchForNameInFindUserSection(String userName) {
         searchEimUserPage = SearchEimUserPage.initSearchEimUser();

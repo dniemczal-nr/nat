@@ -189,7 +189,7 @@ Feature: 22 All Alerts Screen
     Then I see "Assign" link in Matching Alerts section
     When I select "1" unlocked alerts without "admin" value in Assigned to column
     Then I note down selected Alerts IDs
-    When I click on "Assign" mass action link
+    When I click on "Assign" mass action button
     And I search for "admin lastname" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section
     And I populate mandatory fields on Action Comment Section and click Save button

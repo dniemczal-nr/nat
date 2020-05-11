@@ -82,7 +82,7 @@ Feature: 21 My Alerts Screen
       | Alert Source           | Real Time              |
     Then I see "Assign" link in Matching Alerts section
     When I select an unlocked alert without "<Name>" value in Assigned to column
-    And I click on "Assign" mass action link
+    And I click on "Assign" mass action button
     And I search for "<Name>" Name in Find User section
     And I select "<Name>" from search results list in Matching Users section
     And I populate mandatory fields on Action Comment Section and click Save button

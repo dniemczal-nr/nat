@@ -336,6 +336,7 @@ Feature: 20 Alert Details Screen
       | Status                 | <Status>                  |
       | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked alert from the search results list
+    And I open the first not locked alert from the search results list
     And I edit alert by replacing "<Field>" field value with "<NewValue>" on Manual AML Alert Details screen
     Then I see alert in status "<Status>" on Alert Details screen
     And I see alert's "<Field>" field value equals "<NewValue>" on Manual AML Alert Details Screen

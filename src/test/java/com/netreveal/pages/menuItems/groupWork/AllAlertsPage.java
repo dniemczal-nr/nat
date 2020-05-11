@@ -255,7 +255,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     /**
      * Available actions:
      * Link to a new Case, Link to an existing Case, Link to the current Case,
-     * Add Note, Send Email, Send Notification, Create new Task
+     * Add Note, Send Email, Send Notification, Create new Task, Assign
      */
     public void performMassActionInMatchingAlertsSection(String element) {
         switch (element) {
@@ -285,7 +285,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
-                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task");
+                        + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task, Assign");
         }
     }
 
@@ -484,12 +484,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         for (int i = 0; i < numberOfAlerts; i++) {
             checkUnlockedAlert();
         }
-    }
-
-    public void performMassActionByLink(String actionLinkName) {
-        WebElement action = driver.findElement(By.linkText(actionLinkName));
-        waits.waitForElementToBeClickable(action);
-        action.click();
     }
 
     public void saveCheckedAlertsId() throws Exception {
