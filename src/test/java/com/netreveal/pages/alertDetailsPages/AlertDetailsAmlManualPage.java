@@ -3,7 +3,6 @@ package com.netreveal.pages.alertDetailsPages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -171,8 +170,7 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
                 dueDate.sendKeys(newFieldValue);
                 break;
             case "Organization Unit":
-                Select orgUnit = new Select(organizationUnit);
-                orgUnit.selectByVisibleText(newFieldValue);
+                utils.selectElementByVisibleText(organizationUnit, newFieldValue);
                 break;
             default:
                 System.out.println("Choose field to edit");
