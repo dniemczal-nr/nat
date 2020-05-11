@@ -26,7 +26,6 @@ Feature: 1 Search for alerts of all possible types
     Then I see at least one alert in Matching Alerts section
     And I am on Main Menu
     And I log out
-    And I play COD
 
     Examples:
       | Type/Sub-Type          | Alert Source |

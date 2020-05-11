@@ -370,5 +370,4 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         }
         return processingField;
     }
-
 }
