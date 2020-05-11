@@ -104,53 +104,8 @@ public class StepDefs {
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
         switch (userType) {
-            /*
-            AML auto tests
-             */
-            case "AML Investigator":
-                loginPage.loginToNetReveal("aml_investigator",
-                        "Password123!", 3);
-                break;
-            case "AML Supervisor":
-                loginPage.loginToNetReveal("aml_supervisor",
-                        "Password123!", 3);
-                break;
-            case "AML Quality Assurance":
-                loginPage.loginToNetReveal("aml_quality_assurance",
-                        "Password123!", 3);
-                break;
-            case "System Administration":
-                loginPage.loginToNetReveal("system_administration",
-                        "Password123!", 3);
-                break;
-            case "User Administration":
-                loginPage.loginToNetReveal("user_administration",
-                        "Password123!", 3);
-                break;
-            case "Administration Role":
-                loginPage.loginToNetReveal("administration_role",
-                        "Password123!", 3);
-                break;
-            case "Enterprise Investigation Administrator":
-                loginPage.loginToNetReveal("enterprise_investigation_administrator",
-                        "Password123!", 3);
-                break;
-            case "AML Read-Only":
-                loginPage.loginToNetReveal("aml_read_only",
-                        "Password123!", 3);
-                break;
-            case "pioz":
-                loginPage.loginToNetReveal("pioz",
-                        "password", 3);
-                break;
-                /*
-                Default
-                 */
+
             case "admin":
-                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                        Config.getUserDataAdminPassword(), 3);
-                break;
-            case "admin lastname":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;

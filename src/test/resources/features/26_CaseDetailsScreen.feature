@@ -140,7 +140,7 @@ Feature: 26 Case Details Screen
       | Organization Unit | Nordea Bank Denmark - CBB |
       | Due Date          | 01/01/2022                |
     Then I see "CFG-20009 - Workflow action completed" success message
-    And I assert that the title of the page contains: "CaseName"
+    And I assert that the title of the page contains: "AutoTestCase[2]"
     When I note case name on Case Details screen
     And In Key Actions section I click on "Assign" button on Case Details screen
     And I search for "admin lastname" Name in Find User section
@@ -165,38 +165,37 @@ Feature: 26 Case Details Screen
   @Positive
   @Workflows
   @EBE000320-1520
-  Scenario Outline: 26-5 Verify that logged user with <User2Role> role is able to to see cases in status 'Case QA'
-    When I log into NetReveal as "<User1Role>"
+  Scenario Outline: 26-5 Verify that logged user with <User 2 Role> role is able to to see cases in status 'Case QA'
+    When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create a new case with the following data:
-      | field             | value         |
-      | Name              | <CaseName>    |
-      | Description       | <CaseName>    |
-      | Type/Sub-Type     | <TypeSubType> |
-      | Organization Unit | <OrgUnit>     |
-      | Risk              | High          |
+      | field             | value               |
+      | Name              | <Case Name>         |
+      | Description       | <Case Name>         |
+      | Type/Sub-Type     | <Type/Sub-Type>     |
+      | Organization Unit | <Organization Unit> |
+      | Risk              | High                |
     And In Key Actions section I click on "Close" button on Case Details screen
     And I populate mandatory fields on Action Comment Section and click Save button
     And I am on Main Menu
     And I log out
-    And I log into NetReveal as "<User2Role>"
+    And I log into NetReveal as "<User 2 Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases screen:
-      | field             | value         |
-      | Case Name         | <CaseName>    |
-      | Status            | Case QA       |
-      | Type/Sub-Type     | <TypeSubType> |
-      | Organization Unit | <OrgUnit>     |
+      | field             | value               |
+      | Case Name         | <Case Name>         |
+      | Status            | Case QA             |
+      | Type/Sub-Type     | <Type/Sub-Type>     |
+      | Organization Unit | <Organization Unit> |
     Then I see at least one case in Matching Cases section
     And I am on Main Menu
     And I log out
-    # working on dev 0623
 
     Examples:
-      | User1Role | User2Role             | CaseName        | TypeSubType               | OrgUnit             |
-      | pioz      | AML Quality Assurance | testAmlSaCaseQa | AML - Suspicious Activity | Nordea Bank Finland |
+      | User 1 Role | User 2 Role           | Case Name       | Type/Sub-Type             | Organization Unit   |
+      | admin       | AML Quality Assurance | testAmlSaCaseQa | AML - Suspicious Activity | Nordea Bank Finland |
 
   @ignore
   @26-6
@@ -206,32 +205,31 @@ Feature: 26 Case Details Screen
   @Workflows
   @KeyActionsSection
   @EBE000320-1520
-  Scenario Outline: 26-6 Verify that user logged with <User2Role> role can't perform any workflow action on cases
-    When I log into NetReveal as "<User1Role>"
+  Scenario Outline: 26-6 Verify that user logged with <User 2 Role> role can't perform any workflow action on cases
+    When I log into NetReveal as "<User 1 Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create a new case with the following data:
-      | field             | value         |
-      | Name              | <CaseName>    |
-      | Description       | <CaseName>    |
-      | Type/Sub-Type     | <TypeSubType> |
-      | Organization Unit | <OrgUnit>     |
+      | field             | value               |
+      | Name              | <Case Name>         |
+      | Description       | <Case Name>         |
+      | Type/Sub-Type     | <Type/Sub-Type>     |
+      | Organization Unit | <Organization Unit> |
     And I am on Main Menu
     And I log out
-    And I log into NetReveal as "<User2Role>"
+    And I log into NetReveal as "<User 2 Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases screen:
-      | field             | value         |
-      | Case Name         | <CaseName>    |
-      | Type/Sub-Type     | <TypeSubType> |
-      | Organization Unit | <OrgUnit>     |
+      | field             | value               |
+      | Case Name         | <Case Name>         |
+      | Type/Sub-Type     | <Type/Sub-Type>     |
+      | Organization Unit | <Organization Unit> |
     And I open the first not locked case from the search results list
     Then Key Actions section is empty on Case Details screen
     And I am on Main Menu
     And I log out
-#    working on dev 0623
 
     Examples:
-      | User1Role | User2Role     | CaseName              | TypeSubType               | OrgUnit             |
-      | pioz      | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
+      | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
+      | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
