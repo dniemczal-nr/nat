@@ -19,11 +19,23 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     @FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'CaseSummary_Identifier')]")
     private WebElement caseIdField;
 
+    @FindBy(xpath = "//textarea[contains(@id,'Description')]")
+    private WebElement caseDescription;
+
+    @FindBy(xpath = "//input[contains(@id,'CaseSummary_Name')]")
+    private WebElement caseName;
+
     @FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'AssignedTo')]")
     private WebElement caseOwnerField;
 
     @FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'StatusResourceKey')]")
     private WebElement caseStatusField;
+
+    @FindBy(xpath = "//select[contains(@name,'RISK')]")
+    private WebElement caseRiskDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'ORGANIZATION_UNIT')]")
+    private WebElement caseOrgUnitDropdown;
 
     @FindBy(xpath = "(//table[@id = 'EIM_CaseEntitiesAlerts_interactiveListTable']"
             + "//td[contains(concat(' ',normalize-space(@class),' '), 'ALERT_IDENTIFIER')]/a)[1]")
@@ -41,6 +53,9 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
 
     @FindBy(xpath = "//span[contains(@id,'CaseFraudSubjects')]")
     private WebElement subjectButton;
+
+    @FindBy(xpath = "//span[contains(@id,'UPDATE')]")
+    private WebElement updateCaseDetailsButton;
 
     public boolean isWorkflowActionSuccessPresent() {
         return utils.isElementPresent(workflowActionSuccess);
@@ -98,5 +113,21 @@ public class WlmCaseDetailsPage extends CommonNetRevealPage<WlmCaseDetailsPage> 
     public void clickOnButton(String buttonAltName) {
         waits.waitForElementToBeClickableAndClick(
                 By.xpath("//span/img[contains(@alt,'" + buttonAltName + "')]"));
+    }
+
+    public void editDescription() {
+        caseDescription.clear();
+        caseDescription.sendKeys("Edited description");
+        waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
+    }
+
+    public void editCaseRisk(String value) {
+        utils.selectElementByVisibleText(caseRiskDropdown, value);
+        waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
+    }
+
+    public void editOrgUnit(String value) {
+        utils.selectElementByVisibleText(caseOrgUnitDropdown, value);
+        waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
     }
 }

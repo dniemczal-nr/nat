@@ -1101,4 +1101,11 @@ public class StepDefs {
         searchSubjectsPage = SearchSubjectsPage.initSearchSubjectsPage();
         searchSubjectsPage.linkFirstMatchedAssociatedPartyToCurrentCase();
     }
+
+    @And("^I edit case details on Wlm Case Details Page$")
+    public void iEditDetailsOnWlmCaseDetailsPage() {
+        wlmCaseDetailsPage = WlmCaseDetailsPage.initCaseDetailsPage();
+        wlmCaseDetailsPage.editDescription();
+        wlmCaseDetailsPage.editCaseRisk("Low");
+    }
 }
