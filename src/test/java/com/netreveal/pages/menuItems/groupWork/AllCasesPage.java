@@ -151,10 +151,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(createNewCaseButtonToolbar);
     }
 
-    public void linkAlertToTheFirstMatchingCase() {
-        waits.waitForElementToBeClickableAndClick(firstMatchingCaseIdentifierToLinkAlert);
-    }
-
     public boolean isAnyCaseDisplayed() {
         waitForProcessingToFinish();
         waits.waitForElementVisibility(casesTable);

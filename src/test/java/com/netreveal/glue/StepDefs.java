@@ -412,7 +412,7 @@ public class StepDefs {
     public void iSeeAMatchInTheAllMatchesSectionWithInCheckNameColumn(String checkName) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         for (String tableRow : transactionWorklistPage.getListOfCheckNameFieldValues()) {
-            assertThat(tableRow).matches(checkName);
+            assertThat(tableRow).isEqualTo(checkName);
         }
     }
 
@@ -435,7 +435,7 @@ public class StepDefs {
                 .until(() -> !queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName).isEmpty());
         assertThat(queries.getMessageContentFromDb(transactionReference, checkName)).isNotEmpty();
         for (String result : queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName)) {
-            assertThat(result).matches(checkName);
+            assertThat(result).isEqualTo(checkName);
         }
         for (String result : queries.getMessageContentFromDb(transactionReference, checkName)) {
             assertThat(result).containsMatch(transactionReference);
@@ -448,7 +448,7 @@ public class StepDefs {
         Queries queries = new Queries();
         assertThat(queries.getSwiftRealTimeAlertIndexNameFromDb(transactionReference)).isNotEmpty();
         for (String result : queries.getSwiftRealTimeAlertIndexNameFromDb(transactionReference)) {
-            assertThat(result).matches(indexName);
+            assertThat(result).isEqualTo(indexName);
         }
     }
 
@@ -486,8 +486,8 @@ public class StepDefs {
     public void searchedBatchHasAlertsAndRecordsAssignedToIt(String numberOfAlerts, String numberOfRecords) {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         allScreeningBatchesPage.waitForBatchStatusToChangeFromRunning();
-        assertThat(allScreeningBatchesPage.getNumberOfAlertsFromGui()).matches(numberOfAlerts);
-        assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).matches(numberOfRecords);
+        assertThat(allScreeningBatchesPage.getNumberOfAlertsFromGui()).isEqualTo(numberOfAlerts);
+        assertThat(allScreeningBatchesPage.getNumberOfRecordsFromGui()).isEqualTo(numberOfRecords);
     }
 
     @Then("^In DB I find matches triggered by \"(.*)\" batch file against following checks using \"(.*)\" index:$")
@@ -502,7 +502,7 @@ public class StepDefs {
                 .until(() -> !queries.getSepaBatchAlertIndexNameFromDb(filename).isEmpty());
         List<String> alertsChecks = queries.getSepaBatchAlertCheckNameFromDb(filename);
         for (String result : queries.getSepaBatchAlertIndexNameFromDb(filename)) {
-            assertThat(result).matches(index);
+            assertThat(result).isEqualTo(index);
         }
         for (String result : alertsChecks) {
             assertThat(expectedChecks).contains(result);
@@ -559,12 +559,6 @@ public class StepDefs {
         customersPage.clickOnTheFirstAlert();
     }
 
-    @When("^I link an alert to the first matching case$")
-    public void iLinkAnAlertToTheFirstMatchingCase() {
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.linkAlertToTheFirstMatchingCase();
-    }
-
     @When("^I click on the Alert Identifier value with description \"(.*)\" to open alert displayed on the list$")
     public void iClickOnTheAlertIdentifierValueWithDescriptionToOpenAlertDisplayedOnTheList(String description) {
         customersPage = CustomersPage.initCustomersPage();
@@ -597,9 +591,9 @@ public class StepDefs {
         for (Map<String, String> element : data) {
             alertDetailsAmlPage.alertScoreTabInsertFilterCriteria(element.get("Time Period"),
                     element.get("Scenario Name"), element.get("Account ID"));
-            assertThat(alertDetailsAmlPage.getFirstMatchingTimePeriod()).matches(element.get("Time Period"));
-            assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).matches(element.get("Scenario Name"));
-            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId()).matches(element.get("Account ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingTimePeriod()).isEqualTo(element.get("Time Period"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId()).isEqualTo(element.get("Account ID"));
         }
     }
 
@@ -613,11 +607,11 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
-                    .matches(element.get("Transaction ID"));
+                    .isEqualTo(element.get("Transaction ID"));
             assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
-                    .matches(element.get("Linked As"));
+                    .isEqualTo(element.get("Linked As"));
             assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
-                    .matches(element.get("Unlink"));
+                    .isEqualTo(element.get("Unlink"));
         }
     }
 
@@ -634,18 +628,18 @@ public class StepDefs {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
-                    .matches(element.get("Transaction ID"));
+                    .isEqualTo(element.get("Transaction ID"));
             assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
-                    .matches(element.get("Linked As"));
+                    .isEqualTo(element.get("Linked As"));
             assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
-                    .matches(element.get("Unlink"));
+                    .isEqualTo(element.get("Unlink"));
         }
     }
 
     @Then("^Linked As value is changed to \"(.*)\"$")
     public void linkedAsValueIsChangedToEvidence(String linkedAs) {
         assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
-                .matches(linkedAs);
+                .isEqualTo(linkedAs);
     }
 
     @When("^I click on Unlink Transaction From Alert icon$")
@@ -768,8 +762,8 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
-            assertThat(allAlertsPage.getUserAssignedToAlert(alertId.toString())).matches(userName);
-            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).matches(status);
+            assertThat(allAlertsPage.getUserAssignedToAlert(alertId.toString())).isEqualTo(userName);
+            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).isEqualTo(status);
         }
     }
 
@@ -778,7 +772,7 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitForProcessingToFinish();
         for (Object alertId : allAlertsPage.scenarioDataContainer.getValues(alertsIds)) {
-            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).matches(status);
+            assertThat(allAlertsPage.getAssignedAlertStatus(alertId.toString())).isEqualTo(status);
         }
     }
 
@@ -792,7 +786,7 @@ public class StepDefs {
     public void iAssertThatChangedAlertHasNowStatus(String status) throws Exception {
         Queries queries = new Queries();
         assertThat(queries.getWlmRealTimeAlertStatusFromDb(alertDetailsPage.scenarioDataContainer
-                .getValue(alertId))).matches(status);
+                .getValue(alertId))).isEqualTo(status);
     }
 
     @When("^I go to Search EIM User screen by clicking on Assign button$")
@@ -807,13 +801,13 @@ public class StepDefs {
 
     @Then("^I see that \"(.*)\" is displayed in Assigned To field$")
     public void iSeeThatIsDisplayedInAssignedToField(String assignee) {
-        assertThat(alertDetailsPage.getAssignedToValue()).matches(assignee);
+        assertThat(alertDetailsPage.getAssignedToValue()).isEqualTo(assignee);
     }
 
     @Then("^The alert is still in status \"(.*)\" on Alert Details screen$")
     public void theAlertIsStillInStatusOnAlertDetailsScreen(String status) throws Exception {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        assertThat(alertDetailsPage.scenarioDataContainer.getValue(alertStatus)).matches(status);
+        assertThat(alertDetailsPage.scenarioDataContainer.getValue(alertStatus)).isEqualTo(status);
     }
 
     @When("^I go to Notes tab$")
@@ -1095,7 +1089,7 @@ public class StepDefs {
     @Then("^I assert that Case is assigned to \"(.*)\"$")
     public void iAssertThatCaseIsAssignedTo(String userName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getAssignedToValue()).matches(userName);
+        assertThat(caseDetailsPage.getAssignedToValue()).isEqualTo(userName);
     }
 
     @When("^I create a new Minor Group with following data:$")
@@ -1139,13 +1133,13 @@ public class StepDefs {
     @Then("^I am on Case Details screen and I see case is in status \"(.*)\"$")
     public void iAmOnCaseDetailsScreenAndISeeCaseIsInStatus(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getStatus()).matches(status);
+        assertThat(caseDetailsPage.getStatus()).isEqualTo(status);
     }
 
     @Then("^I see alert in status \"(.*)\" on Alert Details screen$")
     public void iSeeAlertInStatusOnAlertDetailsScreen(String status) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        assertThat(alertDetailsPage.getAlertsStatus()).matches(status);
+        assertThat(alertDetailsPage.getAlertsStatus()).isEqualTo(status);
     }
 
     @When("^I note case name on Case Details screen$")
@@ -1200,6 +1194,14 @@ public class StepDefs {
         eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
         eimSearchCasesPage.selectFirstCaseAndSaveItsId();
     }
+
+    @When("^I select first case on Eim Search Cases screen$")
+    public void iSelectFirstCaseOnEimSearchCasesScreen() {
+        eimSearchCasesPage = EimSearchCasesPage.initEimSearchCasesPage();
+        eimSearchCasesPage.selectFirstCase();
+    }
+
+
 
     @Then("^I can see selected case name on Manual Alert Details screen$")
     public void iCanSeeSelectedCaseNameOnManualAlertDetailsScreen() throws Exception {
@@ -1521,7 +1523,7 @@ public class StepDefs {
             default:
                 System.out.println("Choose field to get text from");
         }
-        assertThat(getField).matches(fieldValue);
+        assertThat(getField).isEqualTo(fieldValue);
     }
 
     @Given("^I have \"(.*)\" \"(.*)\" alert in status \"(.*)\" in DB$")

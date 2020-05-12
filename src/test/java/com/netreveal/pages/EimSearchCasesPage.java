@@ -50,6 +50,12 @@ public class EimSearchCasesPage extends CommonNetRevealPage<EimSearchCasesPage> 
         caseLink.click();
     }
 
+    public void selectFirstCase() {
+        waits.waitForElementToBeClickable(By.xpath("(//td[contains(@class, 'SELECT_CASE')])[1]//a"));
+        WebElement caseLink = driver.findElement(By.xpath("(//td[contains(@class, 'SELECT_CASE')])[1]//a"));
+        caseLink.click();
+    }
+
     private void openLinkedToSection() {
         if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
             linkedToLabel.click();

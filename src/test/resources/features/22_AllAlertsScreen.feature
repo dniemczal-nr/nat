@@ -385,7 +385,7 @@ Feature: 22 All Alerts Screen
     And I search for cases with following data on Eim Search Cases screen:
       | field           | value |
       | Case Identifier | c%    |
-    And I link an alert to the first matching case
+    And I select first case on Eim Search Cases screen
     And I add comment in Action Comment Section and click Save button
     Then I assert that the title of the page contains: "Case"
     When I am on Main Menu
