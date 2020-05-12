@@ -22,8 +22,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@name, \"ORGUNIT_ID\")]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//a[contains(@id, \"EIM_SearchCase_1__EIM_SearchOtherAttributes\")]")
+    @FindBy(xpath = "//a[contains(@id, \"EIM_SearchOtherAttributes\")]")
     private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//a[contains(@id, \"SearchOtherAttributes\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealSuppAttrButton;
 
     @FindBy(id = "EIM_SearchCase_1__EIM_SearchCreatedDate__FROM")
     private WebElement createdBetweenFromTextbox;
@@ -138,5 +141,20 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void goToCreateNewCase() {
         waits.waitForElementToBeClickableAndClick(createNewCaseButtonToolbar);
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        utils.selectElementByVisibleText(organizationUnitDropDown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(organizationUnitDropDown);
+    }
+
+    public void locateOrgUnitDropdown() {
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
+        waits.waitForElementToBeClickable(organizationUnitDropDown);
     }
 }

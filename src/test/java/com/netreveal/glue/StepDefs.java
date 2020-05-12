@@ -87,6 +87,7 @@ public class StepDefs {
     private CreateGroupsPage createGroupsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
     private StandardListsPage standardListsPage;
+    private AllDisclosuresPage allDisclosuresPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -106,10 +107,6 @@ public class StepDefs {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
-                break;
-            case "amlinvestigator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername(),
-                        Config.getUserDataAmlInvestigatorPassword(), 3);
                 break;
             case "WLM Real-Time L1 Investigator (4-eyes ON)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
@@ -1459,5 +1456,199 @@ public class StepDefs {
     public void iCanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
+    }
+
+    @When("^I click on the first not locked alert from the search results list on the My Alerts screen$")
+    public void iClickOnTheFirstNotLockedAlertFromTheSearchResultsListOnTheMyAlertsScreen() {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.checkAlertUnlocked();
+    }
+
+    @When("^I click on the Assign button on the My Alerts screen$")
+    public void iClickOnTheAssignButtonOnTheMyAlertsScreen() {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.clickOnAssign();
+    }
+
+    @Then("^The success message is displayed on the My Alerts screen$")
+    public void theSuccessMessageIsDisplayedOnTheMyAlertsScreen() {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.checkIfWorkflowActionWasSuccessfullyCompleted();
+    }
+
+    @Then("^I cannot edit the alert's details on the Manual Alert Details screen$")
+    public void iCannotEditTheAlertSDetailsOnTheManualAlertDetailsScreen() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isSaveButtonEnabled()).isFalse();
+    }
+
+    @Then("^I see \"(.*)\" Key Actions which cannot move an alert into the 'Closed by Risk Event Triage' status$")
+    public void iSeeKeyActionsWhichCannotMoveAnAlertIntoTheClosedByRiskEventTriageStatus(Integer numberOfActions) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getListOfVisibleKeyActions().size()).isEqualTo(numberOfActions);
+    }
+
+    @When("^I provide and submit the following values in the first step on the Create Alert screen:$")
+    public void iProvideAndSubmitTheFollowingValuesInTheFirstStepOnTheCreateAlertScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateAlert(list);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
+    }
+
+    @When("^I select the \"(.*)\" alert category on the Create Alert screen$")
+    public void iSelectTheAlertCategoryOnTheCreateAlertScreen(String alertCategory) {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.chooseElementFromAlertCategory(alertCategory);
+    }
+
+    @Then("^I see the following values in the Sub-Category dropdown on the Create Alert screen:$")
+    public void iSeeTheFollowingValuesInTheSubCategoryDropdownOnTheCreateAlertScreen(DataTable dataTable) {
+        List<String> subCategoryList = dataTable.asList(String.class);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.getNumberOfElementsFromAlertSubCategoryDropdown()).isEqualTo(subCategoryList.size());
+        for (String subCategory : subCategoryList) {
+            createAlertPage.chooseElementFromAlertSubCategory(subCategory);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Create Alert screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateAlertScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            createAlertPage.chooseElementFromOrgUnit(orgUnit);
+        }
+    }
+
+    @When("^I select the \"(.*)\" alert category on the Manual Alert Details screen$")
+    public void iSelectTheAlertCategoryOnTheManualAlertDetailsScreen(String alertCategory) {
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        alertDetailsAmlManualPage.chooseElementFromAlertCategory(alertCategory);
+    }
+
+    @Then("^I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:$")
+    public void iSeeTheFollowingValuesInTheSubCategoryDropdownOnTheManualAlertDetailsScreen(DataTable dataTable) {
+        List<String> subCategoryList = dataTable.asList(String.class);
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromAlertSubCategoryDropdown())
+                .isEqualTo(subCategoryList.size());
+        for (String subCategory : subCategoryList) {
+            alertDetailsAmlManualPage.chooseElementFromAlertSubCategory(subCategory);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Manual Alert Details screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheManualAlertDetailsScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsAmlManualPage.getNumberOfElementsFromOrgUnitDropdown())
+                .isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            alertDetailsAmlManualPage.chooseElementFromOrgUnit(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the My Alerts screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheMyAlertsScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.locateOrgUnitDropdown();
+        assertThat(myActiveAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            myActiveAlertsPage.chooseElementFromOrgUnit(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the All Alerts screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllAlertsScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.locateOrgUnitDropdown();
+        assertThat(allAlertsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            allAlertsPage.chooseElementFromOrgUnit(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the All Cases screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllCasesScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.locateOrgUnitDropdown();
+        assertThat(allCasesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            allCasesPage.chooseElementFromOrgUnit(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the My Cases screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheMyCasesScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        myActiveCasesPage.locateOrgUnitDropdown();
+        assertThat(myActiveCasesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            myActiveCasesPage.chooseElementFromOrgUnit(orgUnit);
+        }
+    }
+
+    @When("^I provide and submit the following values in the first step on the Create Case screen:$")
+    public void iProvideAndSubmitTheFollowingValuesInTheFirstStepOnTheCreateCaseScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCase(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateNewCaseFirstStepFields(simpleSupport.getCreateCase());
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Create Case screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateCaseScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        assertThat(createCasePage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            createCasePage.chooseElementFromOrgUnit(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Create Minor Group screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCreateMinorGroupScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        createMyMinorGroupsPage = CreateMyMinorGroupsPage.initCreateMyMinorGroupsPage();
+        assertThat(createMyMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown())
+                .isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            createMyMinorGroupsPage.chooseElementFromOrgUnit(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the All Minor Groups screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllMinorGroupsScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        assertThat(allMinorGroupsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            allMinorGroupsPage.chooseElementFromOrgUnit(orgUnit);
+        }
+    }
+
+    @When("^I switch All Disclosures screen view to \"(.*)\"$")
+    public void iSwitchAllDisclosuresScreenViewTo(String viewName) {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.changeView(viewName);
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the All Disclosures screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAllDisclosuresScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.locateOrgUnitDropdown();
+        assertThat(allDisclosuresPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            allDisclosuresPage.chooseElementFromOrgUnit(orgUnit);
+        }
     }
 }
