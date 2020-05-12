@@ -221,6 +221,18 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorOddQueuesUserName(),
                         Config.getUserDataTestCddInvestigatorOddQueuesUserPassword(), 3);
                 break;
+            case "test_aml_alert_analyst_AT":
+                loginPage.loginToNetReveal(Config.getUserDataTestAmlAlertAnalystUserName(),
+                        Config.getUserDataTestAmlAlertAnalystUserPassword(), 3);
+                break;
+            case "test_aml_entity_investigator_AT":
+                loginPage.loginToNetReveal(Config.getUserDataTestAmlEntityInvestigatorUserName(),
+                        Config.getUserDataTestAmlEntityInvestigatorUserPassword(), 3);
+                break;
+            case "test_aml_entity_alert_supervisor_AT":
+                loginPage.loginToNetReveal(Config.getUserDataTestAmlEntityAlertSupervisorUserName(),
+                        Config.getUserDataTestAmlEntityAlertSupervisorUserPassword(), 3);
+                break;
             default:
                 System.out.println("Enter the correct user type: [admin, investigator] " + userType);
                 break;

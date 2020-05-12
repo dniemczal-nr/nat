@@ -56,8 +56,8 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
                     + " | //table[contains(@id, 'subscribed')]/tbody/tr[1])[1]");
             waits.waitForElementVisibility(firstRowXpath);
 
-            By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']//span[text() = '"
-                    + element + "']/ancestor::td/preceding-sibling::td/label");
+            By xpath = By.xpath("//table[@id = 'wqr_candidate_queues_section_listTable']//span[contains(text(), '"
+                    + element + "')]/ancestor::td/preceding-sibling::td/label");
             if (utils.isElementPresent(xpath)) {
                 waits.waitForElementToBeClickableAndClick(xpath);
             }

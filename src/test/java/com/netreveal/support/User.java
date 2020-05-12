@@ -99,6 +99,15 @@ public class User {
             case "test_cdd_amlo_AT":
                 userGroups.add("CCO/AMLO");
                 break;
+            case "test_aml_alert_analyst_AT":
+                userGroups.add("AMM CoE Alert Analysts");
+                break;
+            case "test_aml_entity_investigator_AT":
+                userGroups.add("AMM Entity Investigators");
+                break;
+            case "test_aml_entity_alert_supervisor_AT":
+                userGroups.add("AMM Entity Alert Supervisors");
+                break;
             default:
                 throw new InvalidArgumentException("Passed user is not supported.");
         }
@@ -148,6 +157,14 @@ public class User {
                 queues.add("AXA GC CDD Investigators Indonesia");
                 queues.add("AXA GC CDD Investigators Italy");
                 queues.add("AXA GC CDD Investigators Spain");
+                break;
+            case "test_aml_alert_analyst_AT":
+                queues.add("CoE AMM Alert Analyst AXA Group");
+                queues.add("AXA GC AML INSURANCE Supervisor Group");
+                queues.add("CoE AMM Alert Analyst Spain");
+                queues.add("CoE AMM Alert Analyst Italy");
+                queues.add("CoE AMM Alert Analyst Indonesia");
+                queues.add("CoE AMM Alert Analyst France");
                 break;
             default:
                 System.out.println("Invalid username or user is not supposed to have assigned queues.");
