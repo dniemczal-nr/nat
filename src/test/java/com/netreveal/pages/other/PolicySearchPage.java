@@ -8,7 +8,6 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 import java.util.Map;
-import java.util.NoSuchElementException;
 
 public class PolicySearchPage extends CommonNetRevealPage<PolicySearchPage> {
     public static PolicySearchPage initPolicySearchPage() {
