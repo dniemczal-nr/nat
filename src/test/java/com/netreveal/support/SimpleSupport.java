@@ -286,4 +286,22 @@ public class SimpleSupport {
             }
         }
     }
+
+    private PolicySearch policySearch;
+
+    public PolicySearch getPolicySearch() {
+        return policySearch;
+    }
+
+    public void setPolicySearch(List<Map<String, String>> list) {
+        policySearch = new PolicySearch();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value.equals("/Today/")) {
+                value = getDateString(new Date());
+            }
+            policySearch.setValues(field, value);
+        }
+    }
 }
