@@ -23,7 +23,7 @@ Feature: Check if Back/History button and switching tabs functions properly
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-type | WLM        |
-    And I go to details of alert from first row on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click Refresh button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
@@ -42,7 +42,7 @@ Feature: Check if Back/History button and switching tabs functions properly
       | field         | value      |
       | Date From     | 01/10/2009 |
       | Type/Sub-Type | WLM        |
-    And I go to details of alert from first row on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I go to tab with label "BO Relationships" on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"

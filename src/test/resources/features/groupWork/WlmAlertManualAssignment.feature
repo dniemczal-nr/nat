@@ -32,7 +32,7 @@ Feature: The CoE Supervisor should be able to assign manually alerts to the Anal
       | field     | value      |
       | Date From | 11/02/2000 |
       | Alert ID  | saved      |
-    And I go to details of alert from first row on All Alerts page
+    And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "WLM__BatchAlertDetails_Subject_EimInt_v47"
     When I click Assign button on WLM Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_Assign"

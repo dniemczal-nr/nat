@@ -32,7 +32,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Created Between To | /Today/             |
       | Type/Sub-Type      | CDD                 |
       | Status             | Under Investigation |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I click on "Send for Review" action button on CDD Case Details page
     Then I assert that status of the case is "Ready for review" on CDD Case Details page
@@ -47,7 +47,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Created Between To | /Today/                   |
       | Type/Sub-Type      | CDD - Customer Acceptance |
       | Status             | Under Investigation       |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I save case ID on CDD Case Details page
@@ -62,7 +62,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     When I provide and submit a search criteria on All Cases page:
       | field           | value |
       | Case Identifier | saved |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
@@ -87,7 +87,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
       | Created Between To | /Today/             |
       | Type/Sub-Type      | CDD - ODD           |
       | Status             | Under Investigation |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Under Investigation" on CDD Case Details page
     When I save case ID on CDD Case Details page
@@ -102,7 +102,7 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     When I provide and submit a search criteria on All Cases page:
       | field           | value |
       | Case Identifier | saved |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on Audit button on CDD Case Details page
