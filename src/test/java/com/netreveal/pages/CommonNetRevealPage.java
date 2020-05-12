@@ -36,7 +36,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(@class,\"processing\")]")
     private WebElement processing;
 
-    @FindBy(xpath =  "//a[@id=\"back\"]")
+    @FindBy(xpath = "//div[@class=\"warning\"]")
+    private WebElement warning;
+
+    @FindBy(xpath = "//a[@id=\"back\"]")
     private WebElement backButton;
 
     @FindBy(xpath = "//a[contains(@title,\"Refresh\")]")
@@ -78,6 +81,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public WebElement getProcessing() {
         return processing;
+    }
+
+    public WebElement getWarning() {
+        return warning;
     }
 
     public void refreshPage() {

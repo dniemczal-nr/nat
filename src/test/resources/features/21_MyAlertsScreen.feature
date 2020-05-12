@@ -82,7 +82,7 @@ Feature: 21 My Alerts Screen
       | Alert Source           | Real Time              |
     Then I see "Assign" link in Matching Alerts section
     When I select an unlocked alert without "<Name>" value in Assigned to column
-    And I click on "Assign" mass action button
+    And I click on "Assign" mass action button on My Alerts screen
     And I search for "<Name>" Name in Find User section
     And I select "<Name>" from search results list in Matching Users section
     And I populate mandatory fields on Action Comment Section and click Save button
@@ -93,7 +93,9 @@ Feature: 21 My Alerts Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
-    And I set Created Between From date to "01/01/2018" on My Alerts screen
+    And I provide and submit a search criteria on My Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
     Then I see alert in status "<Status>" on My Alerts screen
     And I am on Main Menu
     And I log out

@@ -668,15 +668,15 @@ public class StepDefs {
     }
 
     @Then("^I don't see \"(.*)\" button in Matching Alerts section on \"(.*)\" view on My Alerts screen$")
-    public void iDontSeeButtonInMatchingAlertsSectionOnViewOnMyAlertsScreen(String actionButton, String viewName) {
+    public void iDontSeeButtonInMatchingAlertsSectionOnViewOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementIsPresent(viewName, actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
     }
 
     @Then("^I don't see \"(.*)\" button in Toolbar section on My Alerts screen$")
     public void iDontSeeButtonInToolbarSectionOnMyAlertsScreen(String actionButton) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        assertThat(myActiveAlertsPage.checkIfElementIsPresent("", actionButton)).isFalse();
+        assertThat(myActiveAlertsPage.checkIfElementIsPresent(actionButton)).isFalse();
     }
 
     @When("^I switch All Alerts screen view to \"(.*)\"$")
@@ -953,12 +953,6 @@ public class StepDefs {
             manageSubscribersPage.subscribeUserToQueue(queueName);
         }
         assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isFalse();
-    }
-
-    @When("^I set Created Between From date to \"(.*)\" on My Alerts screen$")
-    public void iSetCreatedBetweenFromDateToOnMyAlertsScreen(String date) {
-        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        myActiveAlertsPage.enterSearchCriteria(date);
     }
 
     @Then("^I can see Outcome section on Alert Details screen$")
@@ -1500,8 +1494,8 @@ public class StepDefs {
         assertThat(allAlertsPage.canUserSeeAssignToMeActionLink()).isFalse();
     }
 
-    @When("^I click on \"(.*)\" mass action button$")
-    public void iClickOnMassActionButton(String buttonName) {
+    @When("^I click on \"(.*)\" mass action button on All Alerts screen$")
+    public void iClickOnMassActionButtonOnAllAlertsScreen(String buttonName) {
         allAlertsPage.performMassActionInMatchingAlertsSection(buttonName);
     }
 
@@ -1553,5 +1547,19 @@ public class StepDefs {
     @When("^I refresh page$")
     public void iRefreshPage() {
         commonNetRevealPage.refreshPage();
+    }
+
+    @When("^I click on \"(.*)\" mass action button on My Alerts screen$")
+    public void iClickOnMassActionButtonOnMyAlertsScreen(String actionButton) {
+        myActiveAlertsPage.performMassActionInMatchingAlertsSection(actionButton);
+    }
+
+    @When("^I provide and submit a search criteria on My Alerts screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnMyAlertsScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMyAlerts(list);
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.fillSearchMyAlertsFields(simpleSupport.getMyAlerts());
     }
 }

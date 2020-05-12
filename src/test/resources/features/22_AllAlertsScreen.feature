@@ -189,7 +189,7 @@ Feature: 22 All Alerts Screen
     Then I see "Assign" link in Matching Alerts section
     When I select "1" unlocked alerts without "admin" value in Assigned to column
     Then I note down selected Alerts IDs
-    When I click on "Assign" mass action button
+    When I click on "Assign" mass action button on All Alerts screen
     And I search for "admin lastname" Name in Find User section
     And I select "admin lastname" from search results list in Matching Users section
     And I populate mandatory fields on Action Comment Section and click Save button
@@ -275,7 +275,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | AML             |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs
-    And I click on "Link to a new Case" mass action button
+    And I click on "Link to a new Case" mass action button on All Alerts screen
     And I add comment in Action Comment Section and click Save button
     And I create a new case with the following data:
       | field             | value                     |
@@ -335,7 +335,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | AML             |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs
-    And I click on "Link to the current Case" mass action button
+    And I click on "Link to the current Case" mass action button on All Alerts screen
     And I add comment in Action Comment Section and click Save button
     Then I assert that the title of the page contains: "<Case Name>"
     When I am on Main Menu
@@ -381,7 +381,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | AML             |
     And I select "1" unlocked alerts on All Alerts screen
     And I note down selected Alerts IDs
-    And I click on "Link to an existing Case" mass action button
+    And I click on "Link to an existing Case" mass action button on All Alerts screen
     And I search for cases with following data on Eim Search Cases screen:
       | field           | value |
       | Case Identifier | c%    |

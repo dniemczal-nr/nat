@@ -7,7 +7,6 @@ import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 import java.util.Collections;
 import java.util.LinkedList;
@@ -34,10 +33,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement organizationUnitDropDown;
 
     @FindBy(xpath = "//input[@name=\"SCENARIO\"]")
-    private WebElement scenarioTextbox;
+    private WebElement scenarioTextboxGeneric;
 
     @FindBy(xpath = "//input[@name=\"AT_MESSAGE_IDENTIFIER\"]")
-    private WebElement messageIdTextBoxWLM;
+    private WebElement messageIdTextBoxWlm;
 
     @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]")
     private WebElement supplementaryAttributesLabel;
@@ -73,7 +72,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement statusDropDown;
 
     @FindBy(xpath = "//select[@name=\"AT_DATASOURCE_ID\"]")
-    private WebElement dataSourceDropDown;
+    private WebElement dataSourceDropDownWlm;
 
     @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
     private WebElement alertsTable;
@@ -81,13 +80,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")]")
     private WebElement previousPage;
 
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")][contains(@class,\"enabled\")]")
     private WebElement nextPage;
 
     @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
     private WebElement processingField;
 
-    @FindBy(xpath = "//span[contains(@id,\"CreateNewCaseLinkAlert\")]")
+    @FindBy(xpath = "//span[contains(@id,\"CreateNewCaseLinkAlert\")]//img")
     private WebElement linkToANewCaseButton;
 
     @FindBy(xpath = "//span[contains(@id,\"LinkToExistingCase\")]")
@@ -129,14 +128,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,\"AssignAlert\")]")
     private WebElement assignButton;
 
-    @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next ui-state-disabled']")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")][contains(@class,\"disabled\")]")
     private WebElement nextPageDisabled;
 
-    @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default previous ui-state-disabled']")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")][contains(@class,\"disabled\")]")
     private WebElement previousPageDisabled;
-
-    @FindBy(xpath = "//div[@class=\"warning\"]")
-    private WebElement warning;
 
     public void clickSearch() {
         searchButton.click();
@@ -154,23 +150,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, \"ALERT_IDENTIFIER\")]/a"));
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
-    }
-
     public void fillAllAlertsFields(AllAlerts allAlerts) {
         openSupplementaryAttributesSection();
         openLinkedToSection();
         waits.waitForElementVisibility(typeSubTypeDropDown);
-        selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
-        selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
+        utils.selectElementByVisibleText(activeInactiveDropDown, allAlerts.getActiveInactive());
+        utils.selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         utils.fillTextField(createdBetweenFromTextbox, allAlerts.getCreatedBetweenFrom());
-        selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
-        selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
-        if (utils.isElementPresent(dataSourceDropDown)) {
-            selectElementByVisibleText(dataSourceDropDown, allAlerts.getDataSource());
-            utils.fillTextField(messageIdTextBoxWLM, allAlerts.getMessageId());
+        utils.selectElementByVisibleText(statusDropDown, allAlerts.getStatus());
+        utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+        if (utils.isElementPresent(dataSourceDropDownWlm)) {
+            utils.selectElementByVisibleText(dataSourceDropDownWlm, allAlerts.getDataSource());
+            utils.fillTextField(messageIdTextBoxWlm, allAlerts.getMessageId());
         }
     }
 
@@ -202,12 +193,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             showPossibleViewsButton.click();
             switch (viewName) {
                 case "Generic":
-                    waits.waitForElementToBeClickable(genericViewButton);
-                    genericViewButton.click();
+                    waits.waitForElementToBeClickableAndClick(genericViewButton);
                     break;
                 case "Watch List Manager":
-                    waits.waitForElementToBeClickable(watchListManagerViewButton);
-                    watchListManagerViewButton.click();
+                    waits.waitForElementToBeClickableAndClick(watchListManagerViewButton);
                     break;
                 default:
                     System.out.println("Available views: Generic, Watch List Manager");
@@ -583,15 +572,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void searchForAnAlertByAlreadyStoredId() throws Exception {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         alertIdTextBox.sendKeys(ScenarioDataContainer.getInstance().getValue(alertId));
-        selectElementByVisibleText(activeInactiveDropDown, "");
-        selectElementByVisibleText(typeSubTypeDropDown, "");
-        selectElementByVisibleText(alertSourceDropDown, "");
+        utils.selectElementByVisibleText(activeInactiveDropDown, "");
+        utils.selectElementByVisibleText(typeSubTypeDropDown, "");
+        utils.selectElementByVisibleText(alertSourceDropDown, "");
         searchButton.click();
     }
 
     public String getWarningMessageText() {
         waitForProcessingToFinish();
-        waits.waitForElementVisibility(warning, 30);
-        return warning.getText();
+        waits.waitForElementVisibility(getWarning(), 30);
+        return getWarning().getText();
     }
 }
