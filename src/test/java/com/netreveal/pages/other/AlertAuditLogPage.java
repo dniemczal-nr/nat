@@ -11,6 +11,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
+
 public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     public static AlertAuditLogPage initAlertAuditLogPage() {
         return new AlertAuditLogPage().get();
@@ -154,5 +156,9 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
             listOfMaps.add(map);
         }
         return listOfMaps;
+    }
+
+    public String convertCommentValue(String value) throws Exception {
+        return value.replaceAll("/saved_alert_id/", scenarioDataContainer.getValue(alertId));
     }
 }

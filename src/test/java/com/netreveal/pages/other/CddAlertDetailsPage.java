@@ -110,7 +110,7 @@ public class CddAlertDetailsPage extends CommonNetRevealPage<CddAlertDetailsPage
     @FindBy(xpath = "//img[@alt = 'Alert Audit Log']")
     private WebElement auditButton;
 
-    @FindBy(xpath = "//span[text() = \"Case Details\"]")
+    @FindBy(xpath = "//span[text() = 'Case Details']")
     private WebElement caseDetails;
 
     @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
