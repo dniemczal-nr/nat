@@ -123,8 +123,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         By xpath = By.xpath("//a[contains(@class,'collapsed')]");
         List<WebElement> elements = driver.findElements(xpath);
         for (WebElement element : elements) {
-            new WebDriverWait(driver, 5).until(ExpectedConditions.elementToBeClickable(
-                    element));
+            new WebDriverWait(driver, 5).until(ExpectedConditions.elementToBeClickable(element));
             element.click();
         }
     }
