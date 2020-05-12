@@ -22,7 +22,7 @@ Feature: Tests changes for Alert Details -> Policy Details
     Then I assert that the screen ID of the page contains: "INS_PolicySearch"
     When I go to details of policy that has all date fields filled on Policy Search page
     Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
-    And I assert that the page contains tabs:
+    And I assert that the Policy Details page contains tabs:
       | Policy Details              |
       | Policy Intermediary Details |
     And I assert that dropdown contains option with text on Policy Details page
@@ -111,4 +111,19 @@ Feature: Tests changes for Alert Details -> Policy Details
     When I go to tab with label "Policy Operations" on Policy Details page
     Then I assert that Policy Operations section is present on Policy Details page
     And I assert that value in column Operation ID inside Policy Operations section has link on Policy Details Page
+    And I log out
+
+  @GoldenGoal
+  @TestCaseId:TESTAUTOAI-493
+  @AXAGC-1347
+  Scenario: Checking if Policy can be found by the Surrendered status on Policy Search Screen
+    When I open menu item: "Back Office->Policies"
+    Then I assert that the screen ID of the page contains: "INS_PolicySearch"
+    When I provide and submit a search criteria on Policy Search page:
+      | field          | value       |
+      | Policy Number  | %1%         |
+      | Policy Status  | Surrendered |
+      | Inception date | 01/12/2010  |
+    And I go to details of policy from first row on Policy Search page
+    Then I assert that the screen ID of the page contains: "INS_PolicyDetails"
     And I log out

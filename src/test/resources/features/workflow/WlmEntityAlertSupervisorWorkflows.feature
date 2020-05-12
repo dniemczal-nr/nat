@@ -46,7 +46,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I log out
@@ -61,7 +61,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Rework needed" button is on WLM Alert Details page
@@ -79,7 +79,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Rework needed" button is on WLM Alert Details page
@@ -118,7 +118,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that there is section Key Actions on WLM Alert Details page
     And I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Confirm" button is on WLM Alert Details page
@@ -160,7 +160,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
       | field                | value               |
       | Created Between From | 01/02/2010          |
       | Status               | Under Investigation |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
     And I assert that "Create disclosure" button is on WLM Alert Details page
     When I hover mouse over available Key Actions area on Case Details page

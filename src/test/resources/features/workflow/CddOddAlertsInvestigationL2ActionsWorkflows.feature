@@ -67,7 +67,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | Created Between To | /Today/                   |
       | Type/Sub-Type      | CDD - Customer Acceptance |
       | Status             | Ready for review          |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on "Submit Case for Final Review" action button on CDD Case Details page
@@ -99,7 +99,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | Created Between To | /Today/          |
       | Type/Sub-Type      | CDD - ODD        |
       | Status             | Ready for review |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on "Submit Case for Final Review" action button on CDD Case Details page
@@ -131,7 +131,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | Created Between To | /Today/                   |
       | Type/Sub-Type      | CDD - Customer Acceptance |
       | Status             | Ready for review          |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on "Rework needed" action button on CDD Case Details page
@@ -163,7 +163,7 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | Created Between To | /Today/          |
       | Type/Sub-Type      | CDD - ODD        |
       | Status             | Ready for review |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on "Rework needed" action button on CDD Case Details page
