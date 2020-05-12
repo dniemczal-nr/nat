@@ -16,9 +16,7 @@ Feature: Add Task - Adding task to alert on Alert Details
   @TC467196
   Scenario Outline: Add Note - Adding note on Alert Details - KA TC-467196
     Given I log into NetReveal as "<USER>"
-    And I am on Main Menu
-    When I open menu item: "My Work->Home"
-    And I open first not locked alert on top 10 list of home page
+    When I open first not locked alert on top 10 list of home page
     And I move to "Tasks" from Assemble and View Alert Information
     And I click on add new task on task Page
     And I fill all new task fields on New Task Page
@@ -50,9 +48,9 @@ Feature: Add Task - Adding task to alert on Alert Details
       | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          |
       | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   |
       | eqh_fincen_investigator    | FinCEN Investigator              |
-      | eqh_nonmdm_abs_service     | NonMDM ABS Service Center        |
-      | eqh_nonmdm_onboard_service | NonMDM Onboarding Service Center |
-      | eqh_fincen_service         | FinCEN Service Center            |
+#      | eqh_nonmdm_abs_service     | NonMDM ABS Service Center        |
+#      | eqh_nonmdm_onboard_service | NonMDM Onboarding Service Center |
+#      | eqh_fincen_service         | FinCEN Service Center            |
 #      | eqh_realtime_supervisor    | RealTime Supervisor              |
 #      | eqh_realtime_investigator  | RealTime Investigator            |
 #      | eqh_realtime_service       | RealTime Service Center          |

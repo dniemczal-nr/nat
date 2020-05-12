@@ -53,11 +53,11 @@ Feature: WLM SAN & PEP Alert Workflow Match Action from New
       | USER                       | USER_VALUE                       | TYPE                               |
       | eqh_nonmdm_abs_sup         | NonMDM ABS Supervisor            | WLM ABS-Customers-Employees-NonMDM |
       | eqh_nonmdm_onboard_sup     | NonMDM Onboarding Supervisor     | WLM NonMDM-EQH-Network-Onboarding  |
-      | eqh_fincen_supervisor      | FinCEN Supervisor                | WLM - FinCEN                       |
+#      | eqh_fincen_supervisor      | FinCEN Supervisor                | WLM - FinCEN                       |
 #      | eqh_realtime_supervisor    | RealTime Supervisor              | WLM - Realtime                     |
       | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | WLM ABS-Customers-Employees-NonMDM |
       | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | WLM NonMDM-EQH-Network-Onboarding  |
-      | eqh_fincen_investigator    | FinCEN Investigator              | WLM - FinCEN                       |
+#      | eqh_fincen_investigator    | FinCEN Investigator              | WLM - FinCEN                       |
 #      | eqh_realtime_investigator  | RealTime Investigator            | WLM - Realtime                     |
 #      | eqh_nonmdm_abs_service     | NonMDM ABS Service Center        | WLM ABS-Customers-Employees-NonMDM |
 #      | eqh_nonmdm_onboard_service | NonMDM Onboarding Service Center | WLM NonMDM-EQH-Network-Onboarding  |

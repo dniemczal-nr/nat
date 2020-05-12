@@ -37,12 +37,13 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     /**
      *
      */
-    public void openFirstAvailableAlertFroTop10() {
+    public void openFirstAvailableAlertFromTop10() {
         boolean found = false;
         int row = 1;
         while (!found) {
             while (row <= 10 && !found) {
-                String path = "(//td[contains(concat(' ',normalize-space(@class),' '),"
+                String path = "(//div[contains(@id,\'outerSectionEIM_HomePageTop5Alerts\')]//td[contains("
+                        + "concat(' ',normalize-space(@class),' '),"
                         + "'ALERT_IDENTIFIER')]/a)[" + row + "]";
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
