@@ -1,24 +1,24 @@
-#mvn clean verify -Dtags="@29" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@51" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@29
+@51
 @BasePlat
 @Permissions
 @CreateCaseScreen
 
-Feature: 29 Create Case Screen
+Feature: 51 Create Case Screen
 
   Background:
     Given I open NetReveal Environment
 
   @ignore
-  @29-1
+  @51-1
   @OrganizationUnit
   @Positive
   @Functional
   @NetReveal
   @P2
   @EBE000320-1549
-  Scenario: 29-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Case screen
+  Scenario: 51-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Case screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"

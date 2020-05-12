@@ -1,28 +1,26 @@
-#mvn clean verify -Dtags="@27" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@53" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@27
-@BasePlat
-@Permissions
-@AllCasesScreen
+@53
+@CreateMinorGroupScreen
 
-Feature: 27 All Cases Screen
+Feature: 53 Create Minor Group Screen
 
   Background:
     Given I open NetReveal Environment
 
   @ignore
-  @27-1
+  @53-1
   @OrganizationUnit
   @Positive
   @Functional
   @NetReveal
   @P2
   @EBE000320-1549
-  Scenario: 27-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Cases screen
+  Scenario: 53-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Minor Group screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Cases"
-    Then I see the following values in the Organization Unit dropdown on the All Cases screen:
+    And I open menu item: "My Work->My Minor Groups->Create Minor Group"
+    Then I see the following values in the Organization Unit dropdown on the Create Minor Group screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |

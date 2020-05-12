@@ -1,28 +1,27 @@
-#mvn clean verify -Dtags="@28" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@48" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@28
-@BasePlat
-@Permissions
-@MyCasesScreen
+@48
+@AllDisclosuresScreen
 
-Feature: 28 My Cases Screen
+Feature: 48 All Disclosures Screen
 
   Background:
     Given I open NetReveal Environment
 
   @ignore
-  @28-1
+  @48-1
   @OrganizationUnit
   @Positive
   @Functional
   @NetReveal
   @P2
   @EBE000320-1549
-  Scenario: 28-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Cases screen
+  Scenario Outline: 48-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Disclosures screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "My Work->My Cases->My Active Cases"
-    Then I see the following values in the Organization Unit dropdown on the My Cases screen:
+    And I open menu item: "Group Work->All Disclosures"
+    And I switch All Disclosures screen view to "<View>"
+    Then I see the following values in the Organization Unit dropdown on the All Disclosures screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -70,3 +69,8 @@ Feature: 28 My Cases Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+    Examples:
+      | View    |
+      | Generic |
+      | FinCEN  |

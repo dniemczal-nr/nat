@@ -1,27 +1,26 @@
-#mvn clean verify -Dtags="@38" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@52" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@38
-@AllDisclosuresScreen
+@52
+@AllMinorGroupsScreen
 
-Feature: 38 All Disclosures Screen
+Feature: 52 All Minor Groups Screen
 
   Background:
     Given I open NetReveal Environment
 
   @ignore
-  @38-1
+  @52-1
   @OrganizationUnit
   @Positive
   @Functional
   @NetReveal
   @P2
   @EBE000320-1549
-  Scenario Outline: 38-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Disclosures screen
+  Scenario: 52-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Minor Groups screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Disclosures"
-    And I switch All Disclosures screen view to "<View>"
-    Then I see the following values in the Organization Unit dropdown on the All Disclosures screen:
+    And I open menu item: "Group Work->All Minor Groups"
+    Then I see the following values in the Organization Unit dropdown on the All Minor Groups screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
@@ -69,8 +68,3 @@ Feature: 38 All Disclosures Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
-
-    Examples:
-      | View    |
-      | Generic |
-      | FinCEN  |

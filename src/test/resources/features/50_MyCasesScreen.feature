@@ -1,26 +1,28 @@
-#mvn clean verify -Dtags="@37" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@50" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@37
-@AllMinorGroupsScreen
+@50
+@BasePlat
+@Permissions
+@MyCasesScreen
 
-Feature: 37 All Minor Groups Screen
+Feature: 50 My Cases Screen
 
   Background:
     Given I open NetReveal Environment
 
   @ignore
-  @37-1
+  @50-1
   @OrganizationUnit
   @Positive
   @Functional
   @NetReveal
   @P2
   @EBE000320-1549
-  Scenario: 37-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Minor Groups screen
+  Scenario: 50-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Minor Groups"
-    Then I see the following values in the Organization Unit dropdown on the All Minor Groups screen:
+    And I open menu item: "My Work->My Cases->My Active Cases"
+    Then I see the following values in the Organization Unit dropdown on the My Cases screen:
       | Nordea Bank Denmark                |
       | Nordea Bank Denmark - CBB          |
       | Nordea Bank Denmark - Employee     |
