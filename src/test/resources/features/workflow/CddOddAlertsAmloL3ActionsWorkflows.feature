@@ -65,7 +65,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Created Between To | /Today/                   |
       | Type/Sub-Type      | CDD - Customer Acceptance |
       | Status             | Ready for review          |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on "Submit Case for Final Review" action button on CDD Case Details page
@@ -85,7 +85,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Created Between To | /Today/                   |
       | Type/Sub-Type      | CDD - Customer Acceptance |
       | Status             | Final Review              |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that status of the case is "Final Review" on CDD Case Details page
     When I click on "Close Accept" action button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
@@ -104,7 +104,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Created Between To | /Today/                   |
       | Type/Sub-Type      | CDD - Customer Acceptance |
       | Status             | Final Review              |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that status of the case is "Final Review" on CDD Case Details page
     When I click on "Close Reject" action button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
@@ -123,7 +123,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Created Between To | /Today/      |
       | Type/Sub-Type      | CDD - ODD    |
       | Status             | Final Review |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that status of the case is "Final Review" on CDD Case Details page
     When I click on "Close Accept" action button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
@@ -142,7 +142,7 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
       | Created Between To | /Today/      |
       | Type/Sub-Type      | CDD - ODD    |
       | Status             | Final Review |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     Then I assert that status of the case is "Final Review" on CDD Case Details page
     When I click on "Close Reject" action button on CDD Case Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"

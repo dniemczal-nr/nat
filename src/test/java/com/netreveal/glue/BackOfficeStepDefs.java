@@ -536,8 +536,8 @@ public class BackOfficeStepDefs {
                 databaseOperations.getPolicyWithLinkedIntermediaryInstitutionAndPolicyOperations());
     }
 
-    @Then("^I assert that the page contains tabs:$")
-    public void iAssertThatThePageContainsTabs(DataTable dataTable) {
+    @Then("^I assert that the Policy Details page contains tabs:$")
+    public void iAssertThatThePolicyDetailsPageContainsTabs(DataTable dataTable) {
         List<String> listOfTabs = dataTable.asList(String.class);
         policyDetailsPage = PolicyDetailsPage.initPolicyDetailsPage();
         assertThat(policyDetailsPage.checkIfPageContainsTabs(listOfTabs)).isTrue();
@@ -750,4 +750,15 @@ public class BackOfficeStepDefs {
     public void iClickOnFirstNotLockedAccountIdLinkOnCustomers() {
         customersPage.openDetailsOfFirstNotLockedCustomer();
     }
+
+    @When("^I provide and submit a search criteria on Policy Search page:$")
+    public void iProvideAndSubmitASearchCriteriaOnPolicySearchPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setPolicySearch(list);
+        policySearchPage = PolicySearchPage.initPolicySearchPage();
+        policySearchPage.fillPolicySearchFields(simpleSupport.getPolicySearch(), list);
+        policySearchPage.clickSearch();
+    }
+
 }
