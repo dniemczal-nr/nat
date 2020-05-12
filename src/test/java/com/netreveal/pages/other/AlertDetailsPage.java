@@ -39,7 +39,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//span[@class='pairRight fieldspan_AML__Status_RO_v32 ']")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32 ')]")
     private WebElement alertStatus;
 
     @FindBy(id = "AML__SMAlertManagement_v32tab")

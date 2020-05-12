@@ -7,6 +7,8 @@ import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.Iterator;
 import java.util.List;
@@ -121,12 +123,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         By xpath = By.xpath("//a[contains(@class,'collapsed')]");
         List<WebElement> elements = driver.findElements(xpath);
         for (WebElement element : elements) {
-            try {
-                Thread.sleep(500);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            waits.waitForElementToBeClickableAndClick(element);
+            new WebDriverWait(driver, 5).until(ExpectedConditions.elementToBeClickable(
+                    element));
+            element.click();
         }
     }
 }
