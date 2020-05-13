@@ -253,7 +253,7 @@ public class AlertsComparisonPage extends CommonNetRevealPage<AlertsComparisonPa
     }
 
     public int getCountOfErrorMessages() {
-        By xpath = By.xpath("//div[@class = 'error']");
+        By xpath = By.xpath("//div[contains(@class, 'error')]");
         return driver.findElements(xpath).size();
     }
 

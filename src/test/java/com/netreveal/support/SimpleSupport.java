@@ -304,4 +304,22 @@ public class SimpleSupport {
             policySearch.setValues(field, value);
         }
     }
+
+    private OperationSearch operationSearch;
+
+    public OperationSearch getOperationSearch() {
+        return operationSearch;
+    }
+
+    public void setOperationSearch(List<Map<String, String>> list) {
+        operationSearch = new OperationSearch();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value.equals("/Today/")) {
+                value = getDateString(new Date());
+            }
+            operationSearch.setValues(field, value);
+        }
+    }
 }
