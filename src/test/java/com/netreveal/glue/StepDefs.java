@@ -25,6 +25,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
@@ -213,23 +214,23 @@ public class StepDefs {
                 loginPage.loginToNetReveal(Config.getUserDataTestCddAmloUserName(),
                         Config.getUserDataTestCddAmloUserPassword(), 3);
                 break;
-            case "test_cdd_investigator_cdd_queues_AT":
+            case "test_cdd_investigator_cdd_queues":
                 loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorCddQueuesUserName(),
                         Config.getUserDataTestCddInvestigatorCddQueuesUserPassword(), 3);
                 break;
-            case "test_cdd_investigator_odd_queues_AT":
+            case "test_cdd_investigator_odd_queues":
                 loginPage.loginToNetReveal(Config.getUserDataTestCddInvestigatorOddQueuesUserName(),
                         Config.getUserDataTestCddInvestigatorOddQueuesUserPassword(), 3);
                 break;
-            case "test_aml_alert_analyst_AT":
+            case "test_aml_alert_analyst":
                 loginPage.loginToNetReveal(Config.getUserDataTestAmlAlertAnalystUserName(),
                         Config.getUserDataTestAmlAlertAnalystUserPassword(), 3);
                 break;
-            case "test_aml_entity_investigator_AT":
+            case "test_aml_entity_investigator":
                 loginPage.loginToNetReveal(Config.getUserDataTestAmlEntityInvestigatorUserName(),
                         Config.getUserDataTestAmlEntityInvestigatorUserPassword(), 3);
                 break;
-            case "test_aml_entity_alert_supervisor_AT":
+            case "test_aml_entity_alert_supervisor":
                 loginPage.loginToNetReveal(Config.getUserDataTestAmlEntityAlertSupervisorUserName(),
                         Config.getUserDataTestAmlEntityAlertSupervisorUserPassword(), 3);
                 break;
@@ -1333,10 +1334,21 @@ public class StepDefs {
     }
 
     @Then("^I assert that following keys and values are present in audit log entries on Alert Audit Log page:$")
-    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnAlertAuditLogPage(DataTable dataTable) {
+    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnAlertAuditLogPage(DataTable dataTable)
+            throws Exception {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
 
-        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        Map<String, String> unmodifiableMap = dataTable.asMap(String.class, String.class);
+        Map<String, String> map = new HashMap<>(unmodifiableMap);
+
+        if (map.get("Comment").contains("/saved_alert_id/")) {
+            map.replace("Comment", alertAuditLogPage.convertCommentValueToDislayAlertId(map.get("Comment")));
+        }
+
+        if (map.get("Comment").contains("<br>")) {
+            map.replace("Comment", alertAuditLogPage.convertCommentToIncludeNewLinesCharacters(map.get("Comment")));
+        }
+
         List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
 
         assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
@@ -1439,5 +1451,64 @@ public class StepDefs {
     @Then("^I assert that case is assigned to \"(.*)\" on Case Details page$")
     public void iAssertThatCaseIsAssignedToOnCaseDetailsPage(String username) {
         assertThat(caseDetailsPage.getAssignedUsername()).isEqualTo(username);
+    }
+
+    @When("^I save alert identifier value for opened alert on Alert Details page$")
+    public void iSaveAlertIdentifierValueForOpenedAlertOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.saveAlertIdValue();
+    }
+
+    @Then("^I assert that Key Actions section has no buttons on Alert Details page$")
+    public void iAssertThatKeyActionsSectionHasNoButtonsOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.isKeyActionButtonsPresent()).isFalse();
+    }
+
+    @When("^I click on Alert Details button on Alert Details page$")
+    public void iClickOnAlertDetailsButtonOnAlertDetailsPage() {
+        alertDetailsPage.clickAlertDetailsButton();
+    }
+
+    @When("^I click on Alert Management tab on Alert Details page$")
+    public void iClickOnAlertManagementTabOnAlertDetailsPage() {
+        alertDetailsPage.clickOnAlertManagementTab();
+    }
+
+    @When("^I enter case name \"(.*)\" on Create Case page$")
+    public void iEnterCaseNameOnCreateCasePage(String caseName) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.enterNameOfTheCase(caseName);
+    }
+
+    @When("^I enter text \"(.*)\" into description on Create Case page$")
+    public void iEnterTextIntoDescriptionOnCreateCasePage(String text) {
+        createCasePage.enterDescription(text);
+    }
+
+    @When("^I click Continue button on Create Case page$")
+    public void iClickContinueButtonOnCreateCasePage() {
+        createCasePage.clickContinueButton();
+    }
+
+    @When("^I click on Save button on Create Case page$")
+    public void iClickOnSaveButtonOnCreateCasePage() {
+        createCasePage.clickSaveButton();
+    }
+
+    @When("^I enter \"(.*)\" in Subject field on Create Email workflow$")
+    public void iEnterInSubjectFieldOnCreateEmailWorkflow(String text) {
+        createEmailPage = CreateEmailPage.initCreateEmailPage();
+        createEmailPage.enterTextIntoSubjectField(text);
+    }
+
+    @When("^I enter \"(.*)\" in To field on Create Email workflow$")
+    public void iEnterInToFieldOnCreateEmailWorkflow(String text) {
+        createEmailPage.enterTextIntoToField(text);
+    }
+
+    @When("^I enter \"(.*)\" in Body field on Create Email workflow$")
+    public void iEnterInBodyFieldOnCreateEmailWorkflow(String text) {
+        createEmailPage.enterTextIntoBodyField(text);
     }
 }

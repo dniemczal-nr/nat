@@ -109,4 +109,18 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         }
 
     }
+
+    public void enterNameOfTheCase(String caseName) {
+        waits.waitForElementToBeClickable(name);
+        name.sendKeys(caseName);
+    }
+
+    public void enterDescription(String text) {
+        waits.waitForElementToBeClickable(description);
+        description.sendKeys(text);
+    }
+
+    public void clickContinueButton() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
 }

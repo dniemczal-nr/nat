@@ -121,6 +121,11 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         By xpath = By.xpath("//a[contains(@class,'collapsed')]");
         List<WebElement> elements = driver.findElements(xpath);
         for (WebElement element : elements) {
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
             waits.waitForElementToBeClickableAndClick(element);
         }
     }
