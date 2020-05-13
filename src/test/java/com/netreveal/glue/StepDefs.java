@@ -1342,7 +1342,11 @@ public class StepDefs {
         Map<String, String> map = new HashMap<>(unmodifiableMap);
 
         if (map.get("Comment").contains("/saved_alert_id/")) {
-            map.replace("Comment", alertAuditLogPage.convertCommentValue(map.get("Comment")));
+            map.replace("Comment", alertAuditLogPage.convertCommentValueToDislayAlertId(map.get("Comment")));
+        }
+
+        if (map.get("Comment").contains("<br>")) {
+            map.replace("Comment", alertAuditLogPage.convertCommentToIncludeNewLinesCharacters(map.get("Comment")));
         }
 
         List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
@@ -1459,5 +1463,52 @@ public class StepDefs {
     public void iAssertThatKeyActionsSectionHasNoButtonsOnAlertDetailsPage() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.isKeyActionButtonsPresent()).isFalse();
+    }
+
+    @When("^I click on Alert Details button on Alert Details page$")
+    public void iClickOnAlertDetailsButtonOnAlertDetailsPage() {
+        alertDetailsPage.clickAlertDetailsButton();
+    }
+
+    @When("^I click on Alert Management tab on Alert Details page$")
+    public void iClickOnAlertManagementTabOnAlertDetailsPage() {
+        alertDetailsPage.clickOnAlertManagementTab();
+    }
+
+    @When("^I enter case name \"(.*)\" on Create Case page$")
+    public void iEnterCaseNameOnCreateCasePage(String caseName) {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.enterNameOfTheCase(caseName);
+    }
+
+    @When("^I enter text \"(.*)\" into description on Create Case page$")
+    public void iEnterTextIntoDescriptionOnCreateCasePage(String text) {
+        createCasePage.enterDescription(text);
+    }
+
+    @When("^I click Continue button on Create Case page$")
+    public void iClickContinueButtonOnCreateCasePage() {
+        createCasePage.clickContinueButton();
+    }
+
+    @When("^I click on Save button on Create Case page$")
+    public void iClickOnSaveButtonOnCreateCasePage() {
+        createCasePage.clickSaveButton();
+    }
+
+    @When("^I enter \"(.*)\" in Subject field on Create Email workflow$")
+    public void iEnterInSubjectFieldOnCreateEmailWorkflow(String text) {
+        createEmailPage = CreateEmailPage.initCreateEmailPage();
+        createEmailPage.enterTextIntoSubjectField(text);
+    }
+
+    @When("^I enter \"(.*)\" in To field on Create Email workflow$")
+    public void iEnterInToFieldOnCreateEmailWorkflow(String text) {
+        createEmailPage.enterTextIntoToField(text);
+    }
+
+    @When("^I enter \"(.*)\" in Body field on Create Email workflow$")
+    public void iEnterInBodyFieldOnCreateEmailWorkflow(String text) {
+        createEmailPage.enterTextIntoBodyField(text);
     }
 }

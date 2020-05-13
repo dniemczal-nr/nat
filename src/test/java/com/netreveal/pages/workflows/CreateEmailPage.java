@@ -21,6 +21,9 @@ public class CreateEmailPage extends CommonNetRevealPage<CreateEmailPage> {
     @FindBy(id = "Send")
     private WebElement sendButton;
 
+    @FindBy(xpath = "//input[contains(@id, 'EmailSubject')]")
+    private WebElement subjectField;
+
     public void fillToCcAndBodyFieldsWithExampleData() {
         waits.waitForElementToBeClickable(toField);
         toField.clear();
@@ -47,5 +50,23 @@ public class CreateEmailPage extends CommonNetRevealPage<CreateEmailPage> {
 
     public void clickSendButton() {
         waits.waitForElementToBeClickableAndClick(sendButton);
+    }
+
+    public void enterTextIntoSubjectField(String text) {
+        waits.waitForElementToBeClickable(subjectField);
+        subjectField.clear();
+        subjectField.sendKeys(text);
+    }
+
+    public void enterTextIntoToField(String text) {
+        waits.waitForElementToBeClickable(toField);
+        toField.clear();
+        toField.sendKeys(text);
+    }
+
+    public void enterTextIntoBodyField(String text) {
+        waits.waitForElementToBeClickable(bodyField);
+        bodyField.clear();
+        bodyField.sendKeys(text);
     }
 }

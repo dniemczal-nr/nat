@@ -146,6 +146,12 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//form[contains(@name, 'Actions')]/div/div/a")
     private WebElement keyActionsButtonsSections;
 
+    @FindBy(xpath = "//span[contains(text(), 'Alert Details')]")
+    private WebElement alertDetails;
+
+    @FindBy(xpath = "//a[contains(text(), 'Alert Management')]")
+    private WebElement alertManagementTab;
+
     public String getUpdatedByValue() {
         return updatedBy.getText();
     }
@@ -509,5 +515,14 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public boolean isKeyActionButtonsPresent() {
         return utils.isElementPresent(keyActionsButtonsSections);
+    }
+
+    public void clickAlertDetailsButton() {
+        waits.waitForElementToBeClickableAndClick(alertDetails);
+    }
+
+    public void clickOnAlertManagementTab() {
+        waits.waitForElementToBeClickableAndClick(alertManagementTab);
+        expandAllCollapsedElementsOnPage();
     }
 }

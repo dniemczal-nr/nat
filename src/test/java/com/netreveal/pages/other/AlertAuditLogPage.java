@@ -158,7 +158,11 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         return listOfMaps;
     }
 
-    public String convertCommentValue(String value) throws Exception {
+    public String convertCommentValueToDislayAlertId(String value) throws Exception {
         return value.replaceAll("/saved_alert_id/", scenarioDataContainer.getValue(alertId));
+    }
+
+    public String convertCommentToIncludeNewLinesCharacters(String value) {
+        return value.replaceAll("<br>", "\n");
     }
 }
