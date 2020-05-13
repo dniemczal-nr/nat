@@ -433,6 +433,14 @@ Feature: 20 Alert Details Screen
       | AML Read-Only         | Inactive        | Closed Non Suspicious |
       | AML Read-Only         | Inactive        | Linked Closed         |
 
+#      | Group CRO        | Active          | New                   |
+#      | Group CRO        | Active          | Triage                |
+#      | Group CRO        | Active          | Escalated             |
+#      | Group CRO        | Active          | Linked                |
+#      | Group CRO        | Inactive        | Closed Suspicious     |
+#      | Group CRO        | Inactive        | Closed Non Suspicious |
+#      | Group CRO        | Inactive        | Linked Closed         |
+
   @ignore
   @P2
   @20-11

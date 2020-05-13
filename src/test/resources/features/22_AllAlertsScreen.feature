@@ -73,6 +73,11 @@ Feature: 22 All Alerts Screen
       | AML Quality Assurance | Link to an existing Case |      |
       | AML Quality Assurance | Link to the current Case |      |
 
+#      | Group CRO             | Link to a new Case       |      |
+#      | Group CRO             | Link to an existing Case |      |
+#      | Group CRO             | Link to the current Case |      |
+
+
   @ignore
   @22-2
   @P2
@@ -108,6 +113,10 @@ Feature: 22 All Alerts Screen
       | AML Quality Assurance | New       |
       | AML Quality Assurance | Triage    |
       | AML Quality Assurance | Escalated |
+
+#      | Group CRO             | New       |
+#      | Group CRO             | Triage    |
+#      | Group CRO             |Escalated  |
 
   @ignore
   @22-4
@@ -249,6 +258,8 @@ Feature: 22 All Alerts Screen
       | AML Supervisor        | Assign  |      |
       | AML Read-Only         | Assign  |      |
       | AML Quality Assurance | Assign  |      |
+
+#      | Group CRO             | Assign  |      |
 
   @ignore
   @22-9

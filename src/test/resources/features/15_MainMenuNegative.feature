@@ -366,7 +366,16 @@ Feature: 15 Main Menu Negative
       | User Administration                    | Group Work |
       | Administration Role                    | Group Work |
       | Enterprise Investigation Administrator | Group Work |
+#      | Nordea Local Administrator             | Group Work |
+#      | Command and Control Report Builder     | Group Work |
+#      | Command and Control Administrator      | Group Work |
+#      | Scenario Manager Lists                 | Group Work |
+
       | System Administration                  | My Work    |
       | User Administration                    | My Work    |
       | Administration Role                    | My Work    |
       | Enterprise Investigation Administrator | My Work    |
+#      | Nordea Local Administrator             | My Work    |
+#      | Command and Control Report Builder     | My Work    |
+#      | Command and Control Administrator      | My Work    |
+#      | Scenario Manager Lists                 | My Work    |
