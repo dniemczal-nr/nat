@@ -39,7 +39,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(id = "AML__ManualAlertDetails_v32AML__AlertUpdateSave_v321_spanicon")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//span[@class=\"pairRight fieldspan_AML__Status_RO_v32 \"]")
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_AML__Status_RO_v32 ')]")
     private WebElement alertStatus;
 
     @FindBy(id = "AML__SMAlertManagement_v32tab")
@@ -49,22 +49,22 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(id = sFrontOfficeSolicitationString)
     private WebElement frontOfficeSolicitation;
 
-    @FindBy(xpath = "//span[input[@name=\"ASSIGNED_TO\"]]")
+    @FindBy(xpath = "//span[input[@name='ASSIGNED_TO']]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//span[input[@name=\"LAST_UPDATED_BY\"]]")
+    @FindBy(xpath = "//span[input[@name='LAST_UPDATED_BY']]")
     private WebElement updatedBy;
 
-    @FindBy(xpath = "//span[input[@name=\"ASSIGNED_BY\"]]")
+    @FindBy(xpath = "//span[input[@name='ASSIGNED_BY']]")
     private WebElement assignedBy;
 
-    @FindBy(xpath = "//td[@class=\"cell_EIM_AlertUserNameResults\"]/a")
+    @FindBy(xpath = "//td[@class='cell_EIM_AlertUserNameResults']/a")
     private WebElement firstUserResult;
 
     @FindBy(id = "AML__PeopleAndDates_RO_v32")
     private WebElement peopleAndDates;
 
-    @FindBy(xpath = "//label[@for=\"AML__ManualAlertDetails_v32__AML__AlertIdentifier_RO_v32\"]"
+    @FindBy(xpath = "//label[@for='AML__ManualAlertDetails_v32__AML__AlertIdentifier_RO_v32']"
             + "/parent::span/following-sibling::span")
     private WebElement id;
 
@@ -104,7 +104,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(id = "INS_SMAlertCustomerPolicies_v46tab")
     private WebElement customerPoliciesTab;
 
-    private static final String sFirstActionString = "//div[@id=\"outerSectionEIM_AlertKeyAction\"]"
+    private static final String sFirstActionString = "//div[@id='outerSectionEIM_AlertKeyAction']"
             + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a[1]";
     @FindBy(xpath = sFirstActionString)
     private WebElement firstAction;
@@ -142,6 +142,15 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class, 'AssignedTo')]/span")
     private WebElement assignedToValue;
+
+    @FindBy(xpath = "//form[contains(@name, 'Actions')]/div/div/a")
+    private WebElement keyActionsButtonsSections;
+
+    @FindBy(xpath = "//span[contains(text(), 'Alert Details')]")
+    private WebElement alertDetails;
+
+    @FindBy(xpath = "//a[contains(text(), 'Alert Management')]")
+    private WebElement alertManagementTab;
 
     public String getUpdatedByValue() {
         return updatedBy.getText();
@@ -484,5 +493,36 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     public String getAssignedUsername() {
         waits.waitForElementVisibility(assignedToValue);
         return assignedToValue.getText();
+    }
+
+    public void saveAlertIdValue() {
+        scenarioDataContainer.putValue(alertId, getAlertIdFromHeader());
+    }
+
+    private String getAlertIdFromHeader() {
+        waits.waitForElementVisibility(getHeader());
+        String[] splittedHeader = getHeader().getText().split(": ");
+        String lastPartOfSplittedHeader = splittedHeader[splittedHeader.length - 1];
+        String alertId;
+        if (lastPartOfSplittedHeader.contains("-")) {
+            String[] alertIdWithName = lastPartOfSplittedHeader.split(" - ");
+            alertId = alertIdWithName[0];
+        } else {
+            alertId = lastPartOfSplittedHeader;
+        }
+        return alertId;
+    }
+
+    public boolean isKeyActionButtonsPresent() {
+        return utils.isElementPresent(keyActionsButtonsSections);
+    }
+
+    public void clickAlertDetailsButton() {
+        waits.waitForElementToBeClickableAndClick(alertDetails);
+    }
+
+    public void clickOnAlertManagementTab() {
+        waits.waitForElementToBeClickableAndClick(alertManagementTab);
+        expandAllCollapsedElementsOnPage();
     }
 }
