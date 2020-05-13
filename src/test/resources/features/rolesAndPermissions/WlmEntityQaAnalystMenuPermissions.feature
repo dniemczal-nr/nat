@@ -8,7 +8,7 @@
 @P1
 @MenuItemsAccess
 @UserRolesAccess
-@EntityQaAnalyst
+@WlmEntityQaAnalyst
 @AXAGC-991
 
 Feature: NetReveal User Roles Access test - WLM Entity QA Analyst
