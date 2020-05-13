@@ -29,4 +29,12 @@ public class CreateMyMinorGroupsPage extends CommonNetRevealPage<CreateMyMinorGr
         utils.selectElementByVisibleText(organizationUnitDropdown, createMinorGroup.getOrganizationUnit());
         saveButton.click();
     }
+
+    public void chooseElementFromOrgUnit(String value) {
+        utils.selectElementByVisibleText(organizationUnitDropdown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(organizationUnitDropdown);
+    }
 }

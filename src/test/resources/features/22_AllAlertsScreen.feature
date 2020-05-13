@@ -184,7 +184,7 @@ Feature: 22 All Alerts Screen
       | Created Between (From) | 01/01/2018      |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Type/Sub-Type          | <Type>          |
+      | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
     Then I see "Assign" link in Matching Alerts section
     When I select "1" unlocked alerts without "admin" value in Assigned to column
@@ -198,15 +198,15 @@ Feature: 22 All Alerts Screen
     And I log out
 
     Examples:
-      | User Role        | Status Before | View | Status After | Type | Source |
+      | User Role        | Status Before | View | Status After | Type/Sub-Type | Source |
 #      | WLM Real-Time L1 Supervisor | New              | Generic            | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | Review Requested | Generic            | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | New              | Watch List Manager | New     |Filtering Transactions|Real Time|
 #      | WLM Real-Time L1 Supervisor | Review Requested | Watch List Manager | New     |Filtering Transactions|Real Time|
 
-      | AML Investigator | New           |      | Triage       | AML  |        |
-      | AML Investigator | Triage        |      | Triage       | AML  |        |
-      | AML Investigator | Escalated     |      | Escalated    | AML  |        |
+      | AML Investigator | New           |      | Triage       | AML           |        |
+      | AML Investigator | Triage        |      | Triage       | AML           |        |
+      | AML Investigator | Escalated     |      | Escalated    | AML           |        |
 
   @ignore
   @22-8
@@ -537,3 +537,70 @@ Feature: 22 All Alerts Screen
       | AML Supervisor   | aml_supervisor lastname   |      | AML           | New           |        | Triage       |
       | AML Supervisor   | aml_supervisor lastname   |      | AML           | Triage        |        | Triage       |
       | AML Supervisor   | aml_supervisor lastname   |      | AML           | Escalated     |        | Escalated    |
+
+  @ignore
+  @22-19
+  @OrganizationUnit
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario Outline: 22-19 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    Then I see the following values in the Organization Unit dropdown on the All Alerts screen:
+      | Nordea Bank Denmark                |
+      | Nordea Bank Denmark - CBB          |
+      | Nordea Bank Denmark - Employee     |
+      | Nordea Bank Denmark - PeB          |
+      | Nordea Bank Denmark - Wealth       |
+      | Nordea Bank Denmark - Wholesale    |
+      | Nordea Bank Estonia                |
+      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank Finland                |
+      | Nordea Bank Finland - CBB          |
+      | Nordea Bank Finland - Employee     |
+      | Nordea Bank Finland - PeB          |
+      | Nordea Bank Finland - Wealth       |
+      | Nordea Bank Finland - Wholesale    |
+      | Nordea Bank Frankfurt              |
+      | Nordea Bank Frankfurt - Employee   |
+      | Nordea Bank Frankfurt - Wholesale  |
+      | Nordea Bank London                 |
+      | Nordea Bank London - Employee      |
+      | Nordea Bank London - Wholesale     |
+      | Nordea Bank Luxembourg             |
+      | Nordea Bank Luxembourg - Employee  |
+      | Nordea Bank Luxembourg - Wholesale |
+      | Nordea Bank Norway                 |
+      | Nordea Bank Norway - CBB           |
+      | Nordea Bank Norway - Employee      |
+      | Nordea Bank Norway - PeB           |
+      | Nordea Bank Norway - Wealth        |
+      | Nordea Bank Norway - Wholesale     |
+      | Nordea Bank Poland                 |
+      | Nordea Bank Poland - Employee      |
+      | Nordea Bank Shanghai               |
+      | Nordea Bank Shanghai - Employee    |
+      | Nordea Bank Shanghai - Wholesale   |
+      | Nordea Bank Singapore              |
+      | Nordea Bank Singapore - Employee   |
+      | Nordea Bank Singapore - Wholesale  |
+      | Nordea Bank Sweden                 |
+      | Nordea Bank Sweden - CBB           |
+      | Nordea Bank Sweden - Employee      |
+      | Nordea Bank Sweden - PeB           |
+      | Nordea Bank Sweden - Wealth        |
+      | Nordea Bank Sweden - Wholesale     |
+      | Nordea Group                       |
+      | Shared                             |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | View               |
+      | Generic            |
+      | Watch List Manager |

@@ -12,6 +12,12 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     @FindBy(xpath = "//div[contains(@id, 'processing')]")
     private WebElement processing;
 
+    @FindBy(xpath = "//a[@class=\"minMaxButton\" and @title=\"Maximise\"]")
+    private WebElement maximiseButton;
+
+    @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
+    private WebElement orgUnitDropdown;
+
     public static MyActiveCasesPage initMyActiveCasesPage() {
         return new MyActiveCasesPage().get();
     }
@@ -25,4 +31,18 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.linkText(caseName)));
     }
 
+    public void chooseElementFromOrgUnit(String value) {
+        utils.selectElementByVisibleText(orgUnitDropdown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(orgUnitDropdown);
+    }
+
+    public void locateOrgUnitDropdown() {
+        if (utils.isElementPresent(maximiseButton)) {
+            maximiseButton.click();
+        }
+        waits.waitForElementToBeClickable(orgUnitDropdown);
+    }
 }

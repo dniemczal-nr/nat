@@ -6,6 +6,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
     public static MyActiveAlertsPage initMyActiveAlertsPage() {
         return new MyActiveAlertsPage().get();
@@ -26,7 +28,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             + "Item_ContextSwitch_Alert\")]")
     private WebElement watchListManagerViewButton;
 
-    @FindBy(xpath = "//table[contains(@id=\"interactiveListTable\")]//tbody")
+    @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
     private WebElement alertsTable;
 
     @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
@@ -101,6 +103,15 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//input[contains(@id, \"MyAlertsSearch\")][contains(@id, \"CreatedBetween__FROM\")]")
     private WebElement createdBetweenFrom;
 
+    @FindBy(xpath = "//a[@class=\"minMaxButton\" and @title=\"Maximise\"]")
+    private WebElement maximiseButton;
+
+    @FindBy(id = "WLM_MyAlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
+    private WebElement createdBetweenFromWlm;
+
+    @FindBy(id = "EIM_MyAlertsSearch__EIM_SearchMyAlertCreatedBetween__FROM")
+    private WebElement createdBetweenFromGeneric;
+
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
@@ -110,7 +121,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")][contains(@class,\"enabled\")]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
     private WebElement nextPage;
 
     @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")][contains(@class,\"disabled\")]")
@@ -118,6 +129,15 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     @FindBy(xpath = "//span[contains(@id,\"AssignAlert\")]")
     private WebElement assignButton;
+
+    @FindBy(xpath = "//div[@class=\"success\" and contains(text(), \"Workflow action completed\")]")
+    private WebElement workflowActionCompletedNotification;
+
+    @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
+    private WebElement orgUnitDropdown;
+
+    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealSuppAttrButton;
 
     @FindBy(id = "outerSectionWLM_MyAlertsSearch")
     private WebElement searchMyAlertsSection;
@@ -144,6 +164,11 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         }
     }
 
+    /**
+     * Available actions:
+     * Link to a new Case, Link to an existing Case, Link to the current Case,
+     * Add Note, Send Email, Send Notification, Create new Task, Assign
+     */
     public boolean checkIfElementIsPresent(String element) {
         boolean isPresent = false;
         switch (element) {
@@ -168,6 +193,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             case "Create new Task":
                 isPresent = utils.isElementPresent(createNewTaskButton);
                 break;
+            case "Assign":
+                isPresent = utils.isElementPresent(assignButton);
+                break;
             default:
                 System.out.println("Available actions: Link to a new Case, Link to an existing Case, "
                         + "Link to the current Case, Add Note, Send Email, Send Notification, Create new Task, Assign");
@@ -175,6 +203,9 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return isPresent;
     }
 
+    /**
+     *
+     */
     public boolean checkIfElementIsPresentToolbar(String element) {
         boolean isPresent = false;
         switch (element) {
@@ -291,5 +322,52 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Supplementary')]//img[contains(@src, 'plus')]"))) {
             supplementaryAttributesLabel.click();
         }
+    }
+
+    public void checkIfWorkflowActionWasSuccessfullyCompleted() {
+        waits.waitForElementVisibility(workflowActionCompletedNotification);
+    }
+
+    public void checkAlertUnlocked() {
+        waits.waitForElementVisibility(alertsTable, 10);
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (isAlertUnlocked(tableRows.get(i)) & !isAlertChecked(i + 1)) {
+                tableRows.get(i).findElement(By.xpath(".//td[1]")).click();
+                break;
+            }
+            if (i == tableRows.size() - 1) {
+                nextPage.click();
+                waitForProcessingToFinish();
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
+            }
+        }
+    }
+
+    private boolean isAlertUnlocked(WebElement row) {
+        return row.findElements(By.xpath(".//td[2]//img")).isEmpty();
+    }
+
+    private boolean isAlertChecked(int rowNum) {
+        return utils.isElementPresent(By.xpath("//tr[" + rowNum + "][contains(@class,\"DTTT_selected selected\")]"));
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        utils.selectElementByVisibleText(orgUnitDropdown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(orgUnitDropdown);
+    }
+
+    public void locateOrgUnitDropdown() {
+        if (utils.isElementPresent(maximiseButton)) {
+            maximiseButton.click();
+        }
+        if (getActualViewName().contains("Watch List Manager")) {
+            waits.waitForElementToBeClickableAndClick(revealSuppAttrButton);
+        }
+        waits.waitForElementToBeClickable(orgUnitDropdown);
     }
 }

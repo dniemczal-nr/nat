@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@21" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@21" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=IEDC1NKMDEVV0623
 
 @21
 @WLM
@@ -56,6 +56,36 @@ Feature: 21 My Alerts Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
 
   @ignore
+  @21-3
+  @NetReveal
+  @P2
+  @Workflows
+  @MassActionAssign
+  @Positive
+  @MyAlertsScreenGeneric
+  @EBE000320-1520
+  Scenario: 21-3 Verify that logged user with AML Investigator role can perform Assign mass action on alert on My Alerts screen
+    When I log into NetReveal as "AML Investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Active/Inactive        | Active     |
+      | Type/Sub-Type          | AML        |
+    Then I select Assign to me option for an unlocked alert
+    When I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I click on the first not locked alert from the search results list on the My Alerts screen
+    And I click on "Assign" mass action button on My Alerts screen
+    And I search for "admin lastname" Name in Find User section
+    And I select "admin lastname" from search results list in Matching Users section
+    And I add comment in Action Comment Section and click Save button
+    Then The success message is displayed on the My Alerts screen
+    And I am on Main Menu
+    And I log out
+
+  @ignore
   @21-4
   @NetReveal
   @P2
@@ -68,7 +98,7 @@ Feature: 21 My Alerts Screen
   @MyAlertsScreenGeneric
   @MyAlertsScreenWLM
   @EBE000320-625
-  Scenario Outline: 21-4 Verify that logged <User> can see TSS alerts in status <Status> on <View> View
+  Scenario Outline: 21-4 Verify that logged <User Role> can see TSS alerts in status <Status> on <View> View
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -89,7 +119,7 @@ Feature: 21 My Alerts Screen
     When I am on Main Menu
     And I log out
     When I open NetReveal Environment
-    And I log into NetReveal as "<User>"
+    And I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
@@ -101,7 +131,7 @@ Feature: 21 My Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Status           | View               | Name                                 |
+      | User Role                                     | Status           | View               | Name                                 |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | New              | Generic            | A L1_ON                              |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | New              | Generic            | A L1_OFF                             |
       | WLM Real-Time L1 Investigator 4-eyes Required | New              | Generic            | A wlm_l1_investigator_4eyes_required |
@@ -136,8 +166,8 @@ Feature: 21 My Alerts Screen
   @MyAlertsScreenGeneric
   @MyAlertsScreenWLM
   @EBE000320-622
-  Scenario Outline: 21-7 Verify that logged user with <User> role cannot perform <Action> mass action on alerts on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 21-7 Verify that logged user with <User Role> role cannot perform <Action> mass action on alerts on <View> View
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
@@ -146,7 +176,7 @@ Feature: 21 My Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Action      | View               |
+      | User Role                                     | Action      | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Key Actions | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Key Actions | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Key Actions | Generic            |
@@ -170,8 +200,8 @@ Feature: 21 My Alerts Screen
   @MyAlertsScreenGeneric
   @EBE000320-623
   @EBE000320-625
-  Scenario Outline: 21-15 Verify that logged user with <User> role cannot perform <Actions> mass action on alerts on <View> View
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 21-15 Verify that logged user with <User Role> role cannot perform <Actions> mass action on alerts on <View> View
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I switch My Alerts screen view to "<View>"
@@ -180,7 +210,7 @@ Feature: 21 My Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Actions           | View               |
+      | User Role                                     | Actions           | View               |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Add Note          | Generic            |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Add Note          | Generic            |
       | WLM Real-Time L1 Investigator 4-eyes Required | Add Note          | Generic            |
@@ -218,8 +248,8 @@ Feature: 21 My Alerts Screen
   @MyCasesButton
   @CreateNewCaseButton
   @EBE000320-625
-  Scenario Outline: 21-16 Verify that logged user with <User> role can't see <Button> button in EIM: My Alerts screen toolbar
-    When I log into NetReveal as "<User>"
+  Scenario Outline: 21-16 Verify that logged user with <User Role> role can't see <Button> button in EIM: My Alerts screen toolbar
+    When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     Then I don't see "<Button>" button in Toolbar section on My Alerts screen
@@ -227,10 +257,77 @@ Feature: 21 My Alerts Screen
     And I log out
 
     Examples:
-      | User                                          | Button          |
+      | User Role                                     | Button          |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | My Cases        |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | My Cases        |
       | WLM Real-Time L1 Investigator 4-eyes Required | My Cases        |
       | WLM Real-Time L1 Investigator (4-eyes ON)     | Create New Case |
       | WLM Real-Time L1 Investigator (4-eyes OFF)    | Create New Case |
       | WLM Real-Time L1 Investigator 4-eyes Required | Create New Case |
+
+  @ignore
+  @21-17
+  @OrganizationUnit
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario Outline: 21-17 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I switch My Alerts screen view to "<View>"
+    Then I see the following values in the Organization Unit dropdown on the My Alerts screen:
+      | Nordea Bank Denmark                |
+      | Nordea Bank Denmark - CBB          |
+      | Nordea Bank Denmark - Employee     |
+      | Nordea Bank Denmark - PeB          |
+      | Nordea Bank Denmark - Wealth       |
+      | Nordea Bank Denmark - Wholesale    |
+      | Nordea Bank Estonia                |
+      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank Finland                |
+      | Nordea Bank Finland - CBB          |
+      | Nordea Bank Finland - Employee     |
+      | Nordea Bank Finland - PeB          |
+      | Nordea Bank Finland - Wealth       |
+      | Nordea Bank Finland - Wholesale    |
+      | Nordea Bank Frankfurt              |
+      | Nordea Bank Frankfurt - Employee   |
+      | Nordea Bank Frankfurt - Wholesale  |
+      | Nordea Bank London                 |
+      | Nordea Bank London - Employee      |
+      | Nordea Bank London - Wholesale     |
+      | Nordea Bank Luxembourg             |
+      | Nordea Bank Luxembourg - Employee  |
+      | Nordea Bank Luxembourg - Wholesale |
+      | Nordea Bank Norway                 |
+      | Nordea Bank Norway - CBB           |
+      | Nordea Bank Norway - Employee      |
+      | Nordea Bank Norway - PeB           |
+      | Nordea Bank Norway - Wealth        |
+      | Nordea Bank Norway - Wholesale     |
+      | Nordea Bank Poland                 |
+      | Nordea Bank Poland - Employee      |
+      | Nordea Bank Shanghai               |
+      | Nordea Bank Shanghai - Employee    |
+      | Nordea Bank Shanghai - Wholesale   |
+      | Nordea Bank Singapore              |
+      | Nordea Bank Singapore - Employee   |
+      | Nordea Bank Singapore - Wholesale  |
+      | Nordea Bank Sweden                 |
+      | Nordea Bank Sweden - CBB           |
+      | Nordea Bank Sweden - Employee      |
+      | Nordea Bank Sweden - PeB           |
+      | Nordea Bank Sweden - Wealth        |
+      | Nordea Bank Sweden - Wholesale     |
+      | Nordea Group                       |
+      | Shared                             |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | View               |
+      | Generic            |
+      | Watch List Manager |

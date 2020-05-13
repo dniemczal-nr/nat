@@ -41,6 +41,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealSuppAttrButton;
+
     @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
     private WebElement linkedToLabel;
 
@@ -80,7 +83,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")]")
     private WebElement previousPage;
 
-    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")][contains(@class,\"enabled\")]")
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
     private WebElement nextPage;
 
     @FindBy(xpath = "//div[contains(@id,\"interactiveListTable_processing\")]")
@@ -165,7 +168,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    private void openLinkedToSection() {
+    public void openLinkedToSection() {
+        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Linked')]//img"));
         if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Linked')]//img[contains(@src, 'plus')]"))) {
             linkedToLabel.click();
         }
@@ -178,13 +182,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    private String getActualViewName() {
+    public String getActualViewName() {
         waits.waitForElementVisibility(alertsTable);
-        String view = "";
         if (utils.isElementPresent(viewButton)) {
-            view = viewButton.getText();
+            return viewButton.getText();
         }
-        return view;
+        return "View button not found";
     }
 
     public void changeView(String viewName) {
@@ -582,5 +585,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waitForProcessingToFinish();
         waits.waitForElementVisibility(getWarning(), 30);
         return getWarning().getText();
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        utils.selectElementByVisibleText(organizationUnitDropDown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(organizationUnitDropDown);
+    }
+
+    public void locateOrgUnitDropdown() {
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
+        waits.waitForElementToBeClickable(organizationUnitDropDown);
     }
 }

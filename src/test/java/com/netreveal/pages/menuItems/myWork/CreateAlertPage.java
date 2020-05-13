@@ -4,7 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CreateAlert;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
 
@@ -14,7 +13,7 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(id = "EIM_ChangeAlertType__DOMAIN_ID")
     private WebElement domainType;
 
-    @FindBy(id = "EIM_ChangeAlertType__ORGUNIT_ID")
+    @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
     private WebElement orgUnit;
 
     @FindBy(id = "Continue_spanicon")
@@ -48,30 +47,41 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         return new CreateAlertPage().get();
     }
 
-    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
-        Select dropdown = new Select(elementDropdown);
-        dropdown.selectByVisibleText(value);
+    public void chooseElementFromOrgUnit(String value) {
+        utils.selectElementByVisibleText(orgUnit, value);
     }
 
-    public void chooseElementFromOrgUnit(String value) {
-        selectElementByVisibleText(orgUnit, value);
+    public void chooseElementFromAlertCategory(String value) {
+        utils.selectElementByVisibleText(alertCategory, value);
+    }
+
+    public void chooseElementFromAlertSubCategory(String value) {
+        utils.selectElementByVisibleText(subAlertCategory, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(orgUnit);
+    }
+
+    public int getNumberOfElementsFromAlertSubCategoryDropdown() {
+        return utils.getNumberOfDropdownElements(subAlertCategory);
     }
 
     public void fillCreateAlertFirstFields(CreateAlert createAlert) {
         waits.waitForElementVisibility(description);
         description.sendKeys(createAlert.getDescription());
-        selectElementByVisibleText(domainType, createAlert.getDomainType());
-        selectElementByVisibleText(orgUnit, createAlert.getOrgUnit());
+        utils.selectElementByVisibleText(domainType, createAlert.getDomainType());
+        utils.selectElementByVisibleText(orgUnit, createAlert.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
     }
 
     public void fillCreateAlertWorkflowFields(CreateAlert createAlert) {
         waits.waitForElementVisibility(alertCategory);
-        selectElementByVisibleText(alertCategory, createAlert.getAlertCategory());
+        utils.selectElementByVisibleText(alertCategory, createAlert.getAlertCategory());
         score.sendKeys(createAlert.getScore());
-        selectElementByVisibleText(alertReason, createAlert.getAlertReason());
+        utils.selectElementByVisibleText(alertReason, createAlert.getAlertReason());
         reportedBy.sendKeys(createAlert.getReportedBy());
-        selectElementByVisibleText(subAlertCategory, createAlert.getSubAlertCategory());
+        utils.selectElementByVisibleText(subAlertCategory, createAlert.getSubAlertCategory());
         dueDate.sendKeys(createAlert.getDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }

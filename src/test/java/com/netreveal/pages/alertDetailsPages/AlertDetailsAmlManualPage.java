@@ -59,6 +59,15 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     @FindBy(xpath = "//span[contains(@class, 'CaseName')]//b")
     private WebElement caseName;
 
+    @FindBy(xpath = "//select[contains(@id, \"REASON_CODE_PARENT\")]")
+    private WebElement alertCategory;
+
+    @FindBy(xpath = "//select[contains(@id, \"REASON_CODE\") and not(contains(@id, \"PARENT\"))]")
+    private WebElement alertSubCategory;
+
+    @FindBy(xpath = "//select[contains(@id, \"ORGUNIT_ID\")]")
+    private WebElement orgUnit;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public static AlertDetailsAmlManualPage initAlertDetailsManualPage() {
@@ -81,6 +90,26 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
                 + "//img[contains(@src, \"plus\")]"))) {
             peopleAndDatesDivider.click();
         }
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        utils.selectElementByVisibleText(orgUnit, value);
+    }
+
+    public void chooseElementFromAlertCategory(String value) {
+        utils.selectElementByVisibleText(alertCategory, value);
+    }
+
+    public void chooseElementFromAlertSubCategory(String value) {
+        utils.selectElementByVisibleText(alertSubCategory, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(orgUnit);
+    }
+
+    public int getNumberOfElementsFromAlertSubCategoryDropdown() {
+        return utils.getNumberOfDropdownElements(alertSubCategory);
     }
 
     @Override

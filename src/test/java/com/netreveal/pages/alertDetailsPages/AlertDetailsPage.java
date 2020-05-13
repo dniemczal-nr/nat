@@ -57,6 +57,15 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "(//div[contains(@id,\"outerSection\")][contains(@id,\"Key\")])[2]")
     WebElement bottomKeyActionsSection;
 
+    @FindBy(xpath = "//a[@title=\"Save\" and not(contains(@class, \"disabledButton\"))]")
+    private WebElement saveButtonEnabled;
+
+    @FindBy(xpath = "//a[@title=\"Save\" and contains(@class, \"disabledButton\")]")
+    private WebElement saveButtonDisabled;
+
+    @FindBy(xpath = "//div[contains(@id, \"outerSection\") and contains(@id, \"KeyAction\")]")
+    private WebElement keyActionSection;
+
     public abstract void addNote(String note);
 
     public abstract boolean isButtonOnToolbarVisible(String buttonName);
@@ -124,5 +133,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         utils.maximiseSection(getKeyActionsSection());
         return getKeyActionsSection().findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
+    }
+
+    public Boolean isSaveButtonEnabled() {
+        return utils.isElementPresent(saveButtonEnabled);
     }
 }
