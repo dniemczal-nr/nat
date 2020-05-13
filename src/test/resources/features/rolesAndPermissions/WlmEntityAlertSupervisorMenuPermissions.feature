@@ -16,7 +16,7 @@ Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Test to check if all of the menu items are displayed correctly - WLM Entity Alert Supervisor
+  Scenario: Test to check if all of the menu items are displayed correctly - WLM CDD Supervisor
     When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I assert that menu items are:

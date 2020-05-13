@@ -38,7 +38,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
 
   @AXAGC-Smoke
   Scenario: As a Entity Alert Supervisor I should be able to see status Under Investigation
-    When I log into NetReveal as "test_entity_alert_supervisor"
+    When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -53,7 +53,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
 
   @AXAGC-ElementsCheck
   Scenario: As a Entity Alert Supervisor I should be able to see key actions on case in the status Under Investigation
-    When I log into NetReveal as "test_entity_alert_supervisor"
+    When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -71,7 +71,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
 
   @AXAGC-Deep
   Scenario: As a Entity Alert Supervisor I should be able to perform Rework needed on case in the status Under Investigation
-    When I log into NetReveal as "test_entity_alert_supervisor"
+    When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -110,7 +110,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
 
   @AXAGC-Deep
   Scenario: As a Entity Alert Supervisor I should be able to perform Confirm on case in the status Under Investigation
-    When I log into NetReveal as "test_entity_alert_supervisor"
+    When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
@@ -152,7 +152,7 @@ Feature: As a Entity Alert Supervisor I should be able to perform actions on cas
 
   @AXAGC-deep-Disclosure
   Scenario: As a Entity Alert Supervisor I should be able to perform Create disclosure on case in the status Under Investigation
-    When I log into NetReveal as "test_entity_alert_supervisor"
+    When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
