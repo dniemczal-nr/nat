@@ -77,7 +77,7 @@ Feature: As CoE Alert Supervisor L2 I want to unlink alert from the case
     And I provide and submit a search criteria on All Cases page:
       | field           | value |
       | Case Identifier | saved |
-    And I select first not locked case link on All Cases page
+    And I click on first not locked case id link on All Cases page
     And I unlink alerts if there are any by entering them and clicking on Unlink buttons on WLM Case Details page
     Then I assert that status of the case is "Inactive" on WLM Case Details page
     And I log out
