@@ -26,7 +26,7 @@ Feature: WLM SAN & PEP Alert Workflow Confirm Action from Refer
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
       | Status          | Referred   |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     When I select key action "Confirm" on Alert Details Page
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Other |

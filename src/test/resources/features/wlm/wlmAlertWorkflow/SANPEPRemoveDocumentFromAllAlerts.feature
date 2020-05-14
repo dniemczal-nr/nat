@@ -22,15 +22,15 @@ Feature: Alert Workflow - Remove Document to an Alert via All Alerts
       | field           | value      |
       | Date From       | 01/10/2009 |
       | Type/Sub-Type   | <TYPE>     |
-      | Alert Source    | <SOURCE>      |
+      | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
 #      | Subject         | Customer   |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I open "Documents" tab on Alert Details Page
     And I click on attach new file on Attach File Page
     And I fill and submit all the fields for new file on Attach File Page:
-      | field   | value     |
-      | Name    | newFile   |
+      | field   | value         |
+      | Name    | newFile       |
       | comment | short comment |
     And I pass default path to "correct" file on Attach File
     And I finalize attaching file after verification
@@ -39,11 +39,11 @@ Feature: Alert Workflow - Remove Document to an Alert via All Alerts
     Then Success prompt is visible on Any Page
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
-      | field  | value         |
+      | field  | value           |
       | Action | Remove Document |
     Then Subject Alert Audit Log Table shows values as follows in Audit Log:
       | field        | value                          |
-      | Action       | Remove Document                  |
+      | Action       | Remove Document                |
       | Performed By | <USER_VALUE>                   |
       | Reason       | Information no longer relevant |
     And I assert does comment field on Alert Audit Log contains text "Removed  document"
@@ -51,12 +51,12 @@ Feature: Alert Workflow - Remove Document to an Alert via All Alerts
     And I log out
 
     Examples:
-      | USER               | USER_VALUE            | TYPE                               | SOURCE |
-      | eqh_nonmdm_abs_sup | NonMDM ABS Supervisor | WLM ABS-Customers-Employees-NonMDM | Batch  |
-      | eqh_nonmdm_onboard_sup     | NonMDM Onboarding Supervisor     | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
-      | eqh_fincen_supervisor      | FinCEN Supervisor                | WLM - FinCEN                       | Batch     |
-      | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | WLM ABS-Customers-Employees-NonMDM | Batch     |
-      | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
-      | eqh_fincen_investigator    | FinCEN Investigator              | WLM - FinCEN                       | Batch     |
-      | eqh_realtime_supervisor    | RealTime Supervisor              | WLM - Realtime                     | Real Time |
-      | eqh_realtime_investigator  | RealTime Investigator            | WLM - Realtime                     | Real Time |
+      | USER                      | USER_VALUE                     | TYPE                               | SOURCE    |
+      | eqh_nonmdm_abs_sup        | NonMDM ABS Supervisor          | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_sup    | NonMDM Onboarding Supervisor   | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_supervisor     | FinCEN Supervisor              | WLM - FinCEN                       | Batch     |
+      | eqh_nonmdm_abs_inv        | NonMDM ABS Investigator        | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_inv    | NonMDM Onboarding Investigator | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_investigator   | FinCEN Investigator            | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_supervisor   | RealTime Supervisor            | WLM - Realtime                     | Real Time |
+      | eqh_realtime_investigator | RealTime Investigator          | WLM - Realtime                     | Real Time |

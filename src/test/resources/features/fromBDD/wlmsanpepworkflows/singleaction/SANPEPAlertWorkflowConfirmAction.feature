@@ -18,7 +18,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
       | Subject         | Customer               |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:

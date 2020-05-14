@@ -28,7 +28,7 @@ Feature: WLM SAN & PEP Alert Workflow Request Info Action from Referred
       | Active/Inactive | Active     |
       | Status          | Referred   |
     #      | Subject         | Customer               |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I select key action "Request Info" on Alert Details Page
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Information Required |

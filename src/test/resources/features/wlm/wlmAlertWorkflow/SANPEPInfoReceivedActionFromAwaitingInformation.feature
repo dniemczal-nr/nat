@@ -26,7 +26,7 @@ Feature: WLM SAN & PEP Alert Workflow Refer Action from Awaiting Information
       | Alert Source    | <SOURCE>             |
       | Active/Inactive | Active               |
       | Status          | Awaiting Information |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I select key action "Info Received" on Alert Details Page
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Information Required |

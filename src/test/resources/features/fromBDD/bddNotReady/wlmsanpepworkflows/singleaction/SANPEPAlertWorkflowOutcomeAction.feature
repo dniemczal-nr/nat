@@ -20,7 +20,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
     #      | Subject         | Customer               |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
 
     And I take note of the Reason of Match & Watchlist Entry ID in All Matches section for verification
@@ -90,7 +90,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
     #      | Subject         | Customer               |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     # todo:need to be created
     And I select an Outcome & Exclusion List for all non Excluded Matches in All Matches Section

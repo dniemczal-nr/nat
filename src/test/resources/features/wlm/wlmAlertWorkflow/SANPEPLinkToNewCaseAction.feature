@@ -26,7 +26,7 @@ Feature: WLM SAN & PEP Alert Workflow Link to New Case Action
       | Alert Source    | <SOURCE>            |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I save alert identifier value for opened alert on WLM Alert Details page
     And I select key action "Link to New Case" on Alert Details Page
     Then I verify that the PEP Type dropdown has the following values on Select Reason and Comment page:
@@ -59,7 +59,7 @@ Feature: WLM SAN & PEP Alert Workflow Link to New Case Action
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for alert ID saved in container
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     Then I verify the following fields in Main KYC/CDD Risk Factors Section:
       | field               | value |
       | PEP                 | Yes   |

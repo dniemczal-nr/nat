@@ -27,7 +27,7 @@ Feature: WLM SAN & PEP Alert Workflow Match Action from New
       | Active/Inactive | Active     |
       | Status          | New        |
 #      | Subject         | Customer   |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     When I select key action "Match" on Alert Details Page
     Then Success prompt is visible on Any Page
     And I assert that status of the alert is "Suspected" on WLM Alert Details page

@@ -26,7 +26,7 @@ Feature: WLM SAN & PEP Alert Workflow Refer Action from Reopen
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
       | Status          | Reopened   |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I select key action "Refer" on Alert Details Page
     And I search and select user "<USER_VALUE>" on Assign Alert workflow
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:

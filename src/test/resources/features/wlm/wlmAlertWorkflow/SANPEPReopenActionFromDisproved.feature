@@ -26,7 +26,7 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Disproved
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Inactive   |
       | Status          | Disproved  |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     Then The only Key Action Buttons present and enabled on the Alert Details page are: "Reopen"
     When I select key action "Reopen" on Alert Details Page
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
@@ -72,7 +72,7 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Disproved
       | Active/Inactive | Inactive   |
       | Status          | Disproved  |
 #      | Subject         | Customer               |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     Then The Key Action Buttons not present on the Alert Details page: "Reopen"
 
     Examples:

@@ -37,7 +37,7 @@ Feature: WLM SAN & PEP Alert Workflow Link to New Case Action
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
       | Status          | Suspected  |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I save alert identifier value for opened alert on WLM Alert Details page
     And I select key action "Link to Current Case" on Alert Details Page
     Then I verify that the PEP Type dropdown has the following values on Select Reason and Comment page:

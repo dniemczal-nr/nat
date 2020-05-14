@@ -34,7 +34,7 @@ Feature: WLM SAN & PEP Alert Workflow Add Note Mass Action from All Alerts
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for alert ID saved in container
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
       | field  | value    |
@@ -52,7 +52,7 @@ Feature: WLM SAN & PEP Alert Workflow Add Note Mass Action from All Alerts
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for alert ID saved in container
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
       | field  | value    |

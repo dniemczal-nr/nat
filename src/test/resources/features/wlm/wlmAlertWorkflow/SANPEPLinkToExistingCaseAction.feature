@@ -26,7 +26,7 @@ Feature: WLM SAN & PEP Alert Workflow Link to Existing Case Action
       | Alert Source    | <SOURCE>         |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I save alert identifier value for opened alert on WLM Alert Details page
     And I select key action "Link to Existing Case" on Alert Details Page
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:

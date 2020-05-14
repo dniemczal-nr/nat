@@ -23,7 +23,7 @@ Feature: WLM SAN & PEP Alert Workflow LinkToExistingCase Mass Action from Reopen
       | field           | value            |
       | Date From       | 01/10/2009       |
       | Type/Sub-Type   | <TYPE>           |
-      | Alert Source    | <SOURCE>            |
+      | Alert Source    | <SOURCE>         |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
     And I open Watch list Manager View on all Alerts Page
@@ -61,7 +61,7 @@ Feature: WLM SAN & PEP Alert Workflow LinkToExistingCase Mass Action from Reopen
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for alert ID saved in container
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I open Alert Management tab on the Alert details screen
     Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |
@@ -85,7 +85,7 @@ Feature: WLM SAN & PEP Alert Workflow LinkToExistingCase Mass Action from Reopen
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for alert ID saved in container
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I open Alert Management tab on the Alert details screen
     Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |

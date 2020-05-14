@@ -132,8 +132,8 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.theAlertStatusIs(alertId)).isEqualTo(status);
     }
 
-    @When("^I open first available alert$")
-    public void iOpenFirstAvailableAlert() {
+    @When("^I open first available alert on All Alerts Page$")
+    public void iOpenFirstAvailableAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstAvailableAlert();
         assertWithMessage("User been redirected to log in").that(allAlertsPage.isNotLoginPage())

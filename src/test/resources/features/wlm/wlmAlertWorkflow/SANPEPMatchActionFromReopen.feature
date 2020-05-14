@@ -26,7 +26,7 @@ Feature: WLM SAN & PEP Alert Workflow Match Action from Reopen
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
       | Status          | Reopened   |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I select key action "Match" on Alert Details Page
     Then Success prompt is visible on Any Page
     And I assert that status of the alert is "Suspected" on WLM Alert Details page

@@ -20,7 +20,7 @@ Feature: WLM SAN & PEP Alert Workflow Link to Existing Case Action
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
       | Status          | Suspected  |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I select key action "Link to Existing Case" on Alert Details Page
     And I select the following Sanctions & PEP flags in the Action Comment Section:
       | On Sanctions List   |

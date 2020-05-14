@@ -27,7 +27,7 @@ Feature: WLM SAN & PEP Alert Workflow Unlink Action from Linked
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
       | Status          | Linked     |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I select key action "Unlink" on Alert Details Page
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Creation of a specific Case |

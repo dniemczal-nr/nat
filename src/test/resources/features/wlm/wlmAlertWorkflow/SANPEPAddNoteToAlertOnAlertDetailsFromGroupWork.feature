@@ -25,7 +25,7 @@ Feature: Add Note - Adding note to alert on Alert Details
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
 #      | Subject         | Customer   |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I open "Notes" tab on Alert Details Page
     And I click on attach new note on Alert Details Page
     And I enter note less then max chars to alert

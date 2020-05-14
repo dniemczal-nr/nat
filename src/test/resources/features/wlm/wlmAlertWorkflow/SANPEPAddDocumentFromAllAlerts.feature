@@ -25,7 +25,7 @@ Feature: Alert Workflow - Add Document to an Alert via All Alerts
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
 #      | Subject         | Customer   |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I open "Documents" tab on Alert Details Page
 #    attach new not empty file
     And I click on attach new file on Attach File Page

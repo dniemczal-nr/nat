@@ -20,7 +20,7 @@ Feature: WLM SAN & PEP Alert Workflow Match Action from New
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I select key action "Match" on Alert Details Page
     And I log out
 

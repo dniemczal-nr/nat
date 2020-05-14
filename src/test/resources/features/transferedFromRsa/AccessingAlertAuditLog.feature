@@ -18,7 +18,7 @@ Feature: Alert Workflow - Validate Audit Log Headers
     | Active/Inactive | Active       |
     | Data Source     | Subject      |
     | Date From       | 01/01/2005   |
-    Then I open first available alert
+    Then I open first available alert on All Alerts Page
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
       | field                  | value           |

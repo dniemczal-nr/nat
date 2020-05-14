@@ -46,7 +46,7 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for alert ID saved in container
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I open Alert Management tab on the Alert details screen
     Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |
@@ -72,7 +72,7 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search for alert ID saved in container
-    Then I open first available alert
+    Then I open first available alert on All Alerts Page
     And I open Alert Management tab on the Alert details screen
     And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |

@@ -20,7 +20,7 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Disproved
       | Alert Source    | <SOURCE>   |
       | Active/Inactive | Inactive   |
       | Status          | Disproved  |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And I select key action "Reopen" on Alert Details Page
     And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     And I log out
