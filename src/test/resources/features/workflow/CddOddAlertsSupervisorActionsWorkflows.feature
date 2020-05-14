@@ -9,7 +9,6 @@
 @GoldenGoal
 @TestCaseId:TESTAUTOAI-423
 @AXAGC-1071
-@ignore
 
 Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD alerts
 
@@ -287,5 +286,3 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Type/Sub-Type             | Action           |
       | CDD - Customer Acceptance | Unlink from Case |
       | CDD - ODD                 | Unlink           |
-
-    #TODO: remove ignore tag when AXAGC-1071 gets updated (errors fixed) and ODD alerts are available
