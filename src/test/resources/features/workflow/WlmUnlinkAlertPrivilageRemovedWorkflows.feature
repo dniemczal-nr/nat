@@ -45,7 +45,7 @@ Feature: To check if privilege to unlink alert for CoE Investigator is removed
     And I provide and submit a search criteria on Search Case page:
       | field           | value |
       | Case Identifier | %1    |
-    And I select first case link on All Alerts page
+    And I select first case link on Search Case page
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
