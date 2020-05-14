@@ -195,7 +195,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Case Name     | AT case AXAGC-1071  |
       | Case Status   | Under Investigation |
       | Type/Sub-Type | <Type/Sub-Type>     |
-    And I select first case link on All Alerts page
+    And I select first case link on Search Case page
     Then I assert that workflow action is completed successfully on CDD Case Details page
     And I assert that the screen ID of the page contains: "CDD__iCddTlCaseDetails"
     When I click on Audit button on CDD Case Details page
