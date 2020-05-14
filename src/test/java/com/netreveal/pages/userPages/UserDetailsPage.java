@@ -27,8 +27,8 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
     @FindBy(id = "base_UserGrantNewRole__DOMAIN_ID")
     private WebElement domainDropdown;
 
-    @FindBy(id = "base_UserGrantNewRole__ORGANIZATION_ID")
-    private WebElement organizationDropdown;
+    @FindBy(xpath = "//select[contains(@id, \"ORGANIZATION_ID\")]")
+    private WebElement orgUnitDropdown;
 
     @FindBy(xpath = "//span[@id='Save_spanicon' or @id='save_spanicon']")
     private WebElement saveButton;
@@ -59,7 +59,7 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         waits.waitForElementVisibility(roleDropdown);
         selectElementByVisibleText(roleDropdown, role);
         selectElementByVisibleText(domainDropdown, domain);
-        selectElementByVisibleText(organizationDropdown, organization);
+        selectElementByVisibleText(orgUnitDropdown, organization);
         waits.waitForElementToBeClickableAndClick(grantButton);
         waits.waitForElementVisibility(By.cssSelector(LIST_TABLE_WRAPPER));
     }
@@ -69,5 +69,19 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         selectElementByVisibleText(groupFromList, groupName);
         addGroupToUserArrow.click();
         saveButton.click();
+    }
+
+    public void chooseElementFromOrgUnitDropdown(String value) {
+        utils.selectElementByVisibleText(orgUnitDropdown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(orgUnitDropdown);
+    }
+
+    public void locateOrgUnitDropdown() {
+        goToRolesTab();
+        waits.waitForElementToBeClickableAndClick(addNewRoleButton);
+        waits.waitForElementToBeClickable(orgUnitDropdown);
     }
 }

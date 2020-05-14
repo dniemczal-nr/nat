@@ -58,6 +58,12 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(id = "Send_spanicon")
     private WebElement sendButton;
 
+    @FindBy(xpath = "//span[contains(@id, \"41928_spanicon\")]")
+    private WebElement transactionWorklistPreferencesButton;
+
+    @FindBy(xpath = "//div[@id=\"WLM_Work_OrgUnit_EimInt_v46_tokenised_dropdown_WLM_TransactionWorklist_Parameters\"]")
+    private WebElement orgUnitDropdown;
+
     private void maximiseTransactionWorklistParametersSection() {
         waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);
     }
@@ -108,5 +114,17 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 .xpath("//table[contains(@id, \"WLM_AlertDetailsAllMatches_EimInt\")][contains(@id, "
                         + "\"interactiveListTable\")]//span[@class='platformHighlighted']")).stream()
                 .map(element -> element.getText()).collect(Collectors.toList());
+    }
+
+    public  void goToTransactionWorklistPreferencesScreen() {
+        waits.waitForElementToBeClickableAndClick(transactionWorklistPreferencesButton);
+    }
+
+    public List<String> getListOfElementsFromOrgUnitDropdown() {
+        maximiseTransactionWorklistParametersSection();
+        waits.waitForElementToBeClickableAndClick(orgUnitDropdown);
+        return driver.findElements(By.xpath("//div[contains(@id, \"WLM_Work_OrgUnit_EimInt_v46_tokenised_dropdown"
+                + "_WLM_TransactionWorklist_Parameters\")]/div/div/ul/li")).stream().map(element -> element.getText())
+                .collect(Collectors.toList());
     }
 }

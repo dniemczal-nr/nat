@@ -15,6 +15,12 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//select[contains(@id, \"ORGUNIT_ID\")]")
+    private WebElement orgUnitDropdown;
+
+    @FindBy(xpath = "//a[contains(@id, \"SearchAccountAttributes\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealOtherAccAttrButton;
+
     public static AccountsPage initAccountsPage() {
         return new AccountsPage().get();
     }
@@ -26,5 +32,20 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementVisibility(firstMatchingAccountName);
         return firstMatchingAccountName.getText().equals(accountName.toUpperCase());
+    }
+
+    public void chooseElementFromOrgUnitDropdown(String value) {
+        utils.selectElementByVisibleText(orgUnitDropdown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(orgUnitDropdown);
+    }
+
+    public void locateOrgUnitDropdown() {
+        if (utils.isElementPresent(revealOtherAccAttrButton)) {
+            revealOtherAccAttrButton.click();
+        }
+        waits.waitForElementToBeClickable(orgUnitDropdown);
     }
 }

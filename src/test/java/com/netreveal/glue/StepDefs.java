@@ -8,7 +8,10 @@ import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
 import com.netreveal.pages.caseDetailsPages.CaseDetailsPage;
 import com.netreveal.pages.menuItems.administration.*;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
+import com.netreveal.pages.menuItems.backOffice.CounterpartiesPage;
 import com.netreveal.pages.menuItems.backOffice.CustomersPage;
+import com.netreveal.pages.menuItems.commandAndControl.ConfigurationPage;
+import com.netreveal.pages.menuItems.dashboards.AlertsDashboardPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.AmlScenarioManagerPage;
@@ -88,6 +91,16 @@ public class StepDefs {
     private UserGroupDetailsPage userGroupDetailsPage;
     private StandardListsPage standardListsPage;
     private AllDisclosuresPage allDisclosuresPage;
+    private CounterpartiesPage counterpartiesPage;
+    private ManageQueuesPage manageQueuesPage;
+    private ManageWorkflowRulesPage manageWorkflowRulesPage;
+    private GroupsPage groupsPage;
+    private GroupDetailsPage groupDetailsPage;
+    private ConfigurationPage configurationPage;
+    private AddChannelPage addChannelPage;
+    private EditChannelPage editChannelPage;
+    private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
+    private AlertsDashboardPage alertsDashboardPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1650,5 +1663,164 @@ public class StepDefs {
         for (String orgUnit : organizationUnitList) {
             allDisclosuresPage.chooseElementFromOrgUnit(orgUnit);
         }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Customers screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCustomersScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.locateOrgUnitDropdown();
+        assertThat(customersPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            customersPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Counterparties screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheCounterpartiesScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        counterpartiesPage = CounterpartiesPage.initCounterpartiesPage();
+        counterpartiesPage.locateOrgUnitDropdown();
+        assertThat(counterpartiesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            counterpartiesPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Accounts screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAccountsScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.locateOrgUnitDropdown();
+        assertThat(accountsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            accountsPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Manage Queues screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheManageQueuesScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        assertThat(manageQueuesPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            manageQueuesPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Manage Workflow Rules screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheManageWorkflowRulesScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        manageWorkflowRulesPage = ManageWorkflowRulesPage.initManageWorkflowRulesPage();
+        assertThat(manageWorkflowRulesPage.getNumberOfElementsFromOrgUnitDropdown())
+                .isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            manageWorkflowRulesPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I select the first User from the Users list on the Users screen$")
+    public void iSelectTheFirstUserFromTheUsersListOnTheUsersScreen() {
+        userPage = UserPage.initUserPage();
+        userPage.selectFirstUserFromUsersList();
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown in the Add New Role form on the User Details"
+            + " screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownInTheAddNewRoleFormOnTheUserDetailsScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.locateOrgUnitDropdown();
+        assertThat(userDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            userDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I select the first Group from the Groups list on the Groups screen$")
+    public void iSelectTheFirstGroupFromTheGroupsListOnTheGroupsScreen() {
+        groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.selectFirstGroupFromGroupsList();
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown in the Add New Role form on the Group Details"
+            + " screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownInTheAddNewRoleFormOnTheGroupDetailsScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.locateOrgUnitDropdown();
+        assertThat(groupDetailsPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            groupDetailsPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I go to the Add Channel screen$")
+    public void iGoToTheAddChannelScreen() {
+        configurationPage = ConfigurationPage.initConfigurationPage();
+        configurationPage.goToAddChannelScreen();
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Add Channel screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAddChannelScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        addChannelPage = AddChannelPage.initAddChannelPage();
+        assertThat(addChannelPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            addChannelPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I select the first Channel from the Channels list on the Configuration screen$")
+    public void iSelectTheFirstChannelFromTheChannelsListOnTheConfigurationScreen() {
+        configurationPage = ConfigurationPage.initConfigurationPage();
+        configurationPage.selectFirstChannelFromChannelsList();
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Edit Channel screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheEditChannelScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        editChannelPage = EditChannelPage.initEditChannelPage();
+        assertThat(editChannelPage.getNumberOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            editChannelPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @When("^I go to the Transaction Worklist Preferences screen$")
+    public void iGoToTheTransactionWorklistPreferencesScreen() {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.goToTransactionWorklistPreferencesScreen();
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Transaction Worklist Preferences"
+            + " screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheTransactionWorklistPreferencesScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        transactionWorklistPreferencesPage = TransactionWorklistPreferencesPage
+                .initTransactionWorklistPreferencesPage();
+        assertThat(transactionWorklistPreferencesPage.getNumberOfElementsFromOrgUnitDropdown())
+                .isEqualTo(organizationUnitList.size());
+        for (String orgUnit : organizationUnitList) {
+            transactionWorklistPreferencesPage.chooseElementFromOrgUnitDropdown(orgUnit);
+        }
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Transaction Worklist screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheTransactionWorklistScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        assertThat(transactionWorklistPage.getListOfElementsFromOrgUnitDropdown()
+                .equals(organizationUnitList)).isTrue();
+    }
+
+    @Then("^I see the following values in the Organization Unit dropdown on the Alerts Dashboard screen:$")
+    public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAlertsDashboardScreen(DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        alertsDashboardPage = AlertsDashboardPage.initAlertsDashboardPage();
+        assertThat(alertsDashboardPage.getListOfElementsFromOrgUnitDropdown().equals(organizationUnitList)).isTrue();
     }
 }

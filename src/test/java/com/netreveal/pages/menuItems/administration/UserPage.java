@@ -24,7 +24,7 @@ public class UserPage extends CommonNetRevealPage<UserPage> {
 
     @FindBy(xpath = "//table[@id=\"base_userSearchResults_interactiveListTable\"]/tbody/tr[1]/td[contains(@class,"
             + "\"LOGIN\")]/a")
-    private WebElement existedUserByLogin;
+    private WebElement firstLoginOnUsersList;
 
     private Waits waits = new Waits();
 
@@ -41,11 +41,16 @@ public class UserPage extends CommonNetRevealPage<UserPage> {
         waits.waitForElementToBeClickableAndClick(searchUsersLoginTextbox);
         searchUsersLoginTextbox.sendKeys(login);
         waitForProcessingToFinish();
-        waits.waitForElementVisibility(existedUserByLogin);
+        waits.waitForElementVisibility(firstLoginOnUsersList);
     }
 
     public UserDetailsPage findUser(String login) {
         searchUserByLogin(login);
         return (UserDetailsPage) new UserDetailsPage().get();
+    }
+
+    public void selectFirstUserFromUsersList() {
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementToBeClickableAndClick(firstLoginOnUsersList);
     }
 }
