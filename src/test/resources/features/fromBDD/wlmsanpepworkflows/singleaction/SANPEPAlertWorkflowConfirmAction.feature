@@ -1,6 +1,3 @@
-@WLMSANPEPAlertWorkflowSingleAction
-@WLMSANPEPAlertWorkflowConfirm
-
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
   I want to be able to perform the Single workflow action on Sanctions & PEP Alerts
@@ -9,10 +6,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  @TC467189
-  @TC467190
-  @TC467191
-  @TC467192
   Scenario Outline: WLM SAN & PEP Alert Workflow Action=CONFIRM; TC-467189,467190,467191,467192
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
@@ -25,7 +18,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
       | Subject         | Customer               |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:

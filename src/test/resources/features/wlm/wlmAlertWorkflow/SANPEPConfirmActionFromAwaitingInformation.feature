@@ -15,24 +15,22 @@ Feature: WLM SAN & PEP Alert Workflow Confirm Action from Awaiting Information
     Given I open NetReveal Environment
 
   @TC467189
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=CONFIRM; TC-467189 from <INITIAL_STATUS>
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=CONFIRM; TC-467189 from Awaiting Information
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts page:
-      | field           | value            |
-      | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
-      | Alert Source    | Batch            |
-      | Active/Inactive | Active           |
-      | Status          | <INITIAL_STATUS> |
-      | Subject         | Customer         |
-    And I open first available alert
-    And The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
-    When I select key action "<USER_ACTION>" on Alert Details Page
-    And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
+      | field           | value                |
+      | Date From       | 01/10/2009           |
+      | Type/Sub-Type   | <TYPE>               |
+      | Alert Source    | <SOURCE>             |
+      | Active/Inactive | Active               |
+      | Status          | Awaiting Information |
+    And I open first available alert on All Alerts Page
+    And I select key action "Confirm" on Alert Details Page
+    Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Other |
-    And I select the following Sanctions & PEP flags in the Action Comment Section:
+    When I select the following Sanctions & PEP flags in the Action Comment Section:
       | On Sanctions List   |
       | On PEP List         |
       | On RCA List         |
@@ -46,25 +44,31 @@ Feature: WLM SAN & PEP Alert Workflow Confirm Action from Awaiting Information
       | RCA                 | Yes   |
       | On Other Watch List | Yes   |
       | Sanctioned          | Yes   |
-    When I open Alert Management tab on the Alert details screen
-    And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
+    And I open Alert Management tab on the Alert details screen
+    Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |
       | Assigned By     |
       | Last Updated By |
       | Closed on       |
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
-      | field  | value         |
-      | Action | <USER_ACTION> |
+      | field  | value   |
+      | Action | Confirm |
     Then Subject Alert Audit Log Table shows values as follows in Audit Log:
-      | field        | value         |
-      | Action       | <USER_ACTION> |
-      | Performed By | <USER_VALUE>  |
-#      | From Status   | <INITIAL_STATUS>          |
-      | To Status    | <NEW_STATUS>  |
-      | Reason       | Other         |
+      | field        | value        |
+      | Action       | Confirm      |
+      | Performed By | <USER_VALUE> |
+      | To Status    | Confirmed    |
+      | Reason       | Other        |
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | INITIAL_STATUS       | USER_ACTION | NEW_STATUS | ENABLED_KEY_ACTIONS                         |
-      | wlmsupervisor | wlm supervisor | Awaiting Information | Confirm     | Confirmed  | Assign,Confirm,Disprove,Match,Info Received |
+      | USER                      | USER_VALUE                     | TYPE                               | SOURCE    |
+      | eqh_nonmdm_abs_sup        | NonMDM ABS Supervisor          | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_sup    | NonMDM Onboarding Supervisor   | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_supervisor     | FinCEN Supervisor              | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_supervisor   | RealTime Supervisor            | WLM - Realtime                     | Real Time |
+      | eqh_nonmdm_abs_inv        | NonMDM ABS Investigator        | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_inv    | NonMDM Onboarding Investigator | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_investigator   | FinCEN Investigator            | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_investigator | RealTime Investigator          | WLM - Realtime                     | Real Time |

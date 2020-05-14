@@ -17,22 +17,22 @@ Feature: Alert Workflow - Add Document to an Alert via All Alerts
   Scenario Outline: Add Document to an Alert TC-467173
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
-    When I open menu item: "<PATH>"
+    When I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts page:
-      | field           | value           |
-      | Date From       | 01/10/2009      |
-      | Type/Sub-Type   | Sanctions & PEP |
-      | Alert Source    | Batch           |
-      | Active/Inactive | Active          |
-      | Subject         | Customer        |
-    And I open first available alert
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | <TYPE>     |
+      | Alert Source    | <SOURCE>   |
+      | Active/Inactive | Active     |
+#      | Subject         | Customer   |
+    And I open first available alert on All Alerts Page
     And I open "Documents" tab on Alert Details Page
 #    attach new not empty file
     And I click on attach new file on Attach File Page
     And I fill and submit all the fields for new file on Attach File Page:
-      | field   | value     |
-      | Name    | newFile   |
-      | comment | <COMMENT> |
+      | field   | value         |
+      | Name    | newFile       |
+      | comment | short comment |
     And I pass default path to "correct" file on Attach File
     And I finalize attaching file after verification
     Then Success prompt is visible on Any Page
@@ -41,19 +41,19 @@ Feature: Alert Workflow - Add Document to an Alert via All Alerts
     And I fill and submit all the fields for new file on Attach File Page:
       | field   | value             |
       | Name    | emptyDocumentName |
-      | comment | <COMMENT>         |
+      | comment | short comment     |
     And I pass default path to "empty" file on Attach File
     And I finalize attaching file after verification
     Then Error prompt is visible at Attach file page
-    When I click button with role button and title "Cancel"
-    Then I assert "<COMMENT>" with record of last attached file is in Attached Files List
+    When I click button with role button and text "Cancel"
+    Then I assert "short comment" with record of last attached file is in Attached Files List
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
-      | field  | value         |
-      | Action | <USER_ACTION> |
+      | field  | value        |
+      | Action | Add Document |
     Then Subject Alert Audit Log Table shows values as follows in Audit Log:
       | field        | value              |
-      | Action       | <USER_ACTION>      |
+      | Action       | Add Document       |
       | Performed By | <USER_VALUE>       |
       | Reason       | Information logged |
       | Comment      | Document added     |
@@ -61,5 +61,12 @@ Feature: Alert Workflow - Add Document to an Alert via All Alerts
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | USER_ACTION  | PATH                   | COMMENT       |
-      | wlmsupervisor | wlm supervisor | Add Document | Group Work->All Alerts | short comment |
+      | USER                       | USER_VALUE                       | TYPE                               | SOURCE    |
+      | eqh_nonmdm_abs_sup         | NonMDM ABS Supervisor            | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_sup     | NonMDM Onboarding Supervisor     | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_supervisor      | FinCEN Supervisor                | WLM - FinCEN                       | Batch     |
+      | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_investigator    | FinCEN Investigator              | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_supervisor    | RealTime Supervisor              | WLM - Realtime                     | Real Time |
+      | eqh_realtime_investigator  | RealTime Investigator            | WLM - Realtime                     | Real Time |

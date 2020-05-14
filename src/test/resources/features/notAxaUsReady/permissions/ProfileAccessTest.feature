@@ -523,7 +523,7 @@ Feature: Profile access
     When I log into NetReveal as "Auditeur"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     Then I assert that access to Alert actions is forbidden
     And I assert that modification of alert fields is forbidden
     And I am on Main Menu

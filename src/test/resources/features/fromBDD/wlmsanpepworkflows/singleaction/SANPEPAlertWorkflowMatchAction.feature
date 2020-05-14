@@ -1,5 +1,3 @@
-@WLMSANPEPAlertWorkflowSingleAction
-@WLMSANPEPAlertWorkflowMatch
 
 Feature: WLM SAN & PEP Alert Workflow Single Action
   As a WLM User
@@ -9,10 +7,6 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
   Background:
     Given I open NetReveal Environment
 
-  @TC467163
-  @TC467167
-  @TC467186
-  @TC467187
   Scenario Outline: WLM SAN & PEP Alert Workflow Action=MATCH; TC-467163,467167,467187,467186 from <INITIAL_STATUS>
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
@@ -25,7 +19,7 @@ Feature: WLM SAN & PEP Alert Workflow Single Action
       | Active/Inactive | Active                 |
       | Status          | <INITIAL_STATUS>       |
       | Subject         | Customer               |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTIONS>"
     When I select key action "<USER_ACTION>" on Alert Details Page
     Then Success prompt is visible on Any Page
