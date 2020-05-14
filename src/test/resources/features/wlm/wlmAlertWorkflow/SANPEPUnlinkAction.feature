@@ -60,5 +60,5 @@ Feature: WLM SAN & PEP Alert Workflow Unlink Action from Linked
       | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | WLM ABS-Customers-Employees-NonMDM | Batch     |
       | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
       | eqh_fincen_investigator    | FinCEN Investigator              | WLM - FinCEN                       | Batch     |
-#      | eqh_realtime_supervisor    | RealTime Supervisor              | WLM - Realtime                     | Real Time |
-#      | eqh_realtime_investigator  | RealTime Investigator            | WLM - Realtime                     | Real Time |
+      | eqh_realtime_supervisor    | RealTime Supervisor              | WLM - Realtime                     | Real Time |
+      | eqh_realtime_investigator  | RealTime Investigator            | WLM - Realtime                     | Real Time |
