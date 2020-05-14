@@ -2,10 +2,12 @@ package com.netreveal.pages.alertDetailsPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Utils;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
 import static com.netreveal.support.ScenarioDataContainer.Property.alertStatus;
@@ -62,6 +64,15 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//span[contains(@id,'LinkToCase')]//img")
     private WebElement linkAlertToCaseIcon;
 
+    @FindBy(xpath = "//a[@title=\"Save\" and not(contains(@class, \"disabledButton\"))]")
+    private WebElement saveButtonEnabled;
+
+    @FindBy(xpath = "//a[@title=\"Save\" and contains(@class, \"disabledButton\")]")
+    private WebElement saveButtonDisabled;
+
+    @FindBy(xpath = "//div[contains(@id, \"outerSection\") and contains(@id, \"KeyAction\")]")
+    private WebElement keyActionSection;
+
     public abstract void addNote(String note);
 
     public abstract boolean isButtonOnToolbarVisible(String buttonName);
@@ -112,5 +123,15 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             stayOnThisAlert.click();
         }
         addCommentSaveButton.click();
+    }
+
+    public Boolean isSaveButtonEnabled() {
+        return utils.isElementPresent(saveButtonEnabled);
+    }
+
+    public List<String> getListOfVisibleKeyActions() {
+        utils.maximiseSection(keyActionSection);
+        return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
     }
 }

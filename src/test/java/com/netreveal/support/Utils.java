@@ -525,4 +525,10 @@ public class Utils extends BasePage<Utils> {
         }
         waitForTableProcessingToFinish();
     }
+
+    public int getNumberOfDropdownElements(WebElement webElement) {
+        waits.waitForElementVisibility(webElement);
+        Select dropdown = new Select(webElement);
+        return (int) dropdown.getOptions().stream().filter(option -> !option.getText().isEmpty()).count();
+    }
 }

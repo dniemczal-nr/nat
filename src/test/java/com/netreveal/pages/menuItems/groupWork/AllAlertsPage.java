@@ -42,6 +42,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
+    private WebElement revealSuppAttrButton;
+
     @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
     private WebElement linkedToLabel;
 
@@ -154,8 +157,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillAllAlertsFieldsGeneric(AllAlerts allAlerts) {
-        showPossibleViewsButton.click();
-        genericViewButton.click();
+        if (utils.isElementPresent(showPossibleViewsButton)) {
+            showPossibleViewsButton.click();
+            genericViewButton.click();
+        }
         supplementaryAttributesLabel.click();
         waits.waitForElementVisibility(typeSubTypeDropDown);
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
@@ -195,8 +200,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public String getActualViewName() {
-        waits.waitForElementVisibility(viewButton);
-        return viewButton.getText();
+        if (utils.isElementPresent(viewButton)) {
+            return viewButton.getText();
+        }
+        return "View button not found";
     }
 
     public void changeView(String viewName) {
@@ -487,7 +494,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private void findUnlockedAlertWithAssignToMe() {
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
-            if (isAlertUnlocked(tableRows.get(i)) & !isAlertAssigned(tableRows.get(i))) {
+            if (isAlertUnlocked(tableRows.get(i)) & canAlertBeAssignedToMe(tableRows.get(i))) {
                 tableRows.get(i).findElement(By.xpath(".//td[7]/a")).click();
                 break;
             }
@@ -498,6 +505,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 i = 0;
             }
         }
+    }
+
+    private boolean canAlertBeAssignedToMe(WebElement row) {
+        return row.findElement(By.xpath(".//td[7]")).getText().matches("Assign to me");
     }
 
     private boolean isAlertAssigned(WebElement row) {
@@ -526,5 +537,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         selectElementByVisibleText(typeSubTypeDropDown, "");
         selectElementByVisibleText(alertSourceDropDown, "");
         searchButton.click();
+    }
+
+    public void chooseElementFromOrgUnit(String value) {
+        utils.selectElementByVisibleText(organizationUnitDropDown, value);
+    }
+
+    public int getNumberOfElementsFromOrgUnitDropdown() {
+        return utils.getNumberOfDropdownElements(organizationUnitDropDown);
+    }
+
+    public void locateOrgUnitDropdown() {
+        if (utils.isElementPresent(revealSuppAttrButton)) {
+            revealSuppAttrButton.click();
+        }
+        waits.waitForElementToBeClickable(organizationUnitDropDown);
     }
 }

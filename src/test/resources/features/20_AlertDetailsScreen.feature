@@ -505,3 +505,211 @@ Feature: 20 Alert Details Screen
     Then I see alert in status "Suspected" on Alert Details screen
     When I am on Main Menu
     Then I log out
+
+  @ignore
+  @20-21
+  @AML
+  @Permissions
+  @P2
+  @Visibility
+  @Negative
+  @Functional
+  @EBE000320-1520
+  Scenario Outline: 20-21 Verify that logged user with <User> role cannot edit details of <Active/Inactive> alert in <Status> status
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Type/Sub-Type          | AML               |
+      | Alert Source           | MANUAL            |
+      | Created Between (From) | 01/01/2018        |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    And I open the first not locked alert from the search results list
+    Then I cannot edit the alert's details on the Manual Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User             | Active/Inactive | Status                      |
+      | AML Investigator | Inactive        | Linked Closed               |
+      | AML Investigator | Inactive        | Closed Suspicious           |
+      | AML Investigator | Inactive        | Closed Non Suspicious       |
+      | AML Investigator | Inactive        | Closed by Risk Event Triage |
+      | AML Supervisor   | Active          | Triage                      |
+      | AML Supervisor   | Active          | Escalated                   |
+      | AML Supervisor   | Active          | Linked                      |
+      | AML Supervisor   | Inactive        | Linked Closed               |
+      | AML Supervisor   | Inactive        | Closed Suspicious           |
+      | AML Supervisor   | Inactive        | Closed Non Suspicious       |
+      | AML Supervisor   | Inactive        | Closed by Risk Event Triage |
+
+  @ignore
+  @20-22
+  @AML
+  @Permissions
+  @P2
+  @Visibility
+  @Negative
+  @Functional
+  @EBE000320-1520
+  Scenario Outline: 20-22 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2018        |
+      | Type/Sub-Type          | AML               |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    And I open the first not locked alert from the search results list
+    Then I see "<NumberOfActions>" Key Actions which cannot move an alert into the 'Closed by Risk Event Triage' status
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User             | Active/Inactive | Status                | NumberOfActions |
+      | AML Investigator | Active          | New                   | 6               |
+      | AML Investigator | Active          | Triage                | 7               |
+      | AML Investigator | Active          | Escalated             | 7               |
+      | AML Investigator | Active          | Linked                | 1               |
+      | AML Investigator | Inactive        | Linked Closed         | 0               |
+      | AML Investigator | Inactive        | Closed Suspicious     | 1               |
+      | AML Investigator | Inactive        | Closed Non Suspicious | 1               |
+      | AML Supervisor   | Active          | New                   | 1               |
+      | AML Supervisor   | Active          | Triage                | 2               |
+      | AML Supervisor   | Active          | Escalated             | 2               |
+      | AML Supervisor   | Active          | Linked                | 0               |
+      | AML Supervisor   | Inactive        | Linked Closed         | 0               |
+      | AML Supervisor   | Inactive        | Closed Suspicious     | 0               |
+      | AML Supervisor   | Inactive        | Closed Non Suspicious | 0               |
+
+  @ignore
+  @20-23
+  @AML
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario Outline: 20-23 Verify that for an <Type/Sub-Type> alert, all required alert sub-categories are available on the Manual Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Active/Inactive        | Active          |
+      | Alert Source           | MANUAL          |
+    And I open the first not locked alert from the search results list
+    And I select the "Cash" alert category on the Manual Alert Details screen
+    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Large cash deposit amount(s)    |
+      | Large cash withdrawal amount(s) |
+      | Large volume of cash deposits   |
+      | Multiple cash deposits          |
+      | Multiple cash withdrawals       |
+      | Unusual foreign exchange        |
+    When I select the "Cheque" alert category on the Manual Alert Details screen
+    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Large cheque transaction amount(s)      |
+      | Large volume of cheque transactions     |
+      | Multiple cheques from different sources |
+    When I select the "Deposits" alert category on the Manual Alert Details screen
+    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Deposit(s) from high risk country |
+      | Multiple Branches                 |
+      | Unusually high deposit volume     |
+      | Unusually high deposit amount(s)  |
+      | Unusual safe deposit box activity |
+    When I select the "Other" alert category on the Manual Alert Details screen
+    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Intended Use breach |
+      | Tip off             |
+    When I select the "Suspicious Presentation" alert category on the Manual Alert Details screen
+    Then I see the following values in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Branch distant from customer address         |
+      | Customer reluctant to provide information    |
+      | Identification concerns                      |
+      | Incomplete/Inconsistent customer information |
+      | Suspicious behaviour                         |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Type/Sub-Type             |
+      | AML                       |
+      | AML - Suspicious Activity |
+
+  @ignore
+  @20-24
+  @OrganizationUnit
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario: 20-24 Verify that all required Organization Units are available in the Organization Unit dropdown on the Manual Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+      | Type/Sub-Type          | AML        |
+      | Active/Inactive        | Active     |
+      | Alert Source           | MANUAL     |
+    And I open the first not locked alert from the search results list
+    Then I see the following values in the Organization Unit dropdown on the Manual Alert Details screen:
+      | Nordea Bank Denmark                |
+      | Nordea Bank Denmark - CBB          |
+      | Nordea Bank Denmark - Employee     |
+      | Nordea Bank Denmark - PeB          |
+      | Nordea Bank Denmark - Wealth       |
+      | Nordea Bank Denmark - Wholesale    |
+      | Nordea Bank Estonia                |
+      | Nordea Bank Estonia - Employee     |
+      | Nordea Bank Finland                |
+      | Nordea Bank Finland - CBB          |
+      | Nordea Bank Finland - Employee     |
+      | Nordea Bank Finland - PeB          |
+      | Nordea Bank Finland - Wealth       |
+      | Nordea Bank Finland - Wholesale    |
+      | Nordea Bank Frankfurt              |
+      | Nordea Bank Frankfurt - Employee   |
+      | Nordea Bank Frankfurt - Wholesale  |
+      | Nordea Bank London                 |
+      | Nordea Bank London - Employee      |
+      | Nordea Bank London - Wholesale     |
+      | Nordea Bank Luxembourg             |
+      | Nordea Bank Luxembourg - Employee  |
+      | Nordea Bank Luxembourg - Wholesale |
+      | Nordea Bank Norway                 |
+      | Nordea Bank Norway - CBB           |
+      | Nordea Bank Norway - Employee      |
+      | Nordea Bank Norway - PeB           |
+      | Nordea Bank Norway - Wealth        |
+      | Nordea Bank Norway - Wholesale     |
+      | Nordea Bank Poland                 |
+      | Nordea Bank Poland - Employee      |
+      | Nordea Bank Shanghai               |
+      | Nordea Bank Shanghai - Employee    |
+      | Nordea Bank Shanghai - Wholesale   |
+      | Nordea Bank Singapore              |
+      | Nordea Bank Singapore - Employee   |
+      | Nordea Bank Singapore - Wholesale  |
+      | Nordea Bank Sweden                 |
+      | Nordea Bank Sweden - CBB           |
+      | Nordea Bank Sweden - Employee      |
+      | Nordea Bank Sweden - PeB           |
+      | Nordea Bank Sweden - Wealth        |
+      | Nordea Bank Sweden - Wholesale     |
+      | Nordea Group                       |
+      | Shared                             |
+    And I am on Main Menu
+    And I log out
