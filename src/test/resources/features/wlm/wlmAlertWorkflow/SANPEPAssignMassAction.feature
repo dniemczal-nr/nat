@@ -45,7 +45,7 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
     #first alert verification
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I search for alert ID saved in container
+    And I search for alert ID saved in container on All Alerts Page
     And I open first available alert on All Alerts Page
     And I open Alert Management tab on the Alert details screen
     Then I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
@@ -71,7 +71,7 @@ Feature: WLM SAN & PEP Alert Workflow Assign Mass Action
     And I log into NetReveal as "<USER>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I search for alert ID saved in container
+    And I search for alert ID saved in container on All Alerts Page
     Then I open first available alert on All Alerts Page
     And I open Alert Management tab on the Alert details screen
     And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:

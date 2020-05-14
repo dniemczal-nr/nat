@@ -33,7 +33,7 @@ Feature: WLM SAN & PEP Alert Workflow Add Note Mass Action from All Alerts
     #first alert verification
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I search for alert ID saved in container
+    And I search for alert ID saved in container on All Alerts Page
     And I open first available alert on All Alerts Page
     And I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
@@ -51,7 +51,7 @@ Feature: WLM SAN & PEP Alert Workflow Add Note Mass Action from All Alerts
     And I log into NetReveal as "<USER>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I search for alert ID saved in container
+    And I search for alert ID saved in container on All Alerts Page
     And I open first available alert on All Alerts Page
     And I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:

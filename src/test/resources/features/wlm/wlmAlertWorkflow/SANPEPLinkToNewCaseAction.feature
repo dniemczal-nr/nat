@@ -58,7 +58,7 @@ Feature: WLM SAN & PEP Alert Workflow Link to New Case Action
     Given I log into NetReveal as "<USER>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I search for alert ID saved in container
+    And I search for alert ID saved in container on All Alerts Page
     And I open first available alert on All Alerts Page
     Then I verify the following fields in Main KYC/CDD Risk Factors Section:
       | field               | value |

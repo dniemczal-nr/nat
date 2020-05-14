@@ -587,8 +587,8 @@ public class GroupWorkStepDefs {
         caseDetailsPage.performKeyAction(keyActionName);
     }
 
-    @When("^I search for alert ID saved in container$")
-    public void iSearchForAlertIDSavedInContainer() throws Exception {
+    @When("^I search for alert ID saved in container on All Alerts Page$")
+    public void iSearchForAlertIDSavedInContainerOnAllAlertsPage() throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickClear();
         ScenarioDataContainer instanceContainer = ScenarioDataContainer.getInstance();
