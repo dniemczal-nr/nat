@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.EimCounterpartPage;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
+import com.netreveal.pages.menuItems.backOffice.OperationsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CounterpartiesPage;
@@ -36,6 +37,7 @@ public class BackOfficeStepDefs {
     private CustomersPage customersPage;
     private DatabaseOperations databaseOperations;
     private EimCounterpartPage eimCounterpartPage;
+    private OperationsPage operationsPage;
     private PersonalCustomerSummaryPage personalCustomerSummaryPage;
     private PolicySearchPage policySearchPage;
     private PolicyDetailsPage policyDetailsPage;
@@ -761,4 +763,25 @@ public class BackOfficeStepDefs {
         policySearchPage.clickSearch();
     }
 
+    @When("^I provide and submit a search criteria on Operation Search page:$")
+    public void iProvideAndSubmitASearchCriteriaOnOperationSearchPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setOperationSearch(list);
+        operationsPage = OperationsPage.initOperationsPage();
+        operationsPage.fillOperationSearchFields(simpleSupport.getOperationSearch(), list);
+        operationsPage.clickSearch();
+    }
+
+
+    @When("^I click on first operation id link on Operation Search page$")
+    public void iClickOnFirstOperationIdLinkOnOperationSearchPage() {
+        operationsPage = OperationsPage.initOperationsPage();
+        operationsPage.openFirstOperationFromList();
+    }
+
+    @Then("^I assert that there is no error message on Operation Search page$")
+    public void iAssertThatThereIsNoErrorMessageOnOperationSearchPage() {
+        assertThat(operationsPage.getCountOfErrorMessages()).isEqualTo(0);
+    }
 }

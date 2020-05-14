@@ -66,7 +66,7 @@ Feature: To check if workflow actions are working correctly for AML Entity Inves
       | To Status    | Closed Non Suspicious                                                              |
       | Reason       | Already Investigated                                                               |
     And I log out
-    
+
   Scenario: As AML Entity Investigator I want to perform Review the alert action (back to L1) on escalated alerts
     When I click on "Rework Needed" action button on Alert Details page
     Then I assert that workflow action is completed successfully on All Alerts page

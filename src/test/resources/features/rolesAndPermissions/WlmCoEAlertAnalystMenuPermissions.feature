@@ -8,7 +8,7 @@
 @P1
 @MenuItemsAccesss
 @UserRolesAccess
-@CoeAnalyst
+@WlmCoeAnalyst
 @AXAGC-991
 
 Feature: NetReveal User Roles Access test - WLM CoE Alert Analyst

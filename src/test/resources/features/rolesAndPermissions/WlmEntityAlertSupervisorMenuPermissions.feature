@@ -8,7 +8,7 @@
 @P1
 @MenuItemsAccess
 @UserRolesAccess
-@CddSupervisor
+@WlmEntityAlertSupervisor
 @AXAGC-991
 
 Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
@@ -17,12 +17,13 @@ Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
     Given I open NetReveal Environment
 
   Scenario: Test to check if all of the menu items are displayed correctly - WLM Entity Alert Supervisor
-    When I log into NetReveal as "test_cdd_supervisor"
+    When I log into NetReveal as "test_entity_alert_supervisor"
     And I am on Main Menu
     And I assert that menu items are:
       | menuItem                                                | status  |
       | My Work->Home                                           | visible |
       | My Work->My Alerts->My Active Alerts                    | visible |
+      | My Work->Get Next Alert                                 | visible |
       | My Work->My Cases->My Active Cases                      | visible |
       | My Work->My Cases->Create Case                          | visible |
       | My Work->My Minor Groups->My Minor Groups               | visible |

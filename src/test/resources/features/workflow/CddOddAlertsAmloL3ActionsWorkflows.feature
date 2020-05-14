@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-1064" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@TestCaseId:TESTAUTOAI-434" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.247
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-1064" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 
 @GroupWork
@@ -70,6 +70,8 @@ Feature: As a AMLO/Delegate (L3) I want to perform actions for CDD/ODD alerts
     And I assert that status of the case is "Ready for review" on CDD Case Details page
     When I click on "Submit Case for Final Review" action button on CDD Case Details page
     And I search and select user "Cdd Amlo_AT" on Assign Alert workflow
+    And I enter a comment "test" and submit on Action Comment section
+    And I enter a comment "test" and submit on Action Comment section
     And I enter a comment "test" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
     And I assert that status of the case is "Final Review" on CDD Case Details page
