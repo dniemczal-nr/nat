@@ -87,6 +87,10 @@ public class StepDefs {
     private CreateGroupsPage createGroupsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
     private StandardListsPage standardListsPage;
+    private EimSearchSubjectsPage eimSearchSubjectsPage;
+    private EimSearchTransactionsPage eimSearchTransactionsPage;
+    private EimSearchAccountsPage eimSearchAccountsPage;
+    private CreateDisclosurePage createDisclosurePage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1459,5 +1463,134 @@ public class StepDefs {
     public void iCanSeeInForTheDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getForTheDataLabel()).isEqualTo(dataLabelCondition);
+    }
+
+    @When("^I click on link customer to case icon on Case Details screen$")
+    public void iClickOnLinkCustomerToCaseIconOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkCustomerToCaseIcon();
+    }
+
+    @When("^I provide and submit a search criteria on EIM Search Subjects screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEIMSearchSubjectsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchSubjects(dataTable.asMaps(String.class, String.class));
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.fillSearchForSubject(simpleSupport.getEimSearchSubjects());
+    }
+
+
+    @When("^I provide and submit a search criteria on EIM Search Transactions screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEIMSearchTransactionsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchTransactions(dataTable.asMaps(String.class, String.class));
+        eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
+        eimSearchTransactionsPage.fillSearchForTransactions(simpleSupport.getEimSearchTransactions());
+    }
+
+
+    @When("^I provide and submit a search criteria on EIM Search Accounts screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEIMSearchAccountsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchAccounts(dataTable.asMaps(String.class, String.class));
+        eimSearchAccountsPage = EimSearchAccountsPage.initEimSearchAccountsPage();
+        eimSearchAccountsPage.fillSearchForAccounts(simpleSupport.getEimSearchAccounts());
+    }
+
+    @When("^I save first matched customer name on EIM Search Subjects screen$")
+    public void iSaveFirstMatchedCustomerNameOnEIMSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.saveFirstMatchedCustomerName();
+    }
+
+    @When("^I select first matched customer on EIM Search Subjects screen$")
+    public void iSelectFirstMatchedCustomerOnEIMSearchSubjectsScreen() {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.selectFirstMatchedCustomer();
+    }
+
+    @Then("^I can see that customer with saved name is linked to case$")
+    public void iCanSeeThatCustomerWithSavedNameIsLinkedToCase() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getLinkedCustomersNames())
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(customerName));
+    }
+
+    @When("^I click on link another transaction to the case on Case Details screen$")
+    public void iClickOnLinkAnotherTransactionToTheCaseOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkTransactionToCaseIcon();
+    }
+
+    @When("^I save first matched transaction id on EIM Search Transactions screen$")
+    public void iSaveFirstMatchedTransactionIdOnEIMSearchTransactionsScreen() {
+        eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
+        eimSearchTransactionsPage.saveFirstMatchedTransactionId();
+    }
+
+
+    @When("^I select first matched transaction on EIM Search Transactions screen$")
+    public void iSelectFirstMatchedTransactionOnEIMSearchTransactionsScreen() {
+        eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
+        eimSearchTransactionsPage.linkFirstMatchedTransactionToCurrentCase();
+    }
+
+
+    @Then("^I can see that transaction with saved id is linked to case$")
+    public void iCanSeeThatTransactionWithSavedIdIsLinkedToCase() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getLinkedTransactionsIds())
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(transactionId));
+    }
+
+    @When("^I click on link an account to the case on Case Details screen$")
+    public void iClickOnLinkAnAccountToTheCaseOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAccountToCaseIcon();
+    }
+
+    @When("^I save first matched account name on EIM Search Accounts screen$")
+    public void iSaveFirstMatchedAccountNameOnEIMSearchAccountsScreen() {
+        eimSearchAccountsPage = EimSearchAccountsPage.initEimSearchAccountsPage();
+        eimSearchAccountsPage.saveFirstMatchedAccountName();
+    }
+
+    @When("^I select first matched account on EIM Search Accounts screen$")
+    public void iSelectFirstMatchedAccountOnEIMSearchAccountsScreen() {
+        eimSearchAccountsPage = EimSearchAccountsPage.initEimSearchAccountsPage();
+        eimSearchAccountsPage.linkFirstMatchedAccountToCurrentCase();
+    }
+
+    @Then("^I can see that account with saved name is linked to case$")
+    public void iCanSeeThatAccountWithSavedNameIsLinkedToCase() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getLinkedAccountsNames())
+                .contains(caseDetailsPage.scenarioDataContainer.getValue(accountName));
+    }
+
+    @Then("^I can see that case is in status \"(.*)\" on Case Details screen$")
+    public void iCanSeeThatCaseIsInStatusOnCaseDetailsScreen(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getStatus()).isEqualTo(status);
+    }
+
+    @Then("^I can see that case description is equal to \"(.*)\" on Case Details screen$")
+    public void iCanSeeThatCaseDescriptionIsEqualToOnCaseDetailsScreen(String expectedDescription) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getDescription()).isEqualTo(expectedDescription);
+    }
+
+    @When("^I create disclosure with following data on Create Disclosure screen:$")
+    public void iCreateDisclosureWithFollowingDataOnCreateDisclosureScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateDisclosure(dataTable.asMaps(String.class, String.class));
+        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
+        createDisclosurePage.createDisclosure(simpleSupport.getCreateDisclosure());
+    }
+
+    @Then("^I cannot see \"(.*)\" button in Key Actions sections on Case Details screen$")
+    public void iCannotSeeButtonInKeyActionsSectionsOnCaseDetailsScreen(String buttonText) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getKeyActionButtonsText()).doesNotContain(buttonText);
     }
 }
