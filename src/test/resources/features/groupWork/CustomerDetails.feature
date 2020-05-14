@@ -8,7 +8,6 @@
 @P2
 @TestCaseId:TESTAUTOAI-338
 @AXAGC-473
-@ignore
 
 Feature: Tests on the customer details screen entered from Group Work->All Alerts menu item
 
