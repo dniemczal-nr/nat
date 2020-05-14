@@ -53,10 +53,10 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-    | status              | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
-    | Escalated           | Close              | Close          | Stay on this alert | Closed L2   |
-    | Escalated           | Close              | Close          | Get next alert     | Escalated   |
-    | Escalated           | Whitelist          | Close          | Stay on this alert | Closed L2   |
+      | status    | keyActionAvailable | keyActionClick | actionOnSave       | finalStatus |
+      | Escalated | Close              | Close          | Stay on this alert | Closed L2   |
+      | Escalated | Close              | Close          | Get next alert     | Escalated   |
+      | Escalated | Whitelist          | Close          | Stay on this alert | Closed L2   |
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -81,7 +81,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Then I assert that the screen ID of the page contains: "EIM__SearchCaseForLinking_ToAlert"
     When I provide and submit a search criteria on Search Case page:
       | field           | value |
-      | Case Identifier | %1    |
+      | Case Identifier | %1%   |
     And I select first case link on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
     When I fill fields To and CC with example data to complete Create Email workflow
@@ -91,9 +91,9 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status              | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
-      | Escalated           | Link to existing case | Link to existing case | Get next alert     | Escalated        |
-      | Escalated           | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
+      | status    | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus      |
+      | Escalated | Link to existing case | Link to existing case | Get next alert     | Escalated        |
+      | Escalated | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
@@ -119,6 +119,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     When I provide and submit a search criteria on Search Case page:
       | field           | value |
       | Case Identifier | %1    |
+      | Type/Sub-Type   | WLM   |
     And I save alert status value for first alert in Matching Alerts section on All Alerts page
     And I select first case link on All Alerts page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
@@ -130,8 +131,8 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status              | keyActionAvailable    | keyActionClick        | actionOnSave       |
-      | Escalated           | Link to existing case | Link to existing case | Go to case details |
+      | status    | keyActionAvailable    | keyActionClick        | actionOnSave       |
+      | Escalated | Link to existing case | Link to existing case | Go to case details |
 
   @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
@@ -171,7 +172,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I log out
 
     Examples:
-      | status              | keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
-      | Escalated           | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
-      | Escalated           | Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
-      | Escalated           | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |
+      | status    | keyActionAvailable     | keyActionClick         | actionOnSave       | finalStatus         |
+      | Escalated | Link alert to new case | Link alert to new case | Go to case details | Under Investigation |
+      | Escalated | Link alert to new case | Link alert to new case | Get next alert     | Escalated           |
+      | Escalated | Link alert to new case | Link alert to new case | Stay on this alert | Linked/Confirmed    |

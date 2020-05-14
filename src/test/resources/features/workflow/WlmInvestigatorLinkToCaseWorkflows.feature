@@ -53,7 +53,7 @@ Feature: As a CoE Alert Investigator I want to link an alert to the case in case
       | Due Date          | 01/08/2021                    |
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
-    Then I assert that status of the alert is "Under Investigation" on WLM Alert Details page
+    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I log out
 
   Scenario: As a CoE investigator I create case to make sure that I am able to link alert to an existing case
