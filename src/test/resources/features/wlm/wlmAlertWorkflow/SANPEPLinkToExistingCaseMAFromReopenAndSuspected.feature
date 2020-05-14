@@ -23,7 +23,7 @@ Feature: WLM SAN & PEP Alert Workflow LinkToExistingCase Mass Action from Reopen
       | field           | value            |
       | Date From       | 01/10/2009       |
       | Type/Sub-Type   | <TYPE>           |
-      | Alert Source    | Batch            |
+      | Alert Source    | <SOURCE>            |
       | Active/Inactive | Active           |
       | Status          | <INITIAL_STATUS> |
     And I open Watch list Manager View on all Alerts Page
@@ -105,28 +105,20 @@ Feature: WLM SAN & PEP Alert Workflow LinkToExistingCase Mass Action from Reopen
     And I log out
 
     Examples:
-      | USER                       | USER_VALUE                       | INITIAL_STATUS | TYPE                               |
-      | eqh_nonmdm_abs_sup         | NonMDM ABS Supervisor            | Reopened       | WLM ABS-Customers-Employees-NonMDM |
-#      | eqh_nonmdm_onboard_sup     | NonMDM Onboarding Supervisor     | Reopened       | WLM NonMDM-EQH-Network-Onboarding  |
-#      | eqh_fincen_supervisor      | FinCEN Supervisor                | Reopened       | WLM - FinCEN                       |
-#      | eqh_realtime_supervisor    | RealTime Supervisor              | Reopened       | WLM - Realtime                     |
-#      | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | Reopened       | WLM ABS-Customers-Employees-NonMDM |
-#      | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | Reopened       | WLM NonMDM-EQH-Network-Onboarding  |
-#      | eqh_fincen_investigator    | FinCEN Investigator              | Reopened       | WLM - FinCEN                       |
-#      | eqh_realtime_investigator  | RealTime Investigator            | Reopened       | WLM - Realtime                     |
-#      | eqh_nonmdm_abs_service     | NonMDM ABS Service Center        | Reopened       | WLM ABS-Customers-Employees-NonMDM |
-#      | eqh_nonmdm_onboard_service | NonMDM Onboarding Service Center | Reopened       | WLM NonMDM-EQH-Network-Onboarding  |
-#      | eqh_fincen_service         | FinCEN Service Center            | Reopened       | WLM - FinCEN                       |
-#      | eqh_realtime_service       | RealTime Service Center          | Reopened       | WLM - Realtime                     |
-#      | eqh_nonmdm_abs_sup         | NonMDM ABS Supervisor            | Suspected      | WLM ABS-Customers-Employees-NonMDM |
-#      | eqh_nonmdm_onboard_sup     | NonMDM Onboarding Supervisor     | Suspected      | WLM NonMDM-EQH-Network-Onboarding  |
-#      | eqh_fincen_supervisor      | FinCEN Supervisor                | Suspected      | WLM - FinCEN                       |
-#      | eqh_realtime_supervisor    | RealTime Supervisor              | Suspected      | WLM - Realtime                     |
-#      | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | Suspected      | WLM ABS-Customers-Employees-NonMDM |
-#      | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | Suspected      | WLM NonMDM-EQH-Network-Onboarding  |
-#      | eqh_fincen_investigator    | FinCEN Investigator              | Suspected      | WLM - FinCEN                       |
-#      | eqh_realtime_investigator  | RealTime Investigator            | Reopened       | WLM - Realtime                     |
-#      | eqh_nonmdm_abs_service     | NonMDM ABS Service Center        | Suspected      | WLM ABS-Customers-Employees-NonMDM |
-#      | eqh_nonmdm_onboard_service | NonMDM Onboarding Service Center | Suspected      | WLM NonMDM-EQH-Network-Onboarding  |
-#      | eqh_fincen_service         | FinCEN Service Center            | Suspected      | WLM - FinCEN                       |
-#      | eqh_realtime_service       | RealTime Service Center          | Reopened       | WLM - Realtime                     |
+      | USER                       | USER_VALUE                       | INITIAL_STATUS | TYPE                               | SOURCE    |
+      | eqh_nonmdm_abs_sup         | NonMDM ABS Supervisor            | Suspected      | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_sup     | NonMDM Onboarding Supervisor     | Suspected      | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_supervisor      | FinCEN Supervisor                | Suspected      | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_supervisor    | RealTime Supervisor              | Suspected      | WLM - Realtime                     | Real Time |
+      | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | Suspected      | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | Suspected      | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_investigator    | FinCEN Investigator              | Suspected      | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_investigator  | RealTime Investigator            | Suspected      | WLM - Realtime                     | Real Time |
+      | eqh_nonmdm_abs_sup         | NonMDM ABS Supervisor            | Reopened       | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_sup     | NonMDM Onboarding Supervisor     | Reopened       | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_supervisor      | FinCEN Supervisor                | Reopened       | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_supervisor    | RealTime Supervisor              | Reopened       | WLM - Realtime                     | Real Time |
+      | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          | Reopened       | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   | Reopened       | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_investigator    | FinCEN Investigator              | Reopened       | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_investigator  | RealTime Investigator            | Reopened       | WLM - Realtime                     | Real Time |

@@ -23,7 +23,7 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Disproved
       | field           | value      |
       | Date From       | 01/10/2009 |
       | Type/Sub-Type   | <TYPE>     |
-      | Alert Source    | Batch      |
+      | Alert Source    | <SOURCE>   |
       | Active/Inactive | Inactive   |
       | Status          | Disproved  |
     And I open first available alert
@@ -54,11 +54,11 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Disproved
     And I log out
 
     Examples:
-      | USER                    | USER_VALUE                   | TYPE                               |
-      | eqh_nonmdm_abs_sup      | NonMDM ABS Supervisor        | WLM ABS-Customers-Employees-NonMDM |
-#      | eqh_nonmdm_onboard_sup  | NonMDM Onboarding Supervisor | WLM NonMDM-EQH-Network-Onboarding  |
-#      | eqh_fincen_supervisor   | FinCEN Supervisor            | WLM - FinCEN                       |
-#      | eqh_realtime_supervisor | RealTime Supervisor          | WLM - Realtime                     |
+      | USER                    | USER_VALUE                   | TYPE                               | SOURCE    |
+      | eqh_nonmdm_abs_sup      | NonMDM ABS Supervisor        | WLM ABS-Customers-Employees-NonMDM | Batch     |
+#      | eqh_nonmdm_onboard_sup  | NonMDM Onboarding Supervisor | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+#      | eqh_fincen_supervisor   | FinCEN Supervisor            | WLM - FinCEN                       | Batch     |
+#      | eqh_realtime_supervisor | RealTime Supervisor          | WLM - Realtime                     | Real Time |
 
   Scenario Outline: Negative Testing - WLM SAN & PEP Alert Workflow Action=REOPEN by other than supervisor users
     Given I log into NetReveal as "<USER>"
@@ -68,7 +68,7 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Disproved
       | field           | value      |
       | Date From       | 01/10/2009 |
       | Type/Sub-Type   | <TYPE>     |
-      | Alert Source    | Batch      |
+      | Alert Source    | <SOURCE>   |
       | Active/Inactive | Inactive   |
       | Status          | Disproved  |
 #      | Subject         | Customer               |
@@ -76,8 +76,8 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Disproved
     Then The Key Action Buttons not present on the Alert Details page: "Reopen"
 
     Examples:
-      | USER                      | TYPE                               |
-      | eqh_nonmdm_abs_inv        | WLM ABS-Customers-Employees-NonMDM |
-#      | eqh_nonmdm_onboard_inv    | WLM NonMDM-EQH-Network-Onboarding  |
-#      | eqh_fincen_investigator   | WLM - FinCEN                       |
-#      | eqh_realtime_investigator | WLM - Realtime                     |
+      | USER                      | TYPE                               | SOURCE    |
+      | eqh_nonmdm_abs_inv        | WLM ABS-Customers-Employees-NonMDM | Batch     |
+#      | eqh_nonmdm_onboard_inv    | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+#      | eqh_fincen_investigator   | WLM - FinCEN                       | Batch     |
+#      | eqh_realtime_investigator | WLM - Realtime                     | Real Time |

@@ -47,9 +47,5 @@ Feature: Add Note - Adding note to alert on Alert Details
       | eqh_nonmdm_abs_inv         | NonMDM ABS Investigator          |
       | eqh_nonmdm_onboard_inv     | NonMDM Onboarding Investigator   |
       | eqh_fincen_investigator    | FinCEN Investigator              |
-#      | eqh_nonmdm_abs_service     | NonMDM ABS Service Center        |
-#      | eqh_nonmdm_onboard_service | NonMDM Onboarding Service Center |
-#      | eqh_fincen_service         | FinCEN Service Center            |
-#      | eqh_realtime_supervisor    | RealTime Supervisor              |
-#      | eqh_realtime_investigator  | RealTime Investigator            |
-#      | eqh_realtime_service       | RealTime Service Center          |
+      | eqh_realtime_supervisor    | RealTime Supervisor              |
+      | eqh_realtime_investigator  | RealTime Investigator            |

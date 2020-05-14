@@ -17,7 +17,7 @@ Feature: WLM SAN & PEP Alert Workflow Disprove Action from New
       | field           | value      |
       | Date From       | 01/10/2009 |
       | Type/Sub-Type   | <TYPE>     |
-      | Alert Source    | Batch      |
+      | Alert Source    | <SOURCE>   |
       | Active/Inactive | Active     |
       | Status          | New        |
     And I open first available alert with number of matches "1"
@@ -28,8 +28,8 @@ Feature: WLM SAN & PEP Alert Workflow Disprove Action from New
     And I log out
 
     Examples:
-      | USER                    | TYPE                               |
-      | eqh_nonmdm_abs_sup      | WLM ABS-Customers-Employees-NonMDM |
-      | eqh_nonmdm_onboard_sup  | WLM NonMDM-EQH-Network-Onboarding  |
-      | eqh_fincen_supervisor   | WLM - FinCEN                       |
-#      | eqh_realtime_supervisor | WLM - Realtime                     |
+      | USER                    | TYPE                               | SOURCE    |
+      | eqh_nonmdm_abs_sup      | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_sup  | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_supervisor   | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_supervisor | WLM - Realtime                     | Real Time |
