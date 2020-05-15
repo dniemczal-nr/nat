@@ -36,7 +36,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Status          | Linked/Confirmed |
     And I click on first not locked alert id link on All Alerts page
     Then I assert that status of the alert is "Linked/Confirmed" on Alert Details page
-    When I click on "Unlink Alert From Case" action button on Alert Details page
+    When I click on "Unlink Alert from Case" action button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "AT unlinking alert from case" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
@@ -74,7 +74,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_Edit"
     When I enter a comment "AT unlinking alert from case" and submit on Action Comment section
     Then I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
-    And I assert that status of the alert is "Escalated " on Alert Details page
+    And I assert that status of the alert is "Escalated" on Alert Details page
     When I click on Audit button on Alert Details page
     Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
     When I provide and submit a search criteria on Alert Audit Log page:

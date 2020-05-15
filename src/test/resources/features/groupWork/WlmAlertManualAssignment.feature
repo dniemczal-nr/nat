@@ -10,7 +10,7 @@
 @AXAGC-723
 @GoldenCode
 
-Feature: The CoE Supervisor should be able to assign manually alerts to the Analyst or Investigator.
+Feature: As CoE Supervisor should be able to assign manually alerts to the Analyst or Investigator
 
   Background:
     Given I open NetReveal Environment

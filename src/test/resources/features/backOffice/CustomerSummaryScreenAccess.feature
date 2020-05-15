@@ -21,10 +21,20 @@ Feature: Checks if workflow users can access customer summary screen
     And I am providing and submitting a search criteria on Customers:
       | field       | value |
       | Customer ID | %1%   |
+    And I click on first not locked account id link on Customers
     Then I assert that the screen ID of the page contains: "CustomerSummary"
     When I am on Home Page
     And I log out
 
     Examples:
-      | User                   |
-      | test_coe_investigator  |
+      | User                             |
+      | test_coe_investigator            |
+      | test_coe_supervisor_l2           |
+      | test_coe_analyst                 |
+      | test_cdd_investigator            |
+      | test_cdd_supervisor              |
+      | test_coe_qa_analyst              |
+      | test_aml_entity_alert_supervisor |
+      | test_aml_entity_investigator     |
+      | test_aml_alert_analyst           |
+      | test_cdd_amlo                    |

@@ -268,9 +268,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             searchAlertId = searchAlertIdWlm;
         }
         if (id.toLowerCase().equals("saved")) {
-            List alertIds = scenarioDataContainer.getValues(alertId);
             searchAlertId.clear();
-            searchAlertId.sendKeys(alertIds.get(0).toString());
+            searchAlertId.sendKeys(scenarioDataContainer.getValue(alertId));
         } else {
             searchAlertId.clear();
             searchAlertId.sendKeys(id);

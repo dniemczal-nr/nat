@@ -35,7 +35,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "EIM__iAlertsSearch"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
@@ -77,7 +77,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "EIM__iAlertsSearch"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
@@ -176,7 +176,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "EIM__iAlertsSearch"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |
@@ -251,7 +251,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     When I log into NetReveal as "test_cdd_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that the screen ID of the page contains: "EIM__iAlertsSearch"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     When I provide and submit a search criteria on All Alerts page:
       | field           | value            |
       | Date From       | 01/10/2009       |

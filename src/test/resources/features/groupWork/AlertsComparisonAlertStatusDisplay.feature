@@ -14,9 +14,6 @@ Feature: Tests display of alert status on WLM Alerts Comparison page
 
   Background:
     Given I open NetReveal Environment
-
-  @AXAGC-helper
-  Scenario: Whitelisting two alerts to check if the whitelisted status is displayed properly on WLM Alerts Comparison page
     When I log into NetReveal as "test_coe_analyst"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"

@@ -22,7 +22,40 @@ Feature: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Ca
     When I click on "Assign to me" action button on CDD Alert Details page
     Then I assert that workflow action is completed successfully on CDD Alert Details page
     And I assert that status of the alert is "Under Investigation" on CDD Alert Details page
-    When I am on Main Menu
+    When I click on "Send for Review" action button on CDD Alert Details page
+    Then I assert that workflow action is completed successfully on CDD Alert Details page
+    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    And I log out
+    When I log into NetReveal as "test_cdd_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
+    When I provide and submit a search criteria on All Alerts page:
+      | field           | value                     |
+      | Date From       | 01/10/2009                |
+      | Type/Sub-Type   | CDD - Customer Acceptance |
+      | Active/Inactive | Active                    |
+      | Status          | Ready for review          |
+    And I click on first not locked alert id link on All Alerts page
+    Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
+    And I assert that status of the alert is "Ready for review" on CDD Alert Details page
+    When I click on "Link alert to new CDD Case" action button on CDD Alert Details page
+    Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert_LinkAlToCase"
+    When I select Go to case details on Select Reason and Comment page
+    And I enter a comment "automated test for AXAGC-1104" and submit on Action Comment section
+    Then I assert that the screen ID of the page contains: "CDD_Case_CreateCDDCA"
+    When I enter case name "AT case AXAGC-1104" on Create CDD Case page
+    And I enter text "Case created by automated test for AXAGC-1104" into description on Create CDD Case page
+    And I click Continue button on Create CDD Case page
+    Then I assert that the screen ID of the page contains: "CDD__iCddTlCreateCaseStep2"
+    And I assert that section with name "Create Case(Step2)" is visible on Create CDD Case page
+    When I enter "01/01/2025" as a Due Date on Create CDD Case page
+    And I click on Save button on Create CDD Case page
+    Then I assert that the screen ID of the page contains: "CDD__iCddCaseDetails_v41"
+    And I assert that status of the case is "Under Investigation" on CDD Case Details page
+    And I log out
+    When I log into NetReveal as "test_cdd_investigator"
+    And I am on Main Menu
 
   Scenario: As a CDD Investigator I want to perform Ready for Review for CDD/ODD Cases as part of investigation from All Cases
     When I open menu item: "Group Work->All Cases"

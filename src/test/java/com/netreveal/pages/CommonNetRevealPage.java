@@ -117,7 +117,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public void expandAllCollapsedElementsOnPage() {
-        waits.waitForElementVisibility(By.xpath("//table[contains(@id, 'Search')]/tbody/tr/td"));
+        waits.waitForElementVisibility(By.xpath("//table[contains(@class, 'mainScreenTable')]"));
         By xpath = By.xpath("//a[contains(@class,'collapsed')]");
         List<WebElement> elements = driver.findElements(xpath);
         for (WebElement element : elements) {

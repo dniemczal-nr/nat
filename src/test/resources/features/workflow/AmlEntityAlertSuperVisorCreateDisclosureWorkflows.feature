@@ -26,7 +26,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     When I log into NetReveal as "test_aml_entity_alert_supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1 "
+    Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
     When I provide and submit a search criteria on All Cases page:
       | field           | value               |
       | Date From       | 01/10/2009          |

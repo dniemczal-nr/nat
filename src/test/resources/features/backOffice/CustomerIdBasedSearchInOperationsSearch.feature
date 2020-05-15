@@ -37,8 +37,12 @@ Feature: Check if Customer ID based search is working in Operations Search page
       | USER                             |
       | test_coe_investigator            |
       | test_coe_supervisor_l2           |
+      | test_coe_analyst                 |
       | test_cdd_investigator            |
       | test_cdd_supervisor              |
       | test_coe_qa_analyst              |
       | test_aml_entity_alert_supervisor |
       | test_aml_entity_investigator     |
+      | test_aml_alert_analyst           |
+      | test_cdd_amlo                    |
+

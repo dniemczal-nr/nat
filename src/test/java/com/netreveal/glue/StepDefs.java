@@ -779,7 +779,7 @@ public class StepDefs {
 
     @Then("^I assert that \"(.*)\" tab is present on Corporate Customer Summary page$")
     public void iAssertThatTabIsPresentOnCorporateCustomerSummaryPage(String tabName) {
-        CustomerSummaryPage.initCorporateCustomerSummaryPage();
+        customerSummaryPage = CustomerSummaryPage.initCorporateCustomerSummaryPage();
         assertThat(customerSummaryPage.isTabPresent(tabName)).isTrue();
     }
 
