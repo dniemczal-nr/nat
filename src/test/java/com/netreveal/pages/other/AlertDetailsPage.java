@@ -505,7 +505,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         String lastPartOfSplittedHeader = splittedHeader[splittedHeader.length - 1];
         String alertId;
         if (lastPartOfSplittedHeader.contains("-")) {
-            String[] alertIdWithName = lastPartOfSplittedHeader.split(" - ");
+            String[] alertIdWithName = lastPartOfSplittedHeader.split(" -");
             alertId = alertIdWithName[0];
         } else {
             alertId = lastPartOfSplittedHeader;

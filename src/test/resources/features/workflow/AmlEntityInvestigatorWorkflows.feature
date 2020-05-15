@@ -114,11 +114,11 @@ Feature: To check if workflow actions are working correctly for AML Entity Inves
       | Performed Between From | 01/01/2000 |
     Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
       | Comment      | From: AML Investigator_AT<br>To: alert@case.nr<br>CC: <br>Subject: Alert<br>e-mail body |
-      | Performed By | AML Investigator_AT                                                                      |
-      | Action       | Link alert to new case                                                                   |
-      | From Status  | Linked/Confirmed                                                                         |
-      | To Status    | Linked/Confirmed                                                                         |
-      | Reason       | Communication Required                                                                   |
+      | Performed By | AML Investigator_AT                                                                     |
+      | Action       | Link alert to new case                                                                  |
+      | From Status  | Linked/Confirmed                                                                        |
+      | To Status    | Linked/Confirmed                                                                        |
+      | Reason       | Communication Required                                                                  |
     Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
       | Comment      | Change alert status to Linked |
       | Performed By | AML Investigator_AT           |
