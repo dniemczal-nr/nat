@@ -205,7 +205,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     And I select first case link on Search Case page
     And I fill fields To, CC, Body with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
-    Then I assert that status of the alert is "Escalated" on WLM Alert Details page
+    Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I log out
 
   @AXAGC-Escalation-awaiting_information_referred_linkedToNewCase
@@ -252,7 +252,5 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
       | Due Date          | 01/08/2021                    |
     And I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
-    Then I assert that status of the case is "Under Investigation" on Case Details page
-    When I click on first alert id link on Case Details page
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
     And I log out

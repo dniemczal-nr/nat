@@ -186,7 +186,7 @@ Feature: NetReveal Menu Items test
       | Watchlist Manager->Email Admin Table                                      | Email Request Admin Table                       |
 
       | Scenario Manager->Scenario Manager                                        | Configurations                                  |
-      | Scenario Manager->Scenario Manager Lists                                  | AML - Suspicious Activity Configurations        |
+      | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                        |
       | Scenario Manager->System Log                                              | System Log                                      |
       | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations              |
 
