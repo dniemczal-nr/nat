@@ -289,11 +289,16 @@ Feature: 26 Case Details Screen
       | Explanation / Description | AutoTestDisc[10] <User Role> |
     Then I can see that case is in status "<Status After>" on Case Details screen
     And I can see that case description is equal to "AutoTestDisc[10] <User Role>" on Case Details screen
+    When I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I can see following data in disclosures tab on Case Details screen
+      | Created By       | Status         |
+      | <User Full Name> | New Disclosure |
 
     Examples:
-      | User Role        | Status Before       | Status After          |
-      | AML Investigator | Under Investigation | Disclosure Determined |
-      | AML Supervisor   | Under Investigation | Disclosure Determined |
+      | User Role        | Status Before       | Status After          | User Full Name   |
+      | AML Investigator | Under Investigation | Disclosure Determined | AML Investigator |
+      | AML Supervisor   | Under Investigation | Disclosure Determined | AML Supervisor   |
 
   @26-11
   @Negative
@@ -370,3 +375,35 @@ Feature: 26 Case Details Screen
       | AML Investigator | Reported/Closed       |
       | AML Supervisor   | Reported/Closed       |
 
+
+  @26-13
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario: Verify that Case Details screen – Disclosures section contains expected elements
+    Given I open NetReveal Environment
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[9]     |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I can see following columns in disclosures table on Case Details screen
+      | Column Name   |
+      | Disclosure ID |
+      | Date Created  |
+      | Date Filed    |
+      | Created By    |
+      | Status        |
+      | Last Updated  |
+      | Form          |

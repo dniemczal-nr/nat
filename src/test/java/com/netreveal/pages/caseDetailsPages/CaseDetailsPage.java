@@ -2,12 +2,16 @@ package com.netreveal.pages.caseDetailsPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
+
+import static com.netreveal.support.Utils.getColumnNamesFromTable;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
@@ -55,6 +59,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     @FindBy(xpath = "//textarea[contains(@id, 'Description')]")
     private WebElement description;
+
+    @FindBy(xpath = "//table[contains(@id, 'Disc')]//tbody")
+    private WebElement disclosuresTableBody;
 
     /**
      */
@@ -184,6 +191,18 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
+    }
+
+    public List<Map<String, String>> getCommonRowsInDisclosuresTable(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(disclosuresTableBody);
+        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(disclosuresTableBody,
+                disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    public List<String> getDisclosuresTableColumns() {
+        waits.waitForElementToBeClickable(disclosuresTableBody);
+        return getColumnNamesFromTable(disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
     }
 
 }

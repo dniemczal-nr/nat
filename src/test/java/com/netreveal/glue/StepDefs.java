@@ -1784,4 +1784,17 @@ public class StepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getKeyActionButtonsText()).doesNotContain(buttonText);
     }
+
+    @Then("^I can see following data in disclosures tab on Case Details screen$")
+    public void iCanSeeFollowingDataInDisclosuresTabOnCaseDetailsScreen(DataTable dataTable) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(caseDetailsPage.getCommonRowsInDisclosuresTable(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I can see following columns in disclosures table on Case Details screen$")
+    public void iCanSeeFollowingColumnsInDisclosuresTableOnCaseDetailsScreen(DataTable dataTable) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getDisclosuresTableColumns()).containsAllIn(dataTable.asList(String.class));
+    }
 }
