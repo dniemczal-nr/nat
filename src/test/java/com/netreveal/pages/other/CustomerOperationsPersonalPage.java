@@ -8,6 +8,7 @@ import org.openqa.selenium.support.FindBy;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -202,5 +203,13 @@ public class CustomerOperationsPersonalPage extends CommonNetRevealPage<Customer
 
     public void clickSearch() {
         waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public List<String> getTabs() {
+        By xpath = By.xpath("//div[contains(@id, 'CustOpsHead')]//li/a");
+        List<WebElement> listOfWebElements = driver.findElements(xpath);
+        List<String> listOfTabs = new ArrayList<>();
+        listOfWebElements.forEach(webElement -> listOfTabs.add(webElement.getText()));
+        return listOfTabs;
     }
 }

@@ -45,4 +45,3 @@ Feature: Check if Customer ID based search is working in Operations Search page
       | test_aml_entity_investigator     |
       | test_aml_alert_analyst           |
       | test_cdd_amlo                    |
-

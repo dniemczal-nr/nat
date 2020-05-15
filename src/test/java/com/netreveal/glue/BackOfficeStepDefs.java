@@ -487,7 +487,7 @@ public class BackOfficeStepDefs {
         List<String> listOfTabs = dataTable.asList(String.class);
         customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
         for (String element : listOfTabs) {
-            assertThat(customerOperationsPersonalPage.isTabPresent(element)).isTrue();
+            assertThat(customerOperationsPersonalPage.getTabs()).contains(element);
         }
     }
 
@@ -496,7 +496,7 @@ public class BackOfficeStepDefs {
         List<String> listOfTabs = dataTable.asList(String.class);
         customerOperationsPersonalPage = CustomerOperationsPersonalPage.initCustomerOperationsPersonalPage();
         for (String element : listOfTabs) {
-            assertThat(customerOperationsPersonalPage.isTabPresent(element)).isFalse();
+            assertThat(customerOperationsPersonalPage.getTabs()).doesNotContain(element);
         }
     }
 

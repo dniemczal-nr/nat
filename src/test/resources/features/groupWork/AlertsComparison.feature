@@ -93,98 +93,98 @@ Feature: Tests alert comparison feature
       | Correspondences      |
       | Watch List           |
     And I assert that All Alert Details sections are containing following fields on Alerts Comparison page:
-      | Alert Identifier:  |
-      | Creation Date:     |
-      | Original Score:    |
-      | Scenario:          |
-      | Priority:          |
-      | Case ID:           |
-      | Case Name:         |
-      | Group:             |
-      | Employee:          |
-      | Status:            |
-      | Modification Date: |
-      | Assigned To:       |
-      | Source of Alert:   |
-      | Customer:          |
-      | Customer Segment:  |
-      | Org. Unit:         |
-      | Correspondence:    |
+      | Alert Identifier  |
+      | Creation Date     |
+      | Original Score    |
+      | Scenario          |
+      | Priority          |
+      | Case ID           |
+      | Case Name         |
+      | Group             |
+      | Employee          |
+      | Status            |
+      | Modification Date |
+      | Assigned To       |
+      | Source of Alert   |
+      | Customer          |
+      | Customer Segment  |
+      | Org. Unit         |
+      | Correspondence    |
     And I assert that All Details Customer sections are containing following fields on Alerts Comparison page:
-      | Customer ID:                  |
-      | Name:                         |
-      | Suffix:                       |
-      | First Name:                   |
-      | Sort Code:                    |
-      | Nationality:                  |
-      | Country/Place of Birth:       |
-      | Country of Residence:         |
-      | Residence in Foreign Country: |
-      | Tax Number:                   |
-      | Occupation:                   |
-      | Organization Unit:            |
-      | Segment:                      |
-      | Incorporation Date:           |
-      | Employee:                     |
-      | Acquisition Date:             |
-      | Customer#:                    |
-      | Branch Name:                  |
-      | Address:                      |
-      | Last Name:                    |
-      | Date of Birth:                |
-      | Gender:                       |
-      | Special Attention Requested:  |
-      | Customer Status:              |
-      | Employer:                     |
-      | Monitored:                    |
-      | Exempted:                     |
-      | Pep Flag:                     |
-      | Blacklisted:                  |
-      | Cancelled Date:               |
+      | Customer ID                  |
+      | Name                         |
+      | Suffix                       |
+      | First Name                   |
+      | Sort Code                    |
+      | Nationality                  |
+      | Country/Place of Birth       |
+      | Country of Residence         |
+      | Residence in Foreign Country |
+      | Tax Number                   |
+      | Occupation                   |
+      | Organization Unit            |
+      | Segment                      |
+      | Incorporation Date           |
+      | Employee                     |
+      | Acquisition Date             |
+      | Customer#                    |
+      | Branch Name                  |
+      | Address                      |
+      | Last Name                    |
+      | Date of Birth                |
+      | Gender                       |
+      | Special Attention Requested  |
+      | Customer Status              |
+      | Employer                     |
+      | Monitored                    |
+      | Exempted                     |
+      | Pep Flag                     |
+      | Blacklisted                  |
+      | Cancelled Date               |
     And I assert that Customer Alert Data sections are containing following fields on Alerts Comparison page:
-      | Name:           |
-      | City:           |
-      | Country:        |
-      | Date of Birth:  |
-      | Type Code:      |
-      | Role:           |
-      | Party Type:     |
-      | Address:        |
-      | Country Code:   |
-      | Place of Birth: |
-      | Source:         |
-      | Org. Unit:      |
+      | Name           |
+      | City           |
+      | Country        |
+      | Date of Birth  |
+      | Type Code      |
+      | Role           |
+      | Party Type     |
+      | Address        |
+      | Country Code   |
+      | Place of Birth |
+      | Source         |
+      | Org. Unit      |
     And I assert that Watch List sections are containing following fields on Alerts Comparison page:
-      | UID:                    |
-      | Last Name:              |
-      | First Name:             |
-      | Aliases:                |
-      | Alternative Spelling:   |
-      | Category:               |
-      | Title:                  |
-      | Sub Category:           |
-      | Position:               |
-      | Age:                    |
-      | Dob:                    |
-      | Dobs:                   |
-      | Place of Birth:         |
-      | Deceased:               |
-      | Passports:              |
-      | SSN:                    |
-      | Identification numbers: |
-      | Locations:              |
-      | Countries:              |
-      | Citizenship:            |
-      | E/I:                    |
-      | Further Information:    |
-      | Keywords:               |
-      | Linked To:              |
-      | Companies:              |
-      | External Sources:       |
-      | Entered:                |
-      | Updated:                |
-      | Editor:                 |
-      | Age Date(As of Date):   |
+      | UID                    |
+      | Last Name              |
+      | First Name             |
+      | Aliases                |
+      | Alternative Spelling   |
+      | Category               |
+      | Title                  |
+      | Sub Category           |
+      | Position               |
+      | Age                    |
+      | Dob                    |
+      | Dobs                   |
+      | Place of Birth         |
+      | Deceased               |
+      | Passports              |
+      | SSN                    |
+      | Identification numbers |
+      | Locations              |
+      | Countries              |
+      | Citizenship            |
+      | E/I                    |
+      | Further Information    |
+      | Keywords               |
+      | Linked To              |
+      | Companies              |
+      | External Sources       |
+      | Entered                |
+      | Updated                |
+      | Editor                 |
+      | Age Date(As of Date)   |
     And I assert that there are text areas next to Further Information fields on Alerts Comparison page
     And I assert that there is section Alert Comparison Summary on Alerts Comparison page
     And I log out
