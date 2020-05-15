@@ -122,7 +122,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | field           | value |
       | Case Identifier | %1%   |
       | Type/Sub-Type   | WLM   |
-    And I select first case link on All Alerts page
+    And I select first case link on Search Case page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
     When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
@@ -161,7 +161,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | Case Identifier | %1%   |
       | Type/Sub-Type   | WLM   |
     And I save alert status value for first alert in Matching Alerts section on All Alerts page
-    And I select first case link on All Alerts page
+    And I select first case link on Search Case page
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
     When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow

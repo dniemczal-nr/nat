@@ -772,8 +772,8 @@ public class StepDefs {
         searchCasePage.clickSearch();
     }
 
-    @When("^I select first case link on All Alerts page$")
-    public void iClickOnFirstAlertLinkOnAllAlertsPage() {
+    @When("^I select first case link on Search Case page$")
+    public void iClickOnFirstAlertLinkOnSearchCasePage() {
         searchCasePage.selectFirstCase();
     }
 

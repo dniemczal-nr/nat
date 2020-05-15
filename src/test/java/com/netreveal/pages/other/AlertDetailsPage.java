@@ -61,7 +61,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     @FindBy(xpath = "//td[@class='cell_EIM_AlertUserNameResults']/a")
     private WebElement firstUserResult;
 
-    @FindBy(id = "AML__PeopleAndDates_RO_v32")
+    @FindBy(xpath = "//a[contains(@id, 'PeopleAndDates')]")
     private WebElement peopleAndDates;
 
     @FindBy(xpath = "//label[@for='AML__ManualAlertDetails_v32__AML__AlertIdentifier_RO_v32']"
@@ -505,7 +505,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         String lastPartOfSplittedHeader = splittedHeader[splittedHeader.length - 1];
         String alertId;
         if (lastPartOfSplittedHeader.contains("-")) {
-            String[] alertIdWithName = lastPartOfSplittedHeader.split(" - ");
+            String[] alertIdWithName = lastPartOfSplittedHeader.split(" -");
             alertId = alertIdWithName[0];
         } else {
             alertId = lastPartOfSplittedHeader;
@@ -523,6 +523,12 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
 
     public void clickOnAlertManagementTab() {
         waits.waitForElementToBeClickableAndClick(alertManagementTab);
-        expandAllCollapsedElementsOnPage();
+        expandPeopleAndDatesSection();
+    }
+
+    private void expandPeopleAndDatesSection() {
+        if (peopleAndDates.getAttribute("class").contains("collapsed")) {
+            waits.waitForElementToBeClickableAndClick(peopleAndDates);
+        }
     }
 }

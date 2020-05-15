@@ -202,7 +202,7 @@ Feature: As CoE Alerts Investigator (L2) I should be able to do the actions
     And I provide and submit a search criteria on Search Case page:
       | field     | value              |
       | Case Name | Case for AXAGC-418 |
-    And I select first case link on All Alerts page
+    And I select first case link on Search Case page
     And I fill fields To, CC, Body with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
     Then I assert that status of the alert is "Linked/Confirmed" on WLM Alert Details page
