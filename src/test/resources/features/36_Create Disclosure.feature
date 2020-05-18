@@ -1,11 +1,11 @@
 #mvn clean verify -Dtags="@36" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Cases
-@CreateDisclousureScreen
+@CreateDisclosureScreen
 @AML
 @Screens
 @Workflows
-Feature: Create Disclosure
+Feature: 36 Create Disclosure
 
   Background:
     Given I open NetReveal Environment

@@ -358,7 +358,7 @@ Feature: 26 Case Details Screen
       | Status | <Status> |
     And I open the first not locked case from the search results list
     Then I can see that case is in status "<Status>" on Case Details screen
-    And I cannot see "<Create Disclosure>" button in Key Actions sections on Case Details screen
+    And I cannot see "<Create FinCEN Disclosure>" button in Key Actions sections on Case Details screen
     Examples:
       | User Role        | Status                |
       | AML Investigator | Under Investigation   |
