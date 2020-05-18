@@ -22,7 +22,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     And I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     And I log out
-    
+
   @helper
   Scenario: To create alert in status Linked/Confirmed so it can be used by AML Entity Alert Supervisor
     When I log into NetReveal as "admin"

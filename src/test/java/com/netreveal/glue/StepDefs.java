@@ -1514,4 +1514,11 @@ public class StepDefs {
     public void iEnterInBodyFieldOnCreateEmailWorkflow(String text) {
         createEmailPage.enterTextIntoBodyField(text);
     }
+
+    @Then("^I assert that in Key Actions section available actions on Alert Details page are:$")
+    public void iAssertThatInKeyActionsSectionAvailableActionsOnAlertDetailsPageAre(DataTable dataTable) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<String> expectedActions = dataTable.asList(String.class);
+        assertThat(alertDetailsPage.getListOfKeyActions()).containsExactlyElementsIn(expectedActions);
+    }
 }
