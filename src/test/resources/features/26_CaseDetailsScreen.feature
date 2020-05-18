@@ -30,7 +30,7 @@ Feature: 26 Case Details Screen
       | Organization Unit | Nordea Bank Finland |
       | Due Date          | 01/01/2022          |
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "admin lastname"
@@ -61,7 +61,7 @@ Feature: 26 Case Details Screen
       | Organization Unit | Nordea Bank Finland |
       | Due Date          | 01/01/2022          |
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "admin lastname"
@@ -94,7 +94,7 @@ Feature: 26 Case Details Screen
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Nordea Bank Finland       |
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "admin lastname"
@@ -143,7 +143,7 @@ Feature: 26 Case Details Screen
     And I assert that the title of the page contains: "AutoTestCase[2]"
     When I note case name on Case Details screen
     And In Key Actions section I click on "Assign" button on Case Details screen
-    And I search for "admin lastname" Name in Find User section
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I assert that Case is assigned to "admin lastname"
@@ -189,7 +189,7 @@ Feature: 26 Case Details Screen
       | Status            | Case QA             |
       | Type/Sub-Type     | <Type/Sub-Type>     |
       | Organization Unit | <Organization Unit> |
-    Then I see at least one case in Matching Cases section
+    Then I see at least one case in Matching Cases section on All Cases screen
     And I am on Main Menu
     And I log out
 
@@ -225,7 +225,7 @@ Feature: 26 Case Details Screen
       | Case Name         | <Case Name>         |
       | Type/Sub-Type     | <Type/Sub-Type>     |
       | Organization Unit | <Organization Unit> |
-    And I open the first not locked case from the search results list
+    And I open the first not locked case from the search results list on All Cases screen
     Then Key Actions section is empty on Case Details screen
     And I am on Main Menu
     And I log out

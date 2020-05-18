@@ -27,7 +27,7 @@ Feature: 19 Manage Subscribers
     And I am on Main Menu
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
     And I search for "<User2>" Name and "WLM Investigation Group" in Search for Users section
-    And I select "<User2>" from search results list in Matching Users section
+    And I select "<User2>" from search results list in Matching Users section on EIM Search User screen
     Then I make sure "<Queue>" is not already subscribed
     When I choose "<Queue>" from Candidate Queues section and click Subscribe button
     Then I see that "<Queue>" is now visible in Subscribed Queues section
@@ -54,7 +54,7 @@ Feature: 19 Manage Subscribers
     And I am on Main Menu
     And I open menu item: "Administration->Queuing and Routing->Manage Subscribers"
     And I search for "<User2>" Name and "WLM Investigation Group" in Search for Users section
-    And I select "<User2>" from search results list in Matching Users section
+    And I select "<User2>" from search results list in Matching Users section on EIM Search User screen
     Then I make sure "<Queue>" is not already unsubscribed
     When I choose "<Queue>" from Subscribed Queues section and click Unsubscribe button
     Then I see that "<Queue>" is now visible in Candidate Queues section

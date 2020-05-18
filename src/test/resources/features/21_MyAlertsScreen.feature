@@ -111,10 +111,10 @@ Feature: 21 My Alerts Screen
       | Type/Sub-Type          | Filtering Transactions |
       | Alert Source           | Real Time              |
     Then I see "Assign" link in Matching Alerts section
-    When I select an unlocked alert without "<Name>" value in Assigned to column
+    When I select an unlocked alert without "<Name>" value in Assigned to column on All Alerts screen
     And I click on "Assign" mass action button on My Alerts screen
-    And I search for "<Name>" Name in Find User section
-    And I select "<Name>" from search results list in Matching Users section
+    And I search for "<Name>" Name in Find User section on EIM Search User screen
+    And I select "<Name>" from search results list in Matching Users section on EIM Search User screen
     And I populate mandatory fields on Action Comment Section and click Save button
     When I am on Main Menu
     And I log out

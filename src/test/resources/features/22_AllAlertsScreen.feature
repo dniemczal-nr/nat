@@ -187,13 +187,13 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
     Then I see "Assign" link in Matching Alerts section
-    When I select "1" unlocked alerts without "admin" value in Assigned to column
-    Then I note down selected Alerts IDs
+    When I select "1" unlocked alerts without "admin" value in Assigned to column on All Alerts screen
+    Then I note down selected Alerts IDs on All Alerts screen
     When I click on "Assign" mass action button on All Alerts screen
-    And I search for "admin lastname" Name in Find User section
-    And I select "admin lastname" from search results list in Matching Users section
+    And I search for "admin lastname" Name in Find User section on EIM Search User screen
+    And I select "admin lastname" from search results list in Matching Users section on EIM Search User screen
     And I populate mandatory fields on Action Comment Section and click Save button
-    Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status After>"
+    Then Previously assigned alerts are assigned to "admin lastname" in Assigned to column and they are in status "<Status After>" on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -274,7 +274,7 @@ Feature: 22 All Alerts Screen
       | Status                 | <Status Before> |
       | Type/Sub-Type          | AML             |
     And I select "1" unlocked alerts on All Alerts screen
-    And I note down selected Alerts IDs
+    And I note down selected Alerts IDs on All Alerts screen
     And I click on "Link to a new Case" mass action button on All Alerts screen
     And I add comment in Action Comment Section and click Save button
     And I create a new case with the following data:
@@ -292,7 +292,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | AML            |
       | Active/Inactive        | Active         |
       | Status                 | <Status After> |
-    Then Previously selected alerts are in status "<Status After>"
+    Then Previously selected alerts are in status "<Status After>" on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -334,7 +334,7 @@ Feature: 22 All Alerts Screen
       | Status                 | <Status Before> |
       | Type/Sub-Type          | AML             |
     And I select "1" unlocked alerts on All Alerts screen
-    And I note down selected Alerts IDs
+    And I note down selected Alerts IDs on All Alerts screen
     And I click on "Link to the current Case" mass action button on All Alerts screen
     And I add comment in Action Comment Section and click Save button
     Then I assert that the title of the page contains: "<Case Name>"
@@ -346,7 +346,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | AML            |
       | Active/Inactive        | Active         |
       | Status                 | <Status After> |
-    Then Previously selected alerts are in status "<Status After>"
+    Then Previously selected alerts are in status "<Status After>" on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -380,7 +380,7 @@ Feature: 22 All Alerts Screen
       | Status                 | <Status Before> |
       | Type/Sub-Type          | AML             |
     And I select "1" unlocked alerts on All Alerts screen
-    And I note down selected Alerts IDs
+    And I note down selected Alerts IDs on All Alerts screen
     And I click on "Link to an existing Case" mass action button on All Alerts screen
     And I search for cases with following data on Eim Search Cases screen:
       | field           | value |
@@ -396,7 +396,7 @@ Feature: 22 All Alerts Screen
       | Type/Sub-Type          | AML            |
       | Active/Inactive        | Active         |
       | Status                 | <Status After> |
-    Then Previously selected alerts are in status "<Status After>"
+    Then Previously selected alerts are in status "<Status After>" on All Alerts screen
     And I am on Main Menu
     And I log out
 
@@ -515,8 +515,8 @@ Feature: 22 All Alerts Screen
       | Status                 | <Status Before> |
       | Type/Sub-Type          | <Type/Sub-Type> |
       | Alert Source           | <Source>        |
-    And I select Assign to me option for an unlocked alert
-    Then I can see logged user's "<User Name>" in Assigned To field on Alert Details tab
+    And I select Assign to me option for an unlocked alert on All Alerts screen
+    Then I can see logged user's "<User Name>" in Assigned To field on Alert Details tab on Alert Details screen
     And I see alert in status "<Status After>" on Alert Details screen
     And I am on Main Menu
     And I log out
