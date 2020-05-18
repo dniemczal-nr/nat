@@ -52,6 +52,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Action       | Unlink Alert from Case       |
       | From Status  | Linked/Confirmed             |
       | To Status    | Escalated                    |
+      | Reason       | Creation of A Specific Case  |
     When I click on Alert Details button on Alert Audit Log page
     And I go to tab with label "Alert Management" on Alert Details page
     Then I assert that alert is assigned to "" on Alert Details page
@@ -86,6 +87,7 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
       | Action       | Reopen Alert                 |
       | From Status  | Closed Non Suspicious        |
       | To Status    | Escalated                    |
+      | Reason       | Justification Received       |
     When I click on Alert Details button on Alert Audit Log page
     And I go to tab with label "Alert Management" on Alert Details page
     Then I assert that alert is assigned to "" on Alert Details page
