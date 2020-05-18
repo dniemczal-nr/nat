@@ -131,7 +131,7 @@ Feature: 26 Case Details Screen
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value                     |
-      | Name              | AutoTestCase[2]           |
+      | Name              | AutoTestCase[26-2]        |
       | Description       | testest                   |
       | Type/Sub-Type     | Filtering Transactions    |
       | Organization Unit | Nordea Bank Denmark - CBB |
@@ -169,7 +169,7 @@ Feature: 26 Case Details Screen
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value               |
-      | Name              | AutoTestCase[7]     |
+      | Name              | AutoTestCase[26-7]  |
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
@@ -204,7 +204,7 @@ Feature: 26 Case Details Screen
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value               |
-      | Name              | AutoTestCase[8]     |
+      | Name              | AutoTestCase[26-8]  |
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
@@ -242,7 +242,7 @@ Feature: 26 Case Details Screen
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value               |
-      | Name              | AutoTestCase[9]     |
+      | Name              | AutoTestCase[26-9]  |
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
@@ -262,6 +262,7 @@ Feature: 26 Case Details Screen
       | AML Supervisor   |
 
   @26-10
+  @EBE000320-1218
   @Positive
   @Disclosures
   @CreateDisclosure
@@ -275,20 +276,20 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
-      | field             | value                        |
-      | Name              | AutoTestCase[10] <User Role> |
-      | Description       | desc                         |
-      | Type/Sub-Type     | AML                          |
-      | Organization Unit | Nordea Bank Finland          |
+      | field             | value                           |
+      | Name              | AutoTestCase[26-10] <User Role> |
+      | Description       | desc                            |
+      | Type/Sub-Type     | AML                             |
+      | Organization Unit | Nordea Bank Finland             |
     Then I see "CFG-20009 - Workflow action completed" success message
     And I can see that case is in status "<Status Before>" on Case Details screen
     When In Key Actions section I click on "Create Disclosure" button on Case Details screen
     And I create disclosure with following data on Create Disclosure screen:
-      | field                     | value                        |
-      | Script                    | Case Narrative               |
-      | Explanation / Description | AutoTestDisc[10] <User Role> |
+      | field                     | value                           |
+      | Script                    | Case Narrative                  |
+      | Explanation / Description | AutoTestDisc[26-10] <User Role> |
     Then I can see that case is in status "<Status After>" on Case Details screen
-    And I can see that case description is equal to "AutoTestDisc[10] <User Role>" on Case Details screen
+    And I can see that case description is equal to "AutoTestDisc[26-10] <User Role>" on Case Details screen
     When I click on link with text: "Content"
     And I click on link with text: "Disclosures"
     Then I can see following data in disclosures tab on Case Details screen
@@ -301,6 +302,7 @@ Feature: 26 Case Details Screen
       | AML Supervisor   | Under Investigation | Disclosure Determined | AML Supervisor   |
 
   @26-11
+  @EBE000320-1218
   @Negative
   @Disclosures
   @CreateDisclosure
@@ -338,6 +340,7 @@ Feature: 26 Case Details Screen
       | AML Supervisor   | Reported/Closed       |
 
   @26-12
+  @EBE000320-1218
   @Negative
   @Disclosures
   @CreateDisclosure
@@ -377,6 +380,7 @@ Feature: 26 Case Details Screen
 
 
   @26-13
+  @EBE000320-1218
   @Positive
   @Disclosures
   @DisclosureScreens
@@ -391,7 +395,7 @@ Feature: 26 Case Details Screen
     And I open menu item: "My Work->My Cases->Create Case"
     When I create a new case with the following data:
       | field             | value               |
-      | Name              | AutoTestCase[9]     |
+      | Name              | AutoTestCase[26-13] |
       | Description       | desc                |
       | Type/Sub-Type     | AML                 |
       | Organization Unit | Nordea Bank Finland |
@@ -399,7 +403,6 @@ Feature: 26 Case Details Screen
     When I click on link with text: "Content"
     And I click on link with text: "Disclosures"
     Then I can see following columns in disclosures table on Case Details screen
-      | Column Name   |
       | Disclosure ID |
       | Date Created  |
       | Date Filed    |

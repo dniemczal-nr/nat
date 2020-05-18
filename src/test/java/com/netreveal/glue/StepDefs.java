@@ -1797,4 +1797,46 @@ public class StepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getDisclosuresTableColumns()).containsAllIn(dataTable.asList(String.class));
     }
+
+    @When("^I cancel creation of disclosure on Create Disclosure screen$")
+    public void iCancelCreationOfDisclosureOnCreateDisclosureScreen() {
+        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
+        createDisclosurePage.cancelCreation();
+    }
+
+    @Then("^I can see \"(.*)\" message in place of table on Case Details screen$")
+    public void iCanSeeMessageInPlaceOfTableOnCaseDetailsScreen(String message) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getNoRowsMessage()).isEqualTo(message);
+    }
+
+    @When("^I create disclosure with \"(.*)\" characters on Create Disclosure screen$")
+    public void iCreateDisclosureWithCharactersOnCreateDisclosureScreen(int numberOfCharacters) {
+        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
+        createDisclosurePage.createDisclosure(numberOfCharacters);
+    }
+
+    @Then("^I can see error message \"(.*)\"$")
+    public void iCanSeeErrorMessage(String message) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getErrorText()).contains(message);
+    }
+
+    @Then("^I see the following values in the Script dropdown on Create Disclosure screen:$")
+    public void iSeeTheFollowingValuesInTheScriptDropdownOnCreateDisclosureScreen(DataTable dataTable) {
+        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
+        assertThat(createDisclosurePage.getScriptDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+    }
+
+    @Then("^I see Explanation / Description text area on Create Disclosure screen$")
+    public void iSeeExplanationDescriptionTextAreaOnCreateDisclosureScreen() {
+        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
+        createDisclosurePage.isExplanationTextAreaVisible();
+    }
+
+    @Then("^I see button with label: \"(.*)\"$")
+    public void iSeeButtonWithLabel(String label) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isButtonVisible(label)).isTrue();
+    }
 }

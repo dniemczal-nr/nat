@@ -63,6 +63,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//table[contains(@id, 'Disc')]//tbody")
     private WebElement disclosuresTableBody;
 
+    @FindBy(xpath = "//div[contains(@class, 'nodata')]")
+    private WebElement noRowsMessage;
+
     /**
      */
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -203,6 +206,11 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     public List<String> getDisclosuresTableColumns() {
         waits.waitForElementToBeClickable(disclosuresTableBody);
         return getColumnNamesFromTable(disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+    }
+
+    public String getNoRowsMessage() {
+        waits.waitForElementVisibility(noRowsMessage);
+        return noRowsMessage.getText();
     }
 
 }

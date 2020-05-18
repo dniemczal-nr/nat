@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -52,6 +53,11 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return error;
     }
 
+    public String getErrorText() {
+        waits.waitForElementVisibility(error);
+        return error.getText();
+    }
+
     public WebElement getSuccess() {
         return success;
     }
@@ -70,5 +76,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         getFtsSearchTextBox().clear();
         getFtsSearchTextBox().sendKeys(name);
         getFtsSearchButton().click();
+    }
+
+    public boolean isButtonVisible(String label) {
+        return utils.isElementPresent(By.xpath(String.format("//span[text()='%s']", label)));
     }
 }
