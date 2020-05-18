@@ -1351,6 +1351,8 @@ public class StepDefs {
 
         List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
 
+        auditLogEntries.forEach(auditLogMap -> auditLogMap.replace("Comment", map.get("Comment").trim()));
+
         assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
@@ -1422,6 +1424,7 @@ public class StepDefs {
 
     @Then("^I assert that alert is assigned to \"(.*)\" on Alert Details page$")
     public void iAssertThatAlertIsAssignedToOnAlertDetailsPage(String username) {
+        alertDetailsPage.expandPeopleAndDatesSection();
         assertThat(alertDetailsPage.getAssignedUsername()).isEqualTo(username);
     }
 
