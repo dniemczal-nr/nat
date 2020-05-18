@@ -19,7 +19,7 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I click on first Case Name to see Case Details on all Cases Page
+    And I select the first not locked Case on all Cases Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
@@ -68,7 +68,7 @@ Feature: Change Case Status - Store as Not Suspicious and Confirm Suspicious KA 
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I click on first Case Name to see Case Details on all Cases Page
+    And I select the first not locked Case on all Cases Page
     Then I am not able to select key action type: "<key action>" on Case Details Page
 
     Examples:

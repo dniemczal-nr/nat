@@ -19,7 +19,7 @@ Feature: Permissions - 008 - Alert - Create Associated Party
     And I am providing and submitting a search criteria on All Alerts:
       | field         | value           |
       | Assigned to   | ISP AML Analyst |
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
     And I create new Personal Associated Party in Subject tab on Alert Details Page

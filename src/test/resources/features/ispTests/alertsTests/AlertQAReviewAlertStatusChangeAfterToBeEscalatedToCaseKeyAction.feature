@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_10_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_10_WITHOUT_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -22,7 +22,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
       | Type/Sub-Type | AML   |
       | Alert Source  | SM    |
     And I am searching for all alerts in status "QA Review" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "To be Escalated to Case"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "To be Escalated to Case"
@@ -32,6 +32,7 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
       | admin                   |
       | quality_assurance       |
       | quality_assurance_local |
+      | aml_officer             |
 
 
   @AML_ALERT_WORKFLOW_ACTION_10
@@ -45,13 +46,12 @@ Feature: Alert - To be Escalated To Case KA - Workflow 10
       | Type/Sub-Type | AML   |
       | Alert Source  | SM    |
     And I am searching for all alerts in status "QA Review" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "To be Escalated to Case" for Alert
 
     Examples:
       | user            |
       | aml_analyst     |
-      | aml_officer     |
       | aml_governance  |
       | aml_governance2 |
       | group_delegate  |

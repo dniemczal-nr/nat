@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_CreateAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_001_CreateAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_CreateAlert
+@GEN_001_CreateAlert
 @ignore
 
 Feature: Permissions - 001 - Alert - Create Alert

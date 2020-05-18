@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_7_WITHOUT_PERMISSION_OTHER_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_CASE_WORKFLOW_ACTION_7_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -18,7 +18,7 @@ Feature: Edit a Case - Workflow 07
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for Cases in status "<status>" and assignment "<assignment>" on All Cases Page
-    And I click on first Case Name to see Case Details on all Cases Page
+    And I select the first not locked Case on all Cases Page
     And I am updating description area with text on Case Details Page
     Then I assert that description area contains text entered during the edition on Case Details Page
 
@@ -59,7 +59,7 @@ Feature: Edit a Case - Workflow 07
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I click on first Case Name to see Case Details on all Cases Page
+    And I select the first not locked Case on all Cases Page
     Then I assert that there is no Update Case Details Button on Case Details Page
 
     Examples:

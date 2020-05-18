@@ -19,7 +19,7 @@ Feature: Permissions - 007 - Alert - Add Note
     And I am providing and submitting a search criteria on All Alerts:
       | field         | value           |
       | Assigned to   | ISP AML Analyst |
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Notes" Tab in Content Tab on Alert Details Page
     And I add a note on Alert Details Page

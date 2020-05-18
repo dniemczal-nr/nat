@@ -23,7 +23,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
       | Type/Sub-Type | AML - Suspicious Activity |
       | Alert Source  | SM                        |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Closed Non Suspicious"
@@ -41,7 +41,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
       | Type/Sub-Type | AML - Suspicious Activity |
       | Alert Source  | MANUAL                    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     Then I assert that warning with id "ISPEM-001" is displayed on Alert Details Page
 
@@ -63,7 +63,7 @@ Feature: Alert - Automation Cron Process - Workflow 24
       | Type/Sub-Type | AML   |
       | Alert Source  | SM    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert
 
     Examples:

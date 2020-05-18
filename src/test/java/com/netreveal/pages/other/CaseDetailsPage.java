@@ -5,6 +5,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.io.File;
 import java.sql.Timestamp;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
@@ -89,6 +90,71 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@id,'CaseEntitiesCards_interactiveListTable')][contains(text(),'Showing')]")
     private WebElement endOfCardsTable;
+
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
+    private WebElement groupNameField;
+
+    @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
+    private WebElement groupNameButton;
+
+    @FindBy(xpath = "//span[contains(@class,'AssignedTo')]")
+    private WebElement assignment;
+
+    @FindBy(xpath = "(//td[contains(@class,'CaseAttachedFile_DocumentName')]/a[contains(@target,'new')])[1]")
+    private WebElement firstAttachedDocumentName;
+
+    @FindBy(xpath = "(//tr[contains(@id,'row')])[1]")
+    private WebElement firstAttachedFilesRow;
+
+    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
+    private WebElement firstDeleteTrashIcon;
+
+    @FindBy(xpath = "(//span[contains(@class,'TypeSubType')])[2]")
+    private WebElement caseTypeSubType;
+
+    @FindBy(xpath = "//span[contains(@id,'ChangeCaseType')]")
+    private WebElement changeCaseTypeButton;
+
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]")
+    private WebElement typeSubTypeDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]"
+            + "[contains(text(),'Correspondent Banking')]")
+    private WebElement typeSubTypeDropdownSelectedOptionAmlCb;
+
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]"
+            + "[contains(text(),'Suspicious Activity')]")
+    private WebElement typeSubTypeDropdownSelectedOptionAmlSa;
+
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[text()='AML']")
+    private WebElement typeSubTypeDropdownOptionToSelectAml;
+
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(text(),'Suspicious Activity')]")
+    private WebElement typeSubTypeDropdownOptionToSelectAmlSa;
+
+    @FindBy(xpath = "//span[contains(@id,'AttachFile')]/img")
+    private WebElement attachFileButton;
+
+    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
+    private WebElement documentNameField;
+
+    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_URL')]")
+    private WebElement chooseFileButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Submit')]")
+    private WebElement submitButton;
+
+    @FindBy(xpath = "//a[contains(@id,'LinkNewParty')]/img")
+    private WebElement plusIconArrow;
+
+    @FindBy(xpath = "//a[contains(@id,'LinkAssocPartyButton')]/img")
+    private WebElement peopleIconArrow;
+
+    @FindBy(xpath = "//input[contains(@name,'LASTNAME')]")
+    private WebElement associatedPartyLastNameField;
 
     private String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -273,5 +339,134 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 + scenarioDataContainer.getValue("cardNumber") + "')]";
         waits.waitForElementVisibility(endOfCardsTable);
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectGroupToWhomCaseWillBeAssigned(String groupName) {
+        String name = "%" + groupName + "%";
+        groupNameField.clear();
+        groupNameField.sendKeys(name);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(groupNameButton);
+    }
+
+    public boolean isCaseAssignToUser(String user) {
+        if (!utils.isElementPresent(assignment)) {
+            waits.waitForElementToBeClickableAndClick(caseManagementLabel);
+        }
+        if (user.equals("admin")) {
+            user = "admin lastname";
+        }
+        String path = "//span[contains(@class,'AssignedTo')][contains(text(),'" + user + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void navigateToSpecifiedTabInContentTab(String tabName) {
+        String partOfName = tabName.substring(0, 3);
+        String path = "//a[contains(@id,'" + partOfName + "')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void getFirstAttachedDocumentName() {
+        waits.waitForElementVisibility(firstAttachedFilesRow);
+        scenarioDataContainer.putValue("documentName", firstAttachedDocumentName.getText());
+    }
+
+    public void deleteFirstAttachedDocumentUsingTrashIcon() {
+        waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
+    }
+
+    public boolean isRememberedDocumentPresent() {
+        String path = "//td[contains(@class,'CaseAttachedFile_DocumentName')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void getCaseTypeSubType() {
+        waits.waitForElementVisibility(caseTypeSubType);
+        scenarioDataContainer.putValue("caseTypeSubType", caseTypeSubType.getText());
+    }
+
+    public void clickChangeCaseTypeButton() {
+        waits.waitForElementToBeClickableAndClick(changeCaseTypeButton);
+    }
+
+    public void fillRequiredToChangeCaseTypeFields() {
+        waits.waitForElementToBeClickableAndClick(typeSubTypeDropdown);
+        if (utils.isElementPresent(typeSubTypeDropdownSelectedOptionAmlCb)
+                || utils.isElementPresent(typeSubTypeDropdownSelectedOptionAmlSa)) {
+            waits.waitForElementToBeClickableAndClick(typeSubTypeDropdownOptionToSelectAml);
+            scenarioDataContainer.putValue("typeSubType", typeSubTypeDropdownOptionToSelectAml.getText());
+        } else {
+            waits.waitForElementToBeClickableAndClick(typeSubTypeDropdownOptionToSelectAmlSa);
+            scenarioDataContainer.putValue("typeSubType", typeSubTypeDropdownOptionToSelectAmlSa.getText());
+        }
+    }
+
+    public void clickAttachFileButton() {
+        waits.waitForElementToBeClickableAndClick(attachFileButton);
+    }
+
+    public void fillRequiredToAttachFileFields() {
+        waits.waitForElementVisibility(documentNameField);
+        documentNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("documentName", sampleText);
+        File file = new File(".\\TestFiles\\attachments\\BEAST.png");
+        String absolutePath = file.getAbsolutePath();
+        chooseFileButton.sendKeys(absolutePath);
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public boolean isRememberedTypeSubTypePresent() {
+        String path = "//span[contains(@class,'TypeSubType')][contains(text(),'"
+                + scenarioDataContainer.getValue("typeSubType") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void makeSureThatCaseHasDescription() {
+        if (descriptionField.getText().equals("")) {
+            descriptionField.sendKeys(sampleText);
+        }
+    }
+
+    public void navigateToSpecifiedTabInSubjectsTab(String tabName) {
+        String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickPlusIconToAddAssociatedParty(String option) {
+        String path = "//span[contains(@id,'LinkNewParty')][contains(text(),'" + option + "')]";
+        waits.waitForElementToBeClickableAndClick(plusIconArrow);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void fillRequiredToAddPersonalAssociatedPartyField() {
+        waits.waitForElementVisibility(associatedPartyLastNameField);
+        associatedPartyLastNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("associatedPartyName", sampleText);
+    }
+
+    public void clickSubmit() {
+        waits.waitForElementToBeClickableAndClick(submitButton);
+    }
+
+    public boolean isRememberedAssociatedPartyPresent() {
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+        waits.waitForElementVisibility(previousNextButton);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickPeopleIconToAddAssociatedParty(String option) {
+        String path = "//span[contains(@id,'LinkAssocPartyButton')][contains(text(),'" + option + "')]";
+        waits.waitForElementToBeClickableAndClick(peopleIconArrow);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void navigateToTabInCaseDetailsTab(String tabName) {
+        String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 }

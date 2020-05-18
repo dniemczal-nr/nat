@@ -9,6 +9,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 
@@ -147,6 +148,25 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'AssignedTo')]")
     private WebElement assignToTextArea;
+
+    @FindBy(xpath = "//span[contains(@id,'AlertSearchNotify')]/img")
+    private WebElement sendNotificationIcon;
+
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
+    private WebElement nameField;
+
+    @FindBy(xpath = "(//td[contains(@class,'UserResults_userName')]/a)[1]")
+    private WebElement firstMatchingUser;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
+    private WebElement notificationMessageField;
+
+    @FindBy(xpath = "//span[contains(@id,'Send')]")
+    private WebElement sendButton;
+
+    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+
+    private String sampleText = "BEAST text " + timestamp;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -421,6 +441,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 
+    public void openFirstNotLockedAlert() {
+        By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'ALERT_IDENTIFIER')]/a)[1]");
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody//tr[not(child::td"
+                + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstAlert);
+        while (!utils.isElementPresent(firstNotLockedAlert)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+    }
+
     public void selectType(String type) {
         String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]"
                 + "/option[contains(text(),\"" + type + "\")]";
@@ -537,5 +570,57 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(assignToTextArea);
         assignToTextArea.clear();
         assignToTextArea.sendKeys(assignment);
+    }
+
+    public void fillAlertIdFieldWithRememberedValue() {
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+    }
+
+    public void clickSendNotificationIcon() {
+        waits.waitForElementToBeClickableAndClick(sendNotificationIcon);
+    }
+
+    public void fillNotificationMessage() {
+        waits.waitForElementVisibility(notificationMessageField);
+        notificationMessageField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+    }
+
+    public void selectUserToWhomNotificationWillBeSent(String user) {
+        switch (user) {
+            case "admin":
+                user = "admin lastname";
+                break;
+            case "relationship_manager":
+                user = "ISP Relationship Manager";
+                break;
+            case "aml_governance":
+                user = "Governance Audit";
+                break;
+            case "aml_governance2":
+                user = "Governance2";
+                break;
+            case "group_delegate":
+                user = "delegate2";
+                break;
+            default:
+                break;
+        }
+        waits.waitForElementVisibility(nameField);
+        nameField.clear();
+        nameField.sendKeys("%" + user + "%");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstMatchingUser);
+    }
+
+    public void clickSend() {
+        waits.waitForElementToBeClickableAndClick(sendButton);
+    }
+
+    public void searchRememberedAlert() {
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
     }
 }

@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_AddTaskToAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_002_AddTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_AddTaskToAlert
+@GEN_002_AddTask
 @ignore
 
 Feature: Permissions - 002 - Alert - Add Task
@@ -14,10 +14,10 @@ Feature: Permissions - 002 - Alert - Add Task
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I navigate to "Task" tab on Alert Details Page
     And I create a new Task on Alert Details Page
-    Then I assert that new Task is created on Alert Details Page
+    Then I assert that selected Task is linked on Alert Details Page
 
     Examples:
       | user  |

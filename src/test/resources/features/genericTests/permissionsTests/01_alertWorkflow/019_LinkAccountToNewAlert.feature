@@ -1,0 +1,29 @@
+#mvn clean verify -Dtags="@GEN_019_LinkAccountsToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@GEN_019_LinkAccountsToNewAlert
+@ignore
+
+Feature: Permissions - 019 - Alert - Link Account(s) To New Alert
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can link account(s) to new alert (mass action)
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Back Office->Accounts"
+    And I search all account on Accounts Page
+    And I get first Account Id on Accounts Page
+    And I select first Account checkbox on Accounts Page
+    And I link Account To new Alert on Accounts Page (Mass Action)
+    And I navigate to "Entities" tab on Alert Details Page
+    And I navigate to "Accounts" Tab in Entities Tab on Alert Details Page
+    Then I assert that remembered Account is present on Alert Details Page
+    When I select remembered Account on Alert Details Page
+    And I navigate to "Alerts" tab on Account Details Page
+    Then I assert that remembered alert description is present on Account Details Page
+
+    Examples:
+      | user  |
+      | admin |

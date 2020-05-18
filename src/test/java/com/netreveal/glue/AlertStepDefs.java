@@ -69,7 +69,7 @@ public class AlertStepDefs {
     @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab$")
     public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTab() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.chooseFirstAlertCheckBox();
+        alertDetailsManualPage.chooseFirstCheckbox();
         alertDetailsManualPage.assignAlertByClickAssignIcon();
     }
 

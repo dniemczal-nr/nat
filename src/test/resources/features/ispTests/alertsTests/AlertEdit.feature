@@ -18,18 +18,19 @@ Feature: Edit an Alert - Workflow 03
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field        | value  |
-      | Alert Source | MANUAL |
+      | field        | value        |
+      | Alert Source | MANUAL       |
+      | Assigned to  | <assignment> |
     And I am searching default alerts
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I am updating description area with text on Alert Details Page
     Then I assert that description area contains text entered during the edition on Alert Details Page
 
     Examples:
-      | user        |
-      | admin       |
-      | aml_analyst |
-      | aml_officer |
+      | user        | assignment      |
+      | admin       |                 |
+      | aml_analyst | ISP AML Analyst |
+      | aml_officer |                 |
 
   @AML_ALERT_WORKFLOW_ACTION_03
   @AML_ALERT_WORKFLOW_ACTION_03_WITHOUT_PERMISSION
@@ -41,7 +42,7 @@ Feature: Edit an Alert - Workflow 03
       | field        | value  |
       | Alert Source | MANUAL |
     And I am searching default alerts
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that I can not Update Alert on Alert Details Page
 
     Examples:

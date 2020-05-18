@@ -1,0 +1,30 @@
+#mvn clean verify -Dtags="@GEN_037_LinkEmployeeToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@GEN_037_LinkEmployeeToNewAlert
+@ignore
+
+Feature: Permissions - 037 - Alert - Link Employee To New Alert
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can link employee to new alert (from main employee details page)
+    When I log into NetReveal as "<user>" - ISP
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I navigate to "Subjects" tab on Alert Details Page
+    And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
+    And I Link Employee To Alert in Employee Section on Alert Details Page
+    And I get first available Employee Name on Alert Details Page
+    And I select first available Employee on Alert Details Page
+    And I link Employee to new Alert on Employee Details Page
+    And I navigate to "Subjects" tab on Alert Details Page
+    And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
+    Then I assert that remembered Employee is present on Alert Details Page
+
+    Examples:
+      | user  |
+      | admin |

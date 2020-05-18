@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -12,7 +13,7 @@ public class LoginPage extends BasePage<LoginPage> {
     private WebElement usernameField;
 
     @FindBy(xpath = "//input[@name=\"swauserid\"]")
-    private WebElement usernameFieldISP;
+    private WebElement usernameFieldIsp;
 
     @FindBy(css = "#password")
     private WebElement passwordField;
@@ -42,8 +43,19 @@ public class LoginPage extends BasePage<LoginPage> {
     private Utils utils = new Utils();
 
     private void fillUsernameAndPassword(String username, String password) {
+        waits.waitForElementToBeClickableAndClick(usernameField);
+        usernameField.clear();
         usernameField.sendKeys(username);
+
+        waits.waitForElementToBeClickableAndClick(passwordField);
+        passwordField.clear();
         passwordField.sendKeys(password);
+    }
+
+    private void fillIspUsername(String username) {
+        waits.waitForElementToBeClickableAndClick(usernameFieldIsp);
+        usernameFieldIsp.clear();
+        usernameFieldIsp.sendKeys(username);
     }
 
     public static LoginPage initLoginPage() {
@@ -58,23 +70,35 @@ public class LoginPage extends BasePage<LoginPage> {
         return loginFormTitle.getText();
     }
 
-    public void loginToNetReveal(String username, String password) {
-        if (!(utils.isElementPresent(searchButton))) {
+    public void loginToNetReveal(String username, String password, int tries) {
+        boolean success = false;
+        while (!success && tries > 0) {
             fillUsernameAndPassword(username, password);
             loginButton.click();
-            if (utils.isElementPresent(warning) && warning.isDisplayed()) {
-                System.out.println("Login Failed.");
-                driver.quit();
-            }
+            success = wasLoginSuccessful();
+            tries -= 1;
+        }
+        if (!success) {
+            throw new IllegalStateException("Login Failed");
         }
     }
 
-    public void loginToNetRevealISP(String userType) {
-        waits.waitForElementVisibility(swaSimulationLoginTextISP);
-        if (utils.isElementPresent(usernameFieldISP)) {
-            usernameFieldISP.sendKeys(userType);
+    private boolean wasLoginSuccessful() {
+        return !utils.isElementPresent(By.xpath("//div[@role = 'alert']"));
+    }
+
+    public void loginToNetRevealISP(String username, int tries) {
+        boolean success = false;
+        while (!success && tries > 0) {
+            waits.waitForElementVisibility(swaSimulationLoginTextISP);
+            fillIspUsername(username);
+            loginButtonISP.click();
+            waits.waitForElementToBeClickableAndClick(netRevealHyperLinkISP);
+            success = wasLoginSuccessful();
+            tries -= 1;
         }
-        loginButtonISP.click();
-        waits.waitForElementToBeClickableAndClick(netRevealHyperLinkISP);
+        if (!success) {
+            throw new IllegalStateException("Login Failed");
+        }
     }
 }

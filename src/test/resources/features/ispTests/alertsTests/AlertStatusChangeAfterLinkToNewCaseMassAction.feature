@@ -21,7 +21,7 @@ Feature: Change Alert Status - Link To New Case MA - Workflow 15
       | field         | value |
       | Type/Sub-Type | AML   |
     And I am searching for alerts in status "To be Escalated to Case" and assignment "<assignment>" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I link a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
     And I am on Main Menu

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_22_WITH_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_22" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -25,7 +25,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
       | Type/Sub-Type | AML          |
       | Assigned to   | <assignment> |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I link a Card to Alert on Alert Details Page
     And I am getting Card ID from related Card
@@ -36,6 +36,7 @@ Feature: Change Alert Status - Link To Current Case MA - Workflow 22
       | Type/Sub-Type | AML          |
       | Assigned to   | <assignment> |
     And I am searching for all alerts in status "To be Escalated to Case" on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
     And I select alert and choose icon link Alert to current Case (Mass Action)
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that entities that are linked to the selected alert are also linked to the case

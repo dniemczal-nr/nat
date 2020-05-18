@@ -19,7 +19,7 @@ Feature:  Permissions - 076 - Case - Link to a Existing Minor Group Single Actio
     And I am providing and submitting a search criteria on All Cases:
       | field         | value           |
       | Assigned to   | ISP AML Analyst |
-    And I click on first Case Name to see Case Details on all Cases Page
+    And I select the first not locked Case on all Cases Page
     And I click key action type: "Link to an Existing Minor Group" on Case Details Page
     And I link Case to Existing Minor Group (single action) on Case Details Page
     And I navigate to "Entities" tab on Case Details Page

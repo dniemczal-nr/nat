@@ -73,6 +73,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//th[contains(@class,'ASSOCIATED_PARTY_TYPE')]")
     private WebElement associatedPartyTypeColumn;
 
+    @FindBy(xpath = "//tr[contains(@role,'row')][contains(@class,'odd')]")
+    private WebElement firstAssoPartyRow;
+
+    @FindBy(xpath = "//div[contains(text(),'Showing')]")
+    private WebElement endOfAssoPartyTable;
+
     @FindBy(xpath = "//span[contains(text(),'is Related to Customer')]")
     private WebElement typeOfRelationshipHeader;
 
@@ -112,6 +118,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "(//td[contains(@class,\"ID\")])[1]")
     private WebElement firstCustomerId;
 
+    @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@id,'previous')]")
+    private WebElement endOfInteractiveTable;
+
     @FindBy(xpath = "//span[contains(@id,'LinkAnExistingParty')]/img")
     private WebElement linkAnotherAssociatedPartyButton;
 
@@ -132,6 +141,24 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//span[contains(@id,'AddOrUpdate')]")
     private WebElement addOrUpdateButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AlertLinkCustomer')]/img")
+    private WebElement linkCustomerToNewAlertButton;
+
+    @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
+    private WebElement mainActionButton;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstAlertRow;
+
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    private WebElement scoreField;
 
     private String sampleDate = "30/04/2025";
 
@@ -240,7 +267,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]"
                 + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
-        waits.waitForElementToBeClickableAndClick(associatedPartyTypeColumn);
+        waits.waitForElementVisibility(endOfAssoPartyTable);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -302,6 +329,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void getCustomerIdFromFirstAvailableCustomer() {
+        waits.waitForElementVisibility(firstCustomerId);
         String customerId = firstCustomerId.getText();
         scenarioDataContainer.putValue("customerId", customerId);
     }
@@ -309,7 +337,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isSelectedCustomerLinked() {
         String path = "//td[contains(@class,'ID')][contains(text(),'"
                 + scenarioDataContainer.getValue("customerId") + "')]";
-        waits.waitForElementVisibility(getHeader());
+        waits.waitForElementVisibility(endOfInteractiveTable);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -337,7 +365,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isSelectedAssociatedPartyLinked() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("assoPartyName") + "')]";
-        waits.waitForElementVisibility(associatedPartyTypeColumn);
+        waits.waitForElementVisibility(firstAssoPartyRow);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -378,5 +406,37 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String path = "//textarea[contains(@name,'ACTION_COMMENTS')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isRememberedAlertDescriptionPresent() {
+        String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkCustomerToNewAlertButton() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToNewAlertButton);
+    }
+
+    public void clickMainActionButtonWithOption(String option) {
+        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
+        waits.waitForElementToBeClickableAndClick(mainActionButton);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public boolean isRememberedAlertIdPresent() {
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("alertId") + "')]";
+        waits.waitForElementVisibility(firstAlertRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void fillRequiredToCreateNewAlertFields() {
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

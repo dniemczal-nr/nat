@@ -131,6 +131,12 @@ public class GroupWorkStepDefs {
         allCasesPage.clickOnFirstCaseName();
     }
 
+    @When("^I select the first not locked Case on all Cases Page$")
+    public void iSelectTheFirstNotLockedCaseOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectFirstNotLockedCase();
+    }
+
     @Then("^I assert that Case with correct ID is displayed$")
     public void iAmSearchingCaseWithCorrectIDIsDisplayed() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -157,6 +163,13 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectFirstAvailableAlert();
     }
+
+    @When("^I select the first not locked alert on All Alerts Page$")
+    public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlert();
+    }
+
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAlertsInStatusAndTypeOnAllAlertsPage(String status, String type) {
@@ -259,7 +272,7 @@ public class GroupWorkStepDefs {
     public void iAmGettingCardIdFromRelatedCard() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectFirstAvailableCard();
-        alertDetailsManualPage.getCardId();
+        alertDetailsManualPage.getFirstAvailableCardNumberInCardsTab();
     }
 
     @Then("^I assert that Alert status is \"(.*)\"$")
@@ -669,5 +682,487 @@ public class GroupWorkStepDefs {
     public void iSearchCasesAssignedToOnMinorGroupDetailsPage(String assignment) {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.fillSearchCaseAssignToFieldInSubSearcher(assignment);
+    }
+
+    @When("^I am searching for an alert with a remembered id on All Alerts Page$")
+    public void iAmSearchingForAnAlertWithARememberedIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAlertIdFieldWithRememberedValue();
+    }
+
+    @When("^I delete first task assigned to \"(.*)\" using trash icon on Alert Details Page$")
+    public void iDeleteFirstTaskAssignedToUsingTrashIconOnAlertDetailsPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstAvailableTaskAssignToUser(user);
+        alertDetailsManualPage.clickTrashIcon();
+    }
+
+    @Then("^I assert that selected Alert is linked to Task on Alert Details Page$")
+    public void iAssertThatSelectedAlertIsLinkedToTaskOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAlertLinked()).isTrue();
+    }
+
+    @When("^I send Notification to \"(.*)\" on Alert Details Page$")
+    public void iSendNotificationToOnAlertDetailsPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickSendNotificationIcon();
+        alertDetailsManualPage.selectUserToWhomNotificationWillBeSent(user);
+        alertDetailsManualPage.fillNotificationMessage();
+        alertDetailsManualPage.clickSend();
+    }
+
+    @Then("^I assert that Notification is present on Alert Details Page$")
+    public void iAssertThatNotificationIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isNotificationPresent()).isTrue();
+    }
+
+    @When("^I select first alert checkbox on All Alerts Page$")
+    public void iSelectFirstAlertCheckboxOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlertCheckBox();
+    }
+
+    @When("^I send Notification to \"(.*)\" on All Alerts Page \\(Mass Action\\)$")
+    public void iSendNotificationToOnAllAlertsPageMassAction(String user) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickSendNotificationIcon();
+        allAlertsPage.selectUserToWhomNotificationWillBeSent(user);
+        allAlertsPage.fillNotificationMessage();
+        allAlertsPage.clickSend();
+    }
+
+    @When("^I search remembered Alert on All Alerts Page$")
+    public void iSearchRememberedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchRememberedAlert();
+        allAlertsPage.clickSearch();
+    }
+
+    @Then("^I assert that remembered Customer is present on Alert Details Page$")
+    public void iAssertThatRememberedCustomerIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedCustomerPresent()).isTrue();
+    }
+
+    @When("^I select remembered Customer on Alert Details Page$")
+    public void iSelectRememberedCustomerOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRememberedCustomer();
+    }
+
+    @When("^I link Customer To current Alert in Customers tab on Alert Details Page$")
+    public void iLinkCustomerToCurrentAlertInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkCustomerToAlertArrow();
+        alertDetailsManualPage.findCustomerById("%C%");
+        alertDetailsManualPage.getFirstAvailableCustomerName();
+        alertDetailsManualPage.selectFirstAvailableCustomer();
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Entities Tab on Alert Details Page$")
+    public void iNavigateToTabInEntitiesTabOnAlertDetailsPage(String tabName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToSpecifiedTabInEntitiesTab(tabName);
+    }
+
+    @Then("^I assert that remembered Account is present on Alert Details Page$")
+    public void iAssertThatRememberedAccountIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedAccountPresent()).isTrue();
+    }
+
+    @When("^I select remembered Account on Alert Details Page$")
+    public void iSelectRememberedAccountOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRememberedAccount();
+    }
+
+    @When("^I link Account To current Alert in Account tab on Alert Details Page$")
+    public void iLinkAccountToCurrentAlertInAccountTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkAccountToAlertArrow();
+        alertDetailsManualPage.findAccountByName("%A%");
+        alertDetailsManualPage.getFirstAvailableAccountNumber();
+        alertDetailsManualPage.selectFirstAvailableAccount();
+    }
+
+    @Then("^I assert that remembered Card is present on Alert Details Page$")
+    public void iAssertThatRememberedCardIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedCardPresent()).isTrue();
+    }
+
+    @When("^I select remembered Card on Alert Details Page$")
+    public void iSelectRememberedCardOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRememberedCard();
+    }
+
+    @When("^I link Card To current Alert in Card tab on Alert Details Page$")
+    public void iLinkCardToCurrentAlertInCardTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkCardToAlertArrow();
+        alertDetailsManualPage.findCardByName("%C%");
+        alertDetailsManualPage.getFirstAvailableCard();
+        alertDetailsManualPage.selectFirstAvailableCard();
+    }
+
+    @Then("^I assert that remembered Transaction is present on Alert Details Page$")
+    public void iAssertThatRememberedTransactionIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedTransactionPresent()).isTrue();
+    }
+
+    @When("^I select remembered Transaction on Alert Details Page$")
+    public void iSelectRememberedTransactionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRememberedTransaction();
+    }
+
+    @When("^I link Transaction To current Alert in Transactions tab on Alert Details Page$")
+    public void iLinkTransactionToCurrentAlertInTransactionsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkAnotherTransactionToAlertButton();
+        alertDetailsManualPage.fillSearchCardholderNameField("%T%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.chooseFirstCheckbox();
+        alertDetailsManualPage.getFirstTransactionId();
+        alertDetailsManualPage.clickLinkTransactionToCurrentAlertIcon();
+    }
+
+    @When("^I Link Employee To Alert in Employee Section on Alert Details Page$")
+    public void iLinkEmployeeToAlertInEmployeeSectionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkEmployeeButton();
+        alertDetailsManualPage.fillSearchEmployeeIdField("%0%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.getFirstEmployeeName();
+        alertDetailsManualPage.selectFirstSearchedEmployee();
+
+    }
+
+    @Then("^I assert that remembered Employee is present on Alert Details Page$")
+    public void iAssertThatRememberedEmployeeIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedEmployeePresent()).isTrue();
+    }
+
+    @When("^I select first available Employee checkbox on Alert Details Page$")
+    public void iSelectFirstAvailableEmployeeCheckboxOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstCheckbox();
+    }
+
+    @When("^I get first available Employee Name on Alert Details Page$")
+    public void iGetFirstAvailableEmployeeNameOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAvailableEmployeeNam();
+    }
+
+    @When("^I link Employee to new Alert on Alert Details Page \\(mass action\\)$")
+    public void iLinkEmployeeToNewAlertOnAlertDetailsPageMassAction() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkEmployeeToNewAlertIcon();
+        alertDetailsManualPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I select first available Employee on Alert Details Page$")
+    public void iSelectFirstAvailableEmployeeOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstAvailableEmployee();
+    }
+
+    @When("^I link Event To Alert in Entities Section on Alert Details Page$")
+    public void iLinkEventToAlertInEntitiesSectionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkEventToCurrentAlertArrow();
+        alertDetailsManualPage.fillSearchEventIdField("%0%");
+        alertDetailsManualPage.clickSearch();
+    }
+
+    @When("^I link Associated Party To Alert in Associated Party Section on Alert Details Page$")
+    public void iLinkAssociatedPartyToAlertInAssociatedPartySectionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkAssociatedPartyButton();
+        alertDetailsManualPage.fillSearchAssociatedPartyNameField("%A%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.getFirstAssociatedPartyName();
+        alertDetailsManualPage.selectFirstCheckbox();
+        alertDetailsManualPage.clickLinkAssociatedPartyToCurrentAlertIcon();
+    }
+
+    @Then("^I assert that remembered Associated Party is present on Alert Details Page$")
+    public void iAssertThatRememberedAssociatedPartyIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedAssociatedPartyPresent()).isTrue();
+    }
+
+    @When("^I select remembered Associated Party on Alert Details Page$")
+    public void iSelectRememberedAssociatedPartyOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRememberedAssociatedParty();
+    }
+
+    @When("^I get first available Customer Name in Customers Tab on Alert Details Page$")
+    public void iGetFirstAvailableCustomerNameInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAvailableCustomerNameInCustomersTab();
+    }
+
+    @Then("^I assert that remembered Customer is not present in Customers Tab on Alert Details Page$")
+    public void iAssertThatRememberedCustomerIsNotPresentInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedCustomerPresent()).isFalse();
+    }
+
+    @When("^I get first available Account Number in Accounts Tab on Alert Details Page$")
+    public void iGetFirstAvailableAccountIdInAccountsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAvailableAccountNumberInAccountsTab();
+    }
+
+    @When("^I unlink first available record on Alert Details Page$")
+    public void iUnlinkFirstAvailableRecordOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.unlinkFirstAvailableRecord();
+    }
+
+    @Then("^I assert that remembered Account is not present in Accounts Tab on Alert Details Page$")
+    public void iAssertThatRememberedAccountIsNotPresentInAccountsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedAccountPresent()).isFalse();
+    }
+
+    @When("^I get first available Transaction Id in Transactions Tab on Alert Details Page$")
+    public void iGetFirstAvailableTransactionIdInTransactionsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAvailableTransactionNumberInTransactionsTab();
+    }
+
+    @Then("^I assert that remembered Transaction is not present in Transactions Tab on Alert Details Page$")
+    public void iAssertThatRememberedTransactionIsNotPresentInTransactionsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedTransactionPresent()).isFalse();
+    }
+
+    @When("^I get first available Card Number in Cards Tab on Alert Details Page$")
+    public void iGetFirstAvailableCardNumberInCardsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAvailableCardNumberInCardsTab();
+    }
+
+    @Then("^I assert that remembered Card is not present in Cards Tab on Alert Details Page$")
+    public void iAssertThatRememberedCardIsNotPresentInCardsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedCardPresent()).isFalse();
+    }
+
+    @When("^I get first available Employee Name in Employees Tab on Alert Details Page$")
+    public void iGetFirstAvailableEmployeeNameInEmployeesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAvailableEmployeeNameInEmployeesTab();
+    }
+
+    @Then("^I assert that remembered Employee is not present in Employees Tab on Alert Details Page$")
+    public void iAssertThatRememberedEmployeeIsNotPresentInEmployeesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedEmployeePresent()).isFalse();
+    }
+
+    @When("^I get first available Associated Party Name in Associated Parties Tab on Alert Details Page$")
+    public void iGetFirstAvailableAssociatedPartyNameInAssociatedPartiesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAvailableAssociatedPartyNameInAssociatedPartiesTab();
+    }
+
+    @Then("^I assert that remembered Associated Party is not present in Associated Parties Tab on Alert Details Page$")
+    public void iAssertThatRememberedAssociatedPartyIsNotPresentInAssociatedPartiesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedAssociatedPartyPresent()).isFalse();
+    }
+
+    @Then("^I assert that remembered relationship type is present on Alert Details Page$")
+    public void iAssertThatRememberedRelationshipTypeIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedRelationshipTypePresent()).isTrue();
+    }
+
+    @When("^I change relationship type on Alert Details Page$")
+    public void iChangeRelationshipTypeOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.changeRelationshipType();
+    }
+
+    @When("^I make the first not main \"(.*)\" the main one on Alert Details Page$")
+    public void iMakeTheFirstNotMainTheMainOneOnAlertDetailsPage(String entity) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeTheFirstNotMainEntityTheMainOne(entity);
+    }
+
+    @Then("^I assert that standard \"(.*)\" became main on Alert Details Page$")
+    public void iAssertThatStandardBecameMainOnAlertDetailsPage(String entity) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isEntityHasMakeMainCustomerLabel(entity)).isFalse();
+    }
+
+    @When("^I get first attached document name on Alert Details Page$")
+    public void iGetFirstAttachedDocumentNameOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAttachedDocumentName();
+    }
+
+    @When("^I delete first attached document using trash icon on Alert Details Page$")
+    public void iDeleteFirstAttachedDocumentUsingTrashIconOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.deleteFirstAttachedDocumentUsingTrashIcon();
+    }
+
+    @Then("^I assert that remembered document is deleted on Alert Details Page$")
+    public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isFalse();
+    }
+
+    @When("^I attach document on Alert Details Page$")
+    public void iAttachDocumentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAttachFileButton();
+        alertDetailsManualPage.fillRequiredToAttachFileFields();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @Then("^I assert that remembered document is present on Alert Details Page$")
+    public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isTrue();
+    }
+
+    @When("^I assign case to user \"(.*)\" \\(mass action\\) on all Cases Page$")
+    public void iAssignCaseToUserMassActionOnAllCasesPage(String user) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickAssignIcon();
+        allCasesPage.selectGroupToWhomCaseWillBeAssigned(user);
+        allCasesPage.fillCommentField();
+        allCasesPage.clickSave();
+    }
+
+    @Then("^I assert that first Case is assigned to \"(.*)\" on all Cases Page$")
+    public void iAssertThatFirstCaseIsAssignedToOnAllCasesPage(String user) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        assertThat(allCasesPage.isFirstPresentCaseAssignToUser(user)).isTrue();
+    }
+
+    @When("^I select group \"(.*)\" to whom the Case will be assigned on Case Details Page$")
+    public void iSelectGroupToWhomTheCaseWillBeAssignedOnCaseDetailsPage(String user) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectGroupToWhomCaseWillBeAssigned(user);
+    }
+
+    @Then("^I assert that Case status is assigned to \"([^\"]*)\" on Case Details Page$")
+    public void iAssertThatCaseStatusIsAssignedToOnCaseDetailsPage(String user) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCaseAssignToUser(user)).isTrue();
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Content Tab on Case Details Page$")
+    public void iNavigateToTabInContentTabOnCaseDetailsPage(String tabName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.navigateToSpecifiedTabInContentTab(tabName);
+    }
+
+    @When("^I get first attached document name on Case Details Page$")
+    public void iGetFirstAttachedDocumentNameOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getFirstAttachedDocumentName();
+    }
+
+    @When("^I delete first attached document using trash icon on Case Details Page$")
+    public void iDeleteFirstAttachedDocumentUsingTrashIconOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.deleteFirstAttachedDocumentUsingTrashIcon();
+    }
+
+    @Then("^I assert that remembered document is deleted on Case Details Page$")
+    public void iAssertThatRememberedDocumentIsDeletedOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedDocumentPresent()).isFalse();
+    }
+
+    @When("^I get Case Type/Sub-Type on Case Details Page$")
+    public void iGetCaseTypeSubTypeOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getCaseTypeSubType();
+    }
+
+    @When("^I change Case Type on Case Details Page$")
+    public void iChangeCaseTypeOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickChangeCaseTypeButton();
+        caseDetailsPage.fillRequiredToChangeCaseTypeFields();
+        caseDetailsPage.clickContinue();
+        caseDetailsPage.clickSave();
+    }
+
+    @When("^I attach document on Case Details Page$")
+    public void iAttachDocumentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAttachFileButton();
+        caseDetailsPage.fillRequiredToAttachFileFields();
+        caseDetailsPage.clickSave();
+
+    }
+
+    @Then("^I assert that remembered document is present on Case Details Page$")
+    public void iAssertThatRememberedDocumentIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedDocumentPresent()).isTrue();
+    }
+
+    @Then("^I assert that Case has remembered Type/Sub-Type on Case Details Page$")
+    public void iAssertThatCaseHasRememberedTypeSubTypeOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedTypeSubTypePresent()).isTrue();
+    }
+
+    @When("^I make sure that Case has description on all Cases Page$")
+    public void iMakeSureThatCaseHasDescriptionOnAllCasesPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.makeSureThatCaseHasDescription();
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Subjects Tab on Case Details Page$")
+    public void iNavigateToTabInSubjectsTabOnCaseDetailsPage(String tabName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.navigateToSpecifiedTabInSubjectsTab(tabName);
+    }
+
+    @When("^I add personal Associated Party by clicking plus icon on Case Details Page$")
+    public void iAddPersonalAssociatedPartyByClickingPlusIconOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickPlusIconToAddAssociatedParty("Personal");
+        caseDetailsPage.fillRequiredToAddPersonalAssociatedPartyField();
+        caseDetailsPage.clickSubmit();
+    }
+
+    @Then("^I assert that remembered Associated Party is present on Case Details Page$")
+    public void iAssertThatRememberedAssociatedPartyIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedAssociatedPartyPresent()).isTrue();
+    }
+
+    @When("^I add personal Associated Party by clicking people icon in Subjects tab on Case Details Page$")
+    public void iAddPersonalAssociatedPartyByClickingPeopleIconInSubjectsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickPeopleIconToAddAssociatedParty("Personal");
+        caseDetailsPage.fillRequiredToAddPersonalAssociatedPartyField();
+        caseDetailsPage.clickSubmit();
+    }
+
+    @When("^I navigate to \"(.*)\" Tab in Case Details Tab on Case Details Page$")
+    public void iNavigateToTabInCaseDetailsTabOnCaseDetailsPage(String tabName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.navigateToTabInCaseDetailsTab(tabName);
     }
 }
