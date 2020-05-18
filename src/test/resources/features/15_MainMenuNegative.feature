@@ -363,19 +363,25 @@ Feature: 15 Main Menu Negative
     Examples:
       | User Role                              | Menu Item  |
       | System Administration                  | Group Work |
-      | User Administration                    | Group Work |
-      | Administration Role                    | Group Work |
-      | Enterprise Investigation Administrator | Group Work |
-#      | Nordea Local Administrator             | Group Work |
-#      | Command and Control Report Builder     | Group Work |
-#      | Command and Control Administrator      | Group Work |
-#      | Scenario Manager Lists                 | Group Work |
-
       | System Administration                  | My Work    |
+
+      | User Administration                    | Group Work |
       | User Administration                    | My Work    |
+
+      | Administration Role                    | Group Work |
       | Administration Role                    | My Work    |
+
+      | Enterprise Investigation Administrator | Group Work |
       | Enterprise Investigation Administrator | My Work    |
-#      | Nordea Local Administrator             | My Work    |
-#      | Command and Control Report Builder     | My Work    |
-#      | Command and Control Administrator      | My Work    |
-#      | Scenario Manager Lists                 | My Work    |
+
+      | Nordea Local Administrator             | Group Work |
+      | Nordea Local Administrator             | My Work    |
+
+      | Command and Control Report Builder     | Group Work |
+      | Command and Control Report Builder     | My Work    |
+
+      | Command and Control Administrator      | Group Work |
+      | Command and Control Administrator      | My Work    |
+
+      | Scenario Manager Lists                 | Group Work |
+      | Scenario Manager Lists                 | My Work    |

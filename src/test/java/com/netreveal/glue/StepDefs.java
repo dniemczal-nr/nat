@@ -105,6 +105,9 @@ public class StepDefs {
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
         switch (userType) {
+            case "pioz":
+                loginPage.loginToNetReveal("pioz", "password", 3);
+                break;
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
@@ -142,7 +145,9 @@ public class StepDefs {
 
     @When("^I log out")
     public void iLogOut() {
+        Utils utils = new Utils();
         loginPage = mainMenuPage.clickOnLogout();
+        assertThat(utils.isUserLoggedOut()).isTrue();
     }
 
     @When("^I provide following values on Create User screen:$")
@@ -251,9 +256,34 @@ public class StepDefs {
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else {
             mainMenuPage.closeMenu();
-            assertThat((commonNetRevealPage.getFooter().getText()).contains("NRK-HOM"));
+            assertThat(commonNetRevealPage.getFooter().getText()).contains("NRK-HOM");
         }
         assertThat(utils.isElementPresent(commonNetRevealPage.getError())).isFalse();
+    }
+
+    @Then("^I assert that the footer of the page contains: \"(.*)\"$")
+    public void iAssertThatTheFooterOfThePageContains(String footer) {
+        Utils utils = new Utils();
+        if (!footer.equals("")) {
+            await()
+                    .atMost(30, TimeUnit.SECONDS)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(5, TimeUnit.SECONDS)
+                    .until(() -> !commonNetRevealPage.getFooter().getText().isEmpty());
+            assertThat(commonNetRevealPage.getFooter().getText()).contains(footer);
+        } else if (utils.isElementPresent(commonNetRevealPage.getFooter())) {
+            assertThat(commonNetRevealPage.getFooter().getText()).contains(footer);
+        } else {
+            mainMenuPage.closeMenu();
+            assertThat(commonNetRevealPage.getFooter().getText()).contains("NRK-HOM");
+        }
+        assertThat(utils.isElementPresent(commonNetRevealPage.getError())).isFalse();
+    }
+
+    @Then("^I assert that the page contains \"(.*)\" tab$")
+    public void iAssertThatThePageContainsTab(String tabName) {
+        Utils utils = new Utils();
+        utils.isTabVisible(tabName);
     }
 
     @When("^I search for \"(.*)\" using free text search$")
