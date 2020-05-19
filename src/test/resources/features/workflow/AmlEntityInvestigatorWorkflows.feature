@@ -133,6 +133,7 @@ Feature: To check if workflow actions are working correctly for AML Entity Inves
       | From Status  | Escalated                                                      |
       | To Status    | Escalated                                                      |
       | Reason       | Alert must be Reported                                         |
+    And I log out
 
   Scenario: As AML Entity Investigator I want to perform Link alert to existing case action (back to L1) on escalated alerts
     When I click on "Link alert to existing case" action button on Alert Details page
@@ -176,3 +177,4 @@ Feature: To check if workflow actions are working correctly for AML Entity Inves
       | From Status  | Escalated                                                             |
       | To Status    | Escalated                                                             |
       | Reason       | Doubt Present                                                         |
+    And I log out
