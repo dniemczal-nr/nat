@@ -42,9 +42,9 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
 
         WebElement caseNameLink;
         boolean found = false;
-        int i = 0;
+        int i = 1;
 
-        while (!found &&  i < tableRows.size()) {
+        while (!found &&  i <= tableRows.size()) {
             By caseName = By.xpath("(//table[contains(@id, 'SearchDisclosuresResults')]"
                     + "/tbody/tr[not(contains(@id, 'sort'))])[" + i + "]/td[contains(@class, 'caseName')]/a");
             caseNameLink = driver.findElement(caseName);

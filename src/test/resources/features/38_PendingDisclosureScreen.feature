@@ -1,5 +1,6 @@
-#mvn clean verify -Dtags="@38" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@38" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0422
 
+@38
 @Cases
 @EditDisclosureScreen
 @AML
@@ -28,4 +29,5 @@ Feature: 38 Pending Disclosures Screen
     And I select "Disclosure Pending Approval" from Disclosure Status dropdown on Search Disclosures screen
     And I click Search button on Search Disclosures screen
     And I open the first not locked case from the search results list on Search Disclosures screen
+    And I am on Main Menu
     And I log out

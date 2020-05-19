@@ -35,7 +35,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(@class,\"processing\")]")
     private WebElement processing;
 
-    @FindBy(id = "back")
+    @FindBy(xpath = "//img[@alt = 'Back ']")
     private WebElement backButton;
 
     public WebElement getBackButton() {

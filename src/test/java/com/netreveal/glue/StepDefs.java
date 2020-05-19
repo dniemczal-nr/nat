@@ -1854,6 +1854,7 @@ public class StepDefs {
 
     @When("^I open the first not locked case from the search results list on Search Disclosures screen$")
     public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnSearchDisclosuresScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         eimSearchDisclosuresPage.openFirstNotLockedCase();
     }
 }
