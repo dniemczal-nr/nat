@@ -1,13 +1,11 @@
 package com.netreveal.pages;
 
 import com.netreveal.support.EimSearchAccounts;
-import com.netreveal.support.EimSearchTransactions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.accountName;
-import static com.netreveal.support.ScenarioDataContainer.Property.transactionId;
 
 public class EimSearchAccountsPage extends CommonNetRevealPage<EimSearchAccountsPage> {
     @FindBy(xpath = "//span[text()='Search']")

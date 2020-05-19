@@ -1851,4 +1851,9 @@ public class StepDefs {
     public void iClickSearchButtonOnSearchDisclosuresScreen() {
         eimSearchDisclosuresPage.clickSearchButton();
     }
+
+    @When("^I open the first not locked case from the search results list on Search Disclosures screen$")
+    public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnSearchDisclosuresScreen() {
+        eimSearchDisclosuresPage.openFirstNotLockedCase();
+    }
 }
