@@ -49,3 +49,30 @@ Feature: To check if workflow actions are working correctly for AML Alert Analys
       | To Status    | Escalated                      |
       | Reason       | Further investigation required |
     And I log out
+
+  Scenario: As AML Alert Analyst I want to perform Close Alert as Non-Suspicious key action on escalated alerts
+    When I save alert identifier value for opened alert on Alert Details page
+    And I click on "Assign To Me" action button on Alert Details page
+    Then I assert that workflow action is completed successfully on All Alerts page
+    And I assert that status of the alert is "Triage" on Alert Details page
+    When I click on "Close Alert as Non-Suspicious" action button on Alert Details page
+    Then I assert that the screen ID of the page contains: "EIM_SelectReasonAndComment_GetNextAlert"
+    When I select Stay on this alert on Select Reason and Comment page
+    And I enter a comment "@AXAGC-675 AT" and submit on Action Comment section
+    Then I assert that workflow action is completed successfully on All Alerts page
+    And I assert that the screen ID of the page contains: "INS__iAlertDetails_SM_v45"
+    And I assert that status of the alert is "Closed Non Suspicious" on Alert Details page
+    And I assert that Key Actions section has no buttons on Alert Details page
+    When I click on Audit button on Alert Details page
+    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    When I provide and submit a search criteria on Alert Audit Log page:
+      | field                  | value      |
+      | Performed Between From | 01/01/2000 |
+    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Comment      | Close Alert /saved_alert_id/ as Non Suspicious, Comments Entered: @AXAGC-675 AT |
+      | Performed By | AML Analyst_AT                                                                  |
+      | Action       | Close Alert as Non-Suspicious                                                   |
+      | From Status  | Triage                                                                          |
+      | To Status    | Closed Non Suspicious                                                           |
+      | Reason       | Already Investigated                                                            |
+    And I log out
