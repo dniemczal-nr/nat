@@ -939,38 +939,39 @@ public class StepDefs {
         assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
     }
 
-    @When("^I search for \"(.*)\" Name and \"(.*)\" in Search for Users section$")
-    public void iSearchForNameAndInSearchForUsersSection(String userName, String userGroup) {
+    @When("^I search for \"(.*)\" Name and \"(.*)\" in Search for Users section on Manage Subscribers screen$")
+    public void iSearchForNameAndInSearchForUsersSectionOnManageSubscribersScreen(String userName, String userGroup) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         manageSubscribersPage.searchForUser(userName, userGroup);
     }
 
-    @Then("^I see that \"(.*)\" is now visible in Subscribed Queues section$")
-    public void iSeeThatIsNowVisibleInSubscribedQueuesSection(String queueName) {
+    @Then("^I see that \"(.*)\" is now visible in Subscribed Queues section on Manage Subscribers screen$")
+    public void iSeeThatIsNowVisibleInSubscribedQueuesSectionOnManageSubscribersScreen(String queueName) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isTrue();
     }
 
-    @Then("^I see that \"(.*)\" is now visible in Candidate Queues section$")
-    public void iSeeThatIsNowVisibleInCandidateQueuesSection(String queueName) {
+    @Then("^I see that \"(.*)\" is now visible in Candidate Queues section on Manage Subscribers screen$")
+    public void iSeeThatIsNowVisibleInCandidateQueuesSectionOnManageSubscribersScreen(String queueName) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         assertThat(manageSubscribersPage.isQueueInCandidateQueues(queueName)).isTrue();
     }
 
-    @When("^I choose \"(.*)\" from Candidate Queues section and click Subscribe button$")
-    public void iChooseFromCandidateQueuesSectionAndClickSubscribeButton(String queueName) {
+    @When("^I choose \"(.*)\" from Candidate Queues section and click Subscribe button on Manage Subscribers screen$")
+    public void iChooseFromCandidateQueuesSectionAndClickSubscribeButtonOnManageSubscribersScreen(String queueName) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         manageSubscribersPage.subscribeUserToQueue(queueName);
     }
 
-    @When("^I choose \"(.*)\" from Subscribed Queues section and click Unsubscribe button$")
-    public void iChooseFromSubscribedQueuesSectionAndClickUnsubscribeButton(String queueName) {
+    @When("^I choose \"(.*)\" from Subscribed Queues section and click Unsubscribe button on Manage "
+            + "Subscribers screen$")
+    public void iChooseFromSubscribedQueuesSectionAndClickUnsubscribeButtonOnManageSubscribersScreen(String queueName) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         manageSubscribersPage.unsubscribeUserToQueue(queueName);
     }
 
-    @Then("^I make sure \"(.*)\" is not already subscribed$")
-    public void iMakeSureIsNotAlreadySubscribed(String queueName) {
+    @Then("^I make sure \"(.*)\" is not already subscribed on Manage Subscribers screen$")
+    public void iMakeSureIsNotAlreadySubscribedOnManageSubscribersScreen(String queueName) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         if (manageSubscribersPage.isQueueSubscribed(queueName)) {
             manageSubscribersPage.unsubscribeUserToQueue(queueName);
@@ -978,8 +979,8 @@ public class StepDefs {
         assertThat(manageSubscribersPage.isQueueSubscribed(queueName)).isFalse();
     }
 
-    @Then("^I make sure \"(.*)\" is not already unsubscribed$")
-    public void iMakeSureIsNotAlreadyUnsubscribed(String queueName) {
+    @Then("^I make sure \"(.*)\" is not already unsubscribed on Manage Subscribers screen$")
+    public void iMakeSureIsNotAlreadyUnsubscribedOnManageSubscribersScreen(String queueName) {
         manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
         if (manageSubscribersPage.isQueueInCandidateQueues(queueName)) {
             manageSubscribersPage.subscribeUserToQueue(queueName);
