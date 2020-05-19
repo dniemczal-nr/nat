@@ -279,3 +279,20 @@ Feature: 4 Manually create an alert
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+  @4-5
+  @negative
+  Scenario Outline: Logged user with <User Role> cannot manually create alert
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    Then I cannot create an alert because of missing permissions
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role             |
+      | Group CRO Role        |
+      | AML Supervisor        |
+      | AML Read-Only         |
+      | AML Quality Assurance |

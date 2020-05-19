@@ -20,7 +20,6 @@
         <threads>1</threads>
         <tags>~@ignore</tags>
         <customArgLine/>
-
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <info-cukes.version>1.2.5</info-cukes.version>

@@ -1781,4 +1781,41 @@ public class StepDefs {
             allDisclosuresPage.chooseElementFromOrgUnit(orgUnit);
         }
     }
+
+    @Then("^I assert that there are \"(.*)\" browser tabs opened$")
+    public void iAssertThatThereAreBrowserTabsOpened(int numberOfBrowserTabs) {
+        Utils utils = new Utils();
+        assertThat(utils.getNumberOfBrowserTabs()).isEqualTo(numberOfBrowserTabs);
+    }
+
+    @Then("^I assert that the URL of opened browser tab contains \"(.*)\"$")
+    public void iAssertThatTheURLOfOpenedBrowserTabContains(String url) {
+        Utils utils = new Utils();
+        await()
+                .atMost(30, TimeUnit.SECONDS)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(5, TimeUnit.SECONDS)
+                .until(() -> !utils.getListOfUrlOfOpenedBrowserTabs(url).isEmpty());
+        assertThat(utils.getListOfUrlOfOpenedBrowserTabs(url)).isNotEmpty();
+    }
+
+    @Then("^I switch to the NetReveal browser tab$")
+    public void iSwitchToTheNetRevealBrowserTab() {
+        Utils utils = new Utils();
+        utils.clickOnBrowserTabWIthTitle("NORDEA");
+    }
+
+    @Then("^I cannot create a case because of missing permissions$")
+    public void iCannotCreateACaseBecauseOfMissingPermissions() {
+        createCasePage = CreateCasePage.initCreateCasePage();
+        assertThat(createCasePage.getError()).isEqualTo("CFG-42002 - Could not process the workflow action "
+                + "'EIM_CreateCase' due to lack of permissions.");
+    }
+
+    @Then("^I cannot create an alert because of missing permissions$")
+    public void iCannotCreateAnAlertBecauseOfMissingPermissions() {
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
+        assertThat(createAlertPage.getError()).isEqualTo("CFG-42002 - Could not process the workflow action "
+                + "'EIM_CreateAlert' due to lack of permissions.");
+    }
 }

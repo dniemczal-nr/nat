@@ -122,3 +122,20 @@ Feature: 51 Create Case Screen
       | Shared                             |
     And I am on Main Menu
     And I log out
+
+  @51-2
+  @negative
+  Scenario Outline: cannot manually create case
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    Then I cannot create an alert because of missing permissions
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role             |
+      | Group CRO Role        |
+      | AML Supervisor        |
+      | AML Read-Only         |
+      | AML Quality Assurance |

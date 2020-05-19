@@ -536,4 +536,34 @@ public class Utils extends BasePage<Utils> {
         Select dropdown = new Select(webElement);
         return (int) dropdown.getOptions().stream().filter(option -> !option.getText().isEmpty()).count();
     }
+
+    public int getNumberOfBrowserTabs() {
+        return driver.getWindowHandles().size();
+    }
+
+    public List<String> getListOfUrlOfOpenedBrowserTabs(String desiredTitle) {
+        List<String> urls = new ArrayList<>();
+        String url;
+        for (String windowHandle : driver.getWindowHandles()) {
+            driver.switchTo().window(windowHandle);
+            url = driver.getCurrentUrl();
+            System.out.println(url);
+            if(url.contains(desiredTitle)) {
+                urls.add(url);
+            }
+        }
+        return urls;
+    }
+
+    public void clickOnBrowserTabWIthTitle(String title) {
+        String getTitle;
+        for (String windowHandle : driver.getWindowHandles()) {
+            driver.switchTo().window(windowHandle);
+            getTitle = driver.getTitle();
+            System.out.println(getTitle);
+            if(getTitle.contains(title)) {
+                break;
+            }
+        }
+    }
 }
