@@ -87,6 +87,7 @@ public class StepDefs {
     private CreateGroupsPage createGroupsPage;
     private UserGroupDetailsPage userGroupDetailsPage;
     private StandardListsPage standardListsPage;
+    private EimSearchDisclosuresPage eimSearchDisclosuresPage;
     private EimSearchSubjectsPage eimSearchSubjectsPage;
     private EimSearchTransactionsPage eimSearchTransactionsPage;
     private EimSearchAccountsPage eimSearchAccountsPage;
@@ -1838,5 +1839,16 @@ public class StepDefs {
     public void iSeeButtonWithLabel(String label) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.isButtonVisible(label)).isTrue();
+    }
+
+    @When("^I select \"(.*)\" from Disclosure Status dropdown on Search Disclosures screen$")
+    public void iSelectFromDisclosureStatusDropdownOnSearchDisclosuresScreen(String option) {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.selectOptionFromDisclosureStatusDropdown(option);
+    }
+
+    @When("^I click Search button on Search Disclosures screen$")
+    public void iClickSearchButtonOnSearchDisclosuresScreen() {
+        eimSearchDisclosuresPage.clickSearchButton();
     }
 }

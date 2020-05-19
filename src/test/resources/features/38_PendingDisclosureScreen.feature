@@ -5,7 +5,8 @@
 @AML
 @Screens
 @Workflows
-Feature: 37 Edit Disclosure Screen
+
+Feature: 38 Pending Disclosures Screen
 
   @38-1
   @Positive
@@ -24,6 +25,6 @@ Feature: 37 Edit Disclosure Screen
     When I log into NetReveal as "AML Supervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
-    And I provide and submit a search criteria on EIM Search Disclosures screen:
-      | field             | value                       |
-      | Disclosure Status | Disclosure Pending Approval |
+    And I select "Disclosure Pending Approval" from Disclosure Status dropdown on Search Disclosures screen
+    And I click Search button on Search Disclosures screen
+    And I open the first not locked case from the search results list
