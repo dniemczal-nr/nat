@@ -138,7 +138,7 @@ public class MyWorkStepDefs {
     @When("^I open first not locked alert on top 10 list of home page$")
     public void iOpenFirstNotLockedAlertOnTopListOfHomePage() {
         homePage = HomePage.initHomePage();
-        homePage.openFirstAvailableAlertFroTop10();
+        homePage.openFirstAvailableAlertFromTop10();
         assertWithMessage("User been redirected to log in").that(homePage.isNotLoginPage())
                 .isTrue();
     }

@@ -17,7 +17,7 @@ Feature: Alert Workflow - Send Action for Investigation from status Triage
       | Active/Inactive | Active       |
       | Date From       | 01/01/2005   |
       | Status          | <fromStatus> |
-    Then I open first available alert
+    Then I open first available alert on All Alerts Page
     And I save Alert ID from alert details page
     When I select key action "<keyAction>" on Alert Details Page
     And I verify the list of Alert reasons in Alerts Details:

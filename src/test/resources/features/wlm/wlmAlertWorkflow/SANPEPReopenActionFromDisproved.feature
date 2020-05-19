@@ -15,27 +15,26 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Disproved
     Given I open NetReveal Environment
 
   @TC467170
-  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REOPEN; TC-467170 from <INITIAL_STATUS>
+  Scenario Outline: WLM SAN & PEP Alert Workflow Action=REOPEN; TC-467170 from Disproved
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts page:
-      | field           | value            |
-      | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
-      | Alert Source    | Batch            |
-      | Active/Inactive | Inactive         |
-      | Status          | <INITIAL_STATUS> |
-      | Subject         | Customer         |
-    And I open first available alert
-    Then The only Key Action Buttons present and enabled on the Alert Details page are: "<ENABLED_KEY_ACTION>"
-    When I select key action "<ENABLED_KEY_ACTION>" on Alert Details Page
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | <TYPE>     |
+      | Alert Source    | <SOURCE>   |
+      | Active/Inactive | Inactive   |
+      | Status          | Disproved  |
+    And I open first available alert on All Alerts Page
+    Then The only Key Action Buttons present and enabled on the Alert Details page are: "Reopen"
+    When I select key action "Reopen" on Alert Details Page
     And I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Additional Investigation Required |
       | Other                             |
     And I enter a comment "Custom comment for automated tests" and submit on Action Comment section
     Then Success prompt is visible on Any Page
-    And I assert that status of the alert is "<NEW_STATUS>" on WLM Alert Details page
+    And I assert that status of the alert is "Reopened" on WLM Alert Details page
     When I open Alert Management tab on the Alert details screen
     And I verify the following fields are visible in Sanctions & PEP Alert Management Tab:
       | Assigned To     |
@@ -44,36 +43,41 @@ Feature: WLM SAN & PEP Alert Workflow Reopen Action from Disproved
       | Closed on       |
     When I click Audit button on WLM Alert Details Page
     And I provide and submit a search criteria on Alert Audit Log page:
-      | field  | value         |
-      | Action | <USER_ACTION> |
+      | field  | value  |
+      | Action | Reopen |
     Then Subject Alert Audit Log Table shows values as follows in Audit Log:
       | field        | value                             |
-      | Action       | <USER_ACTION>                     |
+      | Action       | Reopen                            |
       | Performed By | <USER_VALUE>                      |
-#      | From Status   | <INITIAL_STATUS>                   |
-      | To Status    | <NEW_STATUS>                      |
+      | To Status    | Reopened                          |
       | Reason       | Additional Investigation Required |
     And I log out
 
     Examples:
-      | USER          | USER_VALUE     | INITIAL_STATUS | USER_ACTION | ENABLED_KEY_ACTION | NEW_STATUS |
-      | wlmsupervisor | wlm supervisor | Disproved      | Reopen      | Reopen             | Reopened   |
+      | USER                    | USER_VALUE                   | TYPE                               | SOURCE    |
+      | eqh_nonmdm_abs_sup      | NonMDM ABS Supervisor        | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_sup  | NonMDM Onboarding Supervisor | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_supervisor   | FinCEN Supervisor            | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_supervisor | RealTime Supervisor          | WLM - Realtime                     | Real Time |
 
   Scenario Outline: Negative Testing - WLM SAN & PEP Alert Workflow Action=REOPEN by other than supervisor users
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
     When I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts page:
-      | field           | value            |
-      | Date From       | 01/10/2009       |
-      | Type/Sub-Type   | Sanctions & PEP  |
-      | Alert Source    | Batch            |
-      | Active/Inactive | Inactive         |
-      | Status          | <INITIAL_STATUS> |
+      | field           | value      |
+      | Date From       | 01/10/2009 |
+      | Type/Sub-Type   | <TYPE>     |
+      | Alert Source    | <SOURCE>   |
+      | Active/Inactive | Inactive   |
+      | Status          | Disproved  |
 #      | Subject         | Customer               |
-    And I open first available alert
+    And I open first available alert on All Alerts Page
     Then The Key Action Buttons not present on the Alert Details page: "Reopen"
 
     Examples:
-      | USER            | INITIAL_STATUS |
-      | wlminvestigator | Disproved      |
+      | USER                      | TYPE                               | SOURCE    |
+      | eqh_nonmdm_abs_inv        | WLM ABS-Customers-Employees-NonMDM | Batch     |
+      | eqh_nonmdm_onboard_inv    | WLM NonMDM-EQH-Network-Onboarding  | Batch     |
+      | eqh_fincen_investigator   | WLM - FinCEN                       | Batch     |
+      | eqh_realtime_investigator | WLM - Realtime                     | Real Time |

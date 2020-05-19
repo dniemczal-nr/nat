@@ -235,7 +235,9 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
     }
 
     public void saveAlertIdValue() {
-        scenarioDataContainer.putValue(alertId, getAlertIdFromHeader());
+        List<String> listOfAlertsIds = new ArrayList<>();
+        listOfAlertsIds.add(getAlertIdFromHeader());
+        scenarioDataContainer.putValue(alertId, listOfAlertsIds);
     }
 
     public String getAlertIdFromHeader() {

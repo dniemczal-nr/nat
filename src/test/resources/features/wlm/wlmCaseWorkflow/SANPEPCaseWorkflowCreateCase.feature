@@ -27,8 +27,8 @@ Feature: WLM SAN & PEP Case Workflow Create Case Action
       | Organization Unit      | AXA-US          |
       | Alternative Identifier | TestingCase     |
     And I provide data and execute Create New Case workflow next Page:
-      | field       | value                         |
-      | Due Date    | 01/10/2022                    |
+      | field    | value      |
+      | Due Date | 01/10/2022 |
     Then Success prompt is visible on Any Page
     And I assert that status of the case is "Under Investigation" on WLM Case Details page
     And I assert that assignee of the case is "<USER_VALUE>" on WLM Case Details page
