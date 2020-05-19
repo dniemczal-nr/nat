@@ -5,10 +5,9 @@
 @WlmSingleAction
 @WlmCaseWorkflow
 @WlmCaseWorkflowCreateCase
-@TC467130
-@8052020
 
-  
+
+@TC467130
 Feature: WLM SAN & PEP Case Workflow Create Case Action
   As a users described in outline
   I want to be able to create case via My Cases --> Create Case

@@ -28,7 +28,7 @@ Feature: WLM SAN & PEP Case Workflow Info Received Action From Awaiting Informat
     And I click Save button on Select Reason and Comment page
     And Success prompt is visible on Any Page
     And I log out
-    Given I log into NetReveal as "<USER>"
+    And I log into NetReveal as "<USER>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases page:

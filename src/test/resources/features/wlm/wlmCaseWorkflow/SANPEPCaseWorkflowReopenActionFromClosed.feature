@@ -1,11 +1,10 @@
 #mvn clean verify -Dtags="@WlmCaseWorkflow" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealAxaUs
-#@Wlm
-#@WlmSingleAction
-#@WlmCaseWorkflow
-#@WlmCaseWorkflowReopenActionFromClosed
-@8052020
+@NetRevealAxaUs
+@Wlm
+@WlmSingleAction
+@WlmCaseWorkflow
+@WlmCaseWorkflowReopenActionFromClosed
 
 @TC467137
 Feature: WLM SAN & PEP Case Workflow Reopen Action From Closed
@@ -28,7 +27,7 @@ Feature: WLM SAN & PEP Case Workflow Reopen Action From Closed
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
       | Additional Information Received From Other Source |
       | Additional Information Received From Business     |
-      | Additional Alert                                  |
+      | Additional alert                                  |
       | Other                                             |
     And I log out
 
@@ -55,7 +54,7 @@ Feature: WLM SAN & PEP Case Workflow Reopen Action From Closed
       | Status    | Closed |
     And I select first case link on All Cases page
     And I select key action "Re-Open" on WLM Case Details Page
-    When I select Reason "Additional Alert" and default Comment on Select Reason and Comment page
+    When I select Reason "Additional  alert" and default Comment on Select Reason and Comment page
     And I click Save button on Select Reason and Comment page
     Then Success prompt is visible on Any Page
     And I assert that status of the case is "Under Investigation" on WLM Case Details page
@@ -70,7 +69,7 @@ Feature: WLM SAN & PEP Case Workflow Reopen Action From Closed
       | Performed By | <USER_VALUE>        |
       | From Status  | Closed             |
       | To Status    | Under Investigation |
-      | Reason       | Additional Alert    |
+      | Reason       | Additional alert    |
     And I log out
 
     Examples:

@@ -5,7 +5,6 @@
 @WlmSingleAction
 @WlmCaseWorkflow
 @WlmCaseWorkflowRequestInfoActionFromUnderInvestigation
-@8052020
 
 @TC467133
 Feature: WLM SAN & PEP Case Workflow Request Info Action From Under Investigation
