@@ -100,7 +100,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//textarea[contains(@id,'AddNoteText')]")
     private WebElement noteTextField;
 
-    @FindBy(xpath = "//span[contains(@id,'Customer')][contains(text(),'Save')]")
+    @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//img[contains(@alt,'Link another Customer')]")
@@ -149,7 +149,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     private WebElement mainActionButton;
 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
-    private WebElement firstAlertRow;
+    private WebElement firstEntityRow;
 
     @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
     private WebElement descriptionField;
@@ -159,6 +159,15 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
     private WebElement scoreField;
+
+    @FindBy(xpath = "//span[contains(@id,'AddCase')]/img")
+    private WebElement linkCustomerToNewCaseButton;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
 
     private String sampleDate = "30/04/2025";
 
@@ -427,7 +436,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isRememberedAlertIdPresent() {
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
-        waits.waitForElementVisibility(firstAlertRow);
+        waits.waitForElementVisibility(firstEntityRow);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -438,5 +447,35 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public boolean isRememberedCaseNamePresent() {
+        String displayedCaseName = scenarioDataContainer.getValue("caseName").substring(0,25);
+        String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'"
+                + displayedCaseName + "')]";
+        waits.waitForElementVisibility(firstEntityRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectRememberedCase() {
+        String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("caseName") + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickLinkCustomerToNewCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToNewCaseButton);
+    }
+
+    public void fillRequiredToCreateNewCaseFields() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("caseName", sampleText);
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.sendKeys(sampleText);
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
     }
 }

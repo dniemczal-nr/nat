@@ -13,7 +13,7 @@ Feature: Permissions - 072 - Case - Remove Document
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I select the first not locked Case on all Cases Page
+    And I select the first not locked Case on All Cases Page
     And I navigate to "Content" tab on Case Details Page
     And I navigate to "Attached Files" Tab in Content Tab on Case Details Page
     And I get first attached document name on Case Details Page

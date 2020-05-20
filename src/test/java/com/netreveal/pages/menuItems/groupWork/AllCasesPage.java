@@ -290,7 +290,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
         String path = "//table/tbody/tr[1]/td[6][contains(text(),'" + user + "')]";
         waits.waitForElementVisibility(firstCaseRow);
-        System.out.println("RRR: " + path);
         return utils.isElementPresent(By.xpath(path));
     }
 }

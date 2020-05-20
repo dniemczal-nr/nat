@@ -197,7 +197,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.sendKeys(sampleText);

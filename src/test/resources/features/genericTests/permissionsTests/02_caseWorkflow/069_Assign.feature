@@ -14,8 +14,8 @@ Feature:  Permissions - 069 - Case - Assign (Mass Action)
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select first available Case checkbox on all Cases Page
-    And I assign case to user "<user>" (mass action) on all Cases Page
-    Then I assert that first Case is assigned to "<user>" on all Cases Page
+    And I assign case to user "<user>" (mass action) on All Cases Page
+    Then I assert that first Case is assigned to "<user>" on All Cases Page
 
     Examples:
       | user  |

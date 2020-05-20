@@ -131,14 +131,14 @@ public class GroupWorkStepDefs {
         allCasesPage.clickOnFirstCaseName();
     }
 
-    @When("^I select the first not locked Case on all Cases Page$")
+    @When("^I select the first not locked Case on All Cases Page$")
     public void iSelectTheFirstNotLockedCaseOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstNotLockedCase();
     }
 
-    @Then("^I assert that Case with correct ID is displayed$")
-    public void iAmSearchingCaseWithCorrectIDIsDisplayed() {
+    @Then("^I assert that Case with correct ID is displayed on All Cases Page$")
+    public void iAmSearchingCaseWithCorrectIDIsDisplayedOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         assertThat(allCasesPage.isAppropriateCaseIdPresent()).isTrue();
     }
@@ -169,7 +169,6 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlert();
     }
-
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAlertsInStatusAndTypeOnAllAlertsPage(String status, String type) {
@@ -1039,7 +1038,7 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isTrue();
     }
 
-    @When("^I assign case to user \"(.*)\" \\(mass action\\) on all Cases Page$")
+    @When("^I assign case to user \"(.*)\" \\(mass action\\) on All Cases Page$")
     public void iAssignCaseToUserMassActionOnAllCasesPage(String user) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickAssignIcon();
@@ -1048,7 +1047,7 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSave();
     }
 
-    @Then("^I assert that first Case is assigned to \"(.*)\" on all Cases Page$")
+    @Then("^I assert that first Case is assigned to \"(.*)\" on All Cases Page$")
     public void iAssertThatFirstCaseIsAssignedToOnAllCasesPage(String user) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         assertThat(allCasesPage.isFirstPresentCaseAssignToUser(user)).isTrue();
@@ -1111,7 +1110,6 @@ public class GroupWorkStepDefs {
         caseDetailsPage.clickAttachFileButton();
         caseDetailsPage.fillRequiredToAttachFileFields();
         caseDetailsPage.clickSave();
-
     }
 
     @Then("^I assert that remembered document is present on Case Details Page$")

@@ -18,7 +18,7 @@ Feature: Change Case Status - Reopen KA - Workflow 10
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for Cases in status "<status>" and assignment "<assignment>" on All Cases Page
-    And I select the first not locked Case on all Cases Page
+    And I select the first not locked Case on All Cases Page
     And I click key action type: "Reopen" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Under Investigation" on Case Details Page
@@ -54,7 +54,7 @@ Feature: Change Case Status - Reopen KA - Workflow 10
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "<status>" on All Cases Page
-    And I select the first not locked Case on all Cases Page
+    And I select the first not locked Case on All Cases Page
     Then I am not able to select key action type: "Reopen" on Case Details Page
 
     Examples:

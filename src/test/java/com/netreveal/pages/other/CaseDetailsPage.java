@@ -151,10 +151,28 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement plusIconArrow;
 
     @FindBy(xpath = "//a[contains(@id,'LinkAssocPartyButton')]/img")
-    private WebElement peopleIconArrow;
+    private WebElement peopleIconAddAssoPartyArrow;
 
     @FindBy(xpath = "//input[contains(@name,'LASTNAME')]")
     private WebElement associatedPartyLastNameField;
+
+    @FindBy(xpath = "//a[contains(@title,'Link Customer To Case')]/span/img")
+    private WebElement linkCustomerToCaseArrow;
+
+    @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
+    private WebElement customerIdField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]")
+    private WebElement firstAvailableToSelectCustomer;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstEntitiesRow;
+
+    @FindBy(xpath = "//span[contains(@id,'_LinkCustomerButton')]/img")
+    private WebElement peopleIconLinkCustomer;
+
+    @FindBy(xpath = "//input[contains(@id,'CaseName')]")
+    private WebElement caseNameField;
 
     private String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -461,12 +479,56 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickPeopleIconToAddAssociatedParty(String option) {
         String path = "//span[contains(@id,'LinkAssocPartyButton')][contains(text(),'" + option + "')]";
-        waits.waitForElementToBeClickableAndClick(peopleIconArrow);
+        waits.waitForElementToBeClickableAndClick(peopleIconAddAssoPartyArrow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public void navigateToTabInCaseDetailsTab(String tabName) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickLinkCustomerToCaseArrow() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToCaseArrow);
+    }
+
+    public void findCustomerById(String customerId) {
+        waits.waitForElementVisibility(customerIdField);
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        searchButton.click();
+    }
+
+    public void getFirstAvailableCustomerName() {
+        String firstCustomerName = firstAvailableToSelectCustomer.getText();
+        String customerName = firstCustomerName.substring(7);
+        scenarioDataContainer.putValue("customerName", customerName);
+    }
+
+    public void selectFirstAvailableCustomer() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+    }
+
+    public boolean isRememberedCustomerPresent() {
+        String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("customerName") + "')]";
+        waits.waitForElementVisibility(firstEntitiesRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectRememberedCustomer() {
+        String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("customerName") + "')]";
+        waits.waitForElementVisibility(firstEntitiesRow);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickPeopleIconToLinkCustomer() {
+        waits.waitForElementToBeClickableAndClick(peopleIconLinkCustomer);
+    }
+
+    public void getCaseName() {
+        waits.waitForElementVisibility(caseNameField);
+        scenarioDataContainer.putValue("caseName", caseNameField.getAttribute("value"));
     }
 }

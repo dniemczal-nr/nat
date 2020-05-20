@@ -13,7 +13,7 @@ Feature: Permissions - 082 - Case - Add Associated Party
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I select the first not locked Case on all Cases Page
+    And I select the first not locked Case on All Cases Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
     And I add personal Associated Party by clicking plus icon on Case Details Page

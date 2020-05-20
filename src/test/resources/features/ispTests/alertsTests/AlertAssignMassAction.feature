@@ -23,8 +23,8 @@ Feature: Change Alert Status - Assign MA - Workflow 07
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
-    And I select first alert and choose icon Assign (Mass Action) in Open AML Alerts Tab
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select first alert and choose icon Assign (Mass Action) in Open AML Alerts Tab on Alert Details Page
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert is assigned to "admin lastname" in Open AML Alerts Tab
 
@@ -45,7 +45,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
       | Alert Source  | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select first alert and choose icon Assign (Mass Action) on All Alerts Page
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert is assigned to "admin lastname" in Open AML Alerts Tab
     When I am on Main Menu
@@ -55,7 +55,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
       | Alert Source  | SM    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select first alert and choose icon Assign (Mass Action) on All Alerts Page
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that first Alert is assigned to user "admin lastname" on All Alerts Page
 
@@ -76,10 +76,10 @@ Feature: Change Alert Status - Assign MA - Workflow 07
       | Alert Source  | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select first alert and choose icon Assign (Mass Action) on All Alerts Page
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     And I select the first not locked alert on All Alerts Page
-    Then I assert that Alert is assigned to "admin lastname"
+    Then I assert that Alert is assigned to "admin lastname" on All Alerts Page
     Then I assert that Alert status is "Assigned"
 
     Examples:

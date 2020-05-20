@@ -863,4 +863,55 @@ public class BackOfficeStepDefs {
         associatedPartiesPage.clickLinkAssociatedPartyToNewAlertIcon();
         associatedPartiesPage.fillRequiredToCreateNewAlertFields();
     }
+
+    @Then("^I assert that Case with remembered Name is present on Customer Details Page$")
+    public void iAssertThatCaseWithRememberedNameIsPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isRememberedCaseNamePresent()).isTrue();
+    }
+
+    @When("^I select remembered Case on Customer Details Page$")
+    public void iSelectRememberedCaseOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.selectRememberedCase();
+    }
+
+    @When("^I link Customer To new Case in Cases tab on Customer Details Page$")
+    public void iLinkCustomerToNewCaseInCasesTabOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickLinkCustomerToNewCaseButton();
+        customerDetailsPage.fillRequiredToCreateNewCaseFields();
+        customerDetailsPage.clickContinue();
+        customerDetailsPage.clickSave();
+    }
+
+    @When("^I link Customer To new Case on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToNewCaseOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToNewCaseIcon();
+        customersPage.fillRequiredToCreateNewCaseFields();
+        customersPage.clickContinue();
+        customersPage.clickSave();
+    }
+
+    @When("^I link Customer to new Case on Customer Details Page$")
+    public void iLinkCustomerToNewCaseOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickMainActionButtonWithOption("Link to New Case");
+        customerDetailsPage.fillRequiredToCreateNewCaseFields();
+        customerDetailsPage.clickContinue();
+        customerDetailsPage.clickSave();
+    }
+
+    @When("^I link Customer To current Case on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToCurrentCaseOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToCurrentCaseIcon();
+    }
+
+    @When("^I link Customer to current Case on Customer Details Page$")
+    public void iLinkCustomerToCurrentCaseOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+    }
 }

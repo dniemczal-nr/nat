@@ -41,8 +41,8 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isCorrectButtonPresent(action)).isFalse();
     }
 
-    @When("^I am getting Case ID from main content$")
-    public void iAmGettingCaseIdFromMainContent() {
+    @When("^I am getting Case ID from main content on Case Details Page$")
+    public void iAmGettingCaseIdFromMainContentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getCaseIdFromMainContent();
     }
@@ -147,5 +147,41 @@ public class CaseStepDefs {
     public void iClickKeyActionTypeOnCaseDetailsPage(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectCaseAction(action);
+    }
+
+    @When("^I link Customer To current Case in Customers tab on Case Details Page$")
+    public void iLinkCustomerToCurrentCaseInCustomersTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkCustomerToCaseArrow();
+        caseDetailsPage.findCustomerById("%C%");
+        caseDetailsPage.getFirstAvailableCustomerName();
+        caseDetailsPage.selectFirstAvailableCustomer();
+    }
+
+    @Then("^I assert that remembered Customer is present on Case Details Page$")
+    public void iAssertThatRememberedCustomerIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedCustomerPresent()).isTrue();
+    }
+
+    @When("^I select remembered Customer on Case Details Page$")
+    public void iSelectRememberedCustomerOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectRememberedCustomer();
+    }
+
+    @When("^I link Customer To current Case by clicking people icon in Subjects tab on Case Details Page$")
+    public void iLinkCustomerToCurrentCaseByClickingPeopleIconInSubjectsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickPeopleIconToLinkCustomer();
+        caseDetailsPage.findCustomerById("%C%");
+        caseDetailsPage.getFirstAvailableCustomerName();
+        caseDetailsPage.selectFirstAvailableCustomer();
+    }
+
+    @When("^I am getting Case Name on Case Details Page$")
+    public void iAmGettingCaseNameOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getCaseName();
     }
 }

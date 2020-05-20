@@ -60,7 +60,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//table[contains(@id,'CustomerAlerts_AMLOpen')]")
     private WebElement openAmlAlertTable;
 
-    @FindBy(xpath = "(//td[contains(@class,' CUSTOMER_NAME')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
     @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
@@ -71,6 +71,18 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(xpath = "//span[contains(@id,'LinkToCurrentAlert')]/img")
     private WebElement linkCustomerToCurrentAlertIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateCase')]/img")
+    private WebElement linkCustomerToNewCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img")
+    private WebElement linkCustomerToCurrentCaseIcon;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
@@ -183,5 +195,29 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void clickLinkCustomerToCurrentAlertIcon() {
         waits.waitForElementToBeClickableAndClick(linkCustomerToCurrentAlertIcon);
+    }
+
+    public void clickLinkCustomerToNewCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToNewCaseIcon);
+    }
+
+    public void fillRequiredToCreateNewCaseFields() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("caseName", sampleText);
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.sendKeys(sampleText);
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickLinkCustomerToCurrentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToCurrentCaseIcon);
     }
 }

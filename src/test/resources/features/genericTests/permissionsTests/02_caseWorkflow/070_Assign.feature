@@ -13,7 +13,7 @@ Feature:  Permissions - 070 - Case - Assign (Single Action)
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I select the first not locked Case on all Cases Page
+    And I select the first not locked Case on All Cases Page
     And I click key action type: "Assign" on Case Details Page
     And I select group "<user>" to whom the Case will be assigned on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
