@@ -1,4 +1,4 @@
-##mvn clean verify -Dtags="@36" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@36" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #
 #@Cases
 #@CreateDisclosureScreen

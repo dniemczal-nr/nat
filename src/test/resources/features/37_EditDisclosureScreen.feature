@@ -22,14 +22,14 @@
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
 #    And I open menu item: "Group Work->All Disclosures"
-##    And I provide and submit a search criteria on EIM Search Disclosures screen:
-##      | field             | value    |
-##      | Disclosure Status | <Status> |
-##    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
+#    And I provide and submit a search criteria on EIM Search Disclosures screen:
+#      | field             | value    |
+#      | Disclosure Status | <Status> |
+#    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
 #    And I click on link with text: "Content"
 #    And I click on link with text: "Disclosures"
-##    And I start to edit first disclosure in case on Case Details screen
-##    And I edit disclosure with following values on Disclosure Narrative screen
+#    And I start to edit first disclosure in case on Case Details screen
+#    And I edit disclosure with following values on Disclosure Narrative screen
 #      | field                     | value                     |
 #      | Script                    | Case Narrative            |
 #      | Explanation / Description | 37-1 <User Role> <Status> |
@@ -55,8 +55,8 @@
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
 #    And I open menu item: "My Work->My Pending Disclosures"
-##    And I start editing the first not locked disclosure My Pending Disclosures screen
-##    And I edit disclosure with following values on Disclosure Narrative screen
+#    And I start editing the first not locked disclosure My Pending Disclosures screen
+#    And I edit disclosure with following values on Disclosure Narrative screen
 #      | field                     | value          |
 #      | Script                    | Case Narrative |
 #      | Explanation / Description | 37-2 Test      |
@@ -90,12 +90,12 @@
 #      | Explanation / Description | AutoTestDisclosure[37-3] |
 #    And I click on link with text: "Content"
 #    And I click on link with text: "Disclosures"
-##    And I save first editable disclosure id on Case Details screen
-##    And I start to edit first disclosure in case on Case Details screen
-##    And I click "Delete Disclosure" on key action section on Edit Disclosure screen
-##    Then I can see that disclosure with saved id is in status "Disclosure Deleted" on Case Details screen
-##    And I can see that disclosure with saved id status changed in DB to "Disclosure Deleted"
-##    And I can see that disclosure with saved id is suppressed from case in DB
+#    And I save first editable disclosure id on Case Details screen
+#    And I start to edit first disclosure in case on Case Details screen
+#    And I click "Delete Disclosure" on key action section on Edit Disclosure screen
+#    Then I can see that disclosure with saved id is in status "Disclosure Deleted" on Case Details screen
+#    And I can see that disclosure with saved id status changed in DB to "Disclosure Deleted"
+#    And I can see that disclosure with saved id is suppressed from case in DB
 #
 #
 #    Examples:
@@ -118,14 +118,14 @@
 #    When I log into NetReveal as "admin"
 #    And I am on Main Menu
 #    And I open menu item: "Group Work->All Disclosures"
-##    And I provide and submit a search criteria on EIM Search Disclosures screen:
-##      | field             | value    |
-##      | Disclosure Status | <Status> |
-##    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
+#    And I provide and submit a search criteria on EIM Search Disclosures screen:
+#      | field             | value    |
+#      | Disclosure Status | <Status> |
+#    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
 #    And I click on link with text: "Content"
 #    And I click on link with text: "Disclosures"
-##    And I start to edit first disclosure in case on Case Details screen
-##    And I cannot see "<string>" button in Key Actions section on Edit Disclosure screen
+#    And I start to edit first disclosure in case on Case Details screen
+#    And I cannot see "<string>" button in Key Actions section on Edit Disclosure screen
 #    Examples:
 #      | Status                      |
 #      | Disclosure Pending Approval |
