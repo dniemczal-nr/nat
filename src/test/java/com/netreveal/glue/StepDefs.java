@@ -696,6 +696,15 @@ public class StepDefs {
                 .isEqualTo(wlmAlertDetailsPage.getAlertIdFromHeader());
     }
 
+
+    @Then("^I assert that saved status value is same as opened alert on WLM Alert Details page$")
+    public void iAssertThatSavedStatusValueIsSameAsOpenedAlertOnWlmAlertDetailsPage() throws Exception {
+        wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
+        assertThat(wlmAlertDetailsPage.getStatusValueFromContainer())
+                .isEqualTo(wlmAlertDetailsPage.getStatusOfAlert());
+    }
+
+
     @Then("^I assert that \"(.*)\" button is on WLM Alert Details page$")
     public void iAssertThatButtonIsOnWlmAlertDetailsPage(String buttonName) {
         wlmAlertDetailsPage = WlmAlertDetailsPage.initWlmAlertDetailsPage();
@@ -1180,6 +1189,12 @@ public class StepDefs {
     public void iAssertThatCompareButtonIsVisibleOnHomePage() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isCompareButtonVisible()).isTrue();
+    }
+
+    @Then("^I assert that Compare button is not visible on Home page$")
+    public void iAssertThatCompareButtonIsVisibleOnHomePage() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isCompareButtonVisible()).isFalse();
     }
 
     @When("^I hover mouse over available Key Actions area on Case Details page$")
