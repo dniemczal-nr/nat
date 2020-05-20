@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
     @FindBy(xpath = "//input[contains(@id, 'MyCases_NAME')]")
     private WebElement caseNameInput;
@@ -17,6 +19,15 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
 
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
     private WebElement orgUnitDropdown;
+
+    @FindBy(xpath = "//table[contains(@id,\"interactiveListTable\")]/tbody")
+    private WebElement casesTable;
+
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_previous\")]")
+    private WebElement previousPage;
+
+    @FindBy(xpath = "//a[contains(@id,\"interactiveListTable_next\")]")
+    private WebElement nextPage;
 
     public static MyActiveCasesPage initMyActiveCasesPage() {
         return new MyActiveCasesPage().get();
@@ -44,5 +55,39 @@ public class MyActiveCasesPage extends CommonNetRevealPage<MyActiveCasesPage> {
             maximiseButton.click();
         }
         waits.waitForElementToBeClickable(orgUnitDropdown);
+    }
+
+    private boolean isCaseUnlocked(WebElement row) {
+        return row.findElements(By.xpath(".//td[2]//img")).isEmpty();
+    }
+
+    private void findUnlockedCase() {
+        List<WebElement> tableRows = casesTable.findElements(By.xpath(".//tr"));
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (isCaseUnlocked(tableRows.get(i))) {
+                tableRows.get(i).findElement(By.xpath(".//td[3]/a")).click();
+                break;
+            }
+            if (i == tableRows.size() - 1) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+                tableRows = casesTable.findElements(By.xpath(".//tr"));
+                i = 0;
+            }
+        }
+    }
+
+    public void openUnlockedCaseFromMyCasesScreen() {
+        utils.waitForTableProcessingToFinish();
+        boolean found = false;
+        while (!found) {
+            findUnlockedCase();
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM:\")]"));
+            if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
+                driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+            } else {
+                found = true;
+            }
+        }
     }
 }

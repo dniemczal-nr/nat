@@ -126,7 +126,7 @@ Feature: 51 Create Case Screen
   @51-2
   @negative
   @EBE000320-1549
-  Scenario Outline: cannot manually create case
+  Scenario Outline: 51-2 User logged with <User Role> cannot manually create case
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -140,3 +140,24 @@ Feature: 51 Create Case Screen
       | AML Supervisor        |
       | AML Read-Only         |
       | AML Quality Assurance |
+
+  @51-3
+  @negative
+  @EBE000320-1549
+  Scenario Outline: 51-3 User logged with <User Role> can manually create case
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    Then I create a new case with the following data:
+      | field             | value                     |
+      | Name              | AmlInvCreateCase          |
+      | Description       | AmlInvCreateCase          |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank - Denmark     |
+    Then I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role        |
+      | AML Investigator |

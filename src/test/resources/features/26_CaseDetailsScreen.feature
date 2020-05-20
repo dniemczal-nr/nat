@@ -233,3 +233,60 @@ Feature: 26 Case Details Screen
     Examples:
       | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
       | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
+
+  @ignore
+  @26-7
+  Scenario Outline: 26-7 Verify that user logged with <User Role> role can access Case Details screen from My Active Cases screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field         | value                     |
+      | Type/Sub-Type | AML - Suspicious Activity |
+    And I open the first not locked case from the search results list on All Cases screen
+    And In Key Actions section I click on "Assign" button on Case Details screen
+    And I search for "<User Name>" Name in Find User section on EIM Search User screen
+    And I click on link with text: "<User Name>"
+    And I populate mandatory fields on Action Comment Section and click Save button
+    Then I assert that Case is assigned to "<User Name>" on Case Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "<User Role>"
+    And I open menu item: "My Work->My Cases->My Active Cases"
+    And I provide and submit a search criteria on My Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2018 |
+    And I open the first not locked case from the search results list on All Cases screen
+    Then I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role             | User Name |
+      | Group CRO Role        |           |
+      | AML Supervisor        |           |
+      | AML Read-Only         |           |
+      | AML Quality Assurance |           |
+      | AML Investigator      |           |
+
+  @ignore
+  @26-8
+  Scenario Outline: 26-8 Verify that user logged with <User Role> role can access Case Details screen from All Cases screen
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field         | value                     |
+      | Type/Sub-Type | AML - Suspicious Activity |
+    And I open the first not locked case from the search results list on All Cases screen
+    Then I do not see any error or warning message
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | User Role             |
+      | Group CRO Role        |
+      | AML Supervisor        |
+      | AML Read-Only         |
+      | AML Quality Assurance |
+      | AML Investigator      |

@@ -370,4 +370,34 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         }
         waits.waitForElementToBeClickable(orgUnitDropdown);
     }
+
+    private void findUnlockedAlert() {
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        for (int i = 0; i < tableRows.size(); i++) {
+            if (isAlertUnlocked(tableRows.get(i))) {
+                tableRows.get(i).findElement(By.xpath(".//td[3]/a")).click();
+                break;
+            }
+            if (i == tableRows.size() - 1) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
+            }
+        }
+    }
+
+    public void openUnlockedAlertFromMyAlertsScreen() {
+        utils.waitForTableProcessingToFinish();
+        boolean found = false;
+        while (!found) {
+            findUnlockedAlert();
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), \"EIM:\")]"));
+            if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
+                driver.findElement(By.xpath("//img[contains(@src, \"back.png\")]")).click();
+            } else {
+                found = true;
+            }
+        }
+    }
 }

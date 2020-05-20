@@ -1152,12 +1152,13 @@ public class StepDefs {
 
     @When("^I open the first not locked case from the search results list on All Cases screen$")
     public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnAllCasesScreen() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.openUnlockedCaseFromAllCasesScreen();
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
     }
 
-    @Then("^I assert that Case is assigned to \"(.*)\"$")
-    public void iAssertThatCaseIsAssignedTo(String userName) {
+    @Then("^I assert that Case is assigned to \"(.*)\" on Case Details screen$")
+    public void iAssertThatCaseIsAssignedToOnCaseDetailsScreen(String userName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getAssignedToValue()).isEqualTo(userName);
     }
@@ -1863,5 +1864,32 @@ public class StepDefs {
         createAlertPage = CreateAlertPage.initCreateAlertPage();
         assertThat(createAlertPage.getError()).isEqualTo("CFG-42002 - Could not process the workflow action "
                 + "'EIM_CreateAlert' due to lack of permissions.");
+    }
+
+    @When("^I open the first not locked case from the search results list on My Cases screen$")
+    public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnMyCasesScreen() {
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        myActiveCasesPage.openUnlockedCaseFromMyCasesScreen();
+    }
+
+    @When("^I open the first not locked case from the search results list on My Alerts screen$")
+    public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnMyAlertsScreen() {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.openUnlockedAlertFromMyAlertsScreen();
+    }
+
+    @Then("^I do not see any error or warning message$")
+    public void iDoNotSeeAnyErrorOrWarningMessage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
+    }
+
+    @When("^I provide and submit a search criteria on My Cases screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnMyCasesScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setMyAlerts(list);
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.fillSearchMyAlertsFields(simpleSupport.getMyAlerts());
     }
 }
