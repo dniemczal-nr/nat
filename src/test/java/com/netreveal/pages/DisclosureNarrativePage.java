@@ -1,6 +1,6 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.CreateDisclosure;
+import com.netreveal.support.CreateOrEditDisclosure;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -9,7 +9,7 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class CreateDisclosurePage extends CommonNetRevealPage<CreateDisclosurePage> {
+public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarrativePage> {
     @FindBy(xpath = "//select[contains(@id, 'SCRIPT')]")
     private WebElement editScript;
 
@@ -22,15 +22,15 @@ public class CreateDisclosurePage extends CommonNetRevealPage<CreateDisclosurePa
     @FindBy(xpath = "//span[text()='Cancel']")
     private WebElement cancelButton;
 
-    public static CreateDisclosurePage initCreateDisclosurePage() {
-        return new CreateDisclosurePage().get();
+    public static DisclosureNarrativePage initCreateDisclosurePage() {
+        return new DisclosureNarrativePage().get();
     }
 
-    public void createDisclosure(CreateDisclosure createDisclosure) {
+    public void createOrEditDisclosure(CreateOrEditDisclosure createOrEditDisclosure) {
         waits.waitForElementToBeClickable(editScript);
-        utils.selectElementByVisibleText(editScript, createDisclosure.getScript());
+        utils.selectElementByVisibleText(editScript, createOrEditDisclosure.getScript());
         editExplanation.clear();
-        editExplanation.sendKeys(createDisclosure.getDescription());
+        editExplanation.sendKeys(createOrEditDisclosure.getDescription());
         saveButton.click();
     }
 
@@ -55,4 +55,5 @@ public class CreateDisclosurePage extends CommonNetRevealPage<CreateDisclosurePa
     public boolean isExplanationTextAreaVisible() {
         return utils.isElementPresent(editExplanation);
     }
+
 }

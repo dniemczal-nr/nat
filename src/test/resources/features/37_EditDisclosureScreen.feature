@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@36" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@37" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Cases
 @EditDisclosureScreen
@@ -6,7 +6,6 @@
 @Screens
 @Workflows
 Feature: 37 Edit Disclosure Screen
-
 
   @37-1
   @Positive
@@ -125,7 +124,7 @@ Feature: 37 Edit Disclosure Screen
     And I click on link with text: "Content"
     And I click on link with text: "Disclosures"
     And I start to edit first disclosure in case on Case Details screen
-    And I cannot see "<string>" button in Key Actions section on Edit Disclosure screen
+    And I cannot see "Delete Disclosure" button in Key Actions section on Edit Disclosure screen
     Examples:
       | Status                      |
       | Disclosure Pending Approval |
@@ -144,4 +143,35 @@ Feature: 37 Edit Disclosure Screen
   @P2
   @EBE000320-1218
   Scenario: Verify that it is possible to send the disclosure in status New for approval
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value            |
+      | Disclosure Status | <New Disclosure> |
+    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
+    And I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    And I save first editable disclosure id on Case Details screen
+    And I start to edit first disclosure in case on Case Details screen
+    And I click "Recommend for Approval" on key action section on Edit Disclosure screen
+    Then I check that all users in the Approver dropdown have supervisor permissions on EIM Submit Disclosure for Approval screen
+    When I fill approval form with following data on EIM Submit Disclosure for Approval screen:
+      | field    | value                       |
+      | Reason   | Approval to Disclose        |
+      | Approver | Disclosure Supervisor       |
+      | Comment  | Comment to send to approver |
+    Then I can see that disclosure with saved id is in status "Disclosure Pending Approval" on Case Details screen
+    When I am on Main Menu
+    And I log out
+    When I log into NetReveal as "Disclosure Supervisor"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Disclosures->Pending"
+    Then I can see disclosure with saved id on My Pending Disclosure screen
+    When I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    Then I can see notification with following data on Notifications screen:
+      | First Line of Notification Text | From           |
+      | Comment to send to approver     | admin lastname |
 

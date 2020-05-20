@@ -28,7 +28,8 @@ public class ScenarioDataContainer {
         userDetails,
         customerName,
         transactionId,
-        accountName
+        accountName,
+        disclosureId
     }
 
     public void putValue(Property property, String value) {

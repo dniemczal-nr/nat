@@ -22,6 +22,8 @@ import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
+import cucumber.api.PendingException;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -90,8 +92,10 @@ public class StepDefs {
     private EimSearchSubjectsPage eimSearchSubjectsPage;
     private EimSearchTransactionsPage eimSearchTransactionsPage;
     private EimSearchAccountsPage eimSearchAccountsPage;
-    private CreateDisclosurePage createDisclosurePage;
+    private DisclosureNarrativePage disclosureNarrativePage;
     private AllDisclosuresPage allDisclosuresPage;
+    private EimSearchDisclosuresPage eimSearchDisclosuresPage;
+    private EimMyDisclosuresPage eimMyDisclosuresPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1774,9 +1778,9 @@ public class StepDefs {
     @When("^I create disclosure with following data on Create Disclosure screen:$")
     public void iCreateDisclosureWithFollowingDataOnCreateDisclosureScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
-        simpleSupport.setCreateDisclosure(dataTable.asMaps(String.class, String.class));
-        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
-        createDisclosurePage.createDisclosure(simpleSupport.getCreateDisclosure());
+        simpleSupport.setCreateOrEditDisclosure(dataTable.asMaps(String.class, String.class));
+        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage.createOrEditDisclosure(simpleSupport.getCreateOrEditDisclosure());
     }
 
     @Then("^I cannot see \"(.*)\" button in Key Actions sections on Case Details screen$")
@@ -1800,8 +1804,8 @@ public class StepDefs {
 
     @When("^I cancel creation of disclosure on Create Disclosure screen$")
     public void iCancelCreationOfDisclosureOnCreateDisclosureScreen() {
-        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
-        createDisclosurePage.cancelCreation();
+        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage.cancelCreation();
     }
 
     @Then("^I can see \"(.*)\" message in place of table on Case Details screen$")
@@ -1812,8 +1816,8 @@ public class StepDefs {
 
     @When("^I create disclosure with \"(.*)\" characters on Create Disclosure screen$")
     public void iCreateDisclosureWithCharactersOnCreateDisclosureScreen(int numberOfCharacters) {
-        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
-        createDisclosurePage.createDisclosure(numberOfCharacters);
+        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage.createDisclosure(numberOfCharacters);
     }
 
     @Then("^I can see error message \"(.*)\"$")
@@ -1824,19 +1828,59 @@ public class StepDefs {
 
     @Then("^I see the following values in the Script dropdown on Create Disclosure screen:$")
     public void iSeeTheFollowingValuesInTheScriptDropdownOnCreateDisclosureScreen(DataTable dataTable) {
-        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
-        assertThat(createDisclosurePage.getScriptDropdownOptions()).containsAllIn(dataTable.asList(String.class));
+        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        assertThat(disclosureNarrativePage.getScriptDropdownOptions()).containsAllIn(dataTable.asList(String.class));
     }
 
     @Then("^I see Explanation / Description text area on Create Disclosure screen$")
     public void iSeeExplanationDescriptionTextAreaOnCreateDisclosureScreen() {
-        createDisclosurePage = CreateDisclosurePage.initCreateDisclosurePage();
-        createDisclosurePage.isExplanationTextAreaVisible();
+        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage.isExplanationTextAreaVisible();
     }
 
     @Then("^I see button with label: \"(.*)\"$")
     public void iSeeButtonWithLabel(String label) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.isButtonVisible(label)).isTrue();
+    }
+
+    @When("^I provide and submit a search criteria on EIM Search Disclosures screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEIMSearchDisclosuresScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchDisclosures(dataTable.asMaps(String.class, String.class));
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.fillSearchForm(simpleSupport.getEimSearchDisclosures());
+    }
+
+    @When("^I open the first not locked case from matching disclosures on EIM Search Disclosures screen$")
+    public void iOpenTheFirstNotLockedCaseFromMatchingDisclosuresOnEIMSearchDisclosuresScreen() {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.openFirstNotLockedCase();
+    }
+
+    @When("^I start to edit first disclosure in case on Case Details screen$")
+    public void iStartToEditFirstDisclosureInCaseOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.editFirstDisclosure();
+    }
+
+    @When("^I edit disclosure with following values on Disclosure Narrative screen$")
+    public void iEditDisclosureWithFollowingValuesOnDisclosureNarrativeScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateOrEditDisclosure(dataTable.asMaps(String.class, String.class));
+        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage.createOrEditDisclosure(simpleSupport.getCreateOrEditDisclosure());
+    }
+
+    @When("^I start editing the first not locked disclosure My Pending Disclosures screen$")
+    public void iStartEditingTheFirstNotLockedDisclosureMyPendingDisclosuresScreen() {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.startEditingFirstNotLockedDisclosure();
+    }
+
+    @When("^I save first editable disclosure id on Case Details screen$")
+    public void iSaveFirstEditableDisclosureIdOnCaseDetailsScreen() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.saveFirstEditableDisclosureId();
     }
 }

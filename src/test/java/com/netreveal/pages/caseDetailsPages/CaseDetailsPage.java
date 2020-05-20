@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static com.netreveal.support.ScenarioDataContainer.Property.disclosureId;
 import static com.netreveal.support.Utils.getColumnNamesFromTable;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
@@ -65,6 +66,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     @FindBy(xpath = "//div[contains(@class, 'nodata')]")
     private WebElement noRowsMessage;
+
+    @FindBy(xpath = "//a[text()='Next']")
+    private WebElement nextButton;
 
     /**
      */
@@ -213,4 +217,22 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         return noRowsMessage.getText();
     }
 
+    public void editFirstDisclosure() {
+        waits.waitForElementVisibility(disclosuresTableBody);
+        if (utils.isElementPresent(By.xpath("//tr[not(descendant::img) and contains(@id, 'row')]//a"))) {
+            disclosuresTableBody.findElement(By.xpath("//tr[not(descendant::img) "
+                    + "and contains(@id, 'row')]//a")).click();
+        } else {
+            nextButton.click();
+            utils.waitForTableProcessingToFinish();
+            editFirstDisclosure();
+        }
+    }
+
+    public void saveFirstEditableDisclosureId() {
+        waits.waitForElementVisibility(disclosuresTableBody);
+        waits.waitForElementVisibility(By.xpath("//tr//a[text()='Edit']/../../td[contains(@class, 'Id')]"));
+        scenarioDataContainer.putValue(disclosureId, disclosuresTableBody.findElement(By.xpath(".//tr//a[text()"
+                + "='Edit']/../../td[contains(@class, 'Id')]")).getText());
+    }
 }

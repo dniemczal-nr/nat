@@ -27,7 +27,8 @@ public class SimpleSupport {
     private EimSearchSubjects eimSearchSubjects;
     private EimSearchTransactions eimSearchTransactions;
     private EimSearchAccounts eimSearchAccounts;
-    private CreateDisclosure createDisclosure;
+    private CreateOrEditDisclosure createOrEditDisclosure;
+    private EimSearchDisclosures eimSearchDisclosures;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -213,16 +214,16 @@ public class SimpleSupport {
         }
     }
 
-    public CreateDisclosure getCreateDisclosure() {
-        return createDisclosure;
+    public CreateOrEditDisclosure getCreateOrEditDisclosure() {
+        return createOrEditDisclosure;
     }
 
-    public void setCreateDisclosure(List<Map<String, String>> list) {
-        createDisclosure = new CreateDisclosure();
+    public void setCreateOrEditDisclosure(List<Map<String, String>> list) {
+        createOrEditDisclosure = new CreateOrEditDisclosure();
         for (Map<String, String> aList : list) {
             String field = aList.get("field");
             String value = aList.get("value");
-            createDisclosure.setValues(field, value);
+            createOrEditDisclosure.setValues(field, value);
         }
     }
 
@@ -262,6 +263,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             standardListRow.setValues(field, value);
+        }
+    }
+
+    public EimSearchDisclosures getEimSearchDisclosures() {
+        return eimSearchDisclosures;
+    }
+
+    public void setEimSearchDisclosures(List<Map<String, String>> list) {
+        eimSearchDisclosures = new EimSearchDisclosures();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchDisclosures.setValues(field, value);
         }
     }
 

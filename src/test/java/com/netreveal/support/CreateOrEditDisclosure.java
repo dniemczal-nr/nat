@@ -1,6 +1,6 @@
 package com.netreveal.support;
 
-public class CreateDisclosure {
+public class CreateOrEditDisclosure {
     private String script = "";
     private String description = "";
 
