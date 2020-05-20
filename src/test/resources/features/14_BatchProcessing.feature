@@ -35,4 +35,3 @@ Feature: 14 Verify batch processing
     And I see that "FARC" is highlighted in yellow in the match's entry
     And I am on Main Menu
     And I log out
-

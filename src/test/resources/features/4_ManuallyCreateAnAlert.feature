@@ -97,8 +97,8 @@ Feature: 4 Manually create an alert
       | Organization Unit | Nordea Bank Denmark - CBB |
       | Alert Reason      | Money Laundering          |
       | Score             | 120                       |
-    And I note down opened alertID
-    And I go to EIM: screen by clicking on "Link to Existing Case" button
+    And I note down opened alertID on Alert Details screen
+    And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
     And I search for cases with following data on Eim Search Cases screen:
       | field         | value                  |
       | Type/Sub-Type | Filtering Transactions |
