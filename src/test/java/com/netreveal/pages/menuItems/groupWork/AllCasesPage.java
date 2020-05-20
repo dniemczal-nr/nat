@@ -7,6 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public static AllCasesPage initAllCasesPage() {
@@ -85,6 +86,15 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[@class = \"fg-button ui-button ui-state-default previous ui-state-disabled\"]")
     private WebElement previousPageDisabled;
 
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
+
     public void clickSearch() {
         searchButton.click();
     }
@@ -156,5 +166,44 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             revealSuppAttrButton.click();
         }
         waits.waitForElementToBeClickable(organizationUnitDropDown);
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterCasesByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    /**
+     * Checks if all cases in the search results table contain an org unit that matches given value
+     */
+    public boolean doAllCasesContainGivenOrgUnit(String orgUnit) {
+        waits.waitForElementVisibility(casesTable);
+        boolean orgUnitsMatch = false;
+        outerLoop:
+        while (utils.isElementPresent(casesTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
+                + " \"CASE_NAME\")]/a")))) {
+            List<String> orgUnitslist = casesTable.findElements(By.xpath("//td[contains(@class, \"ORG_UNIT\")]"))
+                    .stream().map(element -> element.getText()).collect(Collectors.toList());
+            for (String element : orgUnitslist) {
+                if (!element.contains(orgUnit)) {
+                    break outerLoop;
+                }
+            }
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
     }
 }

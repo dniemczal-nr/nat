@@ -9,6 +9,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.sql.SQLException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
 
@@ -41,6 +43,21 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     @FindBy(id = "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_ActiveWLMBatchesFilter_EimInt_select"
             + "_tokenised_chosen")
     private WebElement dataSourceDropdownList;
+
+    @FindBy(xpath = "//a[contains(@id, \"WLM_ActiveWLMBatches_EimInt_interactiveListTable_next\")]")
+    private WebElement nextPageButton;
+
+    @FindBy(xpath = "//a[contains(@class, \"fg-button ui-button ui-state-default next ui-state-disabled\")]")
+    private WebElement nextPageButtonDisabled;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
 
     /**
      * @param source (Generic Transaction, SWIFT, SWIFT_MX_SEPA_IN, Subject)
@@ -109,5 +126,50 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
                 submitButton.click();
             }
         }
+    }
+
+    public void chooseAllDataSources() {
+        filterByDataSource("SWIFT");
+        filterByDataSource("Subject");
+        filterByDataSource("GenericTransaction");
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterBatchesByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    /**
+     * Checks if all batches in the search results table contain an org unit that matches given value
+     */
+    public boolean doAllBatchesContainGivenOrgUnit(String orgUnit) {
+        waits.waitForElementVisibility(directBatchesResultTable);
+        boolean orgUnitsMatch = false;
+        outerLoop:
+        while (utils.isElementPresent(directBatchesResultTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
+                + " \"BATCH_NAME\")]/a")))) {
+            List<String> orgUnitslist = directBatchesResultTable.findElements(By.xpath("//td[contains(@class,"
+                    + " \"ORG_UNIT\")]")).stream().map(element -> element.getText()).collect(Collectors.toList());
+            for (String element : orgUnitslist) {
+                if (!element.contains(orgUnit)) {
+                    break outerLoop;
+                }
+            }
+            if (!utils.isElementPresent(nextPageButtonDisabled)) {
+                nextPageButton.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
     }
 }

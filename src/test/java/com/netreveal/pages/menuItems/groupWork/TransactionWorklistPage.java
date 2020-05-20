@@ -64,6 +64,22 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     @FindBy(xpath = "//div[@id=\"WLM_Work_OrgUnit_EimInt_v46_tokenised_dropdown_WLM_TransactionWorklist_Parameters\"]")
     private WebElement orgUnitDropdown;
 
+    @FindBy(xpath = "//input[contains(@id, \"WLM_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt"
+            + "_v46__FROM\")]")
+    private WebElement alertDateFromField;
+
+    @FindBy(xpath = "//a[contains(@class, \"fg-button ui-button ui-state-default next ui-state-disabled\")]")
+    private WebElement nextPageDisabled;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
+
     private void maximiseTransactionWorklistParametersSection() {
         waits.waitForElementToBeClickableAndClick(maximiseAndMinimiseButton);
     }
@@ -126,5 +142,52 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         return driver.findElements(By.xpath("//div[contains(@id, \"WLM_Work_OrgUnit_EimInt_v46_tokenised_dropdown"
                 + "_WLM_TransactionWorklist_Parameters\")]/div/div/ul/li")).stream().map(element -> element.getText())
                 .collect(Collectors.toList());
+    }
+
+    public void searchTransactionsByAlertDateFrom(String date) {
+        maximiseTransactionWorklistParametersSection();
+        waits.waitForElementToBeClickable(alertDateFromField);
+        utils.fillTextField(alertDateFromField, date);
+        searchButton.click();
+        utils.waitForTableProcessingToFinish();
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterTransactionsByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    /**
+     * Checks if all transactions in the search results table contain an org unit that matches given value
+     */
+    public boolean doAllTransactionsContainGivenOrgUnit(String orgUnit) {
+        waits.waitForElementVisibility(alertsSearchResultsTable);
+        boolean orgUnitsMatch = false;
+        outerLoop:
+        while (utils.isElementPresent(alertsSearchResultsTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
+                + " \"NO_OF_ALERTS\")]/a")))) {
+            List<String> orgUnitslist = alertsSearchResultsTable.findElements(By.xpath("//td[contains(@class,"
+                    + " \"ORG_UNIT_ID\")]")).stream().map(element -> element.getText()).collect(Collectors.toList());
+            for (String element : orgUnitslist) {
+                if (!element.contains(orgUnit)) {
+                    break outerLoop;
+                }
+            }
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
     }
 }

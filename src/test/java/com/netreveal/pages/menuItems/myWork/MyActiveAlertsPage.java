@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> {
     public static MyActiveAlertsPage initMyActiveAlertsPage() {
@@ -140,6 +141,15 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
 
     private static final String sNextPageDisabledXpath = "//a[@class='fg-button ui-button ui-state-default next "
             + "ui-state-disabled']";
@@ -443,5 +453,44 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
             waits.waitForElementToBeClickableAndClick(revealSuppAttrButton);
         }
         waits.waitForElementToBeClickable(orgUnitDropdown);
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterAlertsByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    /**
+     * Checks if all alerts in the search results table contain an org unit that matches given value
+     */
+    public boolean doAllAlertsContainGivenOrgUnit(String orgUnit) {
+        waits.waitForElementVisibility(alertsTable);
+        boolean orgUnitsMatch = false;
+        outerLoop:
+        while (utils.isElementPresent(alertsTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
+                + " \"ALERT_IDENTIFIER\")]/a")))) {
+            List<String> orgUnitslist = alertsTable.findElements(By.xpath("//td[contains(@class, \"ORGUNIT\")]"))
+                    .stream().map(element -> element.getText()).collect(Collectors.toList());
+            for (String element : orgUnitslist) {
+                if (!element.contains(orgUnit)) {
+                    break outerLoop;
+                }
+            }
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
     }
 }

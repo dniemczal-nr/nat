@@ -7,6 +7,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
     public static UserDetailsPage initUserDetailPage() {
@@ -41,6 +44,18 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
 
     @FindBy(xpath = "//input[@type='image' and contains(@src, 'right')]")
     private WebElement addGroupToUserArrow;
+
+    @FindBy(xpath = "//table[contains(@id, \"base_UserDetailRoles_interactiveListTable\")]")
+    private WebElement rolesTable;
+
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
 
     private Waits waits = new Waits();
 
@@ -83,5 +98,35 @@ public class UserDetailsPage extends CommonNetRevealPage<UserDetailsPage> {
         goToRolesTab();
         waits.waitForElementToBeClickableAndClick(addNewRoleButton);
         waits.waitForElementToBeClickable(orgUnitDropdown);
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterRolesByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    public boolean doAllRolesContainGivenOrgUnit(String orgUnit) {
+        waits.waitForElementVisibility(rolesTable);
+        boolean orgUnitsMatch = false;
+        outerIf:
+        if (utils.isElementPresent(rolesTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
+                + " \"ROLE_NAME\")]")))) {
+            List<String> orgUnitslist = rolesTable.findElements(By.xpath("//td[contains(@class,"
+                    + " \"ORG_NAME\")]")).stream().map(element -> element.getText()).collect(Collectors.toList());
+            for (String element : orgUnitslist) {
+                if (!element.contains(orgUnit)) {
+                    break outerIf;
+                }
+            }
+            orgUnitsMatch = true;
+        }
+        return orgUnitsMatch;
     }
 }

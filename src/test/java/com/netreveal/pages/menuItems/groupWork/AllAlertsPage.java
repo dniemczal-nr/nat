@@ -12,6 +12,7 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
@@ -135,6 +136,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default previous ui-state-disabled']")
     private WebElement previousPageDisabled;
 
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    private WebElement showHideColumnsButton;
+
+    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    private WebElement orgUnitButtonOnShowHideColumnsList;
+
     public void clickSearch() {
         searchButton.click();
     }
@@ -158,10 +168,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillAllAlertsFieldsGeneric(AllAlerts allAlerts) {
         if (utils.isElementPresent(showPossibleViewsButton)) {
-            showPossibleViewsButton.click();
-            genericViewButton.click();
+            changeView("Generic");
         }
-        supplementaryAttributesLabel.click();
+        openSupplementaryAttributesSection();
         waits.waitForElementVisibility(typeSubTypeDropDown);
         selectElementByVisibleText(typeSubTypeDropDown, allAlerts.getTypeSubType());
         selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
@@ -552,5 +561,44 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             revealSuppAttrButton.click();
         }
         waits.waitForElementToBeClickable(organizationUnitDropDown);
+    }
+
+    public void showOrgUnitColumn() {
+        if (!utils.isElementPresent(orgUnitTextField)) {
+            waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
+            waits.waitForElementToBeClickableAndClick(orgUnitButtonOnShowHideColumnsList);
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public void filterAlertsByOrgUnit(String orgUnit) {
+        utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    /**
+     * Checks if all alerts in the search results table contain an org unit that matches given value
+     */
+    public boolean doAllAlertsContainGivenOrgUnit(String orgUnit) {
+        waits.waitForElementVisibility(alertsTable);
+        boolean orgUnitsMatch = false;
+        outerLoop:
+        while (utils.isElementPresent(alertsTable.findElement(By.xpath("//tr[1]/td[contains(@class,"
+                + " \"ALERT_IDENTIFIER\")]/a")))) {
+            List<String> orgUnitslist = alertsTable.findElements(By.xpath("//td[contains(@class, \"ORGUNIT\")]"))
+                    .stream().map(element -> element.getText()).collect(Collectors.toList());
+            for (String element : orgUnitslist) {
+                if (!element.contains(orgUnit)) {
+                    break outerLoop;
+                }
+            }
+            if (!utils.isElementPresent(nextPageDisabled)) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+            } else {
+                orgUnitsMatch = true;
+                break;
+            }
+        }
+        return orgUnitsMatch;
     }
 }

@@ -12,10 +12,7 @@ import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
 import net.schmizz.sshj.xfer.FileSystemFile;
 import org.apache.commons.configuration.PropertiesConfiguration;
 import org.apache.commons.io.FileUtils;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.WrapsElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
 import org.w3c.dom.Document;
@@ -39,6 +36,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
@@ -530,5 +528,13 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementVisibility(webElement);
         Select dropdown = new Select(webElement);
         return (int) dropdown.getOptions().stream().filter(option -> !option.getText().isEmpty()).count();
+    }
+
+    public void filterSearchResults(WebElement textField, String value) {
+        waitForTableProcessingToFinish();
+        waits.waitForElementToBeClickable(textField);
+        fillTextField(textField, value);
+        textField.sendKeys(Keys.RETURN);
+        waitForTableProcessingToFinish();
     }
 }

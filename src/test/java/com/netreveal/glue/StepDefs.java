@@ -101,6 +101,7 @@ public class StepDefs {
     private EditChannelPage editChannelPage;
     private TransactionWorklistPreferencesPage transactionWorklistPreferencesPage;
     private AlertsDashboardPage alertsDashboardPage;
+    private AlertingSubjectsPage alertingSubjectsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1822,5 +1823,170 @@ public class StepDefs {
         List<String> organizationUnitList = dataTable.asList(String.class);
         alertsDashboardPage = AlertsDashboardPage.initAlertsDashboardPage();
         assertThat(alertsDashboardPage.getListOfElementsFromOrgUnitDropdown().equals(organizationUnitList)).isTrue();
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding alerts on the All Alerts"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheAllAlertsScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.showOrgUnitColumn();
+        for (String orgUnit : organizationUnitList) {
+            allAlertsPage.filterAlertsByOrgUnit(orgUnit);
+            assertThat(allAlertsPage.doAllAlertsContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I search alerts by creation date from: \"(.*)\" on the My Active Alerts screen$")
+    public void iSearchAlertsByCreationDateFromOnTheMyActiveAlertsScreen(String date) {
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.enterSearchCriteria(date);
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding alerts on the My Active"
+            + " Alerts screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheMyActiveAlertsScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
+        myActiveAlertsPage.showOrgUnitColumn();
+        for (String orgUnit : organizationUnitList) {
+            myActiveAlertsPage.filterAlertsByOrgUnit(orgUnit);
+            assertThat(myActiveAlertsPage.doAllAlertsContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding cases on the All Cases"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingCasesOnTheAllCasesScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.showOrgUnitColumn();
+        for (String orgUnit : organizationUnitList) {
+            allCasesPage.filterCasesByOrgUnit(orgUnit);
+            assertThat(allCasesPage.doAllCasesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding cases on the My Active Cases"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingCasesOnTheMyActiveCasesScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        myActiveCasesPage.showOrgUnitColumn();
+        for (String orgUnit : organizationUnitList) {
+            myActiveCasesPage.filterCasesByOrgUnit(orgUnit);
+            assertThat(myActiveCasesPage.doAllCasesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I search transactions by alert date from: \"(.*)\" on the Transaction Worklist screen$")
+    public void iSearchTransactionsByAlertDateFromOnTheTransactionWorklistScreen(String date) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.searchTransactionsByAlertDateFrom(date);
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding entries on the"
+            + " Transaction Worklist screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingEntriesOnTheTransactionWorklistScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.showOrgUnitColumn();
+        for (String orgUnit : organizationUnitList) {
+            transactionWorklistPage.filterTransactionsByOrgUnit(orgUnit);
+            assertThat(transactionWorklistPage.doAllTransactionsContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding subjects on the Alerting"
+            + " Subjects screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingSubjectsOnTheAlertingSubjectsScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        alertingSubjectsPage = AlertingSubjectsPage.initAlertingSubjectsPage();
+        alertingSubjectsPage.showOrgUnitColumn();
+        for (String orgUnit : organizationUnitList) {
+            alertingSubjectsPage.filterAlertingSubjectsByOrgUnit(orgUnit);
+            assertThat(alertingSubjectsPage.doAllAlertingSubjectsContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I search batches from all data sources$")
+    public void iSearchBatchesFromAllDataSources() {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.chooseAllDataSources();
+        SimpleSupport simpleSupport = new SimpleSupport();
+        allScreeningBatchesPage.setYesterdayDateAsStartDate(simpleSupport.getDateString(simpleSupport.dateYesterday()));
+        allScreeningBatchesPage.clickSubmitButton();
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding batches on the All Screening"
+            + " Batches screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingBatchesOnTheAllScreeningBatchesScreen(
+            DataTable dataTable) {
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.showOrgUnitColumn();
+        for (String orgUnit : organizationUnitList) {
+            allScreeningBatchesPage.filterBatchesByOrgUnit(orgUnit);
+            assertThat(allScreeningBatchesPage.doAllBatchesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I select a user with login: \"(.*)\" on the Users screen$")
+    public void iSelectAUserWithLoginOnTheUsersScreen(String login) {
+        userPage = UserPage.initUserPage();
+        userPage.selectUserWithLogin(login);
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding roles on the User Details"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingRolesOnTheUserDetailsScreen(
+            DataTable dataTable) {
+        userDetailsPage = UserDetailsPage.initUserDetailPage();
+        userDetailsPage.goToRolesTab();
+        userDetailsPage.showOrgUnitColumn();
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        for (String orgUnit : organizationUnitList) {
+            userDetailsPage.filterRolesByOrgUnit(orgUnit);
+            assertThat(userDetailsPage.doAllRolesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I select a group with name: \"(.*)\" on the Groups screen$")
+    public void iSelectAGroupWithNameOnTheGroupsScreen(String groupName) {
+        groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.selectGroupWithName(groupName);
+    }
+
+    @Then("^I filter the search results by given Organization Unit and I see corresponding roles on the Group Details"
+            + " screen:$")
+    public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingRolesOnTheGroupDetailsScreen(
+            DataTable dataTable) {
+        groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.goToRolesTab();
+        groupDetailsPage.showOrgUnitColumn();
+        List<String> organizationUnitList = dataTable.asList(String.class);
+        for (String orgUnit : organizationUnitList) {
+            groupDetailsPage.filterRolesByOrgUnit(orgUnit);
+            assertThat(groupDetailsPage.doAllRolesContainGivenOrgUnit(orgUnit)).isTrue();
+        }
+    }
+
+    @When("^I set the Organization Unit dropdown value to: \"(.*)\" on the All Alerts screen$")
+    public void iSetTheOrganizationUnitDropdownValueToOnTheAllAlertsScreen(String orgUnit) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.locateOrgUnitDropdown();
+        allAlertsPage.chooseElementFromOrgUnit(orgUnit);
+    }
+
+    @Then("^I assert that the Organization Unit dropdown value is: \"(.*)\" on the Manual Alert Details screen$")
+    public void iAssertThatTheOrganizationUnitDropdownValueIsOnTheManualAlertDetailsScreen(String orgUnit) {
+        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsAmlManualPage.getCurrentValueFromOrgUnitDropdown()).isEqualTo(orgUnit);
     }
 }
