@@ -10,22 +10,40 @@ import org.openqa.selenium.support.FindBy;
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+
     public Utils utils = new Utils();
+
     public Waits waits = new Waits();
+
     @FindBy(xpath = "//h1[contains(@id, \"content\")]")
     private WebElement header;
+
     @FindBy(id = "screenId")
     private WebElement footer;
+
     @FindBy(xpath = "//button[@title=\"Search\"]")
     private WebElement ftsSearchButton;
+
     @FindBy(name = "FTS_SEARCH_TEXT")
     private WebElement ftsSearchTextBox;
+
     @FindBy(xpath = "//div[contains(@class,\"error\")]")
     private WebElement error;
+
     @FindBy(xpath = "//div[contains(@class,\"success\")]")
     private WebElement success;
+
     @FindBy(xpath = "//div[contains(@class,\"processing\")]")
     private WebElement processing;
+
+    @FindBy(xpath = "//div[@class=\"warning\"]")
+    private WebElement warning;
+
+    @FindBy(xpath = "//a[@id=\"back\"]")
+    private WebElement backButton;
+
+    @FindBy(xpath = "//a[contains(@title,\"Refresh\")]")
+    private WebElement refreshButton;
 
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
@@ -65,10 +83,22 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return processing;
     }
 
+    public WebElement getWarning() {
+        return warning;
+    }
+
+    public void refreshPage() {
+        waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
     public void searchUsingFreeTextSearch(String name) {
         getFtsSearchButton().click();
         getFtsSearchTextBox().clear();
         getFtsSearchTextBox().sendKeys(name);
         getFtsSearchButton().click();
+    }
+
+    public void goToThePreviousPage() {
+        waits.waitForElementToBeClickableAndClick(backButton);
     }
 }

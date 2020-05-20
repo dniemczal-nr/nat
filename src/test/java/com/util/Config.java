@@ -149,11 +149,11 @@ public class Config {
     }
 
     public static String getUserDataAmlInvestigatorUsername() {
-        return getProperty(sUserDataAdminUsername, false);
+        return getProperty(sUserDataAmlInvestigatorUsername, false);
     }
 
     public static String getUserDataAmlInvestigatorPassword() {
-        return getProperty(sUserDataAdminPassword, false);
+        return getProperty(sUserDataAmlInvestigatorPassword, false);
     }
 
     public static String getUserDataWlmRtL1Investigator4EyesOnUsername() {
