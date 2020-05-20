@@ -1366,6 +1366,8 @@ public class StepDefs {
 
         List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
 
+        auditLogEntries.forEach(auditLogMap -> auditLogMap.replace("Comment", map.get("Comment").trim()));
+
         assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
@@ -1437,6 +1439,7 @@ public class StepDefs {
 
     @Then("^I assert that alert is assigned to \"(.*)\" on Alert Details page$")
     public void iAssertThatAlertIsAssignedToOnAlertDetailsPage(String username) {
+        alertDetailsPage.expandPeopleAndDatesSection();
         assertThat(alertDetailsPage.getAssignedUsername()).isEqualTo(username);
     }
 
@@ -1525,5 +1528,12 @@ public class StepDefs {
     @When("^I enter \"(.*)\" in Body field on Create Email workflow$")
     public void iEnterInBodyFieldOnCreateEmailWorkflow(String text) {
         createEmailPage.enterTextIntoBodyField(text);
+    }
+
+    @Then("^I assert that in Key Actions section available actions on Alert Details page are:$")
+    public void iAssertThatInKeyActionsSectionAvailableActionsOnAlertDetailsPageAre(DataTable dataTable) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        List<String> expectedActions = dataTable.asList(String.class);
+        assertThat(alertDetailsPage.getListOfKeyActions()).containsExactlyElementsIn(expectedActions);
     }
 }

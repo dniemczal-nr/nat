@@ -526,9 +526,18 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
         expandPeopleAndDatesSection();
     }
 
-    private void expandPeopleAndDatesSection() {
+    public void expandPeopleAndDatesSection() {
         if (peopleAndDates.getAttribute("class").contains("collapsed")) {
             waits.waitForElementToBeClickableAndClick(peopleAndDates);
         }
+    }
+
+    public List<String> getListOfKeyActions() {
+        By xpath = By.xpath("//div[contains(@id, 'AlertKeyAction')]//a/span");
+        List<WebElement> webElements = driver.findElements(xpath);
+        List<String> listOfKeyActions = new ArrayList<>();
+        webElements.forEach(webElement -> listOfKeyActions.add(webElement.getText()));
+        Collections.sort(listOfKeyActions);
+        return listOfKeyActions;
     }
 }
