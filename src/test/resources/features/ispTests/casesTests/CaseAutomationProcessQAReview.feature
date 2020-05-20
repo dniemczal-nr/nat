@@ -25,7 +25,7 @@ Feature: Change Case Status - Automation Cron Process - Workflow 14
     And I am getting Case ID from main content on Case Details Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Case QA" without open Supplementary Attributes Section
+    And I am searching for all Cases in status "Case QA" without open Supplementary Attributes Section on All Cases Page
     Then I assert that Case with correct ID is displayed on All Cases Page
 
     Examples:

@@ -81,8 +81,17 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
     private WebElement caseDescriptionField;
 
-    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img")
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img[contains(@alt,'current')]")
     private WebElement linkCustomerToCurrentCaseIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img[contains(@alt,'existing')]")
+    private WebElement linkCustomerToExistingCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
+    private WebElement caseIdField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    private WebElement firstCaseName;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
@@ -219,5 +228,26 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void clickLinkCustomerToCurrentCaseIcon() {
         waits.waitForElementToBeClickableAndClick(linkCustomerToCurrentCaseIcon);
+    }
+
+    public void clickLinkCustomerToExistingCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToExistingCaseIcon);
+    }
+
+    public void findCaseById(String caseId) {
+        waits.waitForElementVisibility(caseIdField);
+        caseIdField.clear();
+        caseIdField.sendKeys(caseId);
+        searchButton.click();
+    }
+
+    public void getFirstCaseName() {
+        String caseName = firstCaseName.getText();
+        String selectedCaseName = caseName.substring(7);
+        scenarioDataContainer.putValue("caseName", selectedCaseName);
+    }
+
+    public void selectFirstCase() {
+        waits.waitForElementToBeClickableAndClick(firstCaseName);
     }
 }

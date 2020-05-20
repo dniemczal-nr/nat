@@ -450,11 +450,17 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedCaseNamePresent() {
-        String displayedCaseName = scenarioDataContainer.getValue("caseName").substring(0,25);
-        String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'"
-                + displayedCaseName + "')]";
-        waits.waitForElementVisibility(firstEntityRow);
-        return utils.isElementPresent(By.xpath(path));
+        String caseName = scenarioDataContainer.getValue("caseName");
+        if (caseName.length() > 25) {
+            String displayedCaseName = caseName.substring(0, 25);
+            String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
+            waits.waitForElementVisibility(firstEntityRow);
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+            waits.waitForElementVisibility(firstEntityRow);
+            return utils.isElementPresent(By.xpath(path));
+        }
     }
 
     public void selectRememberedCase() {

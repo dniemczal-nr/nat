@@ -143,8 +143,9 @@ public class GroupWorkStepDefs {
         assertThat(allCasesPage.isAppropriateCaseIdPresent()).isTrue();
     }
 
-    @When("^I am searching for all Cases in status \"(.*)\" without open Supplementary Attributes Section$")
-    public void iAmSearchingForAllCasesInStatusWithoutOpenSupplementaryAttributesSection(String status) {
+    @When("^I am searching for all Cases in status \"(.*)\" without open Supplementary Attributes Section "
+            + "on All Cases Page$")
+    public void iAmSearchingForAllCasesInStatusWithoutOpenSupplementaryAttributesSectionOnAllCasesPage(String status) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectStatus(status);
         allCasesPage.clickSearch();

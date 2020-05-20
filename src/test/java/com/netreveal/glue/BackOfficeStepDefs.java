@@ -914,4 +914,13 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
     }
+
+    @When("^I link Customer To existing Case on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToExistingCaseOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToExistingCaseIcon();
+        customersPage.findCaseById("%C%");
+        customersPage.getFirstCaseName();
+        customersPage.selectFirstCase();
+    }
 }
