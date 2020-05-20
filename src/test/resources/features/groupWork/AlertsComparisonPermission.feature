@@ -25,9 +25,18 @@ Feature: Tests alert comparison button visibility on Home page
       | test_coe_investigator            |
       | test_coe_supervisor_l2           |
       | test_coe_analyst                 |
+      | test_coe_qa_analyst              |
+
+  @AXAGC-Smoke
+  Scenario Outline: Check if compare button is not visible for user
+    When I log into NetReveal as "<USER>"
+    And I assert that Compare button is not visible on Home page
+    And I log out
+
+    Examples:
+      | USER                             |
       | test_cdd_investigator            |
       | test_cdd_supervisor              |
-      | test_coe_qa_analyst              |
       | test_aml_entity_alert_supervisor |
       | test_aml_entity_investigator     |
       | test_aml_alert_analyst           |
