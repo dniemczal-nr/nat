@@ -20,7 +20,6 @@ Feature: Permissions - 072 - Case - Remove Document
     And I delete first attached document using trash icon on Case Details Page
     Then I assert that remembered document is deleted on Case Details Page
 
-
     Examples:
       | user  |
       | admin |

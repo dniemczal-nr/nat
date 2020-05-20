@@ -19,7 +19,6 @@ Feature: Permissions - 071 - Case - Add Document
     And I attach document on Case Details Page
     Then I assert that remembered document is present on Case Details Page
 
-
     Examples:
       | user  |
       | admin |
