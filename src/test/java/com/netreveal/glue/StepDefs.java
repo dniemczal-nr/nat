@@ -1857,4 +1857,15 @@ public class StepDefs {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         eimSearchDisclosuresPage.openFirstNotLockedCase();
     }
+
+    @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
+    public void iAssertThatTheScreenIdOfThePageContains(String title) {
+        assertThat(commonNetRevealPage.getPageFooter()).contains(title);
+    }
+
+    @Then("^I assert that workflow action is completed successfully on Common NetReveal screen$")
+    public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCommonNetRevealScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).contains("success");
+    }
 }

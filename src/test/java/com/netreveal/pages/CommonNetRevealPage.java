@@ -38,6 +38,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//img[@alt = 'Back ']")
     private WebElement backButton;
 
+    @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
+    private WebElement statusOfWorkflowAction;
+
     public WebElement getBackButton() {
         return backButton;
     }
@@ -94,5 +97,14 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public boolean isButtonVisible(String label) {
         return utils.isElementPresent(By.xpath(String.format("//span[text()='%s']", label)));
+    }
+
+    public String getPageFooter() {
+        return getFooter().getText();
+    }
+
+    public String getStatusOfWorkflowAction() {
+        utils.isElementPresent(statusOfWorkflowAction);
+        return statusOfWorkflowAction.getAttribute("class");
     }
 }
