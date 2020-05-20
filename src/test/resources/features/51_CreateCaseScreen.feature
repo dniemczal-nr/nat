@@ -125,6 +125,7 @@ Feature: 51 Create Case Screen
 
   @51-2
   @negative
+  @EBE000320-1549
   Scenario Outline: cannot manually create case
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu

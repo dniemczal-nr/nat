@@ -282,6 +282,7 @@ Feature: 4 Manually create an alert
 
   @4-5
   @negative
+  @EBE000320-1549
   Scenario Outline: Logged user with <User Role> cannot manually create alert
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
