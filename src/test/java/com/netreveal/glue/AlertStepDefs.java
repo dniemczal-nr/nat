@@ -60,21 +60,22 @@ public class AlertStepDefs {
         assertThat(allAlertsPage.isAppropriateWarningPresent(warningId)).isTrue();
     }
 
-    @Then("^I select group \"(.*)\" to whom the alert will be assigned$")
-    public void iSelectGroupToWhomTheAlertWillBeAssigned(String groupName) {
+    @Then("^I select group \"(.*)\" to whom the alert will be assigned on Alert Details Page$")
+    public void iSelectGroupToWhomTheAlertWillBeAssignedOnAlertDetailsPage(String groupName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
     }
 
-    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab$")
-    public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTab() {
+    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab "
+            + "on Alert Details Page$")
+    public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.chooseFirstAlertCheckBox();
+        alertDetailsManualPage.chooseFirstCheckbox();
         alertDetailsManualPage.assignAlertByClickAssignIcon();
     }
 
-    @Then("^I assert that Alert is assigned to \"(.*)\"$")
-    public void iAssertThatAlertIsAssignedTo(String assignment) {
+    @Then("^I assert that Alert is assigned to \"(.*)\" on All Alerts Page$")
+    public void iAssertThatAlertIsAssignedToOnAllAlertsPage(String assignment) {
         alertDetailsManualPage.makeSureThatPeopleAndDatesSectionIsOpen();
         assertThat(alertDetailsManualPage.isAppropriateAssignmentPresent(assignment)).isTrue();
     }

@@ -18,14 +18,14 @@ Feature: Permissions - 002 - Alert - Add Task
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
       | field         | value           |
-      | Assigned to   | ISP AML Analyst |
-    And I select the first available alert on All Alerts Page
+      | Assigned to   | <assignment> |
+    And I select the first not locked alert on All Alerts Page
     And I navigate to "Task" tab on Alert Details Page
     And I create a new Task on Alert Details Page
     Then I assert that new Task is created on Alert Details Page
 
     Examples:
-      | user        |
-      | admin       |
-      | aml_analyst |
-      | aml_officer |
+      | user        | assignment      |
+      | admin       |                 |
+      | aml_analyst | ISP AML Analyst |
+      | aml_officer |                 |

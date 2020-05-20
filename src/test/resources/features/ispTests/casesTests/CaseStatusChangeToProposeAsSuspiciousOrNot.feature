@@ -19,21 +19,21 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for Cases in status "Under Investigation" and assignment "<assignment>" on All Cases Page
-    And I click on first Case Name to see Case Details on all Cases Page
+    And I select the first not locked Case on All Cases Page
     And I click key action type: "<action type>" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
-    Then I assert that Case status is "<action type>" on Case Details Page
+    Then I assert that Case status is "<status>" on Case Details Page
 
     Examples:
-      | user        | action type               | assignment      |
+      | user        | action type               | status                     | assignment      |
       #AML_CASE_WORKFLOW_ACTION_8
-      | admin       | Propose as Not Suspicious |                 |
-      | aml_officer | Propose as Not Suspicious |                 |
-      | aml_analyst | Propose as Not Suspicious | ISP AML Analyst |
+      | admin       | Propose as Not Suspicious | Proposed as Not Suspicious |                 |
+      | aml_officer | Propose as Not Suspicious | Proposed as Not Suspicious |                 |
+      | aml_analyst | Propose as Not Suspicious | Proposed as Not Suspicious | ISP AML Analyst |
       #AML_CASE_WORKFLOW_ACTION_9
-      | admin       | Propose as Suspicious     |                 |
-      | aml_officer | Propose as Suspicious     |                 |
-      | aml_analyst | Propose as Suspicious     | ISP AML Analyst |
+      | admin       | Propose as Suspicious     | Proposed as Suspicious     |                 |
+      | aml_officer | Propose as Suspicious     | Proposed as Suspicious     |                 |
+      | aml_analyst | Propose as Suspicious     | Proposed as Suspicious     | ISP AML Analyst |
 
 
   @AML_CASE_WORKFLOW_ACTION_8
@@ -59,7 +59,7 @@ Feature: Change Case Status - Propose As Suspicious or Not Suspicious KA - Workf
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all Cases in status "Under Investigation" on All Cases Page
-    And I click on first Case Name to see Case Details on all Cases Page
+    And I select the first not locked Case on All Cases Page
     Then I am not able to select key action type: "<action type>" on Case Details Page
 
     Examples:

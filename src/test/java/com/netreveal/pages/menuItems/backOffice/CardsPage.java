@@ -4,6 +4,8 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.sql.Timestamp;
+
 public class CardsPage extends CommonNetRevealPage<CardsPage> {
     public static CardsPage initCardsPage() {
         return new CardsPage().get();
@@ -19,7 +21,7 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     private WebElement firstAvailableCardNumber;
 
     @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
-    private WebElement firstAvailableCardCheckbox;
+    private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'CardsLinkToCurrentCase')]/img")
     private WebElement linkCardToCurrentCaseMassActionButton;
@@ -30,6 +32,25 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     @FindBy(xpath = "//a[contains(@id,'LinkEntityToCurrentCase')]/span")
     private WebElement linkEntityToCurrentCaseOption;
 
+    @FindBy(xpath = "//span[contains(@id,'AddAlert')]/img")
+    private WebElement linkCustomerToNewAlertIcon;
+
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    private WebElement scoreField;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+
+    private String sampleText = "BEAST text " + timestamp;
+
     public void fillSearchCardholderNameField(String name) {
         searchCardholderName.clear();
         searchCardholderName.sendKeys(name);
@@ -39,8 +60,8 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
-    public void selectFirstCardCheckbox() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCardCheckbox);
+    public void selectFirstCheckbox() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
     }
 
     public void clickLinkCardToCurrentCaseMassActionButton() {
@@ -58,5 +79,18 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     public void clickLinkCardToCurrentCaseSingleActionButton() {
         waits.waitForElementToBeClickableAndClick(mainActionButtonArrow);
         waits.waitForElementToBeClickableAndClick(linkEntityToCurrentCaseOption);
+    }
+
+    public void clickLinkAccountToNewAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToNewAlertIcon);
+    }
+
+    public void fillRequiredToCreateNewAlertFields() {
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

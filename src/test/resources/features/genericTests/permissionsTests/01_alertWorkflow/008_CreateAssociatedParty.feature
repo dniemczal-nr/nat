@@ -1,7 +1,7 @@
-#mvn clean verify -Dtags="@GEN_CreateAssociatedPartyBaseOnAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_008_CreateAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_CreateAssociatedPartyBaseOnAlert
+@GEN_008_CreateAssociatedParty
 @ignore
 
 Feature: Permissions - 008 - Alert - Create Associated Party
@@ -14,7 +14,7 @@ Feature: Permissions - 008 - Alert - Create Associated Party
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
     And I create new Personal Associated Party in Subject tab on Alert Details Page

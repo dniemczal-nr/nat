@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_13_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_13_WITHOUT_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -21,7 +21,7 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
       | field         | value |
       | Type/Sub-Type | AML   |
     And I am searching for alerts in status "<status>" and assignment "<assignment>" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Reopen"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Assigned"
@@ -43,7 +43,7 @@ Feature: Change Alert Status - Reopen KA - Workflow 13
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "<status>", and type "AML" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Reopen" for Alert
 
     Examples:

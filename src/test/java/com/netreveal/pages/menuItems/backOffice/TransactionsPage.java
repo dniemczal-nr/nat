@@ -1,9 +1,116 @@
 package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+import java.sql.Timestamp;
 
 public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
+
     public static TransactionsPage initTransactionsPage() {
         return new TransactionsPage().get();
+    }
+
+    @FindBy(xpath = "//input[contains(@id,'TransactionsSearch')]")
+    private WebElement searchTransactionId;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    private WebElement firstAvailableCheckbox;
+
+    @FindBy(xpath = "(//td[contains(@class,'TXN_NUM')]/a)[1]")
+    private WebElement firstAvailableTransactionId;
+
+    @FindBy(xpath = "//span[contains(@id,'NewAlert')]/img")
+    private WebElement linkCustomerToNewAlertIcon;
+
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    private WebElement scoreField;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstAlertRow;
+
+    @FindBy(xpath = "(//td[contains(@class,'SOURCE_TXN_NUM')]/a)[1]")
+    private WebElement firstAvailableTransaction;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkTransactionsToCurrentAlert')]/img")
+    private WebElement linkAccountToCurrentAlertIcon;
+
+    @FindBy(xpath = "//a[contains(@id,'ContextSwitch_Trans')]/img[contains(@alt,'Select View')]")
+    private WebElement transactionViewDropdownArrow;
+
+    @FindBy(xpath = "//a[contains(@title,'Select View')]/span[contains(text(),'Transactions')]")
+    private WebElement standardTransactionOption;
+
+    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+
+    private String sampleText = "BEAST text " + timestamp;
+
+    public void fillSearchCardholderNameField(String id) {
+        searchTransactionId.clear();
+        searchTransactionId.sendKeys(id);
+    }
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void selectFirstCheckbox() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
+    }
+
+    public void getFirstAvailableTransactionId() {
+        scenarioDataContainer.putValue("transactionId", firstAvailableTransactionId.getText());
+    }
+
+    public void clickLinkAccountToNewAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToNewAlertIcon);
+    }
+
+    public void fillRequiredToCreateNewAlertFields() {
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void navigateToTab(String tab) {
+        String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public boolean isRememberedAlertDescriptionPresent() {
+        String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(firstAlertRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectFirstAvailableTransaction() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableTransaction);
+    }
+
+    public void clickLinkCardToCurrentAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAccountToCurrentAlertIcon);
+    }
+
+    public void makeSureThatStandardTransactionViewIsActive() {
+        waits.waitForElementToBeClickableAndClick(transactionViewDropdownArrow);
+        waits.waitForElementToBeClickableAndClick(standardTransactionOption);
     }
 }

@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION_MANUAL_ALERTS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_11_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -23,7 +23,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
       | Type/Sub-Type | AML          |
       | Assigned to   | <assignment> |
     And I am searching for all alerts in status "<status>" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Closed Non Suspicious"
@@ -48,7 +48,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
       | Alert Source  | MANUAL |
       | Type/Sub-Type | AML    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     Then I assert that warning is displayed and Alert status is still "Assigned"
 
@@ -66,7 +66,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert
 
     Examples:
@@ -98,7 +98,7 @@ Feature: Change Alert Status - Close as Non Suspicious KA - Workflow 11
       | Alert Source  | MANUAL |
       | Type/Sub-Type | AML    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that I am not able to select key action type: "Close as Non Suspicious" for Alert
 
     Examples:

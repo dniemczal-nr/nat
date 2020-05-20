@@ -13,7 +13,7 @@ Feature:  Permissions - 109 - Case - Link Cards to Current Case Mass Action
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I click on first Case Name to see Case Details on all Cases Page
+    And I select the first not locked Case on All Cases Page
     And I am on Main Menu
     And I open menu item: "Back Office->Cards"
     And I search all Cards on Cards Page

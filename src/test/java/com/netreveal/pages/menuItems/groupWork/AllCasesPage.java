@@ -73,6 +73,21 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement caseOrgUnitDropDown;
 
+    @FindBy(xpath = "//span[contains(@id,'Assign')]/img")
+    private WebElement assignIcon;
+
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
+    private WebElement groupNameField;
+
+    @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
+    private WebElement groupNameButton;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
+    private WebElement commentFields;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstCaseRow;
+
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
     private String sampleText = "BEAST text " + timestamp;
@@ -160,7 +175,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void navigateToTab(String tabName) {
         if ( tabName.equals("Task") || tabName.equals("Tasks") ) {
             tabName = "Work1";
-        } else if ( tabName.equals("Alert Details") ) {
+        } else if ( tabName.equals("Case Details") ) {
             tabName = "Summary";
         }
         String path = "//a[contains(@id,'AssembleCaseInformation')]/span[contains(@id,'" + tabName + "')]";
@@ -238,5 +253,43 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                 }
             }
         }
+    }
+
+    public void selectFirstNotLockedCase() {
+        By firstNotLockedCase = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
+                + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
+        By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                + "'CASE_NAME')]/a)[1]");
+
+        waits.waitForElementToBeClickable(firstCase);
+        while (!utils.isElementPresent(firstNotLockedCase)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
+    }
+
+    public void clickAssignIcon() {
+        waits.waitForElementToBeClickableAndClick(assignIcon);
+    }
+
+    public void selectGroupToWhomCaseWillBeAssigned(String groupName) {
+        String name = "%" + groupName + "%";
+        groupNameField.clear();
+        groupNameField.sendKeys(name);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(groupNameButton);
+    }
+
+    public void fillCommentField() {
+        commentFields.sendKeys("BEAST comment");
+    }
+
+    public boolean isFirstPresentCaseAssignToUser(String user) {
+        if (user.equals("admin")) {
+            user = "admin lastname";
+        }
+        String path = "//table/tbody/tr[1]/td[6][contains(text(),'" + user + "')]";
+        waits.waitForElementVisibility(firstCaseRow);
+        return utils.isElementPresent(By.xpath(path));
     }
 }

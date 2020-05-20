@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_08_WITH_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_08_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -18,9 +18,9 @@ Feature: Change Alert Status - Assign KA - Workflow 08
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign"
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "Assigned"
 
@@ -41,9 +41,9 @@ Feature: Change Alert Status - Assign KA - Workflow 08
       | Type/Sub-Type | AML    |
       | Alert Source  | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign"
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "Assigned"
 
@@ -61,8 +61,8 @@ Feature: Change Alert Status - Assign KA - Workflow 08
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page
-    And I select the first available alert on All Alerts Page
-    Then I assert that I am not able to select key action type: "Assigned" for Alert
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that I am not able to select key action type: "Assign" for Alert
 
     Examples:
       | user                    |

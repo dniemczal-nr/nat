@@ -17,16 +17,16 @@ Feature: Permissions - 004 - Alert - Remove Task
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value           |
-      | Assigned to   | ISP AML Analyst |
-    And I select the first available alert on All Alerts Page
+      | field       | value        |
+      | Assigned to | <assignment> |
+    And I select the first not locked alert on All Alerts Page
     And I navigate to "Task" tab on Alert Details Page
     And I get task description from first available task on Alert Details Page
-    And I delete first task using trash icon on Alert Details Page
+    And I delete first task assigned to "<user>" using trash icon on Alert Details Page
     Then I assert that task is deleted on Alert Details Page
 
     Examples:
-      | user        |
-      | admin       |
-      | aml_analyst |
-      | aml_officer |
+      | user        | assignment      |
+      | admin       |                 |
+      | aml_analyst | ISP AML Analyst |
+      | aml_officer |                 |

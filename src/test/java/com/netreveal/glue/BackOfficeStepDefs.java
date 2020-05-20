@@ -2,11 +2,15 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CardsPage;
+import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.AccountDetailsPage;
 import com.netreveal.pages.other.AssociatedPartyDetailsPage;
+import com.netreveal.pages.other.CardDetailsPage;
 import com.netreveal.pages.other.CustomerDetailsPage;
+import com.netreveal.pages.other.EmployeeDetailsPage;
+import com.netreveal.pages.other.TransactionDetailsPage;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 
@@ -17,9 +21,13 @@ public class BackOfficeStepDefs {
     private AccountDetailsPage accountDetailPage;
     private AssociatedPartyDetailsPage associatedPartyDetailsPage;
     private AssociatedPartiesPage associatedPartiesPage;
+    private CardDetailsPage cardDetailsPage;
     private CardsPage cardsPage;
     private CustomerDetailsPage customerDetailsPage;
     private CustomersPage customersPage;
+    private EmployeeDetailsPage employeeDetailsPage;
+    private TransactionDetailsPage transactionDetailsPage;
+    private TransactionsPage transactionsPage;
 
     @When("^I am searching for all customers$")
     public void iAmSearchingForAllCustomers() {
@@ -73,8 +81,8 @@ public class BackOfficeStepDefs {
         assertThat(customersPage.isCorrectAssignmentPresentInOpenAmlAlertsTab(assignment)).isTrue();
     }
 
-    @When("^I search a sample account on Accounts Page$")
-    public void iSearchASampleAccountOnAccountsPage() {
+    @When("^I search all account on Accounts Page$")
+    public void iSearchAllAccountOnAccountsPage() {
         accountsPage = AccountsPage.initAccountsPage();
         accountsPage.fillSearchAccountNameField("%A%");
         accountsPage.clickSearch();
@@ -381,7 +389,7 @@ public class BackOfficeStepDefs {
     @When("^I select first available Card checkbox on Cards Page$")
     public void iSelectFirstAvailableCardCheckboxOnCardsPage() {
         cardsPage = CardsPage.initCardsPage();
-        cardsPage.selectFirstCardCheckbox();
+        cardsPage.selectFirstCheckbox();
     }
 
     @When("^I link Card to current Case \\(mass action\\) on Cards Page$")
@@ -535,5 +543,384 @@ public class BackOfficeStepDefs {
     public void iAssertThatNoteIsCreatedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isCorrectNotePresent()).isTrue();
+    }
+
+    @When("^I search Associated Party from \"(.*)\" Source on Associated Parties Page$")
+    public void iSearchAssociatedPartyFromSourceOnAssociatedPartiesPage(String source) {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
+        associatedPartiesPage.openSupplementaryAttributesSection();
+        associatedPartiesPage.fillSourceAssociatedPartyField(source);
+        associatedPartiesPage.clickSearch();
+    }
+
+    @When("^I get first Customer Name on Customers Page$")
+    public void iGetFirstCustomerNameOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.getFirstCustomerName();
+    }
+
+    @When("^I select first Customer checkbox on Customers Page$")
+    public void iSelectFirstCustomerCheckboxOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.chooseFirstCustomerCheckbox();
+    }
+
+    @When("^I link Customer To new Alert on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToNewAlertOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToNewAlertIcon();
+        customersPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I navigate to \"(.*)\" tab in Alerts tab on Customer Details Page$")
+    public void iNavigateToTabInAlertsTabOnCustomerDetailsPage(String tabName) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.navigateToTab(tabName);
+    }
+
+    @Then("^I assert that remembered alert description is present on Customer Details Page$")
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isRememberedAlertDescriptionPresent()).isTrue();
+    }
+
+    @When("^I link Customer To new Alert in Alerts tab on Customer Details Page$")
+    public void iLinkCustomerToNewAlertInAlertsTabOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickLinkCustomerToNewAlertButton();
+        customersPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I link Customer to new Alert on Customer Details Page$")
+    public void iLinkCustomerToNewAlertOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        customerDetailsPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I link Customer to current Alert on Customer Details Page$")
+    public void iLinkCustomerToCurrentAlertOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
+    }
+
+    @Then("^I assert that Alert with remembered id is present on Customer Details Page$")
+    public void iAssertThatAlertWithRememberedIdIsPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isRememberedAlertIdPresent()).isTrue();
+    }
+
+    @When("^I link Customer To current Alert on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToCurrentAlertOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToCurrentAlertIcon();
+    }
+
+    @When("^I get first Account Id on Accounts Page$")
+    public void iGetFirstAccountIdOnAccountsPage() {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.getFirstAccountName();
+    }
+
+    @When("^I select first Account checkbox on Accounts Page$")
+    public void iSelectFirstAccountCheckboxOnAccountsPage() {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.chooseFirstAccountCheckbox();
+    }
+
+    @When("^I link Account To new Alert on Accounts Page \\(Mass Action\\)$")
+    public void iLinkAccountToNewAlertOnAccountsPageMassAction() {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.clickLinkAccountToNewAlertIcon();
+        accountsPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @Then("^I assert that remembered alert description is present on Account Details Page$")
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        assertThat(accountDetailPage.isRememberedAlertDescriptionPresent()).isTrue();
+    }
+
+    @When("^I link Account To new Alert in Alerts tab on Account Details Page$")
+    public void iLinkAccountToNewAlertInAlertsTabOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.clickLinkAccountToNewAlertButton();
+        accountDetailPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I link Account to new Alert on Account Details Page$")
+    public void iLinkAccountToNewAlertOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.clickMainActionButtonWithOption("Link to New Alert");
+        accountDetailPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I link Account to current Alert on Account Details Page$")
+    public void iLinkAccountToCurrentAlertOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.clickMainActionButtonWithOption("Link to Current Alert");
+    }
+
+    @Then("^I assert that Alert with remembered id is present on Account Details Page$")
+    public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() {
+        accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        assertThat(accountDetailPage.isRememberedAlertIdPresent()).isTrue();
+    }
+
+    @When("^I link Account To current Alert on Accounts Page \\(Mass Action\\)$")
+    public void iLinkAccountToCurrentAlertOnAccountsPageMassAction() {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.clickLinkAccountToCurrentAlertIcon();
+    }
+
+    @When("^I link Card to new Alert on Cards Page \\(mass action\\)$")
+    public void iLinkCardToNewAlertOnCardsPageMassAction() {
+        cardsPage = CardsPage.initCardsPage();
+        cardsPage.clickLinkAccountToNewAlertIcon();
+        cardsPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I navigate to \"(.*)\" tab on Card Details Page$")
+    public void iNavigateToTabOnCardDetailsPage(String tab) {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        cardDetailsPage.navigateToTab(tab);
+    }
+
+    @Then("^I assert that remembered alert description is present on Card Details Page$")
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnCardDetailsPage() {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        assertThat(cardDetailsPage.isRememberedAlertDescriptionPresent()).isTrue();
+    }
+
+    @When("^I link Account to new Alert on Card Details Page$")
+    public void iLinkAccountToNewAlertOnCardDetailsPage() {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        cardDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        cardDetailsPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I link Account to current Alert on Card Details Page$")
+    public void iLinkAccountToCurrentAlertOnCardDetailsPage() {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        cardDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
+    }
+
+    @Then("^I assert that Alert with remembered id is present on Card Details Page$")
+    public void iAssertThatAlertWithRememberedIdIsPresentOnCardDetailsPage() {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        assertThat(cardDetailsPage.isRememberedAlertIdPresent()).isTrue();
+    }
+
+    @When("^I link Card to current Alert on Card Details Page \\(Mass Action\\)$")
+    public void iLinkCardToCurrentAlertOnCardDetailsPageMassAction() {
+        cardDetailsPage = CardDetailsPage.initCardDetailsPage();
+        cardDetailsPage.clickLinkCardToCurrentAlertIcon();
+    }
+
+    @When("^I search all Transactions on Transactions Page$")
+    public void iSearchAllTransactionsOnTransactionsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.makeSureThatStandardTransactionViewIsActive();
+        transactionsPage.fillSearchCardholderNameField("%T%");
+        transactionsPage.clickSearch();
+    }
+
+    @When("^I select first available Transactions checkbox on Transactions Page$")
+    public void iSelectFirstAvailableTransactionsCheckboxOnTransactionsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.selectFirstCheckbox();
+    }
+
+    @When("^I get first available Transactions Id on Transactions Page$")
+    public void iGetFirstAvailableTransactionsIdOnTransactionsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.getFirstAvailableTransactionId();
+    }
+
+    @When("^I link Transaction to new Alert on Transactions Page \\(mass action\\)$")
+    public void iLinkTransactionToNewAlertOnTransactionsPageMassAction() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickLinkAccountToNewAlertIcon();
+        transactionsPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I navigate to \"(.*)\" tab on Transaction Details Page$")
+    public void iNavigateToTabOnTransactionDetailsPage(String tab) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.navigateToTab(tab);
+    }
+
+    @Then("^I assert that remembered alert description is present on Transaction Details Page$")
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnTransactionDetailsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        assertThat(transactionsPage.isRememberedAlertDescriptionPresent()).isTrue();
+    }
+
+    @When("^I select the first available Transaction on Transactions Page$")
+    public void iSelectTheFirstAvailableTransactionOnTransactionsPage() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.selectFirstAvailableTransaction();
+    }
+
+    @When("^I link Transaction To new Alert in Alerts tab on Transaction Details Page$")
+    public void iLinkTransactionToNewAlertInAlertsTabOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.clickLinkTransactionToNewAlertButton();
+        transactionDetailsPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I link Transaction to new Alert on Transaction Details Page$")
+    public void iLinkTransactionToNewAlertOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        transactionDetailsPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I link Transaction to current Alert on Transaction Details Page$")
+    public void iLinkTransactionToCurrentAlertOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
+    }
+
+    @Then("^I assert that Alert with remembered id is present on Transaction Details Page$")
+    public void iAssertThatAlertWithRememberedIdIsPresentOnTransactionDetailsPage() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        assertThat(transactionDetailsPage.isRememberedAlertIdPresent()).isTrue();
+    }
+
+    @When("^I link Transaction to current Alert on Transaction Details Page \\(Mass Action\\)$")
+    public void iLinkTransactionToCurrentAlertOnTransactionDetailsPageMassAction() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickLinkCardToCurrentAlertIcon();
+    }
+
+    @When("^I link Employee to new Alert on Employee Details Page$")
+    public void iLinkEmployeeToNewAlertOnEmployeeDetailsPage() {
+        employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        employeeDetailsPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I link Employee to current Alert on Employee Details Page$")
+    public void iLinkEmployeeToCurrentAlertOnEmployeeDetailsPage() {
+        employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
+        employeeDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
+    }
+
+    @When("^I link Associated Party to new Alert on Associated Party Details Page$")
+    public void iLinkAssociatedPartyToNewAlertOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to New Alert");
+        associatedPartyDetailsPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @When("^I get Associated Party Name on Associated Party Details Page$")
+    public void iGetAssociatedPartyNameOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.getAssociatedPartyName();
+    }
+
+    @When("^I link Associated Party to current Alert on Associated Party Details Page$")
+    public void iLinkAssociatedPartyToCurrentAlertOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickMainActionButtonWithOption("Link to Current Alert");
+    }
+
+    @Then("^I assert that remembered alert description is present on Associated Party Details Page$")
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedAlertDescriptionPresent()).isTrue();
+    }
+
+    @Then("^I assert that Alert with remembered id is present on Associated Party Details Page$")
+    public void iAssertThatAlertWithRememberedIdIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isRememberedAlertIdPresent()).isTrue();
+    }
+
+    @When("^I get first Associated Party Name on Associated Parties Page$")
+    public void iGetFirstAssociatedPartyNameOnAssociatedPartiesPage() {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.getFirstAssociatedPartyName();
+    }
+
+    @When("^I select first Associated Party checkbox on Associated Parties Page$")
+    public void iSelectFirstAssociatedPartyCheckboxOnAssociatedPartiesPage() {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.chooseFirstAssociatedPartyCheckbox();
+    }
+
+    @When("^I link Associated Party to current Alert on Associated Parties Page \\(Mass Action\\)$")
+    public void iLinkAssociatedPartyToCurrentAlertOnAssociatedPartiesPageMassAction() {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.clickLinkAssociatedPartyToCurrentAlertIcon();
+    }
+
+    @When("^I link Associated Party to new Alert on Associated Parties Page \\(Mass Action\\)$")
+    public void iLinkAssociatedPartyToNewAlertOnAssociatedPartiesPageMassAction() {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.clickLinkAssociatedPartyToNewAlertIcon();
+        associatedPartiesPage.fillRequiredToCreateNewAlertFields();
+    }
+
+    @Then("^I assert that Case with remembered Name is present on Customer Details Page$")
+    public void iAssertThatCaseWithRememberedNameIsPresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isRememberedCaseNamePresent()).isTrue();
+    }
+
+    @When("^I select remembered Case on Customer Details Page$")
+    public void iSelectRememberedCaseOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.selectRememberedCase();
+    }
+
+    @When("^I link Customer To new Case in Cases tab on Customer Details Page$")
+    public void iLinkCustomerToNewCaseInCasesTabOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickLinkCustomerToNewCaseButton();
+        customerDetailsPage.fillRequiredToCreateNewCaseFields();
+        customerDetailsPage.clickContinue();
+        customerDetailsPage.clickSave();
+    }
+
+    @When("^I link Customer To new Case on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToNewCaseOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToNewCaseIcon();
+        customersPage.fillRequiredToCreateNewCaseFields();
+        customersPage.clickContinue();
+        customersPage.clickSave();
+    }
+
+    @When("^I link Customer to new Case on Customer Details Page$")
+    public void iLinkCustomerToNewCaseOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickMainActionButtonWithOption("Link to New Case");
+        customerDetailsPage.fillRequiredToCreateNewCaseFields();
+        customerDetailsPage.clickContinue();
+        customerDetailsPage.clickSave();
+    }
+
+    @When("^I link Customer To current Case on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToCurrentCaseOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToCurrentCaseIcon();
+    }
+
+    @When("^I link Customer to current Case on Customer Details Page$")
+    public void iLinkCustomerToCurrentCaseOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+    }
+
+    @When("^I link Customer To existing Case on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToExistingCaseOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToExistingCaseIcon();
+        customersPage.findCaseById("%C%");
+        customersPage.getFirstCaseName();
+        customersPage.selectFirstCase();
     }
 }

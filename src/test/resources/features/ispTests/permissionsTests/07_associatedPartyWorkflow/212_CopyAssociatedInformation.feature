@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@CopyAssociatedInformationAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@CopyAssociatedInformationOnAssociatedPartyPage" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity

@@ -5,6 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.sql.Timestamp;
+
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public static CustomersPage initCustomersPage() {
         return new CustomersPage().get();
@@ -54,6 +56,46 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(xpath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a")
     private WebElement alertHyperlink;
+
+    @FindBy(xpath = "//table[contains(@id,'CustomerAlerts_AMLOpen')]")
+    private WebElement openAmlAlertTable;
+
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
+    private WebElement firstCustomerName;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    private WebElement firstCheckboxButton;
+
+    @FindBy(xpath = "//span[contains(@id,'CustomerSearchCreateNewAlert')]/img")
+    private WebElement linkCustomerToNewAlertIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToCurrentAlert')]/img")
+    private WebElement linkCustomerToCurrentAlertIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateCase')]/img")
+    private WebElement linkCustomerToNewCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img[contains(@alt,'current')]")
+    private WebElement linkCustomerToCurrentCaseIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img[contains(@alt,'existing')]")
+    private WebElement linkCustomerToExistingCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
+    private WebElement caseIdField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    private WebElement firstCaseName;
+
+    private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+
+    private String sampleText = "BEAST text " + timestamp;
 
     public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
@@ -106,6 +148,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public boolean isAlertIdentifierHyperlinkPresent() {
+        waits.waitForElementVisibility(openAmlAlertTable);
         return utils.isElementPresent(alertHyperlink);
     }
 
@@ -135,5 +178,76 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(firstAvailableAlert);
         String path = "(//td[@class=\" ASSIGNED_TO\"][contains(text(),'" + user + "')])[1]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void getFirstCustomerName() {
+        waits.waitForElementVisibility(firstCustomerName);
+        scenarioDataContainer.putValue("customerName", firstCustomerName.getText());
+    }
+
+    public void chooseFirstCustomerCheckbox() {
+        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+    }
+
+    public void clickLinkCustomerToNewAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToNewAlertIcon);
+    }
+
+    public void fillRequiredToCreateNewAlertFields() {
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickLinkCustomerToCurrentAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToCurrentAlertIcon);
+    }
+
+    public void clickLinkCustomerToNewCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToNewCaseIcon);
+    }
+
+    public void fillRequiredToCreateNewCaseFields() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("caseName", sampleText);
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.sendKeys(sampleText);
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickLinkCustomerToCurrentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToCurrentCaseIcon);
+    }
+
+    public void clickLinkCustomerToExistingCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToExistingCaseIcon);
+    }
+
+    public void findCaseById(String caseId) {
+        waits.waitForElementVisibility(caseIdField);
+        caseIdField.clear();
+        caseIdField.sendKeys(caseId);
+        searchButton.click();
+    }
+
+    public void getFirstCaseName() {
+        String caseName = firstCaseName.getText();
+        String selectedCaseName = caseName.substring(7);
+        scenarioDataContainer.putValue("caseName", selectedCaseName);
+    }
+
+    public void selectFirstCase() {
+        waits.waitForElementToBeClickableAndClick(firstCaseName);
     }
 }

@@ -36,6 +36,36 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable')][contains(text(),'Showing')]")
     private WebElement endOfResultTable;
 
+    @FindBy(xpath = "//a[contains(@id,'SearchAssocPartyAttributes')]")
+    private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//input[contains(@name,'SOURCE_SYSTEM')]")
+    private WebElement sourceSearchField;
+
+    @FindBy(xpath = "//select[contains(@id,'PARTY_TYPE_CODE')]")
+    private WebElement associatedPartyTypeField;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    private WebElement firstCheckboxButton;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkCurrentAlert')]/img")
+    private WebElement linkAssociatedPartyToCurrentAlertIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'AssociatedParty_CreateAlert')]/img")
+    private WebElement linkAssociatedPartyToNewAlertIcon;
+
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    private WebElement scoreField;
+
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
     private String sampleText = "BEAST text " + timestamp;
@@ -86,5 +116,43 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
                 + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(endOfResultTable);
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void openSupplementaryAttributesSection() {
+        if (!associatedPartyTypeField.isDisplayed()) {
+            supplementaryAttributesLabel.click();
+        }
+    }
+
+    public void fillSourceAssociatedPartyField(String source) {
+        waits.waitForElementVisibility(sourceSearchField);
+        sourceSearchField.clear();
+        sourceSearchField.sendKeys(source);
+    }
+
+    public void getFirstAssociatedPartyName() {
+        waits.waitForElementVisibility(firstAssociatedParty);
+        scenarioDataContainer.putValue("associatedPartyName", firstAssociatedParty.getText());
+    }
+
+    public void chooseFirstAssociatedPartyCheckbox() {
+        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+    }
+
+    public void clickLinkAssociatedPartyToCurrentAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAssociatedPartyToCurrentAlertIcon);
+    }
+
+    public void clickLinkAssociatedPartyToNewAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAssociatedPartyToNewAlertIcon);
+    }
+
+    public void fillRequiredToCreateNewAlertFields() {
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("sampleText", sampleText);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

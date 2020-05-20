@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_07_WITH_PERMISSION_BUSINESS_GROUP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_07_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -21,16 +21,17 @@ Feature: Change Alert Status - Assign MA - Workflow 07
       | field         | value  |
       | Alert Source  | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
-    And I select first alert and choose icon Assign (Mass Action) in Open AML Alerts Tab
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select first alert and choose icon Assign (Mass Action) in Open AML Alerts Tab on Alert Details Page
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert is assigned to "admin lastname" in Open AML Alerts Tab
 
     Examples:
-      | user  |
-      | admin |
+      | user        |
+      | admin       |
+      | aml_officer |
 
 
   @AML_ALERT_WORKFLOW_ACTION_07
@@ -44,7 +45,7 @@ Feature: Change Alert Status - Assign MA - Workflow 07
       | Alert Source  | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select first alert and choose icon Assign (Mass Action) on All Alerts Page
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert is assigned to "admin lastname" in Open AML Alerts Tab
     When I am on Main Menu
@@ -54,12 +55,13 @@ Feature: Change Alert Status - Assign MA - Workflow 07
       | Alert Source  | SM    |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select first alert and choose icon Assign (Mass Action) on All Alerts Page
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that first Alert is assigned to user "admin lastname" on All Alerts Page
 
     Examples:
       | user        |
+      | admin       |
       | aml_officer |
 
 
@@ -74,10 +76,10 @@ Feature: Change Alert Status - Assign MA - Workflow 07
       | Alert Source  | MANUAL |
     And I am searching for all alerts in status "Assigned" on All Alerts Page
     And I select first alert and choose icon Assign (Mass Action) on All Alerts Page
-    And I select group "admin lastname" to whom the alert will be assigned
+    And I select group "admin lastname" to whom the alert will be assigned on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
-    And I select the first available alert on All Alerts Page
-    Then I assert that Alert is assigned to "admin lastname"
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that Alert is assigned to "admin lastname" on All Alerts Page
     Then I assert that Alert status is "Assigned"
 
     Examples:

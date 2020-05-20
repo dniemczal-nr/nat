@@ -36,7 +36,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'ArrestDetailsCopy')]")
     private WebElement copyButton;
 
-    @FindBy(xpath = "//a[contains(@id,'Name_Edit')]/img")
+    @FindBy(xpath = "//a[contains(@id,'PartyName')]/img")
     private WebElement editNameButton;
 
     @FindBy(xpath = "//input[contains(@id,'AssocPartyLastName')]")
@@ -53,6 +53,27 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//span[contains(@id,'AddNote')][contains(text(),'Save')]")
     private WebElement addNoteButton;
+
+    @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
+    private WebElement mainActionButton;
+
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    private WebElement scoreField;
+
+    @FindBy(xpath = "(//span[contains(@class,'AssociatedPartySummary_SummaryFor')])[2]")
+    private WebElement associatedPartySummary;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstAlertRow;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
@@ -167,6 +188,41 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public boolean isCorrectNotePresent() {
         String path = "//textarea[contains(@name,'NOTE_CONTENT')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickMainActionButtonWithOption(String option) {
+        String path = "//span[contains(@id,'MainActionButton')][contains(text(),'" + option + "')]";
+        waits.waitForElementToBeClickableAndClick(mainActionButton);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void fillRequiredToCreateNewAlertFields() {
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.sendKeys(sampleText);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void getAssociatedPartyName() {
+        waits.waitForElementVisibility(associatedPartySummary);
+        String associatedPartyName = associatedPartySummary.getText();
+        String assoPartyName = associatedPartyName.substring(18);
+        scenarioDataContainer.putValue("associatedPartyName", assoPartyName);
+    }
+
+    public boolean isRememberedAlertDescriptionPresent() {
+        String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(firstAlertRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isRememberedAlertIdPresent() {
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("alertId") + "')]";
+        waits.waitForElementVisibility(firstAlertRow);
         return utils.isElementPresent(By.xpath(path));
     }
 }

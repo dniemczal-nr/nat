@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_09_WITHOUT_PERMISSION" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@AML_ALERT_WORKFLOW_ACTION_09" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealNonSanity
@@ -21,7 +21,7 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
       | field         | value |
       | Type/Sub-Type | AML   |
     And I am searching for alerts in status "Assigned" and assignment "<assignment>" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "To be Escalated to Case"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "To be Escalated to Case"
@@ -40,7 +40,7 @@ Feature: Change Alert Status - To be Escalated To Case KA - Workflow 09
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts in status "Assigned", and type "AML" on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I am on Alert Details Page
     Then I assert that I am not able to select key action type: "To be Escalated to Case" for Alert
 
