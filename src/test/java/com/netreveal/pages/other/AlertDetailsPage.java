@@ -527,6 +527,7 @@ public class AlertDetailsPage extends CommonNetRevealPage<AlertDetailsPage> {
     }
 
     public void expandPeopleAndDatesSection() {
+        waits.waitForElementVisibility(peopleAndDates);
         if (peopleAndDates.getAttribute("class").contains("collapsed")) {
             waits.waitForElementToBeClickableAndClick(peopleAndDates);
         }
