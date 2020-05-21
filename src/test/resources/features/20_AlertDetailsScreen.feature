@@ -1028,7 +1028,7 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-24
+  @20-25
   Scenario Outline: 20-24 Verify that user logged with <User Role> role can access Alert Details screen from My Active Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1067,7 +1067,7 @@ Feature: 20 Alert Details Screen
       | AML Investigator      | AML Investigator lastname      |
 
   @ignore
-  @20-25
+  @20-26
   Scenario Outline: 20-25 Verify that user logged with <User Role> role can access Alert Details screen from All Alerts screen
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
