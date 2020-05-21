@@ -1,4 +1,5 @@
 #mvn clean verify -Dtags="@38" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0422
+#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@38" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0422
 #
 #@38
 #@Cases
@@ -11,7 +12,7 @@
 #
 #  Background:
 #    Given I open NetReveal Environment
-#
+
 #  @38-1
 #  @Positive
 #  @Disclosures
@@ -26,7 +27,7 @@
 #    When I log into NetReveal as "AML Supervisor"
 #    And I am on Main Menu
 #    And I open menu item: "My Work->My Disclosures->Pending"
-#    Then I assert that the screen ID of the page contains: "MyDisclosuresList"
+#    Then I assert that screen ID of the page contains: "MyDisclosuresList"
 #    When I save Disclosure Id values for first "1" disclosures on My Pending Disclosures screen
 #    And I select check box for first "1" disclosures on My Pending Disclosures screen
 #    And I click on "Rework" action button on My Pending Disclosures screen
@@ -51,11 +52,11 @@
 #    When I log into NetReveal as "AML Supervisor"
 #    And I am on Main Menu
 #    And I open menu item: "My Work->My Disclosures->Pending"
-#    Then I assert that the screen ID of the page contains: "MyDisclosuresList"
+#    Then I assert that screen ID of the page contains: "MyDisclosuresList"
 #    When I save Disclosure ID values for first "1" disclosures on My Pending Disclosures screen
 #    And I select check box for first "1" disclosures on My Pending Disclosures screen
 #    And I click on "Decline" action button on My Pending Disclosures screen
-#    Then I assert that the screen ID of the page contains: "DeclineDisclosure"
+#    Then I assert that screen ID of the page contains: "DeclineDisclosure"
 #    When I select "More investigation required" from Reason dropdown on Decline Disclosure screen
 #    And I enter a comment "automated test for decline disclosure" and submit on Decline Disclosure screen
 #    Then I assert that workflow action is completed successfully on Common NetReveal screen
@@ -85,13 +86,13 @@
 #    When I log into NetReveal as "AML Supervisor"
 #    And I am on Main Menu
 #    And I open menu item: "My Work->My Disclosures->Pending"
-#    Then I assert that the screen ID of the page contains: "MyDisclosuresList"
+#    Then I assert that screen ID of the page contains: "MyDisclosuresList"
 #    When I save Disclosure ID values for first "1" disclosures on My Pending Disclosures screen
 #    And I select check box for first "1" disclosures on My Pending Disclosures screen
 #    And I click on "Approve" action button on My Pending Disclosures screen
-#    Then I assert that the screen ID of the page contains: "ApproveDisclosure"
+#    Then I assert that screen ID of the page contains: "ApproveDisclosure"
 #    When I select "More investigation required" from Reason dropdown on Approve Disclosure screen
-#    And I enter a comment "automated test for approve disclosure" and submit on Approvescreen
+#    And I enter a comment "automated test for approve disclosure" and submit on Approves creen
 #    Then I assert that workflow action is completed successfully on Common NetReveal screen
 #    When I am on Main Menu
 #    And I open menu item: "Group Work-> All Disclosures"
@@ -115,14 +116,16 @@
 #  @P2
 #  @EBE000320-1218
 #  Scenario: Verify that user with role AML Supervisor is able to access Pending Disclosures screen and that screen contains expected elements
-#    When I log into NetReveal as "AML Supervisor"
+#    When I log into NetReveal as "admin"
 #    And I am on Main Menu
 #    And I open menu item: "My Work->My Disclosures->Pending"
-#    Then I assert that the screen ID of the page contains: "MyDisclosuresList"
+#    Then I assert that screen ID of the page contains: "MyDisclosuresList"
 #    And I assert that toolbar contains button with name "Approve" on My Disclosures screen
 #    And I assert that toolbar contains button with name "Decline" on My Disclosures screen
 #    And I assert that toolbar contains button with name "Rework" on My Disclosures screen
 #    And I assert that toolbar contains button with label "Export to CSV" on My Disclosures screen
+#    #TODO: below step is to be removed - assertions are to be performed on My Pending Disclosures tab
+#    When I go to tab "My Previous Disclosures" on My Disclosures screen
 #    And I assert that Pending Disclosures List contains column with name "Disclosure ID" on My Disclosures screen
 #    And I assert that Pending Disclosures List contains column with name "Date Created" on My Disclosures screen
 #    And I assert that Pending Disclosures List contains column with name "Main Subject" on My Disclosures screen
@@ -137,15 +140,15 @@
 #    And I assert that first row from Pending Disclosures List contains hyperlink in cell for "Action: Edit" column on My Disclosures screen
 #    And I assert that first row from Pending Disclosures List contains hyperlink in cell for "Action: View Audit Log" column on My Disclosures screen
 #    When I click on "Main Subject" hyperlink on My Disclosures screen
-#    Then I assert that the screen ID of the page contains: "XXX"
+#    Then I assert that screen ID of the page contains: "XXX"
 #    When I click on "Case Name" hyperlink on My Disclosures screen
-#    Then I assert that the screen ID of the page contains: "Case_ContentDisclosure"
+#    Then I assert that screen ID of the page contains: "Case_ContentDisclosure"
 #    When I click on Back button on Common NetReveal screen
 #    And I click on "Action: Edit hyperlink" on My Disclosures screen
-#    Then I assert that the screen ID of the page contains: "XXX"
+#    Then I assert that screen ID of the page contains: "XXX"
 #    When I click on Back button on Common NetReveal screen
 #    And I click on "Action: View Audit Log" hyperlink on My Disclosures screen
-#    Then I assert that the screen ID of the page contains: "XXX"
+#    Then I assert that screen ID of the page contains: "XXX"
 #    When I am on Main Menu
 #    And I log out
 #
@@ -157,3 +160,11 @@
 #  @NetReveal
 #  @P2
 #  @EBE000320-1218
+#  Scenario: Verify that user with role AML Investigator is not able to access Pending Disclosures screen
+#    When I log into NetReveal as "AML Investigator"
+#    And I am on Main Menu
+#    And I open menu item: "My Work->My Disclosures->Pending"
+#    Then I assert that screen ID of the page does not contain: "MyDisclosuresList"
+#    And I assert error message with text: "XXX" is present on Common NetReveal screen
+#    When I am on Main Menu
+#    And I log out

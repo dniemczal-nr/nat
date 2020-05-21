@@ -47,53 +47,54 @@ import static org.awaitility.Awaitility.await;
 
 public class StepDefs {
     private AccountsPage accountsPage;
-    private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
-    private AmlScenarioManagerPage amlScenarioManagerPage;
+    private AlertDetailsAmlPage alertDetailsAmlPage;
+    private AlertDetailsPage alertDetailsPage;
+    private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private AllAlertsPage allAlertsPage;
+    private AllCasesPage allCasesPage;
+    private AllDisclosuresPage allDisclosuresPage;
+    private AllMinorGroupsPage allMinorGroupsPage;
+    private AllScreeningBatchesPage allScreeningBatchesPage;
+    private AmlScenarioManagerPage amlScenarioManagerPage;
     private BatchProcessingPage batchProcessingPage;
+    private CaseDetailsPage caseDetailsPage;
+    private ChangePasswordPage changePasswordPage;
     private CommonNetRevealPage commonNetRevealPage;
     private CreateAlertPage createAlertPage;
+    private CreateCasePage createCasePage;
+    private CreateDisclosurePage createDisclosurePage;
+    private CreateGroupsPage createGroupsPage;
+    private CreateMyMinorGroupsPage createMyMinorGroupsPage;
     private CreateUserPage createUserPage;
     private CustomersPage customersPage;
     private DowJonesPFAPage dowJonesPFAPage;
-    private FreeTextSearchPage freeTextSearchPage;
-    private LoginPage loginPage;
-    private MainMenuPage mainMenuPage;
-    private SendTestMessagePage sendTestMessagePage;
-    private SimpleSupport simpleSupport;
-    private UserDetailsPage userDetailsPage;
-    private UserPage userPage;
-    private TransactionWorklistPage transactionWorklistPage;
-    private AllScreeningBatchesPage allScreeningBatchesPage;
-    private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
-    private EimActionEscalatePage eimActionEscalatePage;
     private EimActionCommentPage eimActionCommentPage;
-    private SearchEimUserPage searchEimUserPage;
-    private MyActiveAlertsPage myActiveAlertsPage;
-    private AlertDetailsPage alertDetailsPage;
-    private ManageSubscribersPage manageSubscribersPage;
-    private AllCasesPage allCasesPage;
-    private CreateMyMinorGroupsPage createMyMinorGroupsPage;
-    private AllMinorGroupsPage allMinorGroupsPage;
-    private CaseDetailsPage caseDetailsPage;
-    private CreateCasePage createCasePage;
-    private MyActiveCasesPage myActiveCasesPage;
+    private EimActionEscalatePage eimActionEscalatePage;
+    private EimMyDisclosuresPage eimMyDisclosuresPage;
+    private EimSearchAccountsPage eimSearchAccountsPage;
     private EimSearchAlertsPage eimSearchAlertsPage;
     private EimSearchCasesPage eimSearchCasesPage;
-    private MinorGroupDetailsPage minorGroupDetailsPage;
-    private RolesPage rolesPage;
-    private UserRoleDetailsPage userRoleDetailsPage;
-    private ChangePasswordPage changePasswordPage;
-    private CreateGroupsPage createGroupsPage;
-    private UserGroupDetailsPage userGroupDetailsPage;
-    private StandardListsPage standardListsPage;
     private EimSearchDisclosuresPage eimSearchDisclosuresPage;
     private EimSearchSubjectsPage eimSearchSubjectsPage;
     private EimSearchTransactionsPage eimSearchTransactionsPage;
-    private EimSearchAccountsPage eimSearchAccountsPage;
-    private CreateDisclosurePage createDisclosurePage;
-    private AllDisclosuresPage allDisclosuresPage;
+    private FreeTextSearchPage freeTextSearchPage;
+    private LoginPage loginPage;
+    private MainMenuPage mainMenuPage;
+    private ManageSubscribersPage manageSubscribersPage;
+    private MinorGroupDetailsPage minorGroupDetailsPage;
+    private MyActiveAlertsPage myActiveAlertsPage;
+    private MyActiveCasesPage myActiveCasesPage;
+    private RolesPage rolesPage;
+    private SearchEimUserPage searchEimUserPage;
+    private SendTestMessagePage sendTestMessagePage;
+    private SimpleSupport simpleSupport;
+    private StandardListsPage standardListsPage;
+    private TransactionWorklistPage transactionWorklistPage;
+    private UserDetailsPage userDetailsPage;
+    private UserGroupDetailsPage userGroupDetailsPage;
+    private UserPage userPage;
+    private UserRoleDetailsPage userRoleDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -2002,14 +2003,40 @@ public class StepDefs {
         eimSearchDisclosuresPage.openFirstNotLockedCase();
     }
 
-    @Then("^I assert that the screen ID of the page contains: \"(.*)\"$")
-    public void iAssertThatTheScreenIdOfThePageContains(String title) {
+    @Then("^I assert that screen ID of the page contains: \"(.*)\"$")
+    public void iAssertThatScreenIdOfThePageContains(String title) {
         assertThat(commonNetRevealPage.getPageFooter()).contains(title);
+    }
+
+    @Then("^I assert that screen ID of the page does not contain: \"(.*)\"$")
+    public void iAssertThatScreenIDOfThePageDoesNotContain(String title) {
+        assertThat(commonNetRevealPage.getPageFooter()).doesNotContain(title);
     }
 
     @Then("^I assert that workflow action is completed successfully on Common NetReveal screen$")
     public void iAssertThatWorkflowActionIsCompletedSuccessfullyOnCommonNetRevealScreen() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getStatusOfWorkflowAction()).contains("success");
+    }
+
+    @Then("^I assert that toolbar contains button with name \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatToolbarContainsButtonWithNameOnMyDisclosuresScreen(String button) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        assertThat(eimMyDisclosuresPage.getListOfToolbarButtons()).contains(button);
+    }
+
+    @Then("^I assert that toolbar contains button with label \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatToolbarContainsButtonWithLabelOnMyDisclosuresScreen(String label) {
+        assertThat(eimMyDisclosuresPage.getListOfToolbarButtonsLabels()).contains(label);
+    }
+
+    @When("^I go to tab \"(.*)\" on My Disclosures screen$")
+    public void iGoToTabOnMyDisclosuresScreen(String tabName) {
+        eimMyDisclosuresPage.goToTab(tabName);
+    }
+
+    @Then("^I assert that Pending Disclosures List contains column with name \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatPendingDisclosuresListContainsColumnWithNameOnMyDisclosuresScreen(String columnName) {
+        assertThat(eimMyDisclosuresPage.getListOfTableColumns()).contains(columnName);
     }
 }

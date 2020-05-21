@@ -9,6 +9,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
+    public static CommonNetRevealPage initCommonNetRevealPage() {
+        return (CommonNetRevealPage) new CommonNetRevealPage().get();
+    }
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
@@ -49,10 +52,6 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public WebElement getBackButton() {
         return backButton;
-    }
-
-    public static CommonNetRevealPage initCommonNetRevealPage() {
-        return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
     public WebElement getHeader() {
