@@ -289,8 +289,7 @@ Feature: 30 Scenario Manager AML SA Screen
   @EditMode
   @EBE000320-1549
   Scenario: 30-5 Verify that logged user with AML Scenario Manager role can edit scenario and promote it to production
-    When I log into NetReveal as "admin"
-    #    When I log into NetReveal as "AML Scenario Manager"
+    When I log into NetReveal as "AML Scenario Manager"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I open "Production" tab on Aml Scenario Manager page
@@ -303,4 +302,3 @@ Feature: 30 Scenario Manager AML SA Screen
     Then I successfully promote the latest configuration from development to production on Aml Scenario Manager page
     And I am on Main Menu
     And I log out
-#    workin on qa
