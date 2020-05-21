@@ -233,3 +233,260 @@ Feature: 26 Case Details Screen
     Examples:
       | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
       | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
+
+  @26-7
+  @EBE000320-1218
+  @Positive
+  @LinkCustomerToCase
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that logged user with "<User Role>" role can perform Link Customer to AML Case
+    Given I open NetReveal Environment
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[26-7]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I click on link with text: "Subjects"
+    And I click on link with text: "Customers"
+    And I click on link customer to case icon on Case Details screen
+    And I provide and submit a search criteria on EIM Search Subjects screen:
+      | field         | value    |
+      | Customer Type | Personal |
+    And I save first matched customer name on EIM Search Subjects screen
+    And I select first matched customer on EIM Search Subjects screen
+    Then I can see that customer with saved name is linked to case
+    Examples:
+      | User Role        |
+      | AML Investigator |
+      | AML Supervisor   |
+
+
+  @26-8
+  @EBE000320-1218
+  @Positive
+  @LinkTransactionToCase
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that logged user with "<User Role>" role can perform Link Transaction to AML Case
+    Given I open NetReveal Environment
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[26-8]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I click on link with text: "Entities"
+    And I click on link with text: "Transactions"
+    And I click on link another transaction to the case on Case Details screen
+    And I provide and submit a search criteria on EIM Search Transactions screen:
+      | field      | value   |
+      | Value From | 0       |
+      | Value To   | 1000000 |
+    And I save first matched transaction id on EIM Search Transactions screen
+    And I select first matched transaction on EIM Search Transactions screen
+    And I click on link with text: "Entities"
+    And I click on link with text: "Transactions"
+    Then I can see that transaction with saved id is linked to case
+    Examples:
+      | User Role        |
+      | AML Investigator |
+      | AML Supervisor   |
+
+
+  @26-9
+  @EBE000320-1218
+  @Positive
+  @LinkAccountToCase
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that logged user with "<User Role>" role can perform Link Transaction to AML Case
+    Given I open NetReveal Environment
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[26-9]  |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I click on link with text: "Entities"
+    And I click on link with text: "Accounts"
+    And I click on link an account to the case on Case Details screen
+    And I provide and submit a search criteria on EIM Search Accounts screen:
+      | field         | value    |
+      | Customer Type | Personal |
+    And I save first matched account name on EIM Search Accounts screen
+    And I select first matched account on EIM Search Accounts screen
+    Then I can see that account with saved name is linked to case
+    Examples:
+      | User Role        |
+      | AML Investigator |
+      | AML Supervisor   |
+
+  @26-10
+  @EBE000320-1218
+  @Positive
+  @Disclosures
+  @CreateDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: Verify that logged user with <User Role> role can perform Create 'NORDEA' type disclousure action on AML case (<Status Before> -> <Status After>)
+    Given I open NetReveal Environment
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value                           |
+      | Name              | AutoTestCase[26-10] <User Role> |
+      | Description       | desc                            |
+      | Type/Sub-Type     | AML                             |
+      | Organization Unit | Nordea Bank Finland             |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    And I can see that case is in status "<Status Before>" on Case Details screen
+    When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I create disclosure with following data on Create Disclosure screen:
+      | field                     | value                           |
+      | Script                    | Case Narrative                  |
+      | Explanation / Description | AutoTestDisc[26-10] <User Role> |
+    Then I can see that case is in status "<Status After>" on Case Details screen
+    And I can see that case description is equal to "AutoTestDisc[26-10] <User Role>" on Case Details screen
+    When I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I can see following data in disclosures tab on Case Details screen
+      | Created By       | Status         |
+      | <User Full Name> | New Disclosure |
+
+    Examples:
+      | User Role        | Status Before       | Status After          | User Full Name   |
+      | AML Investigator | Under Investigation | Disclosure Determined | AML Investigator |
+      | AML Supervisor   | Under Investigation | Disclosure Determined | AML Supervisor   |
+
+  @26-11
+  @EBE000320-1218
+  @Negative
+  @Disclosures
+  @CreateDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: (OUTLINE) Verify that logged user with <User Role> role can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
+    Given I open NetReveal Environment
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    When I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field  | value    |
+      | Status | <Status> |
+    And I open the first not locked case from the search results list
+    Then I can see that case is in status "<Status>" on Case Details screen
+    And I cannot see "<Create Disclosure>" button in Key Actions sections on Case Details screen
+
+    Examples:
+      | User Role        | Status                |
+      | AML Investigator | Awaiting Information  |
+      | AML Supervisor   | Awaiting Information  |
+      | AML Investigator | Closed                |
+      | AML Supervisor   | Closed                |
+      | AML Investigator | Case QA               |
+      | AML Supervisor   | Case QA               |
+      | AML Investigator | Disclosure determined |
+      | AML Supervisor   | Disclosure determined |
+      | AML Investigator | Disclosure Review     |
+      | AML Supervisor   | Disclosure Review     |
+      | AML Investigator | Reported              |
+      | AML Supervisor   | Reported              |
+      | AML Investigator | Reported/Closed       |
+      | AML Supervisor   | Reported/Closed       |
+
+  @26-12
+  @EBE000320-1218
+  @Negative
+  @Disclosures
+  @CreateDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario Outline: (OUTLINE) Verify that logged user with <User Role> role can't perform Create 'FINCEN' type disclousure action on AML case with <Status> status
+    Given I open NetReveal Environment
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    When I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field  | value    |
+      | Status | <Status> |
+    And I open the first not locked case from the search results list
+    Then I can see that case is in status "<Status>" on Case Details screen
+    And I cannot see "<Create FinCEN Disclosure>" button in Key Actions sections on Case Details screen
+    Examples:
+      | User Role        | Status                |
+      | AML Investigator | Under Investigation   |
+      | AML Supervisor   | Under Investigation   |
+      | AML Investigator | Awaiting Information  |
+      | AML Supervisor   | Awaiting Information  |
+      | AML Investigator | Closed                |
+      | AML Supervisor   | Closed                |
+      | AML Investigator | Case QA               |
+      | AML Supervisor   | Case QA               |
+      | AML Investigator | Disclosure determined |
+      | AML Supervisor   | Disclosure determined |
+      | AML Investigator | Disclosure Review     |
+      | AML Supervisor   | Disclosure Review     |
+      | AML Investigator | Reported              |
+      | AML Supervisor   | Reported              |
+      | AML Investigator | Reported/Closed       |
+      | AML Supervisor   | Reported/Closed       |
+
+
+  @26-13
+  @EBE000320-1218
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  Scenario: Verify that Case Details screen – Disclosures section contains expected elements
+    Given I open NetReveal Environment
+    And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    When I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[26-13] |
+      | Description       | desc                |
+      | Type/Sub-Type     | AML                 |
+      | Organization Unit | Nordea Bank Finland |
+    Then I see "CFG-20009 - Workflow action completed" success message
+    When I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I can see following columns in disclosures table on Case Details screen
+      | Disclosure ID |
+      | Date Created  |
+      | Date Filed    |
+      | Created By    |
+      | Status        |
+      | Last Updated  |
+      | Form          |
