@@ -44,7 +44,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlertFromList;
 
-    @FindBy(xpath = "//img[@alt = 'Alert Audit Log']")
+    @FindBy(xpath = "//img[@alt = 'Audit history']")
     private WebElement auditButton;
 
     @FindBy(xpath = "//span[text() = 'Case Details']")
@@ -52,6 +52,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class, 'AssignedTo')]/span")
     private WebElement assignedToValue;
+
+    @FindBy(xpath = "//a[contains(@id, 'CaseManagement')]")
+    private WebElement caseManagementSectionExpander;
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
@@ -127,5 +130,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public String getAssignedUsername() {
         waits.waitForElementVisibility(assignedToValue);
         return assignedToValue.getText();
+    }
+
+    public void expandCaseManagementTab() {
+        if (caseManagementSectionExpander.getAttribute("class").contains("collapsed")) {
+            waits.waitForElementToBeClickableAndClick(caseManagementSectionExpander);
+        }
     }
 }

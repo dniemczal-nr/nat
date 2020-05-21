@@ -1444,6 +1444,7 @@ public class StepDefs {
     public void iClickOnCaseDetailsButtonOnCasetDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickCaseDetailsButton();
+        caseDetailsPage.expandCaseManagementTab();
     }
 
     @When("^I go to tab with label \"(.*)\" on Case Details page$")
