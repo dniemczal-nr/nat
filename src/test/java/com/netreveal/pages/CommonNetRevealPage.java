@@ -91,7 +91,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         waits.waitForElementToBeClickableAndClick(refreshButton);
     }
 
-    public boolean isWarningOrErrorMsgDisplayed(){
+    public boolean isWarningOrErrorMsgDisplayed() {
         return utils.isElementPresent(warning) || utils.isElementPresent(error);
     }
 

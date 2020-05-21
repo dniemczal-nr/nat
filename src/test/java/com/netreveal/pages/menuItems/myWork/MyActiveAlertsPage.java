@@ -115,8 +115,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\")]")
-    private WebElement supplementaryAttributesLabel;
+    @FindBy(xpath = "//a[contains(@id, \"FilterMyAlertsDetails\")]")
+    private WebElement coreAttributesLabel;
 
     @FindBy(xpath = "//a[contains(@id, \"LinkedTo\")]")
     private WebElement linkedToLabel;
@@ -139,7 +139,8 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//a[contains(@id, \"SupplementaryAttr\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
 
-    @FindBy(id = "outerSectionWLM_MyAlertsSearch")
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"MyAlertsSearch\")][not "
+            + "(contains(@id,\"Results\"))]")
     private WebElement searchMyAlertsSection;
 
     public String getActualViewName() {
@@ -296,7 +297,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
 
     public void fillSearchMyAlertsFields(MyAlerts myAlerts) {
         utils.maximiseSection(searchMyAlertsSection);
-        openSupplementaryAttributesSection();
+        openCoreAttributesSection();
         openLinkedToSection();
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.selectElementByVisibleText(typeSubTypeDropDown, myAlerts.getTypeSubType());
@@ -317,10 +318,11 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         }
     }
 
-    private void openSupplementaryAttributesSection() {
-        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'Supplementary')]//img"));
-        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'Supplementary')]//img[contains(@src, 'plus')]"))) {
-            supplementaryAttributesLabel.click();
+    private void openCoreAttributesSection() {
+        waits.waitForElementVisibility(By.xpath("//a[contains(@id, 'FilterMyAlertsDetails')]//img"));
+        if (utils.isElementPresent(By.xpath("//a[contains(@id, 'FilterMyAlertsDetails')]//"
+                + "img[contains(@src, 'plus')]"))) {
+            coreAttributesLabel.click();
         }
     }
 

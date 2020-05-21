@@ -12,6 +12,7 @@ import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.*;
 import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.AmlScenarioManagerPage;
+import com.netreveal.pages.menuItems.scenarioManagerAMLSuspiciousActivity.SharedListManagementPage;
 import com.netreveal.pages.menuItems.servicesManager.SendTestMessagePage;
 import com.netreveal.pages.menuItems.watchlistManager.BatchProcessingPage;
 import com.netreveal.pages.menuItems.watchlistManager.DowJonesPFAPage;
@@ -89,6 +90,7 @@ public class StepDefs {
     private UserGroupDetailsPage userGroupDetailsPage;
     private StandardListsPage standardListsPage;
     private AllDisclosuresPage allDisclosuresPage;
+    private SharedListManagementPage sharedListManagementPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -105,9 +107,6 @@ public class StepDefs {
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
         switch (userType) {
-            case "pioz":
-                loginPage.loginToNetReveal("pioz", "password", 3);
-                break;
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
@@ -246,6 +245,7 @@ public class StepDefs {
 
     @When("^I open menu item: \"(.*)\"$")
     public void iOpenMenuItem(String pageName) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
@@ -647,8 +647,8 @@ public class StepDefs {
 
     @Then("^The Contributing Transactions section gets populated with following transactions on AML Alert "
             + "Details screen:$")
-    public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactionsOnAmlAlertDetailsScreen
-            (DataTable table) {
+    public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactionsOnAmlAlertDetailsScreen(
+            DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
@@ -869,10 +869,10 @@ public class StepDefs {
         assertThat(alertDetailsPage.isElementPresent("Add Note Icon")).isTrue();
     }
 
-    @When("^I click on Add a note to alert icon, populate the text field with \"(.*)\" "
+    @When("^I click on Add a note to alert icon, populate text field with \"(.*)\" "
             + "value on Add Note pop-up and save changes on Alert Details screen$")
-    public void iClickOnAddANoteToAlertIconPopulateTheTextFieldWithValueOnAddNotePopUpAndSaveChangesOnAlertDetailsScreen
-            (String note) {
+    public void iClickOnAddANoteToAlertIconPopulateTextFieldWithValueOnAddNotePopUpAndSaveChangesOnAlertDetailsScreen(
+            String note) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.addNote(note);
     }
@@ -1872,8 +1872,8 @@ public class StepDefs {
         myActiveCasesPage.openUnlockedCaseFromMyCasesScreen();
     }
 
-    @When("^I open the first not locked case from the search results list on My Alerts screen$")
-    public void iOpenTheFirstNotLockedCaseFromTheSearchResultsListOnMyAlertsScreen() {
+    @When("^I open the first not locked alert from the search results list on My Alerts screen$")
+    public void iOpenTheFirstNotLockedAlertFromTheSearchResultsListOnMyAlertsScreen() {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         myActiveAlertsPage.openUnlockedAlertFromMyAlertsScreen();
     }
@@ -1888,8 +1888,61 @@ public class StepDefs {
     public void iProvideAndSubmitASearchCriteriaOnMyCasesScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
-        simpleSupport.setMyAlerts(list);
-        myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
-        myActiveAlertsPage.fillSearchMyAlertsFields(simpleSupport.getMyAlerts());
+        simpleSupport.setMyCases(list);
+        myActiveCasesPage = MyActiveCasesPage.initMyActiveCasesPage();
+        myActiveCasesPage.fillSearchMyCasesFields(simpleSupport.getMyCases());
+
+    }
+
+    @When("^I select configuration in production and copy it$")
+    public void iSelectConfigurationInProductionAndCopyIt() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.copyCopyConfigurationInProduction();
+    }
+
+    @Then("^I finish editing configuration on Aml Scenario Manager page$")
+    public void iFinishEditingConfigurationOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.finishEditing();
+    }
+
+    @When("^I go back from editing to configurations screen on Aml Scenario Manager page$")
+    public void iGoBackFromEditingToConfigurationsScreenOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.goBackFromEditingToConfigurations();
+    }
+
+    @Then("^I successfully promote the latest configuration from development to production on Aml Scenario "
+            + "Manager page$")
+    public void iSuccessfullyPromoteTheLatestConfigurationFromDevelopmentToProductionOnAmlScenarioManagerPage() {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.promoteTheLatestConfigurationFromDevelopmentToProduction();
+        assertThat(amlScenarioManagerPage.getSuccessText()).isNotEmpty();
+    }
+
+    @When("^I open the first configuration on Shared Lists Management screen$")
+    public void iOpenTheFirstConfigurationOnSharedListsManagementScreen() {
+        sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
+        sharedListManagementPage.openTheFirstVisibleConfiguration();
+    }
+
+    @Then("^Folder \"(.*)\" is visible in Shared Lists section on Shared Lists Management screen$")
+    public void folderIsVisibleInSharedListsSectionOnSharedListsManagementScreen(String folderName) {
+        sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
+        assertThat(sharedListManagementPage.isSharedListsFolderVisible(folderName)).isTrue();
+    }
+
+    @Then("^I assert that there are \"(.*)\" not empty folders in Shared Lists section on Shared Lists "
+            + "Management screen$")
+    public void iAssertThatThereAreNotEmptyFoldersInSharedListsSectionOnSharedListsManagementScreen(
+            int numberOFfolders) {
+        sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
+        assertThat(sharedListManagementPage.getNumberOfNotEmptyFolders()).isEqualTo(numberOFfolders);
+    }
+
+    @Then("^I assert that alert is assigned to \"(.*)\" on Case Details screen$")
+    public void iAssertThatAlertIsAssignedToOnCaseDetailsScreen(String userName) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getAssignedToValue()).isEqualTo(userName);
     }
 }

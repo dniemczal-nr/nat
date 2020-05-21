@@ -548,7 +548,7 @@ public class Utils extends BasePage<Utils> {
             driver.switchTo().window(windowHandle);
             url = driver.getCurrentUrl();
             System.out.println(url);
-            if(url.contains(desiredTitle)) {
+            if (url.contains(desiredTitle)) {
                 urls.add(url);
             }
         }
@@ -561,7 +561,7 @@ public class Utils extends BasePage<Utils> {
             driver.switchTo().window(windowHandle);
             getTitle = driver.getTitle();
             System.out.println(getTitle);
-            if(getTitle.contains(title)) {
+            if (getTitle.contains(title)) {
                 break;
             }
         }

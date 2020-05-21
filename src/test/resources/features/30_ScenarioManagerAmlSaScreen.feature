@@ -10,9 +10,6 @@ Feature: 30 Scenario Manager AML SA Screen
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
 
   @30-1
   @ignore
@@ -25,7 +22,10 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated.
-    When I open production configuration on Aml Scenario Manager page
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open production configuration on Aml Scenario Manager page
     Then I see "In Production" status message on Aml Scenario Manager page
     When I open "Profiling" tab on Aml Scenario Manager page
     And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenraio Manager page
@@ -123,7 +123,10 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Scenario Field> scenario, data label condition value field is not truncated.
-    When I open production configuration on Aml Scenario Manager page
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open production configuration on Aml Scenario Manager page
     Then I see "In Production" status message on Aml Scenario Manager page
     When I open "Detection" tab on Aml Scenario Manager page
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenraio Manager page
@@ -154,7 +157,10 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
-    When I open "Development" tab on Aml Scenario Manager page
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open "Development" tab on Aml Scenario Manager page
     And I open latest configuration on Aml Scenario Manager page
     And I start editing configuration on Aml Scenario Manager page
     When I open "Profiling" tab on Aml Scenario Manager page
@@ -252,16 +258,20 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   Scenario Outline: Verify that in the <Profile Field> profile, data label condition value field is not truncated in edit mode.
-    When I open "Development" tab on Aml Scenario Manager page
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open "Development" tab on Aml Scenario Manager page
     And I open latest configuration on Aml Scenario Manager page
     And I start editing configuration on Aml Scenario Manager page
     When I open "Detection" tab on Aml Scenario Manager page
     And I open "For each Transaction record" panel on "Detection" tab on Aml Scenraio Manager page
     And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
     Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
+
     Examples:
-      | Scenario Field                                               | Data Label Condition                                                                                   |
-      | NS21c Dormant account becomes active with a large withdrawal | DormantAccount AND CreditCard AND Debit AND (AtmDebit OR MoneyTransfer OR CashAdvance OR ManualPayout) |
+      | Scenario Field                                                                                       | Data Label Condition                                                                                                                                                                                             |
+      | NS21c Dormant account becomes active with a large withdrawal                                         | DormantAccount AND CreditCard AND Debit AND (AtmDebit OR MoneyTransfer OR CashAdvance OR ManualPayout)                                                                                                           |
       | CB04 Large cross border transaction to or from a new country compared to history                     | Loro AND CrossBorder AND NOT(Domicile) AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry)              |
       | CB07a Bank Located in a High Risk Country with Third Country Transactions outside the Nordics        | Loro AND CustomerDomiciledInHighRiskCountry AND NOT(Domicile OR CounterPartySweden OR CounterPartyDenmark OR CounterPartyNorway OR CounterPartyFinland OR CounterPartyGreenLand OR CounterPartyFaroeIslands )    |
       | CB07b Bank Located in a High Risk Country with Third Country Transactions in the Nordics             | Loro AND CustomerDomiciledInHighRiskCountry AND CBNordicCountryMisalignedCurrency AND NOT(Domicile) AND CrossBorder                                                                                              |
@@ -270,3 +280,27 @@ Feature: 30 Scenario Manager AML SA Screen
       | CB14a Large outgoing cross border Nostro transaction with a new country compared to outgoing history | Nostro AND CrossBorder AND NOT(Domicile) AND Credit AND NOT(TaxHaven OR TerroristHaven OR TerroristHavenProximity OR SanctionedCountry OR SanctionedProximityCountry OR CorruptedCountry OR DictatorshipCountry) |
       | DA02 Large cash deposit or withdrawal from a dormant wholesale banking customer                      | Cash AND Corporate AND  NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Loro OR Nostro OR GlobalCashPool OR LoroGlobalCashPool OR NostroGlobalCashPool)                                                     |
       | DA03 Large cross-border wire transfer on account dormant within previous month                       | Corporate AND Wire AND CrossBorder AND  NOT(TemporarySavingsAccount OR Loan OR CreditCard OR Loro OR Nostro OR  LoroGlobalCashPool OR NostroGlobalCashPool OR AccountInternal)                                   |
+
+  @ignore
+  @30-5
+  @P2
+  @Positive
+  @Functional
+  @EditMode
+  @EBE000320-1549
+  Scenario: 30-5 Verify that logged user with AML Scenario Manager role can edit scenario and promote it to production
+    When I log into NetReveal as "admin"
+    #    When I log into NetReveal as "AML Scenario Manager"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I open "Production" tab on Aml Scenario Manager page
+    And I select configuration in production and copy it
+    And I open "Development" tab on Aml Scenario Manager page
+    And I open latest configuration on Aml Scenario Manager page
+    Then I start editing configuration on Aml Scenario Manager page
+    And I finish editing configuration on Aml Scenario Manager page
+    When I go back from editing to configurations screen on Aml Scenario Manager page
+    Then I successfully promote the latest configuration from development to production on Aml Scenario Manager page
+    And I am on Main Menu
+    And I log out
+#    workin on qa

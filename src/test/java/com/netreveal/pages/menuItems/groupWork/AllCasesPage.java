@@ -25,7 +25,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(@id, \"SearchOtherAttributes\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
 
-    @FindBy(id = "EIM_SearchCase_1__EIM_SearchCreatedDate__FROM")
+    @FindBy(xpath = "//input[@name=\"CREATION_TIMESTAMP_FROM\"]")
     private WebElement createdBetweenFromTextbox;
 
     @FindBy(xpath = "//input[@name = \"CASE_IDENTIFIER\"]")

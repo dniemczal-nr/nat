@@ -230,14 +230,14 @@ Feature: 7 Open each item from menu
       | Optimization->AML Optimization->Scenario Manager                          | Configurations                                    |
 #      | Optimization->AML Optimization->Scenario Manager Java Application             |                                                   |
 
+  @ignore
   @7-2
   @OpenJDK
   @NetReveal
   @P1
   @EBE000320-1549
   Scenario Outline: 7-2 Verify that user with <User Role> can open <Page> item from menu and verify that it is displayed correctly
-    When I log into NetReveal as "pioz"
-#    When I log into NetReveal as "<User Role>"
+    When I log into NetReveal as "<User Role>"
     When I am on Main Menu
     And I open menu item: "<Page>"
     Then I assert that the title of the page contains: "<Title>"
@@ -245,160 +245,159 @@ Feature: 7 Open each item from menu
     And I log out
 
     Examples:
-      | User Role                              | Page                                                         | Title                              |
-      | System Administration                  | Change Password                                              | Change Password                    |
-      | System Administration                  | Administration->Config Management->Menu Editor               | Menu Editor                        |
-      | System Administration                  | Administration->Config Management->Import Configuration      | Configuration                      |
-      | System Administration                  | Administration->Config Management->Export Configuration      | Base Platform Configuration Export |
-      | System Administration                  | Administration->System->Installed Modules                    | Installed Modules                  |
-      | System Administration                  | Administration->System->System Parameters                    | System Parameters                  |
-      | System Administration                  | Administration->System->Licencing                            | Licencing                          |
-      | System Administration                  | Administration->Scheduler->Job Schedules                     | Job Schedules                      |
+      | User Role                              | Page                                                                | Title                                    |
+      | System Administration                  | Change Password                                                     | Change Password                          |
+      | System Administration                  | Administration->Config Management->Menu Editor                      | Menu Editor                              |
+      | System Administration                  | Administration->Config Management->Import Configuration             | Configuration                            |
+      | System Administration                  | Administration->Config Management->Export Configuration             | Base Platform Configuration Export       |
+      | System Administration                  | Administration->System->Installed Modules                           | Installed Modules                        |
+      | System Administration                  | Administration->System->System Parameters                           | System Parameters                        |
+      | System Administration                  | Administration->System->Licencing                                   | Licencing                                |
+      | System Administration                  | Administration->Scheduler->Job Schedules                            | Job Schedules                            |
 
-      | User Administration                    | Change Password                                              | Change Password                    |
-      | User Administration                    | Administration->Authentication->Users                        | Users                              |
-      | User Administration                    | Administration->Authentication->Create User                  | Create User                        |
-      | User Administration                    | Administration->Authentication->Groups                       | Groups                             |
+      | User Administration                    | Change Password                                                     | Change Password                          |
+      | User Administration                    | Administration->Authentication->Users                               | Users                                    |
+      | User Administration                    | Administration->Authentication->Create User                         | Create User                              |
+      | User Administration                    | Administration->Authentication->Groups                              | Groups                                   |
 #      | User Administration                    | Administration->User                                         |                                    |
+      | User Administration                    | Administration->User Monitoring->User Trace Result                  | User Trace Result                        |
+      | User Administration                    | Administration->Authorisation->Roles                                | Roles                                    |
+      | User Administration                    | Administration->Authorisation->Permission Editor                    | Permission Editor                        |
+      | User Administration                    | Administration->Authorisation->Domains                              | Domains                                  |
+      | User Administration                    | Administration->Authorisation->Organizational Units                 | Organizational Units                     |
+      | User Administration                    | Administration->Auditing->Audit Log Search                          | Audit Log Search                         |
+      | User Administration                    | Administration->Auditing->Audit Configuration                       | Audit Configuration                      |
+      | User Administration                    | Administration->Auditing->User Summary                              | User Summary                             |
+      | User Administration                    | Administration->Auditing->Permission Analysis                       | Permission Analysis                      |
+      | User Administration                    | Administration->Auditing->Role Analysis                             | Role Analysis                            |
+      | User Administration                    | Administration->Security->Security Classifications                  | Security Classification                  |
+      | User Administration                    | Administration->Security->Authentication Control                    | Authentication Control                   |
+      | User Administration                    | Administration->Session Management->Active Sessions                 | Active Sessions                          |
+      | User Administration                    | Administration->Session Management->Session Parameters              | Session Parameters                       |
+      | User Administration                    | Administration->Operations->Lock Manager                            | Lock Manager                             |
+      | User Administration                    | Administration->Operations->User Activity Traces                    | User Activity Traces                     |
+      | User Administration                    | Administration->Operations->Tracing Parameters                      | Tracing Parameters                       |
+      | User Administration                    | Administration->Operations->Login Notices                           | Login Notices                            |
 
-      | User Administration                    | Administration->User Monitoring->User Trace Result           | User Trace Result                  |
-      | User Administration                    | Administration->Authorisation->Roles                         | Roles                              |
-      | User Administration                    | Administration->Authorisation->Permission Editor             | Permission Editor                  |
-      | User Administration                    | Administration->Authorisation->Domains                       | Domains                            |
-      | User Administration                    | Administration->Authorisation->Organizational Units          | Organizational Units               |
-      | User Administration                    | Administration->Auditing->Audit Log Search                   | Audit Log Search                   |
-      | User Administration                    | Administration->Auditing->Audit Configuration                | Audit Configuration                |
-      | User Administration                    | Administration->Auditing->User Summary                       | User Summary                       |
-      | User Administration                    | Administration->Auditing->Permission Analysis                | Permission Analysis                |
-      | User Administration                    | Administration->Auditing->Role Analysis                      | Role Analysis                      |
-      | User Administration                    | Administration->Security->Security Classifications           | Security Classification            |
-      | User Administration                    | Administration->Security->Authentication Control             | Authentication Control             |
-      | User Administration                    | Administration->Session Management->Active Sessions          | Active Sessions                    |
-      | User Administration                    | Administration->Session Management->Session Parameters       | Session Parameters                 |
-      | User Administration                    | Administration->Operations->Lock Manager                     | Lock Manager                       |
-      | User Administration                    | Administration->Operations->User Activity Traces             | User Activity Traces               |
-      | User Administration                    | Administration->Operations->Tracing Parameters               | Tracing Parameters                 |
-      | User Administration                    | Administration->Operations->Login Notices                    | Login Notices                      |
+      | Enterprise Investigation Administrator | Change Password                                                     | Change Password                          |
+      | Enterprise Investigation Administrator | Administration->Session Management->Active Sessions                 | Active Sessions                          |
+      | Enterprise Investigation Administrator | Administration->Session Management->Session Parameters              | Session Parameters                       |
+      | Enterprise Investigation Administrator | Administration->Operations->Lock Manager                            | Lock Manager                             |
 
-      | Enterprise Investigation Administrator | Change Password                                              | Change Password                    |
-      | Enterprise Investigation Administrator | Administration->Session Management->Active Sessions          | Active Sessions                    |
-      | Enterprise Investigation Administrator | Administration->Session Management->Session Parameters       | Session Parameters                 |
-      | Enterprise Investigation Administrator | Administration->Operations->Lock Manager                     | Lock Manager                       |
+      | Command and Control Report Builder     | Change Password                                                     | Change Password                          |
+      | Command and Control Report Builder     | Command And Control->Report Builder                                 | Report Builder                           |
 
-      | Command and Control Report Builder     | Change Password                                              | Change Password                    |
-      | Command and Control Report Builder     | Command And Control->Report Builder                          | Report Builder                     |
+      | Command and Control Administrator      | Change Password                                                     | Change Password                          |
 
-      | Command and Control Administrator      | Change Password                                              | Change Password                    |
+      | AML Scenario Manager                   | Change Password                                                     | Change Password                          |
+      | AML Scenario Manager                   | Scenario Manager - AML Suspicious Activity->Scenario Manager        | Configurations                           |
+      | AML Scenario Manager                   | Scenario Manager->System Log                                        | System Log                               |
 
-      | AML Scenario Manager                   | Change Password                                              | Change Password                    |
-      | AML Scenario Manager                   | Scenario Manager - AML Suspicious Activity->Scenario Manager | Configurations                     |
-      | AML Scenario Manager                   | Scenario Manager->System Log                                 | System Log                         |
+      | Scenario Manager Lists - Denmark       | Change Password                                                     | Change Password                          |
+#      | Scenario Manager Lists - Denmark       | Scenario Manager->Denmark AML Lists                                 |                                          |
+      | Scenario Manager Lists - Denmark       | Scenario Manager->System Log                                        | System Log                               |
+      | Scenario Manager Lists - Denmark       | Scenario Manager - AML Suspicious Activity->Shared Lists Management | AML - Suspicious Activity Configurations |
 
-      | Scenario Manager Lists - Denmark       | Change Password                                              | Change Password                    |
-#      | Scenario Manager Lists - Denmark | Scenario Manager->Denmark AML Lists                                               | jeszcze nie ma denmark             |
-      | Scenario Manager Lists - Denmark       | Scenario Manager->System Log                                 | System Log                         |
-#      | Scenario Manager Lists - Denmark | Scenario Manager - AML Suspicious Activity->Shared Lists Management->Shared Lists | co to shared lists?                |
-
-      | Nordea Local Administrator             | Change Password                                              | Change Password                    |
+      | Nordea Local Administrator             | Change Password                                                     | Change Password                          |
 #      | Nordea Local Administrator             | Administration->User                                         |                                    |
 #      | Nordea Local Administrator             | Administration->User->Active Users                           |                                    |
 #      | Nordea Local Administrator             | Administration->User->Disabled Users                         |                                    |
 #      | Nordea Local Administrator             | Administration->User->Deleted Users                          |                                    |
-      | Nordea Local Administrator             | Watchlist Manager->Lists->Standard Lists                     |                                    |
-      | Nordea Local Administrator             | Watchlist Manager->Processing->Single Lookup                 | Single Lookup                      |
-      | Nordea Local Administrator             | Watchlist Manager->Processing->Batch Processing              | Batch Processing                   |
-      | Nordea Local Administrator             | Watchlist Manager->Processing->Business Area processing      | Business Area Processing           |
+      | Nordea Local Administrator             | Watchlist Manager->Lists->Standard Lists                            |                                          |
+      | Nordea Local Administrator             | Watchlist Manager->Processing->Single Lookup                        | Single Lookup                            |
+      | Nordea Local Administrator             | Watchlist Manager->Processing->Batch Processing                     | Batch Processing                         |
+      | Nordea Local Administrator             | Watchlist Manager->Processing->Business Area processing             | Business Area Processing                 |
 
-      | Group CRO Role                         | Home Page                                                    |                                    |
-      | Group CRO Role                         | Change Password                                              | Change Password                    |
-      | Group CRO Role                         | My Work->Home                                                | Release Management Application     |
-      | Group CRO Role                         | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
-      | Group CRO Role                         | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
-      | Group CRO Role                         | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
-      | Group CRO Role                         | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
-      | Group CRO Role                         | My Work->My Tasks->Daily View                                | Tasks - Daily View                 |
-      | Group CRO Role                         | My Work->My Tasks->Weekly View                               | Tasks - Weekly View                |
-      | Group CRO Role                         | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
-      | Group CRO Role                         | Group Work->All Alerts                                       | EIM: Search Alerts                 |
-      | Group CRO Role                         | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
-      | Group CRO Role                         | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
+      | Group CRO Role                         | Home Page                                                           |                                          |
+      | Group CRO Role                         | Change Password                                                     | Change Password                          |
+      | Group CRO Role                         | My Work->Home                                                       | Release Management Application           |
+      | Group CRO Role                         | My Work->My Alerts->My Active Alerts                                | EIM: My Alerts                           |
+      | Group CRO Role                         | My Work->My Alerts->Create Alert                                    | EIM: Create Alert                        |
+      | Group CRO Role                         | My Work->My Minor Groups->My Minor Groups                           | EIM: My Minor Groups                     |
+      | Group CRO Role                         | My Work->My Minor Groups->Create Minor Group                        | EIM: Create Minor Group                  |
+      | Group CRO Role                         | My Work->My Tasks->Daily View                                       | Tasks - Daily View                       |
+      | Group CRO Role                         | My Work->My Tasks->Weekly View                                      | Tasks - Weekly View                      |
+      | Group CRO Role                         | My Work->My Tasks->Overdue                                          | EIM: My Tasks                            |
+      | Group CRO Role                         | Group Work->All Alerts                                              | EIM: Search Alerts                       |
+      | Group CRO Role                         | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
+      | Group CRO Role                         | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
 #      | Group CRO Role                         | Group Work->All Tasks                                        |                       |
-      | Group CRO Role                         | Back Office->Accounts                                        | EIM: Search Accounts               |
-      | Group CRO Role                         | Back Office->Transactions                                    | EIM: Search Transactions           |
+      | Group CRO Role                         | Back Office->Accounts                                               | EIM: Search Accounts                     |
+      | Group CRO Role                         | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
-      | AML Investigator                       | Home Page                                                    |                                    |
-      | AML Investigator                       | Change Password                                              | Change Password                    |
-      | AML Investigator                       | My Work->Home                                                | Release Management Application     |
-      | AML Investigator                       | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
-      | AML Investigator                       | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
-      | AML Investigator                       | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
-      | AML Investigator                       | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
-      | AML Investigator                       | My Work->My Tasks->Daily View                                | Tasks - Daily View                 |
-      | AML Investigator                       | My Work->My Tasks->Weekly View                               | Tasks - Weekly View                |
-      | AML Investigator                       | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
-      | AML Investigator                       | Group Work->All Alerts                                       | EIM: Search Alerts                 |
-      | AML Investigator                       | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
-      | AML Investigator                       | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
+      | AML Investigator                       | Home Page                                                           |                                          |
+      | AML Investigator                       | Change Password                                                     | Change Password                          |
+      | AML Investigator                       | My Work->Home                                                       | Release Management Application           |
+      | AML Investigator                       | My Work->My Alerts->My Active Alerts                                | EIM: My Alerts                           |
+      | AML Investigator                       | My Work->My Alerts->Create Alert                                    | EIM: Create Alert                        |
+      | AML Investigator                       | My Work->My Minor Groups->My Minor Groups                           | EIM: My Minor Groups                     |
+      | AML Investigator                       | My Work->My Minor Groups->Create Minor Group                        | EIM: Create Minor Group                  |
+      | AML Investigator                       | My Work->My Tasks->Daily View                                       | Tasks - Daily View                       |
+      | AML Investigator                       | My Work->My Tasks->Weekly View                                      | Tasks - Weekly View                      |
+      | AML Investigator                       | My Work->My Tasks->Overdue                                          | EIM: My Tasks                            |
+      | AML Investigator                       | Group Work->All Alerts                                              | EIM: Search Alerts                       |
+      | AML Investigator                       | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
+      | AML Investigator                       | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
 #      | AML Investigator                       | Group Work->All Tasks                                        |                          |
-      | AML Investigator                       | Back Office->Accounts                                        | EIM: Search Accounts               |
-      | AML Investigator                       | Back Office->Transactions                                    | EIM: Search Transactions           |
+      | AML Investigator                       | Back Office->Accounts                                               | EIM: Search Accounts                     |
+      | AML Investigator                       | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
-      | AML Supervisor                         | Home Page                                                    |                                    |
-      | AML Supervisor                         | Change Password                                              | Change Password                    |
-      | AML Supervisor                         | My Work->Home                                                | Release Management Application     |
-      | AML Supervisor                         | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
-      | AML Supervisor                         | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
-      | AML Supervisor                         | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
-      | AML Supervisor                         | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
-      | AML Supervisor                         | My Work->My Tasks->Daily View                                | Tasks - Daily View                 |
-      | AML Supervisor                         | My Work->My Tasks->Weekly View                               | Tasks - Weekly View                |
-      | AML Supervisor                         | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
-      | AML Supervisor                         | Group Work->All Alerts                                       | EIM: Search Alerts                 |
-      | AML Supervisor                         | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
-      | AML Supervisor                         | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
+      | AML Supervisor                         | Home Page                                                           |                                          |
+      | AML Supervisor                         | Change Password                                                     | Change Password                          |
+      | AML Supervisor                         | My Work->Home                                                       | Release Management Application           |
+      | AML Supervisor                         | My Work->My Alerts->My Active Alerts                                | EIM: My Alerts                           |
+      | AML Supervisor                         | My Work->My Alerts->Create Alert                                    | EIM: Create Alert                        |
+      | AML Supervisor                         | My Work->My Minor Groups->My Minor Groups                           | EIM: My Minor Groups                     |
+      | AML Supervisor                         | My Work->My Minor Groups->Create Minor Group                        | EIM: Create Minor Group                  |
+      | AML Supervisor                         | My Work->My Tasks->Daily View                                       | Tasks - Daily View                       |
+      | AML Supervisor                         | My Work->My Tasks->Weekly View                                      | Tasks - Weekly View                      |
+      | AML Supervisor                         | My Work->My Tasks->Overdue                                          | EIM: My Tasks                            |
+      | AML Supervisor                         | Group Work->All Alerts                                              | EIM: Search Alerts                       |
+      | AML Supervisor                         | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
+      | AML Supervisor                         | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
 #      | AML Supervisor                         | Group Work->All Tasks                                        |                          |
-      | AML Supervisor                         | Back Office->Accounts                                        | EIM: Search Accounts               |
-      | AML Supervisor                         | Back Office->Transactions                                    | EIM: Search Transactions           |
+      | AML Supervisor                         | Back Office->Accounts                                               | EIM: Search Accounts                     |
+      | AML Supervisor                         | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
-      | AML Read-Only                          | Home Page                                                    |                                    |
-      | AML Read-Only                          | Change Password                                              | Change Password                    |
-      | AML Read-Only                          | My Work->Home                                                | Release Management Application     |
-      | AML Read-Only                          | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
-      | AML Read-Only                          | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
-      | AML Read-Only                          | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
-      | AML Read-Only                          | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
-      | AML Read-Only                          | My Work->My Tasks->Daily View                                | Tasks - Daily View                 |
-      | AML Read-Only                          | My Work->My Tasks->Weekly View                               | Tasks - Weekly View                |
-      | AML Read-Only                          | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
-      | AML Read-Only                          | Group Work->All Alerts                                       | EIM: Search Alerts                 |
-      | AML Read-Only                          | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
-      | AML Read-Only                          | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
+      | AML Read-Only                          | Home Page                                                           |                                          |
+      | AML Read-Only                          | Change Password                                                     | Change Password                          |
+      | AML Read-Only                          | My Work->Home                                                       | Release Management Application           |
+      | AML Read-Only                          | My Work->My Alerts->My Active Alerts                                | EIM: My Alerts                           |
+      | AML Read-Only                          | My Work->My Alerts->Create Alert                                    | EIM: Create Alert                        |
+      | AML Read-Only                          | My Work->My Minor Groups->My Minor Groups                           | EIM: My Minor Groups                     |
+      | AML Read-Only                          | My Work->My Minor Groups->Create Minor Group                        | EIM: Create Minor Group                  |
+      | AML Read-Only                          | My Work->My Tasks->Daily View                                       | Tasks - Daily View                       |
+      | AML Read-Only                          | My Work->My Tasks->Weekly View                                      | Tasks - Weekly View                      |
+      | AML Read-Only                          | My Work->My Tasks->Overdue                                          | EIM: My Tasks                            |
+      | AML Read-Only                          | Group Work->All Alerts                                              | EIM: Search Alerts                       |
+      | AML Read-Only                          | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
+      | AML Read-Only                          | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
 #      | AML Read-Only                          | Group Work->All Tasks                                        |                          |
-      | AML Read-Only                          | Back Office->Accounts                                        | EIM: Search Accounts               |
-      | AML Read-Only                          | Back Office->Transactions                                    | EIM: Search Transactions           |
+      | AML Read-Only                          | Back Office->Accounts                                               | EIM: Search Accounts                     |
+      | AML Read-Only                          | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
-      | AML Quality Assurance                  | Home Page                                                    |                                    |
-      | AML Quality Assurance                  | Change Password                                              | Change Password                    |
-      | AML Quality Assurance                  | My Work->Home                                                | Release Management Application     |
-      | AML Quality Assurance                  | My Work->My Alerts->My Active Alerts                         | EIM: My Alerts                     |
-      | AML Quality Assurance                  | My Work->My Alerts->Create Alert                             | EIM: Create Alert                  |
-      | AML Quality Assurance                  | My Work->My Minor Groups->My Minor Groups                    | EIM: My Minor Groups               |
-      | AML Quality Assurance                  | My Work->My Minor Groups->Create Minor Group                 | EIM: Create Minor Group            |
-      | AML Quality Assurance                  | My Work->My Tasks->Daily View                                | Tasks - Daily View                 |
-      | AML Quality Assurance                  | My Work->My Tasks->Weekly View                               | Tasks - Weekly View                |
-      | AML Quality Assurance                  | My Work->My Tasks->Overdue                                   | EIM: My Tasks                      |
-      | AML Quality Assurance                  | Group Work->All Alerts                                       | EIM: Search Alerts                 |
-      | AML Quality Assurance                  | Group Work->All Minor Groups                                 | EIM: Search Minor Groups           |
-      | AML Quality Assurance                  | Group Work->All Disclosures                                  | EIM: Search Disclosures            |
+      | AML Quality Assurance                  | Home Page                                                           |                                          |
+      | AML Quality Assurance                  | Change Password                                                     | Change Password                          |
+      | AML Quality Assurance                  | My Work->Home                                                       | Release Management Application           |
+      | AML Quality Assurance                  | My Work->My Alerts->My Active Alerts                                | EIM: My Alerts                           |
+      | AML Quality Assurance                  | My Work->My Alerts->Create Alert                                    | EIM: Create Alert                        |
+      | AML Quality Assurance                  | My Work->My Minor Groups->My Minor Groups                           | EIM: My Minor Groups                     |
+      | AML Quality Assurance                  | My Work->My Minor Groups->Create Minor Group                        | EIM: Create Minor Group                  |
+      | AML Quality Assurance                  | My Work->My Tasks->Daily View                                       | Tasks - Daily View                       |
+      | AML Quality Assurance                  | My Work->My Tasks->Weekly View                                      | Tasks - Weekly View                      |
+      | AML Quality Assurance                  | My Work->My Tasks->Overdue                                          | EIM: My Tasks                            |
+      | AML Quality Assurance                  | Group Work->All Alerts                                              | EIM: Search Alerts                       |
+      | AML Quality Assurance                  | Group Work->All Minor Groups                                        | EIM: Search Minor Groups                 |
+      | AML Quality Assurance                  | Group Work->All Disclosures                                         | EIM: Search Disclosures                  |
 #      | AML Quality Assurance                  | Group Work->All Tasks                                        |                          |
-      | AML Quality Assurance                  | Back Office->Accounts                                        | EIM: Search Accounts               |
-      | AML Quality Assurance                  | Back Office->Transactions                                    | EIM: Search Transactions           |
+      | AML Quality Assurance                  | Back Office->Accounts                                               | EIM: Search Accounts                     |
+      | AML Quality Assurance                  | Back Office->Transactions                                           | EIM: Search Transactions                 |
 
-
+  @ignore
   @7-3
   @OpenJDK
   @NetReveal
-  @P1
+  @P2
   Scenario Outline: 7-3 Open <Page> item from menu and verify that its footer is displayed correctly
     When I log into NetReveal as "<User Role>"
     When I am on Main Menu
@@ -406,7 +405,6 @@ Feature: 7 Open each item from menu
     Then I assert that the footer of the page contains: "<Footer>"
     And I am on Main Menu
     And I log out
-#    working
 
     Examples:
       | User Role                         | Page                                      | Footer                                    |
@@ -451,10 +449,11 @@ Feature: 7 Open each item from menu
       | Command and Control Administrator | Command And Control->Reload Configuration |                                           |
       | Command and Control Administrator | Command And Control->Report Builder       | sys_cc_report_builder_screen              |
 
+  @ignore
   @7-4
   @OpenJDK
   @NetReveal
-  @P1
+  @P2
   Scenario Outline: 7-4 Open <Page> item from menu and verify that <Tab> tab is visible
     When I log into NetReveal as "<User Role>"
     When I am on Main Menu
@@ -462,7 +461,6 @@ Feature: 7 Open each item from menu
     Then I assert that the page contains "<Tab>" tab
     And I am on Main Menu
     And I log out
-#    working
 
     Examples:
       | User Role             | Page                                      | Tab                           |
@@ -489,38 +487,3 @@ Feature: 7 Open each item from menu
       | AML Investigator      | Back Office->Subjects->Customers          | Search for Customers          |
       | AML Investigator      | Back Office->Subjects->Associated Parties | Search for Associated Parties |
       | AML Investigator      | Back Office->Subjects->Counterparties     | Search for Counterparties     |
-
-  @7-5
-  @OpenJDK
-  @NetReveal
-  @P1
-  Scenario Outline: 7-5 Open <Page> item from menu and verify that its title displayed correctly TEST
-    When I log into NetReveal as "pioz"
-    When I am on Main Menu
-    And I open menu item: "<Page>"
-    Then I assert that the title of the page contains: "<Title>"
-    And I am on Main Menu
-    And I log out
-
-    Examples:
-      | Page                                      | Title                          |
-      | Home Page                                 | Release Management Application |
-#      | Change Password                           | Change Password                |
-#      | Logout                                    | Login to NetReveal             |
-#      | My Work->Home                             | Release Management Application |
-#      | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                 |
-#      | My Work->My Alerts->Create Alert             | EIM: Create Alert              |
-#      | My Work->My Cases->My Active Cases           | EIM: My Cases                  |
-#      | My Work->My Cases->Create Case               | EIM: Create Case               |
-      | My Work->My Minor Groups->My Minor Groups | EIM: My Minor Groups           |
-#      | My Work->My Minor Groups->Create Minor Group | EIM: Create Minor Group        |
-#      | My Work->My Tasks->Daily View                | Tasks - Daily View             |
-#      | My Work->My Tasks->Weekly View               | Tasks - Weekly View            |
-#      | My Work->My Tasks->Overdue                   | EIM: My Tasks                  |
-#      | Group Work->All Alerts                       | EIM: Search Alerts             |
-#      | Group Work->All Cases                        | EIM: Search All Cases          |
-#      | Group Work->All Minor Groups                 | EIM: Search Minor Groups       |
-#      | Group Work->All Disclosures                  | EIM: Search Disclosures        |
-#
-#      | Back Office->Accounts                        | EIM: Search Accounts           |
-#      | Back Office->Transactions                    | Search Transactions            |

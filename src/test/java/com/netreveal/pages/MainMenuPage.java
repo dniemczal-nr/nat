@@ -34,7 +34,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         waits.waitForElementVisibility(mainMenuHeader);
     }
 
-    public WebElement getMainMenuHeader(){
+    public WebElement getMainMenuHeader() {
         return mainMenuHeader;
     }
 

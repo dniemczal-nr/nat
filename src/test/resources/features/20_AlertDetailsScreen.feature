@@ -674,7 +674,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to Notes tab on Alert Details screen
     Then I can see the Add Note icon on Alert Details screen
-    When I click on Add a note to alert icon, populate the text field with "Test" value on Add Note pop-up and save changes on Alert Details screen
+    When I click on Add a note to alert icon, populate text field with "Test" value on Add Note pop-up and save changes on Alert Details screen
     Then A record "Test" is added in the Notes tab on Alert Details screen
     And I am on Main Menu
     And I log out
@@ -1034,33 +1034,37 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field         | value                     |
-      | Type/Sub-Type | AML - Suspicious Activity |
+      | field                  | value                     |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+      | Created Between (From) | 01/01/2018                |
+      | Active/Inactive        | Active                    |
+      | Status                 | Triage                    |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I see "Assign" button in Key Actions section on Alert Details screen
+    And I go to EIM: screen by clicking on "Assign" button on Alert Details screen
+    And I populate mandatory fields on Action Comment Section and click Save button
     And I search for "<User Name>" Name in Find User section on EIM Search User screen
     And I click on link with text: "<User Name>"
-    And I populate mandatory fields on Action Comment Section and click Save button
-    Then I assert that Case is assigned to "<User Name>" on Case Details screen
+    Then I assert that alert is assigned to "<User Name>" on Case Details screen
     When I am on Main Menu
     And I log out
     And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I provide and submit a search criteria on My Alerts screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
-    And I open the first not locked case from the search results list on My Alerts screen
+    And I open the first not locked alert from the search results list on My Alerts screen
     Then I do not see any error or warning message
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role             | User Name |
-      | Group CRO Role        |           |
-      | AML Supervisor        |           |
-      | AML Read-Only         |           |
-      | AML Quality Assurance |           |
-      | AML Investigator      |           |
+      | User Role             | User Name                      |
+      | Group CRO Role        | Group CRO Role lastname        |
+      | AML Supervisor        | AML Supervisor lastname        |
+      | AML Read-Only         | AML Read-Only lastname         |
+      | AML Quality Assurance | AML Quality Assurance lastname |
+      | AML Investigator      | AML Investigator lastname      |
 
   @ignore
   @20-25
@@ -1069,8 +1073,11 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:
-      | field         | value                     |
-      | Type/Sub-Type | AML - Suspicious Activity |
+      | field                  | value                     |
+      | Type/Sub-Type          | AML - Suspicious Activity |
+      | Created Between (From) | 01/01/2018                |
+      | Active/Inactive        | Active                    |
+      | Status                 | Triage                    |
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I do not see any error or warning message
     And I am on Main Menu

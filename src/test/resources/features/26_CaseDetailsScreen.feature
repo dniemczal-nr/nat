@@ -33,7 +33,7 @@ Feature: 26 Case Details Screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
-    Then I assert that Case is assigned to "admin lastname"
+    Then I assert that Case is assigned to "admin lastname" on Case Details screen
     When In Key Actions section I click on "Close" button on Case Details screen
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I am on Case Details screen and I see case is in status "Closed"
@@ -64,7 +64,7 @@ Feature: 26 Case Details Screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
-    Then I assert that Case is assigned to "admin lastname"
+    Then I assert that Case is assigned to "admin lastname" on Case Details screen
     When In Key Actions section I click on "Request Info" button on Case Details screen
     And I populate mandatory fields on Action Comment Section and click Save button
     Then I am on Case Details screen and I see case is in status "Awaiting Information"
@@ -97,7 +97,7 @@ Feature: 26 Case Details Screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
-    Then I assert that Case is assigned to "admin lastname"
+    Then I assert that Case is assigned to "admin lastname" on Case Details screen
     When In Key Actions section I click on "Link to a New Minor Group" button on Case Details screen
     And I create a new Minor Group with following data:
       | field             | value                     |
@@ -146,7 +146,7 @@ Feature: 26 Case Details Screen
     And I search for "admin lastname" Name in Find User section on EIM Search User screen
     And I click on link with text: "admin lastname"
     And I populate mandatory fields on Action Comment Section and click Save button
-    Then I assert that Case is assigned to "admin lastname"
+    Then I assert that Case is assigned to "admin lastname" on Case Details screen
     When I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
     And I open case with saved case name on My Active Cases screen
@@ -241,8 +241,9 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases screen:
-      | field         | value                     |
-      | Type/Sub-Type | AML - Suspicious Activity |
+      | field                  | value                     |
+      | Created Between (From) | 04/04/2020                |
+      | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked case from the search results list on All Cases screen
     And In Key Actions section I click on "Assign" button on Case Details screen
     And I search for "<User Name>" Name in Find User section on EIM Search User screen
@@ -252,8 +253,9 @@ Feature: 26 Case Details Screen
     When I am on Main Menu
     And I log out
     And I log into NetReveal as "<User Role>"
+    And I am on Main Menu
     And I open menu item: "My Work->My Cases->My Active Cases"
-    And I provide and submit a search criteria on My Alerts screen:
+    And I provide and submit a search criteria on My Cases screen:
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
     And I open the first not locked case from the search results list on All Cases screen
@@ -262,12 +264,12 @@ Feature: 26 Case Details Screen
     And I log out
 
     Examples:
-      | User Role             | User Name |
-      | Group CRO Role        |           |
-      | AML Supervisor        |           |
-      | AML Read-Only         |           |
-      | AML Quality Assurance |           |
-      | AML Investigator      |           |
+      | User Role | User Name      |
+      | Group CRO Role        | Group CRO Role lastname        |
+      | AML Supervisor        | AML Supervisor lastname        |
+      | AML Read-Only         | AML Read-Only lastname         |
+      | AML Quality Assurance | AML Quality Assurance lastname |
+      | AML Investigator      | AML Investigator lastname      |
 
   @ignore
   @26-8
@@ -276,15 +278,16 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases screen:
-      | field         | value                     |
-      | Type/Sub-Type | AML - Suspicious Activity |
+      | field                  | value                     |
+      | Created Between (From) | 04/04/2020                |
+      | Type/Sub-Type          | AML - Suspicious Activity |
     And I open the first not locked case from the search results list on All Cases screen
     Then I do not see any error or warning message
     And I am on Main Menu
     And I log out
 
     Examples:
-      | User Role             |
+      | User Role |
       | Group CRO Role        |
       | AML Supervisor        |
       | AML Read-Only         |
