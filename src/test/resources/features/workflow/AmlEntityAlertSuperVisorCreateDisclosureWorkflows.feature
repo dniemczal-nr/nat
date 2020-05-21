@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@AXAGC-510" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
+#mvn clean verify -Dtags="@AXAGC-697" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@AXAGC-187" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @GroupWork
@@ -7,6 +7,7 @@
 @NetRevealNonSanity
 @P2
 @TestCaseId:TESTAUTOAI-469
+@AXAGC-685
 @AXAGC-697
 
 Feature: To check if privilege to unlink alert for CoE Supervisor is visible
@@ -28,11 +29,11 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     And I open menu item: "Group Work->All Cases"
     Then I assert that the screen ID of the page contains: "EIM_Case_Search_1"
     When I provide and submit a search criteria on All Cases page:
-      | field           | value               |
-      | Date From       | 01/10/2009          |
-      | Type/Sub-Type   | AML - Insurance     |
-      | Active/Inactive | Active              |
-      | Status          | Under Investigation |
+      | field                | value               |
+      | Created Between From | 01/10/2009          |
+      | Type/Sub-Type        | AML - Insurance     |
+      | Active/Inactive      | Active              |
+      | Status               | Under Investigation |
     And I click on first not locked case id link on All Cases page
     Then I assert that the screen ID of the page contains: "INS_AML__iCaseDetails_v32"
     And I assert that status of the case is "Under Investigation" on Case Details page
@@ -42,17 +43,16 @@ Feature: To check if privilege to unlink alert for CoE Supervisor is visible
     Then I assert that the screen ID of the page contains: "INS_AML__iCaseDetails_v32"
     And I assert that status of the case is "Reported" on Case Details page
     When I click on Audit button on Case Details page
-    Then I assert that the screen ID of the page contains: "EIM_Alert_AuditLog"
+    Then I assert that the screen ID of the page contains: "EIM_Case_AuditLog"
     When I provide and submit a search criteria on Case Audit Log page:
       | field                  | value      |
       | Performed Between From | 01/01/2000 |
     Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
-      | Performed By | Aml Supervisor_AT       |
+      | Performed By | AML Supervisor_AT       |
       | Action       | Create Disclosure (SAR) |
       | From Status  | Under Investigation     |
       | To Status    | Reported                |
       | Reason       | Disclosure determined   |
     When I click on Case Details button on Case Details page
-    And I go to tab with label "Case Management" on Case Details page
-    Then I assert that case is assigned to "" on Case Details page
+    Then I assert that case is assigned to " " on Case Details page
     And I log out
