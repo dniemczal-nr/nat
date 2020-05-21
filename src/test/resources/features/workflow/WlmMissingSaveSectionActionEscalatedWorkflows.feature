@@ -28,7 +28,6 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-  @AXAGC-617v1
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Close Disprove Whitelist Alert
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -58,7 +57,6 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | Escalated | Close              | Close          | Get next alert     | Escalated   |
       | Escalated | Whitelist          | Close          | Stay on this alert | Closed L2   |
 
-  @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -96,7 +94,6 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | Escalated | Link to existing case | Link to existing case | Get next alert     | Escalated        |
       | Escalated | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
-  @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -135,7 +132,6 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | status    | keyActionAvailable    | keyActionClick        | actionOnSave       |
       | Escalated | Link to existing case | Link to existing case | Go to case details |
 
-  @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
