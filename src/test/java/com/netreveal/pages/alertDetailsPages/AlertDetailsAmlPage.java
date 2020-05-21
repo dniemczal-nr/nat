@@ -58,9 +58,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
 
-    @FindBy(id = "outerSectionEIM_AlertKeyAction")
-    private WebElement keyActionSection;
-
     @FindBy(xpath = "//a[contains(@id,\"AML__SMAlertManagement\")][contains(@id,\"tab\")]")
     private WebElement alertManagementTab;
 
@@ -72,6 +69,9 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
     private WebElement assignedTo;
+
+    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
+    private WebElement caseName;
 
     @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
     private WebElement peopleAndDatesDivider;
@@ -94,7 +94,8 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
     private WebElement notesTable;
 
-    public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
+    @FindBy(xpath = "//input[@name=\"DUE_DATE\")]")
+    private WebElement dueDate;
 
     public String getFirstMatchingTimePeriod() {
         return firstMatchingTimePeriod.getText();
@@ -198,6 +199,15 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     @Override
+    public void openAlertsCase() {
+        openTab("Alert Management");
+        waits.waitForElementVisibility(alertsId);
+        if (utils.isElementPresent(caseName)) {
+            caseName.click();
+        }
+    }
+
+    @Override
     public String getAlertsStatus() {
         openTab("Alert Management");
         waits.waitForElementVisibility(alertsStatus);
@@ -213,25 +223,20 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return assignedTo.getText();
     }
 
+    public String getDueDate() {
+        openTab("Alert Management");
+        waits.waitForElementVisibility(dueDate);
+        return dueDate.getText();
+    }
+
     @Override
     public void maximizeSection(String section) {
         switch (section) {
             case "Key Action Section":
-                utils.maximiseSection(keyActionSection);
+                utils.maximiseSection(getKeyActionsSection());
                 break;
             default:
                 throw new InvalidArgumentException("Can't find section to maximize");
-        }
-    }
-
-    @Override
-    public boolean isKeyActionButtonDisplayed(String buttonText) {
-        waits.waitForElementVisibility(keyActionSection);
-        try {
-            return utils.isElementPresent(By.xpath("(" + sKeyActionsSectionXpath + "//span[text()='" + buttonText
-                    + "']"));
-        } catch (Exception e) {
-            return false;
         }
     }
 
@@ -248,12 +253,6 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
                 throw new IllegalArgumentException();
         }
         waitForProcessingToFinish();
-    }
-
-    @Override
-    public void clickKeyActionButton(String buttonText) {
-        waits.waitForElementVisibility(keyActionSection);
-        keyActionSection.findElement(By.xpath("//span[text()='" + buttonText + "']")).click();
     }
 
     @Override

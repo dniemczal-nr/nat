@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.Utils;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -8,8 +9,27 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
         return new EimActionCommentPage().get();
     }
 
-    @FindBy(xpath = "//input[contains(@id, 'EIM__GetNextAlert_LinkAlertToCase__2')]")
+    @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
     private WebElement stayOnThisAlert;
+
+    @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
+    private WebElement getNextAlert;
+
+    @FindBy(xpath = "//textarea[contains(@id,\"ReasonAndComment\")]")
+    private WebElement addCommentField;
+
+    @FindBy(id = "Save_spanicon")
+    private WebElement saveButton;
+
+    public void workflowAddComment(String comment) {
+        waits.waitForElementVisibility(addCommentField);
+        addCommentField.sendKeys(comment);
+        Utils utils = new Utils();
+        if (utils.isElementPresent(stayOnThisAlert)) {
+            stayOnThisAlert.click();
+        }
+        saveButton.click();
+    }
 
     public void selectStayOnThisAlert() {
         waits.waitForElementVisibility(stayOnThisAlert);

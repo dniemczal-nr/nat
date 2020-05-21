@@ -35,8 +35,14 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(@class,\"processing\")]")
     private WebElement processing;
 
-    @FindBy(xpath = "//img[@alt = 'Back ']")
+    @FindBy(xpath = "//div[@class=\"warning\"]")
+    private WebElement warning;
+
+    @FindBy(xpath = "//a[@id=\"back\"]")
     private WebElement backButton;
+
+    @FindBy(xpath = "//a[contains(@title,\"Refresh\")]")
+    private WebElement refreshButton;
 
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
@@ -88,6 +94,14 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return processing;
     }
 
+    public WebElement getWarning() {
+        return warning;
+    }
+
+    public void refreshPage() {
+        waits.waitForElementToBeClickableAndClick(refreshButton);
+    }
+
     public void searchUsingFreeTextSearch(String name) {
         getFtsSearchButton().click();
         getFtsSearchTextBox().clear();
@@ -106,5 +120,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public String getStatusOfWorkflowAction() {
         utils.isElementPresent(statusOfWorkflowAction);
         return statusOfWorkflowAction.getAttribute("class");
+    }
+
+    public void goToThePreviousPage() {
+        waits.waitForElementToBeClickableAndClick(backButton);
     }
 }

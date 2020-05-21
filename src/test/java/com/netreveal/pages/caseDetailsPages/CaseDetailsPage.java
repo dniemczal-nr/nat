@@ -15,6 +15,34 @@ import static com.netreveal.support.Utils.getColumnNamesFromTable;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
+    /**
+     */
+    public static CaseDetailsPage initCaseDetailsPage() {
+        CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        CaseDetailsPage caseDetailsPage;
+        String header = commonNetRevealPage.getHeader().getText();
+        if (header.contains("EIM: AML Case")) {
+            caseDetailsPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
+        } else if (header.contains("EIM: AML - Suspicious Activity Case")) {
+            caseDetailsPage = CaseDetailsAmlSaPage.initCaseDetailsAmlSaPage();
+        } else if (header.contains("EIM: AML-Correspondent Banking Case")) {
+            caseDetailsPage = CaseDetailsCbPage.initCaseDetailsCbPage();
+        } else if (header.contains("EIM: CDD - ODD Case")) {
+            caseDetailsPage = CaseDetailsCddPage.initCaseDetailsCddPage();
+        } else if (header.contains("EIM: Sanction & PEP screening Case")) {
+            caseDetailsPage = CaseDetailsSAPepPage.initCaseDetailsSAPepPage();
+        } else if (header.contains("EIM: Transaction Filtering Case")) {
+            caseDetailsPage = CaseDetailsTfPage.initCaseDetailsTfPage();
+        } else if (header.contains("EIM: WLM Case")) {
+            caseDetailsPage = CaseDetailsWlmPage.initCaseDetailsWlmPage();
+        } else {
+            System.out.println("Can't find case details page implementation. Implementation found: "
+                    + header);
+            throw new IllegalStateException();
+        }
+        return caseDetailsPage;
+    }
+
     @FindBy(xpath = "//div[contains(@id, \"outerSection\")][contains(@id, \"_CaseDetails\")]")
     private WebElement caseDetailsSection;
 
@@ -38,6 +66,9 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
 
     @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"CaseKeyAction\")]")
     private WebElement keyActionsSection;
+
+    @FindBy(xpath = "//div[contains(@id,\"KeyAction\")]")
+    private WebElement keyActionSection;
 
     @FindBy(xpath = "//input[contains(@id, 'CaseSummary_Name') or contains(@id, 'CaseName')]")
     private WebElement caseName;
@@ -66,31 +97,8 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//div[contains(@class, 'nodata')]")
     private WebElement noRowsMessage;
 
-    /**
-     */
-    public static CaseDetailsPage initCaseDetailsPage() {
-        CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        CaseDetailsPage caseDetailsPage;
-        String header = commonNetRevealPage.getHeader().getText();
-        if (header.contains("EIM: AML Case")) {
-            caseDetailsPage = CaseDetailsAmlPage.initCaseDetailsAmlPage();
-        } else if (header.contains("EIM: AML - Suspicious Activity Case")) {
-            caseDetailsPage = CaseDetailsAmlSaPage.initCaseDetailsAmlSaPage();
-        } else if (header.contains("EIM: AML-Correspondent Banking Case")) {
-            caseDetailsPage = CaseDetailsCbPage.initCaseDetailsCbPage();
-        } else if (header.contains("EIM: CDD - ODD Case")) {
-            caseDetailsPage = CaseDetailsCddPage.initCaseDetailsCddPage();
-        } else if (header.contains("EIM: Sanction & PEP screening Case")) {
-            caseDetailsPage = CaseDetailsSAPepPage.initCaseDetailsSAPepPage();
-        } else if (header.contains("EIM: Transaction Filtering Case")) {
-            caseDetailsPage = CaseDetailsTfPage.initCaseDetailsTfPage();
-        } else if (header.contains("EIM: WLM Case")) {
-            caseDetailsPage = CaseDetailsWlmPage.initCaseDetailsWlmPage();
-        } else {
-            System.out.println("Can't find case details page implementation");
-            throw new IllegalStateException();
-        }
-        return caseDetailsPage;
+    public String getCaseName() {
+        return caseName.getText();
     }
 
     public void clickKeyActionButton(String buttonText) {
@@ -128,6 +136,12 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
             throw new IllegalStateException();
         }
         return currentStatus;
+    }
+
+    public List<String> getListOfVisibleKeyActions() {
+        utils.maximiseSection(keyActionSection);
+        return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
     }
 
     public void saveCaseName() {
@@ -212,5 +226,4 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         waits.waitForElementVisibility(noRowsMessage);
         return noRowsMessage.getText();
     }
-
 }

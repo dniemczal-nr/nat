@@ -1,7 +1,6 @@
 package com.netreveal.pages.alertDetailsPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -9,8 +8,7 @@ import org.openqa.selenium.support.FindBy;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
-import static com.netreveal.support.ScenarioDataContainer.Property.alertStatus;
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends CommonNetRevealPage<T> {
 
@@ -40,7 +38,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 alertDetailsPage = AlertDetailsSaPepBatchPage.initAlertDetailsSaPepBatchPage();
                 break;
             default:
-                System.out.println("Can't find alert details page implementation ");
+                System.out.println("Can't find alert details page implementation. Actual screen footer: "
+                        + commonNetRevealPage.getFooter().getText());
                 throw new IllegalStateException();
         }
         return alertDetailsPage;
@@ -49,20 +48,14 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//div[contains(@class, \"dataTables_processing\")]")
     private WebElement tableProcessing;
 
-    @FindBy(xpath = "//label[contains(text(),\"Stay on this alert\")]")
-    private WebElement stayOnThisAlert;
-
-    @FindBy(xpath = "//label[contains(text(),\"Get next alert\")]")
-    private WebElement getNextAlert;
-
-    @FindBy(xpath = "//textarea[contains(@id,\"ReasonAndComment\")]")
-    private WebElement addCommentField;
-
-    @FindBy(id = "Save_spanicon")
-    private WebElement addCommentSaveButton;
-
     @FindBy(xpath = "//span[contains(@id,'LinkToCase')]//img")
     private WebElement linkAlertToCaseIcon;
+
+    @FindBy(xpath = "(//div[contains(@id,\"outerSection\")][contains(@id,\"Key\")])[1]")
+    WebElement topKeyActionsSection;
+
+    @FindBy(xpath = "(//div[contains(@id,\"outerSection\")][contains(@id,\"Key\")])[2]")
+    WebElement bottomKeyActionsSection;
 
     @FindBy(xpath = "//a[@title=\"Save\" and not(contains(@class, \"disabledButton\"))]")
     private WebElement saveButtonEnabled;
@@ -76,8 +69,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public abstract void addNote(String note);
 
     public abstract boolean isButtonOnToolbarVisible(String buttonName);
-
-    public abstract boolean isKeyActionButtonDisplayed(String buttonText);
 
     public abstract boolean isTabPresent(String tabName);
 
@@ -93,11 +84,11 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract String getAssignedToValue();
 
-    public abstract void clickKeyActionButton(String buttonText);
-
     public abstract void openTab(String tabName);
 
     public abstract void maximizeSection(String section);
+
+    public abstract void openAlertsCase();
 
     public void saveAlertsId() {
         scenarioDataContainer.putValue(alertId, getAlertsId());
@@ -105,6 +96,14 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public void saveAlertsStatus() {
         scenarioDataContainer.putValue(alertStatus, getAlertsStatus());
+    }
+
+    WebElement getKeyActionsSection() {
+        waits.waitForElementVisibility(topKeyActionsSection);
+        if (utils.isElementPresent(bottomKeyActionsSection)) {
+            return bottomKeyActionsSection;
+        }
+        return topKeyActionsSection;
     }
 
     public void waitForProcessingToFinish() {
@@ -115,23 +114,28 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         }
     }
 
-    public void workflowAddComment() {
-        waits.waitForElementVisibility(addCommentField);
-        addCommentField.sendKeys("test01");
-        Utils utils = new Utils();
-        if (utils.isElementPresent(stayOnThisAlert)) {
-            stayOnThisAlert.click();
+    public boolean isKeyActionButtonDisplayed(String buttonText) {
+        waits.waitForElementVisibility(topKeyActionsSection);
+        try {
+            return utils.isElementPresent(getKeyActionsSection().findElement(By.linkText(buttonText)));
+        } catch (Exception e) {
+            return false;
         }
-        addCommentSaveButton.click();
+    }
+
+    public void clickKeyActionButton(String buttonText) {
+        waits.waitForElementVisibility(topKeyActionsSection);
+        getKeyActionsSection().findElement(By.linkText(buttonText)).click();
+    }
+
+    public List<String> getListOfVisibleKeyActions() {
+        waits.waitForElementVisibility(getKeyActionsSection());
+        utils.maximiseSection(getKeyActionsSection());
+        return getKeyActionsSection().findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
+                .map(element -> element.getText()).collect(Collectors.toList());
     }
 
     public Boolean isSaveButtonEnabled() {
         return utils.isElementPresent(saveButtonEnabled);
-    }
-
-    public List<String> getListOfVisibleKeyActions() {
-        utils.maximiseSection(keyActionSection);
-        return keyActionSection.findElements(By.xpath(".//span[contains(@id,\"_spanicon\")]")).stream()
-                .map(element -> element.getText()).collect(Collectors.toList());
     }
 }
