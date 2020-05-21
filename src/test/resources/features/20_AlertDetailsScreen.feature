@@ -666,7 +666,7 @@ Feature: 20 Alert Details Screen
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to Notes tab on Alert Details screen
     Then I can see the Add Note icon on Alert Details screen
-    When I click on Add a note to alert icon, populate the text field with "Test" value on Add Note pop-up and save changes on Alert Details screen
+    When I click on Add a note to alert icon, populate text field with "Test" value on Add Note pop-up and save changes on Alert Details screen
     Then A record "Test" is added in the Notes tab on Alert Details screen
     And I am on Main Menu
     And I log out
