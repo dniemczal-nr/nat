@@ -55,7 +55,7 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
     private boolean isCaseUnlocked() {
         waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
         if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
-            waits.waitForElementToBeClickableAndClick(commonNetRevealPage.getBackButton());
+            waits.waitForElementToBeClickableAndClick(getBackButton());
             return false;
         } else {
             return true;

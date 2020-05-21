@@ -300,7 +300,7 @@ Feature: 26 Case Details Screen
     And I select first matched transaction on EIM Search Transactions screen
     And I click on link with text: "Entities"
     And I click on link with text: "Transactions"
-    Then I can see that transaction with saved id is linked to case
+    Then I can see that transaction with saved id is linked to case on Case Details screen
     Examples:
       | User Role        |
       | AML Investigator |

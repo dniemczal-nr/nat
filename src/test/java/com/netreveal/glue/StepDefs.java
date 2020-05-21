@@ -1872,8 +1872,8 @@ public class StepDefs {
         eimSearchTransactionsPage.linkFirstMatchedTransactionToCurrentCase();
     }
 
-    @Then("^I can see that transaction with saved id is linked to case$")
-    public void iCanSeeThatTransactionWithSavedIdIsLinkedToCase() throws Exception {
+    @Then("^I can see that transaction with saved id is linked to case on Case Details screen$")
+    public void iCanSeeThatTransactionWithSavedIdIsLinkedToCaseOnCaseDetailsScreen() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getLinkedTransactionsIds())
                 .contains(caseDetailsPage.scenarioDataContainer.getValue(transactionId));
