@@ -2,12 +2,16 @@ package com.netreveal.pages.caseDetailsPages;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
+
+import static com.netreveal.support.Utils.getColumnNamesFromTable;
 
 public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends CommonNetRevealPage<T> {
 
@@ -72,8 +76,26 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//span[contains(@id, \"LinkToCase\")]//img")
     private WebElement linkAlertToCaseIcon;
 
+    @FindBy(xpath = "//span[contains(@id, 'LinkTransactionToCase')]//img")
+    private WebElement linkTransactionToCaseIcon;
+
+    @FindBy(xpath = "//span[contains(@id, 'LinkCustomer')]//img")
+    private WebElement linkCustomerToCaseIcon;
+
+    @FindBy(xpath = "//img[contains(@alt, 'Link an account')]")
+    private WebElement linkAccountToCaseIcon;
+
     @FindBy(xpath = "//table[contains(@id, 'Table')]/tbody")
     private WebElement tableBody;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'Description')]")
+    private WebElement description;
+
+    @FindBy(xpath = "//table[contains(@id, 'Disc')]//tbody")
+    private WebElement disclosuresTableBody;
+
+    @FindBy(xpath = "//div[contains(@class, 'nodata')]")
+    private WebElement noRowsMessage;
 
     public String getCaseName() {
         return caseName.getText();
@@ -132,10 +154,76 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         waits.waitForElementToBeClickableAndClick(linkAlertToCaseIcon);
     }
 
+    public void clickLinkCustomerToCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToCaseIcon);
+    }
+
+    public void clickLinkTransactionToCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkTransactionToCaseIcon);
+    }
+
+    public void clickLinkAccountToCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAccountToCaseIcon);
+    }
+
     public boolean isAlertInCurrentAlerts(String id) {
         System.out.println(id);
         waits.waitForElementVisibility(tableBody);
         return driver.findElements(By.xpath("//td[contains(@class, 'ALERT_IDENTIFIER')]//a")).stream()
                 .anyMatch(identifier -> identifier.getText().equalsIgnoreCase(id));
+    }
+
+    public List<String> getLinkedCustomersNames() {
+        waits.waitForElementVisibility(By.xpath("//td[contains(@class, 'CUSTOMER_NAME')]"));
+        return driver.findElements(By.xpath("//td[contains(@class, 'CUSTOMER_NAME')]"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public List<String> getLinkedTransactionsIds() {
+        waits.waitForElementVisibility(By.xpath("//td[contains(@class, 'TXN_NUM')]"));
+        return driver.findElements(By.xpath("//td[contains(@class, 'TXN_NUM')]"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public List<String> getLinkedAccountsNames() {
+        waits.waitForElementVisibility(By.xpath("//td[contains(@class, 'ACCOUNT_NAME')]"));
+        return driver.findElements(By.xpath("//td[contains(@class, 'ACCOUNT_NAME')]"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public String getDescription() {
+        waits.waitForElementVisibility(description);
+        return description.getText();
+    }
+
+    public List<String> getKeyActionButtonsText() {
+        waits.waitForElementVisibility(keyActionsSection);
+        return keyActionsSection.findElements(By.tagName("span"))
+                .stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public List<Map<String, String>> getCommonRowsInDisclosuresTable(List<Map<String, String>> expected) {
+        waits.waitForElementVisibility(disclosuresTableBody);
+        List<Map<String, String>> matchesTable = Utils.getMapsFromTable(disclosuresTableBody,
+                disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+        return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    public List<String> getDisclosuresTableColumns() {
+        waits.waitForElementToBeClickable(disclosuresTableBody);
+        return getColumnNamesFromTable(disclosuresTableBody.findElement(By.xpath(".//tr[contains(@id, 'Header')]")));
+    }
+
+    public String getNoRowsMessage() {
+        waits.waitForElementVisibility(noRowsMessage);
+        return noRowsMessage.getText();
     }
 }

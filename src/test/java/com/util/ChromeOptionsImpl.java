@@ -15,6 +15,7 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("window-size=1920,1080");
         chromeOptions.addArguments("force-device-scale-factor=0.5");
         chromeOptions.addArguments("high-dpi-support=0.5");
+        chromeOptions.addArguments("--no-proxy-server");
         return chromeOptions;
     }
 
