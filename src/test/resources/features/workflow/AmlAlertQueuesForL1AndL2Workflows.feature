@@ -17,13 +17,13 @@ Feature: To check if AML alerts queues for L1 and L2 have proper options on scre
     When I log into NetReveal as "test_aml_entity_investigator"
     And I am on Main Menu
 
-  Scenario: To check if CRR Score value is visible for test to check visibility of CRR Score column alert for AML Investigator
+  Scenario: To check if CRR Score column is visible on All Alerts for AML Investigator
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
     Then I assert that the value "CRR Score" is present on the Select to hide or show columns on All Alerts page
     And I log out
 
-  Scenario: To check if CRR Score value is visible for test to check visibility of CRR Score column alert for AML Investigator
+  Scenario: To check if CRR Score column is visible on My Active Alerts for AML Investigator
     When I open menu item: "My Work->My Alerts->My Active Alerts"
     Then I assert that the screen ID of the page contains: "INS__iMyAlertsSearch"
     Then I assert that the value "CRR Score" is present on the Select to hide or show columns on My Active Alerts page
