@@ -14,8 +14,7 @@ Feature: 31 Shared List Management Screen
   @ignore
   @31-1
   Scenario: 31-1 Verify that logged user with Scenario Manager Lists - Denmark role can see lists in Shared Lists
-    When I log into NetReveal as "admin"
-#    When I log into NetReveal as "Scenario Manager Lists - Denmark"
+    When I log into NetReveal as "Scenario Manager Lists - Denmark"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Shared List Management"
     And I open the first configuration on Shared Lists Management screen
@@ -25,4 +24,3 @@ Feature: 31 Shared List Management Screen
     Then I assert that there are "3" not empty folders in Shared Lists section on Shared Lists Management screen
     And I am on Main Menu
     And I log out
-#    working on qa
