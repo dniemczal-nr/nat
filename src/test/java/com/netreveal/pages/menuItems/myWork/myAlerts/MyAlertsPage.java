@@ -364,4 +364,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
     }
+
+    public boolean isElementPresentOnPlusMinusList(String value) {
+        String element = "//a[contains(@aria-controls, \"AlertsSearchResults_interactiveListTable\")]"
+                + "/span[contains(text(),\"" + value + "\")]";
+        return utils.isElementPresent(By.xpath(element));
+    }
 }

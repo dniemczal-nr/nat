@@ -92,7 +92,7 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
 
-    @Then("^I assert that the value \"(.*)\" is present in the list$")
+    @Then("^I assert that the value \"(.*)\" is present on the Select to hide or show columns on All Alerts page$")
     public void iAssertThatTheValueIsPresentInTheList(String value) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
