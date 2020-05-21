@@ -1,6 +1,8 @@
 package com.netreveal.support;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.google.common.collect.MapDifference;
+import com.google.common.collect.Maps;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
@@ -22,6 +24,13 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -33,13 +42,6 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
@@ -63,7 +65,7 @@ public class Utils extends BasePage<Utils> {
         return rows;
     }
 
-    private static List<String> getColumnNamesFromTable(WebElement table) {
+    public static List<String> getColumnNamesFromTable(WebElement table) {
         return table.findElements(By.tagName("th")).stream().map(head -> {
             if (head.getText().isEmpty()) {
                 return head.getAttribute("class").trim();
@@ -145,7 +147,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void callScreen(String menuOption) {
-        List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
                 waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
@@ -530,5 +532,32 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementVisibility(webElement);
         Select dropdown = new Select(webElement);
         return (int) dropdown.getOptions().stream().filter(option -> !option.getText().isEmpty()).count();
+    }
+
+    /**
+     * Returns a map list that contains common rows.
+     * Common rows are expected map list rows that are included in compareTo map list.
+     * Expected map list keySet must be a subSet of CompareTo map list keySet.
+     *
+     * @param compareTo map list to which the expected side is compared
+     * @param expected  map list to be included in the compareTo map list
+     * @return map list with common rows and keySet from expected map
+     */
+    public List<Map<String, String>> getCommonRowsFromTwoMapLists(
+            List<Map<String, String>> compareTo, List<Map<String, String>> expected) {
+        List<Map<String, String>> commonRows = new LinkedList<>();
+        Set<String> keys = expected.get(0).keySet();
+        for (Map<String, String> expectedRow : expected) {
+            for (int i = 0; i < compareTo.size(); i++) {
+                MapDifference<String, String> diff = Maps.difference(expectedRow, compareTo.get(i));
+                Map<String, String> entriesInCommon = diff.entriesInCommon();
+                if (entriesInCommon.keySet().containsAll(keys)) {
+                    commonRows.add(expectedRow);
+                    compareTo.remove(i);
+                    break;
+                }
+            }
+        }
+        return commonRows;
     }
 }
