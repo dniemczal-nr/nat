@@ -10,6 +10,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class CreateDisclosurePage extends CommonNetRevealPage<CreateDisclosurePage> {
+    public static CreateDisclosurePage initCreateDisclosurePage() {
+        return new CreateDisclosurePage().get();
+    }
+
     @FindBy(xpath = "//select[contains(@id, 'SCRIPT')]")
     private WebElement editScript;
 
@@ -21,10 +25,6 @@ public class CreateDisclosurePage extends CommonNetRevealPage<CreateDisclosurePa
 
     @FindBy(xpath = "//span[text()='Cancel']")
     private WebElement cancelButton;
-
-    public static CreateDisclosurePage initCreateDisclosurePage() {
-        return new CreateDisclosurePage().get();
-    }
 
     public void createDisclosure(CreateDisclosure createDisclosure) {
         waits.waitForElementToBeClickable(editScript);

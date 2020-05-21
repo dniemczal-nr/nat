@@ -8,6 +8,10 @@ import org.openqa.selenium.support.FindBy;
 import static com.netreveal.support.ScenarioDataContainer.Property.customerName;
 
 public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjectsPage> {
+    public static EimSearchSubjectsPage initEimSearchSubjectsPage() {
+        return new EimSearchSubjectsPage().get();
+    }
+
     @FindBy(xpath = "//span[text()='Search']")
     private WebElement searchButton;
 
@@ -16,10 +20,6 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     @FindBy(xpath = "//table[contains(@id, 'SearchCustomer')]//tbody")
     private WebElement customerSearchTableBody;
-
-    public static EimSearchSubjectsPage initEimSearchSubjectsPage() {
-        return new EimSearchSubjectsPage().get();
-    }
 
     public void fillSearchForSubject(EimSearchSubjects eimSearchSubjects) {
         waits.waitForElementVisibility(customerTypeSelect);

@@ -1866,13 +1866,11 @@ public class StepDefs {
         eimSearchTransactionsPage.saveFirstMatchedTransactionId();
     }
 
-
     @When("^I select first matched transaction on EIM Search Transactions screen$")
     public void iSelectFirstMatchedTransactionOnEIMSearchTransactionsScreen() {
         eimSearchTransactionsPage = EimSearchTransactionsPage.initEimSearchSubjectsPage();
         eimSearchTransactionsPage.linkFirstMatchedTransactionToCurrentCase();
     }
-
 
     @Then("^I can see that transaction with saved id is linked to case$")
     public void iCanSeeThatTransactionWithSavedIdIsLinkedToCase() throws Exception {

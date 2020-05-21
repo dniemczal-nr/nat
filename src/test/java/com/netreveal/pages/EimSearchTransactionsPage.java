@@ -8,6 +8,10 @@ import org.openqa.selenium.support.FindBy;
 import static com.netreveal.support.ScenarioDataContainer.Property.transactionId;
 
 public class EimSearchTransactionsPage extends CommonNetRevealPage<EimSearchTransactionsPage> {
+    public static EimSearchTransactionsPage initEimSearchSubjectsPage() {
+        return new EimSearchTransactionsPage().get();
+    }
+
     @FindBy(xpath = "//span[text()='Search']")
     private WebElement searchButton;
 
@@ -22,10 +26,6 @@ public class EimSearchTransactionsPage extends CommonNetRevealPage<EimSearchTran
 
     @FindBy(xpath = "//img[contains(@alt, 'to the current case')]")
     private WebElement linkTransactionsToCurrentCaseIcon;
-
-    public static EimSearchTransactionsPage initEimSearchSubjectsPage() {
-        return new EimSearchTransactionsPage().get();
-    }
 
     public void fillSearchForTransactions(EimSearchTransactions eimSearchTransactions) {
         waits.waitForElementVisibility(transactionValueFrom);

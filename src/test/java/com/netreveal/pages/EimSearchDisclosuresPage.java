@@ -11,8 +11,6 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
         return new EimSearchDisclosuresPage().get();
     }
 
-    private CommonNetRevealPage commonNetRevealPage;
-
     @FindBy(xpath = "//select[@name = 'STATUS_ID']")
     private WebElement disclosureStatusDropdown;
 
