@@ -167,7 +167,7 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     And I click Send button on Create Email workflow
     Then I assert that workflow action is completed successfully on WLM Alert Details page
     And I assert that the screen ID of the page contains: "WLM__iCaseDetails"
-    And I assert that saved alert status is unchanged on All Alerts page
+    And I assert that saved status value is same as opened alert on WLM Alert Details page
     And I log out
 
     Examples:

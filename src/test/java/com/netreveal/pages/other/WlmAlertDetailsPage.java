@@ -11,9 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static com.netreveal.support.ScenarioDataContainer.Property.alertId;
-import static com.netreveal.support.ScenarioDataContainer.Property.excludedStatusesList;
-import static com.netreveal.support.ScenarioDataContainer.Property.secondExcludedStatusesList;
+import static com.netreveal.support.ScenarioDataContainer.Property.*;
 
 public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage> {
     public static WlmAlertDetailsPage initWlmAlertDetailsPage() {
@@ -296,6 +294,10 @@ public class WlmAlertDetailsPage extends CommonNetRevealPage<WlmAlertDetailsPage
 
     public String getAlertIdValueFromContainer() throws Exception {
         return scenarioDataContainer.getValue(alertId);
+    }
+
+    public String getStatusValueFromContainer() throws Exception {
+        return scenarioDataContainer.getValue(alertStatus);
     }
 
     public boolean isOpenedAlertIdSameAsSavedAlertId() throws Exception {
