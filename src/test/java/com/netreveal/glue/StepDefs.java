@@ -1847,8 +1847,8 @@ public class StepDefs {
         eimSearchSubjectsPage.selectFirstMatchedCustomer();
     }
 
-    @Then("^I can see that customer with saved name is linked to case$")
-    public void iCanSeeThatCustomerWithSavedNameIsLinkedToCase() throws Exception {
+    @Then("^I can see that customer with saved name is linked to case on Case Details screen$")
+    public void iCanSeeThatCustomerWithSavedNameIsLinkedToCaseOnCaseDetailsScreen() throws Exception {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.getLinkedCustomersNames())
                 .contains(caseDetailsPage.scenarioDataContainer.getValue(customerName));

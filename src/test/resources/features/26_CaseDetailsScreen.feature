@@ -262,7 +262,7 @@ Feature: 26 Case Details Screen
       | Customer Type | Personal |
     And I save first matched customer name on EIM Search Subjects screen
     And I select first matched customer on EIM Search Subjects screen
-    Then I can see that customer with saved name is linked to case
+    Then I can see that customer with saved name is linked to case on Case Details screen
     Examples:
       | User Role        |
       | AML Investigator |
