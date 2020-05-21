@@ -8,7 +8,7 @@
 @P2
 @GoldenCode
 @TestCaseId:TESTAUTOAI-380
-@AXAGC-617v4
+@AXAGC-617
 
 Feature: As admin I want to check if an action on Save section is not missing for Under Investigation Status
 
@@ -67,7 +67,6 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-  @AXAGC-617v1v4
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Close Disprove Whitelist Alert
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -97,7 +96,6 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     | Under Investigation - Case Rejected | Close              | Close          | Get next alert     | Escalated   |
     | Under Investigation - Case Rejected | Whitelist          | Close          | Get next alert     | Escalated   |
 
-  @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -135,7 +133,6 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | Under Investigation - Case Rejected | Link to existing case | Link to existing case | Get next alert     | Escalated        |
       | Under Investigation - Case Rejected | Link to existing case | Link to existing case | Stay on this alert | Linked/Confirmed |
 
-  @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To Existing Case
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"
@@ -174,7 +171,6 @@ Feature: As admin I want to check if an action on Save section is not missing fo
       | status                              | keyActionAvailable    | keyActionClick        | actionOnSave       |
       | Under Investigation - Case Rejected | Link to existing case | Link to existing case | Go to case details |
 
-  @AXAGC-617v2
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
     When I open menu item: "Group Work->All Alerts"
     Then I assert that the screen ID of the page contains: "INS__iAlertsSearch"

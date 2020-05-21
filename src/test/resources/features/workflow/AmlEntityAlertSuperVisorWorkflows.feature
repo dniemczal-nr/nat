@@ -8,7 +8,9 @@
 @P2
 @Dungeons&Dragons
 @TestCaseId:TESTAUTOAI-471
+@TestCaseId:TESTAUTOAI-480
 @AXAGC-685
+@AXAGC-694
 
 Feature: To check if privilege to unlink alert for CoE Supervisor is visible
 
