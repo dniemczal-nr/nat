@@ -41,4 +41,8 @@ public class EimSearchDisclosuresPage extends CommonNetRevealPage<EimSearchDiscl
             openFirstNotLockedCase();
         }
     }
+
+    public void openCaseByDisclosureId(String disclosureId) {
+
+    }
 }

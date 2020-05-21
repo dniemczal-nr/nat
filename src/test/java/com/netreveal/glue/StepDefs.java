@@ -22,8 +22,6 @@ import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -96,6 +94,8 @@ public class StepDefs {
     private AllDisclosuresPage allDisclosuresPage;
     private EimSearchDisclosuresPage eimSearchDisclosuresPage;
     private EimMyDisclosuresPage eimMyDisclosuresPage;
+    private EimSubmitDisclosureForApprovalPage eimSubmitDisclosureForApprovalPage;
+    private InboxPage inboxPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -1882,5 +1882,82 @@ public class StepDefs {
     public void iSaveFirstEditableDisclosureIdOnCaseDetailsScreen() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.saveFirstEditableDisclosureId();
+    }
+
+    @When("^I click \"(.*)\" on key action section on Edit Disclosure screen$")
+    public void iClickOnKeyActionSectionOnEditDisclosureScreen(String actionText) {
+        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        disclosureNarrativePage.clickKeyActionButton(actionText);
+    }
+
+    @Then("^I can see that disclosure with saved id is in status \"(.*)\" on Case Details screen$")
+    public void iCanSeeThatDisclosureWithSavedIdIsInStatusOnCaseDetailsScreen(String status) throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getDisclosureStatusById(
+                caseDetailsPage.scenarioDataContainer.getValue(disclosureId))).isEqualTo(status);
+    }
+
+    @Then("^I can see that disclosure with saved id status changed in DB to \"(.*)\"$")
+    public void iCanSeeThatDisclosureWithSavedIdStatusChangedInDBTo(String status) throws Exception {
+        assertThat(new Queries().getDisclosureStatusById(ScenarioDataContainer.getInstance().getValue(disclosureId)))
+                .isEqualTo(status);
+    }
+
+    @Then("^I can't see disclosure with saved id on Case Details Screen$")
+    public void iCanTSeeDisclosureWithSavedIdOnCaseDetailsScreen() throws Exception {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.isDisclosureVisibleById(caseDetailsPage.scenarioDataContainer.getValue(disclosureId));
+    }
+
+    @Then("^I cannot see \"(.*)\" button in Key Actions section on Edit Disclosure screen$")
+    public void iCannotSeeButtonInKeyActionsSectionOnEditDisclosureScreen(String buttonText) {
+        disclosureNarrativePage = DisclosureNarrativePage.initCreateDisclosurePage();
+        assertThat(disclosureNarrativePage.isKeyActionButtonVisible(buttonText)).isFalse();
+    }
+
+    @Then("^I check that all users in the Approver dropdown have AML Supervisor role on EIM Submit Disclosure for Approval screen$")
+    public void iCheckThatAllUsersInTheApproverDropdownHaveAmlSupervisorRoleOnEIMSubmitDisclosureForApprovalScreen()
+            throws SQLException {
+        eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
+        List<String> usernames = eimSubmitDisclosureForApprovalPage.getUsersFromApproverDropdown();
+        Queries queries = new Queries();
+        for (String username : usernames) {
+            assertThat(queries.haveUserRole(username, "AML Supervisor")).isTrue();
+        }
+    }
+
+    @When("^I fill approval form with following data on EIM Submit Disclosure for Approval screen:$")
+    public void iFillApprovalFormWithFollowingDataOnEIMSubmitDisclosureForApprovalScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+        eimSubmitDisclosureForApprovalPage = EimSubmitDisclosureForApprovalPage.initPage();
+        eimSubmitDisclosureForApprovalPage.fillActionCommentForm(simpleSupport.getEimSubmitDisclosure());
+    }
+
+    @Then("^I can see notification with following data on Notifications screen:$")
+    public void iCanSeeNotificationWithFollowingDataOnNotificationsScreen(DataTable dataTable) {
+        inboxPage = InboxPage.initInboxPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(inboxPage.getCommonRowsInInbox(expected)).containsAllIn(expected);
+    }
+
+    @When("^I save first editable disclosure id on My Pending Disclosures screen$")
+    public void iSaveFirstEditableDisclosureIdOnMyPendingDisclosuresScreen() {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
+        eimMyDisclosuresPage.saveIdOfFirstEditableDisclosure();
+    }
+
+    @When("^I fill rework form with following data on EIM Submit Disclosure for Rework screen:$")
+    public void iFillReworkFormWithFollowingDataOnEIMSubmitDisclosureForReworkScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSubmitDisclosure(dataTable.asMaps(String.class, String.class));
+    }
+
+    @When("^I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen$")
+    public void iOpenTheCaseWithSavedDisclosureIdFromMatchingDisclosuresOnEIMSearchDisclosuresScreen()
+            throws Exception {
+        eimSearchDisclosuresPage = EimSearchDisclosuresPage.initEimSearchDisclosuresPage();
+        eimSearchDisclosuresPage.openCaseByDisclosureId(
+                eimSearchDisclosuresPage.scenarioDataContainer.getValue(disclosureId));
     }
 }

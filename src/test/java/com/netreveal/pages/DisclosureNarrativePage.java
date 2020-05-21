@@ -2,6 +2,7 @@ package com.netreveal.pages;
 
 import com.netreveal.support.CreateOrEditDisclosure;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -21,6 +22,9 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
 
     @FindBy(xpath = "//span[text()='Cancel']")
     private WebElement cancelButton;
+
+    @FindBy(xpath = "//div[contains(@id, 'Disclosure_Key_Actions')]//div[contains(@id, 'section')]")
+    private WebElement disclosureKeyActionsSection;
 
     public static DisclosureNarrativePage initCreateDisclosurePage() {
         return new DisclosureNarrativePage().get();
@@ -56,4 +60,13 @@ public class DisclosureNarrativePage extends CommonNetRevealPage<DisclosureNarra
         return utils.isElementPresent(editExplanation);
     }
 
+    public void clickKeyActionButton(String actionText) {
+        waits.waitForElementVisibility(disclosureKeyActionsSection);
+        waits.waitForElementToBeClickableAndClick(disclosureKeyActionsSection.findElement(By.linkText(actionText)));
+    }
+
+    public boolean isKeyActionButtonVisible(String buttonText) {
+        waits.waitForElementVisibility(disclosureKeyActionsSection);
+        return utils.isElementPresent(disclosureKeyActionsSection.findElement(By.linkText(buttonText)));
+    }
 }

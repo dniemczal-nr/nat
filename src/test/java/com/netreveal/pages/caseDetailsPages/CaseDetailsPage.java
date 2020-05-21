@@ -235,4 +235,23 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         scenarioDataContainer.putValue(disclosureId, disclosuresTableBody.findElement(By.xpath(".//tr//a[text()"
                 + "='Edit']/../../td[contains(@class, 'Id')]")).getText());
     }
+
+    public String getDisclosureStatusById(String id) {
+        waits.waitForElementVisibility(disclosuresTableBody);
+        return Utils.getMapsFromTable(disclosuresTableBody, disclosuresTableBody.findElement(
+                By.xpath(".//tr[contains(@id, 'Header')]"))).stream()
+                .filter(disclosure -> disclosure.get("Disclosure ID").equals(id))
+                .map(disclosure -> disclosure.get("Disclosure Status"))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Disclosure not found"));
+    }
+
+    public boolean isDisclosureVisibleById(String id) {
+        if (utils.isElementPresent(disclosuresTableBody)) {
+            return utils.isElementPresent(disclosuresTableBody.findElement(
+                    By.xpath(String.format("//td[contains(@class, 'DisclosureID')][text()='%s']", id))));
+        } else {
+            return false;
+        }
+    }
 }

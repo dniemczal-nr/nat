@@ -29,6 +29,7 @@ public class SimpleSupport {
     private EimSearchAccounts eimSearchAccounts;
     private CreateOrEditDisclosure createOrEditDisclosure;
     private EimSearchDisclosures eimSearchDisclosures;
+    private EimSubmitDisclosure eimSubmitDisclosure;
 
     public static String setUploadDir(String dir) {
         switch (dir) {
@@ -276,6 +277,19 @@ public class SimpleSupport {
             String field = aList.get("field");
             String value = aList.get("value");
             eimSearchDisclosures.setValues(field, value);
+        }
+    }
+
+    public EimSubmitDisclosure getEimSubmitDisclosure() {
+        return eimSubmitDisclosure;
+    }
+
+    public void setEimSubmitDisclosure(List<Map<String, String>> list) {
+        eimSubmitDisclosure = new EimSubmitDisclosure();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSubmitDisclosure.setValues(field, value);
         }
     }
 

@@ -92,11 +92,11 @@ Feature: 37 Edit Disclosure Screen
     And I save first editable disclosure id on Case Details screen
     And I start to edit first disclosure in case on Case Details screen
     And I click "Delete Disclosure" on key action section on Edit Disclosure screen
-    Then I can see that disclosure with saved id is in status "Disclosure Deleted" on Case Details screen
+    Then I can't see disclosure with saved id on Case Details Screen
     And I can see that disclosure with saved id status changed in DB to "Disclosure Deleted"
     And I can see that disclosure with saved id is suppressed from case in DB
-
-
+    And I am on Main Menu
+    And I log out
     Examples:
       | User Role        |
       | AML Investigator |
@@ -156,16 +156,17 @@ Feature: 37 Edit Disclosure Screen
     And I save first editable disclosure id on Case Details screen
     And I start to edit first disclosure in case on Case Details screen
     And I click "Recommend for Approval" on key action section on Edit Disclosure screen
-    Then I check that all users in the Approver dropdown have supervisor permissions on EIM Submit Disclosure for Approval screen
+    Then I check that all users in the Approver dropdown have AML Supervisor role on EIM Submit Disclosure for Approval screen
     When I fill approval form with following data on EIM Submit Disclosure for Approval screen:
       | field    | value                       |
       | Reason   | Approval to Disclose        |
       | Approver | Disclosure Supervisor       |
       | Comment  | Comment to send to approver |
     Then I can see that disclosure with saved id is in status "Disclosure Pending Approval" on Case Details screen
+    And I can see that case is in status "Disclosure Review" on Case Details screen
     When I am on Main Menu
     And I log out
-    When I log into NetReveal as "Disclosure Supervisor"
+    When I log into NetReveal as "AML Supervisor"
     And I am on Main Menu
     And I open menu item: "My Work->My Disclosures->Pending"
     Then I can see disclosure with saved id on My Pending Disclosure screen
@@ -175,3 +176,143 @@ Feature: 37 Edit Disclosure Screen
       | First Line of Notification Text | From           |
       | Comment to send to approver     | admin lastname |
 
+  @37-6
+  @Positive
+  @Disclosures
+  @ReworkDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  Scenario: Verify that Approver is able to ask to rework the disclosure by using the 'Rework' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
+    Given I open NetReveal Environment
+    When I log into NetReveal as "AML Supervisor"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Disclosures->Pending"
+    And I save first editable disclosure id on My Pending Disclosures screen
+    And I start editing the first not locked disclosure My Pending Disclosures screen
+    And I click "Rework Disclosure" on key action section on Edit Disclosure screen
+    And I fill rework form with following data on EIM Submit Disclosure for Rework screen:
+      | field   | value          |
+      | Reason  | Formatting     |
+      | Comment | Rework Comment |
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "AML Investigator"
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value          |
+      | Disclosure Status | New Disclosure |
+    And I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen
+    Then I can see that case is in status "Disclosure Determined" on Case Details screen
+    When I am on Main Menu
+    And I open menu item: "My work->My Notifications->Inbox"
+    Then I can see notification with following data on Notifications screen:
+      | First Line of Notification Text | From           |
+      | Rework Comment                  | AML Supervisor |
+
+  @37-7
+  @Positive
+  @Disclosures
+  @DeclineDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  Scenario: Verify that Approver is able to decline the disclosure by using the 'Decline' button on Edit Disclosure screen when Disclosure is in status 'Disclosure Pending Approval'
+    Given I open NetReveal Environment
+    When I log into NetReveal as "AML Supervisor"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Disclosures->Pending"
+    And I save first editable disclosure id on My Pending Disclosures screen
+    And I start editing the first not locked disclosure My Pending Disclosures screen
+    And I click "Decline Disclosure" on key action section on Edit Disclosure screen
+    And I fill decline form with following data on EIM Decline Disclosure screen:
+      | field   | value           |
+      | Reason  | Formatting      |
+      | Comment | Decline Comment |
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "AML Investigator"
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value               |
+      | Disclosure Status | Disclosure Declined |
+    And I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen
+    Then I can see that case is in status "Under Investigation" on Case Details screen
+    When I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I can see that disclosure with saved id is in status "New Disclosure" on Case Details screen
+    When I am on Main Menu
+    And I open menu item: "My work->My Notifications->Inbox"
+    Then I can see notification with following data on Notifications screen:
+      | First Line of Notification Text | From           |
+      | Decline Comment                 | AML Supervisor |
+
+  @37-8
+  @Positive
+  @Disclosures
+  @ApproveDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  @EBE000320-1218
+    Given I open NetReveal Environment
+    When I log into NetReveal as "AML Supervisor"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Disclosures->Pending"
+    And I save first editable disclosure id on My Pending Disclosures screen
+    And I start editing the first not locked disclosure My Pending Disclosures screen
+    And I click "Approve Disclosure" on key action section on Edit Disclosure screen
+    And I fill decline form with following data on EIM Decline Disclosure screen:
+      | field   | value           |
+      | Reason  | Formatting      |
+      | Comment | Approve Comment |
+    And I am on Main Menu
+    And I log out
+    And I log into NetReveal as "AML Investigator"
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value               |
+      | Disclosure Status | Disclosure Approved |
+    And I open the case with saved disclosure id from matching disclosures on EIM Search Disclosures screen
+    Then I can see that case is in status "Under Investigation" on Case Details screen
+    When I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I can see that disclosure with saved id is in status "Disclosure Review" on Case Details screen
+    When I am on Main Menu
+    And I open menu item: "My work->My Notifications->Inbox"
+    Then I can see notification with following data on Notifications screen:
+      | First Line of Notification Text | From           |
+      | Approve Comment                 | AML Supervisor |
+
+
+  @37-9
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+    Given I open NetReveal Environment
+    When I log into NetReveal as "AML Investigator"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value    |
+      | Disclosure Status | <Status> |
+    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
+    And I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    And I start to edit first disclosure in case on Case Details screen
+    Then I assert that the title of the page contains: "Disclosure Narrative"
+    And I assert that script dropdown have following options on Edit Disclosure screen:
+      | Case Narrative |
+    And I can see Key Actions section on Edit Disclosure screen
+    And I see Explanation / Description text area on Edit Disclosure screen
+    And I see button with label: "Cancel"
+    And I see button with label: "Save"
