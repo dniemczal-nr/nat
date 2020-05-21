@@ -622,8 +622,8 @@ public class StepDefs {
 
     @Then("^The Contributing Transactions section gets populated with following transactions on AML Alert "
             + "Details screen:$")
-    public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactionsOnAmlAlertDetailsScreen
-            (DataTable table) {
+    public void theContributingTransactionsSectionGetsPopulatedWithFollowingTransactionsOnAmlAlertDetailsScreen(
+            DataTable table) {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
@@ -844,10 +844,10 @@ public class StepDefs {
         assertThat(alertDetailsPage.isElementPresent("Add Note Icon")).isTrue();
     }
 
-    @When("^I click on Add a note to alert icon, populate the text field with \"(.*)\" "
+    @When("^I click on Add a note to alert icon, populate text field with \"(.*)\" "
             + "value on Add Note pop-up and save changes on Alert Details screen$")
-    public void iClickOnAddANoteToAlertIconPopulateTheTextFieldWithValueOnAddNotePopUpAndSaveChangesOnAlertDetailsScreen
-            (String note) {
+    public void iClickOnAddANoteToAlertIconPopulateTextFieldWithValueOnAddNotePopUpAndSaveChangesOnAlertDetailsScreen(
+            String note) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.addNote(note);
     }
