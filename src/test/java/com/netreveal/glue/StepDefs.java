@@ -2002,11 +2002,13 @@ public class StepDefs {
 
     @Then("^I assert that screen ID of the page contains: \"(.*)\"$")
     public void iAssertThatScreenIdOfThePageContains(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getPageFooter()).contains(title);
     }
 
     @Then("^I assert that screen ID of the page does not contain: \"(.*)\"$")
     public void iAssertThatScreenIDOfThePageDoesNotContain(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getPageFooter()).doesNotContain(title);
     }
 
@@ -2024,32 +2026,38 @@ public class StepDefs {
 
     @Then("^I assert that toolbar contains button with label \"(.*)\" on My Disclosures screen$")
     public void iAssertThatToolbarContainsButtonWithLabelOnMyDisclosuresScreen(String label) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(eimMyDisclosuresPage.getListOfToolbarButtonsLabels()).contains(label);
     }
 
     @When("^I go to tab \"(.*)\" on My Disclosures screen$")
     public void iGoToTabOnMyDisclosuresScreen(String tabName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
         eimMyDisclosuresPage.goToTab(tabName);
     }
 
     @Then("^I assert that Pending Disclosures List contains column with name \"(.*)\" on My Disclosures screen$")
     public void iAssertThatPendingDisclosuresListContainsColumnWithNameOnMyDisclosuresScreen(String columnName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
         assertThat(eimMyDisclosuresPage.getListOfTableColumns()).contains(columnName);
     }
 
     @Then("^I assert that Pending Disclosures List contains two columns with name \"(.*)\" on My Disclosures screen$")
     public void iAssertThatPendingDisclosuresListContainsTwoColumnsWithNameOnMyDisclosuresScreen(String columnsName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
         int occurrences = Collections.frequency(eimMyDisclosuresPage.getListOfTableColumns(), columnsName);
         assertThat(occurrences).isEqualTo(2);
     }
 
     @Then("^I assert that table contains hyperlink in cell for \"(.*)\" column on My Disclosures screen$")
     public void iAssertThatTableContainsHyperlinkInCellForColumnOnMyDisclosuresScreen(String columnName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
         assertThat(eimMyDisclosuresPage.isHyperlinkPresent(columnName)).isTrue();
     }
 
     @When("^I click on hyperlink from \"(.*)\" column on My Disclosures screen$")
     public void iClickOnHyperlinkFromColumnOnMyDisclosuresScreen(String columnName) {
+        eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
         eimMyDisclosuresPage.clickOnLinkFromColumn(columnName);
     }
 
