@@ -92,7 +92,7 @@ public class SearchCasePage extends CommonNetRevealPage<SearchCasePage> {
     }
 
     public void fillSearchCaseFields(SearchCase searchCase, List<Map<String, String>> mapList) {
-        //expandLinkedToLabel();
+        expandAllCollapsedElementsOnPage();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
