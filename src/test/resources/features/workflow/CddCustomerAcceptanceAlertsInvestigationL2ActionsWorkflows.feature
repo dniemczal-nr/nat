@@ -122,5 +122,5 @@ Feature: As a CDD Supervisor L2 I want to perform Actions for CDD/ODD Cases as p
       | To Status    | Under Investigation           |
       | Reason       | Missing/Incorrect Information |
     When I click Case Details button on Case Audit Log page
-    Then I assert that case is assigned to "Cdd Supervisor_AT" on CDD Case Details page
+    Then I assert that case is assigned to "Cdd Investigator_AT" on CDD Case Details page
     And I log out
