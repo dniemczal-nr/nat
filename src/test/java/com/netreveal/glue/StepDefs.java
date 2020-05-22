@@ -34,10 +34,7 @@ import java.nio.file.StandardOpenOption;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -2038,5 +2035,27 @@ public class StepDefs {
     @Then("^I assert that Pending Disclosures List contains column with name \"(.*)\" on My Disclosures screen$")
     public void iAssertThatPendingDisclosuresListContainsColumnWithNameOnMyDisclosuresScreen(String columnName) {
         assertThat(eimMyDisclosuresPage.getListOfTableColumns()).contains(columnName);
+    }
+
+    @Then("^I assert that Pending Disclosures List contains two columns with name \"(.*)\" on My Disclosures screen$")
+    public void iAssertThatPendingDisclosuresListContainsTwoColumnsWithNameOnMyDisclosuresScreen(String columnsName) {
+        int occurrences = Collections.frequency(eimMyDisclosuresPage.getListOfTableColumns(), columnsName);
+        assertThat(occurrences).isEqualTo(2);
+    }
+
+    @Then("^I assert that table contains hyperlink in cell for \"(.*)\" column on My Disclosures screen$")
+    public void iAssertThatTableContainsHyperlinkInCellForColumnOnMyDisclosuresScreen(String columnName) {
+        assertThat(eimMyDisclosuresPage.isHyperlinkPresent(columnName)).isTrue();
+    }
+
+    @When("^I click on hyperlink from \"(.*)\" column on My Disclosures screen$")
+    public void iClickOnHyperlinkFromColumnOnMyDisclosuresScreen(String columnName) {
+        eimMyDisclosuresPage.clickOnLinkFromColumn(columnName);
+    }
+
+    @When("^I click on Back button on Common NetReveal screen$")
+    public void iClickOnBackButtonOnCommonNetRevealScreen() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.getBackButton().click();
     }
 }

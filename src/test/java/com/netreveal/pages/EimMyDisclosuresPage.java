@@ -1,6 +1,7 @@
 package com.netreveal.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -14,6 +15,22 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
 
     @FindBy(xpath = "//tr[contains(@id, 'HeaderRow')]")
     private WebElement tableHeaderRow;
+
+    @FindBy(xpath = "(//table[contains(@id, 'PendingDisclosures')]//tr[not(contains(@id, 'HeaderRow'))])[1]")
+    private WebElement firstRow;
+
+    @FindBy(xpath = "(//td[contains(@class, 'mainSubject')]/a)[1]")
+    private WebElement firstMainSubjectHyperlink;
+
+    @FindBy(xpath = "(//td[contains(@class, 'caseName')]/a)[1]")
+    private WebElement firstCaseNameHyperlink;
+
+    @FindBy(xpath = "(//td[contains(@class, 'Edit')]/a)[1]")
+    private WebElement firstActionEditHyperlink;
+
+    @FindBy(xpath = "(//td[contains(@class, 'ViewAudit')]/a)[1]")
+    private WebElement firstActionViewAuditHyperlink;
+
 
     public List<String> getListOfToolbarButtons() {
         By buttons = By.xpath("//div[@id = 'topButtons-NORDEIM_MyPendingDisclosures']/a/span");
@@ -44,5 +61,40 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
         List<String> columnsList = new ArrayList<>();
         list.forEach(webElement -> columnsList.add(webElement.getText()));
         return columnsList;
+    }
+
+    public boolean isHyperlinkPresent(String columnName) {
+        waits.waitForElementVisibility(firstRow);
+        switch (columnName) {
+            case "Main Subject":
+                return utils.isElementPresent(firstMainSubjectHyperlink);
+            case "Case Name":
+                return utils.isElementPresent(firstCaseNameHyperlink);
+            case "Action: Edit":
+                return utils.isElementPresent(firstActionEditHyperlink);
+            case "Action: View Audit Log":
+                return utils.isElementPresent(firstActionViewAuditHyperlink);
+            default:
+                throw new InvalidArgumentException(columnName);
+        }
+    }
+
+    public void clickOnLinkFromColumn(String columnName) {
+        switch (columnName) {
+            case "Main Subject":
+                waits.waitForElementToBeClickableAndClick(firstMainSubjectHyperlink);
+                break;
+            case "Case Name":
+                waits.waitForElementToBeClickableAndClick(firstCaseNameHyperlink);
+                break;
+            case "Action: Edit":
+                waits.waitForElementToBeClickableAndClick(firstActionEditHyperlink);
+                break;
+            case "Action: View Audit Log":
+                waits.waitForElementToBeClickableAndClick(firstActionViewAuditHyperlink);
+                break;
+            default:
+                throw new InvalidArgumentException(columnName);
+        }
     }
 }

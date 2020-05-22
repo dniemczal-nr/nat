@@ -1,17 +1,17 @@
 #mvn clean verify -Dtags="@38" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0422
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@38" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=iedc1nkmdevv0422
-#
-#@38
-#@Cases
-#@PendingDisclosureScreen
-#@AML
-#@Screens
-#@Workflows
-#
-#Feature: 38 Pending Disclosures Screen
-#
-#  Background:
-#    Given I open NetReveal Environment
+
+@38
+@Cases
+@PendingDisclosureScreen
+@AML
+@Screens
+@Workflows
+
+Feature: 38 Pending Disclosures Screen
+
+  Background:
+    Given I open NetReveal Environment
 
 #  @38-1
 #  @Positive
@@ -105,53 +105,55 @@
 #    And I assert that sent notifications contains "automated test for approve disclosure" text on Sent Notifications/Sent Notifications Details screen
 #    When I am on Main Menu
 #    And I log out
-#
-#  @38-4
-#  @Positive
-#  @Disclosures
-#  @Functional
-#  @ignore
-#  @draft
-#  @NetReveal
-#  @P2
-#  @EBE000320-1218
-#  Scenario: Verify that user with role AML Supervisor is able to access Pending Disclosures screen and that screen contains expected elements
-#    When I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "My Work->My Disclosures->Pending"
-#    Then I assert that screen ID of the page contains: "MyDisclosuresList"
-#    And I assert that toolbar contains button with name "Approve" on My Disclosures screen
-#    And I assert that toolbar contains button with name "Decline" on My Disclosures screen
-#    And I assert that toolbar contains button with name "Rework" on My Disclosures screen
-#    And I assert that toolbar contains button with label "Export to CSV" on My Disclosures screen
-#    #TODO: below step is to be removed - assertions are to be performed on My Pending Disclosures tab
-#    When I go to tab "My Previous Disclosures" on My Disclosures screen
-#    And I assert that Pending Disclosures List contains column with name "Disclosure ID" on My Disclosures screen
-#    And I assert that Pending Disclosures List contains column with name "Date Created" on My Disclosures screen
-#    And I assert that Pending Disclosures List contains column with name "Main Subject" on My Disclosures screen
-#    And I assert that Pending Disclosures List contains column with name "Case Name" on My Disclosures screen
-#    And I assert that Pending Disclosures List contains column with name "Created By" on My Disclosures screen
-#    And I assert that Pending Disclosures List contains column with name "Last Updated" on My Disclosures screen
+
+  @38-4
+  @Positive
+  @Disclosures
+  @Functional
+  @ignore
+  @draft
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  Scenario: Verify that user with role AML Supervisor is able to access Pending Disclosures screen and that screen contains expected elements
+    When I log into NetReveal as "amlinvestigator"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Disclosures->Pending"
+    Then I assert that screen ID of the page contains: "MyDisclosuresList"
+    And I assert that toolbar contains button with name "Approve" on My Disclosures screen
+    And I assert that toolbar contains button with name "Decline" on My Disclosures screen
+    And I assert that toolbar contains button with name "Rework" on My Disclosures screen
+    And I assert that toolbar contains button with label "Export to CSV" on My Disclosures screen
+    And I assert that Pending Disclosures List contains column with name "Disclosure ID" on My Disclosures screen
+    And I assert that Pending Disclosures List contains column with name "Date Created" on My Disclosures screen
+    And I assert that Pending Disclosures List contains column with name "Main Subject" on My Disclosures screen
+    And I assert that Pending Disclosures List contains column with name "Case Name" on My Disclosures screen
+    And I assert that Pending Disclosures List contains column with name "Created By" on My Disclosures screen
+    And I assert that Pending Disclosures List contains column with name "Last Updated" on My Disclosures screen
+    #TODO: Type column is not available at the moment on DEV environment, uncomment when feature is ready
 #    And I assert that Pending Disclosures List contains column with name "Type" on My Disclosures screen
-#    And I assert that Pending Disclosures List contains column with name "Form" on My Disclosures screen
-#    And I assert that Pending Disclosures List contains two columns with name "Action" on My Disclosures screen
-#    And I assert that first row from Pending Disclosures List contains hyperlink in cell for "Main Subject" column on My Disclosures screen
-#    And I assert that first row from Pending Disclosures List contains hyperlink in cell for "Case Name" column on My Disclosures screen
-#    And I assert that first row from Pending Disclosures List contains hyperlink in cell for "Action: Edit" column on My Disclosures screen
-#    And I assert that first row from Pending Disclosures List contains hyperlink in cell for "Action: View Audit Log" column on My Disclosures screen
-#    When I click on "Main Subject" hyperlink on My Disclosures screen
-#    Then I assert that screen ID of the page contains: "XXX"
-#    When I click on "Case Name" hyperlink on My Disclosures screen
-#    Then I assert that screen ID of the page contains: "Case_ContentDisclosure"
-#    When I click on Back button on Common NetReveal screen
-#    And I click on "Action: Edit hyperlink" on My Disclosures screen
+    And I assert that Pending Disclosures List contains column with name "Form" on My Disclosures screen
+    And I assert that Pending Disclosures List contains two columns with name "Action" on My Disclosures screen
+    #TODO: uncomment below line(s) when feature is ready to test (data with required elements is provided)
+#    And I assert that table contains hyperlink in cell for "Main Subject" column on My Disclosures screen
+    And I assert that table contains hyperlink in cell for "Case Name" column on My Disclosures screen
+    And I assert that table contains hyperlink in cell for "Action: Edit" column on My Disclosures screen
+    And I assert that table contains hyperlink in cell for "Action: View Audit Log" column on My Disclosures screen
+    #TODO: uncomment below line(s) when feature is ready to test (data with required elements is provided)
+#    When I click on hyperlink from "Main Subject" subject column on My Disclosures screen
 #    Then I assert that screen ID of the page contains: "XXX"
 #    When I click on Back button on Common NetReveal screen
-#    And I click on "Action: View Audit Log" hyperlink on My Disclosures screen
-#    Then I assert that screen ID of the page contains: "XXX"
-#    When I am on Main Menu
-#    And I log out
-#
+    And I click on hyperlink from "Case Name" column on My Disclosures screen
+    Then I assert that screen ID of the page contains: "CaseDetails"
+    When I click on Back button on Common NetReveal screen
+    And I click on hyperlink from "Action: Edit" column on My Disclosures screen
+    Then I assert that screen ID of the page contains: "DisclosureWorflowApprover"
+    When I click on Back button on Common NetReveal screen
+    And I click on hyperlink from "Action: View Audit Log" column on My Disclosures screen
+    Then I assert that screen ID of the page contains: "AuditLogs"
+    When I am on Main Menu
+    And I log out
+
 #  @38-5
 #  @Negative
 #  @Disclosures
