@@ -14,10 +14,10 @@ public class SearchSubjectsPage extends CommonNetRevealPage<SearchSubjectsPage> 
         return new SearchSubjectsPage().get();
     }
 
-    @FindBy(id = "EIM_SearchAssociatedPartiestab")
+    @FindBy(xpath = "//a[contains(@id,'SearchAssociatedPartiestab')]")
     private WebElement searchAssociatedPartyTab;
 
-    @FindBy(id = "EIM_SearchCustomertab")
+    @FindBy(xpath= "//a[contains(@id,'SearchCustomertab')]")
     private WebElement searchCustomerTab;
 
     @FindBy(xpath = "//a[contains(@role,'button')][contains(.,\'Search\')]")
@@ -26,7 +26,7 @@ public class SearchSubjectsPage extends CommonNetRevealPage<SearchSubjectsPage> 
     @FindBy(xpath = "//input[contains(@id,'AssociatedPartyName')]")
     private WebElement associatedPartyName;
 
-    @FindBy(id = "EIM_SearchAssociatedParties__PARTY_TYPE_CODE")
+    @FindBy(xpath = "//select[contains(@id,'SearchAssociatedParties__PARTY_TYPE_CODE')]")
     private WebElement associatedPartyTypeDropDown;
 
     @FindBy(xpath = "//span[contains(@id,'LinkCurrentCase')]")
