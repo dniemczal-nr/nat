@@ -14,6 +14,7 @@ Feature: WLM SAN & PEP Case Workflow Close Action From Under Investigation
   Background:
     Given I open NetReveal Environment
 
+  @TC467131reasonDropdownTest
   Scenario Outline: WLM SAN & PEP Case Workflow Action=Close, assert reason dropdown;
     Given I log into NetReveal as "<USER>"
     And I am on Main Menu
@@ -25,22 +26,26 @@ Feature: WLM SAN & PEP Case Workflow Close Action From Under Investigation
     And I select first case link on All Cases page
     And I select key action "Close" on WLM Case Details Page
     Then I assert that Reason dropdown contains only following options on Select Reason and Comment page:
-      | Investigation complete |
-      | Other                  |
+      | Client Identified                   |
+      | Client Not Identified               |
+      | Destination Of Funds Identified     |
+      | Destination of funds not identified |
+      | Economic Justification              |
+      | No economic justification           |
+      | Origin of Funds Identified          |
+      | Origin of funds not identified      |
+      | Other                               |
+      | Recipient Identified                |
+      | Recipient not Identified            |
+      | Schema Identified                   |
+      | Schema Not Identified               |
     And I log out
 
     Examples:
       | USER                      |
      #Investigators users
       | eqh_nonmdm_abs_inv        |
-      | eqh_nonmdm_onboard_inv    |
-      | eqh_fincen_investigator   |
-      | eqh_realtime_investigator |
-    #Supervisor users
-      | eqh_nonmdm_abs_sup        |
-      | eqh_nonmdm_onboard_sup    |
-      | eqh_fincen_supervisor     |
-      | eqh_realtime_supervisor   |
+
 
   Scenario Outline: WLM SAN & PEP Case Workflow Action=Close,;
     Given I log into NetReveal as "<USER>"

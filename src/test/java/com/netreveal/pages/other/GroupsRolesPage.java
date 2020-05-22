@@ -8,8 +8,7 @@ public class GroupsRolesPage extends CommonNetRevealPage<GroupsRolesPage> {
     public static GroupsRolesPage initGroupRolesPage() {
         return new GroupsRolesPage().get();
     }
-
-    //table[contains(@id,\'base_GroupRoles_interactiveListTable\')]
+    
     @FindBy(xpath = "//*[contains(@id,\'base_GroupRoles_interactiveListTable_processing\')]")
     private WebElement interactiveListTableProcessing;
 
