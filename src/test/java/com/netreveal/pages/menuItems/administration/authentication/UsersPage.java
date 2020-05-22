@@ -13,13 +13,16 @@ public class UsersPage extends CommonNetRevealPage<UsersPage> {
     @FindBy(xpath = "//input[contains(@id,\'base_userSearchResults_interactiveListTable_base"
             + "_Users_Login_RO_filterCell_0\')]")
     private WebElement searchUsersLoginTextbox;
+    //todo simplify
 
     @FindBy(xpath = "//div[contains(@id,\'base_userSearchResults_interactiveListTable_processing\')]")
     private WebElement interactiveListTableProcessing;
+    //todo simplify
 
     @FindBy(xpath = "//div[contains(@id,\'base_userSearchResults_interactiveListTable\')]"
             + "//tbody//td[contains(@class,\'LOGIN\')]//a")
     private WebElement existedUserByLogin;
+    // todo simplify
 
     private void searchUserByLogin(String login) {
         waits.waitForElementToBeClickableAndClick(searchUsersLoginTextbox);

@@ -11,9 +11,11 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
 
     @FindBy(xpath = "//input[contains(@id,\'base_GroupList_interactiveListTable_base_GroupName_filterCell_0\')]")
     private WebElement searchGroupTextbox;
+    // todo simplify
 
     @FindBy(xpath = "//div[contains(@id,\'base_GroupList_interactiveListTable_processing\')]")
     private WebElement interactiveListTableProcessing;
+    // todo simplify
 
     @FindBy(xpath = "//div[contains(@id,\'base_GroupList_interactiveListTable\')]"
             + "//tbody//td[contains(@class,\'NAME\')]//a")
