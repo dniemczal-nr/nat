@@ -123,14 +123,14 @@ Feature: As admin I want to check if an action on Save section is not missing fo
     Then I assert that the screen ID of the page contains: "AXA_GC_Alert_CreateEmail"
     When I fill fields To and CC with example data to complete Create Email workflow
     And I click Send button on Create Email workflow
-    Then I assert that workflow action is completed successfully on WLM Alert Details page
+    Then I assert that workflow action is completed successfully on Case Details page
     And I assert that the screen ID of the page contains: "WLM__iCaseDetails"
-    And I assert that saved status value is same as opened alert on WLM Alert Details page
+    And I assert that status of the case is "<finalStatus>" on Case Details page
     And I log out
 
     Examples:
-      | status    | keyActionAvailable    | keyActionClick        | actionOnSave       |
-      | Escalated | Link to existing case | Link to existing case | Go to case details |
+      | status    | keyActionAvailable    | keyActionClick        | actionOnSave       | finalStatus |
+      | Escalated | Link to existing case | Link to existing case | Go to case details | Approved    |
 
   Scenario Outline: As admin I want to check if an action on Save section is not missing close positive Link Single Alert To New Case
     When I open menu item: "Group Work->All Alerts"
