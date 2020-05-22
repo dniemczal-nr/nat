@@ -36,6 +36,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//table[contains(@id, \'AlertsSearchResults_interactiveListTable\')]")
     private WebElement alertsSearchResultsTable;
+    //todo simplify
 
     @FindBy(xpath = "//select[contains(@name, \'DOMAIN_ID\')]")
     private WebElement typeSubTypeDropdown;
@@ -57,12 +58,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM")
     private WebElement createdBetween;
+    // todo xpath
 
     @FindBy(xpath = "//input[contains(@name,\'ALERT_IDENTIFIER\')]")
     private WebElement searchAlertId;
 
     @FindBy(id = "WLM_AlertsSearch__WLM_AlertsSearch_AlertID")
     private WebElement searchAlertIdWlm;
+    //todo xpath
 
     @FindBy(xpath = "//th[contains(concat(\" \",normalize-space(@class),\" \"),\"AGE_IN_DAYS\")]"
             + "/div[@class=\"DataTables_sort_wrapper\"]")
@@ -92,9 +95,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//div[contains(@id, \'WLM_AlertsSearchResults_interactiveListTable_processing\')]")
     private WebElement processingTable;
+  // todo shorter xpath
 
     @FindBy(id = "Rechercher_spanicon")
     private WebElement rechercherButton;
+    //todo by xpath
 
     @FindBy(xpath = "//div[text()=\"Description\"]")
     private WebElement description;
