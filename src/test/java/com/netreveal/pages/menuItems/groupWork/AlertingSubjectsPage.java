@@ -10,6 +10,10 @@ import java.util.stream.Collectors;
 
 public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPage> {
 
+    public static AlertingSubjectsPage initAlertingSubjectsPage() {
+        return new AlertingSubjectsPage().get();
+    }
+
     @FindBy(xpath = "//table[contains(@id, \"EIM_AlertingSubjects_interactiveListTable\")]")
     private WebElement alertingSubjectsTable;
 
@@ -27,10 +31,6 @@ public class AlertingSubjectsPage extends CommonNetRevealPage<AlertingSubjectsPa
 
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
     private WebElement orgUnitButtonOnShowHideColumnsList;
-
-    public static AlertingSubjectsPage initAlertingSubjectsPage() {
-        return new AlertingSubjectsPage().get();
-    }
 
     public void showOrgUnitColumn() {
         if (!utils.isElementPresent(orgUnitTextField)) {

@@ -507,7 +507,7 @@ Feature: 20 Alert Details Screen
     Then I log out
 
   @ignore
-  @20-21
+  @20-20
   @AML
   @Permissions
   @P2
@@ -515,7 +515,7 @@ Feature: 20 Alert Details Screen
   @Negative
   @Functional
   @EBE000320-1520
-  Scenario Outline: 20-21 Verify that logged user with <User> role cannot edit details of <Active/Inactive> alert in <Status> status
+  Scenario Outline: 20-20 Verify that logged user with <User> role cannot edit details of <Active/Inactive> alert in <Status> status
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -546,7 +546,7 @@ Feature: 20 Alert Details Screen
       | AML Supervisor   | Inactive        | Closed by Risk Event Triage |
 
   @ignore
-  @20-22
+  @20-21
   @AML
   @Permissions
   @P2
@@ -554,7 +554,7 @@ Feature: 20 Alert Details Screen
   @Negative
   @Functional
   @EBE000320-1520
-  Scenario Outline: 20-22 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
+  Scenario Outline: 20-21 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -587,14 +587,14 @@ Feature: 20 Alert Details Screen
       | AML Supervisor   | Inactive        | Closed Non Suspicious | 0               |
 
   @ignore
-  @20-23
+  @20-22
   @AML
   @Positive
   @Functional
   @NetReveal
   @P2
   @EBE000320-1549
-  Scenario Outline: 20-23 Verify that for an <Type/Sub-Type> alert, all required alert sub-categories are available on the Manual Alert Details screen
+  Scenario Outline: 20-22 Verify that for an <Type/Sub-Type> alert, all required alert sub-categories are available on the Manual Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -646,14 +646,14 @@ Feature: 20 Alert Details Screen
       | AML - Suspicious Activity |
 
   @ignore
-  @20-24
+  @20-23
   @OrganizationUnit
   @Positive
   @Functional
   @NetReveal
   @P2
   @EBE000320-1549
-  Scenario: 20-24 Verify that all required Organization Units are available in the Organization Unit dropdown on the Manual Alert Details screen
+  Scenario: 20-23 Verify that all required Organization Units are available in the Organization Unit dropdown on the Manual Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -715,7 +715,8 @@ Feature: 20 Alert Details Screen
     And I log out
 
   @ignore
-  @20-25
+  @20-24
+  @AML
   @BasePlat
   @Screens
   @Visibility
@@ -725,7 +726,7 @@ Feature: 20 Alert Details Screen
   @NetReveal
   @P2
   @EBE000320-1549
-  Scenario Outline: 22-21 Verify that for every Organization Unit a manual alert can be searched, found and displayed in NetReveal
+  Scenario Outline: 20-24 Verify that for every Organization Unit an AML SM alert can be searched, found and displayed
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -735,9 +736,9 @@ Feature: 20 Alert Details Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2018 |
       | Type/Sub-Type          | AML        |
-      | Alert Source           | MANUAL     |
+      | Alert Source           | SM         |
     And I open the first not locked alert from the search results list
-    Then I assert that the Organization Unit dropdown value is: "<OrganizationUnit>" on the Manual Alert Details screen
+    Then I assert that the Organization Unit value is: "<OrganizationUnit>" on the SM Alert Details screen
     And I am on Main Menu
     And I log out
 

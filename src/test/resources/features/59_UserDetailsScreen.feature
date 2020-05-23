@@ -70,17 +70,18 @@ Feature: 59 User Details Screen
     And I am on Main Menu
     And I log out
 
+#  59-2 TEMPORARILY NOT FOR TESTING DUE TO LACK OF TEST DATA
   @ignore
-  @59-2
-  @BasePlat
-  @Screens
-  @Visibility
-  @OrganizationUnit
-  @Positive
-  @Functional
-  @NetReveal
-  @P2
-  @EBE000320-1549
+#  @59-2
+#  @BasePlat
+#  @Screens
+#  @Visibility
+#  @OrganizationUnit
+#  @Positive
+#  @Functional
+#  @NetReveal
+#  @P2
+#  @EBE000320-1549
   Scenario: 59-2 Verify that filtering by given Organization Unit works correctly in the Roles tab on the User Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

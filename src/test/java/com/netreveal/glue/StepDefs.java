@@ -1814,15 +1814,14 @@ public class StepDefs {
     public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheTransactionWorklistScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        assertThat(transactionWorklistPage.getListOfElementsFromOrgUnitDropdown()
-                .equals(organizationUnitList)).isTrue();
+        assertThat(transactionWorklistPage.getListOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList);
     }
 
     @Then("^I see the following values in the Organization Unit dropdown on the Alerts Dashboard screen:$")
     public void iSeeTheFollowingValuesInTheOrganizationUnitDropdownOnTheAlertsDashboardScreen(DataTable dataTable) {
         List<String> organizationUnitList = dataTable.asList(String.class);
         alertsDashboardPage = AlertsDashboardPage.initAlertsDashboardPage();
-        assertThat(alertsDashboardPage.getListOfElementsFromOrgUnitDropdown().equals(organizationUnitList)).isTrue();
+        assertThat(alertsDashboardPage.getListOfElementsFromOrgUnitDropdown()).isEqualTo(organizationUnitList);
     }
 
     @Then("^I filter the search results by given Organization Unit and I see corresponding alerts on the All Alerts"
@@ -1984,9 +1983,29 @@ public class StepDefs {
         allAlertsPage.chooseElementFromOrgUnit(orgUnit);
     }
 
-    @Then("^I assert that the Organization Unit dropdown value is: \"(.*)\" on the Manual Alert Details screen$")
-    public void iAssertThatTheOrganizationUnitDropdownValueIsOnTheManualAlertDetailsScreen(String orgUnit) {
-        alertDetailsAmlManualPage = AlertDetailsAmlManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsAmlManualPage.getCurrentValueFromOrgUnitDropdown()).isEqualTo(orgUnit);
+    @Then("^I assert that the Organization Unit value is: \"(.*)\" on the SM Alert Details screen$")
+    public void iAssertThatTheOrganizationUnitValueIsOnTheSMAlertDetailsScreen(String orgUnit) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.getOrgUnitValue()).isEqualTo(orgUnit);
+    }
+
+    @Then("^I see the following roles in the Roles tab on the Group Details screen:$")
+    public void iSeeTheFollowingRolesInTheRolesTabOnTheGroupDetailsScreen(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        List<String> rolesList = new ArrayList<>();
+        List<String> domainsList = new ArrayList<>();
+        List<String> orgUnitsList = new ArrayList<>();
+        for (Map<String, String> element : data) {
+            rolesList.add(element.get("Role"));
+            domainsList.add(element.get("Domain"));
+            orgUnitsList.add(element.get("Organization Unit"));
+        }
+        groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.goToRolesTab();
+        Utils utils = new Utils();
+        utils.waitForTableProcessingToFinish();
+        assertThat(groupDetailsPage.getListOfRolesFromRolesTable()).isEqualTo(rolesList);
+        assertThat(groupDetailsPage.getListOfDomainsFromRolesTable()).isEqualTo(domainsList);
+        assertThat(groupDetailsPage.getListOfOrgUnitsFromRolesTable()).isEqualTo(orgUnitsList);
     }
 }

@@ -3,7 +3,6 @@ package com.netreveal.pages.alertDetailsPages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
@@ -102,12 +101,6 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
 
     public int getNumberOfElementsFromAlertSubCategoryDropdown() {
         return utils.getNumberOfDropdownElements(alertSubCategory);
-    }
-
-    public String getCurrentValueFromOrgUnitDropdown() {
-        waits.waitForElementVisibility(orgUnit);
-        Select dropdown = new Select(orgUnit);
-        return dropdown.getFirstSelectedOption().getText();
     }
 
     @Override

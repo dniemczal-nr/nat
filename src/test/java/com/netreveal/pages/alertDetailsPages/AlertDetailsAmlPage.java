@@ -94,6 +94,9 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
     private WebElement notesTable;
 
+    @FindBy(xpath = "//span[contains(@class, \"pairRight fieldspan_AML__OrgUnit_RO_v32 \")]")
+    private WebElement orgUnitValue;
+
     public static final String sKeyActionsSectionXpath = "outerSectionEIM_AlertKeyAction";
 
     public String getFirstMatchingTimePeriod() {
@@ -305,5 +308,11 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @Override
     public List<WebElement> getRelatedAlerts() {
         throw new NotImplementedException("Related alerts for AML are not used for now");
+    }
+
+    public String getOrgUnitValue() {
+        waits.waitForElementToBeClickableAndClick(alertManagementTab);
+        waits.waitForElementVisibility(orgUnitValue);
+        return orgUnitValue.getText();
     }
 }

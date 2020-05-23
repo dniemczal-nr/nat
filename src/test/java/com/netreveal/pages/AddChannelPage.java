@@ -5,12 +5,12 @@ import org.openqa.selenium.support.FindBy;
 
 public class AddChannelPage extends CommonNetRevealPage<AddChannelPage> {
 
-    @FindBy(xpath = "//select[contains(@id, \"ORGUNIT_ID\")]")
-    private WebElement orgUnitDropdown;
-
     public static AddChannelPage initAddChannelPage() {
         return new AddChannelPage().get();
     }
+
+    @FindBy(xpath = "//select[contains(@id, \"ORGUNIT_ID\")]")
+    private WebElement orgUnitDropdown;
 
     public void chooseElementFromOrgUnitDropdown(String value) {
         utils.selectElementByVisibleText(orgUnitDropdown, value);

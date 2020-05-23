@@ -6,15 +6,15 @@ import org.openqa.selenium.support.FindBy;
 
 public class CounterpartiesPage extends CommonNetRevealPage<CounterpartiesPage> {
 
+    public static CounterpartiesPage initCounterpartiesPage() {
+        return new CounterpartiesPage().get();
+    }
+
     @FindBy(xpath = "//select[contains(@id, \"ORGUNIT_CODE\")]")
     private WebElement orgUnitDropdown;
 
     @FindBy(xpath = "//a[contains(@id, \"Counterparty_SupAttrs\") and img[contains(@src, \"plus\")]]")
     private WebElement revealSuppAttrButton;
-
-    public static CounterpartiesPage initCounterpartiesPage() {
-        return new CounterpartiesPage().get();
-    }
 
     public void chooseElementFromOrgUnitDropdown(String value) {
         utils.selectElementByVisibleText(orgUnitDropdown, value);

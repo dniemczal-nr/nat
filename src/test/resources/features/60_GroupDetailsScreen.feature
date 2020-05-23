@@ -70,17 +70,18 @@ Feature: 60 Group Details Screen
     And I am on Main Menu
     And I log out
 
+#  60-2 TEMPORARILY NOT FOR TESTING DUE TO LACK OF TEST DATA
   @ignore
-  @60-2
-  @BasePlat
-  @Screens
-  @Visibility
-  @OrganizationUnit
-  @Positive
-  @Functional
-  @NetReveal
-  @P2
-  @EBE000320-1549
+#  @60-2
+#  @BasePlat
+#  @Screens
+#  @Visibility
+#  @OrganizationUnit
+#  @Positive
+#  @Functional
+#  @NetReveal
+#  @P2
+#  @EBE000320-1549
   Scenario: 60-2 Verify that filtering by given Organization Unit works correctly in the Roles tab on the Group Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -132,5 +133,322 @@ Feature: 60 Group Details Screen
       | Nordea Bank Sweden - Wholesale     |
       | Nordea Group                       |
       | Shared                             |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @60-3
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario: 60-3 Verify that the Administrator - Nordea Group Level group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "Administrator - Nordea Group Level" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role                                   | Domain    | Organization Unit |
+      | AML Scenario Manager                   | AML       | Nordea Group      |
+      | Command And Control Administrator      | Top Level | Nordea Group      |
+      | Enterprise Investigation Administrator | Top Level | Nordea Group      |
+      | Queuing and Routing Administrator      | Top Level | Nordea Group      |
+      | System Administration                  | Top Level | Nordea Group      |
+      | User Administration                    | Top Level | Nordea Group      |
+      | WLM Administration                     | Top Level | Nordea Group      |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @60-4
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario Outline: 60-4 Verify that the AML Investigator - Nordea Bank <CountryCode> group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "AML Investigator - Nordea Bank <CountryCode>" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role                                   | Domain | Organization Unit          |
+      | AML Investigator                       | AML    | Nordea Bank <Country/City> |
+      | Enterprise Investigation Administrator | AML    | Nordea Bank <Country/City> |
+      | Queue Subscriber                       | AML    | Nordea Bank <Country/City> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | CountryCode | Country/City |
+      | DK          | Denmark      |
+      | EE          | Estonia      |
+      | FI          | Finland      |
+      | DE          | Frankfurt    |
+      | GB          | London       |
+      | LU          | Luxembourg   |
+      | NO          | Norway       |
+      | PL          | Poland       |
+      | CN          | Shanghai     |
+      | SG          | Singapore    |
+      | SE          | Sweden       |
+
+  @ignore
+  @60-5
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario Outline: 60-5 Verify that the MLRO - Nordea Bank <CountryCode> group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "MLRO - Nordea Bank <CountryCode>" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role                                    | Domain | Organization Unit          |
+      | AML Supervisor                          | AML    | Nordea Bank <Country/City> |
+      | Enterprise Investigation Administrator  | AML    | Nordea Bank <Country/City> |
+      | Enterprise Investigation Administrator  | WLM    | Nordea Bank <Country/City> |
+      | Queue Supervisor                        | AML    | Nordea Bank <Country/City> |
+      | Scenario Manager Lists - <Country/City> | AML    | Nordea Bank <Country/City> |
+      | WLM Supervisor                          | WLM    | Nordea Bank <Country/City> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | CountryCode | Country/City |
+      | DK          | Denmark      |
+      | EE          | Estonia      |
+      | FI          | Finland      |
+      | DE          | Frankfurt    |
+      | GB          | London       |
+      | LU          | Luxembourg   |
+      | NO          | Norway       |
+      | PL          | Poland       |
+      | CN          | Shanghai     |
+      | SG          | Singapore    |
+      | SE          | Sweden       |
+
+  @ignore
+  @60-6
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario Outline: 60-6 Verify that the Local Administrator - Nordea Bank <CountryCode> group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "Local Administrator - Nordea Bank <CountryCode>" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role                                    | Domain | Organization Unit          |
+      | Nordea Local Administrator              | AML    | Nordea Bank <Country/City> |
+      | Nordea Local Administrator              | WLM    | Nordea Bank <Country/City> |
+      | Scenario Manager Lists - <Country/City> | AML    | Nordea Bank <Country/City> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | CountryCode | Country/City |
+      | DK          | Denmark      |
+      | EE          | Estonia      |
+      | FI          | Finland      |
+      | DE          | Frankfurt    |
+      | GB          | London       |
+      | LU          | Luxembourg   |
+      | NO          | Norway       |
+      | PL          | Poland       |
+      | CN          | Shanghai     |
+      | SG          | Singapore    |
+      | SE          | Sweden       |
+
+  @ignore
+  @60-7
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario Outline: 60-7 Verify that the AML Read-Only - Nordea Bank <CountryCode> group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "AML Read-Only - Nordea Bank <CountryCode>" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role          | Domain | Organization Unit          |
+      | AML Read-Only | AML    | Nordea Bank <Country/City> |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | CountryCode | Country/City |
+      | DK          | Denmark      |
+      | EE          | Estonia      |
+      | FI          | Finland      |
+      | DE          | Frankfurt    |
+      | GB          | London       |
+      | LU          | Luxembourg   |
+      | NO          | Norway       |
+      | PL          | Poland       |
+      | CN          | Shanghai     |
+      | SG          | Singapore    |
+      | SE          | Sweden       |
+
+  @ignore
+  @60-8
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario: 60-8 Verify that the Command & Control Administration - Nordea Group group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "Command & Control Administration - Nordea Group" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role                              | Domain | Organization Unit |
+      | Command And Control Administrator | AML    | Nordea Group      |
+      | Command And Control Administrator | WLM    | Nordea Group      |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @60-9
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario: 60-9 Verify that the Command & Control Reports - Nordea Group group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "Command & Control Reports - Nordea Group" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role                               | Domain | Organization Unit |
+      | Command And Control Report Builder | AML    | Nordea Group      |
+      | Command And Control Report Builder | WLM    | Nordea Group      |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @60-10
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario: 60-10 Verify that the Command & Control Administration - Nordic Group group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "Command & Control Administration - Nordic Group" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role                              | Domain | Organization Unit   |
+      | Command And Control Administrator | AML    | Nordea Bank Denmark |
+      | Command And Control Administrator | WLM    | Nordea Bank Denmark |
+      | Command And Control Administrator | AML    | Nordea Bank Finland |
+      | Command And Control Administrator | WLM    | Nordea Bank Finland |
+      | Command And Control Administrator | AML    | Nordea Bank Norway  |
+      | Command And Control Administrator | WLM    | Nordea Bank Norway  |
+      | Command And Control Administrator | AML    | Nordea Bank Sweden  |
+      | Command And Control Administrator | WLM    | Nordea Bank Sweden  |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @60-11
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario: 60-11 Verify that the Command & Control Reports - Nordic Group group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "Command & Control Reports - Nordic Group" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role                               | Domain | Organization Unit   |
+      | Command And Control Report Builder | AML    | Nordea Bank Denmark |
+      | Command And Control Report Builder | WLM    | Nordea Bank Denmark |
+      | Command And Control Report Builder | AML    | Nordea Bank Finland |
+      | Command And Control Report Builder | WLM    | Nordea Bank Finland |
+      | Command And Control Report Builder | AML    | Nordea Bank Norway  |
+      | Command And Control Report Builder | WLM    | Nordea Bank Norway  |
+      | Command And Control Report Builder | AML    | Nordea Bank Sweden  |
+      | Command And Control Report Builder | WLM    | Nordea Bank Sweden  |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @60-12
+  @BasePlat
+  @Groups
+  @Roles
+  @Positive
+  @Functional
+  @NetReveal
+  @P2
+  @EBE000320-1549
+  Scenario: 60-12 Verify that the FACP Admin and Support group contains all required roles
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Groups"
+    And I select a group with name: "FACP Admin and Support" on the Groups screen
+    Then I see the following roles in the Roles tab on the Group Details screen:
+      | Role                                   | Domain    | Organization Unit      |
+      | AML Investigator                       | AML       | Nordea Group           |
+      | AML Scenario Manager                   | AML       | Nordea Group           |
+      | Command And Control Administrator      | Top Level | Nordea Group           |
+      | Command And Control Report Builder     | Top Level | Nordea Group           |
+      | Enterprise Investigation Administrator | Top Level | Nordea Group           |
+      | Queuing and Routing Administrator      | Top Level | Nordea Group           |
+      | Scenario Manager Lists - Denmark       | AML       | Nordea Bank Denmark    |
+      | Scenario Manager Lists - Estonia       | AML       | Nordea Bank Estonia    |
+      | Scenario Manager Lists - Finland       | AML       | Nordea Bank Finland    |
+      | Scenario Manager Lists - Frankfurt     | AML       | Nordea Bank Frankfurt  |
+      | Scenario Manager Lists - London        | AML       | Nordea Bank London     |
+      | Scenario Manager Lists - Luxembourg    | AML       | Nordea Bank Luxembourg |
+      | Scenario Manager Lists - Norway        | AML       | Nordea Bank Norway     |
+      | Scenario Manager Lists - Poland        | AML       | Nordea Bank Poland     |
+      | Scenario Manager Lists - Shanghai      | AML       | Nordea Bank Shanghai   |
+      | Scenario Manager Lists - Singapore     | AML       | Nordea Bank Singapore  |
+      | Scenario Manager Lists - Sweden        | AML       | Nordea Bank Sweden     |
+      | System Administration                  | Top Level | Nordea Group           |
+      | User Administration                    | Top Level | Nordea Group           |
+      | WLM Administration                     | WLM       | Nordea Group           |
+      | WLM Supervisor                         | WLM       | Nordea Group           |
     And I am on Main Menu
     And I log out
