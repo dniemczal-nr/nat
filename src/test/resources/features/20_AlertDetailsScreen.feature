@@ -96,6 +96,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @ActionOnSave
   @EBE000320-1428
+  @EBE000320-1247
   @EBE000320-1520
   Scenario Outline: 20-3 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Existing Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
@@ -139,6 +140,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @ActionOnSave
   @EBE000320-1428
+  @EBE000320-1247
   @EBE000320-1520
   Scenario Outline: 20-4 Verify that logged user with <User Role> role can Link <Status Before> AML alert to New Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
@@ -184,6 +186,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @ActionOnSave
   @EBE000320-1428
+  @EBE000320-1247
   @EBE000320-1520
   Scenario Outline: 20-5 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Current Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
@@ -234,6 +237,7 @@ Feature: 20 Alert Details Screen
   @ChangingStatus
   @Positive
   @Functional
+  @EBE000320-1243
   @EBE000320-1520
   Scenario Outline: 20-6 Verify that logged user with <User Role> role can <Action> <Status Before> AML Alert that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
@@ -433,13 +437,13 @@ Feature: 20 Alert Details Screen
       | AML Read-Only         | Inactive        | Closed Non Suspicious |
       | AML Read-Only         | Inactive        | Linked Closed         |
 
-#      | Group CRO        | Active          | New                   |
-#      | Group CRO        | Active          | Triage                |
-#      | Group CRO        | Active          | Escalated             |
-#      | Group CRO        | Active          | Linked                |
-#      | Group CRO        | Inactive        | Closed Suspicious     |
-#      | Group CRO        | Inactive        | Closed Non Suspicious |
-#      | Group CRO        | Inactive        | Linked Closed         |
+      | Group CRO        | Active          | New                   |
+      | Group CRO        | Active          | Triage                |
+      | Group CRO        | Active          | Escalated             |
+      | Group CRO        | Active          | Linked                |
+      | Group CRO        | Inactive        | Closed Suspicious     |
+      | Group CRO        | Inactive        | Closed Non Suspicious |
+      | Group CRO        | Inactive        | Linked Closed         |
 
   @ignore
   @P2
@@ -498,6 +502,7 @@ Feature: 20 Alert Details Screen
   @NonChangingStatus
   @ChangingStatus
   @EBE000320-623
+  @EBE000320-1244
   @EBE000320-1520
   Scenario Outline: 20-12 Verify that logged user with <User 1 Role> role can Assign an alert to another user (<Status Before> -> <Status After>, Assigned)
     When I log into NetReveal as "<User 1 Role>"
@@ -799,7 +804,7 @@ Feature: 20 Alert Details Screen
   @Negative
   @NonChangingStatus
   @StatusClosedByRiskEventTriage
-  @EBE000320-1529
+  @EBE000320-1242
   @EBE000320-1520
   Scenario: 20-19 Verify that AML alert can exist in status 'Closed by Risk Event Triage' and can't be moved back to any other status
     Given I have "AML" "MANUAL" alert in status "Closed by Risk Event Triage" in DB
@@ -866,6 +871,7 @@ Feature: 20 Alert Details Screen
   @Visibility
   @Negative
   @Functional
+  @EBE000320-1242
   @EBE000320-1520
   Scenario Outline: 20-21 Verify that it is impossible to move an AML alert into 'Closed by Risk Event Triage' status by any workflow available for the user
     When I log into NetReveal as "<User Role>"

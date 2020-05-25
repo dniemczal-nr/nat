@@ -128,6 +128,7 @@ Feature: 26 Case Details Screen
   @NetReveal
   @ActionOnSave
   @EBE000320-1428
+  @EBE000320-1247
   Scenario: Verify possibility of manually creating a case in EIM from My Cases menu item
     When I log into NetReveal as "admin"
     And I am on Main Menu
