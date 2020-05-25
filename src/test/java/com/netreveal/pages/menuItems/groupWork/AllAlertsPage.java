@@ -246,6 +246,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         caseName.clear();
                         caseName.sendKeys(allAlerts.getCaseName());
                         break;
+                    case "Organization Unit":
+                        waits.waitForElementToBeClickable(organizationUnitDropDown);
+                        utils.selectElementByVisibleText(organizationUnitDropDown, allAlerts.getOrganizationUnit());
+                        break;
                     default:
                         break;
                 }
