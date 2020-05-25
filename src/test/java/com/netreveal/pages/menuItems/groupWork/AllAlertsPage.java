@@ -442,14 +442,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isElementPresentOnPlusMinusList(String value) {
-        String element = "//a[@aria-controls=\"EIM_AlertsSearchResults_interactiveListTable\"]"
+        String element = "//a[contains(@aria-controls, \"AlertsSearchResults_interactiveListTable\")]"
                 + "/span[contains(text(),\"" + value + "\")]";
-        if (utils.isElementPresent(By.xpath(element))) {
-            waits.waitForElementVisibility(By.xpath(element));
-            return driver.findElement(By.xpath(element)).isDisplayed();
-        } else {
-            return false;
-        }
+        return utils.isElementPresent(By.xpath(element));
     }
 
     private void waitForProcessingToFinish() {

@@ -126,4 +126,11 @@ public class MyWorkStepDefs {
         myMinorGroupsPage = MyMinorGroupsPage.initMyMinorGroupsPage();
         assertThat(myMinorGroupsPage.isOrgUnitOptionPresent(option)).isFalse();
     }
+
+    @Then("^I assert that the value \"(.*)\" is present on the Select to hide or show columns on "
+            + "My Active Alerts page$")
+    public void iAssertThatTheValueIsPresentOnTheSelectToHideOrShowColumnsOnMyActiveAlertsPage(String value) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        assertThat(myAlertsPage.isElementPresentOnPlusMinusList(value)).isTrue();
+    }
 }

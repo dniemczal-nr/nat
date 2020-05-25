@@ -23,7 +23,6 @@ Feature: NetReveal User Roles Access test - WLM Entity Alert Supervisor
       | menuItem                                                | status  |
       | My Work->Home                                           | visible |
       | My Work->My Alerts->My Active Alerts                    | visible |
-      | My Work->Get Next Alert                                 | visible |
       | My Work->My Cases->My Active Cases                      | visible |
       | My Work->My Cases->Create Case                          | visible |
       | My Work->My Minor Groups->My Minor Groups               | visible |
