@@ -97,4 +97,10 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
                 throw new InvalidArgumentException(columnName);
         }
     }
+
+    public void saveNotLockedDisclosureIds(int number) {
+        By xpath = By.xpath("//input[contains(@type, 'checkbox') and not(contains(@name, 'allbox'))]"
+                + "/parent::td/following-sibling::td[@class = 'unlockedIcon']");
+        //TODO: odwrocić kolejnosc dla powyzszego xpatha - ma zaznaczać //input, a nie //td
+    }
 }

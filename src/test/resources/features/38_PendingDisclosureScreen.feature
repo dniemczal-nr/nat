@@ -13,30 +13,30 @@ Feature: 38 Pending Disclosures Screen
   Background:
     Given I open NetReveal Environment
 
-#  @38-1
-#  @Positive
-#  @Disclosures
-#  @ReworkActionOnDisclosures
-#  @Functional
-#  @ignore
-#  @draft
-#  @NetReveal
-#  @P2
-#  @EBE000320-1218
-#  Scenario: Verify that user with role AML Supervisor is able to perform 'Rework' mass action on Pending Disclosures
-#    When I log into NetReveal as "AML Supervisor"
-#    And I am on Main Menu
-#    And I open menu item: "My Work->My Disclosures->Pending"
-#    Then I assert that screen ID of the page contains: "MyDisclosuresList"
-#    When I save Disclosure Id values for first "1" disclosures on My Pending Disclosures screen
-#    And I select check box for first "1" disclosures on My Pending Disclosures screen
-#    And I click on "Rework" action button on My Pending Disclosures screen
-#    Then I assert that the screen ID of the page contains: "SubmitForRework"
-#    When I select "Missing/Incorrect Information" from Reason dropdown on Submit For Rework screen
-#    And I enter a comment "automated test" and submit on Submit For Rework screen
-#    Then I assert that the screen ID of the page contains: "PendingDisclosures"
-#    And I assert that saved Disclosure Ids are not present anymore on My Pending Disclosures screen
-#    And I log out
+  @38-1
+  @Positive
+  @Disclosures
+  @ReworkActionOnDisclosures
+  @Functional
+  @ignore
+  @draft
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  Scenario: Verify that user with role AML Supervisor is able to perform 'Rework' mass action on Pending Disclosures
+    When I log into NetReveal as "AML Supervisor"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Disclosures->Pending"
+    Then I assert that screen ID of the page contains: "MyDisclosuresList"
+    When I save Disclosure ID values for first "1" not locked disclosures on My Disclosures screen
+    And I select check box for first "1" not locked disclosures on My Pending Disclosures screen
+    And I click on "Rework" action button on My Pending Disclosures screen
+    Then I assert that the screen ID of the page contains: "SubmitForRework"
+    When I select "Missing/Incorrect Information" from Reason dropdown on Submit For Rework screen
+    And I enter a comment "automated test" and submit on Submit For Rework screen
+    Then I assert that the screen ID of the page contains: "PendingDisclosures"
+    And I assert that saved Disclosure Ids are not present anymore on My Pending Disclosures screen
+    And I log out
 #
 #  @38-2
 #  @Positive
