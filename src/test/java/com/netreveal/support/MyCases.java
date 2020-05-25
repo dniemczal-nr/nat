@@ -9,7 +9,7 @@ public class MyCases {
     private String caseName;
     private String caseId;
 
-    void setValues(String field, String value) {
+    public void setValues(String field, String value) {
         switch (field) {
             case "Type/Sub-Type":
                 typeSubType = value;

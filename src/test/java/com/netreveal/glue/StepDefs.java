@@ -151,8 +151,7 @@ public class StepDefs {
     public void iLogOut() {
         loginPage = LoginPage.initLoginPage();
         loginPage = mainMenuPage.clickOnLogout();
-        Utils utils = new Utils();
-        assertThat(utils.isUserLoggedOut()).isTrue();
+        assertThat(loginPage.isUserLoggedOut()).isTrue();
     }
 
     @When("^I provide following values on Create User screen:$")
@@ -1477,44 +1476,44 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.getHoveredForTheDataLabel()).isEqualTo(dataLabelCondition);
     }
 
-    @When("^I open production configuration on Aml Scenario Manager page$")
-    public void iOpenProductionConfigurationOnAmlScenarioManagerPage() {
+    @When("^I open production configuration on Aml Scenario Manager screen$")
+    public void iOpenProductionConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openConfigurationInProduction();
     }
 
-    @Then("^I see \"(.*)\" status message on Aml Scenario Manager page$")
-    public void iSeeStatusMessageOnAmlScenarioManagerPage(String statusMessage) {
+    @Then("^I see \"(.*)\" status message on Aml Scenario Manager screen$")
+    public void iSeeStatusMessageOnAmlScenarioManagerScreen(String statusMessage) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         assertThat(amlScenarioManagerPage.getSmStatusMessage()).isEqualTo(statusMessage);
     }
 
-    @When("^I open \"(.*)\" tab on Aml Scenario Manager page$")
-    public void iOpenTabOnAmlScenarioManagerPage(String tab) {
+    @When("^I open \"(.*)\" tab on Aml Scenario Manager screen$")
+    public void iOpenTabOnAmlScenarioManagerScreen(String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openTab(tab);
     }
 
-    @When("^I select \"(.*)\" from Fetr tab on Aml Scenario Manager page$")
-    public void iSelectFromFetrTabOnAmlScenarioManagerPage(String field) {
+    @When("^I select \"(.*)\" from Fetr tab on Aml Scenario Manager screen$")
+    public void iSelectFromFetrTabOnAmlScenarioManagerScreen(String field) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectFetrField(field);
     }
 
-    @When("^I hover over For the data labels on Aml Scenario Manager page$")
-    public void iHoverOverForTheDataLabelsOnAmlScenarioManagerPage() {
+    @When("^I hover over For the data labels on Aml Scenario Manager screen$")
+    public void iHoverOverForTheDataLabelsOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.hoverOverForTheDataLabels();
     }
 
-    @When("^I select \"(.*)\" from \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager page$")
-    public void iSelectFromPanelOnTabOnAmlScenarioManagerPage(String field, String panel, String tab) {
+    @When("^I select \"(.*)\" from \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager screen$")
+    public void iSelectFromPanelOnTabOnAmlScenarioManagerScreen(String field, String panel, String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectFieldFromPanel(field, panel, tab);
     }
 
-    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenraio Manager page$")
-    public void iOpenPanelOnTabOnAmlScenraioManagerPage(String panel, String tab) {
+    @When("^I open \"(.*)\" panel on \"(.*)\" tab on Aml Scenario Manager screen$")
+    public void iOpenPanelOnTabOnAmlScearioManagerScreen(String panel, String tab) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openPanelOnTab(panel, tab);
     }
@@ -1525,14 +1524,14 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.getScenarioAppliesToDataLabels()).isEqualTo(dataLabelCondition);
     }
 
-    @When("^I open latest configuration on Aml Scenario Manager page$")
-    public void iOpenLatestConfigurationOnAmlScenarioManagerPage() {
+    @When("^I open latest configuration on Aml Scenario Manager screen$")
+    public void iOpenLatestConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.openLatestConfiguration();
     }
 
-    @When("^I start editing configuration on Aml Scenario Manager page$")
-    public void iStartEditingConfigurationOnAmlScenarioManagerPage() {
+    @When("^I start editing configuration on Aml Scenario Manager screen$")
+    public void iStartEditingConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.startEditing();
     }
@@ -1854,7 +1853,7 @@ public class StepDefs {
     @Then("^I switch to the NetReveal browser tab$")
     public void iSwitchToTheNetRevealBrowserTab() {
         Utils utils = new Utils();
-        utils.clickOnBrowserTabWIthTitle("NORDEA");
+        utils.clickOnBrowserTabWithTitle("NORDEA");
     }
 
     @Then("^I cannot create a case because of missing permissions$")
@@ -1905,21 +1904,21 @@ public class StepDefs {
         amlScenarioManagerPage.copyCopyConfigurationInProduction();
     }
 
-    @Then("^I finish editing configuration on Aml Scenario Manager page$")
-    public void iFinishEditingConfigurationOnAmlScenarioManagerPage() {
+    @Then("^I finish editing configuration on Aml Scenario Manager screen$")
+    public void iFinishEditingConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.finishEditing();
     }
 
-    @When("^I go back from editing to configurations screen on Aml Scenario Manager page$")
-    public void iGoBackFromEditingToConfigurationsScreenOnAmlScenarioManagerPage() {
+    @When("^I go back from editing to configurations screen on Aml Scenario Manager screen$")
+    public void iGoBackFromEditingToConfigurationsScreenOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.goBackFromEditingToConfigurations();
     }
 
     @Then("^I successfully promote the latest configuration from development to production on Aml Scenario "
-            + "Manager page$")
-    public void iSuccessfullyPromoteTheLatestConfigurationFromDevelopmentToProductionOnAmlScenarioManagerPage() {
+            + "Manager screen$")
+    public void iSuccessfullyPromoteTheLatestConfigurationFromDevelopmentToProductionOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.promoteTheLatestConfigurationFromDevelopmentToProduction();
         assertThat(amlScenarioManagerPage.getSuccessText()).isNotEmpty();

@@ -25,12 +25,12 @@ Feature: 30 Scenario Manager AML SA Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I open production configuration on Aml Scenario Manager page
-    Then I see "In Production" status message on Aml Scenario Manager page
-    When I open "Profiling" tab on Aml Scenario Manager page
-    And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenraio Manager page
-    And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
-    And I hover over For the data labels on Aml Scenario Manager page
+    And I open production configuration on Aml Scenario Manager screen
+    Then I see "In Production" status message on Aml Scenario Manager screen
+    When I open "Profiling" tab on Aml Scenario Manager screen
+    And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
+    And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
+    And I hover over For the data labels on Aml Scenario Manager screen
     Then I can see "<Data Label Condition>" in hovered for the data labels on Aml Sa Scenario Manager screen
 
     Examples:
@@ -126,11 +126,11 @@ Feature: 30 Scenario Manager AML SA Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I open production configuration on Aml Scenario Manager page
-    Then I see "In Production" status message on Aml Scenario Manager page
-    When I open "Detection" tab on Aml Scenario Manager page
-    And I open "For each Transaction record" panel on "Detection" tab on Aml Scenraio Manager page
-    And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
+    And I open production configuration on Aml Scenario Manager screen
+    Then I see "In Production" status message on Aml Scenario Manager screen
+    When I open "Detection" tab on Aml Scenario Manager screen
+    And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
+    And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
     Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
 
     Examples:
@@ -160,12 +160,12 @@ Feature: 30 Scenario Manager AML SA Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I open "Development" tab on Aml Scenario Manager page
-    And I open latest configuration on Aml Scenario Manager page
-    And I start editing configuration on Aml Scenario Manager page
-    When I open "Profiling" tab on Aml Scenario Manager page
-    And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenraio Manager page
-    And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager page
+    And I open "Development" tab on Aml Scenario Manager screen
+    And I open latest configuration on Aml Scenario Manager screen
+    And I start editing configuration on Aml Scenario Manager screen
+    When I open "Profiling" tab on Aml Scenario Manager screen
+    And I open "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
+    And I select "<Profile Field>" from "For each Transaction record" panel on "Profiling" tab on Aml Scenario Manager screen
     Then I can see "<Data Label Condition>" in for the data labels on Aml Sa Scenario Manager screen
 
     Examples:
@@ -261,12 +261,12 @@ Feature: 30 Scenario Manager AML SA Screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I open "Development" tab on Aml Scenario Manager page
-    And I open latest configuration on Aml Scenario Manager page
-    And I start editing configuration on Aml Scenario Manager page
-    When I open "Detection" tab on Aml Scenario Manager page
-    And I open "For each Transaction record" panel on "Detection" tab on Aml Scenraio Manager page
-    And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager page
+    And I open "Development" tab on Aml Scenario Manager screen
+    And I open latest configuration on Aml Scenario Manager screen
+    And I start editing configuration on Aml Scenario Manager screen
+    When I open "Detection" tab on Aml Scenario Manager screen
+    And I open "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
+    And I select "<Scenario Field>" from "For each Transaction record" panel on "Detection" tab on Aml Scenario Manager screen
     Then I can see "<Data Label Condition>" in scenario applies to data labels on Aml Sa Scenario Manager screen
 
     Examples:
@@ -292,13 +292,13 @@ Feature: 30 Scenario Manager AML SA Screen
     When I log into NetReveal as "AML Scenario Manager"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I open "Production" tab on Aml Scenario Manager page
+    And I open "Production" tab on Aml Scenario Manager screen
     And I select configuration in production and copy it
-    And I open "Development" tab on Aml Scenario Manager page
-    And I open latest configuration on Aml Scenario Manager page
-    Then I start editing configuration on Aml Scenario Manager page
-    And I finish editing configuration on Aml Scenario Manager page
-    When I go back from editing to configurations screen on Aml Scenario Manager page
-    Then I successfully promote the latest configuration from development to production on Aml Scenario Manager page
+    And I open "Development" tab on Aml Scenario Manager screen
+    And I open latest configuration on Aml Scenario Manager screen
+    Then I start editing configuration on Aml Scenario Manager screen
+    And I finish editing configuration on Aml Scenario Manager screen
+    When I go back from editing to configurations screen on Aml Scenario Manager screen
+    Then I successfully promote the latest configuration from development to production on Aml Scenario Manager screen
     And I am on Main Menu
     And I log out

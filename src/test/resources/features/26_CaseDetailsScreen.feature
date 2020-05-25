@@ -237,7 +237,7 @@ Feature: 26 Case Details Screen
   @26-7
   @EBE000320-1218
   @Positive
-  @LinkCustomerToCase
+  @LinkCustomerToCaseo
   @Functional
   @ignore
   @NetReveal
@@ -267,7 +267,6 @@ Feature: 26 Case Details Screen
       | User Role        |
       | AML Investigator |
       | AML Supervisor   |
-
 
   @26-8
   @EBE000320-1218
@@ -305,7 +304,6 @@ Feature: 26 Case Details Screen
       | User Role        |
       | AML Investigator |
       | AML Supervisor   |
-
 
   @26-9
   @EBE000320-1218
@@ -398,7 +396,7 @@ Feature: 26 Case Details Screen
     And I provide and submit a search criteria on All Cases screen:
       | field  | value    |
       | Status | <Status> |
-    And I open the first not locked case from the search results list
+    And I open the first not locked case from the search results list on All Cases screen
     Then I can see that case is in status "<Status>" on Case Details screen
     And I cannot see "<Create Disclosure>" button in Key Actions sections on Case Details screen
 
@@ -436,7 +434,7 @@ Feature: 26 Case Details Screen
     And I provide and submit a search criteria on All Cases screen:
       | field  | value    |
       | Status | <Status> |
-    And I open the first not locked case from the search results list
+    And I open the first not locked case from the search results list on All Cases screen
     Then I can see that case is in status "<Status>" on Case Details screen
     And I cannot see "<Create FinCEN Disclosure>" button in Key Actions sections on Case Details screen
     Examples:
