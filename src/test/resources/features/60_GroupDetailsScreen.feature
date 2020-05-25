@@ -8,14 +8,15 @@ Feature: 60 Group Details Screen
   Background:
     Given I open NetReveal Environment
 
-  @ignore
-  @60-1
-  @OrganizationUnit
-  @Positive
-  @Functional
-  @NetReveal
-  @P2
-  @EBE000320-1549
+#  60-1 TEMPORARILY NOT FOR TESTING DUE TO A KNOWN ISSUE
+#  @ignore
+#  @60-1
+#  @OrganizationUnit
+#  @Positive
+#  @Functional
+#  @NetReveal
+#  @P2
+#  @EBE000320-1520
   Scenario: 60-1 Verify that all required Organization Units are available in the Organization Unit dropdown in the Add New Role form on the Group Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -71,7 +72,7 @@ Feature: 60 Group Details Screen
     And I log out
 
 #  60-2 TEMPORARILY NOT FOR TESTING DUE TO LACK OF TEST DATA
-  @ignore
+#  @ignore
 #  @60-2
 #  @BasePlat
 #  @Screens
@@ -81,7 +82,7 @@ Feature: 60 Group Details Screen
 #  @Functional
 #  @NetReveal
 #  @P2
-#  @EBE000320-1549
+#  @EBE000320-1520
   Scenario: 60-2 Verify that filtering by given Organization Unit works correctly in the Roles tab on the Group Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -145,7 +146,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 60-3 Verify that the Administrator - Nordea Group Level group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -172,7 +173,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 60-4 Verify that the AML Investigator - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -181,6 +182,11 @@ Feature: 60 Group Details Screen
     Then I see the following roles in the Roles tab on the Group Details screen:
       | Role                                   | Domain | Organization Unit          |
       | AML Investigator                       | AML    | Nordea Bank <Country/City> |
+      | AML Manual Alert/Case                  | AML    | Nordea Bank <Country/City> |
+      | EIM Alert Case Interface               | AML    | Nordea Bank <Country/City> |
+      | EIM Alert Investigator                 | AML    | Nordea Bank <Country/City> |
+      | EIM Associated Party Read Only         | AML    | Nordea Bank <Country/City> |
+      | EIM Case Investigator                  | AML    | Nordea Bank <Country/City> |
       | Enterprise Investigation Administrator | AML    | Nordea Bank <Country/City> |
       | Queue Subscriber                       | AML    | Nordea Bank <Country/City> |
     And I am on Main Menu
@@ -209,7 +215,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 60-5 Verify that the MLRO - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -218,6 +224,8 @@ Feature: 60 Group Details Screen
     Then I see the following roles in the Roles tab on the Group Details screen:
       | Role                                    | Domain | Organization Unit          |
       | AML Supervisor                          | AML    | Nordea Bank <Country/City> |
+      | EIM Case QA                             | AML    | Nordea Bank <Country/City> |
+      | EIM Supervisor                          | AML    | Nordea Bank <Country/City> |
       | Enterprise Investigation Administrator  | AML    | Nordea Bank <Country/City> |
       | Enterprise Investigation Administrator  | WLM    | Nordea Bank <Country/City> |
       | Queue Supervisor                        | AML    | Nordea Bank <Country/City> |
@@ -249,7 +257,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 60-6 Verify that the Local Administrator - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -286,7 +294,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 60-7 Verify that the AML Read-Only - Nordea Bank <CountryCode> group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -321,7 +329,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 60-8 Verify that the Command & Control Administration - Nordea Group group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -343,7 +351,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 60-9 Verify that the Command & Control Reports - Nordea Group group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -365,7 +373,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 60-10 Verify that the Command & Control Administration - Nordic Group group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -393,7 +401,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 60-11 Verify that the Command & Control Reports - Nordic Group group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -421,7 +429,7 @@ Feature: 60 Group Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 60-12 Verify that the FACP Admin and Support group contains all required roles
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -430,9 +438,14 @@ Feature: 60 Group Details Screen
     Then I see the following roles in the Roles tab on the Group Details screen:
       | Role                                   | Domain    | Organization Unit      |
       | AML Investigator                       | AML       | Nordea Group           |
+      | AML Manual Alert/Case                  | AML       | Nordea Group           |
       | AML Scenario Manager                   | AML       | Nordea Group           |
       | Command And Control Administrator      | Top Level | Nordea Group           |
       | Command And Control Report Builder     | Top Level | Nordea Group           |
+      | EIM Alert Case Interface               | AML       | Nordea Group           |
+      | EIM Alert Investigator                 | AML       | Nordea Group           |
+      | EIM Associated Party Read Only         | AML       | Nordea Group           |
+      | EIM Case Investigator                  | AML       | Nordea Group           |
       | Enterprise Investigation Administrator | Top Level | Nordea Group           |
       | Queuing and Routing Administrator      | Top Level | Nordea Group           |
       | Scenario Manager Lists - Denmark       | AML       | Nordea Bank Denmark    |

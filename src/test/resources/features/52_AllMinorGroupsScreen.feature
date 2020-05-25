@@ -15,7 +15,7 @@ Feature: 52 All Minor Groups Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 52-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Minor Groups screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

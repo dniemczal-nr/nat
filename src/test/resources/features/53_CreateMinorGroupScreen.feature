@@ -15,7 +15,7 @@ Feature: 53 Create Minor Group Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 53-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Minor Group screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

@@ -15,7 +15,7 @@ Feature: 57 Manage Queues Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 57-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Manage Queues screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

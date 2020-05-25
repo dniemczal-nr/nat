@@ -18,7 +18,7 @@ Feature: 66 Alerting Subjects Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 66-1 Verify that filtering by given Organization Unit works correctly in the Alerting Subjects section on the Alerting Subjects screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

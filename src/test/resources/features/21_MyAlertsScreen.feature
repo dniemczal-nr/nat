@@ -270,7 +270,7 @@ Feature: 21 My Alerts Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 21-17 Verify that all required Organization Units are available in the Organization Unit dropdown on the My Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -340,7 +340,7 @@ Feature: 21 My Alerts Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 21-18 Verify that filtering by given Organization Unit works correctly in the My Alerts section on the My Active Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

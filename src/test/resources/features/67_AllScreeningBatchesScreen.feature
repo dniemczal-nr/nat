@@ -9,7 +9,7 @@ Feature: 67 All Screening Batches Screen
     Given I open NetReveal Environment
 
 #  67-1 TEMPORARILY NOT FOR TESTING DUE TO LACK OF TEST DATA
-  @ignore
+#  @ignore
 #  @67-1
 #  @BasePlat
 #  @Screens
@@ -19,7 +19,7 @@ Feature: 67 All Screening Batches Screen
 #  @Functional
 #  @NetReveal
 #  @P2
-#  @EBE000320-1549
+#  @EBE000320-1520
   Scenario: 67-1 Verify that filtering by given Organization Unit works correctly in the Direct Batches section on the All Screening Batches screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

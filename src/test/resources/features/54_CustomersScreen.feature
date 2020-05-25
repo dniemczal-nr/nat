@@ -15,7 +15,7 @@ Feature: 54 Customers Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 54-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Customers screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

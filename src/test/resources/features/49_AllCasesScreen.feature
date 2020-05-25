@@ -17,7 +17,7 @@ Feature: 49 All Cases Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 49-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -81,7 +81,7 @@ Feature: 49 All Cases Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 49-2 Verify that filtering by given Organization Unit works correctly in the Matching Cases section on the All Cases screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

@@ -15,7 +15,7 @@ Feature: 64 Transaction Worklist Preferences Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 64-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Transaction Worklist Preferences screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

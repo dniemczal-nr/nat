@@ -15,7 +15,7 @@ Feature: 55 Counterparties Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 55-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Counterparties screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

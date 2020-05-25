@@ -310,7 +310,7 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 22-19 Verify that all required Organization Units are available in the Organization Unit dropdown on the All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -380,7 +380,7 @@ Feature: 22 All Alerts Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 22-20 Verify that filtering by given Organization Unit works correctly in the Matching Alerts section on the All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

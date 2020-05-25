@@ -8,14 +8,15 @@ Feature: 59 User Details Screen
   Background:
     Given I open NetReveal Environment
 
-  @ignore
-  @59-1
-  @OrganizationUnit
-  @Positive
-  @Functional
-  @NetReveal
-  @P2
-  @EBE000320-1549
+#  59-1 TEMPORARILY NOT FOR TESTING DUE TO A KNOWN ISSUE
+#  @ignore
+#  @59-1
+#  @OrganizationUnit
+#  @Positive
+#  @Functional
+#  @NetReveal
+#  @P2
+#  @EBE000320-1520
   Scenario: 59-1 Verify that all required Organization Units are available in the Organization Unit dropdown in the Add New Role form on the User Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -71,7 +72,7 @@ Feature: 59 User Details Screen
     And I log out
 
 #  59-2 TEMPORARILY NOT FOR TESTING DUE TO LACK OF TEST DATA
-  @ignore
+#  @ignore
 #  @59-2
 #  @BasePlat
 #  @Screens
@@ -81,7 +82,7 @@ Feature: 59 User Details Screen
 #  @Functional
 #  @NetReveal
 #  @P2
-#  @EBE000320-1549
+#  @EBE000320-1520
   Scenario: 59-2 Verify that filtering by given Organization Unit works correctly in the Roles tab on the User Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

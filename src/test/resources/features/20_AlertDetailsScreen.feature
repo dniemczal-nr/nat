@@ -593,7 +593,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 20-22 Verify that for an <Type/Sub-Type> alert, all required alert sub-categories are available on the Manual Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -652,7 +652,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 20-23 Verify that all required Organization Units are available in the Organization Unit dropdown on the Manual Alert Details screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -725,7 +725,7 @@ Feature: 20 Alert Details Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 20-24 Verify that for every Organization Unit an AML SM alert can be searched, found and displayed
     When I log into NetReveal as "admin"
     And I am on Main Menu

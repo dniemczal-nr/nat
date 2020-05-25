@@ -118,7 +118,7 @@ Feature: 4 Manually create an alert
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario Outline: 4-3 Verify that for the <Type/Sub-Type> domain, all required alert sub-categories are available on the Create Alert screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -175,7 +175,7 @@ Feature: 4 Manually create an alert
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 4-4 Verify that all required Organization Units are available in the Organization Unit dropdown on the Create Alert screen
     When I log into NetReveal as "admin"
     And I am on Main Menu

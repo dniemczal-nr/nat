@@ -15,7 +15,7 @@ Feature: 58 Manage Workflow Rules Screen
   @Functional
   @NetReveal
   @P2
-  @EBE000320-1549
+  @EBE000320-1520
   Scenario: 58-1 Verify that all required Organization Units are available in the Organization Unit dropdown on the Manage Workflow Rules screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
