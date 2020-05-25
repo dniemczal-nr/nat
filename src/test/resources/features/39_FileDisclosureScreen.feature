@@ -1,0 +1,70 @@
+#mvn clean verify -Dtags="@39" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@Cases
+@FileDisclosureScreen
+@AML
+@Screens
+@Workflows
+@39
+Feature: 39 File Disclosure Screen
+
+  @39-1
+  @Positive
+  @Disclosures
+  @FileDisclosure
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  Scenario: Verify that it is possible to File Disclousure in status 'Disclosure Approved'
+    Given I open NetReveal Environment
+    And I log into NetReveal as "AML Investigator"
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value               |
+      | Disclosure Status | Disclosure Approved |
+    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
+    And I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    And I save first editable disclosure id on Case Details screen
+    And I click on link with text: "File"
+    And I click "File Disclosure" on key action section on Edit Disclosure screen
+    And I fill file form with following data on EIM File Disclosure screen:
+      | field   | value                   |
+      | Reason  | File Disclosure         |
+      | Comment | File Disclosure Comment |
+    Then I can see that disclosure with saved id is in status "Disclosed" on Case Details screen
+    And I click on link with text: "Case Details"
+    Then I can see that case is in status "Reported" on Case Details screen
+
+  @39-2
+  @Positive
+  @Disclosures
+  @DisclosureScreens
+  @Functional
+  @ignore
+  @NetReveal
+  @P2
+  @EBE000320-1218
+  Scenario: Verify that File Disclosure screen contains expected elements
+    Given I open NetReveal Environment
+    And I log into NetReveal as "AML Investigator"
+    And I open menu item: "Group Work->All Disclosures"
+    And I provide and submit a search criteria on EIM Search Disclosures screen:
+      | field             | value               |
+      | Disclosure Status | Disclosure Approved |
+    And I open the first not locked case from matching disclosures on EIM Search Disclosures screen
+    And I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    And I click on link with text: "File"
+    And I click "File Disclosure" on key action section on Edit Disclosure screen
+    Then I assert that reason dropdown have following options on File Disclosure screen:
+      | File Disclosure |
+    And I see Comment text area on File Disclosure screen
+    And I can see label with text "Action:"
+    And I can see label with text "File Disclosure"
+    And I can see label with text "*Reason:"
+    And I can see label with text "*Comment:"
+    And I see button with label: "Perform"
+    And I see button with label: "Cancel"

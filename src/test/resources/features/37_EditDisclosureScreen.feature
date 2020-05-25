@@ -5,6 +5,7 @@
 @AML
 @Screens
 @Workflows
+@37
 Feature: 37 Edit Disclosure Screen
 
   @37-1
@@ -298,6 +299,7 @@ Feature: 37 Edit Disclosure Screen
   @ignore
   @NetReveal
   @P2
+  @EBE000320-1218
     Given I open NetReveal Environment
     When I log into NetReveal as "AML Investigator"
     And I am on Main Menu

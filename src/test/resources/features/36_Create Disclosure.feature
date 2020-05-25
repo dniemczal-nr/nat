@@ -5,6 +5,7 @@
 @AML
 @Screens
 @Workflows
+@36
 Feature: 36 Create Disclosure
 
   Background:

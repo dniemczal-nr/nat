@@ -233,7 +233,7 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         waits.waitForElementVisibility(disclosuresTableBody);
         waits.waitForElementVisibility(By.xpath("//tr//a[text()='Edit']/../../td[contains(@class, 'Id')]"));
         scenarioDataContainer.putValue(disclosureId, disclosuresTableBody.findElement(By.xpath(".//tr//a[text()"
-                + "='Edit']/../../td[contains(@class, 'Id')]")).getText());
+                + "='Edit' or text()='File']/../../td[contains(@class, 'Id')]")).getText());
     }
 
     public String getDisclosureStatusById(String id) {
