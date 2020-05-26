@@ -63,14 +63,13 @@ Feature: 38 Pending Disclosures Screen
     And I assert that Pending Disclosures List contains column with name "Last Updated" on My Disclosures screen
     And I assert that Pending Disclosures List contains column with name "Form" on My Disclosures screen
     And I assert that Pending Disclosures List contains two columns with name "Action" on My Disclosures screen
-    #TODO: uncomment below line(s) when feature is ready to test (data with required elements is provided)
-#    And I assert that table contains hyperlink in cell for "Main Subject" column on My Disclosures screen
+    And I assert that table contains hyperlink in cell for "Main Subject" column on My Disclosures screen
     And I assert that table contains hyperlink in cell for "Case Name" column on My Disclosures screen
     And I assert that table contains hyperlink in cell for "Action: Edit" column on My Disclosures screen
     And I assert that table contains hyperlink in cell for "Action: View Audit Log" column on My Disclosures screen
-    #TODO: uncomment below line(s) when feature is ready to test (data with required elements is provided)
+    #TODO: uncomment below line(s) when feature is ready to test (development is done)
 #    When I click on hyperlink from "Main Subject" subject column on My Disclosures screen
-#    Then I assert that screen ID of the page contains: "XXX"
+#    Then I assert that screen ID of the page contains: "TODO:enter screen ID here"
 #    When I click on Back button on Common NetReveal screen
     When I click on hyperlink from "Case Name" column on My Disclosures screen
     Then I assert that screen ID of the page contains: "CaseDetails"
