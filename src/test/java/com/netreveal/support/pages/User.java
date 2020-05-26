@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;

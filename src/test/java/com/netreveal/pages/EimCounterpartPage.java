@@ -1,6 +1,6 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.AllAlerts;
+import com.netreveal.support.pages.AllAlerts;
 import com.netreveal.support.SimpleSupport;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

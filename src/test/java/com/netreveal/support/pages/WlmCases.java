@@ -1,4 +1,4 @@
-package com.netreveal.support;
+package com.netreveal.support.pages;
 
 public class WlmCases {
     private String caseIdentifier;
@@ -22,6 +22,76 @@ public class WlmCases {
     private String customerId;
     private String accountId;
     private String sourceType;
+
+    public void setValues(String field, String value) {
+        switch (field) {
+            case "Case Type":
+                caseType = value;
+                break;
+            case "Case Identifier":
+                caseIdentifier = value;
+                break;
+            case "Case Name":
+                caseName = value;
+                break;
+            case "Status":
+                status = value;
+                break;
+            case "Priority":
+                priority = value;
+                break;
+            case "Created Between From":
+                createdBetweenFrom = value;
+                break;
+            case "Created Between To":
+                createdBetweenTo = value;
+                break;
+            case "Closed Between From":
+                closedBetweenFrom = value;
+                break;
+            case "Closed Between To":
+                closedBetweenTo = value;
+                break;
+            case "Alternate Identifier":
+                alternateIdentifier = value;
+                break;
+            case "Description":
+                description = value;
+                break;
+            case "Assigned To":
+                assignedTo = value;
+                break;
+            case "Organization Unit":
+                orgUnit = value;
+                break;
+            case "Risk":
+                risk = value;
+                break;
+            case "Customer Name":
+                customerName = value;
+                break;
+            case "Account Name":
+                accountName = value;
+                break;
+            case "Customer ID":
+                customerId = value;
+                break;
+            case "Account ID":
+                accountId = value;
+                break;
+            case "Employee ID":
+                employeeId = value;
+                break;
+            case "Employee Name":
+                employeeName = value;
+                break;
+            case "Source Type":
+                sourceType = value;
+                break;
+            default:
+                break;
+        }
+    }
 
     public String getCaseIdentifier() {
         return caseIdentifier;
@@ -105,75 +175,5 @@ public class WlmCases {
 
     public String getSourceType() {
         return sourceType;
-    }
-
-    void setValues(String field, String value) {
-        switch (field) {
-            case "Case Type":
-                caseType = value;
-                break;
-            case "Case Identifier":
-                caseIdentifier = value;
-                break;
-            case "Case Name":
-                caseName = value;
-                break;
-            case "Status":
-                status = value;
-                break;
-            case "Priority":
-                priority = value;
-                break;
-            case "Created Between From":
-                createdBetweenFrom = value;
-                break;
-            case "Created Between To":
-                createdBetweenTo = value;
-                break;
-            case "Closed Between From":
-                closedBetweenFrom = value;
-                break;
-            case "Closed Between To":
-                closedBetweenTo = value;
-                break;
-            case "Alternate Identifier":
-                alternateIdentifier = value;
-                break;
-            case "Description":
-                description = value;
-                break;
-            case "Assigned To":
-                assignedTo = value;
-                break;
-            case "Organization Unit":
-                orgUnit = value;
-                break;
-            case "Risk":
-                risk = value;
-                break;
-            case "Customer Name":
-                customerName = value;
-                break;
-            case "Account Name":
-                accountName = value;
-                break;
-            case "Customer ID":
-                customerId = value;
-                break;
-            case "Account ID":
-                accountId = value;
-                break;
-            case "Employee ID":
-                employeeId = value;
-                break;
-            case "Employee Name":
-                employeeName = value;
-                break;
-            case "Source Type":
-                sourceType = value;
-                break;
-            default:
-                break;
-        }
     }
 }

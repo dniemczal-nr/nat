@@ -1,5 +1,8 @@
 package com.netreveal.support;
 
+import com.netreveal.support.glue.LoginHelper;
+import com.netreveal.support.pages.*;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -8,6 +11,12 @@ import java.util.List;
 import java.util.Map;
 
 public class SimpleSupport {
+
+    private LoginHelper loginHelper;
+
+    public LoginHelper getLoginHelper() {
+        return new LoginHelper();
+    }
 
     private AllAlerts allAlerts;
 
