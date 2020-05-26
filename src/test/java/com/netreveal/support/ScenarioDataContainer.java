@@ -19,16 +19,17 @@ public class ScenarioDataContainer {
     private HashMap<Property, Object> container = new HashMap<>();
 
     public enum Property {
-        numberOfAlertsUsed,
+        accountName,
         alertId,
         alertsIds,
         alertStatus,
-        caseName,
         caseId,
-        userDetails,
+        caseName,
+        disclosureIds,
         customerName,
+        numberOfAlertsUsed,
         transactionId,
-        accountName
+        userDetails
     }
 
     public void putValue(Property property, String value) {

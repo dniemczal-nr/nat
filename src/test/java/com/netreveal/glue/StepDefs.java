@@ -22,7 +22,6 @@ import com.netreveal.pages.userPages.UserRoleDetailsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import cucumber.api.DataTable;
-import cucumber.api.PendingException;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -2071,6 +2070,11 @@ public class StepDefs {
     @When("^I save Disclosure ID values for first \"(.*)\" not locked disclosures on My Disclosures screen$")
     public void iSaveDisclosureIdValuesForFirstNotLockedDisclosuresOnMyDisclosuresScreen(int number) {
         eimMyDisclosuresPage = EimMyDisclosuresPage.initEimMyDisclosuresPage();
-        eimMyDisclosuresPage.saveNotLockedDisclosureIds(number);
+        eimMyDisclosuresPage.saveFirstNotLockedDisclosureIds(number);
+    }
+
+    @When("^I select check boxes for saved disclosures on My Pending Disclosures screen$")
+    public void iSelectCheckBoxesForSavedDisclosuresOnMyPendingDisclosuresScreen() throws Exception {
+        eimMyDisclosuresPage.selectCheckBoxesForSavedDisclosures();
     }
 }

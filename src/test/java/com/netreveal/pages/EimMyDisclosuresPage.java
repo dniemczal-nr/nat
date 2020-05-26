@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
@@ -7,6 +8,8 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static com.netreveal.support.ScenarioDataContainer.Property.disclosureIds;
 
 public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPage> {
     public static EimMyDisclosuresPage initEimMyDisclosuresPage() {
@@ -98,9 +101,25 @@ public class EimMyDisclosuresPage extends CommonNetRevealPage<EimMyDisclosuresPa
         }
     }
 
-    public void saveNotLockedDisclosureIds(int number) {
-        By xpath = By.xpath("//input[contains(@type, 'checkbox') and not(contains(@name, 'allbox'))]"
-                + "/parent::td/following-sibling::td[@class = 'unlockedIcon']");
-        //TODO: odwrocić kolejnosc dla powyzszego xpatha - ma zaznaczać //input, a nie //td
+    public void saveFirstNotLockedDisclosureIds(int number) {
+        List<String> disclosuresIdsList = new ArrayList<>();
+        for (int i = 1; i <= number; i++) {
+            By xpath = By.xpath("(//td[@class = 'unlockedIcon']"
+                    + "/following-sibling::td[contains(@class, 'DisclosureID')])[" + i + "]");
+            disclosuresIdsList.add(driver.findElement(xpath).getText());
+        }
+        if (!disclosuresIdsList.isEmpty()) {
+            ScenarioDataContainer.getInstance().putValue(disclosureIds, disclosuresIdsList);
+        } else {
+            throw new IllegalStateException();
+        }
+    }
+
+    public void selectCheckBoxesForSavedDisclosures() throws Exception {
+        for (Object disclosureId : ScenarioDataContainer.getInstance().getValues(disclosureIds)) {
+            By xpath = By.xpath("//td[contains(@class, 'DisclosureID') and text() = '" + disclosureId + "']"
+                    + "/preceding-sibling::td//input[@type = 'checkbox']");
+            driver.findElement(xpath).click();
+        }
     }
 }
