@@ -26,7 +26,6 @@ public class EimSubmitDisclosureForReworkPage extends CommonNetRevealPage<EimSub
     public void enterCommentAndSubmit(String text) {
         waits.waitForElementToBeClickable(commentField);
         commentField.sendKeys(text);
-
         waits.waitForElementToBeClickableAndClick(reworkButton);
     }
 }

@@ -36,7 +36,6 @@ public class MyDisclosuresPage extends CommonNetRevealPage<MyDisclosuresPage> {
     @FindBy(xpath = "(//td[contains(@class, 'ViewAudit')]/a)[1]")
     private WebElement firstActionViewAuditHyperlink;
 
-
     public List<String> getListOfToolbarButtons() {
         By buttons = By.xpath("//div[@id = 'topButtons-NORDEIM_MyPendingDisclosures']/a/span");
         List<WebElement> list = driver.findElements(buttons);
