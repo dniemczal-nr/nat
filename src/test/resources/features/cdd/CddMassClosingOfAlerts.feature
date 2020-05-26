@@ -1,17 +1,18 @@
-#mvn clean verify -Dtags="@ClosingCddAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159
+#mvn clean verify -Dtags="@ClosingCddAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.226
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@ClosingCddAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.227.7.159`
 
 ### Mass closing CDD alerts in order to generate later on ODD alerts - needed for generation of test data ###
 
 @ClosingCddAlerts
 @GenerationOfTestData
+@ignore
 
 Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD alerts
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: I close CDD alerts in status new
+  Scenario Outline: I close CDD alerts in status new
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -21,7 +22,7 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
       | Date From         | 01/10/2009                |
       | Type/Sub-Type     | CDD - Customer Acceptance |
       | Active/Inactive   | Active                    |
-      | Status            | New                       |
+      | Status            | <Status>                  |
       | Organization Unit | ES                        |
     And I click on first not locked alert id link on All Alerts page
     Then I assert that the screen ID of the page contains: "CDD__iCDDAlertDetailsSM_v48"
@@ -38,3 +39,106 @@ Feature: As a Local Entity Supervisor I want to perform actions for CDD/ODD aler
     And I enter a comment "automated test" and submit on Action Comment section
     Then I assert that status of the alert is "Closed Accepted" on CDD Alert Details page
     And I log out
+
+    Examples:
+      | Status |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
+      | New    |
