@@ -32,7 +32,28 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     private WebElement mainActionButton;
 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
-    private WebElement firstAlertRow;
+    private WebElement firstEntityRow;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateCaseLinkTxn')]/img")
+    private WebElement linkTransactionToNewCaseButton;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
+
+    @FindBy(xpath = "//img[contains(@alt,'current case')]")
+    private WebElement linkTransactionToCurrentCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
+    private WebElement caseIdField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    private WebElement firstCaseName;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
@@ -60,7 +81,55 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     public boolean isRememberedAlertIdPresent() {
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
-        waits.waitForElementVisibility(firstAlertRow);
+        waits.waitForElementVisibility(firstEntityRow);
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkTransactionToNewCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkTransactionToNewCaseButton);
+    }
+
+    public void fillRequiredToCreateNewCaseFields() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("caseName", sampleText);
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.sendKeys(sampleText);
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public boolean isRememberedCaseNamePresent() {
+        String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
+                + scenarioDataContainer.getValue("caseName") + "')]";
+        waits.waitForElementVisibility(firstEntityRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkTransactionToCurrentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkTransactionToCurrentCaseIcon);
+    }
+
+    public void findCaseById(String caseId) {
+        waits.waitForElementVisibility(caseIdField);
+        caseIdField.clear();
+        caseIdField.sendKeys(caseId);
+        searchButton.click();
+    }
+
+    public void getFirstCaseName() {
+        String caseName = firstCaseName.getText();
+        String selectedCaseName = caseName.substring(7);
+        scenarioDataContainer.putValue("caseName", selectedCaseName);
+    }
+
+    public void selectFirstCase() {
+        waits.waitForElementToBeClickableAndClick(firstCaseName);
     }
 }

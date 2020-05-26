@@ -149,7 +149,7 @@ public class CaseStepDefs {
         caseDetailsPage.selectCaseAction(action);
     }
 
-    @When("^I link Customer To current Case in Customers tab on Case Details Page$")
+    @When("^I link Customer to current Case in Customers tab on Case Details Page$")
     public void iLinkCustomerToCurrentCaseInCustomersTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickLinkCustomerToCaseArrow();
@@ -170,10 +170,10 @@ public class CaseStepDefs {
         caseDetailsPage.selectRememberedCustomer();
     }
 
-    @When("^I link Customer To current Case by clicking people icon in Subjects tab on Case Details Page$")
-    public void iLinkCustomerToCurrentCaseByClickingPeopleIconInSubjectsTabOnCaseDetailsPage() {
+    @When("^I link Customer To current Case by clicking person icon in Subjects tab on Case Details Page$")
+    public void iLinkCustomerToCurrentCaseByClickingPersonIconInSubjectsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickPeopleIconToLinkCustomer();
+        caseDetailsPage.clickPersonIconToLinkCustomer();
         caseDetailsPage.findCustomerById("%C%");
         caseDetailsPage.getFirstAvailableCustomerName();
         caseDetailsPage.selectFirstAvailableCustomer();
@@ -183,5 +183,144 @@ public class CaseStepDefs {
     public void iAmGettingCaseNameOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getCaseName();
+    }
+
+    @Then("^I assert that remembered Account is present on Case Details Page$")
+    public void iAssertThatRememberedAccountIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedAccountPresent()).isTrue();
+    }
+
+    @When("^I select remembered Account on Case Details Page$")
+    public void iSelectRememberedAccountOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectRememberedAccount();
+    }
+
+    @When("^I link Account To current Case in Accounts tab on Case Details Page$")
+    public void iLinkAccountToCurrentCaseInAccountsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAccountToCaseArrow();
+        caseDetailsPage.findAccountByName("%A%");
+        caseDetailsPage.getFirstAvailableAccountName();
+        caseDetailsPage.selectFirstAvailableAccount();
+    }
+
+    @Then("^I assert that remembered Transaction is present on Case Details Page$")
+    public void iAssertThatRememberedTransactionIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedTransactionPresent()).isTrue();
+    }
+
+    @When("^I select remembered Transaction on Case Details Page$")
+    public void iSelectRememberedTransactionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectRememberedTransaction();
+    }
+
+    @When("^I link Card To Case in Cards tab on Case Details Page$")
+    public void iLinkCardToCaseInCardsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkCardToCaseArrow();
+        caseDetailsPage.findCardByName("%C%");
+        caseDetailsPage.getFirstCardNumber();
+        caseDetailsPage.selectFirstCard();
+    }
+
+    @When("^I select remembered Card on Case Details Page$")
+    public void iSelectRememberedCardOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectRememberedCard();
+    }
+
+    @When("^I link Employee to Case in Subjects tab on Case Details Page$")
+    public void iLinkEmployeeToCaseInSubjectsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkEmployeeToCaseButton();
+        caseDetailsPage.findEmployeeById("%E%");
+        caseDetailsPage.getFirstEmployeeName();
+        caseDetailsPage.selectFirstEmployee();
+    }
+
+    @Then("^I assert that Employee is linked to Case in Employee Tab on Case Details Page$")
+    public void iAssertThatEmployeeIsLinkedToCaseInEmployeeTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedEmployeePresent()).isTrue();
+    }
+
+    @When("^I link Employee to current Case by clicking person icon in All Subject section on Case Details Page$")
+    public void iLinkEmployeeToCurrentCaseByClickingPersonIconInAllSubjectSectionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickPersonIconToLinkEmployee();
+        caseDetailsPage.findEmployeeById("%E%");
+        caseDetailsPage.getFirstEmployeeName();
+        caseDetailsPage.selectFirstEmployee();
+    }
+
+    @When("^I select first available Employee checkbox on Case Details Page$")
+    public void iSelectFirstAvailableEmployeeCheckboxOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectFirstCheckbox();
+    }
+
+    @When("^I link Employee to new Case on Case Details Page \\(Mass Action\\)$")
+    public void iLinkEmployeeToNewCaseOnCaseDetailsPageMassAction() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkEmployeeToNewCaseIcon();
+        caseDetailsPage.fillRequiredToCreateNewCaseFields();
+        caseDetailsPage.clickContinue();
+        caseDetailsPage.clickSave();
+    }
+
+    @When("^I get first available Employee Name in Subjects Tab on Case Details Page$")
+    public void iGetFirstAvailableEmployeeNameInSubjectsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getFirstAvailableEmployeeNameInSubjectTab();
+    }
+
+    @When("^I select first available Employee on Case Details Page$")
+    public void iSelectFirstAvailableEmployeeOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectFirstAvailableEmployee();
+    }
+
+    @When("^I link Employee to existing Case on Case Details Page \\(Mass Action\\)$")
+    public void iLinkEmployeeToExistingCaseOnCaseDetailsPageMassAction() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkEmployeeToExistingCaseIcon();
+        caseDetailsPage.findCaseById("%C%");
+        caseDetailsPage.getFirstCaseName();
+        caseDetailsPage.selectFirstCase();
+    }
+
+    @When("^I link Associated Party to Case in Subjects tab on Case Details Page$")
+    public void iLinkAssociatedPartyToCaseInSubjectsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAssociatedPartyButton();
+        caseDetailsPage.findAssociatedPartyByName("%A%");
+        caseDetailsPage.getFirstAssociatedPartyName();
+        caseDetailsPage.selectFirstAssociatedParty();
+        caseDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+    }
+
+    @When("^I link Associated Party by clicking person icon in Subjects tab on Case Details Page$")
+    public void iLinkAssociatedPartyByClickingPersonIconInSubjectsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickPersonIconToLinkAssociatedParty();
+        caseDetailsPage.findAssociatedPartyByName("%A%");
+        caseDetailsPage.getFirstSelectAssociatedPartyName();
+        caseDetailsPage.selectFirstAssociatedParty();
+    }
+
+    @When("^I select first Associated Party checkbox on Case Details Page$")
+    public void iSelectFirstAssociatedPartyCheckboxOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.chooseFirstAssociatedPartyCheckbox();
+    }
+
+    @When("^I select remembered Associated Party on Case Details Page$")
+    public void iSelectRememberedAssociatedPartyOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectRememberedAssociatedParty();
     }
 }

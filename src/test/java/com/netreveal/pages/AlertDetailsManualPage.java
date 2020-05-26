@@ -309,6 +309,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id,'AlertFileURL')]")
     private WebElement chooseFileButton;
 
+    @FindBy(xpath = "//span[contains(@id,'LinkToCurrentCase')]/img")
+    private WebElement linkEmployeeToCurrentCaseIcon;
+
     private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
 
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
@@ -920,7 +923,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
     }
 
-    public void getFirstAvailableEmployeeNam() {
+    public void getFirstAvailableEmployeeName() {
         scenarioDataContainer.putValue("employeeName", firstAvailableEmployeeName.getText());
     }
 
@@ -1103,5 +1106,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         File file = new File(".\\TestFiles\\attachments\\BEAST.png");
         String absolutePath = file.getAbsolutePath();
         chooseFileButton.sendKeys(absolutePath);
+    }
+
+    public void clickLinkEmployeeToCurrentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkEmployeeToCurrentCaseIcon);
     }
 }

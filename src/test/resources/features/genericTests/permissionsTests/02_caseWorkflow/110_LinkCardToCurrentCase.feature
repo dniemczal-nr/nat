@@ -1,15 +1,15 @@
-#mvn clean verify -Dtags="@GEN_LinkCardsToCurrentCaseMassAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_LinkCardToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_LinkCardsToCurrentCaseMassAction
+@GEN_110_LinkCardToCurrentCase
 @ignore
 
-Feature:  Permissions - 109 - Case - Link Cards to Current Case Mass Action
+Feature:  Permissions - 110 - Case - Link Card to Current Case
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can link cards to current case (mass action)
+  Scenario Outline: Checking if user with permissions can link cards to current case
     When I log into NetReveal as "<user>" - ISP
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -17,9 +17,9 @@ Feature:  Permissions - 109 - Case - Link Cards to Current Case Mass Action
     And I am on Main Menu
     And I open menu item: "Back Office->Cards"
     And I search all Cards on Cards Page
-    And I select first available Card checkbox on Cards Page
     And I get first available Card Number on Cards Page
-    And I link Card to current Case (mass action) on Cards Page
+    And I access first available Card on Cards Page
+    And I link Card to current Case (single action) on Cards Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Cards" Tab in Entities Tab on Case Details Page
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page

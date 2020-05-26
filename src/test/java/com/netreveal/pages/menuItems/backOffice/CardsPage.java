@@ -47,6 +47,15 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[contains(@id,'CreateCaseAndLink')]/img")
+    private WebElement linkCardToNewCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
+
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
     private String sampleText = "BEAST text " + timestamp;
@@ -91,6 +100,26 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
         scenarioDataContainer.putValue("sampleText", sampleText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickLinkCardToNewCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCardToNewCaseIcon);
+    }
+
+    public void fillRequiredToCreateNewCaseFields() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("caseName", sampleText);
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.sendKeys(sampleText);
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

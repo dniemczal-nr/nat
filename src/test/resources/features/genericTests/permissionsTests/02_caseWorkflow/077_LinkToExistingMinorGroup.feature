@@ -1,10 +1,10 @@
-#mvn clean verify -Dtags="@GEN_LinkCaseToExistingMinorGroupSingleActionFromMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@GEN_077_LinkCaseToExistingMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
-@GEN_LinkCaseToExistingMinorGroupSingleActionFromMinorGroup
+@GEN_077_LinkCaseToExistingMinorGroup
 @ignore
 
-Feature:  Permissions - 077 - Case - Link to a Existing Minor Group Single Action From Minor Group
+Feature:  Permissions - 077 - Case - Link to a Existing Minor Group
 
   Background:
     Given I open NetReveal Environment

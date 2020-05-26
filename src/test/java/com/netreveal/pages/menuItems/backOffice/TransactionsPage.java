@@ -55,6 +55,24 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//a[contains(@title,'Select View')]/span[contains(text(),'Transactions')]")
     private WebElement standardTransactionOption;
 
+    @FindBy(xpath = "//span[contains(@id,'TxnNewCase')]/img")
+    private WebElement linkTransactionToNewCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToCase')]/img[contains(@alt,'existing')]")
+    private WebElement linkTransactionToExistingCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
+    private WebElement caseIdField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    private WebElement firstCaseName;
+
     private Timestamp timestamp = new Timestamp(System.currentTimeMillis());
 
     private String sampleText = "BEAST text " + timestamp;
@@ -112,5 +130,46 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     public void makeSureThatStandardTransactionViewIsActive() {
         waits.waitForElementToBeClickableAndClick(transactionViewDropdownArrow);
         waits.waitForElementToBeClickableAndClick(standardTransactionOption);
+    }
+
+    public void clickLinkTransactionToNewCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkTransactionToNewCaseIcon);
+    }
+
+    public void fillRequiredToCreateNewCaseFields() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.sendKeys(sampleText);
+        scenarioDataContainer.putValue("caseName", sampleText);
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.sendKeys(sampleText);
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickLinkTransactionToExistingCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkTransactionToExistingCaseIcon);
+    }
+
+    public void findCaseById(String caseId) {
+        waits.waitForElementVisibility(caseIdField);
+        caseIdField.clear();
+        caseIdField.sendKeys(caseId);
+        searchButton.click();
+    }
+
+    public void getFirstCaseName() {
+        String caseName = firstCaseName.getText();
+        String selectedCaseName = caseName.substring(7);
+        scenarioDataContainer.putValue("caseName", selectedCaseName);
+    }
+
+    public void selectFirstCase() {
+        waits.waitForElementToBeClickableAndClick(firstCaseName);
     }
 }

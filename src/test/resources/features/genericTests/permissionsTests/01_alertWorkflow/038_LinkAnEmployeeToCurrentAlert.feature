@@ -17,7 +17,7 @@ Feature: Permissions - 038 - Alert - Link Employee To Current Alert
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Employees" Tab in Subjects Tab on Alert Details Page
-    And I Link Employee To Alert in Employee Section on Alert Details Page
+    And I link Employee to Alert in Employee Section on Alert Details Page
     And I get first available Employee Name on Alert Details Page
     And I select first available Employee on Alert Details Page
     And I link Employee to current Alert on Employee Details Page

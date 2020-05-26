@@ -134,4 +134,10 @@ public class AlertStepDefs {
     public void iAssertThatAlertIsAssignedToInOpenAMLAlertsTab(String assignment) throws InterruptedException {
         assertThat(alertDetailsManualPage.isAppropriateAssignmentPresentInOpenAMLAlertsTab(assignment)).isTrue();
     }
+
+    @When("^I link Employee to current Case on Alert Details Page \\(Mass Action\\)$")
+    public void iLinkEmployeeToCurrentCaseOnAlertDetailsPageMassAction() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkEmployeeToCurrentCaseIcon();
+    }
 }
