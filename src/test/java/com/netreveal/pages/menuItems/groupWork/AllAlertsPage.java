@@ -47,10 +47,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement typeSubTypeDropDownSelect;
 
     @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
-    private WebElement alertSourceDropDown;
+    private WebElement alertSourceDropdown;
 
-    @FindBy(id = "//select[contains(@id, 'ORGUNIT_ID')]")
-    private WebElement organizationUnitDropDown;
+    @FindBy(xpath = "//select[contains(@id, 'ORGUNIT_ID')]")
+    private WebElement organizationUnitDropdown;
 
     @FindBy(id = "EIM_AlertsSearch__EIM_SMAlertScenario")
     private WebElement scenarioTextbox;
@@ -211,8 +211,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         utils.selectElementByVisibleText(typeSubTypeDropdown, allAlerts.getTypeSubType());
                         break;
                     case "Alert Source":
-                        waits.waitForElementVisibility(alertSourceDropDown);
-                        utils.selectElementByVisibleText(alertSourceDropDown, allAlerts.getAlertSource());
+                        waits.waitForElementVisibility(alertSourceDropdown);
+                        utils.selectElementByVisibleText(alertSourceDropdown, allAlerts.getAlertSource());
                         break;
                     case "Alert ID":
                         waits.waitForElementVisibility(searchAlertId);
@@ -245,6 +245,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementToBeClickable(caseName);
                         caseName.clear();
                         caseName.sendKeys(allAlerts.getCaseName());
+                        break;
+                    case "Organization Unit":
+                        waits.waitForElementVisibility(organizationUnitDropdown);
+                        utils.selectElementByVisibleText(organizationUnitDropdown, allAlerts.getOrganizationUnit());
                         break;
                     default:
                         break;
@@ -430,7 +434,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean isOrgUnitOptionPresent(String option) {
         try {
-            new Select(organizationUnitDropDown).selectByVisibleText(option);
+            new Select(organizationUnitDropdown).selectByVisibleText(option);
             return true;
         } catch (Exception e) {
             return false;

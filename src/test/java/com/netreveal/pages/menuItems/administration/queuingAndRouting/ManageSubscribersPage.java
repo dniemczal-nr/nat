@@ -162,28 +162,16 @@ public class ManageSubscribersPage extends CommonNetRevealPage<ManageSubscribers
         for (String subscription : subscriptionsList) {
             switch (subscription) {
                 case "AXA GC CDD Investigators France":
+                case "AXA GC CDD Investigators Indonesia":
+                case "AXA GC CDD Investigators Italy":
+                case "AXA GC CDD Investigators Spain":
                     setPriority(subscription, 1);
                     break;
-                case "AXA GC CDD Investigators Indonesia":
-                    setPriority(subscription, 2);
-                    break;
-                case "AXA GC CDD Investigators Italy":
-                    setPriority(subscription, 3);
-                    break;
-                case "AXA GC CDD Investigators Spain":
-                    setPriority(subscription, 4);
-                    break;
                 case "AXA GC ODD Investigators France":
-                    setPriority(subscription, 5);
-                    break;
                 case "AXA GC ODD Investigators Indonesia":
-                    setPriority(subscription, 6);
-                    break;
                 case "AXA GC ODD Investigators Italy":
-                    setPriority(subscription, 7);
-                    break;
                 case "AXA GC ODD Investigators Spain":
-                    setPriority(subscription, 8);
+                    setPriority(subscription, 2);
                     break;
                 default:
                     break;
