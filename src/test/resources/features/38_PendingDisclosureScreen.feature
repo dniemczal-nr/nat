@@ -80,5 +80,5 @@ Feature: 38 Pending Disclosures Screen
     When I click on Back button on Common NetReveal screen
     And I click on hyperlink from "Action: View Audit Log" column on My Disclosures screen
     Then I assert that screen ID of the page contains: "AuditLogs"
-    When I am on Main Menu
+    And I am on Main Menu
     And I log out
